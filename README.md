@@ -1,1 +1,37 @@
-# tidings
+# Reckoning
+
+An interactive revision guide to J. B. Priestley’s *An Inspector Calls* for AQA GCSE English Literature Paper 2, Section A. The whole site is one self-contained page, `dist/reckoning.html`, built from the pieces in `src/`.
+
+Start with `CLAUDE.md`, then `docs/HANDOFF.md` (the code map), `docs/CONTENT-SCHEMA.md` (how content is written) and `docs/ROADMAP.md`.
+
+```
+npm ci
+npm run build          # writes dist/reckoning.html
+npm run verify         # fails unless dist/ is the current build
+npm run check:quotes   # the quotation bank check alone (no browser)
+npm run check          # build, then views, journeys and saved work
+```
+
+## Links
+- Live: https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN (only versions Daisy has approved)
+- Test: https://claude.ai/artifact/HYaHeFKZQrWQoJbvhwYigZ (made with the case-file set, 28 Oct 2026)
+
+## Versions
+| Version | Date | Live artifact version | What |
+|---|---|---|---|
+| 1 | 23 Oct 2026 | 1792756531-8593 | First pass: engine, content and the 1912/1945 look (PR #1). Made live by Daisy's choice of the first test link. |
+| 2 | 28 Oct 2026 | 1793189503-93ef | Overhaul: sisters' title page and badge, five-lens Look closer, Step by step as the calmer route, investigation look, new games and secrets (PR #1). |
+| 3 | 29 Oct 2026 | 1793278164-0b3b | Case-file set: Who knows what?, Echoes, Old line new question, grouped games hub with Ransom note, Case board, Blackout and the 1945 poster, plan check, fingerprint hunt, Resources shelf, printable pages (PR #2). |
+| 4 | 29 Oct 2026 | 1793283707-48aa | Visual identity set: theatre programme title page and new type (PR #5). |
+| 5 | 29 Oct 2026 | 1793304440-7710 | Illustrated overhaul: Daisy's pictures as vector screen-prints, the open-book title page, family tool bar, silhouettes first on person pages, pinboard cameos, flat buttons, stamped page emblems and ticket kickers, black-out fixes, alignment (PR #6). |
+| 6 | 30 Oct 2026 | 1793318853-5b4a | Refinement: every picture a one-ink stamp with a hand-printed edge, tabs always in view, On this page with Open all and Close all, compact typewriter controls, Did you know? slips with their own stamps, a calmer title page and quicker lighting (PR #7). |
+| 7 | 1 Nov 2026 | 1793493309-1092 | Copy pass: trite and AI-sounding phrasing rewritten; "Reckoning" only as the site title (PR #8). |
+| 8 | 12 Nov 2026 | 1794481300-7a89 | Wayfinding set: pages open on their content (slim stage on inner pages, Your trail, chip section views, compact head), one-tap quotation filters, every game on one screen, Step by step as a calm mode with Full site, person pages with the cameo only, Look closer quotation first (PR #9). |
+| 9, 10 | 12 and 15 Nov 2026 | (see docs/ROADMAP.md) | Ease set (PR #10) and Recall and reference set (PR #11), recorded in the roadmap's Next up block. |
+| 11 | 2 Dec 2026 | 1796239740-cfd5 | Eight quotation corrections after checking every line against the play (PR #12), and Weigh the evidence and Classroom hinge options shuffled so the answer moves (PR #13). Published straight to the live link on Daisy's go-ahead. |
+| 12 | 2 Dec 2026 | 1796251536-68f1 | Consistency set: How to use opens over the page you are on, its topics grouped in Hereafter's order; Classroom gains Board mode, Full screen, Copy text and Print; Settings order matches the other sites (Lighting after the overlay, Present and Bigger buttons under How it looks, Your work before About the book). Published straight to the live link. |
+| 13 | 2 Dec 2026 | 1796252879-31f3 | Header and toolbar set: the toolbar buttons, the Show and Class labels and the Menu word in Hereafter's spaced capitals, as on all three sites; the Step by step stairs drawn as on the sister sites; the hint after Show appears whenever the toolbar fits on one row; Show and Class labels stay on tablets (PR #17). Published straight to the live link. |
+| 14 | 6 Dec 2026 | 1796599768-3e65 | Proportions matched with the sister books: on phones every button is a full tap target, as in Hereafter (44px; small buttons, chips, the toolbar and quotation actions 40px), and the toolbar lettering is Hereafter's size (in PR #17). Tested on the test link first, then published live with Daisy's yes. |
+| 15 | 7 Dec 2026 | 1796603553-8aaf | In line with the other sites: Step by step laid out like Hereafter's, with a stamp for each step and each of the ten moments; the clock greeting, port meter, arrival pop-up, ticket number, Did you know on every page and doubled taglines cut; a plainer look (no soft shadows or coloured stripes, plain tags, no stamp ring) (PR #19). Tested on the test link first, then published live with Daisy's yes. |
+| 16 | 7 Dec 2026 | 1796639081-b1c6 | Through the year: on set days a small trim hangs below the masthead. Gaslight advent bulbs on the red thread, hung from a picture rail with paper chains, baubles and mistletoe, 1 to 24 Dec (one more lit each day; today's bulb opens a bank quotation, with Who said it? and Look closer), then a cracker for Christmas and New Year; Halloween, Remembrance, Valentine's and the Titanic each hang a charm with a bank quotation; holly on the programme card and slow snow on the cover at Christmas. Hidden while the menu or a panel is open; still under Calmer motion and reduced motion (PR #20). Tested on the test link first, then published live with Daisy's yes. |
+| 17 | 7 Dec 2026 | 1796649370-eea4 | Evidence set: Pick the evidence (a past question and eight lines from the bank; choose three, compare with the guide’s three and why, see why one tempting line does less, then write a linking sentence; all 20 checked past questions, with a Pick evidence button on each) and Link it (find the line a quotation looks back to or sets up, then read how they connect; 16 pairs, none from Echoes). Both under Detective work (PR #22). Published straight to the live link. |

@@ -1,0 +1,22 @@
+{
+  "name": "tidings",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tidings: an interactive revision guide to An Inspector Calls (AQA GCSE English Literature Paper 2, Section A), as one self-contained HTML page.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "verify": "node tools/build.mjs --verify",
+    "live-check": "node tools/live-check.mjs",
+    "check": "node tools/build.mjs && node tools/check.mjs && node tools/check-journeys.mjs && node tools/check-savedwork.mjs",
+    "check:quotes": "QUOTES_ONLY=1 node tools/check.mjs",
+    "check:views": "node tools/build.mjs && node tools/check.mjs",
+    "check:savedwork": "node tools/build.mjs && node tools/check-savedwork.mjs",
+    "check:journeys": "node tools/build.mjs && node tools/check-journeys.mjs",
+    "sync-kit": "node tools/sync-kit.mjs",
+    "kit-check": "node tools/sync-kit.mjs --check"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}
