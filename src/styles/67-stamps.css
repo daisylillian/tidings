@@ -1,31 +1,52 @@
-/* ENGRAVINGS (src/art/40-engravings.js): the house art. One ink with cross-hatching, carol red and gilt, on cream
-   stock. Inks come from the lighting's --lp-* tokens, so one drawing serves every lighting. A night plate (.st-night:
-   the stave covers, the title-page door, the masthead) swaps ink and paper, as a white-line engraving. */
+/* ENGRAVINGS (src/art/40-engravings.js): the house art, hand-coloured line engravings after the 1843 plates and the
+   Victorian icon sheets in the visual references. Ink line and hatching from the lighting's --lp-* tokens, a watercolour
+   wash per symbol (--wa-*). The stave covers and the title page are dusk scenes, a washed sky with snow. */
 svg.st{display:block;width:100%;height:auto;overflow:visible}
 svg.st path{fill-rule:evenodd}
-.st .qk{fill:var(--st-ink,var(--lp-ink))}.st .qr{fill:var(--lp-red)}.st .qg{fill:var(--lp-gold)}.st .qp{fill:var(--st-paper,var(--lp-paper))}
-.st .qh{fill:url(#td-h)}.st .qhk{fill:url(#td-hn)}
+/* hand-coloured line engraving: every shape is drawn in ink line, washed in its own colour (--wash, set per symbol below),
+   and shaded with ink hatching, as the hand-coloured plates of the 1840s were */
+:root{--wa-iron:#9c9a90;--wa-dark:#5e5a52;--wa-brown:#a8805a;--wa-wood:#b9925e;--wa-stone:#d3c6a6;--wa-green:#7f9c76;--wa-leaf:#5f8a57;
+ --wa-brass:#d6b266;--wa-brick:#b9735a;--wa-cloth:#6e8f70;--wa-cream:#ece2c8;--wa-blue:#b8c6cc;--wa-sky:#c5d0d6;--wa-sky2:#e3e6df;--wa-red:#b8433f}
+.st{--wash:var(--wa-stone)}
+.st .qk{fill:var(--wash);stroke:var(--st-ink,var(--lp-ink));stroke-width:1.25px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.st .ql{fill:var(--wa-leaf);stroke:var(--st-ink,var(--lp-ink));stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.st .qr{fill:var(--wa-red);stroke:color-mix(in srgb,var(--lp-red) 60%,#000);stroke-width:1px;vector-effect:non-scaling-stroke}
+.st .qg{fill:var(--wa-brass);stroke:var(--st-ink,var(--lp-ink));stroke-width:1px;vector-effect:non-scaling-stroke}
+.st .qp{fill:var(--st-paper,var(--lp-paper))}
+.st .qh,.st .qhk{fill:url(#td-hn);opacity:.75}
 .st .qgl{fill:var(--lp-gold);opacity:.22}
 .st .qs{fill:none;stroke:var(--st-ink,var(--lp-ink));stroke-linecap:round;stroke-linejoin:round}
 .st .qsr{fill:none;stroke:var(--lp-red);stroke-linecap:round;stroke-linejoin:round}
 .st .qsp{fill:none;stroke:var(--st-paper,var(--lp-paper));stroke-linecap:round;stroke-linejoin:round}
-.st .qn{fill:var(--lp-night)}
-.st .qsn{fill:var(--lp-snow)}
+.st .qn{fill:var(--wa-sky)}
+.st .qsn{fill:#fbf9f2;stroke:color-mix(in srgb,var(--lp-ink) 45%,transparent);stroke-width:.6px;vector-effect:non-scaling-stroke}
 .td-h0,.td-hn0{fill:none}.td-h1{stroke:var(--lp-paper)}.td-hn1{stroke:var(--lp-ink)}
 .st .st-rule{opacity:.8}
-/* a night plate: the ink prints white, the paper is the night */
-svg.st-night{--st-ink:var(--lp-snow);--st-paper:var(--lp-night)}
-svg.st-night .qh{fill:url(#td-hn)}svg.st-night .qhk{fill:url(#td-h)}
-svg.st-night .st-rule{stroke:var(--lp-gold)}
-svg.st-night .qgl{opacity:.3}
+/* each symbol's colour */
+.sy-knocker,.sy-cap,.sy-chain,.sy-key,.sy-lantern,.sy-lamp,.sy-scales{--wash:var(--wa-iron)}
+.sy-hat,.sy-phantom,.sy-coal,.sy-board,.sy-bust{--wash:var(--wa-dark)}
+.sy-pudding,.sy-purse,.sy-turkey,.sy-journal,.sy-children{--wash:var(--wa-brown)}
+.sy-crutch,.sy-fiddle,.sy-stairs,.sy-window,.sy-sliders{--wash:var(--wa-wood)}
+.sy-workhouse,.sy-tower,.sy-grave,.sy-bowl,.sy-oyster{--wash:var(--wa-stone)}
+.sy-bells,.sy-watch,.sy-locket,.sy-coin,.sy-torch,.sy-candle,.sy-flame,.sy-lens{--wash:var(--wa-brass)}
+.sy-ledger,.sy-book,.sy-books,.sy-tree,.sy-wreath{--wash:var(--wa-cloth)}
+.sy-house{--wash:var(--wa-brick)}
+.sy-nightcap,.sy-scarf,.sy-quill,.sy-paper,.sy-envelope,.sy-card,.sy-calendar,.sy-blackout,.sy-review{--wash:var(--wa-cream)}
+.st .qdoor{--wash:#47664f}.st .qpanel{--wash:#56775d}
+/* the plates have no glow behind them; only the stave covers and the title page keep the lamplight */
+.st-plate:not(.st-act):not(.st-cover) .qglo{display:none}
+/* a dusk plate (the stave covers, the title page): a washed winter sky instead of the paper */
+svg.st-night{--st-ink:var(--lp-ink);--st-paper:var(--lp-paper)}
+svg.st-night .st-ground{fill:url(#td-dusk)}
+svg.st-night .st-rule{stroke:var(--lp-ink)}
 /* emblems sit on the page itself: their paper is the page's card, their ink the page's ink */
 svg.st-emb{--st-paper:var(--card,#fffaf0);--st-ink:var(--ink)}
 svg.st-plate{overflow:hidden;border-radius:1px}
 /* in Fog the plates stay paper seen by candlelight, not dark on dark */
-:root:is([data-theme="fog"],[data-theme="dark"]) svg.st-plate:not(.st-night){--lp-paper:#e9dfc8;--lp-ink:#1b2620;--lp-red:#a3242c;--lp-gold:#c99a3c}
-@media (prefers-color-scheme:dark){:root:not([data-theme]) svg.st-plate:not(.st-night){--lp-paper:#e9dfc8;--lp-ink:#1b2620;--lp-red:#a3242c;--lp-gold:#c99a3c}}
+:root:is([data-theme="fog"],[data-theme="dark"]) svg.st-plate{--lp-paper:#e9dfc8;--lp-ink:#1b2620;--lp-red:#a3242c;--lp-gold:#c99a3c}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) svg.st-plate{--lp-paper:#e9dfc8;--lp-ink:#1b2620;--lp-red:#a3242c;--lp-gold:#c99a3c}}
 /* the characters' oval mounts */
-.sil.st .cut{--st-ink:var(--cut);--st-paper:var(--mount)}
+.sil.st .cut{--st-paper:var(--mount)}
 
 /* the light breathes; the snow falls; both stop under calm motion and reduced motion */
 .st .an-gl{animation:st-breathe 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}

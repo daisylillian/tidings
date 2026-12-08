@@ -28,7 +28,7 @@
   for(let i=10;i>=0;i--){const t=i/10,s=Math.sin(Math.PI*t)*w*(i%2?1:.62);pts.push([t*l,s])}
   const r=a*Math.PI/180,co=Math.cos(r),si=Math.sin(r);
   const d="M"+pts.map(([u,v])=>f(x+u*co-v*si)+" "+f(y+u*si+v*co)).join("L")+"Z";
-  return P(c||"qk",d)+L("qsp",`M${f(x+l*.08*co)} ${f(y+l*.08*si)}L${f(x+l*.9*co)} ${f(y+l*.9*si)}`,Math.max(.6,l*.03))};
+  return P(c||"ql",d)+L("qsp",`M${f(x+l*.08*co)} ${f(y+l*.08*si)}L${f(x+l*.9*co)} ${f(y+l*.9*si)}`,Math.max(.6,l*.03))};
  const berries=(x,y,s)=>C("qr",x,y,3.2*s)+C("qr",x+5*s,y+2*s,3*s)+C("qr",x+1.6*s,y+5.6*s,2.9*s)+C("qp",x-1*s,y-1*s,.8*s);
  const sprig=(x,y,s,a)=>G(`translate(${x} ${y}) rotate(${a||0}) scale(${s})`,leaf(0,0,26,-150)+leaf(0,0,26,-30)+leaf(0,0,22,-95)+berries(-2,-2,1));
  const links=(x0,y0,x1,y1,n,c)=>{let o="";const dx=(x1-x0)/n,dy=(y1-y0)/n,a=Math.atan2(dy,dx)*180/Math.PI,len=Math.hypot(dx,dy);
@@ -143,6 +143,9 @@
   bust:()=>P("qk","M24 4H40L39 18H25Z")+P("qk","M18 19C22 17 42 17 46 19L46 21H18Z")+P("qk","M26 21H39C40 25 41 28 43 30L40 31L41 34L39 35C39 38 37 40 34 40V43C40 44 46 48 48 56V60H16V56C18 48 24 44 28 43V39C26 37 25 33 25 29C25 26 25 23 26 21Z")+P("qp","M32 44L36 52L32 58L28 52Z")+P("qr","M30 45H34L32 49Z")
  };
 
+ /* every symbol is wrapped in its own group, so the stylesheet can hand-colour it (the --wash of each, src/styles/67-stamps.css) */
+ for(const k in S){const fn=S[k];S[k]=()=>`<g class="sy sy-${k}">${fn()}</g>`}
+
  /* ================= EMBLEMS: one symbol on no ground ================= */
  const emb=(b,cls)=>`<svg ${NS} class="st st-emb${cls?" "+cls:""}" viewBox="-2 -2 68 68" aria-hidden="true" focusable="false">${b}</svg>`;
  const EM={play:"book",read:"candle",act:"book",people:"hat",ideas:"holly",context:"workhouse",quotes:"quill",glossary:"books",games:"pudding",write:"quill",soon:"watch",planner:"calendar",
@@ -166,7 +169,7 @@
  /* ================= PLATES: cream stock, a ruled border with cut corners, an engraved vignette ================= */
  const rule=(w,h)=>{const c=10,o=5,i=9;return `<path class="qs st-rule" d="M${o+c} ${o}H${w-o-c}L${w-o} ${o+c}V${h-o-c}L${w-o-c} ${h-o}H${o+c}L${o} ${h-o-c}V${o+c}Z" style="stroke-width:1.4"/><rect class="qs st-rule" x="${i+4}" y="${i+4}" width="${w-2*i-8}" height="${h-2*i-8}" style="stroke-width:.5"/>`+[[o+c/2,o+c/2],[w-o-c/2,o+c/2],[o+c/2,h-o-c/2],[w-o-c/2,h-o-c/2]].map(([x,y])=>C("qr",x,y,1.6)).join("")};
  const plate=(w,h,body,o)=>{o=o||{};return `<svg ${NS} class="st st-plate${o.night?" st-night":""}${o.cls?" "+o.cls:""}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"${o.ratio?` preserveAspectRatio="${o.ratio}"`:""}><rect class="${o.night?"qn":"qp"} st-ground" width="${w}" height="${h}"/>${body}${o.norule?"":rule(w,h)}</svg>`};
- const glow=(x,y,r)=>C("qgl an-gl",x,y,r);
+ const glow=(x,y,r)=>C("qgl an-gl qglo",x,y,r);
  /* the ground: a hatched mound with snow along its top */
  const ground=(w,h,y)=>P("qhk",`M0 ${y+6}Q${w*.3} ${y-4} ${w*.55} ${y+2}T${w} ${y}V${h}H0Z`)+P("qp",`M0 ${y+6}Q${w*.3} ${y-4} ${w*.55} ${y+2}T${w} ${y}V${y+4}Q${w*.7} ${y+8} ${w*.5} ${y+6}T0 ${y+10}Z`);
  /* snow falling: dots in two layers, the near layer drifting */
@@ -181,7 +184,7 @@
  /* the context tiles: one symbol, centred for the round crop */
  const CX={poorlaw:"workhouse",malthus:"scales",children:"children",ragged:"books",hungry:"bowl",work:"coal",childhood:"book",writer:"quill",festival:"tree",
   charity:"purse",novella:"ledger",ghost:"ghost",allegory:"lantern",publish:"card",piracy:"envelope"};
- for(const k in CX)ART.plate["ctx.c-"+k]=plate(200,200,C("qgl",100,100,76)+at(100,100,2.1,S[CX[k]]()),{norule:true,cls:"st-ctx"});
+ for(const k in CX)ART.plate["ctx.c-"+k]=plate(200,200,at(100,100,2.1,S[CX[k]]()),{norule:true,cls:"st-ctx"});
  ART.plate.chain=sq("chain",{s:2.4});ART.plate.trace=sq("chain",{s:2.3});ART.plate.steps=sq("stairs",{s:2.2});
 
  /* ================= THE STAVES: white-line engravings on a night ground, 200 by 280 ================= */
@@ -199,8 +202,8 @@
  ART.cover[5]=leaf280(glow(100,110,80)+at(100,92,2.2,S.bells())+at(100,196,1.5,S.window())+sprig(150,40,.9,30)+ground(200,280,244),5);
  /* the title page: Scrooge's door on Christmas Eve, the knocker, the lamp, the snow */
  ART.cover.home=plate(300,420,snow(300,420,70,11)+
-  P("qhk","M58 70H222V384H58Z")+R("qs",58,70,164,314).replace("/>",` style="stroke-width:3"/>`)+R("qs",70,176,140,198).replace("/>",` style="stroke-width:1.4"/>`)+
-  R("qn",82,190,52,72)+R("qn",146,190,52,72)+R("qn",82,276,52,84)+R("qn",146,276,52,84)+
+  P("qk qdoor","M58 70H222V384H58Z")+P("qhk","M186 176H210V374H186Z")+R("qs",58,70,164,314).replace("/>",` style="stroke-width:3"/>`)+R("qs",70,176,140,198).replace("/>",` style="stroke-width:1.4"/>`)+
+  [[82,190,52,72],[146,190,52,72],[82,276,52,84],[146,276,52,84]].map(([x,y,w,h])=>R("qk qpanel",x,y,w,h)+P("qhk",`M${x+w-10} ${y}H${x+w}V${y+h}H${x+w-10}Z`)).join("")+
   P("qg","M70 164A70 70 0 0 1 210 164Z").replace('class="qg"','class="qg" opacity=".75"')+L("qs","M140 96V164M100 110L140 164M180 110L140 164M74 164H206",1.6)+
   C("qgl an-gl",140,234,40)+at(140,234,1.7,S.knocker())+C("qg",196,318,3.6)+
   C("qgl an-gl",262,120,34)+at(262,170,2.3,S.lamp())+
@@ -289,8 +292,7 @@
  try{if(!document.getElementById("st-defs")){const d=document.createElement("div");
   d.innerHTML=`<svg ${NS} id="st-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <pattern id="td-h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect class="td-h0" width="3" height="3"/><path class="td-h1" d="M0 .6H3" stroke-width=".9"/></pattern>
+<linearGradient id="td-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wa-sky)"/><stop offset="1" stop-color="var(--wa-sky2)"/></linearGradient>
 <pattern id="td-hn" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect class="td-hn0" width="3" height="3"/><path class="td-hn1" d="M0 .6H3" stroke-width=".9"/></pattern>
 </defs></svg>`;document.body.appendChild(d.firstChild)}}catch(e){}
- /* put the street into the masthead */
- try{const pr=document.querySelector(".proscenium");if(pr&&!pr.querySelector(".stage-svg"))pr.insertAdjacentHTML("afterbegin",ART.stage)}catch(e){}
 })();

@@ -1,0 +1,19 @@
+/* THE BOOK (overhaul, 8 Dec 2026): Tidings leans towards its sister guides' paper-and-ink manner. Plain ruled boxes
+   with a fine inner rule instead of coloured top bars and lifted cards; a gilt italic wordmark on green cloth; the title
+   page set after Dickens's own of 1843, in red and green. Loaded last on purpose. */
+:root{--lift:none}
+:where(.card,.ex-box,.xp-l,.xp-solo,.lens-strip .lens-item,.chain-card){border-top:1px solid var(--rule)!important;box-shadow:inset 0 0 0 3px var(--card,#fffaf0),inset 0 0 0 4px color-mix(in srgb,var(--rule) 55%,transparent)!important}
+.arc-col{border-top:1px solid var(--rule)}
+dialog#edlg{border-top:1px solid var(--rule)}
+.card:hover,.card:focus-visible{transform:none}
+/* the masthead: gilt lettering on holly-green cloth, tooled with a double gilt line */
+.brand .wm{font-style:italic;font-weight:500;color:var(--lp-gold,#d4a94a);letter-spacing:.01em}
+.mast{box-shadow:inset 0 -5px 0 -3px color-mix(in srgb,var(--lp-gold,#d4a94a) 60%,transparent),inset 0 -8px 0 -7px color-mix(in srgb,var(--lp-gold,#d4a94a) 40%,transparent)}
+.ntab{font-weight:400}
+/* the title page, after the first edition's: the title in red capitals, the rest in green and black */
+.home-title{font-family:var(--f-poster);font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--red);font-size:clamp(1.9rem,7.6cqi,3.6rem)!important;line-height:1.08!important;margin:6px 0 6px!important}
+.home-title::first-letter{color:inherit}
+.tp-prose{font-family:var(--f-head);text-transform:uppercase;letter-spacing:.32em;font-size:.86rem;color:var(--port);margin:0 0 10px}
+.tp-being{font-family:var(--f-poster);font-style:italic;font-size:clamp(1.3rem,4.4cqi,2rem);line-height:1.15;color:var(--port);margin:0 0 8px}
+.tp-by{font-family:var(--f-head);text-transform:uppercase;letter-spacing:.24em;font-size:.8rem;color:var(--ink);margin:0 0 18px}
+.prog .home-title{padding:0 30px}

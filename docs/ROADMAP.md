@@ -4,8 +4,9 @@
 Standing test link: see `site.json` (`test`). Republish to it; never make a new one.
 
 0. ✓ First build (8 Dec 2026, PR #1): the engine forked from Reckoning and reworded for the novella; the whole text embedded with Read the novella (bank lines open Look closer) and every quotation checked against it; Daisy's 80 quote explosions with her five lenses; eight themes, fifteen characters, five staves, context, exam room, Step by step, games (Blackout on passages of the novella, First letters, Order the story, Which character are you?), Topper’s list, advent candles; the penny-serial look with engraved art and four lightings. On the test link for Daisy's yes.
-1. Daisy's test notes on the first build.
-2. Stretch for Look closer: two readings, a word and a question for each of the 16 core lines first, then the rest.
+1. ✓ Daisy's notes on the first build (8 Dec 2026): good; brainstorm and improve, fill thin Stretch, lean the look towards Hereafter and Commonplace and the visual refs.
+1a. ✓ Overhaul (8 Dec 2026, PR #2): hand-coloured engravings and dusk covers; Playfair Display titles with a red initial; gilt italic wordmark, masthead street taken out; the 1843 title page; ruled boxes instead of coloured top bars. Look closer filled for all 80 lines (how, context, a model sentence, earlier and later, two readings, a word and a question); arcs for Bob and Mrs Cratchit; six more facts, two debates, four hinges, two class debates, three practice questions; Weigh the evidence, Interpretation clinic and rival readings (argue.js).
+2. ✓ Stretch for Look closer (in 1a).
 3. Check the past-question wording against AQA's papers; mark each checked.
 4. Live: when Daisy says yes, a live link of its own (Daisy decides), recorded in `site.json`, README and CLAUDE.md.
 5. Later, from the other sites: printable quotation tickets, a two-team class quiz in Present mode, Weigh the evidence and Interpretation clinic (the engine draws them once `WEIGH` and `CLINIC` content exists).

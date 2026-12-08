@@ -7,11 +7,13 @@ Tidings was forked from Reckoning on 7 Dec 2026 and rebuilt for *A Christmas Car
 ## Map of `src/`
 | Piece | What it holds |
 |---|---|
-| `markup/00-head.html`, `01-body.html` | Title and fonts (Abril Fatface, Old Standard TT, Libre Caslon Text, Libre Franklin, Atkinson Hyperlegible, IBM Plex Mono); the masthead (`.mast` > `.bar` with `.crest`, `#bell`, `.brand`, `.proscenium` which takes the street engraving, `.tabs`, `.menu`), `#tools`, `#crumbs`, `#subnav`, `#main`, the footer, the dialogs (`#dlg` Look closer, `#sdlg` Search, `#hdlg` How to use, `#edlg` a secret, `#dlg-sw` My work), `#eggcard`, toast, overlay, ruler, `#edna-peek` (Topper), `#sw-warn` |
+| `markup/00-head.html`, `01-body.html` | Title and fonts (Playfair Display, Old Standard TT, Libre Caslon Text, Libre Franklin, Atkinson Hyperlegible, IBM Plex Mono); the masthead (`.mast` > `.bar` with `.crest`, `#bell`, `.brand`, `.proscenium` which takes the street engraving, `.tabs`, `.menu`), `#tools`, `#crumbs`, `#subnav`, `#main`, the footer, the dialogs (`#dlg` Look closer, `#sdlg` Search, `#hdlg` How to use, `#edlg` a secret, `#dlg-sw` My work), `#eggcard`, toast, overlay, ruler, `#edna-peek` (Topper), `#sw-warn` |
 | `styles/00-engine.css` | Rules the engine needs (Show levels, Recall, Present, calm motion, folding, dialogs). Keep these in any redesign |
 | `styles/01-tokens.css` | Palette, type and the four lightings: Candlelight (default), Snowlight (`snow`), Fog (`fog`, and the system's dark setting), All the year (`allyear`, the reward). The page warms stave by stave (`--chill` from `html[data-act]`) |
 | `styles/66-plates.css`, `67-stamps.css` | The engravings' inks (`--lp-*` per lighting) and classes; plates, covers and page emblems |
-| `styles/20-stage.css` | The masthead: the green wrapper with gilt rules, the street's inks (`.sv-*`), the bar and tabs |
+| `styles/20-stage.css` | The masthead: the green wrapper with gilt rules, the bar and tabs (the street's inks `.sv-*` stay for `ART.stage`, which is not placed) |
+| `content/argue.js` | WEIGH, CLINIC, RIVALS: Weigh the evidence, Interpretation clinic and rival readings (8 Dec 2026) |
+| `styles/99z-book.css` | The book overhaul (8 Dec 2026), loaded last: ruled boxes with a fine inner rule instead of coloured top bars, the gilt italic wordmark, the 1843 title page |
 | other `styles/*.css` | Pages, quotations, characters, rooms, Trace and the working rooms (`75-case.css`), games hub and Blackout (`80-casefile.css`), motion, Through the year (`96-year.css`), wayfinding and ease |
 | `art/00-art.js` | Working icons: Look closer, Keep, the five lenses, the stairs |
 | `art/40-engravings.js` | Every picture: the symbol set `S` and all emblems, plates, stave covers, eras, cameos, the masthead street, the candle, seal, ribbon, card and Topper; and the CSS masks (`--sil-<id>`, `--art-thread` a chain, …). Contract in `docs/ART.md` |
