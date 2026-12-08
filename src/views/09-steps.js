@@ -113,7 +113,7 @@ function shuffleStable(a,seed){a=a.slice();for(let k=a.length-1;k>0;k--){const j
 const sbChangeLabel=p=>({yes:"Yes, they change.",no:"No, they do not change.",little:"A little."}[p.change]||"");
 function sbPeople(b){const st=sbStep("people"),cur=SBPE.find(p=>p.id===b);
   if(cur){const P=PERSON(cur.id),i=SBPE.indexOf(cur),prev=SBPE[i-1],next=SBPE[i+1];
-   return sbHead(st)+`<section class="sbsec sbperson" aria-labelledby="sb-p" data-who="${esc(cur.id)}"><p class="row"><button type="button" class="btn sm" data-go="steps.people">← All seven people</button></p>
+   return sbHead(st)+`<section class="sbsec sbperson" aria-labelledby="sb-p" data-who="${esc(cur.id)}"><p class="row"><button type="button" class="btn sm" data-go="steps.people">← All the characters</button></p>
     <article class="sbcard"><div class="sbpt">${personArt(cur.id,"big")}<div><h3 class="h3" id="sb-p">${esc(P?P.name:whoName(cur.id))}</h3>${P&&P.arc?`<p><span class="chip arc arc-${pcls(P.arc)}">${esc(arcLabel[P.arc]||P.arc)}</span></p>`:""}</div></div>
     <dl class="sbfour"><div><dt>Who</dt><dd>${cover(esc(cur.who))}</dd></div><div><dt>What they want</dt><dd>${cover(esc(cur.wants))}</dd></div><div><dt>How they end</dt><dd>${cover(esc(cur.end))}</dd></div><div><dt>Do they change?</dt><dd><b>${esc(sbChangeLabel(cur))}</b> ${esc(cur.how)}</dd></div></dl>
     ${P&&P.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(P,true)}</p>`:""}
@@ -121,7 +121,7 @@ function sbPeople(b){const st=sbStep("people"),cur=SBPE.find(p=>p.id===b);
     <div class="row sbmnav">${prev?goBtn("steps.people."+prev.id,"← "+(PERSON(prev.id)||{}).name,"sm"):""}${next?goBtn("steps.people."+next.id,((PERSON(next.id)||{}).name||"")+" →","sm pri"):""}${goBtn("person."+cur.id,"The full page for this person","sm")}</div></article></section>
     ${sbWords(st)}${sbFoot(st)}`}
   const k=V.sb.pi%SBPE.length,t=SBPE[k],others=SBPE.filter(x=>x!==t),opts=shuffleStable([t].concat(others.slice(k%3,k%3+2)).map(x=>(PERSON(x.id)||{}).name||x.id),k),nm=(PERSON(t.id)||{}).name||t.id;
-  return sbHead(st)+`<section class="sbsec" aria-labelledby="sb-who"><h3 class="ph3" id="sb-who">The seven people</h3><p class="note">Tap a person to see who they are, what they want and how they end.</p>
+  return sbHead(st)+`<section class="sbsec" aria-labelledby="sb-who"><h3 class="ph3" id="sb-who">The characters</h3><p class="note">Tap a character to see who they are, what they want and how they end.</p>
    <ul class="sbpeople">${SBPE.map(p=>{const P=PERSON(p.id);return `<li><button type="button" class="sbpc" data-go="steps.people.${p.id}" data-who="${esc(p.id)}">${personArt(p.id)}<b>${esc(P?P.name:p.id)}</b><span class="sbchg sbchg-${esc(p.change)}">${esc(sbChangeLabel(p))}</span></button></li>`}).join("")}</ul>
    ${sbMC("who"+k,`Who wants this? “${esc(t.wants)}”`,opts,opts.indexOf(nm),`${nm}. ${t.how}`)}
    <p class="row"><button type="button" class="btn sm" data-act="sbNextQ">Another question</button></p></section>

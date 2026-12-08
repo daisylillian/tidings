@@ -62,3 +62,7 @@
 @media (prefers-reduced-motion:reduce){:root.yr-xmas .bk-cover::after{display:none}}
 :root.yr-xmas .bk-card{z-index:1}
 @media print{:root.yr-xmas .bk-card::after,:root.yr-xmas .bk-cover::after{display:none}}
+/* room under the trim, so its lights never sit on the section buttons */
+.mast:has(.yr:not([hidden]))~:is(.subnav,.crumbs):not([hidden]){padding-top:40px}
+.mast:has(.yr:not([hidden]))~.crumbs:not([hidden])~.subnav{padding-top:12px}
+.mast:has(.yr:not([hidden]))~.subnav[hidden]~main{padding-top:22px}

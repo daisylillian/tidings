@@ -8,19 +8,6 @@
 
 
 /* Who knows what? */
-.kn-set{font-style:italic;color:var(--muted)}
-.kn-rows{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.kn-row{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;padding:12px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius)}
-.kn-row[data-who="birling"]{border-left-color:var(--w-birling)}.kn-row[data-who="sybil"]{border-left-color:var(--w-sybil)}.kn-row[data-who="sheila"]{border-left-color:var(--w-sheila)}
-.kn-row[data-who="gerald"]{border-left-color:var(--w-gerald)}.kn-row[data-who="eric"]{border-left-color:var(--w-eric)}.kn-row[data-who="inspector"]{border-left-color:var(--w-inspector)}
-.kn-row .mount{width:64px;height:auto}
-.kn-who{font-family:var(--f-head);font-weight:800;margin:0 0 4px}
-.kn-k{margin:4px 0;font-size:.95em}
-.kn-tag{display:inline-block;font-family:var(--f-type);font-size:.78em;padding:1px 6px;border-radius:2px;margin-right:4px}
-.kn-tag.yes{background:color-mix(in oklab,var(--w-eva),transparent 82%);color:var(--ink)}
-.kn-tag.no{background:color-mix(in oklab,var(--red),transparent 85%);color:var(--ink)}
-.kn-aud{margin:14px 0;padding:12px 14px;border:1px dashed var(--rule-2);border-radius:var(--radius);background:color-mix(in oklab,var(--card),var(--gilt) 6%)}
-.kn-ask{margin-top:16px}
 
 /* Echoes */
 .echo-pair{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:6px;margin:8px 0 14px}

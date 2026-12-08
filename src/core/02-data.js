@@ -103,7 +103,9 @@ const plist=(a,cls)=>{a=arr(a).filter(Boolean);return a.length?`<ul class="list$
 /* a beat, step or note may be a plain string or an object: text under t, text, beat, what or note, with a quotation reference under q or qid */
 function richBeat(b){if(typeof b==="string")return rich(b);if(!isObj(b))return "";
   const t=pick(b,"t","text","beat","what","note","d");const q=pick(b,"q","qid");const qq=q&&QUOTE(q);
-  return (b.label?`<span class="badge lab-note">${esc(b.label)}</span> `:"")+(t?rich(t):"")+(qq?` ${qchip(qq.id)}`:"")}
+  const rt=t?rich(t):"";
+  /* the line already stands in the text as a Look closer button: no second copy of it */
+  return (b.label?`<span class="badge lab-note">${esc(b.label)}</span> `:"")+rt+(qq&&!rt.includes(`data-q="${qq.id}"`)?` ${qchip(qq.id)}`:"")}
 /* a fold inside a panel: sum is escaped HTML, body is HTML; both are needed. o: {open, cls, d} */
 const fold=(sum,body,o)=>body?`<details class="fold${o&&o.cls?" "+o.cls:""}"${o&&o.open?" open":""}${o&&o.d?` data-d="${o.d}"`:""}><summary>${sum}</summary><div class="fold-body">${body}</div></details>`:"";
 const badge=t=>t?`<span class="badge lab-note">${esc(t)}</span>`:"";
@@ -144,12 +146,11 @@ const qMoreBtn=n=>`<button type="button" class="btn sm q-more" data-act="qMore">
 /* a page's title; the look may set a small spot picture beside it (ART.page, by route key, or by view on a view's own page) */
 const pageArt=()=>{const r=typeof ROUTE!=="undefined"&&ROUTE;if(!r)return "";const s=artOf("page",r.key)||(!r.a?artOf("page",r.v):"");return s?`<figure class="page-art" aria-hidden="true">${s}</figure>`:""};
 /* the ring of words that once went round the emblem at the head of a page (not drawn since 6 Dec 2026: the emblem stands alone, as on the other sites) */
-const STAMP_RING=`<svg class="stamp-ring" viewBox="0 0 120 120" focusable="false"><defs><path id="stamp-arc" d="M60 60m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs><circle cx="60" cy="60" r="57"/><circle cx="60" cy="60" r="41"/><text><textPath href="#stamp-arc" textLength="300">Brumley · case file · spring 1912 · Brumley · case file ·</textPath></text></svg>`;
 const head=(kick,title,lede)=>{const pa=pageArt();return `<header class="head${pa?" has-art":""}">${pa}${kick&&kick!=="A Christmas Carol"?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
 const panel=(id,title,body,o)=>body?`<section class="panel${o&&o.cls?" "+o.cls:""}"${o&&o.d?` data-d="${o.d}"`:""}><h3 class="ph3" id="pn-${id}">${esc(title)}${o&&o.d?` ${lvlChip(o.d)}`:""}</h3>${body}</section>`:"";
 const empty=(t,b)=>`<div class="empty"><b>${esc(t)}</b>${b?esc(b):""}</div>`;
 const goBtn=(go,label,cls)=>`<button type="button" class="btn${cls?" "+cls:""}" data-go="${go}">${esc(label)}</button>`;
-const personArt=(id,cls)=>{const p=PERSON(id),name=p?p.name:whoName(id);const P=typeof ART!=="undefined"&&ART.person||{};const s=(P[id]||P._||"").replace(/\{\{i\}\}/g,esc((name||"?")[0])).replace(/\{\{name\}\}/g,esc(name));const hold=id==='eva'&&/\bbig\b/.test(cls||"")&&typeof eggHas==="function"&&eggHas("hold");return `<span class="mount mount-${pcls(id)}${cls?" "+cls:""}" data-egg="mount.${pcls(id)}"${hold?` data-hold="1500" tabindex="0" role="button" aria-label="${esc(name)}: an empty frame"`:""}>${s}</span>`};
+const personArt=(id,cls)=>{const p=PERSON(id),name=p?p.name:whoName(id);const P=typeof ART!=="undefined"&&ART.person||{};const s=(P[id]||P._||"").replace(/\{\{i\}\}/g,esc((name||"?")[0])).replace(/\{\{name\}\}/g,esc(name));return `<span class="mount mount-${pcls(id)}${cls?" "+cls:""}" data-egg="mount.${pcls(id)}">${s}</span>`};
 const arcLabel={changes:"Changes",unchanged:"Does not change",between:"Somewhere between"};
 /* a generic renderer for text whose shape the content may vary (Teachers, How to use): strings, lists of strings, {h,items}, {key:[…]} */
 const HEADKEYS=["h","title","name","head","heading","label","q"];

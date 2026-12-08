@@ -71,22 +71,22 @@ ACT.gradeAns=b=>{const st=GS.grade,m=gradePool()[st.list[st.i]];if(st.ans!=null)
   const s=nb("play.grade")||{right:0,total:0,best:0,run:0};s.total++;if(ok){s.right++;s.run=(s.run||0)+1;s.best=Math.max(s.best||0,s.run)}else s.run=0;nbSet("play.grade",s);bump("grade");toastQ("grade");rerender()};
 ACT.gradeNext=()=>{GS.grade.i++;GS.grade.ans=null;rerender()};
 
-/* ---------- Which character are you? The Inspector is never a result ---------- */
+/* ---------- Which character are you? WAI.never (optional) names someone who is never a result, with WAI.joke ---------- */
 function quizScores(ans){const s={};ans.forEach((a,qi)=>{const o=WAI.questions[qi]&&WAI.questions[qi].a[a];if(o)Object.keys(o.w).forEach(k=>{s[k]=(s[k]||0)+o.w[k]})});return s}
 VIEW_GAMES.quiz=()=>{
   if(!WAI||!arr(WAI.questions).length)return `${gameHead("Which character are you?","")}${empty("No questions yet")}`;
   const st=gstate("quiz",()=>({i:0,ans:[]})),Q=WAI.questions;
   if(st.i>=Q.length){
     const sc=quizScores(st.ans),people=WAI.people,top=people.slice().sort((a,b)=>(sc[b]||0)-(sc[a]||0));
-    const insWins=(sc.ins||0)>=5,who=top[0],run=top[1],res=WAI.results[who];
+    const nev=WAI.never,insWins=!!(nev&&WAI.joke&&(sc[nev]||0)>=5),who=top[0],run=top[1],res=WAI.results[who];
     return `${gameHead("Which character are you?","")}<section class="panel flat gend quiz-result" data-who="${esc(who)}">
-    ${insWins?`<div class="quiz-joke"><p class="big">Not the Inspector.</p><p>${rich(WAI.joke)}</p></div><p>The nearest you can get is <b>${esc(whoName(who))}</b>.</p>`:`<p class="big">${esc(whoName(who))}</p>`}
+    ${insWins?`<div class="quiz-joke"><p class="big">Not ${esc(whoName(nev))}.</p><p>${rich(WAI.joke)}</p></div><p>The nearest you can get is <b>${esc(whoName(who))}</b>.</p>`:`<p class="big">${esc(whoName(who))}</p>`}
     ${personArt(who,"big")}<p>${rich(res.line)}</p>${res.qid?qcard(res.qid,{themes:false}):""}
-    <p class="note">Runner-up: <b>${esc(whoName(run))}</b>. This is for fun: it is not a test, and nobody in the play is only one thing.</p>
+    <p class="note">Runner-up: <b>${esc(whoName(run))}</b>. This is for fun: it is not a test, and nobody in the novella is only one thing.</p>
     <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="quiz">Try again</button>${goBtn("person."+who,"Read about "+whoName(who))}${goBtn("games","All games")}</div></section>${nowUse("quiz")}`}
   const q=Q[st.i];
   return `${gameHead("Which character are you?",st.i===0?WAI.intro||"":`Question ${st.i+1} of ${Q.length}.`)}<section class="panel flat"><p class="tf-s">${esc(q.q)}</p><div class="choices" role="group" aria-label="Answers">${q.a.map((o,i)=>`<button type="button" class="opt" data-act="quizAns" data-i="${i}">${esc(o.t)}</button>`).join("")}</div>${st.i>0?`<p class="row"><button type="button" class="btn sm" data-act="quizBack">← Back</button></p>`:""}</section>`};
-ACT.quizAns=b=>{const st=GS.quiz;st.ans[st.i]=+b.dataset.i;st.i++;if(st.i>=WAI.questions.length){bump("quiz");const sc=quizScores(st.ans);if((sc.ins||0)>=5)eggDo("quiz-ins")}rerender()};
+ACT.quizAns=b=>{const st=GS.quiz;st.ans[st.i]=+b.dataset.i;st.i++;if(st.i>=WAI.questions.length){bump("quiz");const sc=quizScores(st.ans);if(WAI.never&&(sc[WAI.never]||0)>=5)eggDo("quiz-ins")}rerender()};
 ACT.quizBack=()=>{const st=GS.quiz;if(st.i>0)st.i--;rerender()};
 
 /* ---------- Postcards: a line on the front, a note to the you who sits the exam on the back ---------- */

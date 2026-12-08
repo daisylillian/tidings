@@ -6,7 +6,7 @@
    td-sw-undo (the safety copy of the last import) and td-sw-return (read once, after a reload). */
 const SW_FORMAT=1,SW_APP="tidings",SW_MAXFILE=5e6,SW_MAXKEYS=5000,SW_MAXVAL=2e6;
 /* td-, td3- … td9-; never rk10- or higher, never td-ver or td-sw-… */
-const swAllowed=k=>typeof k==="string"&&/^rk[3-9]?-./.test(k)&&!/^td-(sw-|ver$)/.test(k);
+const swAllowed=k=>typeof k==="string"&&/^td[3-9]?-./.test(k)&&!/^td-(sw-|ver$)/.test(k);
 const SW_CATS=[["notes","Notes and drafts"],["kept","Kept lines and words"],["progress","Progress and review"],["secrets","Secrets"],["settings","Settings"],["other","Other saved items"]];
 /* each key: [category, how two different values are combined]. Kinds:
    saved (array of kept lines, one per id), words (word list, one per word), eggs (a set of strings),
@@ -90,7 +90,7 @@ function swDoc(){swFlush();const H=swCollect(),data={};Object.keys(H).sort().for
   note:"Your saved work from Tidings. To bring it back, open Tidings, choose ‘My work’, then ‘Choose a file’.",data}}
 function swExportText(){return JSON.stringify(swDoc(),null,1)}
 function swFileName(){const d=new Date(),p=n=>String(n).padStart(2,"0");return "tidings-my-work-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+".json"}
-const SWM={empty:"There’s nothing saved on this device yet. When you keep a line, write a note or mark an act as read, it is saved here, and then you can save it to a file.",
+const SWM={empty:"There’s nothing saved on this device yet. When you keep a line, write a note or mark a stave as read, it is saved here, and then you can save it to a file.",
  noFiles:"Saving files isn’t allowed here, so your work is shown as text below. Select all of it, copy it, and keep it somewhere safe.",
  blocked:"Nothing can be brought in, because this browser isn’t letting Tidings keep work."};
 function swSay(slot,text,bad){const p=$("#sw-m-"+slot);if(!p)return;p.textContent=text||"";p.classList.toggle("bad",!!bad)}

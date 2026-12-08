@@ -15,10 +15,7 @@
 .sil .whisky{fill:var(--whisky)}
 .sil .sepia{fill:var(--sepia)}
 .sil .ph-back{opacity:0}
-.sil .eva-cut{fill:none;stroke:var(--cut);stroke-width:1.1;stroke-dasharray:3 2.6}
-.sil .eva-q{stroke:var(--gilt)}
 .sil-empty ellipse{stroke:currentColor}
-:root[data-theme="hard"] .sil .acc,:root[data-theme="light"] .sil .acc{fill:var(--red)}
 .people{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 .person-card{padding:0;overflow:visible}
 .pc-main{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;background:none;border:0;padding:16px 14px 12px;width:100%;color:inherit;border-radius:var(--radius)}
@@ -76,7 +73,6 @@
 .act-card[data-go="act.end"]{--tk:var(--ticket-e);color:var(--ticket-e-ink)}
 .act-card[data-go="act.end"] span,.act-card[data-go="act.end"] .act-no{color:var(--ticket-e-ink)}
 .act-card span{color:color-mix(in oklab,var(--ink),transparent 18%)}
-:root[data-theme="hard"] .act-card,:root[data-theme="light"] .act-card{outline:1.5px solid var(--ink);outline-offset:-1.5px}
 /* an act page carries its ticket */
 #v-act .kick{display:inline-block;padding:4px 16px 4px 22px;background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-1);color:var(--ink);font-family:var(--f-poster);font-size:1.05rem;transform:rotate(calc(var(--tilt) * -2deg));box-shadow:var(--lift)}
 :root[data-act="2"] #v-act .kick{background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-2)}
@@ -102,40 +98,5 @@
 .album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-weight:400;font-size:.72rem;color:color-mix(in oklab,var(--album-ink),transparent 35%);display:block}
 .album .pc-main span{color:color-mix(in oklab,var(--album-ink),transparent 15%)}
 .album .pc-main .tag{color:var(--who-c,var(--port))}
-:root:is([data-theme="hard"],[data-theme="light"]) .album{box-shadow:var(--lift);border:2px solid var(--ink)}
-:root:is([data-theme="hard"],[data-theme="light"]) .album .pc-main .tag{color:var(--ink)}
 .person-card .mount .m-fr{stroke:var(--gilt)}
 /* THE LOOM: a thread from each person to the beam, and the red weft of the chain woven through them */
-figure.loom-art{margin:4px 0 18px;padding:0;background:none;border:0;box-shadow:none}
-.loom-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px var(--shadow))}
-.loom-svg .lm-cork{fill:var(--cork)}
-.loom-svg .lm-speck{fill:var(--cork-2)}
-.loom-svg .lm-frame{fill:none;stroke:var(--cv-sepia-2);stroke-width:12}
-.loom-svg .lm-card{fill:var(--photo);stroke:var(--rule);stroke-width:1}
-.loom-svg .lm-p{filter:drop-shadow(1px 3px 2px rgba(0,0,0,.28))}
-.loom-svg .lm-in{fill:var(--photo-in)}
-.loom-svg .lm-sil{fill:var(--cut,var(--ink))}.loom-svg .lm-sil .gold,.loom-svg .lm-sil .acc{fill:var(--gilt)}
-.loom-svg .lm-eva .lm-sil{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}
-.loom-svg .lm-q{font-family:var(--f-poster);font-size:22px;fill:var(--muted)}
-.loom-svg .lm-n{font-family:var(--f-type);font-size:15px;fill:var(--ink)}
-.loom-svg .lm-t{fill:none;stroke:var(--string);stroke-width:2.4;stroke-linecap:round}
-.loom-svg .lm-loose{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:2 4;opacity:.6}
-.loom-svg .lm-tag circle{fill:var(--string);stroke:var(--photo);stroke-width:1.5}
-.loom-svg .lm-tag text{font-family:var(--f-type);font-size:15px;font-weight:700;fill:var(--photo)}
-.loom-svg .lm-pin circle{fill:var(--string);stroke:color-mix(in oklab,var(--string),#000 30%);stroke-width:1}
-.loom-svg .lm-pin[data-who="inspector"] circle:first-child,.loom-svg .lm-pin[data-who="edna"] circle:first-child{fill:var(--gilt)}
-.loom-svg .lm-glass{fill:none;stroke:var(--cv-sepia-2);stroke-width:5}.loom-svg .lm-glass .lm-lens{fill:var(--photo);fill-opacity:.35;stroke:none}
-.loom-svg .lm-print{fill:none;stroke:var(--cork-2);stroke-width:1.6;opacity:.9}
-.loom-svg .lm-cord{fill:none;stroke:var(--ink);stroke-width:1}
-.loom-svg .lm-exbg{fill:var(--ticket-2);stroke:var(--rule-2)}
-.loom-svg .lm-ex text{font-family:var(--f-type);font-size:11px;fill:var(--ink)}
-.loom-svg :is(.lm-p,.lm-t,.lm-tag,.lm-pin){transition:opacity .4s}
-.loom-art[data-hl="birling"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="birling"]){opacity:.22}
-.loom-art[data-hl="sybil"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="sybil"]){opacity:.22}
-.loom-art[data-hl="sheila"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="sheila"]){opacity:.22}
-.loom-art[data-hl="gerald"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="gerald"]){opacity:.22}
-.loom-art[data-hl="eric"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="eric"]){opacity:.22}
-.loom-art[data-hl="inspector"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="inspector"]){opacity:.22}
-.loom-art[data-hl="eva"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="eva"]){opacity:.22}
-.loom-art[data-hl="edna"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="edna"]){opacity:.22}
-@media (max-width:640px){figure.loom-art{padding:4px;margin-left:-6px;margin-right:-6px}}

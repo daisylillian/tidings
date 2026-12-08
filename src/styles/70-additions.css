@@ -21,7 +21,6 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .foil-item{padding:4px 0;margin-bottom:8px}
 [data-hold]{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
 [data-holding]{filter:drop-shadow(0 0 14px var(--gilt))}
-[data-holding] .eva-cut{stroke:var(--red)}
 .prop[data-act],button.prop{border:0;cursor:pointer;color:inherit;font:inherit;font-family:var(--f-hand);font-style:italic;font-size:1.08rem}
 /* the timeline */
 .timeline{list-style:none;padding:0;position:relative;border-left:3px solid var(--red);margin-left:8px}

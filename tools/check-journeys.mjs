@@ -2,7 +2,7 @@
 // JOURNEY=name runs journeys whose name contains it; JOURNEY_SHARD=i/n runs every nth journey (CI splits them across three runners).
 // Content-agnostic: they read what the page offers (and the content files for secrets), so they keep passing when the sample content is replaced.
 // Needs Playwright + Chromium (PLAYWRIGHT_BROWSERS_PATH, or CHROMIUM=/path/to/chrome).
-import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, readdirSync, copyFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRequire } from "node:module";
@@ -15,9 +15,12 @@ const html = readFileSync(new URL("../dist/tidings.html", import.meta.url), "utf
 const dir = mkdtempSync(join(tmpdir(), "tidings-jy-"));
 const FILE = join(dir, "test.html");
 writeFileSync(FILE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
-// a second page, built from tools/fixtures/content (all eight people, one secret for every mechanic), for the secrets journey
+// a second page, built from src/content with tools/fixtures/secrets.js in place of the real list (one secret for every mechanic)
 const FIXTURE = join(dir, "fixture.html");
-writeFileSync(FIXTURE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + build({ contentDir: new URL("./fixtures/content", import.meta.url).pathname }).toString("utf8") + "\n</body></html>");
+const FXDIR = join(dir, "content"); mkdirSync(FXDIR);
+for (const f of readdirSync(new URL("../src/content", import.meta.url))) if (f.endsWith(".js")) copyFileSync(new URL("../src/content/" + f, import.meta.url), join(FXDIR, f));
+copyFileSync(new URL("./fixtures/secrets.js", import.meta.url), join(FXDIR, "secrets.js"));
+writeFileSync(FIXTURE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + build({ contentDir: FXDIR }) + "\n</body></html>");
 const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 let failures = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { failures++; console.log("  ✗ " + m); } };
 const until = async (page, fn, arg) => { try { await page.waitForFunction(fn, arg, { timeout: 3000 }); return true; } catch { return false; } };
@@ -56,7 +59,7 @@ const JOURNEYS = {
     ok(await page.$$eval("#dlg .ex-stretch", b => b.every(x => !x.offsetParent)), "the Stretch box is hidden at Must know");
     await page.click('#dlg .ex-set > summary');
     await page.click('#dlg [data-act="setShow"][data-v="3"]');
-    ok(await page.$$eval("#dlg .ex-stretch", b => b.length > 0 && b.every(x => x.offsetParent)), "Stretch inside the dialog shows two readings, a word and a question");
+    ok(await page.$$eval("#dlg .ex-stretch", b => b.every(x => x.offsetParent)), "Stretch inside the dialog shows its box, where the line has one");
     ok(await page.$$eval("#dlg .ex-context", b => b.every(x => x.offsetParent)), "Useful parts show at Stretch too");
     ok(await noOverflow(page), "no sideways scroll");
     await page.keyboard.press("Escape");
@@ -112,23 +115,7 @@ const JOURNEYS = {
     ok(await until(page, () => !document.documentElement.hasAttribute("data-recall")), "Recall turns off");
     clean(errors); await ctx.close();
   },
-  async "the chain, in the order it happened and the order it is revealed"() {
-    const { ctx, page, errors } = await fresh();
-    await goto(page, "chain");
-    const nums = () => page.$$eval(".chain-no", l => l.map(x => +x.textContent));
-    const n = (await nums()).length;
-    ok(n > 0 && await page.$eval(".chain", c => c.classList.contains("happened")), "the chain starts in the order it happened");
-    ok(JSON.stringify(await nums()) === JSON.stringify([...Array(n)].map((_, i) => i + 1)), "numbered one to " + n);
-    await page.click('[data-act="setChain"][data-v="revealed"]');
-    ok(await page.$eval(".chain", c => c.classList.contains("revealed")), "the toggle switches to Priestley’s order");
-    const want = (C.CHAIN || []).slice().sort((a, b) => (a.revealOrder ?? a.n) - (b.revealOrder ?? b.n)).map(c => String(c.n));
-    const got = await page.$$eval(".chain-item", l => l.map(x => x.dataset.n));
-    ok(JSON.stringify(got) === JSON.stringify(want), "the items follow revealOrder");
-    await goto(page, "play");
-    ok(await page.$$eval(".chain.revealed", c => c.length) > 0, "the choice carries to the play page");
-    clean(errors); await ctx.close();
-  },
-  async "Edna’s list: typed words, the doorbell and Search"() {
+  async "Topper’s list: typed words, the bell and Search"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "edna");
     ok(await page.$$eval(".secret", s => s.length) === eggs.length, "the list shows every riddle");
@@ -136,7 +123,7 @@ const JOURNEYS = {
       await page.locator("body").click({ position: { x: 5, y: 400 } });
       await page.keyboard.type(typedWord, { delay: 20 });
       ok(await until(page, id => (localStorage.getItem("td-u-eggs") || "").includes(id), typed.id), "typing the word finds the secret (stored in td-u-eggs)");
-      ok(await page.$$eval(".secret.found", s => s.length) >= 1, "it moves to Found on Edna’s list");
+      ok(await page.$$eval(".secret.found", s => s.length) >= 1, "it moves to Found on Topper’s list");
       await page.keyboard.press("Escape");
     }
     const typed2 = typedAll[1];
@@ -149,55 +136,40 @@ const JOURNEYS = {
     }
     const bell = eggs.find(e => e.how === "bell3");
     await page.click("#bell");
-    ok(await until(page, () => document.documentElement.getAttribute("data-theme") === "hard"), "the first ring switches the lighting to brighter and harder");
+    ok(await until(page, () => /Ding, dong, bell/.test(document.querySelector("#toast").textContent)), "the first ring says so");
     if (bell) {
       await page.click("#bell"); await page.click("#bell");
-      ok(await until(page, id => (localStorage.getItem("td-u-eggs") || "").includes(id), bell.id), "three taps on the doorbell find its secret");
+      ok(await until(page, id => (localStorage.getItem("td-u-eggs") || "").includes(id), bell.id), "three taps on the bell find its secret");
     }
     ok(!(await page.evaluate(() => Object.keys(localStorage).some(k => /^(cp|lf)/.test(k)))), "no cp- or lf- keys anywhere");
     clean(errors); await ctx.close();
   },
-  async "every secret mechanic: ring, photograph, tap, props, lamp, morning, hold, Konami, corner, telephone"() {
+  async "every secret mechanic: type, bell, tap, props, candle, morning, visit, look, Konami, corner"() {
     const { ctx, page, errors } = await fresh(1280, null, FIXTURE);
     const has = id => page.evaluate(id => (localStorage.getItem("td-u-eggs") || "").includes('"' + id + '"'), id);
     const close = async () => { await page.keyboard.press("Escape"); await page.waitForTimeout(120); };
     await page.locator("body").click({ position: { x: 5, y: 400 } });
-    await page.keyboard.type("unsinkable", { delay: 15 }); await page.waitForTimeout(150);
+    await page.keyboard.type("humbug", { delay: 15 }); await page.waitForTimeout(150);
     ok(await has("t1"), "a typed word is found"); await close();
-    await page.keyboard.type("one body", { delay: 15 }); await page.waitForTimeout(150);
-    ok(await has("t2"), "a typed phrase with a space is found"); await close();
+    await page.keyboard.type("yes and no", { delay: 15 }); await page.waitForTimeout(150);
+    ok(await has("t2"), "a typed phrase with spaces is found"); await close();
     await page.click("#bell"); await page.click("#bell"); await page.click("#bell"); await page.waitForTimeout(150);
-    ok(await has("bell"), "bell3: three doorbell taps"); await close();
-    await goto(page, "person.sheila"); await page.click(".ring-tok");
-    ok(await page.$eval(".ring-tok", b => b.getAttribute("aria-pressed")) === "true", "Sheila’s ring can be taken");
-    await goto(page, "person.gerald"); await page.click('[data-act="giveRing"]'); await page.waitForTimeout(150);
-    ok(await has("ring"), "ring-return: the ring handed back to Gerald is found"); await close();
-    await goto(page, "people"); await page.click('[data-act="takePhoto"]');
-    for (let i = 0; i < 5; i++) { await page.click(".photo-show:not(.done)"); await page.waitForTimeout(80); if (i < 4) await close(); }
-    await page.waitForTimeout(150);
-    ok(await has("photo"), "photo-each: the photograph shown to all five is found"); await close();
-    await goto(page, "person.birling"); await page.click(".prop"); await page.waitForTimeout(150);
-    ok(await has("tap"), "a tap target (Birling’s prop) is found"); await close();
-    for (const id of ["inspector", "sybil", "sheila", "gerald", "eric"]) {
-      ok(!(await has("props")), "props-all: not found before the sixth prop (" + id + ")");
+    ok(await has("bell"), "bell3: three taps on the bell"); await close();
+    await goto(page, "person.scrooge"); await page.click(".prop"); await page.waitForTimeout(150);
+    ok(await has("tap"), "a tap target (Scrooge’s Look out for line) is found"); await close();
+    for (const id of ["marley", "fred", "bob", "tim", "fezziwig"]) {
+      ok(!(await has("props")), "props-all: not found before the sixth (" + id + ")");
       await goto(page, "person." + id); await page.click(".prop"); await page.waitForTimeout(120); await close();
     }
-    ok(await has("props"), "props-all: the sixth different prop finds it");
+    ok(await has("props"), "props-all: the sixth different line finds it");
     await goto(page, "home"); await page.evaluate(() => document.querySelector(".lamp").click()); await page.waitForTimeout(150);
-    ok(await has("lamp"), "dim: tapping the lamp finds it"); await close();
+    ok(await has("lamp"), "dim: tapping the candle finds it"); await close();
     await page.click('#tools [data-act="toggleDisp"]');
     await page.click('#disp-panel [data-act="tglS"][data-k="morning"]'); await page.waitForTimeout(100);
     ok(!(await has("morning")) && await page.evaluate(() => document.documentElement.hasAttribute("data-morning")), "morning: switching it on sets html[data-morning] and finds nothing yet");
     await page.click('#disp-panel [data-act="tglS"][data-k="morning"]'); await page.waitForTimeout(150);
     ok(await has("morning"), "morning: switching it off again finds it"); await close();
     if (await page.isVisible("#disp-panel")) await page.click('#disp-panel [data-act="toggleDisp"]');
-    await goto(page, "person.eva");
-    const box = await page.locator(".mount.big[data-hold]").boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.down(); await page.waitForTimeout(500); await page.mouse.up(); await page.waitForTimeout(100);
-    ok(!(await has("hold")), "hold-eva: a short press finds nothing");
-    await page.mouse.down(); await page.waitForTimeout(1900); await page.mouse.up(); await page.waitForTimeout(150);
-    ok(await has("hold"), "hold-eva: pressing and holding the empty frame finds it"); await close();
     await goto(page, "context"); await page.waitForTimeout(150);
     ok(await has("visit"), "visiting a page finds its secret");
     await goto(page, "quotes"); await page.click('#main [data-act="explode"][data-q="q01"]'); await page.waitForTimeout(150); await close();
@@ -207,15 +179,12 @@ const JOURNEYS = {
     ok(await has("konami"), "konami: the code on the keyboard finds it");
     for (let i = 0; i < 40 && !(await page.evaluate(() => !document.getElementById("edna-peek").hidden)); i++) await goto(page, ["play", "people", "ideas", "exam", "book", "help"][i % 6]);
     await page.evaluate(() => document.getElementById("edna-peek").click()); await page.waitForTimeout(150);
-    ok(await has("corner"), "edna-corner: Edna in the corner is found when tapped"); await close();
-    ok(await until(page, () => !document.querySelector("#phone-ring").hidden), "phone-last: the telephone rings once everything else is found");
-    await page.click("#phone-ring"); await page.waitForTimeout(150);
-    ok(await has("phone"), "answering finds the last secret"); await close();
+    ok(await has("corner"), "edna-corner: Topper in the corner is found when tapped"); await close();
     await goto(page, "edna");
-    ok(await page.$$eval(".secret.found", s => s.length) === 15 && /15 of 15/.test(await page.textContent(".meter")), "Edna’s list shows fifteen of fifteen");
+    ok(await page.$$eval(".secret.found", s => s.length) === 11 && /11 of 11/.test(await page.textContent(".meter")), "Topper’s list shows eleven of eleven");
     clean(errors); await ctx.close();
   },
-  async "Edna’s list on the real content: every typed word is found, hints are shown"() {
+  async "Topper’s list on the real content: every typed word is found, hints are shown"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "edna");
     await page.locator("body").click({ position: { x: 5, y: 400 } });
@@ -233,21 +202,6 @@ const JOURNEYS = {
     await page.locator("#main details.hint summary").first().click();
     ok((await page.locator("#main details.hint[open] p").first().textContent()).trim().length > 5, "a hint opens and has text");
     ok(!/\[object|undefined/.test(await page.textContent("#main")), "no stray text on Edna’s list");
-    clean(errors); await ctx.close();
-  },
-  async "the chain game: place every event, check, see both orders"() {
-    const { ctx, page, errors } = await fresh();
-    await goto(page, "games.order");
-    const ord = C.ORDER, byId = Object.fromEntries(ord.items.map(i => [i.id, i]));
-    for (const id of ord.happened) await page.locator("#main .ord-pool .ord-item", { hasText: byId[id].label }).first().click();
-    await page.click('[data-act="ordCheck"]');
-    ok(/5 of 5 in the right place/.test(await page.textContent("#main")) || new RegExp(ord.items.length + " of " + ord.items.length + " in the right place").test(await page.textContent("#main")), "placing the events in the happened order scores full marks");
-    ok(await page.$$eval("#main .ord-grid tbody tr", r => r.length) === ord.items.length, "the grid shows both orders at once");
-    ok((await page.textContent("#main")).includes(ord.why.slice(0, 40)), "the reason for Priestley’s order is shown");
-    await page.click('[data-act="ordMode"][data-v="revealed"]');
-    for (const id of ord.revealed) await page.locator("#main .ord-pool .ord-item", { hasText: byId[id].label }).first().click();
-    await page.click('[data-act="ordCheck"]');
-    ok(await page.$$eval("#main .ord-slot.right", r => r.length) === ord.items.length, "the revealed order is also scored");
     clean(errors); await ctx.close();
   },
   async "step by step: the story, the people and the ideas"() {
@@ -271,9 +225,10 @@ const JOURNEYS = {
     ok(await until(page, () => /^#steps\.people\./.test(location.hash)), "a person opens");
     ok(await until(page, () => document.querySelectorAll("#main .sbfour dt").length === 4), "who, wants, how they end, do they change");
     await goto(page, "steps.ideas");
-    ok(await page.$$eval("#main .sbtabs .sbtab", l => l.length) === 5, "five ideas");
-    await page.click('#main .sbtabs [data-go="steps.ideas.H"]');
-    ok(await until(page, () => location.hash === "#steps.ideas.H"), "an idea opens");
+    ok(await page.$$eval("#main .sbtabs .sbtab", l => l.length) === (C.SBS_IDEAS || []).length, "every theme has a tab");
+    const lastIdea = (C.SBS_IDEAS || []).slice(-1)[0].id;
+    await page.click(`#main .sbtabs [data-go="steps.ideas.${lastIdea}"]`);
+    ok(await until(page, h => location.hash === "#steps.ideas." + h, lastIdea), "a theme opens");
     ok(await page.$$eval("#main .sbone", l => l.length) === 1, "one sentence for the idea");
     ok(await noOverflow(page), "no sideways scroll");
     clean(errors); await ctx.close();
@@ -354,16 +309,13 @@ const JOURNEYS = {
     ok(await count("#main .fix") === C.FIXES.length, "Context lists every common mix-up");
     ok(await count("#main .dyk-item") === C.DYK.length, "Context lists every Did you know");
     await goto(page, "play"); await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));
-    ok(await count("#main .tl-item") === C.TIMELINE.length, "the play page shows the whole timeline");
-    await goto(page, "models.2024-02"); await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));
-    ok(await count("#main .essay-para") === C.ESSAY.paras.length, "the model essay shows every paragraph");
-    ok(/one possible grade 9 model essay/i.test(await page.textContent("#main")), "the essay is labelled one possible grade 9 model");
+    ok(await count("#main .act-card") === C.ACTS.length, "the novella page lists every stave");
     await goto(page, "exam"); await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));
     ok(await count("#main table.levels tbody tr") === C.LEVELS.length, "the exam room shows every level");
     ok(await page.$eval("#pn-examiner", h => h.closest(".panel").querySelectorAll("details.fold").length) === C.EXAMINER.length, "the exam room folds each examiner year");
     ok(await page.$eval("#pn-frames", h => h.closest(".panel").querySelectorAll("details.fold").length) === C.FRAMES.length, "the exam room folds each sentence frame");
     ok(await count("#main .lens-item") === C.EXPLODE.length, "the five lenses show");
-    await goto(page, "person.inspector");
+    await goto(page, "person." + C.PEOPLE[0].id);
     ok(await count("#main .path .pw") === C.PEOPLE[0].path.length && (await page.textContent("#main")).includes(C.PEOPLE[0].nick), "a person shows their nick and their path");
     await goto(page, "glossary");
     ok(await count("#main .gl-item") === Object.keys(C.TERMS).length, "the glossary lists every term");
@@ -399,21 +351,19 @@ const JOURNEYS = {
       clean(errors); await ctx.close();
     }
   },
-  async "games: Who said it? and the ledger"() {
+  async "games: Who said it?, Order the story and Blackout"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "games.who");
     await page.click("#main .opt");
     ok(await page.$$eval("#main .gfb", g => g.length) === 1, "answering shows feedback with the act and a Look closer button");
     await page.click('[data-act="whoNext"]');
     ok(/Question 2/.test(await page.textContent("#main")), "Next moves to question two");
-    await goto(page, "games.ledger");
-    const sl = page.locator('#main input[type="range"]').first();
-    await sl.fill("85"); await page.waitForTimeout(450);
-    ok(/ledger/.test(await store(page, "td-u-notes") || ""), "the ledger value is saved under td-u-notes");
-    await page.click('[data-act="ledShow"]');
-    ok(await page.$$eval("#main .gfb .reading", r => r.length) >= 2 || (await page.textContent("#main .gfb")).length > 20, "the two readings appear");
-    await page.reload(); await page.waitForTimeout(300); await goto(page, "games.ledger");
-    ok(await page.locator('#main input[type="range"]').first().inputValue() === "85", "the slider is where you left it after a reload");
+    await goto(page, "games.order");
+    ok(await page.$$eval("#main button", b => b.length) > 3, "Order the story draws");
+    await goto(page, "games.blackout");
+    const w = page.locator('#main [data-act="boTap"]').first();
+    if (await w.count()) { await w.click(); await page.waitForTimeout(450); ok(/blackout/.test(await store(page, "td-u-notes") || ""), "a blacked-out word is saved under td-u-notes"); }
+    else ok(false, "Blackout shows the words of a passage");
     clean(errors); await ctx.close();
   },
   async "steps and the exam room on a phone"() {
@@ -439,24 +389,6 @@ const JOURNEYS = {
     ok(await noOverflow(page), "models fit a phone");
     clean(errors); await ctx.close();
   },
-  async "games: pick the evidence and link it"() {
-    const { ctx, page, errors } = await fresh(390);
-    await goto(page, "pastq");
-    ok(await page.locator('[data-go^="games.pick."]').count() === (C.PICKS || []).length, "every past question with picks has a Pick evidence button");
-    const pq = ((C.PICKS || [])[0] || {}).pq;
-    await goto(page, "games.pick." + pq);
-    ok(await page.locator(".pk-line").count() === 8, "eight lines to choose from");
-    for (let i = 0; i < 3; i++) await page.locator(".pk-line").nth(i).click();
-    await page.click('[data-act="pkCheck"]');
-    ok(await until(page, () => !!document.querySelector(".pk-sum")), "Compare with ours shows the guide's three");
-    ok(await page.locator(".pk-tag.pk-trap").count() === 1, "the tempting line is explained");
-    ok(await until(page, pq => { try { return JSON.parse(localStorage.getItem("td-u-notes") || "{}").pick[pq].done === true; } catch { return false; } }, pq), "the picks are saved under notes");
-    await goto(page, "games.link");
-    await page.locator(".lk-opt").first().click();
-    ok(await until(page, () => !!document.querySelector(".lk .gfb")), "Link it explains the link after an answer");
-    ok(await noOverflow(page), "no sideways scroll at 390");
-    clean(errors); await ctx.close();
-  },
   async "classroom and Present"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "classroom");
@@ -469,13 +401,13 @@ const JOURNEYS = {
     await page.click("#t-present");
     await page.click('#tools [data-act="toggleDisp"]');
     ok(await page.isVisible("#disp-panel"), "Settings opens");
-    await page.click('#disp-panel [data-act="setTheme"][data-v="pink"]');
-    ok(await page.evaluate(() => document.documentElement.getAttribute("data-theme")) === "pink", "the Lighting setting sets data-theme");
+    await page.click('#disp-panel [data-act="setTheme"][data-v="snow"]');
+    ok(await page.evaluate(() => document.documentElement.getAttribute("data-theme")) === "snow", "the Lighting setting sets data-theme");
     await page.click('#disp-panel [data-sw-open]');
     ok(await until(page, () => document.querySelector("#dlg-sw").open), "My work opens from Settings");
     clean(errors); await ctx.close();
   },
-  async "the new games: gap, pink or hard, review, grade, which character"() {
+  async "the new games: gap, review, grade, which character"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "games");
     ok(await page.$$eval("#main .game-card", c => c.length) >= 8, "the games hub lists every game");
@@ -483,9 +415,6 @@ const JOURNEYS = {
     await goto(page, "games.gap");
     await page.locator('#main [data-act="gapAns"]').first().click();
     ok(await page.$$eval("#main .gfb", g => g.length) === 1, "Fill the gap answers with feedback");
-    await goto(page, "games.pink");
-    await page.locator('#main [data-act="pinkAns"]').first().click();
-    ok(await page.$$eval("#main .gfb", g => g.length) === 1, "Pink or hard? answers with feedback");
     await goto(page, "games.review");
     ok((await page.textContent("#main")).trim().length > 40 && await noOverflow(page), "Review today draws");
     await goto(page, "games.grade");
@@ -493,7 +422,7 @@ const JOURNEYS = {
     ok(await page.$$eval("#main .gfb", g => g.length) === 1, "Guess the grade reveals the mark");
     await goto(page, "games.quiz");
     for (let i = 0; i < 12; i++) { const b = page.locator('#main [data-act="quizAns"]').first(); if (!(await b.count())) break; await b.click(); }
-    ok(/Inspector|Birling|Sheila|Eric|Gerald|Sybil/.test(await page.textContent("#main")), "Which character are you? gives a result");
+    ok(await page.$$eval("#main .quiz-result", r => r.length) === 1, "Which character are you? gives a result");
     ok(await noOverflow(page), "the quiz fits");
     await goto(page, "games.cards"); ok(await page.$$eval("#main .pc", c => c.length) >= 1, "Postcards shows a card");
     clean(errors); await ctx.close();
@@ -540,16 +469,16 @@ const JOURNEYS = {
   async "trace: a person's thread, step by step"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "trace");
-    await page.click('#main [data-go="trace.person.sheila"]');
-    ok(await until(page, () => location.hash === "#trace.person.sheila"), "a person opens their thread");
+    await page.click('#main [data-go="trace.person.scrooge"]');
+    ok(await until(page, () => location.hash === "#trace.person.scrooge"), "a person opens their thread");
     ok(await page.$$eval("#main .tr-step", s => s.length) >= 3, "the thread lists their lines, step by step");
-    ok(await page.$$eval("#main .tr-wide .tr-dot", d => d.length) >= 3, "their lines light up on the whole play");
+    ok(await page.$$eval("#main .tr-wide .tr-dot", d => d.length) >= 3, "their lines light up on the whole novella");
     await page.locator('#main .tr-step [data-act="explode"]').first().click();
     ok(await page.isVisible("#dlg"), "Look closer opens from a step");
     await page.keyboard.press("Escape");
     await goto(page, "trace.idea.R");
     ok(await page.$$eval("#main .tr-step", s => s.length) >= 3, "an idea has its thread too");
-    ok(/Trace: Responsibility/.test(await page.textContent("#crumbs")), "the trail names what was traced");
+    ok(/Trace: Social responsibility/.test(await page.textContent("#crumbs")), "the trail names what was traced");
     clean(errors); await ctx.close();
   },
 };

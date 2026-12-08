@@ -1,25 +1,38 @@
-/* STAMPS (src/art/45-stamps.js): the house art. One ink, the red thread, gaslight gold only for light, and a
-   hand-printed edge. Inks come from the lighting's --lp-* tokens, so one drawing serves every lighting. Under the
-   black-out the plates stay paper seen by lamplight. */
+/* ENGRAVINGS (src/art/40-engravings.js): the house art. One ink with cross-hatching, carol red and gilt, on cream
+   stock. Inks come from the lighting's --lp-* tokens, so one drawing serves every lighting. A night plate (.st-night:
+   the stave covers, the title-page door, the masthead) swaps ink and paper, as a white-line engraving. */
 svg.st{display:block;width:100%;height:auto;overflow:visible}
 svg.st path{fill-rule:evenodd}
-.st .qk{fill:var(--st-ink,var(--lp-ink))}.st .qr{fill:var(--lp-red)}.st .qg{fill:var(--lp-gold)}.st .qp{fill:var(--lp-paper)}
-.st .qgl{fill:var(--lp-gold);opacity:.26}
+.st .qk{fill:var(--st-ink,var(--lp-ink))}.st .qr{fill:var(--lp-red)}.st .qg{fill:var(--lp-gold)}.st .qp{fill:var(--st-paper,var(--lp-paper))}
+.st .qh{fill:url(#td-h)}.st .qhk{fill:url(#td-hn)}
+.st .qgl{fill:var(--lp-gold);opacity:.22}
 .st .qs{fill:none;stroke:var(--st-ink,var(--lp-ink));stroke-linecap:round;stroke-linejoin:round}
 .st .qsr{fill:none;stroke:var(--lp-red);stroke-linecap:round;stroke-linejoin:round}
-.st .qsp{fill:none;stroke:var(--lp-paper);stroke-linecap:round;stroke-linejoin:round}
-.st .qt{fill:none;stroke:var(--lp-red);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
-.st .st-rule{opacity:.75}
-.st .st-ghost{opacity:.7}
+.st .qsp{fill:none;stroke:var(--st-paper,var(--lp-paper));stroke-linecap:round;stroke-linejoin:round}
+.st .qn{fill:var(--lp-night)}
+.st .qsn{fill:var(--lp-snow)}
+.td-h0,.td-hn0{fill:none}.td-h1{stroke:var(--lp-paper)}.td-hn1{stroke:var(--lp-ink)}
+.st .st-rule{opacity:.8}
+/* a night plate: the ink prints white, the paper is the night */
+svg.st-night{--st-ink:var(--lp-snow);--st-paper:var(--lp-night)}
+svg.st-night .qh{fill:url(#td-hn)}svg.st-night .qhk{fill:url(#td-h)}
+svg.st-night .st-rule{stroke:var(--lp-gold)}
+svg.st-night .qgl{opacity:.3}
 /* emblems sit on the page itself: their paper is the page's card, their ink the page's ink */
-svg.st-emb{--lp-paper:var(--card,#fbf6ee);--st-ink:var(--ink)}
+svg.st-emb{--st-paper:var(--card,#fffaf0);--st-ink:var(--ink)}
 svg.st-plate{overflow:hidden;border-radius:1px}
-:root:is([data-theme="black"],[data-theme="dark"]) svg.st-plate{--lp-paper:#e9dcc4;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#d9a443}
-@media (prefers-color-scheme:dark){:root:not([data-theme]) svg.st-plate{--lp-paper:#e9dcc4;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#d9a443}}
+/* in Fog the plates stay paper seen by candlelight, not dark on dark */
+:root:is([data-theme="fog"],[data-theme="dark"]) svg.st-plate:not(.st-night){--lp-paper:#e9dfc8;--lp-ink:#1b2620;--lp-red:#a3242c;--lp-gold:#c99a3c}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) svg.st-plate:not(.st-night){--lp-paper:#e9dfc8;--lp-ink:#1b2620;--lp-red:#a3242c;--lp-gold:#c99a3c}}
+/* the characters' oval mounts */
+.sil.st .cut{--st-ink:var(--cut);--st-paper:var(--mount)}
 
-/* the thread draws itself once; the light breathes; both stop under calm motion and reduced motion */
-.st .an-th{animation:td-draw 2.4s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(.3s + var(--i,0) * .5s)}
+/* the light breathes; the snow falls; both stop under calm motion and reduced motion */
 .st .an-gl{animation:st-breathe 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
-@keyframes st-breathe{0%,100%{opacity:.22}50%{opacity:.32}}
-html[data-calm] .st :is(.an-th,.an-gl){animation:none!important}
-@media (prefers-reduced-motion:reduce){.st :is(.an-th,.an-gl){animation:none!important}}
+@keyframes st-breathe{0%,100%{opacity:.2}50%{opacity:.3}}
+.st .snow-b{animation:td-snow 14s linear infinite}
+.stage-svg .snow-b{animation-duration:9s}
+@keyframes td-snow{from{transform:translateY(0)}to{transform:translateY(100%)}}
+.st .snow-b{transform-box:view-box}
+html[data-calm] .st :is(.an-gl,.snow-b){animation:none!important}
+@media (prefers-reduced-motion:reduce){.st :is(.an-gl,.snow-b){animation:none!important}}

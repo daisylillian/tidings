@@ -32,7 +32,7 @@ async function fresh(opts = {}) {
 }
 const done = async ({ ctx, errors }, label) => { ok(!errors.length, "no console errors in " + label + (errors.length ? ": " + errors.join("; ") : "")); ALL_ERRORS.push(...errors); await ctx.close(); };
 const seed = async (page, S) => { await page.evaluate(S => { for (const [k, v] of Object.entries(S)) localStorage.setItem(k, v); }, S); await page.reload(); await page.waitForTimeout(400); };
-const snap = page => page.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^rk[3-9]?-/.test(k) && !/^td-(sw-|ver$)/.test(k)) o[k] = localStorage.getItem(k); } return o; });
+const snap = page => page.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^td[3-9]?-/.test(k) && !/^td-(sw-|ver$)/.test(k)) o[k] = localStorage.getItem(k); } return o; });
 const get = async (page, k) => J_(await page.evaluate(k => localStorage.getItem(k), k));
 const J_ = s => s == null ? undefined : JSON.parse(s);
 const openSW = async page => { await page.evaluate(() => { location.hash = "#book"; }); await page.waitForSelector(".bp-sw [data-sw-open]"); await page.click(".bp-sw [data-sw-open]"); await page.waitForSelector("#dlg-sw[open]"); };
@@ -65,7 +65,7 @@ console.log("1. Export: shape, allowed keys, reserved keys");
   ok(/^tidings-my-work-\d{4}-\d\d-\d\d\.json$/.test(dl.suggestedFilename()), "file name " + dl.suggestedFilename());
   const d = JSON.parse(readFileSync(await dl.path(), "utf8")), ks = Object.keys(d.data);
   ok(d.app === "tidings" && d.kind === "my-work" && d.format === 1 && d.ver === 1 && d.count === ks.length && typeof d.exportedAt === "string" && d.from === "file" && /Tidings/.test(d.note) && !/Commonplace|Hereafter|Macbeth/i.test(readFileSync(await dl.path(), "utf8")), "document shape and naming");
-  ok(ks.every(k => /^rk[3-9]?-./.test(k) && typeof d.data[k] === "string") && ks.join() === [...ks].sort().join(), "only allowed keys, string values, sorted");
+  ok(ks.every(k => /^td[3-9]?-./.test(k) && typeof d.data[k] === "string") && ks.join() === [...ks].sort().join(), "only allowed keys, string values, sorted");
   ok(["td-set", "td-u-saved", "td-u-words", "td-u-eggs", "td-u-notes", "td4-extra"].every(k => ks.includes(k)), "work and settings present");
   ok(!ks.some(k => /^rk10-|^td2-|^td-sw-|^lf-/.test(k)) && !ks.includes("td-ver"), "td-ver, td-sw-…, rk10-, td2- and other apps' keys never exported");
   ok(await t.page.evaluate(() => { const a = window.__sw.swAllowed; return a("td-u-saved") && a("td-set") && a("td3-a") && a("td9-z") && !a("rk10-a") && !a("td1-a") && !a("td2-a") && !a("td-ver") && !a("td-sw-undo") && !a("td-sw-x") && !a("td-") && !a("lf-a") && !a(5); }), "swAllowed accepts td-, td3-…td9- and refuses the rest");
