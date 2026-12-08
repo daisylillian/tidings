@@ -1,0 +1,57 @@
+# Handoff: how Tidings works
+
+The page is one HTML fragment, `dist/tidings.html`, joined from `src/` in the order of `src/manifest.txt` by `tools/build.mjs` (a path ending `/*.css` or `/*.js` inserts every such file in the folder, sorted by name). The script is one IIFE split across pieces: `src/core/00-open.js` opens it, `src/init.js` closes it with `boot();`.
+
+Tidings was forked from Reckoning on 7 Dec 2026 and rebuilt for *A Christmas Carol* on 8 Dec 2026 (first build, PR #1). The engine keeps Reckoning's structure, so Reckoning's docs are a guide to anything not written down here; the differences are below.
+
+## Map of `src/`
+| Piece | What it holds |
+|---|---|
+| `markup/00-head.html`, `01-body.html` | Title and fonts (Abril Fatface, Old Standard TT, Libre Caslon Text, Libre Franklin, Atkinson Hyperlegible, IBM Plex Mono); the masthead (`.mast` > `.bar` with `.crest`, `#bell`, `.brand`, `.proscenium` which takes the street engraving, `.tabs`, `.menu`), `#tools`, `#crumbs`, `#subnav`, `#main`, the footer, the dialogs (`#dlg` Look closer, `#sdlg` Search, `#hdlg` How to use, `#edlg` a secret, `#dlg-sw` My work), `#eggcard`, toast, overlay, ruler, `#edna-peek` (Topper), `#sw-warn` |
+| `styles/00-engine.css` | Rules the engine needs (Show levels, Recall, Present, calm motion, folding, dialogs). Keep these in any redesign |
+| `styles/01-tokens.css` | Palette, type and the four lightings: Candlelight (default), Snowlight (`snow`), Fog (`fog`, and the system's dark setting), All the year (`allyear`, the reward). The page warms stave by stave (`--chill` from `html[data-act]`) |
+| `styles/66-plates.css`, `67-stamps.css` | The engravings' inks (`--lp-*` per lighting) and classes; plates, covers and page emblems |
+| `styles/20-stage.css` | The masthead: the green wrapper with gilt rules, the street's inks (`.sv-*`), the bar and tabs |
+| other `styles/*.css` | Pages, quotations, characters, rooms, Trace and the working rooms (`75-case.css`), games hub and Blackout (`80-casefile.css`), motion, Through the year (`96-year.css`), wayfinding and ease |
+| `art/00-art.js` | Working icons: Look closer, Keep, the five lenses, the stairs |
+| `art/40-engravings.js` | Every picture: the symbol set `S` and all emblems, plates, stave covers, eras, cameos, the masthead street, the candle, seal, ribbon, card and Topper; and the CSS masks (`--sil-<id>`, `--art-thread` a chain, …). Contract in `docs/ART.md` |
+| `content/*.js` | The novella's content (shape: `docs/CONTENT-SCHEMA.md`). `text.js` is the whole text |
+| `core/01-app-core.js` | Helpers, storage (`S`, `U`, `save()`, `nb`/`nbSet`), Recall, settings and lightings (`THEME_BASE`), `TABS`, routing (`VIEWS`, `SECTION`, `SUB`, `TABOF`, `PAGE_TITLES`), events |
+| `core/02-data.js` | Guarded aliases for content (`QB`, `PPL`, `ACTL`, `TXT` …), lookups, `inText()` (is a pupil's quotation in the novella?), `rich()`, `qcard()`, `richBeat()` (no second copy of a line already in the text), panels |
+| `core/03-explode.js`, `04-search.js` | Look closer; Search (indexes the whole novella too, with a snippet round the match) |
+| `views/05-play.js` | `play` (the novella: staves, Read the novella, ways in, the whole-novella thread, How Dickens tells it, Echoes), `act.<n>` (a stave, with its cover), `read.<n>` (the whole stave; bank lines marked, each opens Look closer) |
+| `views/06` to `14` | Characters and themes, context and quotations, exam room, Step by step, notebook and classroom, title page and How to use, Trace and arcs, Write, organiser |
+| `features/hub.js` | The grouped games hub (Remember it, Make something), the plan check, Blackout (`games.blackout`, passages in `BLACKOUT`, choices in `U.notes.blackout.<id>` as word indices) |
+| `features/games.js`, `newgames.js`, `recall.js` | Who said it?, Order the story, True or false, Review today; Fill the gap, Guess the grade, Which character are you?, Postcards; First letters |
+| `features/secrets.js` | Topper’s list (`edna`), every secret mechanic, the bell, sound |
+| `features/year.js` | Through the year: the trim under the masthead on set days (advent candles 1 to 24 Dec, then Christmas, New Year, Halloween, Valentine's) |
+| `features/savedwork.js` | My work: export, import with merge and preview, undo, storage warning |
+
+## Routes
+Tabs: `play`, `people`, `ideas`, `context`, `quotes`, `trace`, `glossary` · `write`, `games`, `soon` · `exam`, `organiser` · `book`, `classroom`. Menu extras: `steps`, `edna`, `help`. The Menu is Hereafter's: Title page, then folding group headings that open card grids, the current group open.
+
+| Route | View |
+|---|---|
+| `home` | Title page: the In this number card (begin, test soon, Step by step; year and Show), the title leaf with the door cover, the ways in, line of the day, the characters in order of appearance |
+| `play`, `act.<1-5>`, `read.<1-5>` | The novella, a stave, the whole stave to read |
+| `people`, `person.<id>`, `arcs` | Characters (cameos), a character, arcs and the map (kinds: family, work, love, care) |
+| `ideas`, `idea.<R P G K I T C F>` | The eight themes |
+| `context`, `quotes`, `glossary` | Context by era (1843, Dickens, Christmas, Form, After 1843), the bank with filters, the glossary |
+| `trace`, `trace.person.<id>`, `trace.idea.<id>` | The whole novella on one line, a thread step by step |
+| `steps…` | Step by step (story, people, ideas, quotes, essay, teachers) |
+| `write…`, `exam`, `pastq`, `decode`, `models` | Writing tools and the exam room |
+| `games…`, `soon`, `planner`, `organiser`, `book`, `classroom`, `edna` | Games, Test soon, planner, organiser, My notebook, classroom, Topper’s list |
+
+## Storage
+Keys `td-` (`td3-` … `td9-` reserved for later families): `td-set` settings, `td-u-<field>` per field of `U_FIELDS` (saved, words, notes, ex, rc, studied, self, steps, plan, bookNotes, eggs). `td-ver` and `td-sw-…` are reserved. Games keep scores under `U.notes.play.<game>`, Blackout under `U.notes.blackout`, Step by step under `U.notes.sbs`. `SW_VER` is 1.
+
+## Checks
+- `npm run check:quotes`: every bank entry word for word in `TEXT`, every other quotation in `TEXT` or the bank, content shapes (people, staves, secrets, Blackout, Which character are you?).
+- `npm run check:views`: every route at 1280 and 390, Must know and Stretch, Look closer on every bank line, Recall; no console errors or sideways scroll.
+- `npm run check:journeys`: 20 journeys of real clicks (title page to a stave, Keep, notes, Show and Recall, Topper’s list, every secret mechanic on a fixture page, Step by step, games, Trace, Write, classroom, Look closer settings, First reading).
+- `npm run check:savedwork`: export, import, merge, undo, malformed files.
+
+## Known gaps (first build)
+- The bank's 80 lines carry Daisy's five lenses but no Stretch box (two readings, a word, a question): Look closer's Stretch section is empty until those are written.
+- Past questions are recorded from the department's files; their wording is to be checked against AQA's papers.
+- No live link yet.

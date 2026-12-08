@@ -1,0 +1,159 @@
+const MAP_FIRST=typeof SITE!=="undefined"&&SITE.first||{};
+/* the numbered parts of the text (staves), in order */
+const STV=()=>ACTL.map(a=>a.n).filter(n=>/^\d+$/.test(String(n))).map(Number);
+const hasEnd=()=>!!ACTN("end");
+function whoFirst(w){return MAP_FIRST[w]||String(whoName(w)||w).split(" ")[0]}
+/* ================= VIEWS: Trace and the whole-text thread · Arcs and the people map · Rival readings · Weigh the evidence · Interpretation clinic =================
+   #trace[.person.<id> | .idea.<id>] · #arcs · panel “rivals” on #ideas · #quotes.weigh · #quotes.clinic
+   Content: ARCS, ARC_STOPS, RELATIONS (arcs.js), RIVALS, WEIGH, CLINIC (argue.js). Choices are kept in U.notes.rv / U.notes.weigh / U.notes.clinic.
+   Arcs and the map are readings, never measurements, and say so. */
+
+/* ---------- Trace (Hereafter's model, 7 Dec 2026): the whole play as one line at the top, the traced lines lit and joined; pick a person or an idea; then the thread itself, step by step, each line with what it shows and Look closer; then How it changes and an essay question. A person's thread is their key lines (PEOPLE key, else the lines they speak); an idea's is its curated moments (IDEAS through, else every line tagged with it). ---------- */
+const TRACE_WHO=(typeof SITE!=="undefined"&&SITE.trace)||PPL.map(p=>p.id);
+function traceMatch(kind,id){return QB.filter(q=>kind==="person"?q.who===id:arr(q.themes).includes(id)).map(q=>q.id)}
+function traceTitle(kind,id){return kind==="person"?whoName(id):themeName(id)}
+/* the steps of a thread, in story order: {q, act, moment, note} */
+function traceSteps(kind,id){
+  const ord=x=>QB.indexOf(QUOTE(x));
+  if(kind==="idea"){const i=IDEA(id),th=i?arr(i.through).filter(t=>t&&t.qid&&QUOTE(t.qid)):[];
+    if(th.length)return th.map(t=>({q:t.qid,act:t.act==="end"?"end":+QUOTE(t.qid).act,moment:t.moment||QUOTE(t.qid).moment||""}));}
+  const p=kind==="person"?PERSON(id):null,key=p?arr(p.key).filter(x=>QUOTE(x)):[];
+  const ids=key.length?key.slice().sort((a,b)=>ord(a)-ord(b)):traceMatch(kind,id);
+  return ids.map(x=>{const q=QUOTE(x);return {q:x,act:+q.act,moment:q.moment||""}})}
+/* the telescope: every line in the bank as a tick along one line, part by part; the traced lines are dots, joined by arcs */
+function traceScope(steps,W,ph){
+  const L=14,R=14,Y=70,acts=STV(),n=acts.map(a=>QB.filter(q=>+q.act===a).length),endW=hasEnd()?(ph?46:70):0,tot=n.reduce((s,x)=>s+x,0)||1,pw=W-L-R-endW;
+  const x0=[];let acc=L;acts.forEach((a,k)=>{x0.push(acc);acc+=pw*n[k]/tot});
+  const pos=id=>{const q=QUOTE(id);if(!q)return null;const k=acts.indexOf(+q.act);if(k<0)return null;const qs=QB.filter(z=>+z.act===+q.act),j=qs.indexOf(q);return x0[k]+(j+.5)*(pw*n[k]/tot)/qs.length};
+  let s=`<svg class="tr-scope-svg${ph?" tr-ph":" tr-wide"}" viewBox="0 0 ${W} 100" aria-hidden="true" focusable="false"><line class="tr-base" x1="${L}" x2="${W-R}" y1="${Y}" y2="${Y}"/>`;
+  acts.forEach((a,k)=>{const w=pw*n[k]/tot,A=ACTN(a),lock=!frAllowed(a);
+    s+=`<g class="tr-band${lock?" locked":""}"><line class="tr-sep" x1="${x0[k]}" x2="${x0[k]}" y1="${Y-10}" y2="${Y+10}"/><text class="tr-al" x="${x0[k]+w/2}" y="18" text-anchor="middle">${esc(actLabel(a))}</text>${A&&A.title&&!ph?`<text class="tr-at" x="${x0[k]+w/2}" y="34" text-anchor="middle">${esc(A.title)}</text>`:""}`;
+    QB.filter(q=>+q.act===a).forEach(q=>{const x=pos(q.id);s+=`<line class="tr-tick" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y-4}" y2="${Y+4}"/>`});s+=`</g>`});
+  if(endW)s+=`<line class="tr-sep" x1="${W-R-endW}" x2="${W-R-endW}" y1="${Y-10}" y2="${Y+10}"/><text class="tr-al" x="${W-R-endW/2}" y="18" text-anchor="middle">The end</text>`;
+  const pts=steps.filter(st=>frAllowed(st.act)).map(st=>[st.act==="end"?W-R-endW/2:pos(st.q),QUOTE(st.q).who]).filter(p=>p[0]!=null);
+  for(let k=1;k<pts.length;k++){const a=pts[k-1][0],b=pts[k][0];if(Math.abs(b-a)<1)continue;const h=Math.min(26,6+Math.abs(b-a)*.25);s+=`<path class="tr-arc" d="M${a.toFixed(1)} ${Y} Q${((a+b)/2).toFixed(1)} ${(Y-2*h).toFixed(1)} ${b.toFixed(1)} ${Y}"/>`}
+  s+=pts.map(p=>`<circle class="tr-dot" data-who="${esc(p[1])}" cx="${p[0].toFixed(1)}" cy="${Y}" r="6"/>`).join("");
+  return s+`</svg>`}
+VIEWS.trace=(kind,id)=>{
+  const k=kind==="idea"?"idea":kind==="person"?"person":"",tid=k?id:"";
+  const ok=k==="person"?!!PERSON(tid)||TRACE_WHO.includes(tid):k==="idea"?!!IDEA(tid):false;
+  const steps=ok?traceSteps(k,tid):[],open=steps.filter(st=>frAllowed(st.act)),hid=steps.length-open.length;
+  const row=(lab,sub,items)=>`<div class="tr-row"><p class="tr-lab">${lab}<em>${sub}</em></p><div class="tr-opts" role="group" aria-label="${lab}">${items}</div></div>`;
+  const pick=`<div class="tr-pick">${row("Characters","who change, or show the way",TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>`<button type="button" class="tog" data-go="trace.person.${w}" aria-pressed="${k==="person"&&tid===w}">${esc(whoName(w))}</button>`).join(""))}
+   ${row("Themes","what the novella argues",IDL.map(i=>`<button type="button" class="tog" data-go="trace.idea.${i.id}" aria-pressed="${k==="idea"&&tid===i.id}">${esc(i.name)}</button>`).join(""))}</div>`;
+  const scope=`<div class="tr-scope"><p class="tr-scope-h">The whole novella${ok?`: <b>${esc(traceTitle(k,tid))}</b>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
+  let trail="";
+  if(ok){
+    const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null,name=traceTitle(k,tid);
+    const byAct=n=>{if(!p||!p.byAct)return "";const b=Array.isArray(p.byAct)?p.byAct[n-1]:p.byAct[n];return b||""};
+    let lastAct=null,locked=new Set(),num=0;
+    const items=steps.map(st=>{let h="";
+      if(st.act!==lastAct){lastAct=st.act;const A=ACTN(st.act),b=byAct(st.act);
+        if(!frAllowed(st.act)){if(locked.has(st.act))return "";locked.add(st.act);return `<li class="tr-act">${frLocked(st.act)}</li>`}
+        h+=`<li class="tr-act"><h4 class="tr-act-h">${esc(actLabel(st.act))}${A&&A.title?` <span>${esc(A.title)}</span>`:""}</h4>${b?`<p class="tr-act-p">${rich(b)}</p>`:""}</li>`}
+      if(!frAllowed(st.act))return h;
+      const q=QUOTE(st.q),says=q.ex&&q.ex.says;num++;
+      return h+`<li class="tr-step" data-who="${esc(q.who)}"><span class="tr-no" aria-hidden="true">${num}</span><div class="tr-body"><h5>${esc(st.moment)}</h5><blockquote>${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}<cite>${esc(q.sd?"Stage direction":whoName(q.who,q))}</cite></blockquote>${says?`<p>${cover(esc(says))}</p>`:""}</div><button type="button" class="btn sm" data-act="explode" data-q="${st.q}">Look closer</button></li>`}).join("");
+    const f=open[0]&&QUOTE(open[0].q),l=open.length>1&&QUOTE(open[open.length-1].q);
+    const short=q=>{const t=q.text.split(/(?<=[.!?])\s/)[0];return t.length>80?t.slice(0,78)+"…":t};
+    const qn=k==="person"?`How does ${SITE.author} present ${name} in ${SITE.text}?`:`How does ${SITE.author} explore ${name.toLowerCase()} in ${SITE.text}?`;
+    trail=`<section class="tr-trail" aria-labelledby="tr-name">
+     <div class="tr-head"><div><p class="tr-kind">${k==="person"?"Trace a character":"Trace a theme"}${p&&p.nick?" · "+esc(p.nick):""}</p><h3 class="tr-name" id="tr-name">${esc(name)}</h3><p class="tr-thesis">${esc(p?(p.tag||p.role||""):(i.line||""))}</p></div><p class="tr-count"><b>${open.length}</b>${hid?"so far":open.length===1?"line on the thread":"lines on the thread"}</p></div>
+     ${hid?`<p class="note">${hid} more line${hid===1?" is":"s are"} in staves you have not read yet.</p>`:""}
+     <ol class="tr-steps">${items}</ol>
+     ${f?`<div class="tr-essay"><div><p class="tr-kind">The whole novella</p><h4>How it changes</h4><p>It begins with ${f.sd?`<i>${esc(short(f))}</i>`:`“${esc(short(f))}”`} (${esc(actLabel(f.act))})${l?` and ends with ${l.sd?`<i>${esc(short(l))}</i>`:`“${esc(short(l))}”`} (${esc(actLabel(l.act))})`:""}. Say in one sentence what has changed between those two lines, and why Dickens wants his readers to notice.</p></div>
+      <div><p class="tr-kind">Try it</p><h4>An essay question</h4><p><q>${esc(qn)}</q></p><p class="note">One way in (advice): take three lines from this thread, from the beginning, the middle and the end, and say what each one shows Dickens doing.</p></div></div>`:""}
+     <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):goBtn("idea."+tid,"Read about this theme","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
+    if(!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
+  }
+  return `${head(SITE.text,"Trace","Pick a character or a theme and follow the thread through the whole novella, one line at a time.")}
+  ${scope}${pick}${trail||`<p class="note tr-empty">Choose a character or a theme above. Their lines light up on the novella, and the thread opens below.</p>`}`};
+/* the bead thread: one node per bank line, part by part (The novella page) */
+function threadHTML(lit){
+  const L=new Set(lit);
+  const acts=STV();
+  return `<ol class="thread" aria-label="The whole novella, one node for every quotation in the bank">${acts.map(n=>{
+   const qs=QB.filter(q=>+q.act===n),a=ACTN(n);const on=qs.filter(q=>L.has(q.id)).length;
+   return `<li class="thread-act${on?" lit":""}" data-act-n="${n}"><div class="thread-head"><span class="thread-dot" aria-hidden="true"></span><b>${esc(actLabel(n))}</b>${a&&a.title?` <span class="note">${esc(a.title)}</span>`:""}${on?` <span class="chip">${on} line${on===1?"":"s"}</span>`:""}</div>
+   <ul class="thread-nodes">${qs.map(q=>`<li><button type="button" class="th-node${L.has(q.id)?" lit":""}" data-act="explode" data-q="${q.id}" data-who="${esc(q.who)}" title="${esc(whoName(q.who,q)+": "+q.text)}"${frAllowed(q.act)?"":" disabled"}><span class="sr">${esc(whoName(q.who,q)+": "+q.text)}</span></button></li>`).join("")}</ul></li>`}).join("")}</ol>`}
+
+/* ---------- Arcs: how far each character cares for others, at the end of each stave (a reading, not a measurement) ---------- */
+function arcChart(on){
+  const W=640,H=260,L=44,B=34,T=14,Rg=16,xs=ARC_ST.length,iw=W-L-Rg,ih=H-T-B;
+  const X=i=>L+(xs>1?i*iw/(xs-1):0),Y=v=>T+ih-(v/10)*ih;
+  const grid=[0,5,10].map(v=>`<line class="arc-grid" x1="${L}" x2="${W-Rg}" y1="${Y(v)}" y2="${Y(v)}"/><text class="arc-y" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join("");
+  const labs=ARC_ST.map((s,i)=>`<text class="arc-x" x="${X(i)}" y="${H-12}" text-anchor="${i===0?"start":i===xs-1?"end":"middle"}">${i+1}</text>`).join("");
+  const lines=ARCS_L.filter(a=>on[a.who]).map(a=>`<g class="arc-g" data-who="${esc(a.who)}"><polyline class="arc-line" fill="none" points="${a.pts.map((p,i)=>X(i)+","+Y(p.v)).join(" ")}"/>${a.pts.map((p,i)=>`<circle class="arc-pt" cx="${X(i)}" cy="${Y(p.v)}" r="5"><title>${esc(a.label+", "+ARC_ST[i]+": "+p.v+" out of 10")}</title></circle>`).join("")}</g>`).join("");
+  return `<svg class="arc-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="A reading of how far each chosen character cares for others, from 0 to 10, at the end of each stave">${grid}${labs}${lines}</svg>`}
+function relationMap(sel){
+  const nodes=relNodes();
+  const W=560,H=420,cx=W/2,cy=H/2,rx=W/2-70,ry=H/2-44;const pos={};nodes.forEach((w,i)=>{const t=-Math.PI/2+i*2*Math.PI/nodes.length;pos[w]=[cx+rx*Math.cos(t),cy+ry*Math.sin(t)]});
+  const edges=REL.filter(r=>pos[r.a]&&pos[r.b]&&(!sel||r.a===sel||r.b===sel));
+  const dim=r=>sel&&r.a!==sel&&r.b!==sel;
+  return `<svg class="people-map" viewBox="0 0 ${W} ${H}" role="group" aria-label="Who is tied to whom: choose a character to see their ties">
+   ${REL.filter(r=>pos[r.a]&&pos[r.b]).map(r=>`<line class="rel rel-${esc(r.kind)}${dim(r)?" dim":""}" data-kind="${esc(r.kind)}" x1="${pos[r.a][0].toFixed(0)}" y1="${pos[r.a][1].toFixed(0)}" x2="${pos[r.b][0].toFixed(0)}" y2="${pos[r.b][1].toFixed(0)}"><title>${esc(whoName(r.a)+" and "+whoName(r.b)+": "+r.label)}</title></line>`).join("")}
+   ${nodes.map(w=>`<g class="map-node${sel===w?" on":""}" data-who="${w}" data-act="mapPick" role="button" tabindex="0" aria-pressed="${sel===w}" aria-label="${esc(whoName(w))}"><circle cx="${pos[w][0].toFixed(0)}" cy="${pos[w][1].toFixed(0)}" r="26"/><text x="${pos[w][0].toFixed(0)}" y="${(pos[w][1]+4).toFixed(0)}" text-anchor="middle">${esc(whoFirst(w))}</text></g>`).join("")}</svg>`}
+const REL_KINDS={family:"Family",work:"Work",love:"Love",care:"Charity and care"};
+const relNodes=()=>{const ids=[...new Set(REL.flatMap(r=>[r.a,r.b]))];const o=PPL.map(p=>p.id);return ids.sort((a,b)=>(o.indexOf(a)+1||99)-(o.indexOf(b)+1||99))};
+VIEWS.arcs=()=>{
+  const on=isObj(V.arcOn)?V.arcOn:(V.arcOn=Object.fromEntries(ARCS_L.map(a=>[a.who,true])));
+  const sel=V.mapSel||"",rels=REL.filter(r=>!sel||r.a===sel||r.b===sel);
+  const who=V.arcWho&&ARCS_L.find(a=>a.who===V.arcWho)?V.arcWho:(ARCS_L[0]&&ARCS_L[0].who),A=ARCS_L.find(a=>a.who===who);
+  return `${head(SITE.text,"Arcs and the map","How each character changes, and who is tied to whom. Both are readings: they are ways of seeing the novella, and not measurements of it.")}
+  ${panel("arcs","How far do they care for others?",ARCS_L.length?`<p class="advice-label"><span class="badge lab-note">One reading, not a measurement</span> Zero is caring for no one but yourself. Ten is treating everyone as a fellow-passenger. You are meant to disagree with some of these numbers, and say why.</p>
+   <div class="row arc-pick" role="group" aria-label="Who to show">${ARCS_L.map(a=>`<button type="button" class="tog" data-act="arcTog" data-who="${a.who}" aria-pressed="${!!on[a.who]}" data-who-c="${a.who}">${esc(a.label)}</button>`).join("")}</div>
+   <div class="arc-wrap">${arcChart(on)}<ol class="arc-key">${ARC_ST.map((s,i)=>`<li><b>${i+1}</b> ${esc(s)}</li>`).join("")}</ol></div>
+   <h4 class="lh">Why these numbers?</h4><div class="row" role="group" aria-label="Whose reasons">${ARCS_L.map(a=>`<button type="button" class="btn sm${a.who===who?" pri":""}" data-act="arcWho" data-who="${a.who}">${esc(a.label)}</button>`).join("")}</div>
+   ${A?`<ol class="arc-why">${A.pts.map((p,i)=>`<li><b>${esc(ARC_ST[i])}: ${p.v}</b> ${rich(p.why)}</li>`).join("")}</ol>`:""}
+   <details class="fold"><summary>The same numbers as a table</summary><div class="fold-body matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Character</th>${ARC_ST.map((s,i)=>`<th scope="col">${i+1}</th>`).join("")}</tr></thead><tbody>${ARCS_L.map(a=>`<tr><th scope="row">${esc(a.label)}</th>${a.pts.map(p=>`<td>${p.v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`:empty("No arcs written yet"))}
+  ${panel("map","Who is tied to whom",REL.length?`<p class="advice-label"><span class="badge lab-note">A map of the novella’s ties</span> Choose a character to see only their ties. Lines are coloured by kind.</p>
+   <div class="row" role="group" aria-label="Whose ties">${relNodes().map(w=>`<button type="button" class="tog" data-act="mapPick" data-who="${w}" aria-pressed="${sel===w}">${esc(whoFirst(w))}</button>`).join("")}${sel?`<button type="button" class="btn sm" data-act="mapPick" data-who="">Show everyone</button>`:""}</div>
+   <div class="map-wrap">${relationMap(sel)}</div>
+   <ul class="rel-list">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><b>${esc(whoName(r.a))} and ${esc(whoName(r.b))}.</b> <span class="chip">${esc(REL_KINDS[r.kind]||r.kind)}</span> ${esc(r.label)}. ${rich(r.note||"")}</li>`).join("")}</ul>`:empty("No ties written yet"))}
+  ${nextStep([["Trace one character","Follow them line by line.",`data-go="trace"`],["Order the story","Scrooge’s life, as it happened and as Dickens tells it.",`data-go="games.order"`]])}`};
+ACT.arcTog=b=>{const o=V.arcOn||(V.arcOn={});o[b.dataset.who]=!o[b.dataset.who];rerender()};
+ACT.arcWho=b=>{V.arcWho=b.dataset.who;rerender()};
+ACT.mapPick=b=>{const w=b.dataset.who||b.getAttribute("data-who")||"";V.mapSel=V.mapSel===w?"":w;rerender()};
+document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".map-node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();ACT.mapPick(g)}});
+
+/* ---------- Rival readings: two readings and the lines that fit each. Sort the evidence, then check ---------- */
+function rivalsHTML(){
+  return RVL.map(r=>fold(`<b>${esc(r.q)}</b>`,`<div class="rv-pair"><div class="rv-a"><p class="mono">${esc(r.a.label)}</p><p>${rich(r.a.text)}</p></div><div class="rv-b"><p class="mono">${esc(r.b.label)}</p><p>${rich(r.b.text)}</p></div></div>
+   <p class="note">Sort each line: which reading does it fit best, or does it fit both? Your sort is saved, and each one can be checked.</p>
+   <ul class="rv-ev">${arr(r.ev).filter(x=>QUOTE(x.qid)&&frAllowed(QUOTE(x.qid).act)).map(x=>{const pk=nb("rv."+r.id+"."+x.qid);
+    return `<li class="rv-line" data-pick="${esc(pk||"")}"><p>${qchip(x.qid)}</p><div class="row" role="group" aria-label="Which reading does this line fit?">${[["a","Reading A"],["b","Reading B"],["both","Both"]].map(([k,l])=>`<button type="button" class="opt sm${pk===k?" on":""}" data-act="rvPick" data-r="${esc(r.id)}" data-q="${x.qid}" data-k="${k}" aria-pressed="${pk===k}">${l}</button>`).join("")}</div>${pk?`<p class="note"><b>${pk===x.side?"That fits.":"One other way to sort it: "+(x.side==="both"?"both":"Reading "+x.side.toUpperCase())+"."}</b> ${rich(x.note||"")}</p>`:""}</li>`}).join("")}</ul>
+   <p class="note">The best answers choose one reading and still say what the other notices.</p>`,{cls:"rv-fold"})).join("")}
+ACT.rvPick=b=>{nbSet("rv."+b.dataset.r+"."+b.dataset.q,b.dataset.k);save();rerender()};
+/* the ideas page gets a Rival readings panel (after the debates) */
+{const _ideas=VIEWS.ideas;VIEWS.ideas=(a,b)=>{const h=_ideas(a,b);if(!RVL.length)return h;const i=h.lastIndexOf('<section class="nextstep">');
+  const pn=panel("rivals","Rival readings",`<p class="note">Questions where two readings both have evidence. Sort the lines for each, then compare.</p>${rivalsHTML()}`,{d:2});
+  return i<0?h+pn:h.slice(0,i)+pn+h.slice(i)}}
+
+/* ---------- Weigh the evidence: a claim that says too much, three lines, one of which argues against it ---------(lines shown in a shuffled order per claim, so the odd one out is not always in the same place) ---------- */
+const weighPool=()=>WGH.filter(w=>arr(w.lines).every(id=>QUOTE(id)&&frAllowed(QUOTE(id).act)));
+function weighView(){
+  const pool=weighPool();if(!pool.length)return `${head("Quotations","Weigh the evidence","")}${empty("No claims yet")}`;
+  const st=gstate("weigh",()=>({i:0,ans:null,score:0}));st.i=Math.min(st.i,pool.length);
+  if(st.i>=pool.length)return `${head("Quotations","Weigh the evidence","")}<section class="panel flat gend"><p class="big">${st.score} of ${pool.length}</p><p>Tentative words and a fairer claim do more work than a loud one.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="weigh">Again</button>${goBtn("quotes.clinic","Interpretation clinic")}</div></section>${nowUse("weigh")}`;
+  const w=pool[st.i];if(!st.ord||st.ord.k!==w.id)st.ord={k:w.id,o:shuffle(w.lines.map((_,i)=>i))};const shown=st.ord.o.map(i=>({id:w.lines[i],i}));
+  return `${head("Quotations","Weigh the evidence","Here is a claim that says too much. Three lines might support it, but one of them argues against it. Find the one, then say the claim more fairly.")}
+  <section class="panel flat weigh"><p class="count">Claim ${st.i+1} of ${pool.length}. Score ${st.score}.</p><p class="weigh-claim">${rich(w.claim)}</p>
+   <p class="note">Which line argues against it?</p>
+   <ul class="weigh-lines">${shown.map(({id,i})=>`<li>${qcard(id,{themes:false,extra:`<button type="button" class="btn sm${st.ans===i?(i===w.against?" right":" wrong"):(st.ans!=null&&i===w.against?" right":"")}" data-act="weighPick" data-i="${i}"${st.ans!=null?" disabled":""}>This one argues against it</button>`})}</li>`).join("")}</ul>
+   ${st.ans!=null?`<div class="gfb" role="status"><p><b>${st.ans===w.against?"Yes.":"Not quite."}</b> ${rich(w.why)}</p><p><b>A fairer claim:</b> ${cover(rich(w.fairer))}</p></div><div class="row"><button type="button" class="btn pri" data-act="weighNext">${st.i+1>=pool.length?"See my score":"Next claim"}</button></div>`:""}</section>`}
+ACT.weighPick=b=>{const st=GS.weigh,pool=weighPool(),w=pool[st.i];if(st.ans!=null)return;st.ans=+b.dataset.i;const ok=st.ans===w.against;if(ok)st.score++;bump("weigh");toastQ(ok?"right":"wrong");rerender()};
+ACT.weighNext=()=>{const st=GS.weigh;st.i++;st.ans=null;rerender()};
+
+/* ---------- Interpretation clinic: repair a sentence that says too much ---------- */
+const clinicPool=()=>CLN;
+function clinicView(){
+  const pool=clinicPool();if(!pool.length)return `${head("Quotations","Interpretation clinic","")}${empty("No patients yet")}`;
+  const st=gstate("clinic",()=>({i:0}));st.i=Math.max(0,Math.min(st.i,pool.length-1));const c=pool[st.i],done=nb("clinic."+c.id);
+  return `${head("Quotations","Interpretation clinic","A sentence that says too much needs treatment. Rewrite it so a careful reader would accept it, then compare with one repair.")}
+  <section class="panel flat clinic"><p class="count">Patient ${st.i+1} of ${pool.length}</p><p class="clinic-bad"><span class="badge lab-note">The sentence</span> ${esc(c.bad)}</p>
+   <label class="lab" for="${fid("notes.clinic_text."+c.id)}">Your repair</label>${ta("notes.clinic_text."+c.id,"Add a tentative word, a short quotation, and say what the line does.",4,"Your repair")}
+   <div class="row"><button type="button" class="btn pri" data-act="clinicShow" aria-pressed="${!!done}">${done?"Hide the repair":"Show one repair"}</button>${st.i>0?`<button type="button" class="btn" data-act="clinicGo" data-d="-1">← Previous</button>`:""}${st.i<pool.length-1?`<button type="button" class="btn" data-act="clinicGo" data-d="1">Next →</button>`:""}</div>
+   ${done?`<div class="gfb"><p class="lab">One repair, not the only one</p><p>${rich(c.fix)}</p><p class="note"><b>What changed:</b> ${rich(c.why)}</p></div>`:""}</section>${done&&st.i===pool.length-1?nowUse("clinic"):""}`}
+ACT.clinicShow=()=>{const st=GS.clinic,c=clinicPool()[st.i];const was=nb("clinic."+c.id);nbSet("clinic."+c.id,was?0:1);if(!was){bump("clinic");toastQ("right")}save();rerender()};
+ACT.clinicGo=b=>{GS.clinic.i+=+b.dataset.d;rerender()};
+{const _q=VIEWS.quotes;VIEWS.quotes=(a,b)=>a==="weigh"?weighView():a==="clinic"?clinicView():_q(a,b)}

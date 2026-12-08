@@ -1,0 +1,71 @@
+/* Context (AO3), from the department’s notes (07 Context and facts, 08 Reception, 02 Form and structure).
+   era: 1843 | dickens | christmas | form | after (named in SITE.eras). why says what the context does to a reading. */
+const CONTEXT=[
+{id:"c-poorlaw",era:"1843",title:"The 1834 Poor Law",
+fact:"The Poor Law Amendment Act reorganised relief for the poor in England and Wales. Workhouse conditions were made deliberately harsh to discourage people from applying, and families could be split up inside. There was opposition at the time, so not every Victorian agreed with it.",
+why:"When Scrooge asks “Are there no prisons?” and points to the Union workhouses, he offers institutions as proof that his own help is not needed. The collectors, and later the Spirit, expose the gap between an institution existing and people being cared for.",src:"notes"},
+{id:"c-malthus",era:"1843",title:"Population theory",
+fact:"Thomas Malthus’s 1798 essay argued that population can grow faster than the food supply unless something checks it. Talk of a ‘surplus’ of poor people was part of the debate. Malthus’s argument and Scrooge’s joke about the poor dying are different kinds of statement.",
+why:"“Surplus population” turns people into a quantity. The Ghost changes the frame by applying the phrase to Tiny Tim and asking who has the right to decide whose life is surplus.",src:"notes"},
+{id:"c-children",era:"1843",title:"Child labour",
+fact:"The Children’s Employment Commission exposed harsh conditions for children in mines in 1842, and the 1842 Mines Act banned underground work by women, girls and boys under ten. A further report on trades and manufactures followed in 1843. In March 1843 Dickens planned a cheap pamphlet on behalf of poor children.",
+why:"Ignorance and Want put the damage done to children under the eyes of a powerful man. The pamphlet became a story instead.",src:"notes"},
+{id:"c-ragged",era:"1843",title:"Ragged schools and education",
+fact:"Dickens took an interest in ragged schools, which gave very poor children a basic education, including Field Lane in London. In October 1843 he spoke about education at the Manchester Athenaeum.",
+why:"“Ignorance” can mean children denied schooling, and the wilful ignorance of comfortable adults. Pair the boy’s name with Scrooge’s claim not to know how the poor suffer.",src:"notes"},
+{id:"c-hungry",era:"1843",title:"The Hungry Forties",
+fact:"The early 1840s were years of hardship and arguments about who should have a political voice. The 1842 Chartist petition had about 3.3 million signatures, and Parliament refused to hear it.",
+why:"The Spirit’s warning of “Doom” can be read in a society anxious about what lasting poverty might lead to. The novella does not back the Chartists’ programme.",src:"notes"},
+{id:"c-work",era:"1843",title:"Wages and work",
+fact:"Bob earns fifteen shillings a week. Scrooge controls the coal and whether Bob has Christmas Day. Scrooge’s exact trade is never named: the counting-house, the partnership and the debtors are the evidence.",
+why:"Fezziwig and Bob make a sharper argument about employment than a general statement about factories. Use them.",src:"notes"},
+{id:"c-childhood",era:"dickens",title:"Dickens’s childhood",
+fact:"As a boy Dickens worked in a blacking warehouse, pasting labels on pots, while his father was imprisoned for debt.",
+why:"His lifelong interest in children’s insecurity and the damage done by debt helps explain the lonely schoolboy and the debtors’ relief. A biographical likeness does not mean a scene retells his life.",src:"notes"},
+{id:"c-writer",era:"dickens",title:"A campaigning writer",
+fact:"Dickens wrote fiction that argued: about workhouses, schools, debtors’ prisons and the poor. A Christmas Carol was written in about six weeks in autumn 1843.",
+why:"Treat the novella as persuasion as well as story. The preface says Dickens wants to raise “the Ghost of an Idea” that will haunt readers.",src:"notes"},
+{id:"c-festival",era:"christmas",title:"A growing domestic festival",
+fact:"The book draws on Christian, family and festive customs that already existed. The first commercial Christmas card appeared in 1843; an engraving of the royal family’s Christmas tree followed in 1848. Customs grew unevenly.",
+why:"Dickens did not invent Christmas, but he gave it a shape many readers recognised: family, food, warmth and charity.",src:"notes"},
+{id:"c-charity",era:"christmas",title:"Christian charity",
+fact:"Christian teaching on charity and on Christ’s birth among the poor was familiar to Dickens’s readers.",
+why:"Marley’s Star leading the Wise Men to a “poor abode” and Tim’s hope about church turn scripture into attention to vulnerable people. Fred separates the sacred meaning from his case for how Christmas brings people together.",src:"notes"},
+{id:"c-novella",era:"form",title:"A novella in five staves",
+fact:"A short prose fiction with one central character and a compressed change. AQA calls the category the nineteenth-century novel. Each chapter is a ‘stave’, a term from music, matching the title’s carol.",
+why:"Because it is short, people, objects and phrases recur quickly enough for readers to hear how their meaning changes: a blessing, a question, a coal fire.",src:"notes"},
+{id:"c-ghost",era:"form",title:"A festive ghost story",
+fact:"A face in a knocker, chains, strange lights and a shrouded figure: the book uses the ghost story, a Christmas favourite, and the preface hopes it will haunt readers “pleasantly”.",
+why:"Fear makes Scrooge pay attention. Comedy and the happy ending let readers enjoy being frightened.",src:"notes"},
+{id:"c-allegory",era:"form",title:"Moral fable and allegory",
+fact:"Marley’s chain is symbolic; Ignorance and Want are allegory, ideas made into children.",
+why:"Patterns of behaviour and social conditions become things Scrooge and the reader must look at. The Cratchits’ detail keeps the argument grounded.",src:"notes"},
+{id:"c-publish",era:"after",title:"A Christmas gift book",
+fact:"Chapman and Hall published it on 19 December 1843. The first 6,000 copies sold within days. It cost five shillings, with four coloured plates and four engravings by John Leech, and its costs ate into Dickens’s profit.",
+why:"A handsome five-shilling book was aimed at prosperous readers: the very people the story asks to help.",src:"notes"},
+{id:"c-piracy",era:"after",title:"Piracy and readings",
+fact:"A cheap weekly printed an unauthorised version soon afterwards, and Dickens took legal action. Later he gave public readings of the Carol for years.",
+why:"The book’s success shows how many readers wanted it, and how hard it was to control a story once it had spread.",src:"notes"}];
+
+const DYK=[
+{id:"d01",sym:"quill",title:"Six weeks",text:"Dickens wrote the whole book in about six weeks in the autumn of 1843. The heavily corrected manuscript survives in New York.",label:"documented"},
+{id:"d02",sym:"book",title:"Sold out by Christmas Eve",text:"The first printing of 6,000 copies, published on 19 December 1843, sold out within days.",label:"documented"},
+{id:"d03",sym:"coin",title:"Bob’s nickname",text:"A shilling was nicknamed a ‘bob’, so Bob Cratchit takes home fifteen copies of his own name each Saturday.",label:"documented"},
+{id:"d04",sym:"ghost",title:"An earlier miser",text:"In The Pickwick Papers Dickens had already told a Christmas tale of a miserable sexton, Gabriel Grub, carried off and reformed by goblins.",label:"documented"},
+{id:"d05",sym:"card",title:"The same year",text:"The first commercial Christmas card was printed in 1843, the year of A Christmas Carol.",label:"documented"},
+{id:"d06",sym:"candle",title:"Readings aloud",text:"Dickens performed the Carol in public readings for years, doing all the voices himself.",label:"documented"}];
+
+const DEBATES=[
+{id:"b1",q:"Does Scrooge change because he is frightened?",known:"He says he fears the last Spirit more than any other, and his vow comes at his own grave.",unknown:"Whether fear is the whole cause. He pities the boy at school, regrets the carol singer and asks after Tim long before the grave.",best:"Fear speeds the change; feeling for others starts it. The anonymous turkey and the years with Tim suggest it outlasts the fright."},
+{id:"b2",q:"Is the book an attack on capitalism?",known:"Scrooge’s profits, Bob’s wage and the merciless creditor show the cost of business without conscience.",unknown:"Fezziwig and the changed Scrooge are still businessmen. The book argues for how wealth is used, not for a new system.",best:"Dickens attacks a way of doing business that forgets people, not business itself."},
+{id:"b3",q:"Is private charity enough?",known:"Stave 5 shows one rich man fixing the problems within his reach.",unknown:"Ignorance and Want are “Man’s” children, a whole society’s. No turkey answers them.",best:"The book praises private kindness and also leaves a bigger problem with its readers."},
+{id:"b4",q:"Does Tim live because Scrooge changes?",known:"The Spirit says the shadows of the future may be altered, and the narrator tells us Tim did not die.",unknown:"The book never says exactly what saved him.",best:"Dickens links them closely enough that Scrooge’s care for Tim becomes the proof of his change."}];
+
+const FIXES=[
+{wrong:"Scrooge only begins to change at his gravestone.",right:"He regrets the carol singer and wants to speak to Bob in Stave 2, and worries about Tim in Stave 3."},
+{wrong:"The Cratchits have enough because they are happy.",right:"The dress is remade, the dinner is eked out and Tim may die. Happiness and scarcity are both there."},
+{wrong:"There are only three ghosts in the book.",right:"Three Christmas Spirits, plus Marley and the wandering spirits Scrooge sees from his window."},
+{wrong:"The future proves that Tim dies.",right:"The future is conditional. The narrator tells us in Stave 5 that Tim did not die."},
+{wrong:"Dickens tells us what illness Tim has.",right:"The book shows he is disabled and ill but names no diagnosis. Medical guesses are only guesses."},
+{wrong:"The turkey is the main proof that Scrooge has changed.",right:"It is the first sign. The raise, the coal and becoming a second father to Tim show the change lasts."},
+{wrong:"All Victorians thought the poor deserved the workhouse.",right:"The Poor Law had opponents at the time. Dickens was one of many critics."}];

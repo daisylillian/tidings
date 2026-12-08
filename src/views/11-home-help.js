@@ -1,0 +1,105 @@
+/* ================= VIEWS: title page and How to use ================= */
+const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
+/* the three doors: Learn the novella, Practise, The exam */
+const DOORS3=()=>{const due={due:typeof dueToday==="function"?dueToday():0};
+ return [
+ ["learn","Learn the novella","Five staves, three spirits, one changed man and the world that made him.",[["play","The novella"],["people","Characters"],["ideas","Themes"],["context","Context"],["quotes","Quotations"],["trace","Trace"]]],
+ ["practise","Practise","Little and often, so the novella is still with you in the exam.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
+ ["exam","The exam","What the marks are for, and how a grade is built.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
+const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
+/* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
+const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
+ return [["play","play","Begin the novella","Stave by stave: what happens, how Dickens tells it, and the whole text to read"],["people","people","Meet the characters","Scrooge, the spirits, and everyone they show him"],
+ ["ideas","ideas","The themes","Responsibility, poverty, greed, kindness, change and Christmas"],["context","context","Context","1843, the Poor Law, Dickens and Christmas"],
+ ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to look closer at"],["trace","trace","Follow a thread","One character or theme, all the way through"],
+ ["glossary","glossary","Glossary","The words for the method"],["steps","steps","Step by step","A calmer route, one small step at a time"],
+ ["games.review","review","Review today",due.due?due.due+" due today, then something new":"What you are about to forget, brought back"],["games","games","Games",ng?ng+" ways to practise, from Who said it? to Postcards":"Ways to practise"],
+ ["write","write","Write","A thesis, a plan, a paragraph, then make it better"],["soon","soon","I have a test soon","Ten minutes, thirty, or the night before"],
+ ["exam","exam","Exam room",SITE.paper+": what each mark is for"],["pastq","pastq","Past questions","Every question since 2017, and practice ones"],
+ ["decode","decode","Question decoder","Take a question apart before you answer it"],["models","models","Model answers","Paragraphs at different grades, explained"],
+ ["organiser","organiser","Organiser","The whole novella on one page"],["planner","planner","Planner","Your weeks between now and the exam"],
+ ["book","book","My notebook","Kept lines, notes, seals and your trail"],["classroom","classroom","Classroom","Boards for the front of the room"],
+ ["edna","edna","Topper’s list",(EGGS.length||0)+" small secrets hidden in the guide"],["help","help","How to use","Every tool, in a few lines"]]};
+VIEWS.home=()=>{
+  const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));const lot=pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null;
+  const res=resumeTarget();
+  const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length;
+  const P=typeof progressStats==="function"?progressStats():null;
+  const due={due:typeof dueToday==="function"?dueToday():0};
+  const CAST=["scrooge","marley","bob","fred","collectors","past","fan","fezziwig","belle","present","mrsc","tim","children","future","joe"].map(PERSON).filter(Boolean);
+  const cast=(CAST.length?CAST:PPL).map(p=>`<li><button type="button" class="pg-c" data-go="person.${p.id}">${personArt(p.id,"pg-mount")}<span class="pg-cn">${esc(p.name)}</span>${p.nick?`<span class="pg-cr">${esc(p.nick)}</span>`:""}</button></li>`).join("");
+  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,["Begin the novella","play","Five staves, and the whole text to read",!res],
+   due.due?["Review today","games.review",due.due+" due today, then something new"]:null,
+   ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","A calmer route: one job at a time"]].filter(Boolean);
+  const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||5;
+  const stats=[[nActs,"staves, one Christmas Eve"],[(CAST.length||PPL.length),"characters"],[QB.length,"lines to look closer at"],[EGGS.length,"secrets to find"]];
+  return `<section class="book${V.progSeen?" seen":""}" aria-label="Title page">
+ <div class="bk-cover">
+  <p class="bk-spine" aria-hidden="true"><span>Tidings</span><i>◆</i><span>A Christmas Carol</span></p>
+  <div class="bk-card">
+   <span class="bk-emb" aria-hidden="true">${artOf("emblem","home")}</span>
+   <p class="bk-ex"><span>In this number</span></p>
+   <p class="bk-sh">Start here</p>
+   <div class="bk-run">${run.map(([t,go,d,pri])=>`<button type="button" class="bk-btn exl-btn${pri?" pri":""}" data-go="${go}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
+   <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
+   <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
+   <p class="note exl-note">${SHOWTIP[S.show]}.</p>
+   ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} staves and looked closer at ${P.looked} of ${QB.filter(q=>q.ex).length} lines</p>`:""}
+   <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
+  </div>
+ </div>
+ <div class="bk-title prog-leaf">
+  ${res?`<button type="button" class="ribbon" data-go="${esc(res.key)}" aria-label="Ribbon: continue reading at ${esc(res.title)}"></button>`:`<i class="ribbon" aria-hidden="true"></i>`}
+  <p class="pg-pres">Charles Dickens’s</p>
+  <h1 class="home-title" data-egg="title">A Christmas Carol</h1>
+  <p class="pg-play">A ghost story of Christmas in five staves, published in December 1843. This is the English Department’s guide to it.</p>
+  <figure class="bk-hero">${coverArt("home")}<figcaption>Christmas Eve, 1843. <span>Fog in the City, a clerk’s fire of one coal, and a door-knocker about to change its face.</span></figcaption></figure>
+  <ul class="bk-stats">${stats.map(([v,l])=>`<li><b>${v}</b><span>${l}</span></li>`).join("")}</ul>
+  <p class="tp-meta">AQA GCSE English Literature · ${esc(SITE.paper)}</p>
+  <button type="button" class="lamp" data-egg="lamp" aria-label="A candle on the desk" tabindex="-1">${art("lamp")}</button>
+ </div>
+</section>
+<section class="cat-sec" aria-labelledby="cat-h">
+ <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the novella, the exam and your own work.</p></div>
+ <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
+</section>
+  ${lot?panel("lot","Line of the day",`<div class="tp-lot" data-who="${esc(lot.who)}"><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
+  ${panel("cast","The characters, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};
+ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
+ACT.lotNext=()=>{V.lotN=(V.lotN||0)+1;rerender()};
+/* Whose line is it? The line of the day keeps its speaker back until you name one; the answer is written in on the ticket */
+const lotWhoHTML=lot=>{const a=(V.lotAns||{})[lot.id];
+  if(a==null)return `<p class="lot-ask" id="lot-ask">Whose line is it?</p><div class="lot-opts" role="group" aria-labelledby="lot-ask">${whoOptions(lot.id).filter(([w])=>w!=="sd").map(([w,l])=>`<button type="button" class="qchipf" data-act="lotWho" data-q="${esc(lot.id)}" data-k="${esc(w)}">${esc(whoFirst(w))}</button>`).join("")}</div>`;
+  return `<p class="tp-src lot-said"><b>${a===lot.who?"Yes.":"Not this time."}</b> ${esc(whoName(lot.who))} · ${esc(actLabel(lot.act))}${lot.moment?" · "+esc(lot.moment):""}</p>`};
+ACT.lotWho=b=>{const id=b.dataset.q,q=QUOTE(id);if(!q)return;const ok=b.dataset.k===q.who;(V.lotAns||(V.lotAns={}))[id]=b.dataset.k;
+  if(typeof ITEMS!=="undefined"&&ITEMS["who."+id])mark("who."+id,ok);const w=$("#lot-who");if(w){w.innerHTML=lotWhoHTML(q);w.classList.add("said")}};
+
+/* ---------- How to use ----------
+   HELP[] {id, title, body[]}: each is a heading that opens. ABOUT {title, body[]} closes the page. */
+const KEYS_HELP=[{id:"keys",g:"Shortcuts",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes Look closer, Search and Settings.","In Look closer, the left and right arrow keys move to the previous or next quotation.","[ and ] go to the previous or next page in the same part of the site.","Hold Alt and press H for the title page, S for Step by step, G for Games, W for Write, Q for Quotations, P for the novella, T for Trace, R for Review today, O for the Organiser and B for My notebook. Alt and C turns Recall on or off, and Alt and M opens the Menu."]}];
+const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);return `<details class="hp" id="hp-${esc(x.id||i)}"${i<2?" open":""}><summary>${esc(title)}</summary>${arr(x.body).map(t=>para(t)).join("")||loose(x)}</details>`};
+/* How to use opens over the page you are on (as Hereafter's does): from the bar, the Menu, Search or the ? key; old #help links open it too.
+   Items with the same g sit under one heading, in the order they first appear; items without one go under "More". */
+const helpGroups=all=>{const out=[];all.forEach(x=>{const g=x.g||"More";let e=out.find(o=>o[0]===g);if(!e)out.push(e=[g,[]]);e[1].push(x)});return out};
+const helpBody=()=>{
+  const list=Array.isArray(HLP)?HLP:HLP?[HLP]:[];
+  const all=list.concat(KEYS_HELP);let n=0;
+  return `<div class="dlg-top"><div><p class="mono">A short guide</p><h2 class="h2s" id="hp-title">How to use</h2></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
+  <p class="lede">Three things to start with. Everything else is below: tap a heading to open it, or filter the list.</p>
+  ${helpStart()}
+  <p class="row"><label class="sr" for="hp-q">Filter help</label><input class="inp" id="hp-q" type="search" data-in="hpFilter" placeholder="Filter, for example Recall"></p>
+  <div id="hp-list">${helpGroups(all).map(([g,xs])=>`<section class="hp-grp"><h3 class="hp-gh">${esc(g)}</h3>${xs.map(x=>helpHTML(x,n++)).join("")}</section>`).join("")||empty("Help is not written yet")}</div>
+  ${ABT&&(ABT.title||arr(ABT.body).length)?`<section class="panel flat about"><h3 class="ph3">${esc(ABT.title||"About")}</h3>${arr(ABT.body).map(t=>para(t)).join("")}</section>`:""}`};
+function openHelp(){const d=$("#hdlg");if(!d||d.open)return;d.innerHTML=helpBody();try{d.showModal()}catch(e){d.setAttribute("open","")}}
+ACT.closeHelp=()=>{const d=$("#hdlg");if(d&&d.open)d.close()};
+ACT.helpSettings=b=>{ACT.closeHelp();ACT.toggleDisp(b)};
+/* the three first moves, numbered, as Hereafter's How to use opens */
+const helpStart=()=>`<ol class="hp-start">${[
+  ["Choose how much to show.","<i>Must know</i> is the core; <i>+ Useful</i> and <i>+ Stretch</i> add more. It sits in the bar at the top, with your year beside it (on a phone, your year is in <i>Settings</i>).",""],
+  ["Pick a way in.","Each line of the contents on the title page opens one part of the guide. The tabs along the top (on a phone, <i>Menu</i>) do the same.",`<button type="button" class="btn sm" data-go="home">Title page</button>`],
+  ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, a reading ruler and calmer motion.",`<button type="button" class="btn sm" data-act="helpSettings">Open Settings</button>`]
+ ].map(([h,t,b],i)=>`<li><span class="hp-n" aria-hidden="true">${i+1}</span><b>${h}</b><span>${t}</span>${b}</li>`).join("")}</ol>`;
+IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();$$("#hp-list details").forEach(d=>{const on=!q||d.textContent.toLowerCase().includes(q);d.hidden=!on;if(q&&on)d.open=true});
+  $$("#hp-list .hp-grp").forEach(s=>{s.hidden=!s.querySelector("details:not([hidden])")})};
+
+AFTER.home=()=>{setTimeout(()=>{V.progSeen=true},1600)};

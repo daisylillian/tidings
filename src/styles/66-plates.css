@@ -1,0 +1,48 @@
+/* PLATES: the inks every engraving takes from the lighting: --lp-paper the stock, --lp-ink the key, --lp-red the carol
+   red, --lp-gold the gilt and candlelight, --lp-night and --lp-snow for the white-line plates, --lp-sky* and --lp-near
+   for the street in the masthead. */
+:root{--lp-paper:#f3ead3;--lp-ink:#1b2620;--lp-red:#a3242c;--lp-gold:#d3a23e;--lp-night:#1a2530;--lp-snow:#f2f1ea;--lp-sky0:#1a2530;--lp-sky1:#2a3a4a;--lp-near:#0f1714;--lp-glow:rgba(255,206,120,.85)}
+:root[data-theme="snow"]{--lp-paper:#f9faf8;--lp-ink:#10161b;--lp-red:#b0141f;--lp-gold:#c8961e;--lp-night:#22303c;--lp-snow:#ffffff;--lp-sky0:#33475a;--lp-sky1:#4a6076;--lp-near:#18222b}
+:root:is([data-theme="fog"],[data-theme="dark"]){--lp-paper:#1d2622;--lp-ink:#ede5d3;--lp-red:#ff7a6e;--lp-gold:#e2b85a;--lp-night:#0b100e;--lp-snow:#d9d4c4;--lp-sky0:#0b100e;--lp-sky1:#1a2420;--lp-near:#050807}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--lp-paper:#1d2622;--lp-ink:#ede5d3;--lp-red:#ff7a6e;--lp-gold:#e2b85a;--lp-night:#0b100e;--lp-snow:#d9d4c4;--lp-sky0:#0b100e;--lp-sky1:#1a2420;--lp-near:#050807}}
+:root[data-theme="allyear"]{--lp-paper:#fbefd2;--lp-ink:#2a1212;--lp-red:#a8102a;--lp-gold:#e0a62a;--lp-night:#3a0c14;--lp-snow:#fff4dc;--lp-sky0:#3a0c14;--lp-sky1:#5a1620;--lp-near:#220609}
+
+/* the plate: printed on its own stock and tipped in with a hairline and a little lift */
+figure.plate{margin:0 0 16px;padding:0;background:var(--lp-paper);border-radius:2px;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 82%),0 14px 24px -18px rgba(20,8,14,.6);overflow:hidden}
+figure.plate.side{float:right;width:min(40%,240px);margin:4px 0 14px 22px}
+@media (max-width:640px){figure.plate.side{float:none;width:min(72%,260px);margin:4px auto 18px}}
+.person-top figure.plate.collage{order:3;flex:0 0 auto;width:min(230px,100%);margin:0 0 0 auto}
+.person-top{position:relative}
+@media (max-width:760px){.person-top{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:14px}.person-top>div{grid-column:1/-1}.person-top figure.plate.collage{order:0;margin:0;width:100%}.person-top .mount.big{width:100%;max-width:none}}
+.ctx-card figure.ctx-plate{float:right;width:96px;margin:2px 0 8px 14px;border-radius:50%}
+@media (max-width:640px){.ctx-card figure.ctx-plate{width:76px}}
+
+/* act plates and the cover */
+figure.cover-art{position:relative;margin:0 0 20px;max-width:300px;padding:0;background:var(--lp-paper);overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 82%),0 22px 34px -22px rgba(20,8,14,.7)}
+#v-act figure.cover-art,.view>figure.cover-art{float:right;width:min(34%,240px);margin:0 0 16px 22px}
+@media (max-width:640px){#v-act figure.cover-art,.view>figure.cover-art{float:none;width:auto;max-width:240px;margin:6px auto 22px}}
+.act-card .act-cov{display:block;flex:none;width:64px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 80%)}
+div.era-art{max-width:320px;margin:0 0 16px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 82%)}
+
+/* the eight themes each carry their plate at the head of the card */
+.idea-card:has(.idea-pl){display:flex;flex-direction:column;gap:4px;padding:0 0 16px;overflow:hidden}
+.idea-card:has(.idea-pl)>:not(.idea-pl){margin-left:16px;margin-right:16px}
+.idea-card .idea-pl{order:-1;display:block;margin:0 0 10px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.idea-card .idea-pl svg{height:160px}
+.idea-card:hover .idea-pl{transform:scale(1.03)}
+.idea-card:has(.idea-pl) .idea-sym,.idea-card:has(.idea-pl) .idea-k{display:none}
+.idea-card:has(.idea-pl) b{font-size:1.15rem}
+
+/* a page title's emblem */
+.head.has-art{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center}
+.head.has-art>:not(.page-art){grid-column:1}
+.head.has-art .page-art{grid-column:2;grid-row:1/span 3;align-self:start;margin:4px 0 0;width:clamp(56px,9vw,84px)}
+@media (max-width:640px){.head.has-art .page-art{width:52px}}
+svg.emb{border-radius:50%}
+
+@media print{figure.plate,.page-art{display:none}}
+/* a stave's cover sits beside its heading; the sections start below it */
+#v-act figure.cover-art{width:min(24%,180px);margin-top:44px}
+#v-act figure.cover-art~:is(details,.panel,section){clear:right}
+#v-act figure.cover-art{margin-right:40px}
+@media (max-width:640px){#v-act figure.cover-art{float:right;width:96px;margin:30px 34px 8px 12px}}

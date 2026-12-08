@@ -1,0 +1,47 @@
+/* How to use (HELP, grouped by g in Hereafter’s order) and About (ABOUT). Quotations in “ ” must be in the novella. */
+const HELP=[
+{id:"what",g:"Start here",title:"What this guide is",body:[
+"A revision guide to A Christmas Carol for AQA GCSE English Literature Paper 1, Section B. It is built around what the marks are given for: knowing the whole novella, reading an extract closely, choosing evidence and writing an argument.",
+"The whole text is here, stave by stave, so you can always go back to the words themselves."]},
+{id:"start",g:"Start here",title:"Three first moves",body:[
+"Not sure where to begin? Read a stave summary in The novella, then try Step by step for a calmer route one thing at a time, then play Review today in Games for five minutes."]},
+{id:"keep",g:"Start here",title:"Keep a line, and My work",body:[
+"Tap Keep beside a quotation to save it to My notebook, like entering it in a ledger.",
+"My work lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Save or move my work in Settings. The file is called tidings-my-work followed by the date, and you can load it on another device.",
+"If you clear your browser data, your work goes too, so save a copy now and then."]},
+{id:"closer",g:"Quotations",title:"Look closer",body:[
+"Tap Look closer beside a quotation to explode it with five lenses: Meaning, Imagery, Feeling, Writer’s aims and Link. Each lens has a question, a box for your note and a model note to compare with.",
+"Choose how much help you want: Guided, Icons and labels, Icons only, or On your own. Below the five you will find the method, what the line helps prove and, at Stretch, a word to zoom in on and a question to argue."]},
+{id:"quotes",g:"Quotations",title:"About the quotations",body:[
+"Every quotation in this guide is checked word for word against the text of the novella, so you can trust the wording. Editions vary a little in punctuation, so if your copy differs, use your copy’s wording in class.",
+"If you cannot remember a line exactly in the exam, describe the moment accurately and explain it. Never invent a quotation."]},
+{id:"readings",g:"Quotations",title:"Readings and facts",body:[
+"When you see ‘One reading’ or ‘Another reading’, you are being shown an interpretation, not a fact. Good essays hold more than one reading when the book supports it, and say which is stronger.",
+"Facts about the exam (what the objectives are worth, how many marks) come from AQA’s published information. Timings are advice, labelled as advice, and the grade you get comes from your whole qualification."]},
+{id:"text",g:"The novella and its people",title:"Read the text",body:[
+"Each stave page has the whole stave in a fold called Read the stave. Lines from the quotation bank are marked: tap one to look closer.",
+"First reading (in Settings) keeps later staves under wraps until you mark each one as read."]},
+{id:"trace",g:"The novella and its people",title:"Trace",body:[
+"Trace lays out the whole book as one line of dots, one dot for each quotation in the bank. Choose a character or a theme and their dots light up, with arcs between linked lines. Then follow the thread step by step."]},
+{id:"games",g:"Revision and the exam",title:"Games",body:[
+"Review today brings back what you got wrong, spaced out over days so it sticks. Who said it?, Fill the gap, Order the story and True or false each take a few minutes. After each game there is one small writing task, so a score becomes a sentence."]},
+{id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
+"Test soon has plans for ten minutes, thirty minutes, the night before and the morning of the exam, and Planner builds a day-by-day plan to a date."]},
+{id:"write",g:"Revision and the exam",title:"Write the essay",body:[
+"The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice.",
+"Paragraph shapes and timings are advice. AQA marks the whole answer by best fit."]},
+{id:"light",g:"Finding your way, and comfort",title:"Lighting",body:[
+"Choose Candlelight, Snowlight or Fog in Settings. Auto follows your device’s light or dark setting."]},
+{id:"calm",g:"Finding your way, and comfort",title:"Calmer motion, and sound",body:[
+"The page has small animations: falling snow, a candle, a swinging bell. Switch on Calmer motion in Settings to turn them all off. If your device asks for reduced motion, the page respects that automatically.",
+"Sound is off by default. If you switch it on, you will hear bells and a clock made by your browser. No audio files are used."]},
+{id:"secrets",g:"Finding your way, and comfort",title:"Topper’s list",body:[
+"There are small secrets hidden around the guide. Topper’s list (in the Menu) gives a riddle for each, and every one you find teaches something about the book."]},
+{id:"year",g:"Finding your way, and comfort",title:"Through the year",body:[
+"On some days of the year a small decoration hangs below the masthead. In December there is a door a day: open today’s for a line from the book."]}];
+const ABOUT={
+title:"About this guide",
+body:[
+"This guide was made for pupils preparing for AQA GCSE English Literature Paper 1. It draws on department notes about the novella, its contexts, its language and structure, and the AQA exam.",
+"The text is the Project Gutenberg edition of A Christmas Carol (1843), which is in the public domain. Interpretations are labelled as interpretations, and the model paragraphs are teaching illustrations.",
+"Spell it: Dickens, Scrooge, Marley, Cratchit, Fezziwig."]};
