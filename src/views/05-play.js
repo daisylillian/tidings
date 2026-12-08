@@ -35,12 +35,13 @@ function readPara(p,marks){const hits=[];
   hits.sort((x,y)=>x.b-y.b);let out="",i=0;
   hits.forEach(h=>{out+=esc(p.slice(i,h.b))+`<button type="button" class="iq rd-q" data-act="explode" data-q="${h.id}" title="Look closer">${esc(p.slice(h.b,h.e))}</button>`;i=h.e});
   return out+esc(p.slice(i))}
-VIEWS.read=a=>{
+VIEWS.read=(a,b)=>{
   const t=TXT.find(x=>String(x.n)===String(a))||TXT[0];if(!t)return `${head("The novella","Read the novella")}${empty("The text is not here yet")}`;
   if(!frAllowed(t.n))return `${head(actLabel(t.n),t.title,"")}${frLocked(t.n)}`;
   const i=TXT.indexOf(t),prev=TXT[i-1],next=TXT[i+1],marks=readMarks(t.n);
   const pre=i===0&&typeof TEXT_PREFACE!=="undefined"?`<div class="rd-pre"><h3 class="ph3">Preface</h3><p>${esc(TEXT_PREFACE)}</p></div>`:"";
+  if(b)setTimeout(()=>{const e=document.getElementById("rd-"+t.n+"-"+b);if(e)e.scrollIntoView({block:"center"})},60);
   return `${head("Read the novella",actLabel(t.n)+": "+t.title,"The text as Dickens published it. Marked lines are in the quotation bank: tap one to look closer.")}
   <div class="row act-bar">${TXT.map(x=>`<button type="button" class="btn sm" data-go="read.${x.n}" aria-current="${x===t}">${esc(actLabel(x.n))}</button>`).join("")}${goBtn("act."+t.n,"About this stave","sm")}</div>
-  <article class="reader" aria-label="${esc(actLabel(t.n))}">${pre}${t.p.map((p,k)=>`<p class="rd-p" id="rd-${t.n}-${k+1}">${readPara(p,marks)}</p>`).join("")}</article>
+  <article class="reader" aria-label="${esc(actLabel(t.n))}">${pre}${t.p.map((p,k)=>{const st=partStarts(t.n),pk=st.indexOf(k),P=PRT[t.n];return (pk>=0&&P?`<h3 class="rd-part" id="part-${t.n}-${pk+1}"><span>${t.n}.${pk+1}</span> ${esc(P.parts[pk].t)}</h3>`:"")+`<p class="rd-p${b&&+b===k+1?" rd-hit":""}" id="rd-${t.n}-${k+1}">${readPara(p,marks)}</p>`}).join("")}</article>
   <div class="row act-bar">${prev?goBtn("read."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("read."+next.n,actLabel(next.n)+" →","sm pri"):goBtn("act."+t.n,"About this stave","sm pri")}</div>`};

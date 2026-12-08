@@ -8,6 +8,8 @@ const CHN=typeof CHAIN!=="undefined"?CHAIN:[];
 const IDL=typeof IDEAS!=="undefined"?IDEAS:[];
 const CTX=typeof CONTEXT!=="undefined"?CONTEXT:[];
 const TXT=typeof TEXT!=="undefined"?TEXT:[];
+const PRT=typeof PARTS!=="undefined"?PARTS:{};
+const MOT=typeof MOTIFS!=="undefined"?MOTIFS:[];
 const DYKS=typeof DYK!=="undefined"?DYK:[];
 const EXM=typeof EXAM!=="undefined"?EXAM:{};
 const PQL=typeof PASTQ!=="undefined"?PASTQ:[];
@@ -179,3 +181,14 @@ const chainWrap=act=>`<div class="chain-wrap"${act!=null?` data-for="${act}"`:""
 /* Next step: one suggested move at the foot of a page. opts: [title, text, attrs] */
 function nextStep(opts){opts=opts.filter(Boolean);const [a,b]=opts;if(!a)return "";
   return `<section class="nextstep"><p class="ns-h">Next step</p><div class="ns-row"><button type="button" class="ns-go" ${a[2]}><b>${esc(a[0])}</b><span>${esc(a[1])}</span></button>${b?`<button type="button" class="ns-go ns-2" ${b[2]}><b>Or: ${esc(b[0])}</b><span>${esc(b[1])}</span></button>`:""}</div></section>`}
+/* ---------- Moments (parts.js): each stave cut into numbered moments, 1.1, 1.2 …, as Hereafter numbers its scenes ---------- */
+const partStarts=n=>{const S=PRT[n],T=TXT.find(t=>+t.n===+n);if(!S||!T)return [];return S.parts.map(p=>T.p.findIndex(x=>x.includes(p.find)))};
+const PART_CACHE={};
+function partOf(qid){if(qid in PART_CACHE)return PART_CACHE[qid];const q=QUOTE(qid);let r=null;
+ if(q&&/^\d+$/.test(String(q.act))){const n=+q.act,T=TXT.find(t=>+t.n===n),S=PRT[n];
+  if(T&&S){const lo=s=>s.replace(/[‘’]/g,"'").toLowerCase(),t=lo(q.text.split(/\s*…\s*/)[0]).replace(/^[“"]|[”"]$/g,"");
+   const pi=T.p.findIndex(p=>lo(p).includes(t)),st=partStarts(n);let k=0;st.forEach((s,i)=>{if(s>=0&&pi>=s)k=i});
+   r={n,k,pi,ref:n+"."+(k+1),t:S.parts[k].t}}}
+ return PART_CACHE[qid]=r}
+const partRef=qid=>{const p=partOf(qid);return p?p.ref:""};
+const romanN=n=>["","I","II","III","IV","V","VI"][n]||String(n);

@@ -202,7 +202,7 @@ function routeTitle(r){
   if(r.v==="act"){const a=ACTN(r.a);return a?a.title||actLabel(r.a):actLabel(r.a)}
   if(r.v==="person"){const p=PERSON(r.a);return p?p.name:"Characters"}
   if(r.v==="idea"){const i=IDEA(r.a);return i?i.name:"Themes"}
-  if(r.v==="trace"&&r.b){const t=r.a==="person"?whoName(r.b):r.a==="idea"&&IDEA(r.b)?IDEA(r.b).name:"";if(t)return "Trace: "+t}
+  if(r.v==="trace"&&r.b){const t=r.a==="person"?whoName(r.b):r.a==="idea"&&IDEA(r.b)?IDEA(r.b).name:r.a==="motif"&&MOT.find(m=>m.id===r.b)?MOT.find(m=>m.id===r.b).name:"";if(t)return "Trace: "+t}
   const sec=SECTION[r.v];
   if(r.a&&sec&&SUB[sec]&&SUBROUTES.includes(r.v)){const g=(SUB[sec]().find(x=>x[0]===r.v+"."+r.a)||[])[1];if(g)return g}
   return PAGE_TITLES[r.v]||r.v}
