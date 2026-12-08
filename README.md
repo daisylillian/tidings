@@ -14,9 +14,10 @@ npm run check          # build, then views, journeys and saved work
 
 ## Links
 - Test: in `site.json` (the standing test link; never make another)
-- Live: none yet
+- Live: https://claude.ai/artifact/PbWudKZebkFUBocrhTH45Y
 
 ## Versions
 | Version | Date | Artifact version | What |
 |---|---|---|---|
 | 1 | 8 Dec 2026 | test 1796736135-be4f | First build on the test link: the whole novella, the bank of 80 quotations, staves, characters, themes, context, exam room, Step by step, games, Through the year, penny-serial look |
+| 1 | 8 Dec 2026 | live 1796736216-c9cb | The same build made live with Daisy's yes |
