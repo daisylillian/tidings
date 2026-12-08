@@ -1,57 +1,26 @@
-/* Arcs and the map. ARCS: how far each person accepts responsibility at five points in the evening (0 to 10), as a reading and not a measurement.
-   RELATIONS: who is tied to whom, and how. Quotations in « » must be exact bank fragments. */
-const ARC_STOPS=["The start of the play","The end of Act 1","The end of Act 2","After the Inspector leaves","The last telephone call"];
+/* Arcs and the map. ARCS: how far a character cares for others at the end of each stave (0 to 10), a reading and not a measurement.
+   RELATIONS: who is tied to whom, and how. Quotations in “ ” must be in the novella. */
+const ARC_STOPS=["The end of Stave 1","The end of Stave 2","The end of Stave 3","The end of Stave 4","The end of Stave 5"];
 const ARCS=[
-{who:"sheila",label:"Sheila",pts:[
- {v:1,why:"She is «very pleased with life and rather excited». Nothing has asked anything of her yet."},
- {v:5,why:"She protests that the girls are people, then learns her own part, and runs out of the room."},
- {v:7,why:"She returns the ring and warns the others about what the Inspector knows."},
- {v:9,why:"She and Eric stand against their parents, and she says «It frightens me the way you talk.»"},
- {v:9,why:"Her «No, not yet. It’s too soon. I must think.» keeps the change open: she has not forgotten."}]},
-{who:"eric",label:"Eric",pts:[
- {v:1,why:"He is «not quite at ease, half shy, half assertive». He argues with his father, but not about himself."},
- {v:1,why:"He has said nothing about his own part, and he is keeping it back."},
- {v:2,why:"He walks in distressed at the end of the act, and his part is about to be told."},
- {v:8,why:"He gives his own account and says «the girl’s dead and we all helped to kill her – and that’s what matters»."},
- {v:8,why:"He stands with Sheila against the family’s relief."}]},
-{who:"gerald",label:"Gerald",pts:[
- {v:1,why:"He is «the easy well-bred young man-about-town»: charming, and sure of his place."},
- {v:2,why:"His silence at the name Daisy Renton gives him away, but he has not owned up."},
- {v:5,why:"He tells his story and is visibly moved, but he casts himself as the rescuer."},
- {v:2,why:"He returns with news that no Inspector Goole exists, and he is first to want it all to be over."},
- {v:2,why:"He is ready to say «Everything’s all right now, Sheila.»"}]},
-{who:"birling",label:"Mr Birling",pts:[
- {v:0,why:"He explains that «a man has to mind his own business and look after himself and his own»."},
- {v:1,why:"He is rattled that his sacking of Eva is a subject, and says «I can’t accept any responsibility.»"},
- {v:1,why:"He worries about the scandal and what it might cost him."},
- {v:0,why:"He is relieved. He says the family has been tricked."},
- {v:1,why:"The last call frightens him, but the play does not show him changing."}]},
-{who:"sybil",label:"Mrs Birling",pts:[
- {v:0,why:"She is «a rather cold woman and her husband’s social superior»."},
- {v:0,why:"She is sure of her own good judgement."},
- {v:1,why:"She tells the Inspector «I accept no blame for it at all.» and condemns the father of the child before she knows it is Eric."},
- {v:0,why:"She recovers her certainty as soon as the Inspector is doubted."},
- {v:1,why:"The last call shakes her, but the play does not show her changing."}]}
-];
+{who:"scrooge",label:"Scrooge",pts:[
+ {v:1,why:"He has refused Fred, the collectors and the carol singer. Only fear moves him, when he begs Marley to speak comfort."},
+ {v:3,why:"He has cried for the boy at school and wished he had given the singer something, but he forces the cap down on the Spirit’s light."},
+ {v:5,why:"He asks whether Tim will live and hears his own words turned against him."},
+ {v:8,why:"He asks to see “some tenderness connected with a death”, and vows to change."},
+ {v:10,why:"He becomes “a second father” to Tim and keeps Christmas all the year."}]},
+{who:"fred",label:"Fred",pts:[
+ {v:9,why:"He refuses to quarrel and invites his uncle anyway."},{v:9,why:"Absent, but Fan’s “large heart” lives on in him."},
+ {v:9,why:"He toasts Scrooge at his party and says he will keep asking."},{v:10,why:"In the vision he has been kind to Bob after Tim’s death."},
+ {v:10,why:"He welcomes Scrooge without a word of reproach."}]}];
 const RELATIONS=[
-{a:"birling",b:"sybil",kind:"family",label:"Husband and wife",note:"She is «her husband’s social superior». The marriage is part of how the family sees its own status."},
-{a:"birling",b:"sheila",kind:"family",label:"Father and daughter",note:"He is proud of her engagement, because it joins his firm to the Crofts."},
-{a:"birling",b:"eric",kind:"family",label:"Father and son",note:"Eric says «you’re not the kind of father a chap could go to when he’s in trouble»."},
-{a:"sybil",b:"sheila",kind:"family",label:"Mother and daughter",note:"They are foils: the mother holds to her certainty, the daughter learns to question."},
-{a:"sybil",b:"eric",kind:"family",label:"Mother and son",note:"Sybil condemns the father of the child before she knows it is her own son."},
-{a:"sheila",b:"eric",kind:"family",label:"Sister and brother",note:"They stand together against their parents in Act 3."},
-{a:"sheila",b:"gerald",kind:"romance",label:"Engaged",note:"The engagement is what the dinner celebrates. Sheila returns the ring in Act 2."},
-{a:"gerald",b:"birling",kind:"power",label:"Two firms, one marriage",note:"The engagement ties the larger Crofts firm to Birling and Co."},
-{a:"birling",b:"eva",kind:"harm",label:"Sacked her",note:"September 1910: she led a strike for higher pay and was dismissed."},
-{a:"sheila",b:"eva",kind:"harm",label:"Had her dismissed",note:"January 1911: Sheila’s jealous complaint at Milwards cost Eva her second job."},
-{a:"gerald",b:"eva",kind:"harm",label:"Kept her, then left",note:"As Daisy Renton she was rescued by Gerald, who ended the affair and left on business."},
-{a:"eric",b:"eva",kind:"harm",label:"The father of her child",note:"Eric’s part comes out in Act 3: she asked the charity for help while pregnant with his child."},
-{a:"sybil",b:"eva",kind:"harm",label:"Refused her help",note:"Spring 1912: Sybil used her influence on the charity committee to turn her away."},
-{a:"inspector",b:"birling",kind:"inquiry",label:"Questions him first",note:"One person at a time: Birling is the first link in the chain."},
-{a:"inspector",b:"sheila",kind:"inquiry",label:"Questions her second",note:"He lets her tell her own part."},
-{a:"inspector",b:"gerald",kind:"inquiry",label:"Questions him third",note:"Sheila presses Gerald, and the Inspector lets him tell his own story."},
-{a:"inspector",b:"sybil",kind:"inquiry",label:"Questions her fourth",note:"He waits, and lets her condemn herself."},
-{a:"inspector",b:"eric",kind:"inquiry",label:"Questions him last",note:"Eric arrives at the end of Act 2 and tells his part in Act 3."},
-{a:"edna",b:"sybil",kind:"service",label:"Serves",note:"Edna clears the glasses and announces the Inspector: «Please, sir, an inspector’s called.»"},
-{a:"edna",b:"inspector",kind:"service",label:"Announces him",note:"The first outsider the family meets is through the person they do not see."}
-];
+{a:"scrooge",b:"marley",kind:"work",label:"Business partners",note:"Partners for many years; Marley is Scrooge’s double, and his warning."},
+{a:"scrooge",b:"fred",kind:"family",label:"Uncle and nephew",note:"Fred keeps inviting him, and in Stave 5 Scrooge asks to be let in."},
+{a:"scrooge",b:"fan",kind:"family",label:"Brother and sister",note:"She brought him home from school, and left one child: Fred."},
+{a:"fan",b:"fred",kind:"family",label:"Mother and son",note:"Fred carries on his mother’s “large heart”."},
+{a:"scrooge",b:"bob",kind:"work",label:"Master and clerk",note:"Fifteen shillings, one coal; then a raise and another coal-scuttle."},
+{a:"bob",b:"tim",kind:"family",label:"Father and son",note:"Tim rides home on Bob’s shoulder; in the vision Bob weeps for him."},
+{a:"bob",b:"mrsc",kind:"family",label:"Husband and wife",note:"The same toast, two answers: he forgives Scrooge and she does not."},
+{a:"scrooge",b:"tim",kind:"care",label:"A second father",note:"The child whose life depends on whether Scrooge changes."},
+{a:"scrooge",b:"fezziwig",kind:"work",label:"Apprentice and master",note:"Fezziwig showed him the power to make work happy."},
+{a:"scrooge",b:"belle",kind:"love",label:"Once engaged",note:"She released him when Gain took her place."},
+{a:"scrooge",b:"collectors",kind:"care",label:"Refused, then paid",note:"Prisons and workhouses in Stave 1; back-payments in Stave 5."}];

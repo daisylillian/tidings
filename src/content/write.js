@@ -1,64 +1,50 @@
 /* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words).
-   Quotations in « » must be exact bank fragments. Shapes and timings are advice, not AQA rules. */
+   Quotations in “ ” must be in the novella. Shapes and timings are advice, not AQA rules. */
 const THESIS={
  frames:[
-  {k:"a",label:"Priestley presents … as …",t:"Priestley presents {focus} as {role}, using {method} to suggest {purpose}."},
-  {k:"b",label:"Through …",t:"Through {focus}, Priestley uses {method} to argue {purpose}."},
-  {k:"c",label:"To what extent …",t:"To a large extent, {focus} shows {purpose}, because Priestley uses {method} to make the audience see it."}],
- methods:["dramatic-irony","stage-direction","contrast","rhetoric","foreshadowing","juxtaposition","repetition","foil"],
- roles:{changes:"someone who learns, late but really",unchanged:"someone who refuses to learn",between:"someone caught between the old way and the new"},
- ideaRoles:{R:"a debt that falls due whether or not anyone is ready to pay",C:"a wall that decides who is protected and who is not",W:"a measure of who is believed and who is not",Y:"a test of who can still learn",H:"a polite surface with something else underneath"},
+  {k:"a",label:"Dickens presents … as …",t:"Dickens presents {focus} as {role}, using {method} to suggest {purpose}."},
+  {k:"b",label:"Through …",t:"Through {focus}, Dickens uses {method} to argue {purpose}."},
+  {k:"c",label:"How far …",t:"To a large extent, {focus} shows {purpose}, because Dickens uses {method} to make the reader see it."}],
+ methods:["motif","symbol","contrast","foil","repetition","allegory","cyclical-structure","narrative-voice"],
+ roles:{changes:"someone who learns, slowly and then completely",unchanged:"a fixed point that shows up Scrooge",between:"someone whose fate depends on another’s choices"},
+ ideaRoles:{R:"a debt everyone owes, whether they admit it or not",P:"something measured in coal, clothes and food",G:"a fear that hardens into a habit",K:"a choice that costs time and pride as well as money",I:"a shell that protects and imprisons",T:"a chain that can still be broken",C:"a practice to keep all the year",F:"the measure of how adults use their power"},
  purposes:{
-  R:["that responsibility is shared and cannot be handed on","that nobody can live as if their actions touch only themselves"],
-  C:["that money and rank protect some people’s choices and remove other people’s","that a society which values profit over people will hurt its poorest"],
-  W:["that women are judged and silenced in ways that men are not","that the people with least power are the easiest to blame"],
-  Y:["that the young are more willing to learn, and the old more likely to hold on","that willingness to change matters more than age"],
-  H:["that respectability can be a way of not looking","that a family’s image can matter more than a person’s life"]}
+  R:["that every person is responsible for the welfare of others","that business should serve people, not the other way round"],
+  P:["that poverty is real and specific, not a number","that the rich must see the poor as people"],
+  G:["that greed shuts a person off from love and from other people","that greed grows from fear and can be undone"],
+  K:["that small acts of kindness change lives","that kindness is a duty as well as a pleasure"],
+  I:["that isolation is a choice that harms the chooser","that belonging must be offered and accepted"],
+  T:["that anyone can change if they choose to","that change must be proved in action and over time"],
+  C:["that the spirit of Christmas should last all year","that Christian charity means caring for the poor now"],
+  F:["that neglected children become a whole society’s problem","that love in a family matters more than wealth"]}
 };
 const UPGRADES=[
-{id:"u01",weak:"Mr Birling is arrogant.",
- better:{t:"Birling is presented as arrogant: he is certain that the ship is «unsinkable, absolutely unsinkable».",moves:["Add a quotation"]},
- best:{t:"Priestley makes Birling’s certainty comic: the repeated «absolutely» piles one extreme on another, so that when the audience knows the Titanic sank, his judgement on everything else falls with it.",moves:["Zoom in on a word","Say what it does","Link to what the audience knows"],ao:["AO1","AO2","AO3"]}},
-{id:"u02",weak:"Sheila changes in the play.",
- better:{t:"Sheila changes from «very pleased with life» to someone who questions her parents.",moves:["Add a quotation"]},
- best:{t:"Priestley may use Sheila to show that the young can learn: her early «very pleased with life» is replaced by «It frightens me the way you talk.», which suggests she can now see what her family cannot.",moves:["Tentative verb","Set two lines side by side","Say what the contrast shows"],ao:["AO1","AO2"]}},
-{id:"u03",weak:"The Inspector says the family are all guilty.",
- better:{t:"The Inspector tells the family «each of you helped to kill her».",moves:["Add a quotation"]},
- best:{t:"The Inspector’s plural «each of you» refuses the family any place to hide, and the audience may feel it aimed at them as well.",moves:["Zoom in on a word","Say what it does","Widen to the audience"],ao:["AO1","AO2"]}},
-{id:"u04",weak:"Mrs Birling is horrible to Eva.",
- better:{t:"Mrs Birling is cold about Eva, saying «Girls of that class –».",moves:["Add a quotation"]},
- best:{t:"The demonstrative «that» in «Girls of that class –» pushes Eva away as a category, and the unfinished dash suggests Mrs Birling assumes everyone agrees with her.",moves:["Zoom in on a word","Notice the punctuation","Say what it does"],ao:["AO2"]}},
-{id:"u05",weak:"The doorbell is important.",
- better:{t:"The doorbell rings just as Birling finishes his speech about looking after himself.",moves:["Say when it happens"]},
- best:{t:"Priestley times the doorbell, «the sharp ring of a front door bell», to cut across Birling’s advice about minding «his own business», so that the world answers him before any character does.",moves:["Quote the stage direction","Link two moments","Say what it does"],ao:["AO1","AO2"]}},
-{id:"u06",weak:"Priestley uses lighting.",
- better:{t:"The lighting changes from «pink and intimate» to «brighter and harder».",moves:["Add a quotation"]},
- best:{t:"The shift from «pink and intimate» to «brighter and harder» may stage the family’s comfort being exposed, so the audience sees the change before any character explains it.",moves:["Tentative verb","Say what it does to the audience"],ao:["AO2"]}},
-{id:"u07",weak:"Eric is a drunk.",
- better:{t:"Eric admits he was in a state when «a chap easily turns nasty».",moves:["Add a quotation"]},
- best:{t:"Eric’s «a chap easily turns nasty» makes his own act a general truth about young men, which may suggest he is both ashamed and looking for an excuse.",moves:["Zoom in on a phrase","Offer two readings"],ao:["AO1","AO2"]}},
-{id:"u08",weak:"Birling does not care about Eva.",
- better:{t:"Birling says he cannot accept «any responsibility».",moves:["Add a quotation"]},
- best:{t:"Birling’s «I can’t accept any responsibility.» is flat and absolute, so the audience hears a man who has stopped listening, which makes his later panic about the scandal more telling.",moves:["Quote the whole line","Say what the tone does","Link to a later moment"],ao:["AO1","AO2"]}},
-{id:"u09",weak:"At the end there is a phone call.",
- better:{t:"The play ends with a phone call that says «a police inspector is on his way here».",moves:["Add a quotation"]},
- best:{t:"Ending on a call that announces «a police inspector is on his way here» turns relief into suspense, and the audience is left in the family’s position: waiting for the knock.",moves:["Say what it does to the mood","Link to the audience"],ao:["AO2"]}},
-{id:"u10",weak:"Priestley wants us to be more responsible.",
- better:{t:"Priestley uses the Inspector to speak to the audience: «We are members of one body».",moves:["Add a quotation"]},
- best:{t:"The Inspector’s switch to «We» in «We are members of one body» may be Priestley speaking to an audience that has just come through a war, and asking them to build a society that looks after each other.",moves:["Zoom in on a word","Link to 1945","Offer a reading"],ao:["AO1","AO2","AO3"]}}
-];
+{id:"u01",weak:"Scrooge is mean.",
+ better:{t:"Scrooge is presented as mean: Bob’s fire is so small “it looked like one coal”.",moves:["Add a quotation"]},
+ best:{t:"Dickens turns Scrooge’s meanness into a condition of Bob’s work: the hyperbole of a fire that “looked like one coal” is comic and cruel at once, and it sets up the new coal-scuttle of Stave 5.",moves:["Zoom in on a word","Say what it does","Link to a later moment"],ao:["AO1","AO2"]}},
+{id:"u02",weak:"Scrooge changes at the end.",
+ better:{t:"By the end Scrooge says “I am not the man I was.”",moves:["Add a quotation"]},
+ best:{t:"Dickens proves Scrooge’s change in action as well as words: the vow “I will honour Christmas in my heart” becomes a raise for Bob and care for Tim, so the change is measured over years, not one morning.",moves:["Set two moments side by side","Say what the contrast shows"],ao:["AO1","AO2"]}},
+{id:"u03",weak:"The Cratchits are poor but happy.",
+ better:{t:"The Cratchits are happy even though the goose is “Eked out by apple-sauce and mashed potatoes”.",moves:["Add a quotation"]},
+ best:{t:"The verb “Eked” lets the reader feel the work of making food enough, so the Cratchits’ happiness is real but never makes their poverty smaller.",moves:["Zoom in on a word","Hold two ideas together"],ao:["AO1","AO2"]}},
+{id:"u04",weak:"Dickens wanted to help the poor.",
+ better:{t:"Dickens wanted readers to help the poor, which is why the Spirit shows Ignorance and Want.",moves:["Tie context to a moment"]},
+ best:{t:"Written after reports on child labour exposed conditions in mines and workshops, the allegory of Ignorance and Want makes the reader look at neglected children, and the Spirit’s “Doom, unless the writing be erased” leaves the choice with society.",moves:["Context that changes the reading","Say who must act"],ao:["AO1","AO3"]}},
+{id:"u05",weak:"Fred is nice.",
+ better:{t:"Fred is kind and calls Christmas “a kind, forgiving, charitable, pleasant time”.",moves:["Add a quotation"]},
+ best:{t:"Dickens makes Fred a foil to his uncle: the easy list “kind, forgiving, charitable, pleasant” offers everything Scrooge refuses, and Fred’s refusal to quarrel puts that forgiveness into practice.",moves:["Name the method","Say what it does"],ao:["AO1","AO2"]}}];
 const REVISE_TASKS=[
 {k:"zoom",h:"Zoom in",t:"Choose one word in your quotation and give it a sentence of its own: what does that word suggest, and why that word and not another?"},
-{k:"second",h:"A second reading",t:"Add a sentence that begins ‘Alternatively,’ or ‘However, it could also suggest …’ and offers a different reading of the same line."},
+{k:"second",h:"A second reading",t:"Add a sentence that offers a different reading of the same line, then say which has more evidence."},
 {k:"verbs",h:"Sharper verbs",t:"Swap every ‘shows’ for a more exact verb: suggests, exposes, undercuts, softens, insists, hints."},
 {k:"context",h:"Context that matters",t:"Add one piece of context that changes how a line reads. Ask: so what does that make the line mean?"},
-{k:"link",h:"Link to the whole play",t:"Add a sentence that links this moment to an earlier or later one, with a short quotation from it."},
-{k:"cut",h:"Cut it down",t:"Cut ten words that do nothing. Look first at sentences that retell the story."}
-];
+{k:"link",h:"Link to the whole novella",t:"Add a sentence that links this moment to an earlier or later stave, with a short quotation from it."},
+{k:"cut",h:"Cut it down",t:"Cut ten words that do nothing. Look first at sentences that retell the story."}];
 /* the scan words (AO check): a scan for evidence of each objective, not a mark */
 const AOCHECK={
  hedge:["may","might","could","suggests","suggest","perhaps","possibly","seems","one reading","arguably","implies","appears"],
  effect:["suggests","shows","makes","implies","conveys","creates","emphasises","presents","reveals","hints","exposes","undercuts"],
- context:["1912","1945","Priestley","audience","Edwardian","Titanic","welfare","capitalis","socialis","suffrage","generation","war","class","Victorian","society"],
- link:["later","earlier","whereas","similarly","in contrast","however","by the end","at the start","compare","echoes"]
+ context:["1843","Victorian","Dickens","reader","Poor Law","workhouse","Malthus","Christian","charity","poverty","society","ragged school","child labour"],
+ link:["later","earlier","whereas","similarly","in contrast","however","by the end","at the start","compare","echoes","stave"]
 };
