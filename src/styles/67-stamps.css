@@ -57,3 +57,13 @@ svg.st-plate{overflow:hidden;border-radius:1px}
 .st .snow-b{transform-box:view-box}
 html[data-calm] .st :is(.an-gl,.snow-b){animation:none!important}
 @media (prefers-reduced-motion:reduce){.st :is(.an-gl,.snow-b){animation:none!important}}
+/* modelling (8 Dec 2026, second overhaul): each washed shape is shaded with fine hatching towards its shadow side, and the
+   plate's ink takes a slightly bitten, hand-printed edge. Small emblems stay clean: the hatching would only blur them. */
+.st .qm{display:none}
+.st-plate .qm{display:inline;fill:url(#td-hm);mask:url(#td-side);opacity:.7;pointer-events:none}
+.st-plate>g{filter:url(#td-rough)}
+html[data-read="clear"] .st-plate>g{filter:none}
+/* the title-page door: Brunswick green over grained wood */
+.st-title{--td-door:#4e6f58;--td-door2:#41604b}
+.st .qmane{--wash:color-mix(in srgb,var(--wa-brass) 72%,var(--wa-brown))}
+.idea-pl .st-nick{display:none}

@@ -1326,6 +1326,16 @@ svg.st-plate{overflow:hidden;border-radius:1px}
 .st .snow-b{transform-box:view-box}
 html[data-calm] .st :is(.an-gl,.snow-b){animation:none!important}
 @media (prefers-reduced-motion:reduce){.st :is(.an-gl,.snow-b){animation:none!important}}
+/* modelling (8 Dec 2026, second overhaul): each washed shape is shaded with fine hatching towards its shadow side, and the
+   plate's ink takes a slightly bitten, hand-printed edge. Small emblems stay clean: the hatching would only blur them. */
+.st .qm{display:none}
+.st-plate .qm{display:inline;fill:url(#td-hm);mask:url(#td-side);opacity:.7;pointer-events:none}
+.st-plate>g{filter:url(#td-rough)}
+html[data-read="clear"] .st-plate>g{filter:none}
+/* the title-page door: Brunswick green over grained wood */
+.st-title{--td-door:#4e6f58;--td-door2:#41604b}
+.st .qmane{--wash:color-mix(in srgb,var(--wa-brass) 72%,var(--wa-brown))}
+.idea-pl .st-nick{display:none}
 
 /* LATER ROOMS AND HOOKS: Morning, folds inside panels, labels, the glossary, mix-ups, debates, timelines, paths, holding Eva */
 /* Morning: the next day. Daylight through the window, the lamp out, the paper a little paler, the decanter empty */
@@ -1431,56 +1441,69 @@ details.fold>summary{padding:8px 12px}
 .th-node.lit{background:var(--who-c,var(--string));border-color:color-mix(in oklab,var(--who-c,var(--string)),#000 25%);transform:scale(1.2)}
 .th-node[disabled]{opacity:.3}
 /* Trace (Hereafter's model): the whole play on one line, the picker, then the thread step by step */
-.tr-scope{margin:4px 0 18px;padding:12px 0 6px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.tr-scope-h{margin:0 0 2px;font-family:var(--f-ui);font-size:.9rem;color:var(--muted)}
-.tr-scope-h b{color:var(--ink);font-weight:500}
-.tr-scope-svg{display:block;width:100%;height:auto;overflow:visible}
-.tr-base{stroke:var(--rule-2);stroke-width:1.5}
-.tr-sep{stroke:var(--rule-2);stroke-width:1.5}
-.tr-tick{stroke:var(--rule-2);stroke-width:1}
-.tr-al{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:15px;fill:var(--ink)}
-.tr-at{font-family:var(--f-body);font-style:italic;font-size:13px;fill:var(--muted)}
-.tr-band.locked{opacity:.35}
-.tr-ph{display:none}
-.tr-ph .tr-al{font-size:14px}
-@media (max-width:640px){.tr-wide{display:none}.tr-ph{display:block}}
-.tr-arc{fill:none;stroke:var(--string);stroke-width:2}
-.tr-dot{fill:var(--string);stroke:var(--card);stroke-width:2}
-.tr-pick{display:grid;gap:10px;margin:0 0 6px}
-.tr-row{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:start}
-.tr-lab{margin:6px 0 0;font-family:var(--f-ui);font-weight:500;color:var(--ink)}
-.tr-lab em{display:block;font-family:var(--f-body);font-weight:400;font-size:.82rem;color:var(--muted)}
-.tr-opts{display:flex;flex-wrap:wrap;gap:6px}
-.tr-empty{margin-top:14px}
-.tr-trail{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule)}
-.tr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:8px}
-.tr-kind{margin:0;font-family:var(--f-body);font-style:italic;color:var(--port)}
-.tr-name{margin:2px 0 4px;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;color:var(--ink)}
-.tr-thesis{margin:0;max-width:62ch;font-size:1.05rem}
-.tr-count{margin:0;text-align:right;font-family:var(--f-ui);font-size:.85rem;color:var(--muted);flex:none}
-.tr-count b{display:block;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:2.2rem;line-height:1;color:var(--string)}
-.tr-steps{list-style:none;margin:14px 0 0;padding:0;position:relative}
-.tr-steps::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:0;border-left:2px dotted var(--string)}
-.tr-act{position:relative;padding:14px 0 4px 58px}
-.tr-act .locked{margin:0}
-.tr-act-h{margin:0;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.25rem;color:var(--port)}
-.tr-act-h span{font-family:var(--f-body);font-style:italic;font-weight:400;font-size:1rem;color:var(--muted)}
-.tr-act-p{margin:4px 0 0;max-width:70ch;color:var(--muted)}
-.tr-step{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:start;padding:14px 0 14px 58px;border-bottom:1px solid var(--rule)}
-.tr-no{position:absolute;left:0;top:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--string);background:var(--card);display:grid;place-items:center;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;color:var(--string)}
-.tr-body h5{margin:0 0 4px;font-family:var(--f-ui);font-weight:500;font-size:1.02rem;color:var(--ink)}
-.tr-body blockquote{margin:0 0 4px;padding:0;font-family:var(--f-body);font-size:1.08rem;color:var(--port)}
-.tr-body cite{display:block;font-style:normal;font-family:var(--f-ui);font-size:.8rem;color:var(--muted)}
-.tr-body p{margin:0;max-width:70ch}
-.tr-essay{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 14px}
-.tr-essay>div{border:1px solid var(--ink);padding:14px 16px;background:var(--card)}
-.tr-essay h4{margin:2px 0 6px;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem}
-.tr-essay p{margin:0 0 6px}
-@media (max-width:640px){.tr-row{grid-template-columns:1fr}.tr-lab{margin:0}.tr-step{grid-template-columns:1fr;padding-left:52px}.tr-act{padding-left:52px}.tr-no{width:38px;height:38px;font-size:1rem}.tr-steps::before{left:18px}.tr-essay{grid-template-columns:1fr}.tr-head{align-items:flex-start}}
-@media print{.tr-scope{display:none}}
 
 /* an act's cover is floated beside the opening; panels make room for it rather than sliding underneath */
 :is(#v-act,.view):has(>figure.cover-art) .panel{display:flow-root}
+
+/* TRACE, after Hereafter's (8 Dec 2026): the telescope (the whole novella on one line, a point for every moment, the
+   thread's moments lit and joined), the three rows to choose from, then the thread as numbered moments. */
+.tr-scope{margin:0 0 22px;padding:4px 0 10px;border-bottom:1px solid var(--rule)}
+.tr-scope-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-follow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:none;border:1px solid var(--red);padding:6px 10px;min-height:32px;cursor:pointer}
+.tr-follow:hover{background:color-mix(in srgb,var(--red) 8%,transparent)}
+.tr-scope-svg{display:block;width:100%;height:auto;overflow:visible}
+.tr-base{stroke:var(--ink);stroke-width:1.2;opacity:.75}
+.tr-brk{fill:none;stroke:var(--ink);stroke-width:1;opacity:.55}
+.tr-al{font-family:var(--f-head);fill:var(--ink);font-size:17px}
+.tr-rn{font-weight:700}
+.tr-tg{font-variant:small-caps;letter-spacing:.1em;font-size:16px}
+.tr-pt{fill:var(--card,#fffaf0);stroke:color-mix(in srgb,var(--ink) 45%,transparent);stroke-width:1.2}
+.tr-dot{fill:var(--red);stroke:var(--card,#fffaf0);stroke-width:1.5}
+.tr-ref{font-family:var(--f-mono);font-size:10.5px;fill:color-mix(in srgb,var(--ink) 45%,transparent)}
+.tr-ref.on{fill:var(--red);font-weight:500}
+.tr-arc{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;opacity:.85}
+.tr-band.locked{opacity:.35}
+.tr-ph{display:none}
+@media (max-width:640px){.tr-wide{display:none}.tr-ph{display:block}.tr-ph .tr-al{font-size:15px}}
+.tr-pick{display:grid;gap:14px;margin:0 0 8px}
+.tr-row{display:grid;grid-template-columns:170px 1fr;gap:6px 18px;align-items:start}
+.tr-lab{margin:8px 0 0}
+.tr-lab span{display:block;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-lab em{display:block;font-family:var(--f-head);font-style:italic;font-size:.86rem;line-height:1.35;color:var(--muted)}
+.tr-opts{display:flex;flex-wrap:wrap;gap:6px}
+.tr-opts .tog{font-family:var(--f-head);font-size:1.02rem}
+.tr-opts .tog[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.tr-empty{margin-top:16px}
+.tr-trail{margin-top:26px;padding-top:22px;border-top:1px solid var(--rule)}
+.tr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:10px}
+.kick{margin:0;font-style:normal;font-family:var(--f-head);font-variant:small-caps;letter-spacing:.14em;font-size:1rem;color:var(--red)}
+.tr-name{margin:0 0 6px;font-family:var(--f-poster);font-weight:400;font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;letter-spacing:-.01em;color:var(--ink)}
+.tr-line{margin:0;max-width:34ch;font-size:1.2rem;line-height:1.4}
+.tr-count{margin:0;text-align:right;flex:none}
+.tr-count b{display:block;font-family:var(--f-poster);font-weight:400;font-style:italic;font-size:2.6rem;line-height:1;color:var(--red)}
+.tr-count span{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-steps{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tr-steps::before{content:"";position:absolute;left:33px;top:20px;bottom:20px;border-left:2px dotted var(--red)}
+.tr-step{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;padding:14px 0 14px 88px;border-bottom:1px solid var(--rule);min-height:96px}
+.tr-no{position:absolute;left:0;top:50%;transform:translateY(-50%);width:66px;height:66px;border-radius:50%;border:2px solid var(--red);background:var(--paper,var(--card));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tr-no b{font-family:var(--f-mono);font-weight:500;font-size:.92rem;color:var(--red)}
+.tr-no small{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tr-body h5{margin:0 0 4px;font-family:var(--f-head);font-weight:400;font-size:1.2rem;color:var(--ink)}
+.tr-q{margin:0 0 2px;padding:0;border:0;font-family:var(--f-poster);font-style:italic;font-size:1.18rem;line-height:1.35;color:var(--red)}
+.tr-who{margin:0 0 4px;font-family:var(--f-head);font-style:italic;font-size:.86rem;color:var(--muted)}
+.tr-says{margin:0;max-width:64ch}
+.tr-go{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.tr-essay{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 14px}
+.tr-essay>div{border:1px solid var(--ink);padding:16px 18px;background:var(--card)}
+.tr-essay h4{margin:4px 0 8px;font-family:var(--f-poster);font-weight:400;font-size:1.35rem}
+.tr-essay p{margin:0 0 8px}
+.tr-qn{font-family:var(--f-poster);font-style:italic;font-size:1.08rem}
+@media (max-width:640px){.tr-row{grid-template-columns:1fr}.tr-lab{margin:0}.tr-step{grid-template-columns:1fr;padding-left:72px;align-items:start}.tr-no{width:54px;height:54px;top:16px;transform:none}.tr-steps::before{left:27px}.tr-go{flex-direction:row;flex-wrap:wrap}.tr-essay{grid-template-columns:1fr}.tr-head{flex-wrap:wrap}.tr-count{text-align:left}}
+@media print{.tr-scope{display:none}}
+/* Read the novella: the moments as headings in the text, and the line arrived at from Trace */
+.rd-part{margin:26px 0 10px;font-family:var(--f-head);font-weight:400;font-size:1.2rem;color:var(--ink);border-top:1px solid var(--rule);padding-top:12px}
+.rd-part span{font-family:var(--f-mono);font-size:.8rem;color:var(--red);margin-right:6px}
+.rd-p.rd-hit{background:color-mix(in srgb,var(--lp-gold,#c99a3c) 16%,transparent);box-shadow:-10px 0 0 color-mix(in srgb,var(--lp-gold,#c99a3c) 16%,transparent),10px 0 0 color-mix(in srgb,var(--lp-gold,#c99a3c) 16%,transparent)}
 
 /* STEP BY STEP: the calmer route (grades 3 to 5). Calm, roomy, large type, one thing at a time. No folder tabs, no
    stamps on the reading text, no tilt; plain paper cards with generous space. The five dots across the top are the
@@ -2036,6 +2059,15 @@ figure.plate:hover{transform:translateY(-2px)}
 .pg-cast li{animation:td-step .7s cubic-bezier(.2,.8,.2,1) both}
 .pg-cast li:nth-child(2){animation-delay:.08s}.pg-cast li:nth-child(3){animation-delay:.16s}.pg-cast li:nth-child(4){animation-delay:.24s}.pg-cast li:nth-child(5){animation-delay:.32s}.pg-cast li:nth-child(6){animation-delay:.4s}.pg-cast li:nth-child(7){animation-delay:.48s}.pg-cast li:nth-child(8){animation-delay:.56s}
 @keyframes td-step{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+/* the title page: rest a pointer on the door (or tap it) and the knocker is, for a moment, Marley's face, "with a dismal
+   light about it". Under Calmer motion and reduced motion nothing moves. */
+.st-title .knock{transform-box:fill-box;transform-origin:50% 30%}
+.bk-hero:is(:hover,:active) .st-title .knock{animation:td-marley 2.6s ease-in-out}
+@keyframes td-marley{0%,100%{filter:none}30%,65%{filter:grayscale(1) brightness(1.25) sepia(.3) hue-rotate(150deg) drop-shadow(0 0 3px rgba(190,220,210,.9))}}
+/* the lamp on its post, and the fanlight, flicker a very little, as gas does */
+.st-title .an-gl{animation:td-gas 5s ease-in-out infinite}
+@keyframes td-gas{0%,100%{opacity:.22}40%{opacity:.3}46%{opacity:.25}52%{opacity:.31}}
+@media (prefers-reduced-motion:reduce){.st-title .knock,.st-title .an-gl{animation:none!important}}
 
 /* Through the year (src/features/year.js): a charm hanging from the foot of the masthead. The red thread, gaslight gold, one ink. */
 .yr{position:absolute;left:0;right:0;bottom:-30px;height:30px;pointer-events:none;z-index:31}
@@ -2497,6 +2529,35 @@ dialog#edlg{border-top:1px solid var(--rule)}
 .tp-being{font-family:var(--f-poster);font-style:italic;font-size:clamp(1.3rem,4.4cqi,2rem);line-height:1.15;color:var(--port);margin:0 0 8px}
 .tp-by{font-family:var(--f-head);text-transform:uppercase;letter-spacing:.24em;font-size:.8rem;color:var(--ink);margin:0 0 18px}
 .prog .home-title{padding:0 30px}
+/* theme tiles: the vignette sits on the card's own paper, as a book's tailpiece does, with no square of its own */
+.idea-card .idea-pl{margin:6px 0 4px;border-bottom:1px solid var(--rule)}
+.idea-card .idea-pl .st-ground{fill:none}
+.idea-card .idea-pl .st-rule,.idea-card .idea-pl [class*="st-corner"]{display:none}
+.idea-card .idea-pl svg{height:150px;margin:0 auto}
+/* Fog (second overhaul): the night keeps the book's own inks. Filled buttons are carol red with cream lettering, not a
+   pale salmon; the red that marks words is lifted only as far as it must be to read; the title page goes gilt. */
+:root:is([data-theme="fog"],[data-theme="dark"]){--red:#f0645a;--pri:#a8262e;--pri-ink:#fbf1df;--string:#c9504a;--index-top:#c9504a;--bad:#f0645a}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--red:#f0645a;--pri:#a8262e;--pri-ink:#fbf1df;--string:#c9504a;--index-top:#c9504a;--bad:#f0645a}}
+:root:is([data-theme="fog"],[data-theme="dark"]) :is(.bk-btn.pri,.tools .tool-steps[aria-pressed="true"],.tr-opts .tog[aria-pressed="true"],.hp-n,.cat-init,.ribbon){background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+:root:is([data-theme="fog"],[data-theme="dark"]) .home-title{color:var(--gilt-ink)}
+:root:is([data-theme="fog"],[data-theme="dark"]) .tp-being{color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) :is(.bk-btn.pri,.tools .tool-steps[aria-pressed="true"],.tr-opts .tog[aria-pressed="true"],.hp-n,.cat-init,.ribbon){background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+ :root:not([data-theme]) .home-title{color:var(--gilt-ink)}:root:not([data-theme]) .tp-being{color:var(--ink)}}
+
+/* PAGE MANNER, after Hereafter's: the page's name as a small-capital kicker, a phrase for the heading with a full stop,
+   and its first letter set as an engraved initial, red in a square of fine double rule */
+.head>.kick{font-style:normal!important;font-variant:small-caps;letter-spacing:.14em;font-size:1rem;color:var(--red)}
+.head .h2::first-letter{color:var(--red);font-style:normal}
+.head.has-ph .h2::first-letter{color:inherit}
+.head .ini{display:inline-grid;place-items:center;width:1.28em;height:1.24em;margin:0 .12em 0 0;vertical-align:-.12em;font-size:.8em;padding-top:.04em;line-height:1;color:var(--red);border:1px solid var(--red);box-shadow:inset 0 0 0 3px var(--paper,#f6f0e2),inset 0 0 0 4px color-mix(in srgb,var(--red) 55%,transparent);background:repeating-linear-gradient(-45deg,transparent 0 3px,color-mix(in srgb,var(--red) 10%,transparent) 3px 4px)}
+/* chips and controls in a period serif; the small labels in the typewriter capitals the toolbar uses */
+:root{--f-ui:"Old Standard TT","Didot",Georgia,serif;--f-type:var(--f-mono,"IBM Plex Mono",ui-monospace,monospace)}
+/* the toast: a slip of paper with an inked rule, not a dark bar with a coloured edge */
+.toast{background:var(--card,#fffaf0);color:var(--ink);border:1px solid var(--ink);border-left-width:1px;border-radius:2px;box-shadow:inset 0 0 0 3px var(--card,#fffaf0),inset 0 0 0 4px var(--rule);font-family:var(--f-head);font-weight:400;font-style:italic;padding:12px 18px}
+/* the tailpiece at the foot of every page, after the last stave's own title: rules either side and a sprig above */
+.col-fin{display:flex;align-items:center;gap:14px;width:min(420px,80vw);margin:0 0 18px;font-family:var(--f-poster);font-style:italic;font-size:1.25rem;color:var(--ink)}
+.col-fin::before,.col-fin::after{content:"";flex:1;height:4px;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.col-fin span::after{content:" \2767";font-style:normal;color:var(--red)}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -2519,6 +2580,7 @@ dialog#edlg{border-top:1px solid var(--rule)}
 <nav class="subnav" id="subnav" aria-label="Views in this section" hidden></nav>
 <main id="main" tabindex="-1"></main>
 <footer class="colophon" id="colophon">
+  <p class="col-fin" data-egg="fin"><span>The End of It.</span></p>
   <a class="col-crest" href="https://fishermore.lancs.sch.uk/" target="_blank" rel="noopener" data-egg="crest" aria-label="Fisher More RC High School website (opens in a new tab)"><i class="seal" aria-hidden="true"></i></a>
   <p class="col-school" data-egg="footer"><span class="sc">Fisher More RC High School</span><span class="motto">Fides · Labore · Caritas</span></p>
 </footer>
@@ -2612,10 +2674,13 @@ const ART={
 (()=>{
  if(typeof ART==="undefined")return;
  const NS='xmlns="http://www.w3.org/2000/svg"';
- const P=(c,d)=>`<path class="${c}" d="${d}"/>`;
- const C=(c,x,y,r)=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
- const E=(c,x,y,rx,ry,t)=>`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"${t?` transform="${t}"`:""}/>`;
- const R=(c,x,y,w,h,r)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:""}/>`;
+ /* every washed shape (qk) also carries its own modelling: a copy laid in engraver's hatching that fades in towards the
+    shadow side, lower right, so a shape reads as turned in the light rather than flat. Shown on plates and covers only. */
+ const M=(c,s)=>/^qk\b/.test(c)?s+s.replace(/class="[^"]*"/,'class="qm"'):s;
+ const P=(c,d)=>M(c,`<path class="${c}" d="${d}"/>`);
+ const C=(c,x,y,r)=>M(c,`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`);
+ const E=(c,x,y,rx,ry,t)=>M(c,`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"${t?` transform="${t}"`:""}/>`);
+ const R=(c,x,y,w,h,r)=>M(c,`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:""}/>`);
  const L=(c,d,w)=>`<path class="${c}" d="${d}" style="stroke-width:${w||2}"/>`;
  const G=(t,b,c)=>`<g${t?` transform="${t}"`:""}${c?` class="${c}"`:""}>${b}</g>`;
  const at=(x,y,s,b,r)=>G(`translate(${x} ${y})${r?` rotate(${r})`:""} scale(${s}) translate(-32 -32)`,b);
@@ -2637,7 +2702,12 @@ const ART={
  /* ================= THE SYMBOLS: 64 by 64, centred on 32, 32 ================= */
  const S={
   /* Marley's knocker: a brass face on its plate, the ring hanging below */
-  knocker:()=>C("qk",32,25,18)+C("qg",32,25,15)+P("qh","M17 25A15 15 0 0 0 47 25A15 12 0 0 1 17 25Z")+E("qk",26,22,2.6,1.8)+E("qk",38,22,2.6,1.8)+P("qk","M30.6 24H33.4L34.6 30H29.4Z")+L("qs","M26 33Q32 36.4 38 33",1.8)+L("qs","M19 15Q24 10 29 13M45 15Q40 10 35 13",1.4)+C("qk",32,40,2.6)+`<circle class="qs" cx="32" cy="49" r="10" style="stroke-width:4"/>`,
+  /* the knocker: a lion's-head boss with a curled mane, and the ring hanging from its mouth (redrawn 8 Dec 2026) */
+  knocker:()=>P("qk","M"+Array.from({length:97},(_,i)=>{const t=i/96*Math.PI*2,r=16+3*Math.abs(Math.sin(t*7));return f(32+r*Math.sin(t))+" "+f(24-r*Math.cos(t))}).join("L")+"Z").replace('class="qk"','class="qk qmane"')
+   +L("qs",Array.from({length:14},(_,i)=>{const t=(i+.5)/14*Math.PI*2;return `M${f(32+13*Math.sin(t))} ${f(24-13*Math.cos(t))}Q${f(32+17*Math.sin(t+.12))} ${f(24-17*Math.cos(t+.12))} ${f(32+17*Math.sin(t+.3))} ${f(24-17*Math.cos(t+.3))}`}).join(""),.8)
+   +P("qg","M32 10C40 10 45 16 45 24C45 32 39 37 32 37C25 37 19 32 19 24C19 16 24 10 32 10Z")+P("qh","M38 11C44 15 46 23 43 31C41 34 37 36 34 37C39 30 40 19 38 11Z")
+   +L("qs","M23 18L30 20M41 18L34 20M32 21V29Q30 31 28 30M32 29Q34 31 36 30M27 34Q32 32.4 37 34M22 27Q23 31 26 33M42 27Q41 31 38 33",1)+E("qk",27,23,2.4,1.5)+E("qk",37,23,2.4,1.5)+C("qs",27,23,.5)+C("qs",37,23,.5)
+   +`<circle class="qs" cx="32" cy="49" r="10" style="stroke-width:3.6"/>`+L("qsp","M25 50A7 7 0 0 0 30 57",1),
   /* a chamber candlestick */
   candle:()=>C("qgl an-gl",32,13,13)+P("qg","M32 3C35.6 8 36.6 11.4 36.6 13.8A4.6 4.6 0 0 1 27.4 13.8C27.4 11.4 28.4 8 32 3Z")+P("qr","M32 9C33.4 11.4 34 12.8 34 14A2 2 0 0 1 30 14C30 12.8 30.6 11.4 32 9Z")+R("qk",31.4,17,1.2,3)+R("qk",26,20,12,30,1)+P("qh","M33 21H37V49H33Z")+L("qsp","M28.6 23V45",1.2)+R("qk",23,48,18,4,1)+E("qk",32,54,22,5.2)+E("qp",32,53,15,2.2)+`<circle class="qs" cx="54" cy="50" r="4.4" style="stroke-width:2.4"/>`,
   /* the extinguisher cap */
@@ -2766,7 +2836,7 @@ const ART={
  ART.idea={};for(const k in IDS)ART.idea[k]=emb(S[IDS[k]](),"ic ic-idea ic-idea-"+k);
 
  /* ================= PLATES: cream stock, a ruled border with cut corners, an engraved vignette ================= */
- const rule=(w,h)=>{const c=10,o=5,i=9;return `<path class="qs st-rule" d="M${o+c} ${o}H${w-o-c}L${w-o} ${o+c}V${h-o-c}L${w-o-c} ${h-o}H${o+c}L${o} ${h-o-c}V${o+c}Z" style="stroke-width:1.4"/><rect class="qs st-rule" x="${i+4}" y="${i+4}" width="${w-2*i-8}" height="${h-2*i-8}" style="stroke-width:.5"/>`+[[o+c/2,o+c/2],[w-o-c/2,o+c/2],[o+c/2,h-o-c/2],[w-o-c/2,h-o-c/2]].map(([x,y])=>C("qr",x,y,1.6)).join("")};
+ const rule=(w,h)=>{const c=10,o=5,i=9;return `<path class="qs st-rule" d="M${o+c} ${o}H${w-o-c}L${w-o} ${o+c}V${h-o-c}L${w-o-c} ${h-o}H${o+c}L${o} ${h-o-c}V${o+c}Z" style="stroke-width:1.4"/><rect class="qs st-rule" x="${i+4}" y="${i+4}" width="${w-2*i-8}" height="${h-2*i-8}" style="stroke-width:.5"/>`+[[o+c/2,o+c/2],[w-o-c/2,o+c/2],[o+c/2,h-o-c/2],[w-o-c/2,h-o-c/2]].map(([x,y])=>C("qr st-nick",x,y,1.6)).join("")};
  const plate=(w,h,body,o)=>{o=o||{};return `<svg ${NS} class="st st-plate${o.night?" st-night":""}${o.cls?" "+o.cls:""}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"${o.ratio?` preserveAspectRatio="${o.ratio}"`:""}><rect class="${o.night?"qn":"qp"} st-ground" width="${w}" height="${h}"/>${body}${o.norule?"":rule(w,h)}</svg>`};
  const glow=(x,y,r)=>C("qgl an-gl qglo",x,y,r);
  /* the ground: a hatched mound with snow along its top */
@@ -2777,7 +2847,7 @@ const ART={
  const sq=(sym,o)=>{o=o||{};return plate(200,200,(o.disc===false?"":glow(o.dx||100,o.dy||92,o.dr||62))+(o.under||"")+at(o.x||100,o.y||100,o.s||2.2,S[sym](),o.r)+(o.over||""),{cls:o.cls})};
  ART.plate={};
  /* the eight themes: one plate each */
- const IDEA={R:sq("chain",{s:2.3}),P:sq("workhouse",{s:2.2,y:96,under:ground(200,200,150)}),G:sq("purse",{s:2.1,over:at(150,150,.8,S.key(),-30)}),
+ const IDEA={R:sq("chain",{s:2.3}),P:sq("workhouse",{s:2.2,y:96,over:L("qs","M46 166H154",1.2)+L("qs","M60 171H140",.6)}),G:sq("purse",{s:2.1,over:at(150,150,.8,S.key(),-30)}),
   K:sq("turkey",{s:2.2}),I:sq("oyster",{s:2.3}),T:sq("bells",{s:2.2,over:sprig(100,40,.9)}),C:sq("wreath",{s:2.4}),F:sq("crutch",{s:2.2,x:92,over:at(150,150,.8,S.pudding())})};
  for(const k in IDEA)ART.plate["idea."+k]=IDEA[k];
  /* the context tiles: one symbol, centred for the round crop */
@@ -2799,15 +2869,59 @@ const ART={
  ART.cover[4]=leaf280(at(76,130,2.6,S.phantom())+at(150,200,1.3,S.grave())+ground(200,280,236),4);
  /* V The End of It: the bells and the window flung open */
  ART.cover[5]=leaf280(glow(100,110,80)+at(100,92,2.2,S.bells())+at(100,196,1.5,S.window())+sprig(150,40,.9,30)+ground(200,280,244),5);
- /* the title page: Scrooge's door on Christmas Eve, the knocker, the lamp, the snow */
- ART.cover.home=plate(300,420,snow(300,420,70,11)+
-  P("qk qdoor","M58 70H222V384H58Z")+P("qhk","M186 176H210V374H186Z")+R("qs",58,70,164,314).replace("/>",` style="stroke-width:3"/>`)+R("qs",70,176,140,198).replace("/>",` style="stroke-width:1.4"/>`)+
-  [[82,190,52,72],[146,190,52,72],[82,276,52,84],[146,276,52,84]].map(([x,y,w,h])=>R("qk qpanel",x,y,w,h)+P("qhk",`M${x+w-10} ${y}H${x+w}V${y+h}H${x+w-10}Z`)).join("")+
-  P("qg","M70 164A70 70 0 0 1 210 164Z").replace('class="qg"','class="qg" opacity=".75"')+L("qs","M140 96V164M100 110L140 164M180 110L140 164M74 164H206",1.6)+
-  C("qgl an-gl",140,234,40)+at(140,234,1.7,S.knocker())+C("qg",196,318,3.6)+
-  C("qgl an-gl",262,120,34)+at(262,170,2.3,S.lamp())+
-  `<rect class="qsn" x="40" y="384" width="200" height="10"/><rect class="qsn" x="24" y="396" width="232" height="10"/><rect class="qsn" x="0" y="408" width="300" height="12"/>`+
-  L("qs","M8 300V400M20 300V400M32 300V400M2 306H38",2),{night:true,cls:"st-cover"});
+ /* the title page (redrawn 8 Dec 2026): Scrooge's door on Christmas Eve, engraved in line rather than flat colour.
+    A night sky of ruled lines that thicken towards the top, as the old plates did; brick coursing; a door-case of
+    fluted pilasters and a cornice with snow on it; the fanlight lit from within; a six-panel door with grain and
+    bevelled panels; the knocker; the steps in snow; area railings; a gas lamp. Washes are light, the line does the work. */
+ const hl=(x0,x1,y0,y1,gap,w0,w1,c)=>{let d="",n=Math.round((y1-y0)/gap),o="";for(let i=0;i<=n;i++){const y=f(y0+i*gap),w=f(w0+(w1-w0)*i/Math.max(1,n));o+=`<path class="${c||"qs"}" d="M${x0} ${y}H${x1}" style="stroke-width:${w}"/>`}return o};
+ const vl=(x0,x1,y0,y1,gap,w,c)=>{let d="";for(let x=x0;x<=x1+.01;x+=gap)d+=`M${f(x)} ${y0}V${y1}`;return `<path class="${c||"qs"}" d="${d}" style="stroke-width:${w}"/>`};
+ const W=(fill,d,extra)=>`<path d="${d}" style="fill:${fill};stroke:var(--st-ink,var(--lp-ink));stroke-width:1.1px;vector-effect:non-scaling-stroke;stroke-linejoin:round${extra||""}"/>`;
+ const panelD=(x,y,w,h)=>{const i=6;return W("var(--td-door2)",`M${x} ${y}H${x+w}V${y+h}H${x}Z`)+W("var(--td-door)",`M${x+i} ${y+i}H${x+w-i}V${y+h-i}H${x+i}Z`)
+  +`<path class="qs" d="M${x} ${y}L${x+i} ${y+i}M${x+w} ${y}L${x+w-i} ${y+i}M${x} ${y+h}L${x+i} ${y+h-i}M${x+w} ${y+h}L${x+w-i} ${y+h-i}" style="stroke-width:.7"/>`
+  +`<path style="fill:url(#td-hn);opacity:.8" d="M${x+w} ${y}L${x+w-i} ${y+i}V${y+h-i}H${x+i}L${x} ${y+h}H${x+w}Z"/>`};
+ const brick=()=>{let d="";for(let y=126,r=0;y<360;y+=7,r++){d+=`M0 ${y}H52M248 ${y}H300`;for(let x=(r%2?6:0);x<300;x+=16)if(x<52||x>248)d+=`M${x} ${y}V${y+7}`}return `<path class="qs" d="${d}" style="stroke-width:.4;opacity:.55"/>`};
+ const snowCap=(x0,x1,y,h,seed)=>{const r=rnd(seed);let d=`M${x0} ${y}`;for(let x=x0;x<x1;x+=8)d+=`Q${f(x+4)} ${f(y-h-r()*h)} ${f(Math.min(x1,x+8))} ${y}`;return `<path d="${d}Z" style="fill:#fbf9f2;stroke:var(--st-ink,var(--lp-ink));stroke-width:.7px;vector-effect:non-scaling-stroke"/>`};
+ ART.cover.home=plate(300,420,
+  /* sky: ruled lines, heavy at the top, thinning to the roofline */
+  hl(14,286,16,96,3.4,.95,.18)+hl(14,44,99,122,3.4,.2,.15)+hl(256,286,99,122,3.4,.2,.15)+`<circle cx="226" cy="46" r="13" style="fill:var(--lp-paper);stroke:var(--st-ink,var(--lp-ink));stroke-width:.6"/><circle cx="226" cy="46" r="22" style="fill:none;stroke:var(--lp-paper);stroke-width:7;opacity:.85"/>`+
+  /* the house front: a light brick wash and its coursing */
+  W("color-mix(in srgb,var(--wa-brick) 38%,var(--lp-paper))","M0 122H300V360H0Z",";stroke:none")+brick()+
+  /* the door-case: cornice, frieze, fluted pilasters */
+  W("var(--wa-stone)","M44 96H256V104H248V114H52V104H44Z")+hl(52,248,106,112,2,.5,.5)+snowCap(42,258,96,4,3)+
+  W("var(--wa-cream)","M58 114H82V360H58Z")+W("var(--wa-cream)","M218 114H242V360H218Z")+vl(63,77,124,352,4.6,.6)+vl(223,237,124,352,4.6,.6)+
+  `<path class="qs" d="M56 124H84M56 352H84M216 124H244M216 352H244" style="stroke-width:1.4"/>`+
+  /* the fanlight, lit from inside */
+  C("qgl an-gl qglo",150,180,64)+W("color-mix(in srgb,var(--wa-brass) 75%,var(--lp-paper))","M86 186A64 64 0 0 1 214 186Z")+
+  `<path class="qs" d="M150 186V122M150 186L105 141M150 186L195 141M150 186L91 162M150 186L209 162M110 186A40 40 0 0 1 190 186M130 186A20 20 0 0 1 170 186" style="stroke-width:1.1"/>`+
+  W("var(--wa-cream)","M84 186H216V194H84Z")+
+  /* the door: green paint over grained wood, six bevelled panels */
+  W("var(--td-door)","M88 194H212V360H88Z")+vl(90,210,196,358,2.6,.32)+
+  panelD(98,204,46,38)+panelD(156,204,46,38)+panelD(98,256,46,48)+panelD(156,256,46,48)+panelD(98,314,46,38)+panelD(156,314,46,38)+
+  `<path style="fill:url(#td-hn);opacity:.7" d="M200 194H212V360H200Z"/>`+
+  /* the knocker: a face in a boss, a ring hanging below */
+  `<g class="knock">`+C("qgl an-gl",150,248,24)+
+  W("color-mix(in srgb,var(--wa-brass) 80%,var(--lp-ink))","M"+Array.from({length:97},(_,i)=>{const t=i/96*Math.PI*2,r=15.5+2.6*Math.abs(Math.sin(t*7));return f(150+r*Math.sin(t))+" "+f(246-r*Math.cos(t))}).join("L")+"Z")+
+  `<path class="qs" d="${Array.from({length:14},(_,i)=>{const t=(i+.5)/14*Math.PI*2;return `M${f(150+13.5*Math.sin(t))} ${f(246-13.5*Math.cos(t))}Q${f(150+17*Math.sin(t+.12))} ${f(246-17*Math.cos(t+.12))} ${f(150+16.5*Math.sin(t+.3))} ${f(246-16.5*Math.cos(t+.3))}`}).join("")}" style="stroke-width:.6"/>`+
+W("var(--wa-brass)","M150 233C158 233 163 239 163 246C163 254 157 259 150 259C143 259 137 254 137 246C137 239 142 233 150 233Z")+
+  `<path style="fill:url(#td-hm)" d="M156 234C162 238 164 246 161 253C159 256 155 258 152 259C157 252 158 242 156 234Z"/>`+
+  `<path class="qs" d="M142 241Q146 238 149 241M151 241Q154 238 158 241M144 244.5H147.5M152.5 244.5H156M150 242V250Q148 252 146 251M150 250Q152 252 154 251M145 254Q150 257 155 254" style="stroke-width:.9"/>`+
+  `<path d="M150 268m-9 0a9 11 0 1 0 18 0a9 11 0 1 0-18 0" style="fill:none;stroke:var(--st-ink,var(--lp-ink));stroke-width:3.4"/><path d="M143 271A8 10 0 0 0 147 283" style="fill:none;stroke:var(--wa-brass);stroke-width:1.1"/></g>`+
+C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
+  /* the steps, and the snow on them */
+  W("var(--wa-stone)","M78 360H222V372H78Z")+hl(80,220,364,370,2,.4,.4)+snowCap(76,224,360,3,5)+
+  W("var(--wa-stone)","M62 372H238V386H62Z")+hl(64,236,376,384,2,.4,.4)+snowCap(60,240,372,3,9)+
+  W("#fbf9f2","M0 386H300V420H0Z")+`<path class="qs" d="M0 390Q80 386 150 391T300 389" style="stroke-width:.6;opacity:.6"/>`+
+  /* the area railings, left */
+  `<path class="qs" d="M8 312H52M8 378H52${[10,17,24,31,38,45].map(x=>`M${x} 304V384`).join("")}" style="stroke-width:1.6"/>`+[10,17,24,31,38,45].map(x=>`<path class="qk" style="fill:var(--lp-ink)" d="M${x} 296L${x+2.2} 304H${x-2.2}Z"/>`).join("")+
+  /* the gas lamp, right, on its post */
+  C("qgl an-gl qglo",270,154,40)+`<path class="qs" d="M270 386V196M264 386H276M262 214H278" style="stroke-width:3"/>`+
+  W("color-mix(in srgb,var(--wa-brass) 80%,var(--lp-paper))","M258 150H282L278 192H262Z")+`<path class="qs" d="M270 150V192M260 171H280" style="stroke-width:.8"/>`+
+  W("var(--wa-iron)","M254 150L270 136L286 150Z")+W("var(--wa-iron)","M260 192H280V198H260Z")+C("qk",270,133,3)+
+  /* falling snow over everything */
+  snow(300,420,64,11),{cls:"st-cover st-title"});
+ /* I Marley's Ghost, redrawn in the same line as the title page: the door, grained and panelled, the knocker lit, the chain below */
+ ART.cover[1]=leaf280(`<g class="st-title">`+W("var(--td-door)","M44 26H156V254H44Z")+vl(46,154,28,252,2.6,.3)+panelD(54,36,40,52)+panelD(106,36,40,52)+panelD(54,176,40,66)+panelD(106,176,40,66)
+  +`<path style="fill:url(#td-hn);opacity:.7" d="M146 26H156V254H146Z"/>`+`</g>`+glow(100,124,60)+at(100,122,2.2,S.knocker())+at(100,214,1,S.chain())+ground(200,280,250),1);
 
  /* ================= THE ERAS on Context, 300 by 190 ================= */
  const era=b=>plate(300,190,b,{cls:"st-era"});
@@ -2892,6 +3006,10 @@ const ART={
   d.innerHTML=`<svg ${NS} id="st-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <pattern id="td-h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect class="td-h0" width="3" height="3"/><path class="td-h1" d="M0 .6H3" stroke-width=".9"/></pattern>
 <linearGradient id="td-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wa-sky)"/><stop offset="1" stop-color="var(--wa-sky2)"/></linearGradient>
+<pattern id="td-hm" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><path class="td-hn1" d="M0 .5H2.4" stroke-width=".55"/></pattern>
+<linearGradient id="td-sg" x1="0" y1="0" x2="1" y2=".7"><stop offset=".38" stop-color="#000"/><stop offset=".62" stop-color="#555"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<mask id="td-side" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#td-sg)"/></mask>
+<filter id="td-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".7" xChannelSelector="R" yChannelSelector="G"/></filter>
 <pattern id="td-hn" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect class="td-hn0" width="3" height="3"/><path class="td-hn1" d="M0 .6H3" stroke-width=".9"/></pattern>
 </defs></svg>`;document.body.appendChild(d.firstChild)}}catch(e){}
 })();
@@ -3597,6 +3715,63 @@ readings:[
 stretch:"Why are there so many children in a ghost story about an old man?",pastq:["2022-ss","2020-ss"]}
 ];
 
+/* The moments of each stave, numbered as Hereafter numbers its scenes (1.1, 1.2 …). find: the start of the paragraph in
+   TEXT (text.js) where the moment begins; the engine places every bank quotation in its moment by where it falls in
+   the text. tag: the stave's one word, shown over the whole-novella line on Trace. */
+const PARTS={
+1:{tag:"Warning",parts:[
+ {t:"The counting-house",find:"Marley was dead: to begin with."},
+ {t:"Fred’s visit",find:"A merry Christmas, uncle! God save you!"},
+ {t:"The collectors",find:"This lunatic, in letting Scrooge’s nephew out"},
+ {t:"The knocker",find:"Now, it is a fact, that there was nothing at all particular about the knocker"},
+ {t:"Marley’s Ghost",find:"The same face: the very same."},
+ {t:"Phantoms in the air",find:"The apparition walked backward from him"}]},
+2:{tag:"Memory",parts:[
+ {t:"The first Spirit",find:"When Scrooge awoke, it was so dark"},
+ {t:"The school",find:"They walked along the road, Scrooge recognising"},
+ {t:"Fan comes for him",find:"a little girl, much younger than the boy"},
+ {t:"Fezziwig’s ball",find:"Why, it’s old Fezziwig! Bless his heart"},
+ {t:"Belle",find:"He was not alone, but sat by the side of a fair young girl"},
+ {t:"Belle’s home",find:"They were in another scene and place"}]},
+3:{tag:"Plenty",parts:[
+ {t:"The Spirit of Plenty",find:"Awaking in the middle of a prodigiously tough snore"},
+ {t:"Christmas morning in the streets",find:"The house fronts looked black enough"},
+ {t:"The Cratchits’ dinner",find:"Then up rose Mrs. Cratchit"},
+ {t:"Miners, lighthouse and ship",find:"What place is this?"},
+ {t:"Fred’s party",find:"It was a great surprise to Scrooge, while listening to the moaning of the wind"},
+ {t:"Ignorance and Want",find:"Forgive me if I am not justified in what I ask"}]},
+4:{tag:"Judgement",parts:[
+ {t:"The Phantom",find:"The Phantom slowly, gravely, silently, approached."},
+ {t:"The businessmen",find:"They scarcely seemed to enter the city"},
+ {t:"Old Joe’s shop",find:"They left the busy scene, and went into an obscure part of the town"},
+ {t:"The dead man’s bed",find:"He recoiled in terror, for the scene had changed"},
+ {t:"Caroline’s relief",find:"The Phantom spread its dark robe before him for a moment"},
+ {t:"The Cratchits’ grief",find:"Quiet. Very quiet."},
+ {t:"The grave",find:"The Spirit stood among the graves"}]},
+5:{tag:"Change",parts:[
+ {t:"Christmas morning",find:"Yes! and the bedpost was his own."},
+ {t:"The prize turkey",find:"What’s to-day!” cried Scrooge"},
+ {t:"The streets and the collector",find:"He dressed himself"},
+ {t:"Fred’s door",find:"In the afternoon he turned his steps towards his nephew’s house."},
+ {t:"Bob is late",find:"But he was early at the office next morning."},
+ {t:"Better than his word",find:"Scrooge was better than his word."}]}};
+
+/* MOTIFS: images and words that return, traced through the novella like Hereafter's motifs.
+   qids in story order; line: one line under the name; change: how it changes (Trace's closing box). */
+const MOTIFS=[
+{id:"cold",name:"Cold and warmth",line:"From a frozen face to a roaring fire, then a coal-scuttle for Bob.",qids:["q05","q07","q34","q76","q78"],
+ change:"Cold is Scrooge’s own weather in Stave 1; warmth is something the Spirits show him and he finally gives away."},
+{id:"light",name:"Light and darkness",line:"Darkness is cheap; the Spirits bring light that cannot be put out.",qids:["q12","q19","q20","q35","q47","q54"],
+ change:"Light stands for memory, truth and generosity. Scrooge first tries to snuff it out, then learns to carry it."},
+{id:"chains",name:"Chains and weight",line:"Link by link, then light as a feather.",qids:["q14","q15","q66","q70"],
+ change:"Marley’s chain is made of business; Scrooge’s change is felt as the weight coming off."},
+{id:"money",name:"Gold and money",line:"An idol, a golden goblet, then back-payments.",qids:["q03","q31","q32","q41","q61","q73"],
+ change:"Gold begins as the thing Scrooge worships and ends as something he spends on other people."},
+{id:"food",name:"Food and feasts",line:"A goose eked out, a turkey twice the size of Tiny Tim.",qids:["q35","q40","q41","q72"],
+ change:"Food measures plenty and want: the Cratchits make a small meal a feast, and Scrooge’s turkey shows a change of heart."},
+{id:"time",name:"Time and the future",line:"Shadows of what May be, and the Time before him his own.",qids:["q02","q53","q65","q66","q69"],
+ change:"The novella turns time from a sentence into a chance: the future is open while there is time to make amends."}];
+
 /* The characters. Shape: docs/CONTENT-SCHEMA.md. byAct is by stave (1 to 5); a character who is absent from a stave has no entry for it.
    Every quotation in “ ” is found word for word in the novella (TEXT). */
 const PEOPLE=[
@@ -3838,6 +4013,43 @@ readings:[
 stretch:"Who is more to blame for this scene: the thieves, or the man they rob?",
 foil:{id:"bob",why:"After a death, one household grieves and one shop counts its takings."}}
 ];
+
+/* Page phrases, after Hereafter's manner: the page's name becomes the small kicker above, and the phrase, ending in a full stop, is the heading.
+   Keyed by the page's name as the engine passes it to head(). A page with no phrase keeps its name as the heading. */
+const PHRASES={
+  "The novella":"Five staves, one change.",
+  "Read the novella":"The whole text, stave by stave.",
+  "Characters":"One man, and the people sent to change him.",
+  "Themes":"What the novella argues.",
+  "Context":"The world of 1843.",
+  "Arcs and the map":"Who changes, and who is tied to whom.",
+  "Quotations":"Lines worth learning by heart.",
+  "Weigh the evidence":"Which line argues back?",
+  "Interpretation clinic":"Make the claim fair.",
+  "Glossary":"The right word for it.",
+  "Write":"From notes to paragraphs.",
+  "Thesis builder":"One sentence that answers.",
+  "Essay planner":"The extract, then the whole.",
+  "Worked examples":"Watch a paragraph being built.",
+  "Sentence upgrade":"Better in two moves.",
+  "AO check":"What your paragraph is doing.",
+  "Draft, revise, compare":"Write it, then write it better.",
+  "45-minute practice":"Forty-five minutes, start to finish.",
+  "Exam room":"Know what each mark is for.",
+  "Past questions":"Questions to practise on.",
+  "Question decoder":"Read the question first.",
+  "Model answers":"Paragraphs to learn from.",
+  "Games":"Play, and remember.",
+  "Knowledge organiser":"The novella on one page.",
+  "Flashcards":"Say it before you turn it.",
+  "Word hunt":"Find the word that matters.",
+  "My notebook":"Everything you have kept.",
+  "Classroom":"For the whole class.",
+  "Topper’s list":"What Topper found.",
+  "I have a test soon":"When time is short.",
+  "Revision planner":"A plan to the day.",
+  "Step by step":"One step, then the next."
+};
 
 /* Fill the gap: a word to take out of a bank line (the word must be in the quotation). */
 const GAPLINES=[
@@ -5456,7 +5668,7 @@ function routeTitle(r){
   if(r.v==="act"){const a=ACTN(r.a);return a?a.title||actLabel(r.a):actLabel(r.a)}
   if(r.v==="person"){const p=PERSON(r.a);return p?p.name:"Characters"}
   if(r.v==="idea"){const i=IDEA(r.a);return i?i.name:"Themes"}
-  if(r.v==="trace"&&r.b){const t=r.a==="person"?whoName(r.b):r.a==="idea"&&IDEA(r.b)?IDEA(r.b).name:"";if(t)return "Trace: "+t}
+  if(r.v==="trace"&&r.b){const t=r.a==="person"?whoName(r.b):r.a==="idea"&&IDEA(r.b)?IDEA(r.b).name:r.a==="motif"&&MOT.find(m=>m.id===r.b)?MOT.find(m=>m.id===r.b).name:"";if(t)return "Trace: "+t}
   const sec=SECTION[r.v];
   if(r.a&&sec&&SUB[sec]&&SUBROUTES.includes(r.v)){const g=(SUB[sec]().find(x=>x[0]===r.v+"."+r.a)||[])[1];if(g)return g}
   return PAGE_TITLES[r.v]||r.v}
@@ -5569,6 +5781,8 @@ const CHN=typeof CHAIN!=="undefined"?CHAIN:[];
 const IDL=typeof IDEAS!=="undefined"?IDEAS:[];
 const CTX=typeof CONTEXT!=="undefined"?CONTEXT:[];
 const TXT=typeof TEXT!=="undefined"?TEXT:[];
+const PRT=typeof PARTS!=="undefined"?PARTS:{};const PHR=typeof PHRASES!=="undefined"?PHRASES:{};
+const MOT=typeof MOTIFS!=="undefined"?MOTIFS:[];
 const DYKS=typeof DYK!=="undefined"?DYK:[];
 const EXM=typeof EXAM!=="undefined"?EXAM:{};
 const PQL=typeof PASTQ!=="undefined"?PASTQ:[];
@@ -5707,7 +5921,7 @@ const qMoreBtn=n=>`<button type="button" class="btn sm q-more" data-act="qMore">
 /* a page's title; the look may set a small spot picture beside it (ART.page, by route key, or by view on a view's own page) */
 const pageArt=()=>{const r=typeof ROUTE!=="undefined"&&ROUTE;if(!r)return "";const s=artOf("page",r.key)||(!r.a?artOf("page",r.v):"");return s?`<figure class="page-art" aria-hidden="true">${s}</figure>`:""};
 /* the ring of words that once went round the emblem at the head of a page (not drawn since 6 Dec 2026: the emblem stands alone, as on the other sites) */
-const head=(kick,title,lede)=>{const pa=pageArt();return `<header class="head${pa?" has-art":""}">${pa}${kick&&kick!=="A Christmas Carol"?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
+const head=(kick,title,lede)=>{const pa=pageArt(),ph=PHR[title];if(ph){kick=title;title=ph}else if(title&&!/[.?!:]$/.test(title)&&kick&&kick!==SITE.text&&kick!==SITE.paper)title+=".";return `<header class="head${pa?" has-art":""}${ph?" has-ph":""}">${pa}${kick&&kick!=="A Christmas Carol"?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${ph?`<span class="ini" aria-hidden="true">${esc(title[0])}</span><span class="sr">${esc(title[0])}</span>${esc(title.slice(1))}`:esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
 const panel=(id,title,body,o)=>body?`<section class="panel${o&&o.cls?" "+o.cls:""}"${o&&o.d?` data-d="${o.d}"`:""}><h3 class="ph3" id="pn-${id}">${esc(title)}${o&&o.d?` ${lvlChip(o.d)}`:""}</h3>${body}</section>`:"";
 const empty=(t,b)=>`<div class="empty"><b>${esc(t)}</b>${b?esc(b):""}</div>`;
 const goBtn=(go,label,cls)=>`<button type="button" class="btn${cls?" "+cls:""}" data-go="${go}">${esc(label)}</button>`;
@@ -5740,6 +5954,17 @@ const chainWrap=act=>`<div class="chain-wrap"${act!=null?` data-for="${act}"`:""
 /* Next step: one suggested move at the foot of a page. opts: [title, text, attrs] */
 function nextStep(opts){opts=opts.filter(Boolean);const [a,b]=opts;if(!a)return "";
   return `<section class="nextstep"><p class="ns-h">Next step</p><div class="ns-row"><button type="button" class="ns-go" ${a[2]}><b>${esc(a[0])}</b><span>${esc(a[1])}</span></button>${b?`<button type="button" class="ns-go ns-2" ${b[2]}><b>Or: ${esc(b[0])}</b><span>${esc(b[1])}</span></button>`:""}</div></section>`}
+/* ---------- Moments (parts.js): each stave cut into numbered moments, 1.1, 1.2 …, as Hereafter numbers its scenes ---------- */
+const partStarts=n=>{const S=PRT[n],T=TXT.find(t=>+t.n===+n);if(!S||!T)return [];return S.parts.map(p=>T.p.findIndex(x=>x.includes(p.find)))};
+const PART_CACHE={};
+function partOf(qid){if(qid in PART_CACHE)return PART_CACHE[qid];const q=QUOTE(qid);let r=null;
+ if(q&&/^\d+$/.test(String(q.act))){const n=+q.act,T=TXT.find(t=>+t.n===n),S=PRT[n];
+  if(T&&S){const lo=s=>s.replace(/[‘’]/g,"'").toLowerCase(),t=lo(q.text.split(/\s*…\s*/)[0]).replace(/^[“"]|[”"]$/g,"");
+   const pi=T.p.findIndex(p=>lo(p).includes(t)),st=partStarts(n);let k=0;st.forEach((s,i)=>{if(s>=0&&pi>=s)k=i});
+   r={n,k,pi,ref:n+"."+(k+1),t:S.parts[k].t}}}
+ return PART_CACHE[qid]=r}
+const partRef=qid=>{const p=partOf(qid);return p?p.ref:""};
+const romanN=n=>["","I","II","III","IV","V","VI"][n]||String(n);
 /* ================= LOOK CLOSER: the five-lens explosion dialog =================
    The department’s quote explosion: five lenses around the quotation, each with an icon: ? Meaning, eye Imagery, heart Feeling, dartboard Writer’s aims,
    chain Link. Pupils choose how much scaffold they want and it fades: 1 Guided (a prompt, a note box and a model note per lens), 2 Icons and labels,
@@ -6081,14 +6306,15 @@ function readPara(p,marks){const hits=[];
   hits.sort((x,y)=>x.b-y.b);let out="",i=0;
   hits.forEach(h=>{out+=esc(p.slice(i,h.b))+`<button type="button" class="iq rd-q" data-act="explode" data-q="${h.id}" title="Look closer">${esc(p.slice(h.b,h.e))}</button>`;i=h.e});
   return out+esc(p.slice(i))}
-VIEWS.read=a=>{
+VIEWS.read=(a,b)=>{
   const t=TXT.find(x=>String(x.n)===String(a))||TXT[0];if(!t)return `${head("The novella","Read the novella")}${empty("The text is not here yet")}`;
   if(!frAllowed(t.n))return `${head(actLabel(t.n),t.title,"")}${frLocked(t.n)}`;
   const i=TXT.indexOf(t),prev=TXT[i-1],next=TXT[i+1],marks=readMarks(t.n);
   const pre=i===0&&typeof TEXT_PREFACE!=="undefined"?`<div class="rd-pre"><h3 class="ph3">Preface</h3><p>${esc(TEXT_PREFACE)}</p></div>`:"";
+  if(b)setTimeout(()=>{const e=document.getElementById("rd-"+t.n+"-"+b);if(e)e.scrollIntoView({block:"center"})},60);
   return `${head("Read the novella",actLabel(t.n)+": "+t.title,"The text as Dickens published it. Marked lines are in the quotation bank: tap one to look closer.")}
   <div class="row act-bar">${TXT.map(x=>`<button type="button" class="btn sm" data-go="read.${x.n}" aria-current="${x===t}">${esc(actLabel(x.n))}</button>`).join("")}${goBtn("act."+t.n,"About this stave","sm")}</div>
-  <article class="reader" aria-label="${esc(actLabel(t.n))}">${pre}${t.p.map((p,k)=>`<p class="rd-p" id="rd-${t.n}-${k+1}">${readPara(p,marks)}</p>`).join("")}</article>
+  <article class="reader" aria-label="${esc(actLabel(t.n))}">${pre}${t.p.map((p,k)=>{const st=partStarts(t.n),pk=st.indexOf(k),P=PRT[t.n];return (pk>=0&&P?`<h3 class="rd-part" id="part-${t.n}-${pk+1}"><span>${t.n}.${pk+1}</span> ${esc(P.parts[pk].t)}</h3>`:"")+`<p class="rd-p${b&&+b===k+1?" rd-hit":""}" id="rd-${t.n}-${k+1}">${readPara(p,marks)}</p>`}).join("")}</article>
   <div class="row act-bar">${prev?goBtn("read."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("read."+next.n,actLabel(next.n)+" →","sm pri"):goBtn("act."+t.n,"About this stave","sm pri")}</div>`};
 /* ================= VIEWS: people and ideas ================= */
 const ARC_NOTE={changes:"Is changed by the story: look for the moment it starts.",unchanged:"Stays as they are, which is part of what Dickens says through them.",between:"Moves, but not all the way: the question is how far."};
@@ -7105,62 +7331,60 @@ function whoFirst(w){return MAP_FIRST[w]||String(whoName(w)||w).split(" ")[0]}
 const TRACE_WHO=(typeof SITE!=="undefined"&&SITE.trace)||PPL.map(p=>p.id);
 function traceMatch(kind,id){return QB.filter(q=>kind==="person"?q.who===id:arr(q.themes).includes(id)).map(q=>q.id)}
 function traceTitle(kind,id){return kind==="person"?whoName(id):themeName(id)}
-/* the steps of a thread, in story order: {q, act, moment, note} */
+/* the steps of a thread, in story order (by where each line falls in the text): {q, act, moment} */
+const MOTIF=id=>MOT.find(m=>m.id===id);
 function traceSteps(kind,id){
-  const ord=x=>QB.indexOf(QUOTE(x));
-  if(kind==="idea"){const i=IDEA(id),th=i?arr(i.through).filter(t=>t&&t.qid&&QUOTE(t.qid)):[];
-    if(th.length)return th.map(t=>({q:t.qid,act:t.act==="end"?"end":+QUOTE(t.qid).act,moment:t.moment||QUOTE(t.qid).moment||""}));}
-  const p=kind==="person"?PERSON(id):null,key=p?arr(p.key).filter(x=>QUOTE(x)):[];
-  const ids=key.length?key.slice().sort((a,b)=>ord(a)-ord(b)):traceMatch(kind,id);
-  return ids.map(x=>{const q=QUOTE(x);return {q:x,act:+q.act,moment:q.moment||""}})}
-/* the telescope: every line in the bank as a tick along one line, part by part; the traced lines are dots, joined by arcs */
+  let ids=[];
+  if(kind==="idea"){const i=IDEA(id),th=i?arr(i.through).filter(t=>t&&t.qid&&QUOTE(t.qid)):[];ids=th.length?th.map(t=>t.qid):traceMatch(kind,id)}
+  else if(kind==="motif"){const m=MOTIF(id);ids=m?arr(m.qids).filter(x=>QUOTE(x)):[]}
+  else{const p=PERSON(id),key=p?arr(p.key).filter(x=>QUOTE(x)):[];ids=key.length?key:traceMatch(kind,id)}
+  const pos=x=>{const q=QUOTE(x),p=partOf(x);return (q.act==="p"?0:+q.act)*1e4+(p?p.pi*10+p.k:QB.indexOf(q))};
+  return [...new Set(ids)].sort((a,b)=>pos(a)-pos(b)).map(x=>{const q=QUOTE(x),p=partOf(x);return {q:x,act:q.act==="p"?"p":+q.act,moment:p?p.t:(q.moment||""),ref:p?p.ref:"",part:p}})}
+/* the telescope (Hereafter's): the whole novella on one line, stave by stave, one point for every moment; the moments on
+   the thread are lit and joined by arcs. Over each stave, its numeral and its one word. */
 function traceScope(steps,W,ph){
-  const L=14,R=14,Y=70,acts=STV(),n=acts.map(a=>QB.filter(q=>+q.act===a).length),endW=hasEnd()?(ph?46:70):0,tot=n.reduce((s,x)=>s+x,0)||1,pw=W-L-R-endW;
-  const x0=[];let acc=L;acts.forEach((a,k)=>{x0.push(acc);acc+=pw*n[k]/tot});
-  const pos=id=>{const q=QUOTE(id);if(!q)return null;const k=acts.indexOf(+q.act);if(k<0)return null;const qs=QB.filter(z=>+z.act===+q.act),j=qs.indexOf(q);return x0[k]+(j+.5)*(pw*n[k]/tot)/qs.length};
-  let s=`<svg class="tr-scope-svg${ph?" tr-ph":" tr-wide"}" viewBox="0 0 ${W} 100" aria-hidden="true" focusable="false"><line class="tr-base" x1="${L}" x2="${W-R}" y1="${Y}" y2="${Y}"/>`;
-  acts.forEach((a,k)=>{const w=pw*n[k]/tot,A=ACTN(a),lock=!frAllowed(a);
-    s+=`<g class="tr-band${lock?" locked":""}"><line class="tr-sep" x1="${x0[k]}" x2="${x0[k]}" y1="${Y-10}" y2="${Y+10}"/><text class="tr-al" x="${x0[k]+w/2}" y="18" text-anchor="middle">${esc(actLabel(a))}</text>${A&&A.title&&!ph?`<text class="tr-at" x="${x0[k]+w/2}" y="34" text-anchor="middle">${esc(A.title)}</text>`:""}`;
-    QB.filter(q=>+q.act===a).forEach(q=>{const x=pos(q.id);s+=`<line class="tr-tick" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y-4}" y2="${Y+4}"/>`});s+=`</g>`});
-  if(endW)s+=`<line class="tr-sep" x1="${W-R-endW}" x2="${W-R-endW}" y1="${Y-10}" y2="${Y+10}"/><text class="tr-al" x="${W-R-endW/2}" y="18" text-anchor="middle">The end</text>`;
-  const pts=steps.filter(st=>frAllowed(st.act)).map(st=>[st.act==="end"?W-R-endW/2:pos(st.q),QUOTE(st.q).who]).filter(p=>p[0]!=null);
-  for(let k=1;k<pts.length;k++){const a=pts[k-1][0],b=pts[k][0];if(Math.abs(b-a)<1)continue;const h=Math.min(26,6+Math.abs(b-a)*.25);s+=`<path class="tr-arc" d="M${a.toFixed(1)} ${Y} Q${((a+b)/2).toFixed(1)} ${(Y-2*h).toFixed(1)} ${b.toFixed(1)} ${Y}"/>`}
-  s+=pts.map(p=>`<circle class="tr-dot" data-who="${esc(p[1])}" cx="${p[0].toFixed(1)}" cy="${Y}" r="6"/>`).join("");
+  const L=ph?12:40,R=ph?12:40,Y=ph?74:92,acts=STV(),gap=ph?10:26;
+  const cnt=acts.map(n=>PRT[n]?PRT[n].parts.length:1),tot=cnt.reduce((s,x)=>s+x,0),step=(W-L-R-gap*(acts.length-1))/tot;
+  const X={};let x=L;acts.forEach((n,i)=>{for(let k=0;k<cnt[i];k++){X[n+"."+(k+1)]=x+step*.5;x+=step}x+=gap});
+  const lit=new Set(steps.map(st=>st.ref).filter(Boolean)),order=[...new Set(steps.map(st=>st.ref).filter(r=>r&&X[r]))];
+  let s=`<svg class="tr-scope-svg${ph?" tr-ph":" tr-wide"}" viewBox="0 0 ${W} ${ph?104:128}" aria-hidden="true" focusable="false"><line class="tr-base" x1="${L-14}" x2="${W-R+14}" y1="${Y}" y2="${Y}"/>`;
+  acts.forEach((n,i)=>{const a=X[n+".1"]-step/2,b=X[n+"."+cnt[i]]+step/2,lock=!frAllowed(n),P=PRT[n];
+    s+=`<g class="tr-band${lock?" locked":""}"><path class="tr-brk" d="M${(a+4).toFixed(1)} ${ph?30:40}V${ph?24:32}H${(b-4).toFixed(1)}V${ph?30:40}"/><text class="tr-al" x="${((a+b)/2).toFixed(1)}" y="${ph?18:24}" text-anchor="middle"><tspan class="tr-rn">${romanN(n)}</tspan>${!ph&&P&&P.tag?` <tspan class="tr-tg">${esc(P.tag)}</tspan>`:""}</text>`;
+    for(let k=1;k<=cnt[i];k++){const r=n+"."+k,on=lit.has(r)&&!lock;s+=`<circle class="${on?"tr-dot":"tr-pt"}" cx="${X[r].toFixed(1)}" cy="${Y}" r="${on?(ph?4.6:6.5):(ph?3:4.6)}"/>`+(ph?"":`<text class="tr-ref${on?" on":""}" x="${X[r].toFixed(1)}" y="${Y+24}" text-anchor="middle">${r}</text>`)}
+    s+=`</g>`});
+  const pts=order.filter(r=>frAllowed(+r.split(".")[0])).map(r=>X[r]);
+  for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k],h=Math.min(ph?22:34,8+Math.abs(b-a)*.18);s+=`<path class="tr-arc" d="M${a.toFixed(1)} ${Y} Q${((a+b)/2).toFixed(1)} ${(Y-2*h).toFixed(1)} ${b.toFixed(1)} ${Y}"/>`}
   return s+`</svg>`}
 VIEWS.trace=(kind,id)=>{
-  const k=kind==="idea"?"idea":kind==="person"?"person":"",tid=k?id:"";
-  const ok=k==="person"?!!PERSON(tid)||TRACE_WHO.includes(tid):k==="idea"?!!IDEA(tid):false;
+  const k=kind==="idea"?"idea":kind==="person"?"person":kind==="motif"?"motif":"",tid=k?id:"";
+  const ok=k==="person"?!!PERSON(tid)||TRACE_WHO.includes(tid):k==="idea"?!!IDEA(tid):k==="motif"?!!MOTIF(tid):false;
   const steps=ok?traceSteps(k,tid):[],open=steps.filter(st=>frAllowed(st.act)),hid=steps.length-open.length;
-  const row=(lab,sub,items)=>`<div class="tr-row"><p class="tr-lab">${lab}<em>${sub}</em></p><div class="tr-opts" role="group" aria-label="${lab}">${items}</div></div>`;
-  const pick=`<div class="tr-pick">${row("Characters","who change, or show the way",TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>`<button type="button" class="tog" data-go="trace.person.${w}" aria-pressed="${k==="person"&&tid===w}">${esc(whoName(w))}</button>`).join(""))}
-   ${row("Themes","what the novella argues",IDL.map(i=>`<button type="button" class="tog" data-go="trace.idea.${i.id}" aria-pressed="${k==="idea"&&tid===i.id}">${esc(i.name)}</button>`).join(""))}</div>`;
-  const scope=`<div class="tr-scope"><p class="tr-scope-h">The whole novella${ok?`: <b>${esc(traceTitle(k,tid))}</b>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
+  const name=ok?(k==="motif"?MOTIF(tid).name:traceTitle(k,tid)):"";
+  const row=(lab,sub,items)=>`<div class="tr-row"><p class="tr-lab"><span>${lab}</span><em>${sub}</em></p><div class="tr-opts" role="group" aria-label="${lab}">${items}</div></div>`;
+  const tog=(go,on,label)=>`<button type="button" class="tog" data-go="${go}" aria-pressed="${on}">${esc(label)}</button>`;
+  const pick=`<div class="tr-pick">${row("Characters","people who change, or show the way",TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>tog("trace.person."+w,k==="person"&&tid===w,whoName(w))).join(""))}
+   ${row("Themes","ideas the novella argues",IDL.map(i=>tog("trace.idea."+i.id,k==="idea"&&tid===i.id,i.name)).join(""))}
+   ${MOT.length?row("Motifs","images and words that return",MOT.map(m=>tog("trace.motif."+m.id,k==="motif"&&tid===m.id,m.name)).join("")):""}</div>`;
+  const scope=`<div class="tr-scope"><p class="tr-scope-h"><span>Telescope · the whole novella</span>${ok?`<button type="button" class="tr-follow" data-go="trace" aria-label="Stop following ${esc(name)}">Following: ${esc(name)} <span aria-hidden="true">×</span></button>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
   let trail="";
   if(ok){
-    const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null,name=traceTitle(k,tid);
-    const byAct=n=>{if(!p||!p.byAct)return "";const b=Array.isArray(p.byAct)?p.byAct[n-1]:p.byAct[n];return b||""};
-    let lastAct=null,locked=new Set(),num=0;
-    const items=steps.map(st=>{let h="";
-      if(st.act!==lastAct){lastAct=st.act;const A=ACTN(st.act),b=byAct(st.act);
-        if(!frAllowed(st.act)){if(locked.has(st.act))return "";locked.add(st.act);return `<li class="tr-act">${frLocked(st.act)}</li>`}
-        h+=`<li class="tr-act"><h4 class="tr-act-h">${esc(actLabel(st.act))}${A&&A.title?` <span>${esc(A.title)}</span>`:""}</h4>${b?`<p class="tr-act-p">${rich(b)}</p>`:""}</li>`}
-      if(!frAllowed(st.act))return h;
-      const q=QUOTE(st.q),says=q.ex&&q.ex.says;num++;
-      return h+`<li class="tr-step" data-who="${esc(q.who)}"><span class="tr-no" aria-hidden="true">${num}</span><div class="tr-body"><h5>${esc(st.moment)}</h5><blockquote>${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}<cite>${esc(q.sd?"Stage direction":whoName(q.who,q))}</cite></blockquote>${says?`<p>${cover(esc(says))}</p>`:""}</div><button type="button" class="btn sm" data-act="explode" data-q="${st.q}">Look closer</button></li>`}).join("");
-    const f=open[0]&&QUOTE(open[0].q),l=open.length>1&&QUOTE(open[open.length-1].q);
+    const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null,m=k==="motif"?MOTIF(tid):null;
+    const line=p?(p.tag||p.nick||""):i?(i.line||""):m?m.line:"";
+    const items=open.map(st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says,[n]=String(st.ref||"").split(".");
+      return `<li class="tr-step" data-who="${esc(q.who)}"><span class="tr-no" aria-hidden="true"><b>${esc(st.ref||"P")}</b><small>${st.act==="p"?"Preface":"Stave "+romanN(+n)}</small></span><div class="tr-body"><h5>${esc(st.moment)}</h5><blockquote class="tr-q">‘${esc(q.text)}’</blockquote><p class="tr-who">${esc(whoName(q.who,q))}</p>${says?`<p class="tr-says">${rich(says)}</p>`:""}</div><div class="tr-go">${st.part?`<button type="button" class="btn sm" data-go="read.${st.part.n}.${st.part.pi+1}">Open the moment →</button>`:""}${lensBtn(q.id).replace('class="btn lens"','class="btn sm lens"')}</div></li>`}).join("");
+    const f=open[0]&&QUOTE(open[0].q),l=open.length>1&&QUOTE(open[open.length-1].q),fr=open[0]&&open[0].ref,lr=open.length>1&&open[open.length-1].ref;
     const short=q=>{const t=q.text.split(/(?<=[.!?])\s/)[0];return t.length>80?t.slice(0,78)+"…":t};
-    const qn=k==="person"?`How does ${SITE.author} present ${name} in ${SITE.text}?`:`How does ${SITE.author} explore ${name.toLowerCase()} in ${SITE.text}?`;
+    const qn=k==="person"?`Starting with this extract, explore how ${SITE.author} presents ${name} in ${SITE.text}.`:`Starting with this extract, explore how ${SITE.author} uses ${k==="motif"?"the motif of "+name.toLowerCase():"ideas about "+name.toLowerCase()} in ${SITE.text}.`;
     trail=`<section class="tr-trail" aria-labelledby="tr-name">
-     <div class="tr-head"><div><p class="tr-kind">${k==="person"?"Trace a character":"Trace a theme"}${p&&p.nick?" · "+esc(p.nick):""}</p><h3 class="tr-name" id="tr-name">${esc(name)}</h3><p class="tr-thesis">${esc(p?(p.tag||p.role||""):(i.line||""))}</p></div><p class="tr-count"><b>${open.length}</b>${hid?"so far":open.length===1?"line on the thread":"lines on the thread"}</p></div>
+     <div class="tr-head"><div><p class="kick">${k==="person"?"Trace a character":k==="motif"?"Trace a motif":"Trace a theme"}</p><h3 class="tr-name" id="tr-name">${esc(name)}.</h3>${line?`<p class="tr-line">${rich(line)}</p>`:""}</div><p class="tr-count"><b>${open.length}</b><span>moment${open.length===1?"":"s"} on the thread</span></p></div>
      ${hid?`<p class="note">${hid} more line${hid===1?" is":"s are"} in staves you have not read yet.</p>`:""}
      <ol class="tr-steps">${items}</ol>
-     ${f?`<div class="tr-essay"><div><p class="tr-kind">The whole novella</p><h4>How it changes</h4><p>It begins with ${f.sd?`<i>${esc(short(f))}</i>`:`“${esc(short(f))}”`} (${esc(actLabel(f.act))})${l?` and ends with ${l.sd?`<i>${esc(short(l))}</i>`:`“${esc(short(l))}”`} (${esc(actLabel(l.act))})`:""}. Say in one sentence what has changed between those two lines, and why Dickens wants his readers to notice.</p></div>
-      <div><p class="tr-kind">Try it</p><h4>An essay question</h4><p><q>${esc(qn)}</q></p><p class="note">One way in (advice): take three lines from this thread, from the beginning, the middle and the end, and say what each one shows Dickens doing.</p></div></div>`:""}
-     <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):goBtn("idea."+tid,"Read about this theme","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
+     ${f?`<div class="tr-essay"><div><p class="kick">Telescope</p><h4>How it changes</h4><p>${m&&m.change?rich(m.change)+" ":""}It begins with ‘${esc(short(f))}’ (${esc(fr||"")})${l?` and ends with ‘${esc(short(l))}’ (${esc(lr||"")})`:""}. Say in one sentence what has changed between those two moments, and why ${SITE.author} wants readers to notice.</p></div>
+      <div><p class="kick">Try it</p><h4>An exam-style question</h4><p class="tr-qn">‘${esc(qn)}’</p><p class="note">Pick one moment for the microscope (the extract) and two from this thread for the telescope (the whole novella). This is advice, not an AQA rule.</p></div></div>`:""}
+     <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):k==="idea"?goBtn("idea."+tid,"Read about this theme","sm"):""}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
     if(!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
   }
-  return `${head(SITE.text,"Trace","Pick a character or a theme and follow the thread through the whole novella, one line at a time.")}
-  ${scope}${pick}${trail||`<p class="note tr-empty">Choose a character or a theme above. Their lines light up on the novella, and the thread opens below.</p>`}`};
+  return `<h2 class="h2 sr" id="trace-h" tabindex="-1">Trace</h2>${scope}${pick}${trail||`<p class="note tr-empty">Choose a character, a theme or a motif. Its moments light up on the whole novella, and the thread opens below.</p>`}`};
 /* the bead thread: one node per bank line, part by part (The novella page) */
 function threadHTML(lit){
   const L=new Set(lit);

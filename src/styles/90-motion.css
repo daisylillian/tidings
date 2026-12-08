@@ -138,3 +138,12 @@ figure.plate:hover{transform:translateY(-2px)}
 .pg-cast li{animation:td-step .7s cubic-bezier(.2,.8,.2,1) both}
 .pg-cast li:nth-child(2){animation-delay:.08s}.pg-cast li:nth-child(3){animation-delay:.16s}.pg-cast li:nth-child(4){animation-delay:.24s}.pg-cast li:nth-child(5){animation-delay:.32s}.pg-cast li:nth-child(6){animation-delay:.4s}.pg-cast li:nth-child(7){animation-delay:.48s}.pg-cast li:nth-child(8){animation-delay:.56s}
 @keyframes td-step{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+/* the title page: rest a pointer on the door (or tap it) and the knocker is, for a moment, Marley's face, "with a dismal
+   light about it". Under Calmer motion and reduced motion nothing moves. */
+.st-title .knock{transform-box:fill-box;transform-origin:50% 30%}
+.bk-hero:is(:hover,:active) .st-title .knock{animation:td-marley 2.6s ease-in-out}
+@keyframes td-marley{0%,100%{filter:none}30%,65%{filter:grayscale(1) brightness(1.25) sepia(.3) hue-rotate(150deg) drop-shadow(0 0 3px rgba(190,220,210,.9))}}
+/* the lamp on its post, and the fanlight, flicker a very little, as gas does */
+.st-title .an-gl{animation:td-gas 5s ease-in-out infinite}
+@keyframes td-gas{0%,100%{opacity:.22}40%{opacity:.3}46%{opacity:.25}52%{opacity:.31}}
+@media (prefers-reduced-motion:reduce){.st-title .knock,.st-title .an-gl{animation:none!important}}

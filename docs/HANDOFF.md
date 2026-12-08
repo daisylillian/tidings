@@ -13,7 +13,10 @@ Tidings was forked from Reckoning on 7 Dec 2026 and rebuilt for *A Christmas Car
 | `styles/66-plates.css`, `67-stamps.css` | The engravings' inks (`--lp-*` per lighting) and classes; plates, covers and page emblems |
 | `styles/20-stage.css` | The masthead: the green wrapper with gilt rules, the bar and tabs (the street's inks `.sv-*` stay for `ART.stage`, which is not placed) |
 | `content/argue.js` | WEIGH, CLINIC, RIVALS: Weigh the evidence, Interpretation clinic and rival readings (8 Dec 2026) |
-| `styles/99z-book.css` | The book overhaul (8 Dec 2026), loaded last: ruled boxes with a fine inner rule instead of coloured top bars, the gilt italic wordmark, the 1843 title page |
+| `content/parts.js` | PARTS (each stave split into numbered moments, located by a `find` phrase) and MOTIFS (cold, light, chains, money, food, time) for Trace and Read the novella (8 Dec 2026) |
+| `content/phrases.js` | PHRASES: the phrase heading of each page; `head()` turns the page's name into the kicker (8 Dec 2026) |
+| `styles/76-trace.css` | Trace, rebuilt after Hereafter's: the telescope of moments, follow chip, rows, moment steps, How it changes, exam-style question; moment headings in Read the novella |
+| `styles/99z-book.css` | The book overhaul (8 Dec 2026), loaded last: ruled boxes with a fine inner rule instead of coloured top bars, the gilt italic wordmark, the 1843 title page; second overhaul: Fog inks, page manner (kicker, phrase, engraved initial `.ini`), serif controls, paper toasts, the `.col-fin` tailpiece |
 | other `styles/*.css` | Pages, quotations, characters, rooms, Trace and the working rooms (`75-case.css`), games hub and Blackout (`80-casefile.css`), motion, Through the year (`96-year.css`), wayfinding and ease |
 | `art/00-art.js` | Working icons: Look closer, Keep, the five lenses, the stairs |
 | `art/40-engravings.js` | Every picture: the symbol set `S` and all emblems, plates, stave covers, eras, cameos, the masthead street, the candle, seal, ribbon, card and Topper; and the CSS masks (`--sil-<id>`, `--art-thread` a chain, …). Contract in `docs/ART.md` |

@@ -13,10 +13,13 @@
 (()=>{
  if(typeof ART==="undefined")return;
  const NS='xmlns="http://www.w3.org/2000/svg"';
- const P=(c,d)=>`<path class="${c}" d="${d}"/>`;
- const C=(c,x,y,r)=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
- const E=(c,x,y,rx,ry,t)=>`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"${t?` transform="${t}"`:""}/>`;
- const R=(c,x,y,w,h,r)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:""}/>`;
+ /* every washed shape (qk) also carries its own modelling: a copy laid in engraver's hatching that fades in towards the
+    shadow side, lower right, so a shape reads as turned in the light rather than flat. Shown on plates and covers only. */
+ const M=(c,s)=>/^qk\b/.test(c)?s+s.replace(/class="[^"]*"/,'class="qm"'):s;
+ const P=(c,d)=>M(c,`<path class="${c}" d="${d}"/>`);
+ const C=(c,x,y,r)=>M(c,`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`);
+ const E=(c,x,y,rx,ry,t)=>M(c,`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"${t?` transform="${t}"`:""}/>`);
+ const R=(c,x,y,w,h,r)=>M(c,`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:""}/>`);
  const L=(c,d,w)=>`<path class="${c}" d="${d}" style="stroke-width:${w||2}"/>`;
  const G=(t,b,c)=>`<g${t?` transform="${t}"`:""}${c?` class="${c}"`:""}>${b}</g>`;
  const at=(x,y,s,b,r)=>G(`translate(${x} ${y})${r?` rotate(${r})`:""} scale(${s}) translate(-32 -32)`,b);
@@ -38,7 +41,12 @@
  /* ================= THE SYMBOLS: 64 by 64, centred on 32, 32 ================= */
  const S={
   /* Marley's knocker: a brass face on its plate, the ring hanging below */
-  knocker:()=>C("qk",32,25,18)+C("qg",32,25,15)+P("qh","M17 25A15 15 0 0 0 47 25A15 12 0 0 1 17 25Z")+E("qk",26,22,2.6,1.8)+E("qk",38,22,2.6,1.8)+P("qk","M30.6 24H33.4L34.6 30H29.4Z")+L("qs","M26 33Q32 36.4 38 33",1.8)+L("qs","M19 15Q24 10 29 13M45 15Q40 10 35 13",1.4)+C("qk",32,40,2.6)+`<circle class="qs" cx="32" cy="49" r="10" style="stroke-width:4"/>`,
+  /* the knocker: a lion's-head boss with a curled mane, and the ring hanging from its mouth (redrawn 8 Dec 2026) */
+  knocker:()=>P("qk","M"+Array.from({length:97},(_,i)=>{const t=i/96*Math.PI*2,r=16+3*Math.abs(Math.sin(t*7));return f(32+r*Math.sin(t))+" "+f(24-r*Math.cos(t))}).join("L")+"Z").replace('class="qk"','class="qk qmane"')
+   +L("qs",Array.from({length:14},(_,i)=>{const t=(i+.5)/14*Math.PI*2;return `M${f(32+13*Math.sin(t))} ${f(24-13*Math.cos(t))}Q${f(32+17*Math.sin(t+.12))} ${f(24-17*Math.cos(t+.12))} ${f(32+17*Math.sin(t+.3))} ${f(24-17*Math.cos(t+.3))}`}).join(""),.8)
+   +P("qg","M32 10C40 10 45 16 45 24C45 32 39 37 32 37C25 37 19 32 19 24C19 16 24 10 32 10Z")+P("qh","M38 11C44 15 46 23 43 31C41 34 37 36 34 37C39 30 40 19 38 11Z")
+   +L("qs","M23 18L30 20M41 18L34 20M32 21V29Q30 31 28 30M32 29Q34 31 36 30M27 34Q32 32.4 37 34M22 27Q23 31 26 33M42 27Q41 31 38 33",1)+E("qk",27,23,2.4,1.5)+E("qk",37,23,2.4,1.5)+C("qs",27,23,.5)+C("qs",37,23,.5)
+   +`<circle class="qs" cx="32" cy="49" r="10" style="stroke-width:3.6"/>`+L("qsp","M25 50A7 7 0 0 0 30 57",1),
   /* a chamber candlestick */
   candle:()=>C("qgl an-gl",32,13,13)+P("qg","M32 3C35.6 8 36.6 11.4 36.6 13.8A4.6 4.6 0 0 1 27.4 13.8C27.4 11.4 28.4 8 32 3Z")+P("qr","M32 9C33.4 11.4 34 12.8 34 14A2 2 0 0 1 30 14C30 12.8 30.6 11.4 32 9Z")+R("qk",31.4,17,1.2,3)+R("qk",26,20,12,30,1)+P("qh","M33 21H37V49H33Z")+L("qsp","M28.6 23V45",1.2)+R("qk",23,48,18,4,1)+E("qk",32,54,22,5.2)+E("qp",32,53,15,2.2)+`<circle class="qs" cx="54" cy="50" r="4.4" style="stroke-width:2.4"/>`,
   /* the extinguisher cap */
@@ -167,7 +175,7 @@
  ART.idea={};for(const k in IDS)ART.idea[k]=emb(S[IDS[k]](),"ic ic-idea ic-idea-"+k);
 
  /* ================= PLATES: cream stock, a ruled border with cut corners, an engraved vignette ================= */
- const rule=(w,h)=>{const c=10,o=5,i=9;return `<path class="qs st-rule" d="M${o+c} ${o}H${w-o-c}L${w-o} ${o+c}V${h-o-c}L${w-o-c} ${h-o}H${o+c}L${o} ${h-o-c}V${o+c}Z" style="stroke-width:1.4"/><rect class="qs st-rule" x="${i+4}" y="${i+4}" width="${w-2*i-8}" height="${h-2*i-8}" style="stroke-width:.5"/>`+[[o+c/2,o+c/2],[w-o-c/2,o+c/2],[o+c/2,h-o-c/2],[w-o-c/2,h-o-c/2]].map(([x,y])=>C("qr",x,y,1.6)).join("")};
+ const rule=(w,h)=>{const c=10,o=5,i=9;return `<path class="qs st-rule" d="M${o+c} ${o}H${w-o-c}L${w-o} ${o+c}V${h-o-c}L${w-o-c} ${h-o}H${o+c}L${o} ${h-o-c}V${o+c}Z" style="stroke-width:1.4"/><rect class="qs st-rule" x="${i+4}" y="${i+4}" width="${w-2*i-8}" height="${h-2*i-8}" style="stroke-width:.5"/>`+[[o+c/2,o+c/2],[w-o-c/2,o+c/2],[o+c/2,h-o-c/2],[w-o-c/2,h-o-c/2]].map(([x,y])=>C("qr st-nick",x,y,1.6)).join("")};
  const plate=(w,h,body,o)=>{o=o||{};return `<svg ${NS} class="st st-plate${o.night?" st-night":""}${o.cls?" "+o.cls:""}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"${o.ratio?` preserveAspectRatio="${o.ratio}"`:""}><rect class="${o.night?"qn":"qp"} st-ground" width="${w}" height="${h}"/>${body}${o.norule?"":rule(w,h)}</svg>`};
  const glow=(x,y,r)=>C("qgl an-gl qglo",x,y,r);
  /* the ground: a hatched mound with snow along its top */
@@ -178,7 +186,7 @@
  const sq=(sym,o)=>{o=o||{};return plate(200,200,(o.disc===false?"":glow(o.dx||100,o.dy||92,o.dr||62))+(o.under||"")+at(o.x||100,o.y||100,o.s||2.2,S[sym](),o.r)+(o.over||""),{cls:o.cls})};
  ART.plate={};
  /* the eight themes: one plate each */
- const IDEA={R:sq("chain",{s:2.3}),P:sq("workhouse",{s:2.2,y:96,under:ground(200,200,150)}),G:sq("purse",{s:2.1,over:at(150,150,.8,S.key(),-30)}),
+ const IDEA={R:sq("chain",{s:2.3}),P:sq("workhouse",{s:2.2,y:96,over:L("qs","M46 166H154",1.2)+L("qs","M60 171H140",.6)}),G:sq("purse",{s:2.1,over:at(150,150,.8,S.key(),-30)}),
   K:sq("turkey",{s:2.2}),I:sq("oyster",{s:2.3}),T:sq("bells",{s:2.2,over:sprig(100,40,.9)}),C:sq("wreath",{s:2.4}),F:sq("crutch",{s:2.2,x:92,over:at(150,150,.8,S.pudding())})};
  for(const k in IDEA)ART.plate["idea."+k]=IDEA[k];
  /* the context tiles: one symbol, centred for the round crop */
@@ -200,15 +208,59 @@
  ART.cover[4]=leaf280(at(76,130,2.6,S.phantom())+at(150,200,1.3,S.grave())+ground(200,280,236),4);
  /* V The End of It: the bells and the window flung open */
  ART.cover[5]=leaf280(glow(100,110,80)+at(100,92,2.2,S.bells())+at(100,196,1.5,S.window())+sprig(150,40,.9,30)+ground(200,280,244),5);
- /* the title page: Scrooge's door on Christmas Eve, the knocker, the lamp, the snow */
- ART.cover.home=plate(300,420,snow(300,420,70,11)+
-  P("qk qdoor","M58 70H222V384H58Z")+P("qhk","M186 176H210V374H186Z")+R("qs",58,70,164,314).replace("/>",` style="stroke-width:3"/>`)+R("qs",70,176,140,198).replace("/>",` style="stroke-width:1.4"/>`)+
-  [[82,190,52,72],[146,190,52,72],[82,276,52,84],[146,276,52,84]].map(([x,y,w,h])=>R("qk qpanel",x,y,w,h)+P("qhk",`M${x+w-10} ${y}H${x+w}V${y+h}H${x+w-10}Z`)).join("")+
-  P("qg","M70 164A70 70 0 0 1 210 164Z").replace('class="qg"','class="qg" opacity=".75"')+L("qs","M140 96V164M100 110L140 164M180 110L140 164M74 164H206",1.6)+
-  C("qgl an-gl",140,234,40)+at(140,234,1.7,S.knocker())+C("qg",196,318,3.6)+
-  C("qgl an-gl",262,120,34)+at(262,170,2.3,S.lamp())+
-  `<rect class="qsn" x="40" y="384" width="200" height="10"/><rect class="qsn" x="24" y="396" width="232" height="10"/><rect class="qsn" x="0" y="408" width="300" height="12"/>`+
-  L("qs","M8 300V400M20 300V400M32 300V400M2 306H38",2),{night:true,cls:"st-cover"});
+ /* the title page (redrawn 8 Dec 2026): Scrooge's door on Christmas Eve, engraved in line rather than flat colour.
+    A night sky of ruled lines that thicken towards the top, as the old plates did; brick coursing; a door-case of
+    fluted pilasters and a cornice with snow on it; the fanlight lit from within; a six-panel door with grain and
+    bevelled panels; the knocker; the steps in snow; area railings; a gas lamp. Washes are light, the line does the work. */
+ const hl=(x0,x1,y0,y1,gap,w0,w1,c)=>{let d="",n=Math.round((y1-y0)/gap),o="";for(let i=0;i<=n;i++){const y=f(y0+i*gap),w=f(w0+(w1-w0)*i/Math.max(1,n));o+=`<path class="${c||"qs"}" d="M${x0} ${y}H${x1}" style="stroke-width:${w}"/>`}return o};
+ const vl=(x0,x1,y0,y1,gap,w,c)=>{let d="";for(let x=x0;x<=x1+.01;x+=gap)d+=`M${f(x)} ${y0}V${y1}`;return `<path class="${c||"qs"}" d="${d}" style="stroke-width:${w}"/>`};
+ const W=(fill,d,extra)=>`<path d="${d}" style="fill:${fill};stroke:var(--st-ink,var(--lp-ink));stroke-width:1.1px;vector-effect:non-scaling-stroke;stroke-linejoin:round${extra||""}"/>`;
+ const panelD=(x,y,w,h)=>{const i=6;return W("var(--td-door2)",`M${x} ${y}H${x+w}V${y+h}H${x}Z`)+W("var(--td-door)",`M${x+i} ${y+i}H${x+w-i}V${y+h-i}H${x+i}Z`)
+  +`<path class="qs" d="M${x} ${y}L${x+i} ${y+i}M${x+w} ${y}L${x+w-i} ${y+i}M${x} ${y+h}L${x+i} ${y+h-i}M${x+w} ${y+h}L${x+w-i} ${y+h-i}" style="stroke-width:.7"/>`
+  +`<path style="fill:url(#td-hn);opacity:.8" d="M${x+w} ${y}L${x+w-i} ${y+i}V${y+h-i}H${x+i}L${x} ${y+h}H${x+w}Z"/>`};
+ const brick=()=>{let d="";for(let y=126,r=0;y<360;y+=7,r++){d+=`M0 ${y}H52M248 ${y}H300`;for(let x=(r%2?6:0);x<300;x+=16)if(x<52||x>248)d+=`M${x} ${y}V${y+7}`}return `<path class="qs" d="${d}" style="stroke-width:.4;opacity:.55"/>`};
+ const snowCap=(x0,x1,y,h,seed)=>{const r=rnd(seed);let d=`M${x0} ${y}`;for(let x=x0;x<x1;x+=8)d+=`Q${f(x+4)} ${f(y-h-r()*h)} ${f(Math.min(x1,x+8))} ${y}`;return `<path d="${d}Z" style="fill:#fbf9f2;stroke:var(--st-ink,var(--lp-ink));stroke-width:.7px;vector-effect:non-scaling-stroke"/>`};
+ ART.cover.home=plate(300,420,
+  /* sky: ruled lines, heavy at the top, thinning to the roofline */
+  hl(14,286,16,96,3.4,.95,.18)+hl(14,44,99,122,3.4,.2,.15)+hl(256,286,99,122,3.4,.2,.15)+`<circle cx="226" cy="46" r="13" style="fill:var(--lp-paper);stroke:var(--st-ink,var(--lp-ink));stroke-width:.6"/><circle cx="226" cy="46" r="22" style="fill:none;stroke:var(--lp-paper);stroke-width:7;opacity:.85"/>`+
+  /* the house front: a light brick wash and its coursing */
+  W("color-mix(in srgb,var(--wa-brick) 38%,var(--lp-paper))","M0 122H300V360H0Z",";stroke:none")+brick()+
+  /* the door-case: cornice, frieze, fluted pilasters */
+  W("var(--wa-stone)","M44 96H256V104H248V114H52V104H44Z")+hl(52,248,106,112,2,.5,.5)+snowCap(42,258,96,4,3)+
+  W("var(--wa-cream)","M58 114H82V360H58Z")+W("var(--wa-cream)","M218 114H242V360H218Z")+vl(63,77,124,352,4.6,.6)+vl(223,237,124,352,4.6,.6)+
+  `<path class="qs" d="M56 124H84M56 352H84M216 124H244M216 352H244" style="stroke-width:1.4"/>`+
+  /* the fanlight, lit from inside */
+  C("qgl an-gl qglo",150,180,64)+W("color-mix(in srgb,var(--wa-brass) 75%,var(--lp-paper))","M86 186A64 64 0 0 1 214 186Z")+
+  `<path class="qs" d="M150 186V122M150 186L105 141M150 186L195 141M150 186L91 162M150 186L209 162M110 186A40 40 0 0 1 190 186M130 186A20 20 0 0 1 170 186" style="stroke-width:1.1"/>`+
+  W("var(--wa-cream)","M84 186H216V194H84Z")+
+  /* the door: green paint over grained wood, six bevelled panels */
+  W("var(--td-door)","M88 194H212V360H88Z")+vl(90,210,196,358,2.6,.32)+
+  panelD(98,204,46,38)+panelD(156,204,46,38)+panelD(98,256,46,48)+panelD(156,256,46,48)+panelD(98,314,46,38)+panelD(156,314,46,38)+
+  `<path style="fill:url(#td-hn);opacity:.7" d="M200 194H212V360H200Z"/>`+
+  /* the knocker: a face in a boss, a ring hanging below */
+  `<g class="knock">`+C("qgl an-gl",150,248,24)+
+  W("color-mix(in srgb,var(--wa-brass) 80%,var(--lp-ink))","M"+Array.from({length:97},(_,i)=>{const t=i/96*Math.PI*2,r=15.5+2.6*Math.abs(Math.sin(t*7));return f(150+r*Math.sin(t))+" "+f(246-r*Math.cos(t))}).join("L")+"Z")+
+  `<path class="qs" d="${Array.from({length:14},(_,i)=>{const t=(i+.5)/14*Math.PI*2;return `M${f(150+13.5*Math.sin(t))} ${f(246-13.5*Math.cos(t))}Q${f(150+17*Math.sin(t+.12))} ${f(246-17*Math.cos(t+.12))} ${f(150+16.5*Math.sin(t+.3))} ${f(246-16.5*Math.cos(t+.3))}`}).join("")}" style="stroke-width:.6"/>`+
+W("var(--wa-brass)","M150 233C158 233 163 239 163 246C163 254 157 259 150 259C143 259 137 254 137 246C137 239 142 233 150 233Z")+
+  `<path style="fill:url(#td-hm)" d="M156 234C162 238 164 246 161 253C159 256 155 258 152 259C157 252 158 242 156 234Z"/>`+
+  `<path class="qs" d="M142 241Q146 238 149 241M151 241Q154 238 158 241M144 244.5H147.5M152.5 244.5H156M150 242V250Q148 252 146 251M150 250Q152 252 154 251M145 254Q150 257 155 254" style="stroke-width:.9"/>`+
+  `<path d="M150 268m-9 0a9 11 0 1 0 18 0a9 11 0 1 0-18 0" style="fill:none;stroke:var(--st-ink,var(--lp-ink));stroke-width:3.4"/><path d="M143 271A8 10 0 0 0 147 283" style="fill:none;stroke:var(--wa-brass);stroke-width:1.1"/></g>`+
+C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
+  /* the steps, and the snow on them */
+  W("var(--wa-stone)","M78 360H222V372H78Z")+hl(80,220,364,370,2,.4,.4)+snowCap(76,224,360,3,5)+
+  W("var(--wa-stone)","M62 372H238V386H62Z")+hl(64,236,376,384,2,.4,.4)+snowCap(60,240,372,3,9)+
+  W("#fbf9f2","M0 386H300V420H0Z")+`<path class="qs" d="M0 390Q80 386 150 391T300 389" style="stroke-width:.6;opacity:.6"/>`+
+  /* the area railings, left */
+  `<path class="qs" d="M8 312H52M8 378H52${[10,17,24,31,38,45].map(x=>`M${x} 304V384`).join("")}" style="stroke-width:1.6"/>`+[10,17,24,31,38,45].map(x=>`<path class="qk" style="fill:var(--lp-ink)" d="M${x} 296L${x+2.2} 304H${x-2.2}Z"/>`).join("")+
+  /* the gas lamp, right, on its post */
+  C("qgl an-gl qglo",270,154,40)+`<path class="qs" d="M270 386V196M264 386H276M262 214H278" style="stroke-width:3"/>`+
+  W("color-mix(in srgb,var(--wa-brass) 80%,var(--lp-paper))","M258 150H282L278 192H262Z")+`<path class="qs" d="M270 150V192M260 171H280" style="stroke-width:.8"/>`+
+  W("var(--wa-iron)","M254 150L270 136L286 150Z")+W("var(--wa-iron)","M260 192H280V198H260Z")+C("qk",270,133,3)+
+  /* falling snow over everything */
+  snow(300,420,64,11),{cls:"st-cover st-title"});
+ /* I Marley's Ghost, redrawn in the same line as the title page: the door, grained and panelled, the knocker lit, the chain below */
+ ART.cover[1]=leaf280(`<g class="st-title">`+W("var(--td-door)","M44 26H156V254H44Z")+vl(46,154,28,252,2.6,.3)+panelD(54,36,40,52)+panelD(106,36,40,52)+panelD(54,176,40,66)+panelD(106,176,40,66)
+  +`<path style="fill:url(#td-hn);opacity:.7" d="M146 26H156V254H146Z"/>`+`</g>`+glow(100,124,60)+at(100,122,2.2,S.knocker())+at(100,214,1,S.chain())+ground(200,280,250),1);
 
  /* ================= THE ERAS on Context, 300 by 190 ================= */
  const era=b=>plate(300,190,b,{cls:"st-era"});
@@ -293,6 +345,10 @@
   d.innerHTML=`<svg ${NS} id="st-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <pattern id="td-h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect class="td-h0" width="3" height="3"/><path class="td-h1" d="M0 .6H3" stroke-width=".9"/></pattern>
 <linearGradient id="td-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wa-sky)"/><stop offset="1" stop-color="var(--wa-sky2)"/></linearGradient>
+<pattern id="td-hm" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><path class="td-hn1" d="M0 .5H2.4" stroke-width=".55"/></pattern>
+<linearGradient id="td-sg" x1="0" y1="0" x2="1" y2=".7"><stop offset=".38" stop-color="#000"/><stop offset=".62" stop-color="#555"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<mask id="td-side" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#td-sg)"/></mask>
+<filter id="td-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".7" xChannelSelector="R" yChannelSelector="G"/></filter>
 <pattern id="td-hn" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect class="td-hn0" width="3" height="3"/><path class="td-hn1" d="M0 .6H3" stroke-width=".9"/></pattern>
 </defs></svg>`;document.body.appendChild(d.firstChild)}}catch(e){}
 })();
