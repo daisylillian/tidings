@@ -5,7 +5,7 @@ Read this first in any new session. It is loaded automatically when this reposit
 ## What this is
 Tidings is Daisy's pupil-facing revision guide to Charles Dickens's *A Christmas Carol* for AQA GCSE English Literature (8702) Paper 1, Section B: one question on the novella, starting with an extract, 30 marks (AO1 12, AO2 12, AO3 6; no AO4). The whole site is **one self-contained HTML page**, `dist/tidings.html`, built from the pieces in `src/`. **Edit `src/`, never `dist/`.** It is published as a claude.ai artifact.
 
-- Test link: see `site.json` (`test`). Made for the first build, 8 Dec 2026. **The standing test link for every set: never make a new one.** A new thread republishes to it after reading it first; redeploys leave `capabilities` out.
+- Test link: https://claude.ai/artifact/NrgR34Tvy6xBC86FQFF41B (also in `site.json`). Made for the first build, 8 Dec 2026. **The standing test link for every set: never make a new one.** A new thread republishes to it after reading it first; redeploys leave `capabilities` out.
 - Live link: none yet (`site.json` `live` is empty). Daisy decides when Tidings goes live and where.
 - Engine forked from Reckoning (github.com/daisylillian/reckoning, *An Inspector Calls*), itself from Commonplace and Hereafter. The four now diverge.
 - Shared tools, CI and `.gitattributes` come from the kit, `daisylillian/revision-kit`: files listed in `kit.lock.json` are changed there, then `npm run sync-kit` here (`npm run kit-check` fails on a local edit). Links, prefix and quotation source are also in `site.json`.
