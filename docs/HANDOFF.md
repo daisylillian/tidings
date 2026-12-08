@@ -1,229 +1,57 @@
-# Handoff: how Reckoning works
+# Handoff: how Tidings works
 
-The page is one HTML fragment, `dist/reckoning.html`, joined from `src/` in the order of `src/manifest.txt` by `tools/build.mjs` (a path ending `/*.css` or `/*.js` inserts every such file in the folder, sorted by name). The script is one IIFE split across pieces: `src/core/00-open.js` opens it, `src/init.js` closes it with `boot();`.
+The page is one HTML fragment, `dist/tidings.html`, joined from `src/` in the order of `src/manifest.txt` by `tools/build.mjs` (a path ending `/*.css` or `/*.js` inserts every such file in the folder, sorted by name). The script is one IIFE split across pieces: `src/core/00-open.js` opens it, `src/init.js` closes it with `boot();`.
+
+Tidings was forked from Reckoning on 7 Dec 2026 and rebuilt for *A Christmas Carol* on 8 Dec 2026 (first build, PR #1). The engine keeps Reckoning's structure, so Reckoning's docs are a guide to anything not written down here; the differences are below.
 
 ## Map of `src/`
 | Piece | What it holds |
 |---|---|
-| `markup/00-head.html`, `01-body.html` | Title, fonts; the masthead (`.mast`: the `.bar` with the `.crest`, `#bell`, `.brand`, `.proscenium` with two `.curtain`s, `.tabs`, `.menu`), `#tools`, `#subnav`, `#crumbs`, `#main`, the phone dock `#dock` (at 640px and below), the footer `.colophon` (`.col-band`, `.col-crest`, `.col-school`), dialogs (`#dlg` Look closer, `#sdlg` search, `#edlg` secret, `#dlg-sw` My work), `#eggcard` (a found secret), toast, overlay, ruler, `#edna-peek`, `#phone-ring`, `#sw-warn` |
+| `markup/00-head.html`, `01-body.html` | Title and fonts (Abril Fatface, Old Standard TT, Libre Caslon Text, Libre Franklin, Atkinson Hyperlegible, IBM Plex Mono); the masthead (`.mast` > `.bar` with `.crest`, `#bell`, `.brand`, `.proscenium` which takes the street engraving, `.tabs`, `.menu`), `#tools`, `#crumbs`, `#subnav`, `#main`, the footer, the dialogs (`#dlg` Look closer, `#sdlg` Search, `#hdlg` How to use, `#edlg` a secret, `#dlg-sw` My work), `#eggcard`, toast, overlay, ruler, `#edna-peek` (Topper), `#sw-warn` |
 | `styles/00-engine.css` | Rules the engine needs (Show levels, Recall, Present, calm motion, folding, dialogs). Keep these in any redesign |
-| `styles/01-tokens.css` to `90-motion.css` | The look, one file per part: tokens and the four lightings (`01-tokens.css`), the print inks (`66-plates.css`), then the rest (see docs/ART.md) |
-| `art/00-art.js, 10-cast.js, 20-scenery.js, 30-prints.js, 50-loom.js` | `const ART`: the icons, the cast, the CSS masks, every drawing in the print style (`30-prints.js`), the evidence board (contract in docs/ART.md) |
-| `art/45-stamps.js` | The stamps: the symbol set `S`, and every emblem (`ART.emblem`, `ART.page`, `ART.game`), plate (`ART.plate`, `ART.cover`, `ART.era`), poster motif (`ART.motif`), the headpiece, colophon and doors (docs/ART.md, “Stamps”) |
-| `styles/67-stamps.css`, `styles/97-refine.css` | The stamps' inks; and the refinement layer: programme stock, IBM Plex Mono controls (`--f-mono`), tabs from 900px, On this page with Open all and Close all (`.otp`, `.pn-all`, built by `foldPanels`), calmer quotation and game cards, the cameo edge, Edna's slip |
-| `styles/95-identity.css` | The programme and case-file touches: stamp ring round page emblems, ticket-stub kickers, file-tab section numerals |
-| `styles/98-wayfinding.css` | The wayfinding set (12 Nov 2026, Hereafter's patterns): Your trail (`.crumbs`, `.tr-h`, `.tr-x`), section views as chips (`.subnav`), the compact page head, the one-screen games hub (`.ghub`, `.ghub-g`, `.ghub-h`, `.ghub-l`, `.gstub`, `.due`), the quotation filter chips (`.qfc`, `.qfc-r`, `.qfc-l`, `.qfc-o`, `.qchipf`, `.qf-count`), Step by step as a calm mode (`html[data-view="steps"]`), person pages with the cameo only, and Look closer's folded controls (`details.ex-set`, `.ex-set-h`, `.ex-set-now`) |
-| `styles/99-ease.css` | The ease set (12 Nov 2026, from Hereafter and Commonplace): the stage framed in the masthead beside the wordmark (`.bar-in .proscenium`; a strip of its own below 900px), the tabs on one row from 1180px (Menu below), the tools strip on one row from 1180px, the page at 1280px with running text at 78ch, quotation cards in a grid (`.quotes`) with Show all (`.q-few`, `.q-x`, `.btn.q-more`), the Glossary three to a row, Act by act in three columns (`.byact.by3`, `.ba`), and How to use's three first moves (`.hp-start`, `.hp-n`) |
-| No `img/` | No raster picture reaches the page and there is no `const PICS` |
-| `core/00-open.js` | Opens the IIFE; `lsGet`/`lsSet` |
-| `features/savedwork-version.js` | `SW_VER` (starts at 1), `rk-ver`, `swFail` |
-| `content/*.js` | The play’s content (shape: `docs/CONTENT-SCHEMA.md`) |
-| `core/01-app-core.js` | Helpers, storage (`S`, `U`, `save()`, `nb`/`nbSet`), toasts, timers, Recall (`cover`, `kw`), settings and the bar, `TABS`, routing (`VIEWS`, `SECTION`, `SUB`, `render`, `trail`), events (`ACT`, `IN`, `CH`) |
-| `core/02-data.js` | Guarded aliases for content, lookups (`QUOTE`, `PERSON`, `ACTN`, `IDEA`, `PQ`, `TERM`), `rich()`, `qcard()`, Keep, panels, `loose()`, the chain, `nextStep()` |
-| `core/03-explode.js` | Look closer: `exHTML(id)`, `openExplode`, `ACT.explode` |
-| `core/04-search.js` | Search index and dialog; Enter checks typed secrets |
-| `features/fold.js` | `foldPanels` (sections to `<details>`), `FOLD_OPEN`, Open every section |
-| `views/05-play.js` | `play` (acts, chain, timeline, stagecraft, irony), `act.<n>`, `chain` |
-| `views/06-people-ideas.js` | `people`, `person.<id>` (nick, path, foil with why; ring and photograph tokens; Eva’s held mount), `ideas` (with Debates), `idea.<id>` |
-| `views/07-context-quotes.js` | `context` (by era, Common mix-ups, Did you know?), `quotes` (filters), `glossary` (TERMS by group, filter) |
-| `views/08-exam.js` | `exam` (paper, AOs, levels, advice, lenses, frames, examiners, practice), `pastq` (by year), `decode`, `models` (model note, annotated by AO, Guess the grade, the full essay); `PRL` practice questions live in `02-data.js` |
-| `views/09-steps.js` | Step by step, the calmer route: `steps` (start), `steps.story[.<n>]`, `steps.people[.<id>]`, `steps.ideas[.<id>]`, `steps.quotes[.<quote id>]`, `steps.essay[.<question id>]`, `steps.teachers`. Content `SBS_*` in `content/sbs.js` |
-| `features/games.js` | `games`, `games.who`, `.order`, `.ledger`, `.interrogate`, `.tf`, `.review` |
-| `features/evidence.js` | Pick the evidence (`games.pick[.<past question id>]`: eight lines shuffled the same way per question, choose three, Compare with ours, a linking sentence; `U.notes.pick.<id>` {c, done, good, line}) and Link it (`games.link`: six rounds, alternating “sets up” and “answers”, two distractors kept away from the line’s own links; `U.notes.play.link`). Both join Detective work on the hub. Content `PICKS`, `LINKS` in `content/evidence.js`; look in `styles/99-evidence.css` (`.pk`, `.pk-lines`, `.pk-li` `.on` `.ours` `.right` `.wrong` `.mine` `.dim`, `.pk-line`, `.pk-q`, `.pk-who`, `.pk-v`, `.pk-tag.pk-best|alt|trap`, `.pk-sum`, `.pk-count`, `.lk`, `.lk-opt`, `.lk-ask`); stamps `ART.game.pick` (the case file) and `ART.game.link` (the spool) |
-| `features/secrets.js` | Edna’s list (`edna`), every secret mechanic, doorbell, sound |
-| `features/soon-planner.js` | `soon`, `planner` |
-| `views/10-book-classroom.js` | `book` (My notebook, Your trail, My work), `classroom` |
-| `views/11-home-help.js` | `home` (title page), `help` |
+| `styles/01-tokens.css` | Palette, type and the four lightings: Candlelight (default), Snowlight (`snow`), Fog (`fog`, and the system's dark setting), All the year (`allyear`, the reward). The page warms stave by stave (`--chill` from `html[data-act]`) |
+| `styles/66-plates.css`, `67-stamps.css` | The engravings' inks (`--lp-*` per lighting) and classes; plates, covers and page emblems |
+| `styles/20-stage.css` | The masthead: the green wrapper with gilt rules, the street's inks (`.sv-*`), the bar and tabs |
+| other `styles/*.css` | Pages, quotations, characters, rooms, Trace and the working rooms (`75-case.css`), games hub and Blackout (`80-casefile.css`), motion, Through the year (`96-year.css`), wayfinding and ease |
+| `art/00-art.js` | Working icons: Look closer, Keep, the five lenses, the stairs |
+| `art/40-engravings.js` | Every picture: the symbol set `S` and all emblems, plates, stave covers, eras, cameos, the masthead street, the candle, seal, ribbon, card and Topper; and the CSS masks (`--sil-<id>`, `--art-thread` a chain, …). Contract in `docs/ART.md` |
+| `content/*.js` | The novella's content (shape: `docs/CONTENT-SCHEMA.md`). `text.js` is the whole text |
+| `core/01-app-core.js` | Helpers, storage (`S`, `U`, `save()`, `nb`/`nbSet`), Recall, settings and lightings (`THEME_BASE`), `TABS`, routing (`VIEWS`, `SECTION`, `SUB`, `TABOF`, `PAGE_TITLES`), events |
+| `core/02-data.js` | Guarded aliases for content (`QB`, `PPL`, `ACTL`, `TXT` …), lookups, `inText()` (is a pupil's quotation in the novella?), `rich()`, `qcard()`, `richBeat()` (no second copy of a line already in the text), panels |
+| `core/03-explode.js`, `04-search.js` | Look closer; Search (indexes the whole novella too, with a snippet round the match) |
+| `views/05-play.js` | `play` (the novella: staves, Read the novella, ways in, the whole-novella thread, How Dickens tells it, Echoes), `act.<n>` (a stave, with its cover), `read.<n>` (the whole stave; bank lines marked, each opens Look closer) |
+| `views/06` to `14` | Characters and themes, context and quotations, exam room, Step by step, notebook and classroom, title page and How to use, Trace and arcs, Write, organiser |
+| `features/hub.js` | The grouped games hub (Remember it, Make something), the plan check, Blackout (`games.blackout`, passages in `BLACKOUT`, choices in `U.notes.blackout.<id>` as word indices) |
+| `features/games.js`, `newgames.js`, `recall.js` | Who said it?, Order the story, True or false, Review today; Fill the gap, Guess the grade, Which character are you?, Postcards; First letters |
+| `features/secrets.js` | Topper’s list (`edna`), every secret mechanic, the bell, sound |
+| `features/year.js` | Through the year: the trim under the masthead on set days (advent candles 1 to 24 Dec, then Christmas, New Year, Halloween, Valentine's) |
 | `features/savedwork.js` | My work: export, import with merge and preview, undo, storage warning |
-| `init.js` | `boot()` |
-
-## Step by step (the calmer route for grades 3 to 5)
-Content `SBS_STEPS, SBS_SPINE, SBS_PEOPLE, SBS_IDEAS, SBS_Q, SBS_ESSAY, SBS_TEACH` (`src/content/sbs.js`, shape in `docs/CONTENT-SCHEMA.md`); view `src/views/09-steps.js`. Short sentences, plain words, one thing on screen at a time. Show decides the tier: Must know (6 quotations), + Useful (5 more and “Learn it by heart”), + Stretch (3 more and “Push it to a 5”). The lens help level is `S.exl`, the same control as Look closer. The pupil route never says SEND, EAL, lower attainers or struggling; teacher notes are behind the Teachers switch (`notes.sbs.teach`).
-- **Storage** (all under `U.notes.sbs`): `ck.<step id>` (four ticks: three, then one for a 5), `qk.<quote id>` (three ticks), `q.<quote id>.<m|i|f|a|l|solo|w|up>` (notes), `essay.<question id>.{at, ul, idea, one, pick, p.<quote id>.<p|e|x|l>, open, end, chk}`, `teach`, `last`. The picked question is shared with Write (`nb("wq")`).
-- **Hooks for the look**: `ART.sbs[<step id>]` (a stamp for each step: story, people, ideas, quotes, essay; drawn in `src/art/45-stamps.js`) in `.sb-ic` on the start tickets and in `.sbhead-ic` at the head of each step (the numeral `.sbnum` shows only if a step has no stamp); `ART.sbm[<moment id>]` (a stamp for each of the ten moments) in the story strip; `ART.sbhero` (the plate on the start page); idea symbols come from `ART.idea`; people from `ART.person` (`.mount.sb-mount`); lens icons from `ART.lens5`.
-- **Frame**: `.sbv[data-sb]`, `.sbbar` (`.sbdots`, `.sbdot` `.cur` `.done` `.part`, `.sbhome`, `.sbteach`), `.sbhead` (`.sbnum`, `.sbht`, `.sbkick`), `.sbshort` (`.sbsl`, `.sbhear`), `.sbsec`, `.sbcard`, `.sbcheck` (`.sbtick`, `.sbchk5`, `.sbkept`), `.sbnext`, `.sbtn` (teacher fold), `.sbfold`, `.sbwords` (dl), `.sbt[data-t=m|u|x]` (tier badge), `.sbmc` (quick check; uses `.choices`, `.opt`, `.gfb`).
-- **Start** (laid out like Hereafter's, 6 Dec 2026): `.sbhero` (`.sbhero-t`, `.sbepi` a line from the bank, q21, `.sbhero-art`), `.sbthree`, `.sbpath` > `.sbstep` tickets in a row (`.done`, `.part`, `.n`, `.sb-ic`, `.sbgoal`, `.sbst`; a list below 900px), `.sbgo`, `.sbaim` > `.sbaimc` (`.on`, `.sbg` the big grade numeral), `.sbtwo` > `.sbbox.sbao` (`.sbaol`, `.sbaom`) and `.sbbox.sblev` (`.sblevs`), `.sbtcta` (`.sbtc-em`).
-- **Story**: `.sbspine` > `.sbsp` (`.cur`, `li.newact`, `.sb-ic` the moment's stamp, `.n`, `.t`), `.sbmoment[data-act-n]`, `.sbmk`, `.sbmounts`, `.sbfour` (dl: what happens, the people, big ideas, one phrase), `.sbphrase`, `.sbmnav`, `.sbglance`, `.sb-idea` and `.sb-sym` (idea chip with its symbol).
-- **People**: `.sbpeople` > `.sbpc[data-who]` with `.sbchg-yes|no|little`; `.sbperson`, `.sbpt` (mount and name), `.sbq1`.
-- **Ideas**: `.sbtabs` > `.sbtab` (`.th-R` …), `.sbidea[data-idea]`, `.sbit`, `.sb-sym.big`, `.sbone`, `.sbask`, `.sbsee`, `.sbmb`.
-- **Quotations list**: `.sbhow`, `.sbforget`, `.sbquotes` > `.sbqc[data-who]` (`.picked` in the essay), `.sbqsay`, `.sbuse`, `.sbqd`.
-- **One quotation**: `.sbcrumb`, `.sbexpl` > `.sbexp` (`.sbexq` the quotation, `.sbexs` the five `.sbexc[data-lens]` buttons round it, `.sbcl`, `.sbdot-note`), `.sbplain`, `.sbhelp`, `#sblensbox` > `.sblens[data-lens]` (`.sblh`, `.sbicon`, `.sbln`, `.sbq`, `.sblnav`) or `.sbsolo`, `.sbgapline` with `.sbgap` buttons (show a word on tap, `.shown`), `.sbstem`, `.sbusel`, `.sbtmr` (learn by heart), `.sbcmp`.
-- **Essay**: `.sbessay[data-stage]`, `.sbstages` > `.sbstage` (`.cur`), `.sbstagebody`, `.sbul` > `.sbw` (`.on`), `.sbdo`, `.sbcount`, `.sbpicks` > `.sbpick` (`.sbpk`), `.sbqline`, `.sbjobs` > `.sbjob[data-j=p|e|x|l]` (`.sbjh`), `.sbchecks`, `.sbstuck`.
-- **Teacher notes** (`steps.teachers`): `.sbtable`, `.sbsess`.
-Not in `STEPS`: the older six-step content (`src/content/steps.js`) now feeds only Write > Worked examples.
 
 ## Routes
-Hash routes, `#view.a.b`. Tabs (`TABS`; below 1100px they fold into a Menu): `play`, `people`, `ideas`, `context`, `quotes` · `steps`, `exam`, `soon`, `planner` · `games`, `book`, `classroom`. Menu extras: `edna`, `help`.
+Tabs: `play`, `people`, `ideas`, `context`, `quotes`, `trace`, `glossary` · `write`, `games`, `soon` · `exam`, `organiser` · `book`, `classroom`. Menu extras: `steps`, `edna`, `help`. The Menu is Hereafter's: Title page, then folding group headings that open card grids, the current group open.
 
 | Route | View |
 |---|---|
-| `home` | Title page as a theatre programme: cover, leaf with Tonight’s performance (continue, begin, review, test soon, step by step), Your seat (year, Show), the cast; then the line of the day as a ticket, doors, Did you know?, Edna’s list count |
-| `play` (`play.games` also opens Games) | The acts list, the chain of events, stagecraft, dramatic irony |
-| `act.1`, `act.2`, `act.3`, `act.end` | Onstage beats, what is revealed, turning point, stagecraft, irony (Useful), key quotations, the part of the chain revealed here, Stretch |
-| `chain` | The chain, with the toggle between “as it happened” and “as Priestley reveals it” |
-| `people`, `person.<id>` | The cast and who changes; one person: summary, act by act, lines, their part in the chain, readings, foil |
-| `ideas`, `idea.<R\|C\|W\|Y\|H>` | The five ideas; one idea through the play, every line that carries it, past questions |
-| `context` | Context cards by era, with AO3 tag, and Did you know? |
-| `quotes` | The bank, filtered by character, act, idea, words, kept only. Look closer and Keep on each |
-| `steps`, `steps.story`, `steps.people`, `steps.ideas`, `steps.quotes`, `steps.essay`, `steps.teachers` | Step by step: five short steps (the ten moments, the seven people, the five ideas, the quotations with five lenses, an essay in four stages), three ticks each, a Teachers switch. An old `steps.<n>.<question id>` opens `steps.essay.<question id>` |
-| `exam`, `pastq`, `decode[.<pastq id>]`, `models[.<pastq id>]` | The paper, AOs and marks, advice (labelled); every past question; the question decoder; models by AO and Guess the grade |
-| `soon` | Plans by time (ten, thirty, night before, morning of), six sentences, Do Now, recall, five lines, one model, checklist, if you panic, a next step |
-| `glossary` | Every term by group, with its example line and a sentence using it |
-| `planner` | A date, then a day-by-day plan built from the content |
-| `games`, `games.who`, `.order`, `.ledger`, `.interrogate`, `.tf`, `.review`, `.gap`, `.pink`, `.seat`, `.direct`, `.grade`, `.quiz`, `.cards` | Games hub; Who said it?; Order the chain; the Responsibility ledger; Interrogation; True or false; the review queue; Fill the gap; Pink or hard?; Seating plan; Direct it; Guess the grade; Which character are you?; Postcards. `games.pick[.<past question id>]` Pick the evidence; `games.link` Link it |
-| `book` | My notebook: kept lines (with notes), notes and drafts, terms, progress, Your trail, My work |
-| `classroom` | Boards: Do Now, A line, Argue it, Cold call, The chain, A question, Timer |
-| `help`, `edna` | How to use (filterable, then About), Edna’s list (hints from the content). The standalone `teachers` route and its content (`TEACH`, `src/content/teachers.js`) were removed in Phase 4; the teacher notes are `steps.teachers` |
-| `#mywork` (hash) | Opens the My work dialog at start-up |
+| `home` | Title page: the In this number card (begin, test soon, Step by step; year and Show), the title leaf with the door cover, the ways in, line of the day, the characters in order of appearance |
+| `play`, `act.<1-5>`, `read.<1-5>` | The novella, a stave, the whole stave to read |
+| `people`, `person.<id>`, `arcs` | Characters (cameos), a character, arcs and the map (kinds: family, work, love, care) |
+| `ideas`, `idea.<R P G K I T C F>` | The eight themes |
+| `context`, `quotes`, `glossary` | Context by era (1843, Dickens, Christmas, Form, After 1843), the bank with filters, the glossary |
+| `trace`, `trace.person.<id>`, `trace.idea.<id>` | The whole novella on one line, a thread step by step |
+| `steps…` | Step by step (story, people, ideas, quotes, essay, teachers) |
+| `write…`, `exam`, `pastq`, `decode`, `models` | Writing tools and the exam room |
+| `games…`, `soon`, `planner`, `organiser`, `book`, `classroom`, `edna` | Games, Test soon, planner, organiser, My notebook, classroom, Topper’s list |
 
 ## Storage
-`rk-set` (settings `S`) and `rk-u-<field>` for each pupil-work field in `U_FIELDS`:
-
-| Field | Holds |
-|---|---|
-| `saved` | Kept lines: `{id (quote id), p (same), q (text), l (moment), t}` |
-| `words` | Kept terms `{w, m, h}` |
-| `notes` | Everything else, by area: `play.who`, `play.order`, `play.tf`, `play.grade` (scores), `ledger.<person>` (0–100), `interrogate.<qid>`, `soon` (`last`, `n`, `ck` checklist ticks), `props.<person>` (props tapped), `photo.<person>` (answers), `decode.<pastq>.<n>`, `photo.<person>`, `rp` (planner `date`, `done`), `soon`, `seenEx`, `stepsQ`, `trail` (list of `"route\ttitle\tiso"`, max 30) |
-| `ex` | Notes on a quotation: `ex.<qid>.note` |
-| `steps` | Step by step work: `steps.<pastq id>.<n>` |
-| `bookNotes` | Notes on kept lines: `bookNotes.<qid>` |
-| `rc` | Spaced review records `{b,d,w,n}` for the games (`who.<qid>`, `tf.<i>`) |
-| `studied` | `act.<n>` read |
-| `eggs` | Ids of found secrets (Edna’s list) |
-| `self`, `plan` | Reserved (self-assessment, plans) |
-
-Reserved: `rk-ver`, `rk-sw-undo`, `rk-sw-return`. Later families `rk3-` … `rk9-`. Export file `reckoning-my-work-YYYY-MM-DD.json`, `app:"reckoning"`. `SW_VER` is 1: no migrations, and no migration from Commonplace (`cp-`) keys. `sessionStorage` holds one flag (`rk-curtain`) so the curtain rises once per visit.
-
-## Hooks for the look
-Set on `<html>` by the engine; style them, never test them in JS.
-- `data-theme`: absent (auto: follows `prefers-color-scheme`), `pink` (pink and intimate), `hard` (brighter and harder), `black` (black-out, optional), `curtain` (curtain call). The host may set `light` or `dark`; both are honoured in `01-tokens.css` and `66-plates.css`.
-- `data-show` 1/2/3, `data-size` s/m/l/xl, `data-read="clear"`, `data-calm`, `data-present`, `data-recall`.
-- `data-morning` while the Morning setting is on (Settings; a secret). `black` is offered in Settings as Black-out.
-- `data-act` 1/2/3/end: the act most recently opened (the page cools as acts progress).
-- `data-view`: the open view (`home`, `play`, `steps` …). The stage sits in the masthead, the same on every page; on `steps` the tabs, Menu, trail, section chips, Class, Recall, Search and How to use step aside and the Step by step button reads Full site.
-- `data-curtain` `rising` then `up` (once per visit; instant under calm). `data-bell` for 0.7s after a doorbell ring. `data-dim` while the lamp secret dims the room. Nothing flashes: the engine no longer toggles `data-flicker`.
-- `--mast-h` on `<html>`: `#mast` height minus `#tools` height (ResizeObserver, resize, settings), and `data-stick` once measured, for a sticky masthead that leaves the tools strip in view.
-- Dialogs: `#dlg` carries `data-who` and `data-actn` of the quotation being looked at.
-
-## Class names the look should target
-Semantic, not visual. All tokens are CSS custom properties on `:root` (see `01-tokens.css`).
-- **Shell**: `.mast`, `.proscenium`, `.curtain-l`, `.curtain-r`, `.bar`, `.bar-in`, `.brand`, `.wm`, `.bell`, `.tabs`, `.tgrp`, `.tg-h`, `.tg-b`, `.ntab`, `.menu`, `.menu-btn`, `.mg`, `.mg-h`, `.tools`, `.grp`, `.seg`, `.tog`, `.srch`, `.disp`, `.disp-panel`, `.dp-g`, `.dp-h`, `.disp-row`, `.ov-sw`, `.subnav`, `main`, `.view`, `.colophon`, `.toast`, `.t-undo`, `.recall-ban`, `.overlay`, `.ruler`
-- **Page**: `.head`, `.kick`, `.h2`, `.h2s`, `.h3`, `.lede`, `.lh`, `.note`, `.lab`, `.mono`, `.btn` (`.sm`, `.pri`), `.link`, `.chip`, `.badge`, `.lvl`, `.ao-tag`, `.empty`, `.row`, `.list`, `.sr`, `.nextstep` (`.ns-h`, `.ns-row`, `.ns-go`), `.pn-all`
-- **Panels**: `.panel` (`<details class="panel">` when folded), `.ph3`, `.flat`; folds inside a panel `details.fold` > `summary` + `.fold-body` (`.debate-fold`, `.ex-lenses`); `.badge.lab-note` (labels such as “Advice, not an AQA rule”), `.badge.pend`
-- **Cards and grids**: `.cards`, `.card`, `.door`, `.doors`, `.act-card`, `.act-no`, `.person-card`, `.pc-main`, `.idea-card`, `.idea-k`, `.game-card`
-- **Home**: `.prog` (`.seen`), `.prog-cover`, `.pg-price`, `.prog-leaf`, `.pg-pres`, `.pg-play`, `.pg-h`, `.pg-run`, `.pg-item` (`.pri`), `.pg-n`, `.pg-t`, `.pg-seat`, `.prog-cast`, `.pg-cast`, `.pg-c`, `.pg-cn`, `.pg-cr`, `.ticket`, `.tk-stub`, `.tk-body`, `.ribbon`, `.home-hero`, `.greet`, `.home-title`, `.home-sub`, `.home-meta`, `.home-start`, `.home-sec`, `.lamp`, `.lot`, `.dyk`, `.resume`
-- **Quotations**: `.quotes` (a grid; `qcards(ids,{limit})` shows the first 8, or `limit`, then `.btn.q-more` Show all, `ACT.qMore`), `.quote` (`.sd` stage direction, `.kept`, `.q-x` waiting behind Show all), `.q-text`, `.q-meta`, `.q-who`, `.q-where`, `.q-actions`, `.btn.lens` (Look closer), `.btn.keep` (Keep), `.iq` (inline quotation, `button.iq` when it opens Look closer), `.qchip`, `.th`, `.th-R` … `.th-H`
-- **Look closer** (`#dlg.ex-dlg`): `.dlg-top`, `.x`, `.ex-lvl`, `.ex-q`, `.ex-meta`, `.explode`, `.ex-box` with `.ex-says`, `.ex-method`, `.ex-how`, `.ex-context`, `.ex-arg`, `.ex-chain`, `.ex-into`, `.ex-stretch`, `.ex-h`, `.xb-terms`, `.xb-chain`, `.xb-here`, `.xb-lk`, `.xb-rev`, `.xb-into`, `.xb-rv`, `.xb-zoom`, `.xb-q`, `.xb-claim`, `.ex-notes`, `.dlg-foot`
-- **People**: `.people`, `.mount` (`.big`, `.mount-<id>`, holds the silhouette SVG `.sil`), `.person-top`, `.role`, `.tag`, `.arc` (`.arc-changes`, `.arc-unchanged`, `.arc-between`), `.arcs`, `.arc-col`, `.prop`, `.nick`, `.path` (`.big`, `.pw` with `<small>` act), `.path-row`, `.byact`, `.foils`, `.foil-item`, `[data-hold]` (`[data-holding]` while pressed), `.ring-tok`, `.photo-bar`, `.photo-show`
-- **Play and chain**: `.acts`, `.act-bar`, `.beats`, `.beat`, `.stage-block`, `.chain-wrap`, `.chain-toggle`, `.chain` (`.happened`, `.revealed`), `.chain-item`, `.chain-no`, `.chain-card`, `.chain-when`, `.chain-who`, `.chain-q`, `.when`, `.timeline`, `.tl-item`, `.tl-when`, `.tl-what`, `.tl-why`
-- **Ideas and context**: `.ideas`, `.through`, `.through-item`, `.matrix`, `.matrix-wrap`, `.ctx-list`, `.ctx-card`, `.fact`, `.why`, `.readings`, `.reading`, `.debate` (dl), `.fixes`, `.fix`, `.fix-wrong`, `.fix-right`, `.dyk-item`, `.glossary`, `.gl-item`, `.gl-eg`, `.gl-use`
-- **Exam**: `.aos` (`tr.ao-AO1` …), `.advice-label`, `.advice`, `.pastqs`, `.pastq`, `.pq-meta`, `.pq-q`, `.pq-focus`, `.decode`, `.decode-step`, `.model` (`.guess`, `.essay`), `.model-text`, `mark.ao` (`.ao-AO1` … `.ao-AO4`, with `<sup>`), `.ao-notes`, `.aokey`, `.lift`, `.guess-row`, `.guess-out`, `.stepnav`, `.stepdot` (`.cur`, `.done`), `.step-ex`, `.step-nav-row`, `.steps-ov`, `.recap`, `.levels` (`tr.lvl-1` …), `.lvl-key`, `.lenses`, `.lens-item`, `.lens-n`, `.frame`, `.slot`, `.pq-wa`, `.pq-bullets`, `.essay`, `.essay-para`, `.plan-list`, `.ex-lines`, `.ex-lab`, `.moments`, `.moment`, `.moment-why`, `.what`
-- **Games**: `.games`, `.game-q`, `.choices`, `.opt` (`.right`, `.wrong`), `.gfb`, `.gend`, `.big`, `.ord-seq`, `.ord-pool`, `.ord-slot`, `.ord-item`, `.ord-label`, `.ord-clue`, `.ord-right`, `.ord-ans`, `.ord-grid`, `.ledger`, `.led-reading`, `.slider-row`, `.slider-top`, `.shares`, `.share-n`, `.share-bar`, `.interrogate`, `.inspector-asks`, `.ask`, `.tf-s`, `.count`
-- **Secrets**: `.secrets`, `.secret` (`.found`), `.riddle`, `.reveal`, `.hint`, `.meter`, `.meter-bar`, `.edna-peek` (`.in`, `[data-corner]`), `.phone-ring`, `#edlg`
-- **Notebook, test soon, planner, classroom**: `.kept-card`, `.words`, `.progress`, `.trail`, `.bp-sw`, `.soon-q`, `.cover` (`.force`, `.shown`, `.cover-in`), `.kw`, `.plan`, `.plan-day` (`.today`), `.tasks`, `.clock` (`.low`), `.clockrow`, `.board`, `.board-big`, `.board-q`, `.board-quote`, `.board-timers`, `.cls-pick`, `.hp`, `.about`, `.teach-items`, `.six`, `.plan-steps`, `.soon-ck`
-- **My work dialog**: `.sw-dlg` and the `.sw-…` classes (`src/features/savedwork.js`); `.sw-warn`
-- **Forms**: `.inp`, `.ta`, `.qf`, `.qf-f`, `select`, `input[type=range]`, `input[type=date]`
-
-- **Look art wrappers** (drawn only when the look supplies the art): `figure.cover-art[data-cover=home|1|2|3|end]` (title page hero, each act page), `.act-cov` inside `.act-card`, `.era-art[data-era]` at the top of each Context era panel, `figure.poster-art` in the 1945 panel (when `ART.poster` exists), `figure.plate[data-plate]` from `plateArt(key,cls)` (`collage.<id>` and `person.<id>` on person pages, `idea.<id>`, `ctx.<id>`), `figure.page-art` beside a page head from `pageArt()` (`.head.has-art`), `figure.loom-art` (play page chain panel, `#chain`; on a person page with `data-hl="<id>"`), `.idea-sym` beside `.idea-k`, `.album` around the People grid. `data-who="<id>"` on `.person-card`, `.chain-item`, `.quote`, `.kept-card`, and `.board` (A line, Cold call; `.board` also has `data-board`).
-
-## Engine overhaul: what was added
-Files: `features/shell.js` (quips, Your trail, arrive, ribbon bookmark, Next step defaults, First reading helpers, content notes, shortcuts, the clock strike, the school crest), `features/progress.js` (counters `bump`/`cnt`, seals, progress, port level, curtain call, hat peg), `features/newgames.js`, `views/12-trace-arcs.js`, `views/13-write.js`, `views/14-organiser.js`.
-- **Routes added**: `trace`, `trace.person.<id>`, `trace.idea.<id>`, `arcs` (arcs chart and people map), `quotes.weigh`, `quotes.clinic`, `ideas..rivals` (rival readings panel), `write`, `write.thesis`, `.plan`, `.worked`, `.upgrade`, `.check`, `.drc`, `.timed`, `organiser`, `organiser.cards`, `.hunt`, `games.review`, `.gap`, `.pink`, `.seat`, `.direct`, `.grade`, `.quiz`, `.cards`. The thesis builder, faded worked examples and past-question picker live in Write now (`nb("wq")`, `nb("fade")`), not in Step by step. Exam room has a “Plan an essay” card.
-- **Look closer** is five lenses (`LENSES`: Meaning, Imagery, Feeling, Writer’s aims, Link) at four scaffold levels (`S.exl` 1 Guided, 2 Icons and labels, 3 Icons only, 4 On your own) and three zooms (`V.exZoom` word, passage, whole). Notes save under `notes.lens.<id>.<k>`; “Beyond the five” holds the older boxes. `lensStrip()` is a small reusable strip.
-- **Answer order**: Weigh the evidence shuffles its three lines per claim (`GS.weigh.ord`, keyed by claim id; buttons keep the original `data-i`), and the hinge board shuffles its options (`V.clsHo`, keyed by hinge id; the revealed letter is found from the shuffled order). View state only, nothing saved.
-- **Settings added**: `year`, `timed`, `first` (First reading: later acts held back, `frAllowed(n)`, `spoilGate`), `cnotes`, `big`, `curtainCall`, `exl`.
-- **Progress**: 20 seals (`SEALS`, derived from state and checked after each render), port level, “hat peg” on the Inspector’s page, Review today (spaced boxes, 0/1/3/7/14 days), Edna’s list (41 secrets at the time; 52 now, see Phase 4) with mechanics `dim`, `tap`, `visit`, `look`, `evening`, `ledger-equal`, `perfect-who`, `direct-all`, `quiz-ins`.
-- **Keyboard**: `/` search, `?` help, `[` and `]` previous or next in the section, Alt+H S G W Q P T R O B go to a page, Alt+C Recall, Alt+M Menu. No single letters, because typed secrets listen to letters.
-- **Print**: `ACT.printPage` sets `html[data-printing=X]`; elements with `data-print=X` stay visible (organiser sheets, postcards).
-- **Masthead**: breakpoint for the Menu is 1240px; at 640px and below the masthead is not sticky (look2). The crest in the footer (`.col-crest`) turns purple when clicked (`.lit`); `.col-school`, `.col-imprint`, `.col-note` hold the school lines.
-- **New hooks for the look** (`html` attributes): `data-dim`, `data-clock="strike"`, `data-year`, `data-timed`, `data-first`, `data-printing`. Art keys read when present: `ART.lens5` (object by lens key m,i,f,a,l), `ART.lens` (string or object), `ART.lensIcon`, `ART.seal`, `ART.glass`, `ART.hat`, `ART.decanter`.
-- **Class names** to style: Look closer `.xp`, `.xp-q`, `.xp-l[data-lens]`, `.xp-ic`, `.xp-h`, `.xp-p`, `.xp-core`, `.xp-note`, `.xp-solo`, `.xp-zoom`, `.xp-lvls`, `.ex-beyond-h`; trace and arcs `.thread`, `.th-node`, `.arc-*`, `.people-map`, `.map-node`; games `.seat*`, `.gap-q`, `.gap-blank`, `.pink-q`, `.pc`, `.pc-main`; notebook `.seals`, `.seal-item`, `.port-level`; organiser `.org-sheet`; others `.hat-peg`, `.ribbon-mark`, `.crumbs`, `.locked`, `.spoil`.
-- **Sister-site features adopted**: see the report; left out on purpose are the woodcut look, the folio and navy cloth, dot grid, crayon emblems, ✳ and ☞ (house rule 8), the poetry units, and any full play text (copyright).
-
-## Art contract
-`const ART` (`src/art/`). The full contract, with what each key draws, is in docs/ART.md: `cover`, `era`, `plate`, `page`, `emblem`, `game`, `door`, `glass`, `colophon`, `lamp`, `ednaCard`, `motif`, `prints`, `stage`, `person`. The icons are `lens`, `lens5`, `lensIcon`, `pin`, `pinned`, `bell`, `ring`, `photo`, `phone`, `edna`, `tile`, `idea` (read with `artOf(k, sub)`), and `loom` (the evidence board). Icons are strings of inline SVG using `currentColor` or the print classes. Missing keys draw nothing. The engine inserts `personArt(id, cls)` inside `.mount`; `ART.bell` into `#bell`; `ART.edna` into `#edna-peek`.
+Keys `td-` (`td3-` … `td9-` reserved for later families): `td-set` settings, `td-u-<field>` per field of `U_FIELDS` (saved, words, notes, ex, rc, studied, self, steps, plan, bookNotes, eggs). `td-ver` and `td-sw-…` are reserved. Games keep scores under `U.notes.play.<game>`, Blackout under `U.notes.blackout`, Step by step under `U.notes.sbs`. `SW_VER` is 1.
 
 ## Checks
-- `tools/check.mjs`: the quotation bank (every quotation and reference, every `ex` has the full field set, `QUOTES_ONLY=1` runs this alone), then every view at 1280 and 390 at Must know and Stretch, Look closer on each quotation, Recall, no console errors, no sideways scroll, no stray text (`[object …]`, `undefined`, `null`, `NaN`, field names) and no empty panels, and that every secret’s `how` is understood. Each bank entry's `src` is `notes` (verbatim in Daisy’s files), `text` (checked word for word against a full printed text, 15 Nov 2026) or `check` (from memory, for Daisy to check).
-- `tools/check-journeys.mjs`: fifteen real-click journeys, including a fixture build for every secret mechanic (bell3, ring-return, photo-each, props-all, dim, morning, hold-eva, edna-corner, phone-last, konami and the older forms), every typed word in the real content, the chain game, step 3’s covered moments, practice questions, and a pass that every content constant is shown.
-- `tools/check-savedwork.mjs`: export, import, merge, undo, refusals, storage warning, `rk-` keys.
-- `tools/content.mjs` (loads content for the checks; `CONTENT_DIR=…` points it elsewhere), `tools/build.mjs` (`build({contentDir})` for fixtures).
+- `npm run check:quotes`: every bank entry word for word in `TEXT`, every other quotation in `TEXT` or the bank, content shapes (people, staves, secrets, Blackout, Which character are you?).
+- `npm run check:views`: every route at 1280 and 390, Must know and Stretch, Look closer on every bank line, Recall; no console errors or sideways scroll.
+- `npm run check:journeys`: 20 journeys of real clicks (title page to a stave, Keep, notes, Show and Recall, Topper’s list, every secret mechanic on a fixture page, Step by step, games, Trace, Write, classroom, Look closer settings, First reading).
+- `npm run check:savedwork`: export, import, merge, undo, malformed files.
 
-## Known gaps
-- How to use (content) says a model paragraph can be kept; Keep works on quotations only.
-- Teachers’ printables from Commonplace are not carried over. The Resources shelf is in (`shelf`, empty until Daisy adds links to `RESOURCES`).
-- `ART.hat` has no drawing, so the hat peg on the Inspector’s page shows its label only. `ART.poster` has none either, so the 1945 panel on Context draws no figure.
-- The games and revision features of Hereafter and Commonplace that are not here yet are the next set (docs/ROADMAP.md).
-
-## The case-file set (Phase 2)
-`src/features/casefile.js` (after `14-organiser.js` in the manifest), content `src/content/casefile.js` (`KNOWS`, `ECHOES`, `NEWQ`, `CASEBOARD`, `BLACKOUT`, `POSTER`, `PRINTS`, `RESOURCES`), look `src/styles/80-casefile.css`.
-- **Routes**: `knows` (SECTION play), `quotes.echoes`, `quotes.newq`, `games.ransom`, `games.board`, `games.blackout`, `games.poster`, `games.prints`, `shelf`. The games hub is grouped by `GAME_GROUPS`; `SUB.games` shows All games, Review today and the current game. Read my argument is a panel added under `write.plan`.
-- **Storage** (all under `U.notes`): `knows.<id>`, `echo.<id>`, `newq.<qid>.w` (word indices) and `.s`, `blackout.<who>` (`"qid:index"` list), `blackout_why.<who>`, `poster.{line,head,pal,fig,why}`, `fp.<n>` (date found), `fp.name`, `play.ransom.best`, `play.board.{done,best}`.
-- **Fingerprints** are placed by a MutationObserver on `#main` (`fpPlace`), at `PRINTS[].sel` on `PRINTS[].route` (top-level routes only).
-- **Phones**: below 900px the proscenium is a strip of its own under the wordmark, the room's middle band (`99-ease.css`).
-
-## The visual overhaul (Phase 4)
-Built 29 Oct 2026; not yet on a test or live link (see docs/ROADMAP.md, Phase 4).
-- **Pictures**: the plates, covers, eras, motifs and emblems are screen-prints traced from Daisy's pictures (docs/ART.md, “Screen-prints”); the rest is drawn in code in `src/art/30-prints.js` (`print()`, `ART.prints`, the contract in docs/ART.md). Its inks are classes mapped to `--lp-*` tokens in `src/styles/66-plates.css`. The shared defs (halftones, glow, beam, sky) are injected once at load.
-- **Removed**: `src/img/`, `const PICS`, `src/art/30-pictures.js`, the standalone `teachers` route and `src/content/teachers.js`, and the Playfair, Anton, Courier and Kalam faces. Fonts are now Bodoni Moda (`--f-head`, `--f-poster`), Literata (`--f-body`) and Jost (`--f-ui`, `--f-type`, `--f-bill`); Atkinson Hyperlegible for Clear reading.
-- **Masthead and footer**: `.mast`, `.bar`, `.crest` (plain, no circle), `.mast-div`, `.brand`, `.wm`, `.tools`. The footer is a drawn band and two lines: `.colophon`, `.col-band`, `.col-crest` (`.seal`), `.col-school` (`.sc`, `.motto`).
-- **Phone dock**: `#dock` (`.dock`, five buttons, at 640px and below). Each `button` has an `i[data-emb]` filled from `ART.emblem`; the Menu one is `.dk-menu`.
-- **Emblems**: `ART.emblem` for pages, the menu and the doors (`ART.page` maps routes to them). Game tickets carry `ART.game` in `.gc-e` inside `.game-card`.
-- **Prints**: `svg.lp` (every print, with `.keyl` the printer's keyline; `.lp-defs` holds the shared defs). Ink classes `xp xk xr xg xb xo xd`; halftones `hk hr hg`; `gl`, `bm`, `sk`, `wp`; strokes `sk1 sp sr sg th`; `ghost` for Eva's outline. Other classes on prints: `.motif` (the 1945 motifs), `.pl-glass` (the port glass, `--lv`), `.band` (the title-page doors), `.colo` (the footer vignette). Plates are `figure.plate[data-plate]`.
-- **Cameos**: `ART.person` is inside `.mount`; its prop path has class `cprop`, which moves on hover, focus or tap of the mount, and when the holding card (`.person-card`, `.quote`, `.pg-c`, `.sbpc`, `.kn-row`) is hovered. All off under `data-calm` and reduced motion.
-- **Motion hooks** (`90-motion.css`): `.an-glow`, `.an-win` (with `--i`), `.an-th`, `.an-smoke`, `.an-sway`, `.an-ring`, `.an-flick`. Not `an-rise`: it is named in the header of `30-prints.js` but has no rule.
-- **Drawing-room banner**: `ART.stage` (`svg.stage-svg`, 1200 by 170) goes into `.proscenium` at load. Its parts are `st-*` (for example `st-sky`, `st-wall`, `st-window`, `st-lamp`, `st-fire`, `st-clock`, `st-pend`, `st-cord`, `st-port`, `st-ship`). Tap targets are `[data-egg]`: `cord`, `edna-door`, `lamp`, `fire`, `clock`, `portrait`, `ship`, `pendulum`, and `moon` on the title page.
-- **Hooks**: `data-cord` on `<html>` (the curtain cord, toggled by a click on `[data-egg="cord"]`) and `data-pend` (the pendulum). Both are set in `30-prints.js`; style them, never test them in JS.
-- **Secret card**: `#eggcard` (`.eggcard`, `.in`, `.ec-row`), bottom left above the dock. It shows once per found secret, hides itself, and closes on Escape or its button (`ACT.closeE`). The tapped thing gets a ripple.
-- **Secrets**: 52 in Edna’s list. `konami` is a mechanic (the Konami code on the keyboard). `tap` works on any `[data-egg]` target. `HOWS` in `tools/check.mjs` lists every mechanic the engine implements.
-- **Edna’s list**: a ruled, numbered notepad (`60-rooms.css`).
-- **Naming**: “Reckoning” is the site title only; everywhere else “An Inspector Calls”.
-
-## The refinement (29 Oct 2026, after version 5)
-- **Art**: the traced screen-prints (`40-screenprints.js`, `41-screenprints-use.js`) are gone; `45-stamps.js` overrides `ART.cover`, `ART.era`, `ART.plate`, `ART.emblem`, `ART.page`, `ART.game`, `ART.door`, `ART.motif`, `ART.headpiece`, `ART.colophon`, `ART.ednaCard` and `ART.poster`. `30-prints.js` still draws the banner (`ART.stage`, now flat walls and the `#st-p` edge) and the building blocks. The page went from 2.3 MB to 1.3 MB.
-- **On this page**: `foldPanels` (`src/features/fold.js`) now writes `.otp` with a jump to each folded section (`data-act="jump"`, full id `pn-x`) and `.pn-all` with Open all and Close all (`data-act="foldAll"`, `data-v` 1 or 0). The title page keeps its own list and gets the two buttons.
-- **Type**: IBM Plex Mono for controls (`--f-mono`; Atkinson under Clear reading), still sentence case.
-
-## Wayfinding set (12 Nov 2026)
-From a side-by-side walk through Hereafter: every page now opens on its content.
-- **Your trail** (`crumbs()` in `features/shell.js`) replaces the breadcrumbs: the places opened in this visit (up to six, memory only, no key), shown from the second place on; tapping one goes back to it at the same scroll position and drops the places after it; Clear keeps only this page. The title page empties it. `U.notes.trail` (the notebook's 30-place trail) is unchanged.
-- **Page head**: `head()` drops the kicker "An Inspector Calls"; other kickers stay. The stamp is smaller.
-- **Games hub** (`VIEWS.games` in `features/casefile.js`): no folded panels; `GAME_GROUPS` drawn as three columns of stubs (`.game-card.gstub`, emblem, name, best or due chip; the description is the title and screen-reader text).
-- **Quotations** (`views/07-context-quotes.js`): the selects are chip rows (`ACT.qfSet`, `data-f` ch/act/th); speakers in cast order; no panels round the filters or the list.
-- **Step by step mode**: CSS on `html[data-view="steps"]`; `render()` relabels `#t-steps` (Full site goes back to `V.fullKey`).
-- **Person pages**: the collage plate is gone from Who they are; the cameo sits beside the facts on phones.
-- **Look closer**: Show, Recall, How much help and Zoom sit in `details.ex-set` (closed at first, open state kept for the visit in `V.exSet`), so the quotation comes first. The journeys open it before clicking the levels.
-
-## Recall and reference set (15 Nov 2026)
-- `src/features/recall.js` (after `casefile.js` in the manifest): `games.prompt`, From the prompt corner. Spoken bank lines of 4 to 16 words; first letters by `pcHint`, an in-order word match by `pcMatch`; self-marked, and the line's `who.<id>` review item is marked. Best under `U.notes.play.prompt`. In the Remember it group; its stamp is `book` (`GM.prompt` in `45-stamps.js`).
-- Quotation cards: `copyBtn` / `ACT.copyQ` copy `qRef(q)` (line, speaker, act, moment). Look closer's Into writing model has `ACT.copyInto` (copies `ex.into`). Both in `02-data.js`.
-- Glossary: `V.glG` group chips (`ACT.glGroup`); `glLines(term)` lists bank lines whose `ex.method` names the term (`.gl-more`, at Useful).
-- People: `peopleMapHTML()` (first panel, `pn-map`) reuses `relationMap` and `V.mapSel`.
-- Title page: Whose line is it? (`lotWhoHTML`, `ACT.lotWho`, `V.lotAns`) on the line of the day; marks `who.<id>`.
-- Games hub: `trophyShelf()` in `casefile.js` (games with a stat, and seals).
-- Fixed: `dueToday()` returns a number, so the title page's Review today row and the “(n due)” notes now show. `ACT.qfClear` resets `V.qfAll`.
-- Look: `src/styles/99-recall.css`.
-
-
-## Shared tools: the kit (2 Dec 2026)
-`tools/build.mjs`, `tools/live-check.mjs`, `tools/from-artifact.py`, `tools/sync-kit.mjs`, the CI workflow, its Playwright setup and `.gitattributes` are kit files from `daisylillian/revision-kit` (each starts "Kit file"; the list and their hashes are in `kit.lock.json`). Change them in the kit, then run `npm run sync-kit` in every site with the kit cloned beside it; CI's `npm run kit-check` fails if one is edited here. `site.json` holds the site's links, storage prefix and quotation source. They read the site name from `package.json`. `npm run live-check -- <saved artifact>` says whether the live page is this build, an earlier commit (and lists what is merged but not live), or no recent build (`--save` writes `live-copy.html`). CI skips commits that change only `docs/` and Markdown files.
-
-## Consistency set (2 Dec 2026)
-Small changes so the three sites behave alike (audit: https://claude.ai/artifact/Kp1HRfvr5qMHHK8TxsJr6h). How to use is no longer a page: `openHelp()` (in `src/views/11-home-help.js`) draws `helpBody()` into `<dialog id="hdlg">`; `go("help")`, `data-go="help"`, the ? key and an old `#help` hash open it over the current page. HELP items carry `g` (group), shown in Hereafter's order; the filter hides empty groups. Classroom: `.cls-tools` with Board mode (`html[data-boardmode]`, not `data-board`, which the board section already uses), Full screen, Copy text and Print (`printPage`, `data-what="board"`), and `.board-exit`. Settings: Lighting after the overlay, Present and Bigger buttons under How it looks, Your work before About the book. Journeys: "Classroom board controls" and new How to use checks in "everything the content has is shown, and folds".
-
-## Header and toolbar set (2 Dec 2026)
-The three sites' headers now behave alike. Here: the toolbar buttons, labels (Show, Class) and the Menu word use Hereafter's spaced capitals (Daisy, 2 Dec 2026; the one exception to the no-capitals rule, noted in CLAUDE.md), in `99-ease.css`. The Step by step stairs (`STAIRS_IC`) is the same drawing as on the sister sites. The hint after Show (`.showhint`) now appears whenever the strip fits on one row without spilling (`fitHint()` in `01-app-core.js`, from `drawTools`, resize and font load) instead of only above 1500px; the Show and Class labels stay on tablets (hidden only at 1180–1240px, where the one-row strip is tight). The Look closer lens stays Reckoning's own icon (rule 8: no ✳).
-
-- **Proportions (6 Dec 2026).** On phones (max 640px) buttons are full tap targets as in Hereafter (44px; small buttons, chips and the toolbar 40px) and the toolbar capitals are Hereafter's size (about 11.9px). Rules at the end of the stylesheet that holds the toolbar style.
-
-## Plainer look (6 Dec 2026)
-Daisy: some features and some of the styling read as bolted on beside Hereafter and Commonplace. Cut: the clock greeting and "Tonight, at eight" on the title page; the port meter (the title page now says how many parts of the play you have opened and how many lines you have looked closer at; `portLevel` and `PORT_LINES` are gone, and the glass secret, s33, is now the glasses on the sideboard in the banner); the evening secret (s35 is now found by visiting Chain of events, so nothing pops up on arrival); the "Admit one" ticket number on the line of the day; the Did you know slip at the foot of pages (`DYK_ON` is empty; Context keeps its Did you know panel); the person-page tagline shown twice and the Changes chip beside the arc note. Look: `--lift` is `none` in Pink, Black-out and Curtain call (Brighter and harder keeps its printed offset shadow); no soft shadows on panels, cards, Next step buttons or the tools strip; no coloured stripes down the left of cards and notes (kept: `.timeline`, `.trail`, `.thread`, the AO table and the five-lens colours); idea tags (`.chip.th`), arc labels and `.sbchg` are plain ink labels; the page emblem has no rubber-stamp ring (`STAMP_RING` is no longer drawn).
-
-
-## Through the year set (7 Dec 2026)
-Seasonal touches on all three sites, each in its own look (Hereafter: blood-red bulbs and holly; Commonplace: crayon lights and the poem's emblem). Here: `src/features/year.js` hangs `#yr` from the foot of `#mast` on certain days (`yrToday()`): gaslight bulbs on the red thread 1 Dec to 6 Jan (24 bulbs, one more lit each day to the 24th; today's bulb, `ACT.yrDoor`, opens door n, a bank quotation taken evenly through `QB` in play order, with Who said it? under a `<details>` and Look closer), then the Christmas cracker opens Christmas, or New Year on 31 Dec and 1 Jan; other days hang their own charm (`ACT.yrDay`, art in `YR_ART`): a ghost 24–31 Oct, a poppy 5–11 Nov (still), a ring 7–14 Feb, a liner 10–15 Apr. Day content is `YEAR_DAYS` in `src/content/year.js` (added to `NAMES` in `tools/content.mjs`, so check:quotes walks it). Cards use Edna's calling card (`#eggcard`) with their own words; `VIEWS.edna` is wrapped to add a Through the year section (plain, not a `panel`: a third panel would fold Edna’s list). Found ids live in `notes.yr` (covered by saved work). First reading hides a card's line from an act not reached. Styles `src/styles/96-year.css` (calm and reduced motion: still; hidden in print). Bulb colours are fixed gaslight values (theme tokens change in dark mode). The string hangs from a picture rail (`.yr-advent::before` etc.), with paper chains (`YR_CHAIN`) and baubles (`YR_BAUBLE`) on its hooks, mistletoe and a cracker; the trim hides while the menu or a panel is open. Over Christmas `yr-xmas` on `<html>` adds holly to the programme card (`.bk-card::after`) and slow snow on the cover (`.bk-cover::after`, off under calm and reduced motion). To see another day, set the browser's date (Playwright `page.clock.setFixedTime`).
-
-## Menu and Trace like Hereafter's (7 Dec 2026)
-Daisy asked for every site's Menu to work like Hereafter's, and for Trace to work more like Hereafter's.
-- **Menu**: `menuHTML()` in `01-app-core.js` builds a Title page button (`.m-top`, `data-tab="home"`), then one `.mg` per `TABS` group plus About the book: a heading button (`.mg-h`, `data-act="mgTog"`, `aria-expanded`) and its cards (`.mg-l` of `mItem` buttons, emblems kept). `ACT.menu` calls `mgOpenCurrent()`; Escape returns focus to the Menu button. Styles in `20-stage.css` (spaced capitals for headings, cards three to a row, two at 360–640px); the phone full-sheet rule is gone, so the Menu drops down under the masthead at every width.
-- **Trace** (`views/12-trace-arcs.js`): `traceSteps(kind,id)` gives the thread in play order (a person's `key` lines, else the lines they speak; an idea's `through` moments, else every line tagged with it). `traceScope()` draws the whole play as one line (act bands sized by bank lines, a tick per line, the thread's lines as dots joined by arcs; a narrower drawing below 640px, `.tr-ph`). The thread (`.tr-trail`, `.tr-head`, `.tr-steps`, `.tr-act`, `.tr-step`, `.tr-no`) and the closing boxes (`.tr-essay`) are styled in `75-case.css`. First reading covers acts not reached. `threadHTML()` (the bead string) stays for The play page. `routeTitle` names traces ("Trace: Sheila Birling") in Your trail. Journey: "trace: a person's thread, step by step".
+## Known gaps (first build)
+- The bank's 80 lines carry Daisy's five lenses but no Stretch box (two readings, a word, a question): Look closer's Stretch section is empty until those are written.
+- Past questions are recorded from the department's files; their wording is to be checked against AQA's papers.
+- No live link yet.

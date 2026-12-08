@@ -1,103 +1,90 @@
-# Reckoning: content schema
+# Tidings: content schema
 
-All content lives in `src/content/`, one file per constant (the names below). Each file is a **fragment of one IIFE** (no `import`/`export`, no top-level `"use strict"`): plain `const` declarations only, loaded before the engine. A constant that is missing is treated as empty; the page still builds. Write in **standard British English**; use typographic apostrophes ’ and the en dash – in copy. Keep copy short, warm and concrete (a Year 11 reader).
+All content lives in `src/content/`, one file per constant or group (the names below). Each file is a **fragment of one IIFE** (no `import`/`export`, no top-level `"use strict"`): plain `const` declarations only, loaded before the engine. A constant that is missing is treated as empty; the page still builds. Write in **standard British English**; use typographic apostrophes ’ and the en dash – in copy. Keep copy short, warm and concrete (a Year 11 reader).
+
+The engine was generalised from Reckoning, so some names are theatre words that pupils never see: `ACTS` holds the staves, `act` on a quotation is its stave, `EDNA` is Topper’s list of secrets.
 
 ## Golden rules
-1. **Every quotation must be an exact substring of a `QUOTES[].text`.** The play is in copyright, so no full text is embedded; `QUOTES` is the only source. This covers: any text in « » or “ ” inside any content string (except `PASTQ[].q`, `EDNA[].how` and ids); fields named `quote`; and references (`qid`, `first`, `eg`, `key`, `earlier`, `later`, `q:"q07"`) which must be ids that exist. An ellipsis (`…`) may join two exact fragments. Single quotes ‘ ’ are not treated as quotation marks by the check, so use « » or “ ” for every quotation you want checked, and keep other uses of “ ” to real quotations. `npm run check:quotes` fails otherwise.
-2. **Readings are labelled as readings** (“One reading:”, “Another reading:”, “Some critics argue”). AOs and marks are facts from Daisy’s AIC and Teaching files; paragraph shapes and timings are labelled advice.
-3. Pupil-facing copy never says “for SEND/EAL pupils” or “lower attainers”. Practical adaptations belong in `TEACH` only.
-4. No AI-isms (no all-caps eyebrows, no “delve”, “tapestry”, “unlock”, “dive into”, “elevate”, no “It’s not X, it’s Y”).
-5. Level tags: pages show three Show levels. **Must know** is the core; **Useful** adds context and links; **Stretch** adds rival readings, a word to zoom on and a question to argue. The engine decides which part of a field shows at which level (see each field).
+1. **Every quotation must be in the novella.** `TEXT` (`text.js`) is the whole of *A Christmas Carol* (Project Gutenberg edition, public domain). Every `QUOTES[].text` must be word for word in `TEXT` (or `TEXT_PREFACE`); every other quotation, in « » or “ ” inside any content string or in a `quote` field, must be in `TEXT` or the bank. References (`qid`, `first`, `eg`, `key`, `earlier`, `later`, `q:"q07"`) must be ids that exist. An ellipsis (`…`) may join two exact fragments; a quotation may capitalise its first letter. Single quotes ‘ ’ are not checked, so use them for words that are not quotations. `npm run check:quotes` fails otherwise.
+2. **Readings are labelled as readings** (“One reading:”, “Another reading:”, “Some critics argue”). AOs and marks are facts from Daisy’s ACC and exam reference notes; paragraph shapes and timings are labelled advice.
+3. Pupil-facing copy never says “for SEND/EAL pupils” or “lower attainers”. Practical adaptations belong in the teacher notes (`SBS_TEACH`) and the Classroom page only.
+4. No AI-isms (no all-caps eyebrows, no “delve”, “tapestry”, “unlock”, “dive into”, “elevate”, no “It’s not X, it’s Y”). “Tidings” is the site title only: elsewhere say “A Christmas Carol” or “the novella”.
+5. Level tags: pages show three Show levels. **Must know** is the core; **Useful** adds context and links; **Stretch** adds rival readings, a word to zoom on and a question to argue.
+
+## `text.js`: `TEXT`, `TEXT_PREFACE`
+`const TEXT_PREFACE=["paragraph", …]` and `const TEXT=[{n:1, title:"Marley’s Ghost", paras:["…"]}, …]` (five staves), exactly as printed in the Gutenberg edition. Read the novella (`#read`) draws from it, and the quotation check searches it. Do not edit the words; typographic quotes and apostrophes only.
+
+## `site.js`: `SITE`
+The names the engine reads instead of writing them in: `title`, `text`, `author`, `authorFull`, `form` (“novella”), `unit`/`units` (“Stave”/“staves”), `year`, `exam`, and `who` (display names for minor speakers in the bank who are not in `PEOPLE`, such as `narrator`, `charwoman`).
 
 ## `quotes.js`: `QUOTES`, the bank
 ```js
-const QUOTES=[{id:"q01", text:"We are members of one body.",   // exact words; keep fragments short (under ~30 words)
-  who:"inspector",      // birling | sybil | sheila | gerald | eric | inspector | eva | edna | sd (stage direction)
-  act:3,                // 1 | 2 | 3
-  moment:"The Inspector’s final speech",   // short locator, shown on the card
-  sd:false,             // true for stage directions (then who is "sd")
-  src:"notes",          // "notes": verbatim in Daisy’s AIC files · "text": checked word for word against a full printed text of the play · "check": a well-known line written from memory, to be checked against the class edition
-  themes:["R","C"],     // the idea ids: one of R, C, W, Y, H (named in the IDEAS file)
-  ex:{                  // Look closer. Every field below is required when ex is present
-    says:"Plain meaning.",                         // Must know. Covered in Recall
-    method:["rhetoric","imperative"],              // TERMS ids; each is shown with its definition (Must know)
-    how:"How the method works here (AO2).",        // Must know
-    context:"Context that changes the reading (AO3).",   // Useful
-    arg:"A claim a pupil could use as a topic sentence.",   // the box is headed “It helps prove” (AO1), so do not repeat those words. Must know
-    earlier:["q02"], later:["q09"],                // quote ids; Useful. May be empty lists
-    into:"A model sentence a pupil can adapt, with exact quotations.",   // Useful, behind “tap to compare”
-    rv:[{label:"One reading",text:"…"},{label:"Another reading",text:"…"}],   // Stretch: exactly two, each labelled
-    w:{word:"members",note:"What the word does."},   // Stretch: the zoom word (must appear in the quotation)
-    st:"A question to argue."                      // Stretch
-  }}];
+const QUOTES=[{id:"q02", text:"Marley was dead: to begin with.",   // exact words from TEXT; keep fragments short
+  who:"narrator",       // a PEOPLE id, or a minor speaker named in SITE.who (narrator, husband, charwoman …)
+  whoLabel:"Dickens",   // optional: overrides the speaker shown on the card
+  act:1,                // the stave: 1 to 5, or "p" for the preface
+  moment:"Opening",     // short locator, shown on the card
+  src:"text",           // always "text": checked word for word against TEXT
+  core:true,            // optional: one of the core quotations
+  themes:["T"],         // idea ids: R P G K I T C F (named in IDEAS)
+  ex:{says:"Plain meaning.", method:["narrative-voice"],   // TERMS ids
+    arg:"A claim a pupil could use as a topic sentence.",
+    earlier:[], later:["q09"],                              // quote ids; may be empty
+    /* optional: how, context, into, rv:[two labelled readings], w:{word,note}, st */},
+  lens:{m:"Meaning", i:"Imagery", f:"Feeling", a:"Writer’s aims", l:"Link"}}];   // the five model notes for Look closer
 ```
-Aim for 50–70 quotations, every character and act covered. A quotation without `ex` appears everywhere but has no Look closer button. Ids are `q` plus digits.
+The bank holds the 80 quote explosions from the department’s notes. `ex.says`, `method`, `arg`, `earlier` and `later` are required when `ex` is present; every entry with `ex` carries all five `lens` notes. Ids are `q` plus digits.
 
 ## `people.js`: `PEOPLE`
 ```js
-const PEOPLE=[{id:"sheila",           // inspector, birling, sybil, sheila, gerald, eric, eva, edna
-  name:"Sheila Birling", also:"Miss Birling",
-  nick:"A short epithet",                // card and page
-  tag:"One witty line.",                 // shown on the card
-  role:"What she is in the play.",
-  arc:"changes",                         // changes | unchanged | between
-  path:["spoilt","ashamed","independent"],   // one word for each act
-  prop:"the ring",                       // an object really in the play (a tap target: data-egg="prop.<id>")
-  first:"q03",                           // quote id: how Priestley first presents them
-  summary:"…",
-  byAct:{1:"…",2:"…",3:"…"},             // an array also works
-  key:["q03","q20"],                     // quote ids
-  readings:[{label:"One reading",text:"…"}],   // Useful
-  stretch:"A question to argue.",        // Stretch
-  foil:{id:"birling", why:"How each shows up the other."}}];   // a bare person id also works
+const PEOPLE=[{id:"scrooge", name:"Ebenezer Scrooge", nick:"A short epithet", tag:"One witty line.",
+  role:"What he is in the novella.", arc:"changes",   // changes | unchanged | between
+  path:["…","…","…","…","…"],            // one word for each stave
+  prop:"the knocker",                    // an object really in the novella (a tap target: data-egg="prop.<id>")
+  first:"q04", summary:"…", byAct:{1:"…",2:"…"},     // byAct is by stave
+  key:["q04","q20"], readings:[{label:"One reading",text:"…"}], stretch:"A question to argue.",
+  foil:{id:"fred", why:"How each shows up the other."}}];
 ```
+Ids: scrooge, marley, fred, bob, mrsc, tim, fan, fezziwig, belle, past, present, future, children (Ignorance and Want), collectors, joe.
 
-## `acts.js`: `ACTS` and `CHAIN`
+## `acts.js`: `ACTS` (the staves)
 ```js
-const ACTS=[{n:1,                        // 1 | 2 | 3 | "end" (the telephone call); the route is #act.<n>
-  title:"Act 1: the engagement dinner",
-  onstage:["A beat.", {t:"A beat with a line.", q:"q02"}],   // beats: strings, or {t, q} to attach a quotation
-  reveals:"What the audience learns (covered in Recall).",
-  turning:"The turning point.",
-  stage:["Stagecraft: lighting, the doorbell, the telephone, curtains …"],
-  key:["q02","q03"],                     // quote ids
-  irony:["Dramatic irony notes."],       // Useful
-  stretch:"A question to argue."}];      // Stretch
-const CHAIN=[{n:1, when:"September 1910", who:"birling", what:"What happened to Eva.",
-  revealed:1,                            // the act it is revealed in (1 | 2 | 3 | "end")
-  revealOrder:3, qid:"q22"}];            // its place in the order Priestley reveals it; n is its place in the order it happened; qid a line
-const TIMELINE=[{when:"Late September 1910", what:"What happened.", why:"Why it matters."}];   // the Play page, Timeline panel
+const ACTS=[{n:1, title:"Marley’s Ghost", summary:"…",
+  onstage:["A beat.", {t:"A beat with a line.", q:"q02"}],   // what happens: strings, or {t, q}
+  reveals:"What changes in Scrooge or the reader (covered in Recall).",
+  turning:"The turning point.", stage:["How Dickens tells it (narrative methods)."],
+  key:["q02","q03"], irony:["Echoes across the book."], stretch:"A question to argue."}];
 ```
-Eva’s story (check dates against the notes): Birling Sept 1910, Sheila Jan 1911, Gerald Mar–Sept 1911, Eric Nov 1911, Sybil spring 1912.
+The route is `#act.<n>`; pupils see “Stave n”. There is no `CHAIN` or `TIMELINE`.
 
 ## `ideas.js`: `IDEAS`
 ```js
-const IDEAS=[{id:"R", name:"Responsibility", line:"A short line.", summary:"…",
-  through:[{act:1, moment:"Where it shows", qid:"q02"}],     // idea through the play, in order
+const IDEAS=[{id:"R", name:"Social responsibility", line:"A short line.", summary:"…",
+  through:[{act:1, moment:"Where it shows", qid:"q02"}],     // the idea through the novella, stave by stave
   readings:[{label:"One reading",text:"…"}], stretch:"…", pastq:["pq01"]}];   // past question ids
 ```
 Lines tagged with the idea’s id in `QUOTES[].themes` appear on the idea’s page.
 
 ## `context.js`: `CONTEXT`, `DYK`
 ```js
-const CONTEXT=[{id:"titanic", era:"1912",   // 1912 | 1945 | priestley | form | after
-  title:"The Titanic", fact:"…", why:"Why it matters in the play (AO3).", src:"notes"}];
-const DYK=[{id:"d01", sym:"stage", title:"A short title", text:"The fact.", label:"documented"}];   // sym: the stamp drawn beside it (a key of ART.symbol, src/art/45-stamps.js); label: how well documented, for Daisy only (not shown); strings also work. Facts appear on the title page, Context, and one per page as a slip at the foot of most pages
-const DEBATES=[{id:"b1", q:"Was there one Eva Smith?", known:"What the evidence supports.", unknown:"What it does not settle, or what complicates it.", best:"A line you can defend."}];   // Ideas page, one fold each
+const CONTEXT=[{id:"c-poorlaw", era:"1843",   // 1843 | dickens | christmas | form | after
+  title:"The New Poor Law", fact:"…", why:"Why it matters in the novella (AO3).", src:"notes"}];
+const DYK=[{id:"d01", sym:"stage", title:"A short title", text:"The fact.", label:"documented"}];   // sym: the engraving drawn beside it (src/art/40-engravings.js); label: how well documented, for Daisy only (not shown); strings also work. Facts appear on the title page, Context, and one per page as a slip at the foot of most pages
+const DEBATES=[{id:"b1", q:"Could Scrooge have changed without the ghosts?", known:"What the evidence supports.", unknown:"What it does not settle, or what complicates it.", best:"A line you can defend."}];   // Ideas page, one fold each
 const FIXES=[{wrong:"A common mix-up.", right:"The better version (covered in Recall)."}];   // Context page, Common mix-ups
 ```
 Only facts in Daisy’s notes or that you are certain of.
 
-## `exam.js`: `EXAM`, `LEVELS`, `PASTQ`, `DECODE`, `EXAMINER`, `FRAMES`, `EXPLODE`, `PRACTICE`, `MODEL_NOTE`, `MODELS`, `ESSAY`
+## `exam.js`: `EXAM`, `LEVELS`, `PASTQ`, `DECODE`, `EXAMINER`, `FRAMES`, `EXPLODE`, `PRACTICE`, `MODEL_NOTE`, `MODELS`
 ```js
 const EXAM={paper:{name:"…", facts:["…"]},          // a string or list also works
-  aos:[{ao:"AO1", marks:12, means:"…"}, …],          // AO1–AO3 add up to 30; AO4 is separate
+  aos:[{ao:"AO1", marks:12, means:"…"}, …],          // AO1 12, AO2 12, AO3 6: 30 marks, no AO4
   note:"Shown under the AO table.", levels:"Shown above the levels table.",
   advice:[{label:"Advice, not an AQA rule", text:"…"}]};   // one label for all is shown once
 const LEVELS=[{lvl:4, marks:"16–20", desc:"Plain-English summary.", key:"Clear"}];   // key: the level word (hidden by Recall)
-const PASTQ=[{id:"2024-01", year:2024 /* or "Specimen" */, series:"June 2024", paper:"8702/2 Section A", n:"01", q:"The question.", focus:"…", verified:true, note:"Optional."}];
+const PASTQ=[{id:"2024-01", extract:"Where the extract comes from", year:2024 /* or "Specimen" */, series:"June 2024", paper:"8702/1 Section B", n:"01", q:"The question.", focus:"…", verified:true, note:"Optional."}];
    // verified:false shows “Reported, not checked against the paper”; years sort newest first, Specimen last
-const DECODE=[{n:1, part:"How does Priestley use…", means:"What it means.", ask:"A question to answer (a box follows).", slip:"A common slip (covered)."}];
+const DECODE=[{n:1, part:"How does Dickens use…", means:"What it means.", ask:"A question to answer (a box follows).", slip:"A common slip (covered)."}];
 const EXAMINER=[{year:"2025", says:"A summary of the report, in our words.", use:"How to use it."}];   // labelled as a summary, not a quotation
 const FRAMES=[{label:"For a theme question", text:"Frames with [slots]."}];   // [slots] are marked
 const EXPLODE=[{lens:"meaning", ask:"…"}];          // the five lenses: Exam room, Step 4 links, and the foot of Look closer
@@ -106,103 +93,71 @@ const MODEL_NOTE="Shown at the top of Model answers.";
 const MODELS=[{qid:"2024-01", grade:6, text:"One paragraph.",
   ao:[{span:"exact words inside text", ao:"AO2", note:"Why."}],   // annotated; spans must be inside text
   lift:"What would lift it."}];
-const ESSAY={qid:"2024-02", label:"One possible grade 9 model essay", note:"…", q:"…", plan:["…"],
   paras:[{kind:"Introduction", text:"…", ao:[{span, ao, note}]}], why:"Why it works."};   // Model answers, its own panel
 ```
 Practice questions are never mixed with past questions: they have their own group in the Exam room and in Step by step, labelled “Practice, not an AQA past question”.
 
-## `steps.js`: `STEPS`
-```js
-const STEPS=[{n:1, id:"read", title:"Read the question", tag:"A one-line motto (the lede).", what:["Do this.","Then this."],
-  example:{pq:"2024-01",                 // a past question id
-    lines:["Label: text", …],            // the label before a colon stays; the rest is covered by Recall (the first line stays open)
-    moments:[{q:"q40", why:"Start: …"}], // optional: quotation cards with a reason each
-    q:"q40"},                            // optional: the one line being exploded
-  slip:"A common slip.", teacher:"A teacher note (Useful)."}];
-```
-Step ids drive the “More help for this step” links (`read`, `stance`, `moments`, `closer`, `write`, `stretch`).
-
-## `glossary.js`: `TERMS`
-`const TERMS={"dramatic-irony":{term:"Dramatic irony", g:"Language", def:"…", eg:"q07", use:"A sentence using it about that line."}, …}`. The Glossary page (`#glossary`) groups by `g`. Ids are what `ex.method` uses. Cover dramatic irony, stage direction, entrance and exit, cliffhanger, mouthpiece, morality play, well-made play, cyclical structure, foil, euphemism, imperative, rhetoric, hyperbole and so on.
-
 ## `games.js`
 ```js
-const WHOSAID=["q01","q02"];                         // quote ids
+const WHOSAID=["q04","q12"];                         // quote ids
 const WHOSAID_HINTS={q08:"A hint, shown before answering."};
-const ORDER={note:"Caption for the both-orders grid.", happened:["birling",…], revealed:["birling",…],
-  items:[{id:"birling", label:"Birling sacks Eva", clue:"…", when:"…", act:1, qid:"q22"}], why:"Why Priestley reveals it in this order."};
-const LEDGER=[{id:"birling", who:"Arthur Birling", did:"…", power:"…", prompts:["…"], rv:[{label,text},{label,text}], share:"The kind of harm."}];
-const INTERROGATE=[{qid:"q02", ask:"What the Inspector asks about the line.", model:"A model answer to reveal."}];
+const ORDER={note:"Caption.", items:[{id:"…", label:"An event", clue:"…", when:"…", act:2, qid:"q22"}], why:"Why Dickens tells it in this order."};
 const TRUEFALSE=[{s:"A claim.", a:false, why:"Why."}];
 ```
-Without ORDER the chain game is made from CHAIN; without LEDGER the five the Inspector questions are used.
+
+## `blackout.js`: `BLACKOUT`
+`const BLACKOUT=[{id:"flint", label:"Hard and sharp as flint", stave:1, find:"Oh! But he was a tight-fisted hand at the grindstone", ask:"The challenge."}]`. `find` is the start of a paragraph in `TEXT` and must be unique; the words come from the novella itself.
+
+## `year.js`: `YEAR_DAYS`
+The days a charm hangs from the masthead (Through the year): `{name, when, charm, title, qid, note}`. Advent (1 to 24 December) is a door a day instead, the bank in story order.
 
 ## `soon.js`: `SOON`
 `const SOON={intro, plans:[{id:"ten"|"thirty"|…, title, tag, steps[]}], sixSentences[], doNow:[{q,a}], recall:[{id,prompt,answer}], five:[quote ids], checklist[], panic[]}`. Every part is optional. `ten` and `thirty` plans get a timer.
 
-## `teachers.js`: `TEACH`
-`const TEACH=[{k:"starters", h:"Lesson starters", note:"…", items:[{t:"Title", how:"How."}]}, …]`. Practical adaptations for SEND and EAL pupils go here and nowhere else.
-
 ## `help.js`: `HELP`, `ABOUT`
-`const HELP=[{id:"what", g:"Start here", title:"…", body:["paragraph", …]}]` (filterable on How to use, which opens over the page you are on); items with the same `g` sit under one heading, in the order the groups first appear (Hereafter’s order: Start here, Quotations, the play and its people, revision and the exam, finding your way); no `g` means “More”. `const ABOUT={title, body:[…]}` closes the guide.
+`const HELP=[{id:"what", g:"Start here", title:"…", body:["paragraph", …]}]` (filterable on How to use, which opens over the page you are on); items with the same `g` sit under one heading, in the order the groups first appear (Hereafter’s order: Start here, Quotations, the novella and its people, revision and the exam, finding your way); no `g` means “More”. `const ABOUT={title, body:[…]}` closes the guide.
 
-## `secrets.js`: `EDNA` (Edna’s list)
+## `secrets.js`: `EDNA` (Topper’s list)
 ```js
-const EDNA=[{id:"s01", riddle:"A riddle (no spoilers).", how:"type", arg:"unsinkable", hint:"A hint (Edna’s list).", qid:"q11" /* optional */, reveal:"What the pupil learns, tied to a real line."}];
+const EDNA=[{id:"s01", riddle:"A riddle (no spoilers).", how:"type", arg:"humbug", hint:"A hint.", qid:"q05" /* optional */, reveal:"What the pupil learns, tied to a real line."}];
 ```
-The content says which secrets exist; the engine implements the mechanics (`eggMech` in `src/features/secrets.js`). `how` is one of:
+The content says which secrets exist; the engine implements the mechanics (`src/features/secrets.js`, list at its top; also `HOWS` in `tools/check.mjs`). `how` is one of:
 
 | `how` | Mechanic |
 |---|---|
 | `type` | `arg` typed anywhere on the page (outside a box), or into Search then Enter. Case and punctuation ignored; `a\|b` gives two words |
-| `bell3` | Tap the doorbell in the masthead `arg` times (default 3). The first ring ever also switches the lighting |
-| `ring-return` | Take Sheila’s ring on her page, hand it back on Gerald’s |
-| `photo-each` | Take the Inspector’s photograph on the People page, show it to Birling, Sybil, Sheila, Gerald and Eric |
-| `phone-last` | The telephone rings once every other secret is found; answer it |
-| `edna-corner` | Edna looks in from the corner of the page a few pages into a visit; tap her |
-| `dim` (older name `flicker`) | Tap the lamp on the title page (the lighting dims gently; nothing flashes) |
-| `tap` | Tap the target named in `arg` (`brand`, `footer`, `lamp`, a prop, …) |
+| `bell3` | Ring the bell in the masthead `arg` times (default 3) |
+| `edna-corner` | Topper peeks in from the corner of the page a few pages into a visit; tap him |
+| `dim` | Tap the candle on the title page (the light dims gently; nothing flashes) |
+| `tap` | Tap the target named in `arg` (`brand`, `footer`, `lamp`, `title`, `prop.<id>`, `mount.<id>`, `q.<quote id>`, `bell`) |
 | `visit` | Open the page named in `arg` (a route such as `context`) |
 | `look` | Look closer at the quotation id in `arg` |
 | `evening` | Open the site in the evening hours |
-| `ledger-equal` | In the ledger game, move every slider to the same place and show the readings |
+| `morning` | In Settings, switch Morning on, then off |
 | `perfect-who` | Finish Who said it? with every answer right |
-| `direct-all` | Make every choice in Direct it |
-| `quiz-ins` | Which character are you? with five answers that point at the Inspector (the joke card) |
-| `morning` | In Settings, switch Morning on, then off (sets `html[data-morning]` while on) |
-| `hold-eva` | Press and hold Eva’s empty mount on her page for 1.5 seconds (Enter or Space held works too) |
-| `props-all` | Tap the prop line (“On stage with them”) on `arg` different people’s pages (default: all) |
+| `quiz-ins` | Which character are you? with answers that point at `WHOAMI.never` (the joke card) |
+| `props-all` | Tap the object line on `arg` different people’s pages (default: all) |
+| `konami` | The old cheat-code key sequence |
 
-Older forms still work (used by the test fixture): `type:word`, `tap:<target>`, `visit:<route>`, `look:<quote id>`, `evening`, and `word`/`words`/`target`. Tap targets: `brand`, `footer`, `lamp`, `title`, `title.<route>`, `prop.<id>`, `mount.<id>`, `q.<quote id>`, `bell`. Found ids are kept in `U.eggs`.
+Found ids are kept in `U.eggs`. The secrets journey builds a page with `tools/fixtures/secrets.js` in place of the real list.
 
-## Newer content files (engine overhaul)
+## Smaller content files
 Each is one plain `const` per name, listed in `tools/content.mjs` `NAMES`, with a guarded alias in `src/core/02-data.js`; a missing file means the feature hides itself. `npm run check` tests their shape, and every quotation inside them must be a bank substring (use ‘ ’ for non-bank phrases).
 - `support.js`: `QUIPS` (toast lines by moment: seal, keep, read, strike …), `NOWUSE` (a task offered after each game), `CNOTES` (content notes, shown only when the pupil turns them on).
 - `argue.js`: `WEIGH` (a claim, three `lines` of qids with one `against`, shown in a shuffled order, so `why` must not say “the third line”; why, a fairer claim), `CLINIC` (`bad`, `fix`, `why`), `RIVALS` (a question, readings `a` and `b`, evidence lines tagged `a`, `b` or `both`).
 - `arcs.js`: `ARC_STOPS` (five points), `ARCS` (per person, a 0 to 10 reading at each point), `RELATIONS` (who is tied to whom, and how).
 - `write.js`: `THESIS` (stems), `UPGRADES` (a weak sentence and a better one), `REVISE_TASKS`, `AOCHECK` (scan words, not a mark).
-- `playgames.js`: `GAPLINES` (`qid`, `word`), `PINKHARD`, `SEATING` (moments, facts from acts.js), `DIRECT` (choices and what each may do), `WHOAMI` (questions, characters, `ins` the joke result).
+- `playgames.js`: `GAPLINES` (`qid`, `word`), `WHOAMI` (`people` ids, `never` the joke result’s id, questions, results with qids, `joke`).
 - `classroom.js`: `HINGES` (one right answer and misconceptions; options are shown shuffled, so a `why` must never name an option by letter or position), `CLS_DEBATES`.
 - Quotations: each `QUOTES` entry may carry `lens:{m,i,f,a,l}` (a model note per lens: Meaning, Imagery, Feeling, Writer’s aims, Link) and `ask:{m,i,f,a,l}` (the guiding question per lens). Until some exist the check only notes the gap; once one entry has them every entry with `ex` must.
-
-## `evidence.js`: `PICKS`, `LINKS`
-```js
-const PICKS=[{pq:"2024-01",                       // a PASTQ id; one entry per past question
-  best:[{id:"q04",role:"Above her husband",why:"…"}, …],   // exactly three: the guide’s picks, with a short role and why
-  alt:[{id:"q43",why:"…"}],                        // optional: lines that also serve well (count as strong)
-  trap:{id:"q44",why:"…"},                         // one line that looks right and does less, and why
-  other:["q14","q23","q56"]}];                     // the rest: eight different lines in all
-const LINKS=[{a:"q11",b:"q55",kind:"A contrast",how:"…"}];   // a before b in the bank; none should repeat an ECHOES pair
-```
-Used by Pick the evidence (`games.pick[.<past question id>]`, and a Pick evidence button on each past question) and Link it (`games.link`). `npm run check:views` checks the ids, the eight lines and the order of each pair.
 
 ## `sbs.js`: Step by step (`SBS_*`)
 Plain-English, chunked content for the calmer route (no “SEND”, “EAL” or “lower attainers”). Quotations follow the golden rules: `quote` and `learn` are short exact phrases of the bank entry named by `qid`; “ ” inside any string must be in the bank; a `[[word]]` marks a gap in a model sentence.
 ```js
 const SBS_STEPS=[{id:"story", n:1, t:"Story", h:"…", goal:"…", short:["3 short lines"], chk:["3 ticks"], chk5:"a tick for a 5", words:[["word","meaning"]]}];   // five: story people ideas quotes essay
-const SBS_SPINE=[{id:"dinner", act:1, t:"…", people:["birling"], ev:"What happens", who:"How the people are", idea:["C","H"], qid:"q11", quote:"exact phrase"}];   // 8 to 10 moments
-const SBS_PEOPLE=[{id:"sheila", who:"…", wants:"…", end:"…", change:"yes|no|little", how:"…"}];
-const SBS_IDEAS=[{id:"R", one:"One sentence.", more:"…", ask:"…", see:["spine ids"], who:["people ids"], qids:["q54"], words:[["word","meaning"]]}];   // five
+const SBS_SPINE=[{id:"office", act:1, t:"…", people:["scrooge"], ev:"What happens", who:"How the people are", idea:["C","H"], qid:"q11", quote:"exact phrase"}];   // ten moments: office collectors marley school fezziwig cratchits children death grave morning
+const SBS_PEOPLE=[{id:"scrooge", who:"…", wants:"…", end:"…", change:"yes|no|little", how:"…"}];
+const SBS_IDEAS=[{id:"R", one:"One sentence.", more:"…", ask:"…", see:["spine ids"], who:["people ids"], qids:["q54"], words:[["word","meaning"]]}];   // one per idea
 const SBS_Q=[{qid:"q13", tier:"m|u|x", quote:"exact phrase", learn:"short part to learn", say:"what it says", k:[["word","meaning"]],
   L:{m:[question, model], i:[…], f:[…], a:[…], l:[…]},   // the five lenses, plain words
   w:"model sentence", gap:"the same with [[gaps]]", use:[["R","how it helps"]], up:"for a 5 (Stretch)"}];   // 12 to 15, about 6 / 5 / 3
@@ -212,5 +167,6 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 `tools/check.mjs` checks every reference, that each phrase is inside its bank entry, the five lenses, gaps, tiers, counts, and the banned words.
 
 ## Ids and checks
-- Idea ids: `R`, `C`, `W`, `Y`, `H`. Person ids: inspector, birling, sybil, sheila, gerald, eric, eva, edna.
-- `tools/check.mjs` enforces: unique quote ids; `who`, `act`, `src` valid; `ex` complete (with `w.word` inside the quotation and every `method` in `TERMS`, `earlier`/`later` existing); every reference exists; every quoted string is in the bank; every `MODELS[].qid` exists in `PASTQ` and every `ao[].span` is inside its text; every secret’s `how` is one the engine implements (typed ones need `arg`, only one `phone-last`); and the shapes of TIMELINE, DEBATES, FIXES, LEVELS, EXAMINER, FRAMES, EXPLODE, DECODE, PRACTICE, ESSAY (spans inside paragraphs), STEPS examples (`pq` in PASTQ), ORDER (happened and revealed list every item), LEDGER (person ids), WHOSAID_HINTS, TEACH and HELP.
+- Idea ids: `R` Social responsibility, `P` Poverty and class, `G` Greed and fear, `K` Kindness and generosity, `I` Isolation and belonging, `T` Redemption and change, `C` Christmas and community, `F` Family and childhood.
+- Person ids: as listed under `people.js`. Staves 1 to 5 (and `"p"` for the preface on a quotation). Context eras: 1843, dickens, christmas, form, after.
+- `tools/check.mjs` enforces: unique quote ids; `who`, `act`, `src` valid; `ex` complete and `lens` present; every reference exists; every quotation is in `TEXT` or the bank; every `MODELS[].qid` exists in `PASTQ` and every `ao[].span` is inside its text; every secret’s `how` is one the engine implements; `BLACKOUT` finds; `WHOAMI`; and the shapes of the other constants.
