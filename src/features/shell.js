@@ -1,6 +1,6 @@
 /* ================= SHELL =================
    The small things every page shares: Your trail, the ribbon bookmark, focus and the live announcement when a page opens,
-   a Next step at the foot of every page, keyboard shortcuts, First reading (later acts stay hidden), content notes,
+   a Next step at the foot of every page, keyboard shortcuts, First reading (later staves stay hidden), content notes,
    toast quips in character, and the “Now use it” task after a game. Content: QUIPS, NOWUSE, CNOTES (src/content/support.js). */
 
 /* ---------- quips: a line in character for the small moments (never the only feedback) ---------- */
@@ -47,21 +47,17 @@ ACT.ribbon=()=>{const b=bookmark(),r=ROUTE;
 /* ---------- Next step: every page ends with one (pages that make their own keep theirs) ---------- */
 const go_=(v)=>`data-go="${v}"`;
 const NEXT_DEFAULT={
- chain:[["Trace a person through the play","See who carries the weight, act by act.",go_("trace")],["Order the chain","Put Eva’s story in order, both ways.",go_("games.order")]],
- trace:[["Plan an essay on it","Turn what you traced into a plan.",go_("write.plan")],["Weigh the evidence","Test a claim against the lines.",go_("quotes.weigh")]],
- arcs:[["Trace one person","Follow them line by line.",go_("trace")],["Responsibility ledger","Share out the blame, then argue the other side.",go_("games.ledger")]],
+ trace:[["Plan an essay on it","Turn what you traced into a plan.",go_("write.plan")],["Read the novella","See the lines in their place.",go_("read")]],
  write:[["Build a thesis","One sentence that answers the question.",go_("write.thesis")],["Step by step","A calmer route, one small step at a time.",go_("steps")]],
  organiser:[["Test yourself","Review today, a few questions at a time.",go_("games.review")],["Past questions","Pick one and plan it.",go_("pastq")]],
  steps:[["See worked examples","Watch an essay get built, then try it yourself.",go_("write.worked")],["Visit the Exam room","What the marks are for.",go_("exam")]],
  games:[["Review today","Questions due, then something new.",go_("games.review")],["Write something","Use what you know in a sentence.",go_("write")]],
  book:[["Review today","Questions due now, then new ones.",go_("games.review")],["Plan an essay","Build a thesis, then plan your paragraphs.",go_("write.thesis")]],
  classroom:[["Teaching with Step by step","Notes for each step and a plan for six sessions.",go_("steps.teachers")],["Past questions","Pick a question for the board.",go_("pastq")]],
- help:[["Start with the play","Three acts and the chain of events.",go_("play")],["Settings","Quick set-ups, Recall, text size and more.",`data-act="toggleDisp"`]],
- edna:[["Back to the play","Some secrets are tied to particular pages.",go_("play")],["Games","Some secrets hide in the games.",go_("games")]],
+ help:[["Start with the novella","Five staves, and the whole text.",go_("play")],["Settings","Quick set-ups, Recall, text size and more.",`data-act="toggleDisp"`]],
+ edna:[["Back to the novella","Some secrets are tied to particular pages.",go_("play")],["Games","Some secrets hide in the games.",go_("games")]],
  soon:[["Review today","A few questions, then done.",go_("games.review")],["Make a plan","More than a week to go?",go_("planner")]],
  "games.review":[["Fill the gap","Finish the line from memory.",go_("games.gap")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
- "quotes.weigh":[["Interpretation clinic","Repair a sentence that says too much.",go_("quotes.clinic")],["Rival readings","Two readings, and the lines for each.",go_("ideas..rivals")]],
- "quotes.clinic":[["Sentence upgrade","Turn a weak sentence into a strong one.",go_("write.upgrade")],["AO check","Check your own paragraph.",go_("write.check")]],
  "write.worked":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Step by step","The calmer route, one small step at a time.",go_("steps")]],
  "write.thesis":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Sentence upgrade","Sharpen the verbs.",go_("write.upgrade")]],
  "write.plan":[["Draft, revise, compare","Write one paragraph, then improve it.",go_("write.drc")],["45-minute practice","Plan, write, check.",go_("write.timed")]],
@@ -75,14 +71,14 @@ function autoNext(r){
   const o=NEXT_DEFAULT[key]||NEXT_DEFAULT[r.v];if(!o)return;
   m.insertAdjacentHTML("beforeend",nextStep(o))}
 
-/* ---------- First reading: later acts stay hidden until the one before is marked as read ---------- */
+/* ---------- First reading: later staves stay hidden until the one before is marked as read ---------- */
 const actNo=n=>n==="end"?4:+n||0;
 const frReach=()=>{let n=0;ACTL.forEach(a=>{if(U.studied["act."+a.n])n=Math.max(n,actNo(a.n))});return n};
 const frAllowed=n=>!S.first||actNo(n)<=frReach()+1;
 const frAllRead=()=>ACTL.every(a=>U.studied["act."+a.n]);
-const frPrevLabel=n=>{const k=actNo(n)-1;return k<=0?"":k===3?"Act 3":actLabel(k)};
-function frLocked(n){const p=frPrevLabel(n);return `<div class="locked" data-act-n="${esc(n)}"><p><b>${esc(actLabel(n))}</b> is under wraps. First reading is on.</p><p class="note">${p?`Mark ${esc(p)} as read to open it`:"Open it"}, or turn First reading off in Settings.</p><p class="row">${p?goBtn("act."+(actNo(n)-1===3?3:actNo(n)-1),"Go to "+p,"sm pri"):""}<button type="button" class="btn sm" data-act="toggleDisp">Settings</button></p></div>`}
-/* a block that may give away the ending: closed behind a button until the play has been read, or until the pupil chooses to look */
+const frPrevLabel=n=>{const k=actNo(n)-1;return k<=0?"":actLabel(k)};
+function frLocked(n){const p=frPrevLabel(n);return `<div class="locked" data-act-n="${esc(n)}"><p><b>${esc(actLabel(n))}</b> is under wraps. First reading is on.</p><p class="note">${p?`Mark ${esc(p)} as read to open it`:"Open it"}, or turn First reading off in Settings.</p><p class="row">${p?goBtn("act."+(actNo(n)-1),"Go to "+p,"sm pri"):""}<button type="button" class="btn sm" data-act="toggleDisp">Settings</button></p></div>`}
+/* a block that may give away the ending: closed behind a button until the novella has been read, or until the pupil chooses to look */
 function spoilGate(html,label){if(!S.first||frAllRead()||!html)return html;
   return `<details class="spoil fold"><summary>${esc(label||"This may give away what happens later")}</summary><div class="fold-body">${html}</div></details>`}
 

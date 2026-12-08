@@ -78,16 +78,16 @@ const notYet=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].w>0&&U.rc[id].
 /* ---------- settings ---------- */
 const HOST_THEME=R.getAttribute("data-theme");
 const OVC={off:"transparent",cream:"#FFF1BF",peach:"#FFD2AE",rose:"#FFC3D0",mint:"#C4EFD2",blue:"#BCDDF7",lavender:"#DCCAF5",grey:"#CFCFCF"};
-const THEME_BASE=[["auto","Auto"],["pink","Candlelight"],["hard","Snowlight"],["black","Fog"]];
-/* All the year: the lighting Topper’s list gives once every secret is found (html[data-theme="curtain"]) */
-const themeNames=()=>THEME_BASE.concat(S.curtainCall?[["curtain","All the year"]]:[]);
+const THEME_BASE=[["auto","Auto"],["candle","Candlelight"],["snow","Snowlight"],["fog","Fog"]];
+/* All the year: the lighting Topper’s list gives once every secret is found (html[data-theme="allyear"]) */
+const themeNames=()=>THEME_BASE.concat(S.curtainCall?[["allyear","All the year"]]:[]);
 /* Year 10 meets timed tasks later: they stay behind a switch until Timed tasks is turned on (Year 11 has it on) */
 const timedOn=()=>S.timed==="on"||(S.timed!=="off"&&S.year==="11");
 function applySettings(){
   R.dataset.show=S.show;R.dataset.size=S.size;R.dataset.year=S.year;R.dataset.timed=timedOn()?"on":"off";
   if(S.first)R.dataset.first="";else delete R.dataset.first;
   if(S.big)R.dataset.tap="large";else delete R.dataset.tap;
-  if(S.theme==="curtain"&&!S.curtainCall)S.theme="auto";
+  if(S.theme==="allyear"&&!S.curtainCall)S.theme="auto";
   if(S.clear)R.dataset.read="clear";else delete R.dataset.read;
   if(S.calm)R.dataset.calm="";else delete R.dataset.calm;
   if(S.present)R.dataset.present="";else delete R.dataset.present;
@@ -119,7 +119,7 @@ function drawTools(){
   <span class="grp grp-year ph-hide"><span class="lab" id="lab-yr">Class</span><span class="seg" role="group" aria-labelledby="lab-yr">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span></span>
   <button type="button" class="tog ph-hide" id="t-present" data-act="tglS" data-k="present" aria-pressed="${!!S.present}" title="Larger text for the board"><i class="dot" aria-hidden="true"></i>Present</button>
   <button type="button" class="tog ph-hide" id="t-recall" data-act="setRecall" aria-pressed="${!!S.recall}" title="Hide key words and answers so you can test yourself"><i class="dot" aria-hidden="true"></i>Recall</button>
-  <button type="button" class="tog srch" data-act="openSearch" title="Search quotations, people, ideas and terms" aria-keyshortcuts="/">${SRCH_IC}<span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <button type="button" class="tog srch" data-act="openSearch" title="Search quotations, characters, themes and terms" aria-keyshortcuts="/">${SRCH_IC}<span>Search</span><kbd aria-hidden="true">/</kbd></button>
   <span class="disp"><button type="button" class="tog" id="t-settings" data-act="toggleDisp" aria-expanded="${V.disp}" aria-controls="disp-panel"><span>Settings</span></button>${V.disp?dispPanel():""}</span>
   <button type="button" class="tog tool-help ph-hide" id="t-help" data-go="help" aria-keyshortcuts="?" title="Every tool, explained (press ?)"><span>How to use</span></button>
 `;
@@ -137,9 +137,9 @@ const TABS=[
  [["exam","Exam room","Marks, past questions, decoder and models"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
-const TABOF={act:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
+const TABOF={act:"play",read:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
 const ABOUT_LINKS=[["edna","Topper’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
-/* the tabs come in their groups (Learn the play, Practise, The exam, Yours), divided by a fine rule as in the sister books */
+/* the tabs come in their groups (Learn the novella, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
 const MENU_EMB=["learn","practise","examroom","notebook"];
 const mItem=([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${artOf("emblem",v)?`<span class="nt-e" aria-hidden="true">${artOf("emblem",v)}</span>`:""}<span>${l}<small>${t}</small></span></button>`;
@@ -181,12 +181,12 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SECTION={home:"",play:"play",act:"play",read:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"The novella",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
- play:()=>[["play","The novella"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)])),
- quotes:()=>[["quotes","The bank"],["quotes.weigh","Weigh the evidence"],["quotes.clinic","Interpretation clinic"]],
+ play:()=>[["play","The novella"],["read","Read it"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)])),
+ quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
  write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.drc","Draft, revise, compare"],["write.timed","45-minute practice"]],
  exam:()=>[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
@@ -196,8 +196,9 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",play:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",play:"The novella",read:"Read the novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
+  if(r.v==="read")return "Read "+actLabel(r.a||1);
   if(r.v==="act"){const a=ACTN(r.a);return a?a.title||actLabel(r.a):actLabel(r.a)}
   if(r.v==="person"){const p=PERSON(r.a);return p?p.name:"Characters"}
   if(r.v==="idea"){const i=IDEA(r.a);return i?i.name:"Themes"}
@@ -291,7 +292,7 @@ ACT.toggleDisp=()=>{V.disp=!V.disp;drawTools();if(V.disp){const f=$("#disp-panel
 ACT.setSize=b=>{S.size=b.dataset.v;applySettings();setStick()};
 ACT.setOv=b=>{S.ov=b.dataset.v;applySettings()};
 IN.ovStr=t=>{S.ovA=+t.value;const o=$("#overlay");o.style.setProperty("--ov-a",String(S.ovA/100));t.nextElementSibling.textContent=S.ovA+"%";saveSoon()};
-ACT.setTheme=b=>{S.theme=b.dataset.v;applySettings();if(S.theme==="curtain")try{curtainRise()}catch(e){}};
+ACT.setTheme=b=>{S.theme=b.dataset.v;applySettings();if(S.theme==="allyear")try{curtainRise()}catch(e){}};
 ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(["recall","first","cnotes","big"].includes(b.dataset.k))rerender();if(b.dataset.k==="morning")try{eggMorning(S.morning)}catch(e){console.error(e)}};
 ACT.tglTimed=()=>{S.timed=timedOn()?"off":"on";applySettings();rerender()};
 ACT.setYear=b=>{S.year=b.dataset.v;S.timed="auto";S.chosen=true;applySettings();rerender()};

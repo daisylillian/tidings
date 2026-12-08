@@ -8,7 +8,7 @@ function boot(){
   try{if(!sessionStorage.getItem("td-curtain")){sessionStorage.setItem("td-curtain","1");R.dataset.curtain="rising";setTimeout(()=>{R.dataset.curtain="up"},S.calm?0:1600)}else R.dataset.curtain="up"}catch(e){R.dataset.curtain="up"}
   render(false);
   V.booted=true;
-  eggTime();eggPhone();
+  eggTime();
 }
 boot();
 })();

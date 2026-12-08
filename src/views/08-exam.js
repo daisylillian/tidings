@@ -22,9 +22,9 @@ VIEWS.exam=()=>{
   const adv=arr(EXM.advice).filter(Boolean),advLabels=[...new Set(adv.map(a=>a&&a.label).filter(Boolean))];
   const paper=EXM.paper,pf=isObj(paper)?arr(paper.facts):[];
   const lv=LVS.slice().sort((a,b)=>a.lvl-b.lvl);
-  return `${head("Paper 2, Section A","Exam room","One essay from a choice of two on An Inspector Calls, with no extract. Know what each mark is for before you decide what to write.")}
+  return `${head(SITE.paper,"Exam room","One question on "+SITE.text+", starting with an extract and moving out to the whole novella. Know what each mark is for before you decide what to write.")}
   ${panel("paper","The paper",isObj(paper)?`${paper.name?`<p><b>${esc(paper.name)}</b></p>`:""}${plist(pf)}`:loose(paper)||empty("The paper details are not written yet"))}
-  ${panel("aos","What the marks are for",rows.length?`<div class="matrix-wrap"><table class="aos"><thead><tr><th scope="col">Objective</th><th scope="col">Marks</th><th scope="col">What it asks for</th></tr></thead><tbody>${rows.map(r=>`<tr class="${aoClass(r.ao)}"><th scope="row"><span class="ao-tag">${esc(r.ao)}</span></th><td>${esc(r.marks)}</td><td>${rich(r.means||"")}</td></tr>`).join("")}</tbody></table></div>${total?`<p class="note">AO1 to AO3 add up to ${total} marks. AO4, spelling, punctuation and grammar, is marked in addition.</p>`:""}${EXM.note?`<p>${rich(EXM.note)}</p>`:""}`:"")}
+  ${panel("aos","What the marks are for",rows.length?`<div class="matrix-wrap"><table class="aos"><thead><tr><th scope="col">Objective</th><th scope="col">Marks</th><th scope="col">What it asks for</th></tr></thead><tbody>${rows.map(r=>`<tr class="${aoClass(r.ao)}"><th scope="row"><span class="ao-tag">${esc(r.ao)}</span></th><td>${esc(r.marks)}</td><td>${rich(r.means||"")}</td></tr>`).join("")}</tbody></table></div>${total&&rows.some(r=>String(r.ao).toUpperCase()==="AO4")?`<p class="note">AO1 to AO3 add up to ${total} marks. AO4, spelling, punctuation and grammar, is marked in addition.</p>`:""}${EXM.note?`<p>${rich(EXM.note)}</p>`:""}`:"")}
   ${panel("levels","Levels of response",lv.length||EXM.levels?`${EXM.levels?`<p>${rich(EXM.levels)}</p>`:""}${lv.length?`<div class="matrix-wrap"><table class="levels"><thead><tr><th scope="col">Level</th><th scope="col">Marks</th><th scope="col">In plain English</th></tr></thead><tbody>${lv.map(l=>`<tr class="lvl-${esc(l.lvl)}"><th scope="row">Level ${esc(l.lvl)}</th><td>${esc(l.marks)}</td><td>${rich(l.desc||"")}${l.key?` <span class="lvl-key">Key word: ${kw(l.key)}</span>`:""}</td></tr>`).join("")}</tbody></table></div><p class="note">These descriptions summarise the levels in plain English. The exam board’s mark scheme has its own wording.</p>`:""}`:"")}
   ${panel("advice","Advice (not an exam rule)",adv.length?`<p class="advice-label">${advLabels.length===1?badge(advLabels[0])+" ":`<span class="badge lab-note">Advice</span> `}These are teaching suggestions. The exam board does not require any of them.</p>${advLabels.length===1?plist(adv.map(a=>isObj(a)?pick(a,"text","t")||"":a),"advice"):plist(adv,"advice")}`:"")}
   ${panel("lenses","Five lenses for any line",`<p class="note">The department’s quote explosion: five questions, each with an icon. The same five drive Step 4 and the Look closer box, where the prompts fade as you get better at asking them yourself.</p>${lensStrip()}<p class="row">${goBtn("quotes","Try one on a quotation","sm")}</p>`)}
@@ -35,12 +35,12 @@ VIEWS.exam=()=>{
   ${nextStep([["Pick a past question","Then plan it in Step by step.",`data-go="pastq"`],["I have a test soon","Ten minutes, thirty, or the night before.",`data-go="soon"`]])}`};
 VIEWS.pastq=()=>{
   const years=yearsOf(PQL);
-  return `${head("Paper 2, Section A","Past questions","Choose a question, plan it, and see how it is built. A question marked as reported has not yet been checked against the paper.")}
+  return `${head(SITE.paper,"Past questions","Choose a question, plan it, and see how it is built. A question marked as reported has not yet been checked against the paper.")}
   ${PQL.length?years.map(y=>panel("y"+y,y==="Specimen"?"Specimen paper":y,`<ul class="pastqs">${PQL.filter(p=>String(p.year)===y).map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm")+(pkOf(p.id)?goBtn("games.pick."+p.id,"Pick evidence","sm"):"")+(MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm"):""))).join("")}</ul>`)).join(""):empty("No past questions written yet")}
   ${PRL.length?nextStep([["Practice questions","More questions written for this guide, not set by the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
 VIEWS.decode=a=>{
   const p=PQ(a)||PQL[0];const steps=DEC;
-  return `${head("Paper 2, Section A","Question decoder","Take the question apart before you write a word, so that you answer the one on the paper.")}
+  return `${head(SITE.paper,"Question decoder","Take the question apart before you write a word, so that you answer the one on the paper.")}
   <div class="row">${PQL.length?pqSelect("dec-q",p&&p.id,false,true):""}</div>
   ${p?pqBlock(p):""}
   ${steps.length?`<ol class="decode">${steps.map((d,i)=>{const x=decItem(d,i);return `<li class="decode-step"><h4 class="lh">${esc(x.h)}</h4><p>${rich(x.t)}</p>${x.ask?`<p class="note"><b>Ask:</b> ${rich(x.ask)}</p>`:""}${p?ta("notes.decode."+p.id+"."+((d&&d.n)||i+1),"Your answer for this question",2):""}${x.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(x.slip))}</p>`:""}</li>`}).join("")}</ol>`:empty("The decoder is not written yet")}
@@ -56,7 +56,7 @@ function annotate(text,aos){text=String(text||"");const spans=[];
   const notes=spans.map(s=>`<li class="${aoClass(s.ao)}"><span class="ao-tag">${esc(s.ao||"")}</span> <b>${s.k}</b> ${rich(s.note||"")}</li>`).join("");
   const loose_=arr(aos).filter(x=>x&&x.span&&!spans.some(s=>s.ao===x.ao&&s.note===x.note)).map(x=>`<li class="${aoClass(x.ao)}"><span class="ao-tag">${esc(x.ao||"")}</span> ${rich(x.note||"")}</li>`).join("");
   return {html:out,notes:(notes||loose_)?`<ol class="ao-notes">${notes}${loose_}</ol>`:""}}
-const GRADES=[4,6,8,9];
+const GRADES=(()=>{const g=[...new Set(MOD.map(m=>+m.grade).filter(Boolean))].sort((a,b)=>a-b);return g.length>1?g:[4,6,8,9]})();
 const isEssay=m=>m&&(m.essay||m.full||Array.isArray(m.paras));
 function modelCard(m,guess){const A=annotate(m.text,m.ao);
   const gk="g."+m.qid+"."+m.grade+"."+(m.text||"").length;const done=V.gs[gk];
@@ -82,12 +82,12 @@ VIEWS.models=a=>{
   const p=PQ(qid);const guess=V.mg==="guess";const sc=nb("play.grade")||{right:0,total:0,best:0};
   const withModels=[...new Set(MOD.map(m=>m.qid).concat(ESY&&ESY.qid?[ESY.qid]:[]))].map(PQ).filter(Boolean);
   const essay=essayHTML();
-  return `${head("Paper 2, Section A","Model answers","Paragraphs at different grades, marked up by objective. They are models to learn from, not the only way to write.")}
+  return `${head(SITE.paper,"Model answers","Paragraphs at different grades, marked up by objective. They are models to learn from, not the only way to write.")}
   ${MODN?`<p class="advice-label"><span class="badge lab-note">Teaching illustrations</span> ${rich(MODN)}</p>`:""}
   <div class="row">${withModels.length?`<label class="qf-f" for="mod-q"><span class="lab">Question</span><select id="mod-q" data-ch="mod-q">${withModels.map(x=>pqOpt(x,qid)).join("")}</select></label>`:""}
    <span class="seg" role="group" aria-label="Mode">${segBtns("setMg",V.mg||"read",[["read","Read the models"],["guess","Guess the grade"]])}</span></div>
   ${p?pqBlock(p):""}
-  <p class="note aokey"><span class="ao-tag ao-AO1">AO1</span> response and quotation <span class="ao-tag ao-AO2">AO2</span> language, form and structure <span class="ao-tag ao-AO3">AO3</span> context <span class="ao-tag ao-AO4">AO4</span> accuracy. Tap a highlighted phrase for its note.</p>
+  <p class="note aokey"><span class="ao-tag ao-AO1">AO1</span> response and quotation <span class="ao-tag ao-AO2">AO2</span> language, form and structure <span class="ao-tag ao-AO3">AO3</span> context${aoRows().some(r=>String(r.ao).toUpperCase()==="AO4")?` <span class="ao-tag ao-AO4">AO4</span> accuracy.`:""} Tap a highlighted phrase for its note.</p>
   ${guess?`<p class="note" role="status">Your guesses: ${sc.right} right of ${sc.total}${sc.best?`, best run ${sc.best}`:""}.</p>`:""}
   ${panel("paras",guess?"Guess the grade":"Paragraphs by grade",ms.length?ms.map(m=>modelCard(m,guess)).join(""):empty("No graded paragraphs for this question yet",essay&&ESY.qid===qid?" The full model essay for it is below.":" Pick another question from the list."))}
   ${panel("essay",(ESY&&ESY.label)||"A full model essay",essay)}

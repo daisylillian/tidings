@@ -23,12 +23,12 @@ VIEWS.soon=()=>{
   const wk=soonWk(),ck=isObj(wk.ck)?wk.ck:{};
   const S_=SOONC||{},plans=arr(S_.plans),six=arr(S_.sixSentences),five=arr(S_.five).filter(q=>QUOTE(q)),checklist=arr(S_.checklist),panic=arr(S_.panic);
   const hasPlans=plans.length>0;
-  return `${head("When time is short","I have a test soon",S_.intro||"You do not need to read the whole play again. Do these things in order, and start the timer if it helps.")}
+  return `${head("When time is short","I have a test soon",S_.intro||"You do not need to read the whole novella again. Do these things in order, and start the timer if it helps.")}
   ${panel("plans","Choose how long you have",hasPlans?`<p class="advice-label"><span class="badge lab-note">Suggested routes, not rules</span> Pick the one that matches your time.</p>${plans.map((x,i)=>fold(`<b>${esc(x.title||"")}</b>${x.tag?` <i>${esc(x.tag)}</i>`:""}`,`<ol class="list plan-steps">${arr(x.steps).map(t=>`<li>${rich(t)}</li>`).join("")}</ol>${SOON_MINS[x.id]?clockHTML("soon-"+x.id,SOON_MINS[x.id],SOON_MINS[x.id]+" minutes"):""}`,{open:i===0})).join("")}`:`<div class="row">${clockHTML("soon",15,"Four jobs: 3, 5, 4 and 3 minutes.")}</div>`)}
-  ${panel("six","The play in six sentences",six.length?spoilGate(`<p class="note">Read them aloud, then say them again without looking.</p><ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`,"This gives away the whole play. Open it when you have read it."):"")}
+  ${panel("six","The novella in six sentences",six.length?spoilGate(`<p class="note">Read them aloud, then say them again without looking.</p><ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`,"This gives away the whole story. Open it when you have read it."):"")}
   ${panel("donow","Do Now",`<p class="note">Say each answer aloud first, then tap to check.</p><ol class="soon-q">${dn.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<p class="note">${hold(rich(x.a))}</p>`:""}</li>`).join("")}</ol><p class="row"><button type="button" class="btn sm" data-act="soonNew">Different questions</button></p>`)}
   ${panel("recall","Cover and recall",`<p class="note">Say each answer aloud first, then tap to check.</p><ol class="soon-q">${rc.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<p class="note">${hold(rich(x.a))}</p>`:""}</li>`).join("")}</ol>`)}
-  ${panel("five","Keep these five",five.length?`<p class="note">Five lines that do the most work. For each: who says it, what it does to the audience, and one word to zoom in on.</p>${qcards(five)}`:"")}
+  ${panel("five","Keep these five",five.length?`<p class="note">Five lines that do the most work. For each: who says it, what it does to the reader, and one word to zoom in on.</p>${qcards(five)}`:"")}
   ${panel("model","One model",m?`${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}<article class="model"><span class="chip grade">Grade ${esc(m.grade)}</span><p class="model-text">${A.html}</p>${A.notes}${m.lift?`<p class="lift"><b>What would lift it:</b> ${rich(m.lift)}</p>`:""}</article><p class="note">A teaching illustration, not an AQA-marked script.</p><p class="row"><button type="button" class="btn sm" data-act="soonModel">Another model</button></p>`:`<p class="note">Models are not written yet.</p>`)}
   ${panel("checklist","Before you go in",checklist.length?`<p class="advice-label"><span class="badge lab-note">Checklist, not an exam rule</span> Tick what is true.</p><ul class="tasks soon-ck">${checklist.map((t,i)=>`<li><label><input type="checkbox" data-ch="soonTick" data-i="${i}"${ck[i]?" checked":""}> <span>${rich(t)}</span></label></li>`).join("")}</ul>`:"")}
   ${panel("panic","If you panic",panic.length?`<p class="advice-label"><span class="badge lab-note">Advice, not an exam rule</span></p>${plist(panic)}`:"")}
@@ -41,12 +41,12 @@ CH.soonTick=t=>{const w=soonWk();w.ck=isObj(w.ck)?w.ck:{};if(t.checked)w.ck[t.da
 function rpTasks(){const T=[];
   ACTL.forEach(a=>T.push({id:"act."+a.n,t:"Read "+actLabel(a.n)+" and keep two lines",go:"act."+a.n}));
   PPL.forEach(p=>T.push({id:"p."+p.id,t:"Know "+p.name+": one line, one reading",go:"person."+p.id}));
-  IDL.forEach(i=>T.push({id:"i."+i.id,t:"The idea of "+i.name.toLowerCase()+": three moments",go:"idea."+i.id}));
+  IDL.forEach(i=>T.push({id:"i."+i.id,t:"The theme of "+i.name.toLowerCase()+": three moments",go:"idea."+i.id}));
   if(CTX.length)T.push({id:"ctx",t:"Context: one fact per card, and why it matters",go:"context"});
   T.push({id:"g.who",t:"Play Who said it?",go:"games.who"});
-  if(CHN.length)T.push({id:"g.order",t:"Order the chain, both ways",go:"games.order"});
+  if(CHN.length||(ORD&&arr(ORD.items).length))T.push({id:"g.order",t:"Order the story, both ways",go:"games.order"});
   if(PQL.length)T.push({id:"decode",t:"Decode two past questions",go:"decode"});
-  T.push({id:"g.ledger",t:"The Responsibility ledger, then argue the other side",go:"games.ledger"});
+  if(TXT.length)T.push({id:"read",t:"Read one stave straight through, marking the lines you know",go:"read"});
   if(MOD.length)T.push({id:"models",t:"Read two models and guess the grade",go:"models"});
   if(PQL.length)T.push({id:"plan1",t:"Plan a full question in Step by step",go:"steps"});
   if(INT_L.length)T.push({id:"g.int",t:"Interrogation: answer, then compare with the model",go:"games.interrogate"});

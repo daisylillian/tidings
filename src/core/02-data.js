@@ -7,6 +7,7 @@ const ACTL=typeof ACTS!=="undefined"?ACTS:[];
 const CHN=typeof CHAIN!=="undefined"?CHAIN:[];
 const IDL=typeof IDEAS!=="undefined"?IDEAS:[];
 const CTX=typeof CONTEXT!=="undefined"?CONTEXT:[];
+const TXT=typeof TEXT!=="undefined"?TEXT:[];
 const DYKS=typeof DYK!=="undefined"?DYK:[];
 const EXM=typeof EXAM!=="undefined"?EXAM:{};
 const PQL=typeof PASTQ!=="undefined"?PASTQ:[];
@@ -89,6 +90,8 @@ const NORMQ=s=>String(s).replace(/\s+/g," ").replace(/^[«“]+|[»”]+$/g,"").
 const bankCache={};
 function bankFind(seg){const n=NORMQ(seg);if(!n)return null;if(n in bankCache)return bankCache[n];
   return bankCache[n]=QB.find(q=>q.ex&&q.text.includes(n))||null}
+/* is a quotation (as typed by a pupil) somewhere in the text? Spacing and curly quotes are ignored */
+const inText=seg=>{const n=NORMQ(seg).replace(/[‘’]/g,"'").toLowerCase();if(n.length<4||typeof TXT==="undefined")return false;return TXT.some(t=>t.p.some(p=>p.replace(/[‘’]/g,"'").toLowerCase().includes(n)))};
 function rich(s,o){s=String(s??"");let out="",i=0;const re=/«([^»]*)»|“([^”]*)”/g;let m;
   while((m=re.exec(s))){out+=esc(s.slice(i,m.index));const seg=m[1]!=null?m[1]:m[2],shown=m[1]!=null?"“"+seg+"”":m[0];
     const hit=o&&o.plain?null:bankFind(seg);

@@ -55,7 +55,7 @@ onstage:[
 {t:"Christmas in a miners’ hut, a lighthouse that throws “a ray of brightness on the awful sea”, and a ship. Then Fred’s party, where Scrooge is the answer to a game.",q:"q47"},
 {t:"Under its robe the ageing Spirit shows two wretched children: “This boy is Ignorance. This girl is Want.” Scrooge asks if they have no refuge, and is answered “Are there no workhouses?”",q:"q50"}],
 reveals:"People Scrooge has never bothered to see become real, and his own policy language sounds different when it is applied to a child he cares about.",
-turning:"“Will Tiny Tim live?” Scrooge asks a question about someone else’s welfare for the first time.",
+turning:"“Tell me if Tiny Tim will live.” Scrooge asks a question about someone else’s welfare for the first time.",
 stage:[
 "Dickens widens the view in steps: one room, one household, a city, distant workers, then two children who stand for a whole society.",
 "Lists of food and colour make abundance feel physical, so poverty and plenty sit side by side.",

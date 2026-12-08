@@ -40,6 +40,6 @@ reveal:"Every past question names a focus. The skill is choosing which moments i
 {id:"s18",riddle:"Tap the title in the masthead.",how:"tap",arg:"brand",hint:"The wordmark at the top.",
 reveal:"Glad tidings: news of joy, as in the carol. The last stave is Scrooge’s good news, told to the whole street."},
 {id:"s19",riddle:"Tap the school crest at the foot of the page.",how:"tap",arg:"footer",hint:"Scroll right down.",
-reveal:"Scrooge asks a boy in the street what day it is. “To-day! Why, CHRISTMAS DAY.” He has not missed it."},
+reveal:"Scrooge asks a boy in the street what day it is. “To-day!” replied the boy. “Why, Christmas Day.” He has not missed it."},
 {id:"s20",riddle:"Up, up, down, down, left, right, left, right, B, A.",how:"konami",hint:"An old game code, on a keyboard.",
-reveal:"Scrooge, waking: “I don’t know what to do! I am as light as a feather, I am as happy as an angel, I am as merry as a school-boy.”"}];
+reveal:"Scrooge, waking: “I don’t know what to do!” … “I am as light as a feather, I am as happy as an angel, I am as merry as a schoolboy.”"}];

@@ -1,28 +1,20 @@
-/* ================= SECRETS: Edna’s list =================
+/* ================= SECRETS: Topper’s list =================
    The content (EDNA) says which secrets exist: {id, riddle, how (a mechanic id), arg, hint, qid?, reveal}. The engine implements the mechanics:
      type            arg is the word, typed anywhere on the page (not in a box) or into Search and Enter. Several words: arg "a|b"
-     bell3           tap the doorbell in the masthead arg times (3); the first ring ever also changes the lighting
-     ring-return     take Sheila’s ring on her page, hand it back on Gerald’s page
-     photo-each      take the Inspector’s photograph on the People page, show it to each of the five he questions
-     phone-last      the telephone rings once every other secret is found; answer it
-     edna-corner     Edna looks in from the corner of the page a few pages into a visit; tap her
-     dim             tap the lamp on the title page: the lighting dims gently and comes back (older content may still say flicker)
+     bell3           tap the bell in the masthead arg times (3)
+     edna-corner     Topper looks in from the corner of the page a few pages into a visit; tap him
+     dim             tap the candle on the title page: the light dims gently and comes back
      morning         in Settings switch Morning on, then off
-     hold-eva        press and hold Eva’s empty mount on her page (about a second and a half; Enter or Space held works too)
-     props-all       tap the prop line on arg (6) different people’s pages
-     tap             tap the thing named in arg: brand, footer, crest, lamp, glass, hat, bell, prop.<person>, mount.<person>, q.<quote id>, title.<route>
-     visit           open the page named in arg (a route key such as act.end)
+     props-all       tap the “Look out for” line on arg (6) different characters’ pages
+     tap             tap the thing named in arg: brand, footer, crest, lamp, bell, prop.<person>, mount.<person>, q.<quote id>, title.<route>
+     visit           open the page named in arg (a route key such as act.5)
      look            open Look closer on the quotation named in arg (a quote id)
      evening         open the page after six in the evening
-     ledger-equal    in the Responsibility ledger, give everyone the same share and read it two ways
      perfect-who     get every line right in Who said it?
-     direct-all      make every choice in Direct it
-     quiz-ins        in Which character are you?, lean towards the Inspector
-     konami          the Konami code on the keyboard (up up down down left right left right B A): the company take a bow
-   Older forms still work: type:<words>, tap:<target>, visit:<route>, look:<quote id>, evening, and an entry with word/words/target.
-   Tap targets: brand, footer, lamp, bell, prop.<person>, mount.<person>, q.<quote id>, title.<route>. Found ids are kept in U.eggs. */
-const EGG_HINTS={type:"A word. You can type it anywhere on the page, or into Search and press Enter.",doorbell:"Something at the top of the page wants ringing, more than once.",ring:"A ring belongs to one person and should go back to another.",photo:"The Inspector has something to show everyone he questions.",telephone:"Not yet. Find everything else first, then listen.",hold:"Some things on a page only answer if you stay with them.",props:"Objects on the pages of the people. Not all of them are needed.",corner:"Wander about the pages for a while. Somebody may look in.",tap:"Something on a page can be tapped: a name, a prop, a line, a mount.",visit:"There is a page you have not opened yet.",look:"One line is worth looking closer at.",morning:"It depends on when you open the page.",evening:"It depends on when you open the page.","ledger-equal":"Share the blame out fairly, then read it two ways.","perfect-who":"A game of names, played perfectly.","direct-all":"A director has a lot of decisions to make. Make all of them.","quiz-ins":"One character is never on offer. Lean towards him anyway.",dim:"The lamp on the title page is there to be touched."};
-const EGG_IDS={"konami":"konami","ledger-equal":"ledger-equal","perfect-who":"perfect-who","direct-all":"direct-all","quiz-ins":"quiz-ins","bell3":"doorbell","ring-return":"ring","photo-each":"photo","phone-last":"telephone","edna-corner":"corner","morning":"morning","hold-eva":"hold","props-all":"props"};
+     konami          the Konami code on the keyboard (up up down down left right left right B A): everyone dances at Fezziwig’s
+   Found ids are kept in U.eggs. */
+const EGG_HINTS={type:"A word. You can type it anywhere on the page, or into Search and press Enter.",doorbell:"Something at the top of the page wants ringing, more than once.",props:"Things to look out for, on the characters’ pages. Not all of them are needed.",corner:"Wander about the pages for a while. Somebody may look in.",tap:"Something on a page can be tapped: a name, a line, a picture.",visit:"There is a page you have not opened yet.",look:"One line is worth looking closer at.",morning:"It depends on when you open the page.",evening:"It depends on when you open the page.","perfect-who":"A game of names, played perfectly.",dim:"The candle on the title page is there to be touched."};
+const EGG_IDS={"konami":"konami","perfect-who":"perfect-who","bell3":"doorbell","edna-corner":"corner","morning":"morning","props-all":"props"};
 function eggMech(e){
   const how=String(e.how||"").trim(),low=how.toLowerCase();let m;
   const words=arr(e.words||e.word).map(String);
@@ -39,11 +31,8 @@ function eggMech(e){
   if(e.target&&/tap|click|touch|press|find/i.test(low||"tap"))return {mech:"tap",target:String(e.target)};
   if((m=how.match(/^visit\s*[:=]\s*(.+)$/i)))return {mech:"visit",target:m[1].trim()};
   if((m=how.match(/^(?:look|explode|lens)\s*[:=]\s*(\w+)$/i)))return {mech:"look",target:m[1]};
-  if(/typ|search|word|say/.test(low)&&!/doorbell|photo|telephone/.test(low)){const q=how.match(/["“‘']([^"”’']+)["”’']/)||how.match(/[:=]\s*(.+)$/);if(q)return {mech:"type",words:q[1].split("|").map(s=>s.trim()).filter(Boolean)}}
+  if(/typ|search|word|say/.test(low)&&!/doorbell|bell/.test(low)){const q=how.match(/["“‘']([^"”’']+)["”’']/)||how.match(/[:=]\s*(.+)$/);if(q)return {mech:"type",words:q[1].split("|").map(s=>s.trim()).filter(Boolean)}}
   if(/doorbell|door bell|bell/.test(low))return {mech:"doorbell"};
-  if(/\bring\b|ring returned|return the ring/.test(low))return {mech:"ring"};
-  if(/photo/.test(low))return {mech:"photo"};
-  if(/telephone|phone/.test(low))return {mech:"telephone"};
   if(/corner|peek|appears/.test(low))return {mech:"corner"};
   if(/dim|flicker|lamp|light/.test(low))return {mech:"tap",target:"lamp"};
   if(/morning/.test(low))return {mech:"morning"};
@@ -54,21 +43,14 @@ function eggMech(e){
 function eggHowText(e){const n=e.need;
   switch(e.mech){
    case "type":return "type “"+arr(e.words).join("” or “")+"” anywhere on the page, or into Search";
-   case "doorbell":return "tap the doorbell "+(n||3)+" times";
-   case "ring":return "take Sheila’s ring on her page and hand it back on Gerald’s page";
-   case "photo":return "take the Inspector’s photograph on the People page and show it to each of the five";
-   case "telephone":return "find every other secret, then answer the telephone";
-   case "corner":return "wait for Edna to look in from a corner of the page, then tap her";
-   case "hold":return "press and hold Eva’s empty frame on her page";
-   case "props":return "tap the prop line on "+(n||"each")+" different people’s pages";
+   case "doorbell":return "tap the bell in the masthead "+(n||3)+" times";
+   case "corner":return "wait for Topper to look in from a corner of the page, then tap him";
+   case "props":return "tap the “Look out for” line on "+(n||"each")+" different characters’ pages";
    case "morning":return "in Settings, switch Morning on, then off again";
    case "evening":return "open the page after six in the evening";
    case "konami":return "press up, up, down, down, left, right, left, right, B, A";
-   case "ledger-equal":return "give everyone the same share in the Responsibility ledger, then press Read it two ways";
    case "perfect-who":return "get all eight right in Who said it?";
-   case "direct-all":return "make all six choices in Direct it";
-   case "quiz-ins":return "lean every answer towards the Inspector in Which character are you?";
-   case "tap":return e.target==="lamp"?"tap the lamp on the title page":"tap “"+e.target+"”";
+   case "tap":return e.target==="lamp"?"tap the candle on the title page":"tap “"+e.target+"”";
    case "visit":return "open the page “"+e.target+"”";
    case "look":return "open Look closer on “"+e.target+"”";
    default:return String(e.how||e.mech||"")}}
@@ -78,15 +60,15 @@ const eggHas=mech=>EGGS.some(e=>e.mech===mech);
 const eggFound=id=>U.eggs.includes(id);
 const eggNorm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
 const eggsLeft=()=>EGGS.filter(e=>!eggFound(e.id));
-/* a found secret: no big pop-up. The thing you found gives a soft gilt ripple where it is, and Edna's calling card slides
+/* a found secret: no big pop-up. The thing you found gives a soft gilt ripple where it is, and Topper's card slides
    in at the foot of the page with the secret and a way to look closer. It waits while the pointer is over it and goes by
-   itself; nothing flashes. The full riddle and reveal stay on Edna's list. */
+   itself; nothing flashes. The full riddle and reveal stay on Topper's list. */
 let EGGT=null;
 function eggPop(el){if(!el||!el.isConnected)return;el.classList.remove("egg-pop");void el.offsetWidth;el.classList.add("egg-pop");setTimeout(()=>el.classList.remove("egg-pop"),2400)}
 function eggReveal(e,quiet){
   const c=$("#eggcard");if(!c)return;const q=e.qid&&QUOTE(e.qid);
-  c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("ednaCard")}</span><div class="ec-body"><p class="ec-top">Edna’s list <b>${U.eggs.length} of ${EGGS.length}</b></p><p class="ec-t">${rich(e.reveal||e.riddle||"You found one.")}</p>
-   <p class="ec-row">${q?`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Look closer</button>`:""}<button type="button" class="btn sm" data-go="edna">Her list</button></p></div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
+  c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("calling")}</span><div class="ec-body"><p class="ec-top">Topper’s list <b>${U.eggs.length} of ${EGGS.length}</b></p><p class="ec-t">${rich(e.reveal||e.riddle||"You found one.")}</p>
+   <p class="ec-row">${q?`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Look closer</button>`:""}<button type="button" class="btn sm" data-go="edna">The list</button></p></div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
   c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
   clearTimeout(EGGT);const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},quiet?7000:11000)};go();
   c.onmouseenter=()=>clearTimeout(EGGT);c.onmouseleave=go;c.onfocusin=()=>clearTimeout(EGGT)}
@@ -96,7 +78,7 @@ ACT.eggShow=b=>{const e=EGGS.find(x=>x.id===b.dataset.id);$("#toast").hidden=tru
 function eggFind(e,quiet){
   if(eggFound(e.id)){toast("You have found that one already");return false}
   U.eggs.push(e.id);save();playChime();
-  eggReveal(e,quiet);eggPhone();try{curtainCallCheck()}catch(x){}
+  eggReveal(e,quiet);try{curtainCallCheck()}catch(x){}
   if($("#v-edna"))rerender();
   return true}
 function eggType(v,fromSearch){const n=eggNorm(v);if(!n)return false;
@@ -117,22 +99,12 @@ function eggVisit(r){
 function eggCheckEx(){EGGS.filter(e=>e.mech==="look"&&e.target===V.exId&&!eggFound(e.id)).forEach(e=>eggFind(e,true))}
 function eggTime(){const h=new Date().getHours();EGGS.filter(e=>!eggFound(e.id)&&e.mech==="evening"&&h>=18).forEach(e=>setTimeout(()=>eggFind(e,true),1800))}
 /* Morning: a setting (Settings, How it looks). Switch it on, then off again, and the secret is found. html[data-morning] is the look’s hook. */
-function eggMorning(on){if(on){V.morning=true;toast("It is morning on the page. In the play, it is still the same evening.");return}
+function eggMorning(on){if(on){V.morning=true;toast("It is Christmas morning on the page, though Scrooge still has three spirits to meet.");return}
   if(V.morning){V.morning=false;EGGS.filter(e=>e.mech==="morning"&&!eggFound(e.id)).forEach(e=>eggFind(e))}}
-/* props: tapping a person’s prop line is remembered (U.notes.props); enough different ones finds the secret */
+/* props: tapping a character’s “Look out for” line is remembered (U.notes.props); enough different ones finds the secret */
 function propSeen(id){const o=isObj(nb("props"))?nb("props"):{};if(!o[id]){o[id]=true;nbSet("props",o)}
   const have=PPL.filter(p=>p.prop&&o[p.id]).length;
   EGGS.filter(e=>e.mech==="props"&&!eggFound(e.id)).forEach(e=>{if(have>=Math.min(e.need||99,PPL.filter(p=>p.prop).length))eggFind(e)})}
-/* hold: press and keep pressing an element marked data-hold="<milliseconds>" */
-let HOLD=null;
-function holdStop(){if(HOLD){clearTimeout(HOLD.t);delete HOLD.el.dataset.holding;HOLD=null}}
-function holdStart(el){if(HOLD&&HOLD.el===el)return;holdStop();el.dataset.holding="";
-  HOLD={el,t:setTimeout(()=>{const el2=el;holdStop();delete el2.dataset.holding;EGGS.filter(e=>e.mech==="hold"&&!eggFound(e.id)).forEach(e=>eggFind(e))},+el.dataset.hold||1500)}}
-document.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest("[data-hold]");if(h&&(e.button||0)===0)holdStart(h)});
-["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,holdStop));
-document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("[data-hold]"))e.preventDefault()});
-document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!e.repeat&&e.target.dataset&&e.target.dataset.hold){e.preventDefault();holdStart(e.target)}});
-document.addEventListener("keyup",e=>{if(e.key==="Enter"||e.key===" ")holdStop()});
 /* tag each page's title as a tap target: tap:title.<route key>, for example tap:title.act.2 */
 function eggTag(){const h=$("#main .h2");if(h&&!h.dataset.egg)h.dataset.egg="title."+ROUTE.key}
 /* typed words, anywhere outside a box */
@@ -147,31 +119,21 @@ document.addEventListener("keydown",e=>{
   const hit=EGGS.find(g=>g.mech==="type"&&!eggFound(g.id)&&g.words.some(w=>{const x=eggNorm(w);return x&&n.endsWith(x)}));
   if(hit){EGGBUF="";eggFind(hit)}
 });
-/* the doorbell */
+/* the bell */
 let bellTaps=[];
-/* a gentle dimming of the lamp: html[data-dim] for 2.4s, set once and removed once (never toggled repeatedly, so nothing can flash) */
+/* a gentle dimming of the candle: html[data-dim] for 2.4s, set once and removed once (never toggled repeatedly, so nothing can flash) */
 function dim(){if(S.calm||window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;R.dataset.dim="";setTimeout(()=>{delete R.dataset.dim},2400)}
 ACT.bell=()=>{
   playBell();const now=Date.now();bellTaps=bellTaps.filter(t=>now-t<3000);bellTaps.push(now);
   R.dataset.bell="";setTimeout(()=>{delete R.dataset.bell},700);
-  if(!S.rung){S.rung=true;S.theme=S.theme==="hard"?"pink":"hard";applySettings();toast(S.theme==="hard"?"The Inspector has arrived: brighter and harder. Settings changes the lighting back.":"The lighting is pink and intimate again.")}
+  if(!S.rung){S.rung=true;save();toast("Ding, dong, bell.")}
   EGGS.filter(e=>e.mech==="doorbell"&&!eggFound(e.id)&&bellTaps.length>=(e.need||3)).forEach(e=>{bellTaps=[];eggFind(e)})};
-/* the ring and the photograph */
-ACT.takeRing=()=>{V.ring=!V.ring;toast(V.ring?"You are holding Sheila’s ring. Someone should have it back.":"You put the ring down.");rerender()};
-ACT.giveRing=()=>{if(!V.ring)return;V.ring=false;EGGS.filter(e=>e.mech==="ring"&&!eggFound(e.id)).forEach(e=>eggFind(e));rerender()};
-ACT.takePhoto=()=>{V.photo=!V.photo;rerender()};
-ACT.showPhoto=b=>{const id=b.dataset.p;nbSet("photo."+id,true);save();const need=SUSPECTS.filter(x=>PERSON(x));
-  if(need.every(x=>photoDone()[x])){V.photo=false;EGGS.filter(e=>e.mech==="photo"&&!eggFound(e.id)).forEach(e=>eggFind(e))}else toast(whoName(id)+" has seen the photograph. "+need.filter(x=>!photoDone()[x]).length+" to go.");rerender()};
-/* Edna in the corner */
+/* Topper in the corner */
 let CORNER={shown:0,at:0};
 function eggCorner(){const e=eggsLeft().find(x=>x.mech==="corner");if(!e||RENDERS<4||RENDERS-CORNER.at<(CORNER.shown>=3?12:5))return;
-  CORNER.shown++;CORNER.at=RENDERS;const b=$("#edna-peek");b.innerHTML=art("edna");b.dataset.corner=String(CORNER.shown%2);b.hidden=false;b.classList.add("in");
+  CORNER.shown++;CORNER.at=RENDERS;const b=$("#edna-peek");b.innerHTML=art("peek");b.dataset.corner=String(CORNER.shown%2);b.hidden=false;b.classList.add("in");
   setTimeout(()=>{b.classList.remove("in");setTimeout(()=>{b.hidden=true},600)},7000)}
 ACT.ednaPeek=()=>{const b=$("#edna-peek");b.hidden=true;EGGS.filter(e=>e.mech==="corner"&&!eggFound(e.id)).forEach(e=>eggFind(e))};
-/* the telephone: rings once every other secret has been found */
-function eggPhone(){const t=EGGS.find(e=>e.mech==="telephone");if(!t||eggFound(t.id))return;
-  if(EGGS.filter(e=>e.id!==t.id).every(e=>eggFound(e.id))){const b=$("#phone-ring");if(b.hidden){b.hidden=false;playPhone();toast("The telephone is ringing.")}}}
-ACT.phoneAnswer=()=>{$("#phone-ring").hidden=true;const t=EGGS.find(e=>e.mech==="telephone");if(t)eggFind(t)};
 /* sound: off by default (Settings → Sound); synthesised, no files */
 let AC=null;
 function tone(f,t0,dur,vol,type){try{if(!S.sound)return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
@@ -179,14 +141,13 @@ function tone(f,t0,dur,vol,type){try{if(!S.sound)return;AC=AC||new(window.AudioC
 const playBell=()=>{tone(659,0,.7,.16);tone(523,.38,1.1,.16)};
 const playChime=()=>{tone(784,0,.25,.08);tone(1047,.14,.45,.08)};
 const playStrike=()=>{for(let i=0;i<3;i++)tone(196,i*1.1,1.4,.14,"triangle")};
-function playPhone(){for(let i=0;i<4;i++){tone(440,i*.9,.18,.1,"square");tone(480,i*.9,.18,.1,"square");tone(440,i*.9+.22,.18,.1,"square");tone(480,i*.9+.22,.18,.1,"square")}}
-/* ---------- Edna’s list ---------- */
+/* ---------- Topper’s list ---------- */
 const eggHint=e=>e.hint||EGG_HINTS[e.mech]||"";
 VIEWS.edna=()=>{
   const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length,tot=EGGS.length;
   const found=EGGS.filter(e=>eggFound(e.id)),left=EGGS.filter(e=>!eggFound(e.id));
-  return `${head("Below stairs","Edna’s list",`Edna brings in the port, clears the glasses and notices everything. She has left a list of small things about the play, each one real. Solve the riddle, and what it points to is yours to keep.`)}
+  return `${head("At Fred’s party","Topper’s list",`Topper plays blind man’s buff at Fred’s party and somehow always catches the plump sister. He has left a list of small things hidden in this guide, each one about the novella. Solve the riddle, and what it points to is yours to keep.`)}
   <div class="meter" role="img" aria-label="${n} of ${tot} found"><span class="meter-bar"><i style="width:${tot?Math.round(n/tot*100):0}%"></i></span><span class="mono">${n} of ${tot} found</span></div>
-  ${!tot?empty("Edna has not written her list yet"):""}
+  ${!tot?empty("Topper has not written his list yet"):""}
   ${panel("found","Found",found.length?`<ul class="secrets">${found.map(e=>`<li class="secret found"><p class="riddle">${rich(e.riddle||"")}</p><p class="reveal">${rich(e.reveal||"")}</p>${e.qid&&QUOTE(e.qid)?`<div class="row">${qchip(e.qid)}</div>`:""}</li>`).join("")}</ul>`:(tot?`<p class="note">Nothing yet. Read the riddles below.</p>`:""))}
-  ${panel("left","Still to find",left.length?`<ul class="secrets">${left.map(e=>`<li class="secret"><p class="riddle">${rich(e.riddle||"")}</p><details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details></li>`).join("")}</ul>`:(tot?`<p class="note">That is the whole list. Edna would like a word, but she is far too polite.</p>`:""))}`};
+  ${panel("left","Still to find",left.length?`<ul class="secrets">${left.map(e=>`<li class="secret"><p class="riddle">${rich(e.riddle||"")}</p><details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details></li>`).join("")}</ul>`:(tot?`<p class="note">That is the whole list. “God bless Us, Every One!”</p>`:""))}`};

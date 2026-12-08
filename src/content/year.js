@@ -3,7 +3,7 @@
    In Advent (1 to 24 December) there is a door a day instead: the bank in story order, so the book is told by Christmas Eve. */
 const YEAR_DAYS={
  halloween:{name:"Halloween",when:"in late October",charm:"ghost",title:"A ghost story of Christmas",qid:"q15",
-  note:"Dickens called his book “A Ghost Story of Christmas”. Marley comes with a chain, a bound jaw and a cold breath, and the preface hopes the book will haunt readers’ houses pleasantly. One reading: the fear is the point, because it is what makes Scrooge listen."},
+  note:"Dickens called his book a ghost story of Christmas. Marley comes with a chain, a bound jaw and a cold breath, and the preface hopes the book will haunt readers’ houses pleasantly. One reading: the fear is the point, because it is what makes Scrooge listen."},
  christmas:{name:"Christmas",when:"from Christmas Day to Twelfth Night",charm:"cracker",title:"God bless us every one",qid:"q42",
   note:"Tiny Tim’s blessing, at the Cratchits’ table, comes from the poorest, weakest person in the room. The narrator repeats it as the book’s last words, so the blessing reaches the readers too."},
  newyear:{name:"New Year",when:"on New Year’s Eve and New Year’s Day",charm:"clock",title:"Time to make amends",qid:"q69",

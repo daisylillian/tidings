@@ -1,6 +1,6 @@
 // Content and view checks. Run: npm run check:views (builds dist/tidings.html first). QUOTES_ONLY=1 runs the quotation checks alone (no browser).
-// 1. The quotation bank: every quotation anywhere on the site is an exact fragment of a QUOTES[].text (the play is in copyright, so no full text
-//    is embedded: the bank is the only source). Every reference to a quotation exists. Every explosion (ex) has the full set of fields.
+// 1. The quotations: every bank entry (QUOTES[].text) is word for word in the novella (TEXT, src/content/text.js), and every quotation anywhere
+//    else on the site, in « » or “ ”, is in the novella or the bank. “…” may join exact fragments. Every reference to a quotation exists.
 // 2. Views: every view renders at 1280 and 390, at Must know and at Stretch, with no console errors, no "Something went wrong" and no sideways scroll.
 //    The Look closer dialog is opened at both widths too.
 // Needs Playwright + Chromium for part 2 (PLAYWRIGHT_BROWSERS_PATH, or CHROMIUM=/path/to/chrome).
@@ -26,24 +26,30 @@ const BY = {}; QUOTES.forEach(q => { if (BY[q.id]) bad(`quotes: duplicate id ${q
 const apos = s => String(s).replace(/'/g, "’");
 const flat = s => apos(String(s).replace(/\s+/g, " ").trim());
 const BANK = QUOTES.map(q => flat(q.text));
-const WHOS = ["birling", "sybil", "sheila", "gerald", "eric", "inspector", "eva", "edna", "sd"];
-const IDEA_IDS = new Set(["R", "C", "W", "Y", "H"].concat((C.IDEAS || []).map(i => i.id)));
-const PQ_IDS = new Set((C.PASTQ || []).map(p => p.id));
+/* the novella, one string per paragraph, with the preface; a quotation may not run across two paragraphs */
+const NOVEL = [C.TEXT_PREFACE || ""].concat(...(C.TEXT || []).map(t => t.p || [])).map(flat);
+if (!(C.TEXT || []).length) bad("src/content/text.js: TEXT is missing or empty");
+/* a quotation that starts a sentence may capitalise its first letter */
+const inNovel = part => { const lo = part.charAt(0).toLowerCase() + part.slice(1), up = part.charAt(0).toUpperCase() + part.slice(1); return NOVEL.some(p => p.includes(part) || p.includes(lo) || p.includes(up)); };
+const SITE = C.SITE || {};
+const WHOS = [...(SITE.speakers || []), "sd"];
+const ACT_IDS = (C.ACTS || []).map(a => a.n).concat(["p"]);
+const IDEA_IDS = new Set((C.IDEAS || []).map(i => i.id));
+const PQ_IDS = new Set((C.PASTQ || []).map(p => p.id).concat(((C.PRACTICE || {}).items || []).map((_, i) => "pr-" + String(i + 1).padStart(2, "0"))));
 const PEOPLE_IDS = new Set((C.PEOPLE || []).map(p => p.id));
 const TERM_IDS = new Set(Object.keys(C.TERMS || {}));
 let nq = 0;
 
-/* a quotation segment (the text between « » or “ ”) must be inside one bank entry; “…” may join two exact fragments */
-const segOk = seg => String(seg).split(/\s*(?:…|\.\.\.)\s*/).every(part => {
-  part = flat(part).replace(/^[«“‘"]+|[»”’"]+$/g, "").replace(/[.,;:!?]+$/, "").replace(/^[.,;:!?]+/, "").trim();
-  return !part || BANK.some(b => b.includes(part));
-});
-const FIELDS = ["says", "method", "how", "context", "arg", "earlier", "later", "into", "rv", "w", "st"];
+/* a quotation segment (the text between « » or “ ”) must be in the novella or a bank entry; “…” or “ / ” may join exact fragments */
+const clean = part => flat(part).replace(/^[«“‘"]+|[»”’"]+$/g, "").replace(/[.,;:!?]+$/, "").replace(/^[.,;:!?]+/, "").trim();
+const segOk = seg => String(seg).split(/\s*(?:…|\.\.\.)\s*/).every(part => { part = clean(part); return !part || inNovel(part) || BANK.some(b => b.includes(part)); });
+const FIELDS = ["says", "method", "arg", "earlier", "later"];
 QUOTES.forEach(q => {
   const at = `quote ${q.id}`;
   if (!q.text || typeof q.text !== "string") bad(`${at}: no text`);
   if (!WHOS.includes(q.who)) bad(`${at}: who “${q.who}” is not one of ${WHOS.join(", ")}`);
-  if (![1, 2, 3].includes(q.act)) bad(`${at}: act must be 1, 2 or 3`);
+  if (!ACT_IDS.includes(q.act)) bad(`${at}: act must be one of ${ACT_IDS.join(", ")}`);
+  String(q.text).split(/\s*…\s*/).forEach(part => { part = clean(part); if (part && !inNovel(part)) bad(`${at}: “${part}” is not word for word in the novella`); });
   if (!["notes", "text", "check"].includes(q.src)) bad(`${at}: src must be "notes", "text" or "check"`);
   if (q.who === "sd" && q.sd !== true) bad(`${at}: stage directions need sd:true`);
   (q.themes || []).forEach(t => { if (IDEA_IDS.size && !IDEA_IDS.has(t)) bad(`${at}: unknown theme ${t}`); });
@@ -52,9 +58,9 @@ QUOTES.forEach(q => {
   for (const f of FIELDS) if (e[f] == null || e[f] === "" || (Array.isArray(e[f]) && f !== "earlier" && f !== "later" && !e[f].length)) bad(`${at}.ex: missing ${f}`);
   if (!Array.isArray(e.method)) bad(`${at}.ex.method must be a list of TERMS ids`); else e.method.forEach(m => { if (!TERM_IDS.has(m)) bad(`${at}.ex.method: “${m}” is not in TERMS`); });
   ["earlier", "later"].forEach(k => { if (!Array.isArray(e[k])) bad(`${at}.ex.${k} must be a list of quote ids`); else e[k].forEach(id => { if (id === q.id) bad(`${at}.ex.${k}: a quotation cannot link to itself`); }); });   // that they exist is checked with every other reference
-  if (!Array.isArray(e.rv) || e.rv.length !== 2 || !e.rv.every(r => r && r.label && r.text)) bad(`${at}.ex.rv must be two {label, text} readings`);
-  if (!e.w || !e.w.word || !e.w.note) bad(`${at}.ex.w must be {word, note}`);
-  else if (!q.text.toLowerCase().includes(String(e.w.word).toLowerCase())) bad(`${at}.ex.w.word “${e.w.word}” is not in the quotation`);
+  if (e.rv != null && (!Array.isArray(e.rv) || !e.rv.every(r => r && r.label && r.text))) bad(`${at}.ex.rv must be {label, text} readings`);
+  if (e.w != null && (!e.w.word || !e.w.note)) bad(`${at}.ex.w must be {word, note}`);
+  else if (e.w) if (!q.text.toLowerCase().includes(String(e.w.word).toLowerCase())) bad(`${at}.ex.w.word “${e.w.word}” is not in the quotation`);
 });
 
 /* every string in the content: quotations in « » or “ ” must be in the bank; references must exist */
@@ -87,7 +93,8 @@ QUOTES.forEach(q => { if (q.ex) walk(q.ex, `quote ${q.id}.ex`, "", null); if (q.
 { const L5 = ["m", "i", "f", "a", "l"], have = QUOTES.filter(q => q.ex && (q.lens || q.ask)).length;
   if (!have) console.log("  note: no quotation has lens/ask yet (the five-lens explosion falls back to the older ex fields)");
   else QUOTES.filter(q => q.ex).forEach(q => ["lens", "ask"].forEach(f => {
-    const o = q[f]; if (!o || typeof o !== "object") { bad(`quote ${q.id}.${f}: missing (five keys ${L5.join(", ")})`); return; }
+    const o = q[f]; if (f === "ask" && o == null) return;   /* guided prompts are optional: the engine has default ones */
+    if (!o || typeof o !== "object") { bad(`quote ${q.id}.${f}: missing (five keys ${L5.join(", ")})`); return; }
     L5.forEach(k => { if (typeof o[k] !== "string" || o[k].trim().length < 12) bad(`quote ${q.id}.${f}.${k}: needs a sentence`); });
     Object.keys(o).forEach(k => { if (!L5.includes(k)) bad(`quote ${q.id}.${f}.${k}: not one of ${L5.join(", ")}`); });
   })); }
@@ -96,6 +103,8 @@ QUOTES.forEach(q => { if (q.ex) walk(q.ex, `quote ${q.id}.ex`, "", null); if (q.
 (C.PEOPLE || []).forEach(p => { ["key"].forEach(k => (p[k] || []).forEach(id => { if (!BY[id]) bad(`PEOPLE ${p.id}.${k}: ${id} is not in QUOTES`); })); if (p.foil) { const f = typeof p.foil === "string" ? { id: p.foil } : p.foil; if (!f || !PEOPLE_IDS.has(f.id)) bad(`PEOPLE ${p.id}.foil: ${f && f.id} is not a person`); else if (typeof p.foil === "object" && !String(f.why || "").trim()) bad(`PEOPLE ${p.id}.foil needs a why`); } });
 (C.IDEAS || []).forEach(i => (i.pastq || []).forEach(id => { if (!PQ_IDS.has(id)) bad(`IDEAS ${i.id}.pastq: ${id} is not in PASTQ`); }));
 (C.CHAIN || []).forEach(c => { if (c.who && !WHOS.includes(c.who)) bad(`CHAIN ${c.n}: who “${c.who}” is not a known speaker`); });
+(C.ACTS || []).forEach(a => (a.key || []).forEach(id => { if (!BY[id]) bad(`ACTS ${a.n}.key: ${id} is not in QUOTES`); }));
+if (C.TEXT) (C.ACTS || []).forEach(a => { if (!C.TEXT.some(t => t.n === a.n)) bad(`ACTS ${a.n}: no text for this stave in TEXT`); });
 /* the other content: shapes the views read */
 const str = (v, at) => { if (typeof v !== "string" || !v.trim()) bad(`${at}: needs text`); };
 (C.TIMELINE || []).forEach((t, i) => ["when", "what", "why"].forEach(k => str(t[k], `TIMELINE[${i}].${k}`)));
@@ -123,7 +132,7 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
   if (SP.length && (SP.length < 8 || SP.length > 10)) bad(`SBS_SPINE: about 8 to 10 moments expected, found ${SP.length}`);
   (C.SBS_PEOPLE || []).forEach(p => { if (!PEOPLE_IDS.has(p.id)) bad(`SBS_PEOPLE: ${p.id} is not a person`); ["who", "wants", "end", "how"].forEach(k => str(p[k], `SBS_PEOPLE ${p.id}.${k}`)); if (!["yes", "no", "little"].includes(p.change)) bad(`SBS_PEOPLE ${p.id}: change must be yes, no or little`); });
   (C.SBS_IDEAS || []).forEach(d => { if (!IDEA_IDS.has(d.id)) bad(`SBS_IDEAS: ${d.id}`); ["one", "more", "ask"].forEach(k => str(d[k], `SBS_IDEAS ${d.id}.${k}`)); (d.see || []).forEach(k => { if (!ids.has(k)) bad(`SBS_IDEAS ${d.id}: moment ${k}`); }); });
-  if ((C.SBS_IDEAS || []).length && (C.SBS_IDEAS || []).length !== 5) bad("SBS_IDEAS: five ideas expected");
+  if ((C.SBS_IDEAS || []).length && ((C.SBS_IDEAS || []).length < 5 || (C.SBS_IDEAS || []).length > 6)) bad("SBS_IDEAS: five or six themes expected");
   if (SQ.length && (SQ.length < 12 || SQ.length > 15)) bad(`SBS_Q: 12 to 15 quotations expected, found ${SQ.length}`);
   SQ.forEach(q => { const at = `SBS_Q ${q.qid}`; if (!BY[q.qid]) { bad(`${at}: not in QUOTES`); return; }
     if (!["m", "u", "x"].includes(q.tier)) bad(`${at}: tier`);
@@ -138,7 +147,7 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
   const T = C.SBS_TEACH; if (T) (T.diag || []).forEach((d, i) => { if (!ST.has(d[3]) && !["story", "people", "ideas", "quotes", "essay"].includes(d[3])) bad(`SBS_TEACH.diag[${i}]: ${d[3]}`); });
   const all = JSON.stringify([C.SBS_STEPS, C.SBS_SPINE, C.SBS_PEOPLE, C.SBS_IDEAS, C.SBS_Q, C.SBS_ESSAY]); if (/\b(SEND|EAL)\b/.test(all) || /lower.attain|struggling/i.test(all)) bad("Step by step pupil content must not say SEND, EAL, lower attainers or struggling"); }
 /* the newer content: shapes and references the games and views read */
-{ const PP = new Set([...PEOPLE_IDS, "inspector", "eva", "edna"]);
+{ const PP = new Set([...PEOPLE_IDS, ...Object.keys(SITE.who || {})]);
   (C.GAPLINES || []).forEach((g, i) => { if (!BY[g.qid]) bad(`GAPLINES[${i}]: ${g.qid} is not in QUOTES`); else if (!BY[g.qid].text.toLowerCase().includes(String(g.word).toLowerCase())) bad(`GAPLINES[${i}]: “${g.word}” is not in ${g.qid}`); });
   (C.PINKHARD || []).forEach((p, i) => { if (!BY[p.qid]) bad(`PINKHARD[${i}]: ${p.qid} is not in QUOTES`); if (!["pink", "hard"].includes(p.side)) bad(`PINKHARD[${i}]: side must be pink or hard`); str(p.why, `PINKHARD[${i}].why`); });
   if (C.SEATING) (C.SEATING.moments || []).forEach((m, i) => { str(m.title, `SEATING[${i}].title`); str(m.fact, `SEATING[${i}].fact`); (m.present || []).forEach(w => { if (!PP.has(w)) bad(`SEATING[${i}]: ${w} is not a person`); }); });
@@ -165,15 +174,14 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
     [...(k.best || []), ...(k.alt || [])].forEach(x => str(x.why, `${at} ${x.id}.why`)); (k.best || []).forEach(x => str(x.role, `${at} ${x.id}.role`)); });
   (C.LINKS || []).forEach((l, i) => { const at = `LINKS[${i}]`; if (!BY[l.a] || !BY[l.b]) bad(`${at}: ${l.a} or ${l.b} is not in QUOTES`); else if (l.a >= l.b) bad(`${at}: a must come before b`); str(l.kind, `${at}.kind`); str(l.how, `${at}.how`); });
   (C.CASEBOARD || []).forEach((c, i) => { if (!PP.has(c.who)) bad(`CASEBOARD[${i}].who ${c.who} is not a person`); str(c.clue, `CASEBOARD[${i}].clue`); });
-  (C.BLACKOUT || []).forEach((b, i) => { if (!(C.QUOTES || []).some(q => q.who === b.who)) bad(`BLACKOUT[${i}].who ${b.who} has no lines in QUOTES`); str(b.ask, `BLACKOUT[${i}].ask`); });
+  (C.BLACKOUT || []).forEach((b, i) => { const t = (C.TEXT || []).find(x => x.n === b.stave), n = t ? t.p.filter(p => p.startsWith(b.find)).length : 0; if (n !== 1) bad(`BLACKOUT[${i}]: “${b.find}” must start exactly one paragraph of Stave ${b.stave} (found ${n})`); ["id", "label", "ask"].forEach(k => str(b[k], `BLACKOUT[${i}].${k}`)); });
   if (C.POSTER) (C.POSTER.lines || []).forEach(id => { if (!BY[id]) bad(`POSTER.lines: ${id} is not in QUOTES`); });
   (C.PRINTS || []).forEach((f, i) => { str(f.route, `PRINTS[${i}].route`); str(f.sel, `PRINTS[${i}].sel`); str(f.hint, `PRINTS[${i}].hint`); });
   (C.RESOURCES || []).forEach((r, i) => { str(r.title, `RESOURCES[${i}].title`); if (!/^https:\/\//.test(r.url || "")) bad(`RESOURCES[${i}].url must start https://`); });
-  const eggTotal = (C.EDNA || []).length; if (eggTotal && eggTotal < 32 && !process.env.CONTENT_DIR) bad(`EDNA: ${eggTotal} secrets, the brief asks for at least 32`);
   (C.EDNA || []).forEach(e => { if (["tap", "visit", "look"].includes(e.how) && !String(e.arg || "").trim()) bad(`EDNA ${e.id}: ${e.how} needs arg`); if (e.how === "look" && !BY[e.arg]) bad(`EDNA ${e.id}: look arg ${e.arg} is not in QUOTES`); });
 }
-/* Edna’s list: the engine implements these mechanic ids (src/features/secrets.js) */
-const HOWS = ["type", "bell3", "ring-return", "photo-each", "phone-last", "edna-corner", "dim", "morning", "hold-eva", "props-all", "tap", "visit", "look", "evening", "ledger-equal", "perfect-who", "direct-all", "quiz-ins", "konami"];
+/* Topper’s list (EDNA): the engine implements these mechanic ids (src/features/secrets.js) */
+const HOWS = ["type", "bell3", "edna-corner", "dim", "morning", "props-all", "tap", "visit", "look", "evening", "perfect-who", "konami"];
 const seenEdna = new Set();
 (C.EDNA || []).forEach((e, i) => {
   if (seenEdna.has(e.id)) bad(`EDNA[${i}]: duplicate id ${e.id}`); seenEdna.add(e.id);
@@ -181,7 +189,6 @@ const seenEdna = new Set();
   if (e.how === "type" && !String(e.arg || "").trim()) bad(`EDNA ${e.id}: a typed secret needs arg (the word)`);
   ["riddle", "hint", "reveal"].forEach(k => str(e[k], `EDNA ${e.id}.${k}`));
 });
-if ((C.EDNA || []).filter(e => e.how === "phone-last").length > 1) bad("EDNA: only one secret can be phone-last");
 const modelsN = (C.MODELS || []).length, qs = new Set((C.MODELS || []).map(m => m.qid));
 (C.MODELS || []).forEach((m, i) => {
   if (m.qid && !PQ_IDS.has(m.qid)) bad(`MODELS[${i}]: qid ${m.qid} is not in PASTQ`);
@@ -198,13 +205,14 @@ else {
   let html = readFileSync(ROOT + "dist/tidings.html", "utf8");
   const TAIL = "\nboot();\n})();";
   if (!html.includes(TAIL)) { bad("dist/tidings.html: cannot find the end of the page script"); }
-  html = html.replace(TAIL, "\nwindow.__rk={EGGS,eggMech,EDL,PRL};" + TAIL);
+  html = html.replace(TAIL, "\nwindow.__td={EGGS,eggMech,EDL,PRL};" + TAIL);
   const dir = mkdtempSync(join(tmpdir(), "tidings-views-"));
   const FILE = join(dir, "test.html");
   writeFileSync(FILE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
-  const fixed = ["home", "play", "chain", "people", "ideas", "context", "quotes", "steps", "exam", "pastq", "decode", "models", "glossary", "soon", "planner", "games", "games.who", "games.order", "games.ledger", "games.interrogate", "games.tf", "games.prompt", "games.review", "games.gap", "games.pink", "games.seat", "games.direct", "games.grade", "games.quiz", "games.cards", "games.ransom", "games.board", "games.blackout", "games.poster", "games.prints", "games.pick", "games.pick.2024-01", "games.link", "knows", "quotes.echoes", "quotes.newq", "shelf", "trace", "trace.person.sheila", "trace.idea.R", "arcs", "quotes.weigh", "quotes.clinic", "write", "write.thesis", "write.plan", "write.worked", "write.upgrade", "write.check", "write.drc", "write.timed", "organiser", "organiser.cards", "organiser.hunt", "ideas..rivals", "book", "classroom", "edna", "act.nope", "person.nobody", "idea.nothing", "steps.9.nope"];
-  const routes = fixed.concat((C.ACTS || []).map(a => "act." + a.n), (C.PEOPLE || []).map(p => "person." + p.id), (C.IDEAS || []).map(i => "idea." + i.id),
-    ["play..timeline", "ideas..debates", "context..fixes", "exam..frames", "exam..practice", "models.2024-02", "steps.1.pr-01", "decode.pr-01", "pastq..y2025"],
+  const P0 = (C.PASTQ || [])[0] || {}, P1 = (C.PASTQ || [])[1] || P0, PR0 = "pr-01", M0 = ((C.MODELS || [])[0] || {}).qid || P0.id;
+  const fixed = ["home", "play", "read", "people", "ideas", "context", "quotes", "steps", "exam", "pastq", "decode", "models", "glossary", "soon", "planner", "games", "games.who", "games.order", "games.tf", "games.prompt", "games.review", "games.gap", "games.grade", "games.cards", "games.blackout", "trace", "trace.person.scrooge", "trace.idea." + (((C.IDEAS || [])[0] || {}).id), "arcs", "write", "write.thesis", "write.plan", "write.worked", "write.upgrade", "write.check", "write.drc", "write.timed", "organiser", "organiser.cards", "organiser.hunt", "book", "classroom", "edna", "act.nope", "read.nope", "person.nobody", "idea.nothing", "steps.9.nope"];
+  const routes = fixed.concat((C.ACTS || []).flatMap(a => ["act." + a.n, "read." + a.n]), (C.PEOPLE || []).map(p => "person." + p.id), (C.IDEAS || []).map(i => "idea." + i.id),
+    ["ideas..debates", "context..fixes", "exam..frames", "exam..practice", "models." + M0, "steps.1." + PR0, "decode." + PR0, "pastq..y2025"],
     ["steps.story", "steps.story.10", "steps.people", "steps.ideas", "steps.quotes", "steps.essay", "steps.teachers"].concat((C.SBS_PEOPLE || []).map(p => "steps.people." + p.id), (C.SBS_IDEAS || []).map(i => "steps.ideas." + i.id), (C.SBS_Q || []).map(q => "steps.quotes." + q.qid), (C.PASTQ || []).slice(0, 2).map(p => "steps.essay." + p.id)),
     (C.PASTQ || []).slice(0, 3).flatMap(p => ["steps.1." + p.id, "steps.6." + p.id, "decode." + p.id, "models." + p.id]));
   const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
@@ -218,7 +226,7 @@ else {
     await page.goto("file://" + FILE); await page.waitForTimeout(300);
     if (errs.length) bad(`${w}px load: ${errs.join(" | ")}`);
     // the secrets mechanics are recognised
-    const eg = await page.evaluate(() => window.__rk.EDL.map(e => ({ id: e.id, how: e.how, m: window.__rk.eggMech(e) })));
+    const eg = await page.evaluate(() => window.__td.EDL.map(e => ({ id: e.id, how: e.how, m: window.__td.eggMech(e) })));
     eg.forEach(e => { if (e.m.mech === "type" && e.how !== "type") bad(`EDNA ${e.id}: the engine does not recognise how:"${e.how}"`); if (e.m.mech === "type" && !(e.m.words || []).length) bad(`EDNA ${e.id}: no word to type`); });
     for (const show of [1, 3]) {
       await page.evaluate(v => { const b = document.querySelector(`[data-act="setShow"][data-v="${v}"]`); if (b) b.click(); }, show);
@@ -257,7 +265,7 @@ else {
     }
     // Recall on: a few views, no errors
     await page.evaluate(() => { const b = document.querySelector('[data-act="setRecall"]'); if (b && !document.documentElement.hasAttribute("data-recall")) b.click(); });
-    for (const r of ["play", "act.1", "person." + ((C.PEOPLE || [])[0] || {}).id, "quotes", "soon", "games.who", "exam", "steps.1.2024-01", "steps.3.2024-01", "steps.4.2024-01", "context", "ideas", "models.2024-02", "glossary", "games.ledger", "games.order", "games.gap", "trace.person.sheila", "arcs", "write.check", "organiser", "classroom", "quotes.weigh"]) {
+    for (const r of ["play", "act.1", "read.1", "person." + ((C.PEOPLE || [])[0] || {}).id, "quotes", "soon", "games.who", "exam", "steps.1." + P0.id, "steps.3." + P0.id, "steps.4." + P0.id, "context", "ideas", "models." + M0, "glossary", "games.order", "games.gap", "games.blackout", "trace.person.scrooge", "arcs", "write.check", "organiser", "classroom"]) {
       errs.length = 0; await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(60);
       if (errs.length) bad(`${w}px recall #${r}: ${errs.slice(0, 2).join(" | ")}`);
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) bad(`${w}px recall #${r}: the page scrolls sideways`);

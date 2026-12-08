@@ -10,8 +10,8 @@
 const LENSES=[
  ["m","Meaning","?","What does it mean?","What does it mean, literally and figuratively? Is there a device? Does the wording allow more than one reading?"],
  ["i","Imagery","👁","What does it make us picture?","What does it make us picture or imagine? Is the image literal, metaphorical or an idea made visible?"],
- ["f","Feeling","♥","What feelings are created?","How does the character feel? What is the tone and the mood? How does the play position the audience?"],
- ["a","Writer’s aims","🎯","Why present it like this?","What is Priestley doing here? What is he criticising, exposing or asking the audience to notice?"],
+ ["f","Feeling","♥","What feelings are created?","How does the character feel? What is the tone and the mood? How does the narrator position the reader?"],
+ ["a","Writer’s aims","🎯","Why present it like this?","What is Dickens doing here? What is he criticising, exposing or asking his readers to notice?"],
  ["l","Link","🔗","How does it connect beyond this line?","Where does this idea appear again? Does it link to a theme, to the structure, or to context that changes how we read it?"]];
 const EX_LVLS=[[1,"Guided"],[2,"Icons and labels"],[3,"Icons only"],[4,"On your own"]];
 const exLvl=()=>{const n=+S.exl;return n>=1&&n<=4?n:1};
@@ -59,7 +59,7 @@ function exHTML(id){
   <div class="xp" data-lvl="${lvl}" data-zoom="${z}">
    <div class="xp-q" data-who="${esc(q.who)}"><blockquote class="ex-q"><p>${exQuoteHTML(q,e)}</p></blockquote><p class="xp-zoomline note">${zoomLine}</p>${z==="whole"?chain:""}<div class="ex-meta">${themeChips(q.themes)}</div></div>
    ${LENSES.map(L=>lensBox(q,L[0])).join("")}
-   <div class="xp-solo">${ta("ex."+id+".note","Explode it your own way: what does it mean, what does it show, how does it feel, what is Priestley doing, and where does it link?",7,"Your explosion of this quotation")}
+   <div class="xp-solo">${ta("ex."+id+".note","Explode it your own way: what does it mean, what does it show, how does it feel, what is Dickens doing, and where does it link?",7,"Your explosion of this quotation")}
     <button type="button" class="showm" data-act="showAllModels" aria-expanded="false">Show the five model notes</button><div class="lmodel xp-models" hidden>${LENSES.map(L=>lensModel(q,L[0])?`<p><b>${esc(L[1])}.</b> ${rich(lensModel(q,L[0]),{plain:true})}</p>`:"").join("")}</div></div>
   </div>
   <p class="note xp-note-all">You do not need all five every time. Use the lenses that help, and spend longest where the line is richest. Then let the notes turn into an argument.</p>

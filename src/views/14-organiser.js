@@ -1,46 +1,48 @@
 /* ================= VIEW: Knowledge organiser · Flashcards · Word hunt =================
    #organiser (two A4 sheets, built from the content, printable, and copyable as text) · organiser.cards (flashcards) · organiser.hunt (Word hunt)
-   Nothing here holds play text of its own: it reads SOON, PEOPLE, IDEAS, CHAIN, CONTEXT, EXAM, TERMS and QUOTES. */
+   Nothing here holds text of its own: it reads SOON, PEOPLE, IDEAS, ORDER, CONTEXT, EXAM, TERMS and QUOTES. */
+/* the story in the order it happened (ORDER in games.js) */
+const orderLife=()=>typeof ORDER!=="undefined"&&ORDER&&arr(ORDER.items).length?arr(ORDER.happened).map(id=>ORDER.items.find(x=>x.id===id)).filter(Boolean).filter(x=>frAllowed(x.act)):[];
 const orgCv=h=>V.orgCover?hold(h):h;
 const orgFive=()=>arr(SOONC&&SOONC.five).filter(id=>QUOTE(id)&&frAllowed(QUOTE(id).act));
 function organiserSheets(){
   const six=arr(SOONC&&SOONC.sixSentences),terms=termList().slice(0,10);
-  const cx=CTX.filter(c=>c.era==="1912").slice(0,3).concat(CTX.filter(c=>c.era==="1945").slice(0,3));
-  const s1=`<article class="org-sheet" data-sheet="1"><h3 class="lh">An Inspector Calls: the play</h3>
-   <section class="org-box"><h4 class="lh">The play in six sentences</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
-   <section class="org-box"><h4 class="lh">The five ideas</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
-   <section class="org-box"><h4 class="lh">The people</h4><ul class="list org-people">${PPL.map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).length?` <span class="note">${esc(arr(p.path).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
-   <section class="org-box"><h4 class="lh">Eva’s story, in the order it happened</h4><ol class="list">${chainSorted("happened").map(c=>`<li><b>${esc(c.when||"")}.</b> ${esc(whoName(c.who))}: ${rich(c.what||"",{plain:true})}</li>`).join("")}</ol></section></article>`;
-  const s2=`<article class="org-sheet" data-sheet="2"><h3 class="lh">An Inspector Calls: lines, context and the exam</h3>
-   <section class="org-box"><h4 class="lh">Five lines to know</h4><ul class="list org-lines">${orgFive().map(id=>{const q=QUOTE(id);return `<li>${qtext(q)} <span class="note">${orgCv(esc(whoName(q.who,q)+", "+actLabel(q.act)))}</span></li>`}).join("")||`<li class="note">Mark an act as read to see these.</li>`}</ul></section>
+  const cx=CTX.slice(0,6);
+  const s1=`<article class="org-sheet" data-sheet="1"><h3 class="lh">${esc(SITE.text)}: the story</h3>
+   <section class="org-box"><h4 class="lh">The novella in six sentences</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
+   <section class="org-box"><h4 class="lh">The themes</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
+   <section class="org-box"><h4 class="lh">The characters</h4><ul class="list org-people">${PPL.slice(0,12).map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).length?` <span class="note">${esc(arr(p.path).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
+   ${orderLife().length?`<section class="org-box"><h4 class="lh">Scrooge’s life, in the order it happened</h4><ol class="list">${orderLife().map(c=>`<li><b>${esc(c.when||"")}.</b> ${rich(c.label||"",{plain:true})}</li>`).join("")}</ol></section>`:""}</article>`;
+  const s2=`<article class="org-sheet" data-sheet="2"><h3 class="lh">${esc(SITE.text)}: lines, context and the exam</h3>
+   <section class="org-box"><h4 class="lh">Five lines to know</h4><ul class="list org-lines">${orgFive().map(id=>{const q=QUOTE(id);return `<li>${qtext(q)} <span class="note">${orgCv(esc(whoName(q.who,q)+", "+actLabel(q.act)))}</span></li>`}).join("")||`<li class="note">Mark a stave as read to see these.</li>`}</ul></section>
    <section class="org-box"><h4 class="lh">Context that changes a line</h4><ul class="list">${cx.map(c=>`<li><b>${esc(c.title)}.</b> ${rich(c.fact,{plain:true})}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">The exam</h4><ul class="list">${arr(EXM.paper&&EXM.paper.facts).slice(1,4).map(f=>`<li>${rich(f)}</li>`).join("")}${arr(EXM.aos).map(a=>`<li><b>${esc(a.ao)} (${a.marks}).</b> ${rich(a.means)}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">Ten terms</h4><ul class="list org-terms">${terms.map(t=>`<li><b>${esc(t.term)}.</b> ${orgCv(rich(t.def||"",{plain:true}))}</li>`).join("")}</ul></section></article>`;
   return s1+s2}
 function organiserText(){
   const six=arr(SOONC&&SOONC.sixSentences),L=[];
-  L.push("AN INSPECTOR CALLS: KNOWLEDGE ORGANISER","","The play in six sentences");six.forEach((t,i)=>L.push((i+1)+". "+t));
-  L.push("","The five ideas");IDL.forEach(i=>L.push("- "+i.name+": "+(i.line||"")));
-  L.push("","The people");PPL.forEach(p=>L.push("- "+p.name+": "+(p.tag||p.role||"")));
+  L.push(SITE.text+": knowledge organiser","","The novella in six sentences");six.forEach((t,i)=>L.push((i+1)+". "+t));
+  L.push("","The themes");IDL.forEach(i=>L.push("- "+i.name+": "+(i.line||"")));
+  L.push("","The characters");PPL.forEach(p=>L.push("- "+p.name+": "+(p.tag||p.role||"")));
   L.push("","Five lines to know");orgFive().forEach(id=>{const q=QUOTE(id);L.push("- “"+q.text+"” ("+whoName(q.who,q)+", "+actLabel(q.act)+")")});
   L.push("","The exam");arr(EXM.aos).forEach(a=>L.push("- "+a.ao+" ("+a.marks+"): "+a.means));
   return L.join("\n").replace(/[«»]/g,"")}
 const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["organiser.hunt","Word hunt"]];
 VIEWS.organiser=a=>{
   if(a==="cards")return cardsView();if(a==="hunt")return huntView();
-  return `${head("Revise from one page","Knowledge organiser","Two A4 pages: the play, the people, the ideas, five lines, the context and the exam. Print it, cover the answers, or copy it as text.")}
+  return `${head("Revise from one page","Knowledge organiser","Two A4 pages: the story, the characters, the themes, five lines, the context and the exam. Print it, cover the answers, or copy it as text.")}
   <div class="row no-print"><button type="button" class="btn pri" data-act="printPage" data-what="organiser">Print the organiser</button><button type="button" class="btn" data-act="orgCopy">Copy as text</button><button type="button" class="tog" data-act="orgCover" aria-pressed="${!!V.orgCover}" title="Cover the answers so you can test yourself, and print it as a cloze sheet">Cover the answers</button></div>
-  <div class="org" data-print="organiser">${spoilGate(organiserSheets(),"This organiser tells the whole story. Open it when you have read the play.")}</div>`};
+  <div class="org" data-print="organiser">${spoilGate(organiserSheets(),"This organiser tells the whole story. Open it when you have read the novella.")}</div>`};
 ACT.orgCover=()=>{V.orgCover=!V.orgCover;rerender()};
 ACT.orgCopy=()=>copyText(organiserText());
 
 /* ---------- Flashcards: a deck, a card, turn it over, sort into “got it” and “not yet” ---------- */
 const DECKS={
- people:{n:"The people",items:()=>PPL.map(p=>({id:"p."+p.id,f:`Who is ${p.name}, in a sentence?`,b:p.tag||p.role||""})) },
+ people:{n:"The characters",items:()=>PPL.map(p=>({id:"p."+p.id,f:`Who is ${p.name}, in a sentence?`,b:p.tag||p.role||""})) },
  lines:{n:"Who said it, and when",items:()=>QB.filter(q=>!q.sd&&qOK(q.id)).map(q=>({id:"l."+q.id,f:qtext(q),b:`${whoName(q.who,q)}, ${actLabel(q.act)}${q.moment?". "+q.moment:""}`,raw:1}))},
  terms:{n:"Terms",items:()=>termList().map(t=>({id:"t."+t.id,f:`What is ${t.term}?`,b:t.def||""}))},
- ideas:{n:"The five ideas",items:()=>IDL.map(i=>({id:"i."+i.id,f:`${i.name}: what is the play asking?`,b:i.line||i.summary||""}))},
- chain:{n:"Eva’s story",items:()=>chainSorted("happened").map(c=>({id:"c."+c.n,f:`${c.when||""}: who is involved?`,b:`${whoName(c.who)}. ${c.what||""}`}))}};
+ ideas:{n:"The themes",items:()=>IDL.map(i=>({id:"i."+i.id,f:`${i.name}: what is the novella asking?`,b:i.line||i.summary||""}))},
+ life:{n:"Scrooge’s life",items:()=>orderLife().map(c=>({id:"c."+c.id,f:`${c.when||""}: what happens?`,b:`${c.label}. ${c.clue||""} (${actLabel(c.act)})`}))}};
 function deckState(){const d=V.fc||(V.fc={deck:"people",i:0,flip:false,seen:{}});const D=DECKS[d.deck],items=D.items();if(!d.order||d.order.deck!==d.deck){d.order={deck:d.deck,ids:shuffle(items.map(x=>x.id))}}return {d,items}}
 function cardsView(){
   const {d,items}=deckState();const ids=d.order.ids.filter(id=>items.some(x=>x.id===id)&&d.seen[id]!=="got");const left=ids.length;

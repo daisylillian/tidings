@@ -1,5 +1,5 @@
 /* ================= THE NEWER GAMES =================
-   games.review (Review today) · games.gap (Fill the gap) · games.pink (Pink or hard?) · games.seat (Seating plan) · games.direct (Direct it)
+   games.review (Review today) · games.gap (Fill the gap)
    games.grade (Guess the grade) · games.quiz (Which character are you?) · games.cards (Postcards).
    Content: GAPS, PINKHARD, SEATING, DIRECT, WHOAMI (src/content/playgames.js). Scores and choices live under U.notes.play / U.notes.direct / U.notes.cards,
    so saved work covers them. Right and wrong answers feed the review queue (U.rc). Each game ends with “Now use it”: one sentence of the pupil’s own. */
@@ -17,17 +17,10 @@ function gapQ(qid,ans,act,nextHTML,store){
   return `<figure class="quote game-q gap-q"><blockquote class="q-text"><p>${q.sd?"<i>":"“"}${line}${q.sd?"</i>":"”"}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>
   ${choices(gapOptions(g,store),ans,w,act)}
   ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===w?"Yes.":"Not quite."}</b> The missing word is <b>${esc(w)}</b>. ${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}. What does that one word do?</p><div class="row">${lensBtn(qid)}${keepBtn(qid)}</div></div>${nextHTML||""}`:""}`}
-function pinkQ(qid,ans,act,nextHTML){
-  const p=PNK.find(x=>x.qid===qid),q=QUOTE(qid);
-  return `<figure class="quote game-q pink-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>
-  <p class="note">Which lighting does this moment belong to? The stage direction asks for “pink and intimate” until the Inspector arrives, and “brighter and harder” after.</p>
-  ${choices([["pink","Pink and intimate"],["hard","Brighter and harder"]],ans,p.side,act)}
-  ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===p.side?"Yes.":"Not quite."}</b> ${rich(p.why)} <span class="note">A director may realise the lighting differently.</span></p><div class="row">${lensBtn(qid)}</div></div>${nextHTML||""}`:""}`}
-
 /* ---------- Review today: what is due first, then a few new things, ten at most ---------- */
 const REVIEW_MAX=10,REVIEW_NEW=5;
 function newItemPool(){return Object.keys(ITEMS).filter(id=>!U.rc[id]&&ITEMS[id]&&itemOK(ITEMS[id]))}
-function itemOK(it){if(it.type==="who"||it.type==="gap"||it.type==="pink")return qOK(it.q);return true}
+function itemOK(it){if(it.type==="who"||it.type==="gap"||false)return qOK(it.q);return true}
 function revBuild(){
   const due=shuffle(dueItems().filter(itemOK)).slice(0,REVIEW_MAX).map(x=>x.id);
   const fresh=shuffle(newItemPool()).slice(0,Math.max(0,Math.min(REVIEW_NEW,REVIEW_MAX-due.length))).map(x=>x);
@@ -36,12 +29,10 @@ function itemRight(it){
   if(it.type==="who")return QUOTE(it.q).who;
   if(it.type==="tf")return String(tfOf(TF_L[it.i]).a);
   if(it.type==="gap")return gapWord(gapOf(it.q));
-  if(it.type==="pink")return PNK.find(x=>x.qid===it.q).side;
   return ""}
 function itemHTML(it,st,act,nextHTML){
   if(it.type==="who")return whoQ(it.q,st.ans,act,nextHTML);
   if(it.type==="gap")return gapQ(it.q,st.ans,act,nextHTML,st.opts);
-  if(it.type==="pink")return pinkQ(it.q,st.ans,act,nextHTML);
   const t=tfOf(TF_L[it.i]);return `<p class="tf-s">${rich(t.s)}</p>${choices([["true","True"],["false","False"]],st.ans,String(t.a),act)}${st.ans!=null?`<div class="gfb"><p><b>${st.ans===String(t.a)?"Yes.":"Not quite."}</b> ${rich(t.why)}</p></div>${nextHTML||""}`:""}`}
 VIEW_GAMES.review=()=>{
   const st=gstate("rev",()=>revBuild());
@@ -64,58 +55,6 @@ VIEW_GAMES.gap=()=>{
   return `${gameHead("Fill the gap",`Line ${st.i+1} of ${st.list.length}. Score ${st.score}. Pick the word that has been taken out.`)}<section class="panel flat">${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts)}</section>`};
 ACT.gapAns=b=>{const st=GS.gap;if(!st||st.ans!=null)return;const g=gapOf(st.list[st.i]),ok=b.dataset.k===gapWord(g);st.ans=b.dataset.k;if(ok)st.score++;mark("gap."+g.qid,ok);bump("gap");toastQ(ok?"right":"wrong");rerender()};
 ACT.gapNext=()=>{const st=GS.gap;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.gap")||{};nbSet("play.gap",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
-
-/* ---------- Pink or hard? ---------- */
-const pinkPool=()=>PNK.filter(x=>qOK(x.qid));
-VIEW_GAMES.pink=()=>{
-  const pool=pinkPool();if(pool.length<4)return `${gameHead("Pink or hard?","")}${empty("Not enough moments yet")}`;
-  const st=gstate("pink",()=>({list:shuffle(pool).slice(0,10).map(x=>x.qid),i:0,score:0,ans:null}));
-  if(st.i>=st.list.length){return `${gameHead("Pink or hard?","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>The light turns at the doorbell. Everything said before it belongs to the pink room, and the rest to the hard one.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="pink">Play again</button>${goBtn("games","All games")}</div></section>${nowUse("pink")}`}
-  const id=st.list[st.i];
-  return `${gameHead("Pink or hard?",`Moment ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}<section class="panel flat">${pinkQ(id,st.ans,"pinkAns",`<div class="row"><button type="button" class="btn pri" data-act="pinkNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
-ACT.pinkAns=b=>{const st=GS.pink;if(!st||st.ans!=null)return;const id=st.list[st.i],ok=b.dataset.k===PNK.find(x=>x.qid===id).side;st.ans=b.dataset.k;if(ok)st.score++;mark("pink."+id,ok);toastQ(ok?"right":"wrong");rerender()};
-ACT.pinkNext=()=>{const st=GS.pink;st.i++;st.ans=null;if(st.i>=st.list.length){bump("pink");const p=nb("play.pink")||{};nbSet("play.pink",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
-
-/* ---------- Seating plan: who is in the room? ---------- */
-const SEAT_WHO=["birling","sybil","sheila","gerald","eric","inspector"];
-VIEW_GAMES.seat=()=>{
-  if(!SET_L||!arr(SET_L.moments).length)return `${gameHead("Seating plan","")}${empty("No moments yet")}`;
-  const ms=SET_L.moments.filter(m=>frAllowed(m.act)),st=gstate("seat",()=>({i:0,pick:{},checked:false,score:0}));
-  if(!ms.length)return `${gameHead("Seating plan","")}${empty("Mark an act as read to open this game")}`;
-  if(st.i>=ms.length){return `${gameHead("Seating plan","")}<section class="panel flat gend"><p class="big">${st.score} of ${ms.length}</p><p>${rich(SET_L.note||"")}</p>
-   <label class="lab" for="${fid("notes.seat.note")}">Where would you seat them?</label>${ta("notes.seat.note","One sentence for a director.",3,"Where would you seat them")}
-   <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="seat">Play again</button>${goBtn("games","All games")}</div></section>${nowUse("seat")}`}
-  const m=ms[st.i],on=st.pick;
-  const right=m.present,ok=st.checked&&SEAT_WHO.every(w=>!!on[w]===right.includes(w));
-  return `${gameHead("Seating plan",`Moment ${st.i+1} of ${ms.length}. Score ${st.score}. ${SET_L.intro||""}`)}<section class="panel flat">
-  <h3 class="lh">${esc(m.title)} <span class="chip">${esc(actLabel(m.act))}</span></h3>
-  <div class="seat-plan" role="group" aria-label="Who is in the room">${SEAT_WHO.map(w=>{const sel=!!on[w],bad=st.checked&&sel!==right.includes(w);
-   return `<button type="button" class="seat seat-${w}${sel?" on":""}${st.checked?(bad?" wrong":" right"):""}" data-act="seatTog" data-w="${w}" aria-pressed="${sel}"${st.checked?" disabled":""}>${personArt(w)}<span>${esc(whoName(w))}</span><small>${sel?"In the room":"Not here"}</small></button>`}).join("")}<div class="seat-table" aria-hidden="true"></div></div>
-  ${st.checked?`<div class="gfb" role="status"><p><b>${ok?"Yes.":"Not quite."}</b> ${rich(m.fact)}</p></div><div class="row"><button type="button" class="btn pri" data-act="seatNext">${st.i+1>=ms.length?"See my score":"Next moment"}</button></div>`
-   :`<p class="note">Tap everyone who is on stage at this moment. Edna comes and goes, so she is not counted.</p><div class="row"><button type="button" class="btn pri" data-act="seatCheck">Check</button></div>`}</section>`};
-ACT.seatTog=b=>{const st=GS.seat;st.pick[b.dataset.w]=!st.pick[b.dataset.w];rerender()};
-ACT.seatCheck=()=>{const st=GS.seat,m=SET_L.moments.filter(x=>frAllowed(x.act))[st.i];st.checked=true;const ok=SEAT_WHO.every(w=>!!st.pick[w]===m.present.includes(w));if(ok)st.score++;toastQ(ok?"right":"wrong");rerender()};
-ACT.seatNext=()=>{const st=GS.seat;st.i++;st.pick={};st.checked=false;if(st.i>=SET_L.moments.filter(x=>frAllowed(x.act)).length){bump("seat");save()}rerender()};
-
-/* ---------- Direct it ---------- */
-const dirPick=id=>nb("direct."+id);
-VIEW_GAMES.direct=()=>{
-  if(!DIR_L||!arr(DIR_L.choices).length)return `${gameHead("Direct it","")}${empty("No choices yet")}`;
-  const cs=DIR_L.choices,done=cs.filter(c=>dirPick(c.id)).length,all=done===cs.length;
-  const note=all?cs.map(c=>{const o=c.options.find(x=>x.k===dirPick(c.id));return o?o.effect:""}).filter(Boolean):[];
-  return `${gameHead("Direct it",DIR_L.intro||"")}
-  <p class="note" role="status">${done} of ${cs.length} choices made.</p>
-  ${cs.map(c=>{const pk=dirPick(c.id),o=c.options.find(x=>x.k===pk);
-   return `<section class="panel flat dir-choice" data-choice="${esc(c.id)}"><h3 class="lh">${esc(c.title)}</h3>${c.qid&&QUOTE(c.qid)?`<p>${qchip(c.qid)}</p>`:""}
-   <div class="choices" role="group" aria-label="${esc(c.title)}">${c.options.map(x=>`<button type="button" class="opt${pk===x.k?" right":""}" data-act="dirPick" data-c="${esc(c.id)}" data-k="${esc(x.k)}" aria-pressed="${pk===x.k}">${esc(x.label)}</button>`).join("")}</div>
-   ${o?`<div class="gfb"><p><b>One effect:</b> ${rich(o.effect)}</p></div>`:""}</section>`}).join("")}
-  ${all?`<section class="panel flat dir-note"><h3 class="lh">Your programme note</h3><p class="note">Your choices, in the order you made them, with what each may do. Write your own version underneath.</p><ol class="list">${note.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>
-   <label class="lab" for="${fid("notes.direct.note")}">In your own words</label>${ta("notes.direct.note","Two sentences for the programme: one choice you made, and what it does to the audience.",4,"Your programme note")}
-   <div class="row"><button type="button" class="btn" data-act="dirReset">Start again</button></div></section>${nowUse("direct")}`:""}`};
-ACT.dirPick=b=>{nbSet("direct."+b.dataset.c,b.dataset.k);save();const cs=DIR_L.choices;
-  if(cs.every(c=>dirPick(c.id))){if(!nb("n.direct")){bump("direct");toast(quip("done","That is revision banked."))}eggDo("direct-all")}
-  rerender()};
-ACT.dirReset=()=>{DIR_L.choices.forEach(c=>nbSet("direct."+c.id,""));save();rerender()};
 
 /* ---------- Guess the grade: paragraphs from the models, grades 4, 6, 8 and 9 ---------- */
 const gradePool=()=>MOD.filter(m=>!isEssay(m)&&m.text&&GRADES.includes(+m.grade));

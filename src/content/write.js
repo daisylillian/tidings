@@ -7,6 +7,7 @@ const THESIS={
   {k:"c",label:"How far …",t:"To a large extent, {focus} shows {purpose}, because Dickens uses {method} to make the reader see it."}],
  methods:["motif","symbol","contrast","foil","repetition","allegory","cyclical-structure","narrative-voice"],
  roles:{changes:"someone who learns, slowly and then completely",unchanged:"a fixed point that shows up Scrooge",between:"someone whose fate depends on another’s choices"},
+ personRoles:{scrooge:"a man who learns, slowly and then completely",marley:"a warning of what Scrooge will become",fred:"the warmth Scrooge has shut out",bob:"the cost of Scrooge’s meanness, borne cheerfully",mrsc:"a mother who will not pretend to forgive",tim:"the child whose life depends on Scrooge’s choices",fan:"the love Scrooge once had and lost",fezziwig:"the employer Scrooge could have been",belle:"the life Scrooge gave up for money",past:"memory, gentle and unsparing",present:"plenty that must be shared",future:"the silence at the end of a wasted life",children:"society’s neglected children, made visible"},
  ideaRoles:{R:"a debt everyone owes, whether they admit it or not",P:"something measured in coal, clothes and food",G:"a fear that hardens into a habit",K:"a choice that costs time and pride as well as money",I:"a shell that protects and imprisons",T:"a chain that can still be broken",C:"a practice to keep all the year",F:"the measure of how adults use their power"},
  purposes:{
   R:["that every person is responsible for the welfare of others","that business should serve people, not the other way round"],

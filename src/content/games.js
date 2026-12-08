@@ -36,7 +36,7 @@ const TRUEFALSE=[
 {s:"Scrooge gives the turkey to the Cratchits in person.",a:false,why:"He sends it in a cab anonymously, and laughs that Bob will not know who sent it."},
 {s:"The Ghost of Christmas Yet to Come never speaks.",a:true,why:"It answers only by pointing: “The Spirit answered not, but pointed onward with its hand.”"},
 {s:"Ignorance and Want belong to the Ghost of Christmas Present.",a:false,why:"The Spirit says they are Man’s children, clinging to it for refuge."},
-{s:"Tiny Tim dies at the end of the book.",a:false,why:"In the vision he has died, but the narrator says in Stave 5 that Tim “did NOT die”."},
+{s:"Tiny Tim dies at the end of the book.",a:false,why:"In the vision he has died, but the narrator says in Stave 5 that Tim “did not die”."},
 {s:"Belle’s husband saw Scrooge alone in his office on the night Marley was dying.",a:true,why:"“Quite alone in the world, I do believe.”"},
 {s:"Scrooge is seen in Stave 5 raising Bob’s salary on Christmas Day.",a:false,why:"It happens the morning after Christmas, when Bob arrives late."},
 {s:"The book is divided into five chapters called staves.",a:true,why:"A stave is a verse of a song or a line of music, to match the title’s carol."},
