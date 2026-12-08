@@ -22,4 +22,4 @@ npm run check          # build, then views, journeys and saved work
 | 1 | 8 Dec 2026 | test 1796736135-be4f | First build on the test link: the whole novella, the bank of 80 quotations, staves, characters, themes, context, exam room, Step by step, games, Through the year, penny-serial look |
 | 1 | 8 Dec 2026 | live 1796736216-c9cb | The same build made live with Daisy's yes |
 | 2 | 8 Dec 2026 | test 1796751099-dfa8 | Overhaul: hand-coloured engravings, book type, 1843 title page, ruled boxes; Look closer filled for every quotation; argue.js and more content |
-| 3 | 8 Dec 2026 | test (see PR #2) | Second overhaul: Trace like Hereafter's with moments and motifs; phrase headings and engraved initials; title plate redrawn in engraved line; Fog inks; serif controls |
+| 3 | 8 Dec 2026 | test 1796773999-eb7d | Second overhaul: Trace like Hereafter's with moments and motifs; phrase headings and engraved initials; title plate redrawn in engraved line; Fog inks; serif controls |
