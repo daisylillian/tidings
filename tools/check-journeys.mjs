@@ -471,8 +471,8 @@ const JOURNEYS = {
     await goto(page, "trace");
     await page.click('#main [data-go="trace.person.scrooge"]');
     ok(await until(page, () => location.hash === "#trace.person.scrooge"), "a person opens their thread");
-    ok(await page.$$eval("#main .tr-step", s => s.length) >= 3, "the thread lists their lines, step by step");
-    ok(await page.$$eval("#main .tr-wide .tr-dot", d => d.length) >= 3, "their lines light up on the whole novella");
+    ok(await until(page, () => document.querySelectorAll("#main .tr-step").length >= 3), "the thread lists their lines, step by step");
+    ok(await until(page, () => document.querySelectorAll("#main .tr-wide .tr-dot").length >= 3), "their lines light up on the whole novella");
     await page.locator('#main .tr-step [data-act="explode"]').first().click();
     ok(await page.isVisible("#dlg"), "Look closer opens from a step");
     await page.keyboard.press("Escape");
