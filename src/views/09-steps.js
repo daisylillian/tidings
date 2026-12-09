@@ -72,7 +72,7 @@ function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last
   const ao=arr(EXM.aos),ep=QUOTE("q21");
   return `<header class="sbhero head"><div class="sbhero-t"><p class="sbkick">For grades 3 to 5</p><h2 class="h2" id="sb-h" tabindex="-1">Step by step</h2>
    ${ep?`<blockquote class="sbepi"><p>“${esc(ep.text)}”</p><cite>${esc(whoName(ep.who,ep))}, ${esc(actLabel(ep.act))}</cite></blockquote>`:""}
-   <p class="lede">The spirits show Scrooge one thing at a time. So can you: the story, the characters, the themes and the quotations in small pieces, then one paragraph of your own.</p></div>
+   <p class="lede">This route takes the novella in small pieces: the story, the characters, the themes and the quotations, then one paragraph of your own.</p></div>
    ${artOf("sbhero")?`<figure class="sbhero-art" aria-hidden="true">${artOf("sbhero")}</figure>`:""}</header>
   <div class="sbshort sbthree"><p class="lab">In short</p><p class="sbsl"><span>This is a calmer way through A Christmas Carol.</span> <span>There are five steps.</span> <span>Each step has a few things to learn, and three ticks to keep it.</span></p>${sbSay("This is a calmer way through A Christmas Carol. There are five steps. Each step has a few things to learn, and three ticks to keep it.")}</div>
   <section class="sbsec" aria-labelledby="sb-path"><h3 class="ph3" id="sb-path">Your five steps</h3><p class="note">Do them in order. Tick the boxes at the end of each step.</p>

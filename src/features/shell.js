@@ -48,7 +48,7 @@ ACT.ribbon=()=>{const b=bookmark(),r=ROUTE;
 const go_=(v)=>`data-go="${v}"`;
 const NEXT_DEFAULT={
  trace:[["Plan an essay on it","Turn what you traced into a plan.",go_("write.plan")],["Read the novella","See the lines in their place.",go_("read")]],
- write:[["Build a thesis","One sentence that answers the question.",go_("write.thesis")],["Step by step","A calmer route, one small step at a time.",go_("steps")]],
+ write:[["Build a thesis","One sentence that answers the question.",go_("write.thesis")],["Step by step","Five short steps, from the story to a paragraph.",go_("steps")]],
  organiser:[["Test yourself","Review today, a few questions at a time.",go_("games.review")],["Past questions","Pick one and plan it.",go_("pastq")]],
  steps:[["See worked examples","Watch an essay get built, then try it yourself.",go_("write.worked")],["Visit the Exam room","What the marks are for.",go_("exam")]],
  games:[["Review today","Questions due, then something new.",go_("games.review")],["Write something","Use what you know in a sentence.",go_("write")]],
@@ -58,7 +58,7 @@ const NEXT_DEFAULT={
  edna:[["Back to the novella","Some secrets are tied to particular pages.",go_("play")],["Games","Some secrets hide in the games.",go_("games")]],
  soon:[["Review today","A few questions, then done.",go_("games.review")],["Make a plan","More than a week to go?",go_("planner")]],
  "games.review":[["Fill the gap","Finish the line from memory.",go_("games.gap")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
- "write.worked":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Step by step","The calmer route, one small step at a time.",go_("steps")]],
+ "write.worked":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Step by step","Five short steps, from the story to a paragraph.",go_("steps")]],
  "write.thesis":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Sentence upgrade","Sharpen the verbs.",go_("write.upgrade")]],
  "write.plan":[["Draft, revise, compare","Write one paragraph, then improve it.",go_("write.drc")],["45-minute practice","Plan, write, check.",go_("write.timed")]],
  "write.upgrade":[["AO check","Check a paragraph of your own.",go_("write.check")],["Draft, revise, compare","One paragraph, three goes.",go_("write.drc")]],
