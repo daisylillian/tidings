@@ -27,3 +27,4 @@ npm run check          # build, then views, journeys and saved work
 | 5 | 9 Dec 2026 | test 1796778380-858f | Title page line in Dickens's manner (no mention of a department) |
 | 6 | 9 Dec 2026 | **live** 1796778634-49e2 | Versions 2 to 5 made live with Daisy's yes, plus the games list cards fixed (title and description each in their own row) |
 | 7 | 9 Dec 2026 | test 1796790781-7d2b | Fourth pass: Read the novella one moment at a time (glosses, speech, read aloud, extracts from any paragraph); Look closer on Hereafter's lines; Caslon small capitals; quotation bank like Hereafter's; moments on stave pages; Reckoning leftovers removed; seven symbols redrawn; two secrets |
+| 8 | 9 Dec 2026 | **live** 1796804606-8212 | Version 7 made live with Daisy's yes |
