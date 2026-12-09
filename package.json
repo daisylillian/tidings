@@ -2,7 +2,7 @@
   "name": "tidings",
   "version": "0.1.0",
   "private": true,
-  "description": "Tidings: an interactive revision guide to An Inspector Calls (AQA GCSE English Literature Paper 2, Section A), as one self-contained HTML page.",
+  "description": "Tidings: an interactive revision guide to A Christmas Carol (AQA GCSE English Literature Paper 1, Section B), as one self-contained HTML page.",
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",

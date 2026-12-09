@@ -5,7 +5,7 @@
 const BO_L=typeof BLACKOUT!=="undefined"?BLACKOUT.filter(b=>boPara(b)):[];
 function boPara(b){const t=TXT.find(x=>String(x.n)===String(b.stave));return t?t.p.find(p=>p.startsWith(b.find))||"":""}
 function nqWords(t){const out=[];let i=0;t.split(/(\s+)/).forEach(p=>{if(p&&!/^\s+$/.test(p))out.push({w:p,s:i,e:i+p.length});i+=p.length});return out}
-const pkOf=()=>null;
+let pkOf=()=>null;
 
 /* ---------- Does the plan hold together? (under the essay planner) ---------- */
 {const _p=WRITE_VIEWS.plan;WRITE_VIEWS.plan=()=>{

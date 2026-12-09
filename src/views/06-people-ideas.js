@@ -1,5 +1,5 @@
 /* ================= VIEWS: people and ideas ================= */
-const ARC_NOTE={changes:"Is changed by the story: look for the moment it starts.",unchanged:"Stays as they are, which is part of what Dickens says through them.",between:"Moves, but not all the way: the question is how far."};
+const ARC_NOTE={changes:"Changes over the novella. In an essay, say where the change starts and what starts it.",unchanged:"Does not change. Dickens uses them as a fixed point to measure others against.",between:"Changes a little, but not all the way. In an essay, ask how far they move."};
 /* one word for each stave: PEOPLE[].path */
 const pathHTML=(p,big)=>{const w=arr(p.path);return w.length?`<span class="path${big?" big":""}" role="img" aria-label="${esc("One word for each stave: "+w.join(", then "))}">${w.map((x,i)=>`<span class="pw">${big?`<small>${esc(actLabel(i+1))}</small>`:""}${esc(x)}</span>`).join("")}</span>`:""};
 function personCard(p){
