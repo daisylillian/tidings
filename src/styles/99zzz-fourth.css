@@ -64,7 +64,11 @@ html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif;--
 /* QUOTATION CARDS, as Hereafter sets its bank: open, ruled, the line first, small capitals beneath, quiet buttons */
 .quotes>.quote,.view figure.quote{background:none!important;background-image:none!important;border:0!important;border-top:1px solid var(--rule-2)!important;border-radius:0;box-shadow:none!important;padding:14px 4px 14px!important}
 .quote .q-text,.quotes>.quote .q-text{font-family:var(--f-poster);font-weight:400;font-size:1.22rem!important;line-height:1.35!important;text-decoration:none;font-variation-settings:"opsz" 30,"SOFT" 100}
-.quote.kept .q-text p::after{content:" ❦";color:var(--red);font-size:.8em}
+.quote.core{position:relative}.quote.core::after{content:"❦";display:block!important;position:absolute;right:6px;top:12px;width:auto;height:auto;background:none;-webkit-mask:none;mask:none;opacity:1;color:var(--red);font-size:1.05rem}
+.quote.core .q-text{padding-right:22px}
+.qchipf{font-size:.92rem!important;min-height:34px!important;padding:3px 11px!important}
+.qfc-more{display:inline}.qfc-more>summary{display:inline-flex;align-items:center;list-style:none;cursor:pointer}.qfc-more>summary::-webkit-details-marker{display:none}.qfc-more>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 0 3px 8px}.qfc-more[open]>summary::after{transform:rotate(-135deg);margin:3px 0 0 8px}
+.qfc-more[open]{display:contents}
 .quote .q-who{font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.06em;font-weight:600;color:var(--ink)}
 .quote .q-where{font-variant-caps:small-caps;letter-spacing:.05em}
 .quotes>.quote .q-actions .btn{font-size:.8rem}
