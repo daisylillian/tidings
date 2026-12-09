@@ -25,3 +25,4 @@ npm run check          # build, then views, journeys and saved work
 | 3 | 8 Dec 2026 | test 1796773999-eb7d | Second overhaul: Trace like Hereafter's with moments and motifs; phrase headings and engraved initials; title plate redrawn in engraved line; Fog inks; serif controls |
 | 4 | 9 Dec 2026 | test 1796776938-9628 | Third pass: Fraunces and letterpress ink; laid paper and cloth; redrawn symbols and Stave II to V scenes; people map with emblems; fewer open folds; Extract to essay |
 | 5 | 9 Dec 2026 | test 1796778380-858f | Title page line in Dickens's manner (no mention of a department) |
+| 6 | 9 Dec 2026 | **live** 1796778634-49e2 | Versions 2 to 5 made live with Daisy's yes, plus the games list cards fixed (title and description each in their own row) |
