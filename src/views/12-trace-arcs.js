@@ -37,6 +37,8 @@ function traceScope(steps,W,ph){
   for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k],h=Math.min(ph?22:34,8+Math.abs(b-a)*.18);s+=`<path class="tr-arc" d="M${a.toFixed(1)} ${Y} Q${((a+b)/2).toFixed(1)} ${(Y-2*h).toFixed(1)} ${b.toFixed(1)} ${Y}"/>`}
   return s+`</svg>`}
 VIEWS.trace=(kind,id)=>{
+  /* with nothing chosen, open on Scrooge's own thread, as Hereafter opens on a motif, never on an empty picker (fifth pass) */
+  if(!kind&&PERSON("scrooge")){kind="person";id="scrooge"}
   const k=kind==="idea"?"idea":kind==="person"?"person":kind==="motif"?"motif":"",tid=k?id:"";
   const ok=k==="person"?!!PERSON(tid)||TRACE_WHO.includes(tid):k==="idea"?!!IDEA(tid):k==="motif"?!!MOTIF(tid):false;
   const steps=ok?traceSteps(k,tid):[],open=steps.filter(st=>frAllowed(st.act)),hid=steps.length-open.length;

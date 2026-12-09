@@ -2798,6 +2798,132 @@ dialog.ex-dlg{max-width:min(1120px,calc(100vw - 24px))}
 .quotes>.quote .q-actions .btn,.view figure.quote .q-actions .btn{padding:3px 8px!important;letter-spacing:.02em}
 .quote .btn.copyq{border-style:solid;border-color:transparent;text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:3px}
 
+/* ================= Fifth pass (9 Dec 2026): Untangle a sentence, Find and fix, Two questions, hidden scraps =================
+   Loads last. Roles in Untangle: who (port green ink), does (carol red), to whom or what (gilt); each also underlined in its
+   own way, so the roles never rely on colour alone. */
+:root{--ut-w:var(--port);--ut-v:var(--red);--ut-o:var(--gilt-ink)}
+
+/* ---------- Untangle a sentence (reader) ---------- */
+.rd-ut{margin:4px 0 14px;border:1px solid var(--rule);border-left:0;border-right:0;background:transparent}
+.rd-ut>summary{display:flex;gap:12px;align-items:center;padding:10px 2px;cursor:pointer;list-style:none}
+.rd-ut>summary::-webkit-details-marker{display:none}
+.rd-ut>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.rd-ut[open]>summary::after{transform:rotate(-135deg)}
+.rd-ut-ic{font:600 1.25rem/1 var(--f-head);color:var(--red);width:1.4em;text-align:center}
+.rd-ut>summary b{display:block;font-family:var(--f-head);font-weight:600;font-size:1.02rem}
+.rd-ut>summary small{display:block;color:var(--muted);font-style:italic;font-size:.9rem}
+.rd-ut-in{padding:2px 2px 14px}
+.ut-count{margin:0 0 4px;font-size:.82rem;color:var(--muted);font-variant-caps:small-caps;letter-spacing:.05em}
+.ut-ask{margin:0 0 8px}
+.ut-ask b{font-family:var(--f-head);font-weight:600}
+.ut-line{font:1.12rem/2.05 var(--f-read,var(--f-body));margin:6px 0 4px}
+.ut-line .ut-t{font:inherit;color:inherit;background:none;border:0;padding:1px 2px;margin:0 -2px;border-radius:2px;cursor:pointer;min-height:0}
+.ut-line button.ut-t:hover{background:var(--hl,rgba(0,0,0,.06))}
+.ut-line button.ut-t:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.ut-w{color:var(--ut-w);text-decoration:underline 2px var(--ut-w);text-underline-offset:4px}
+.ut-v{color:var(--ut-v);text-decoration:underline wavy 1.5px var(--ut-v);text-underline-offset:4px}
+.ut-o{color:var(--ut-o);text-decoration:underline double 2px var(--ut-o);text-underline-offset:4px}
+.ut-line .ut-t.ut-w,.ut-line .ut-t.ut-v,.ut-line .ut-t.ut-o{font-weight:600}
+.ut-key{display:flex;gap:18px;margin:0 0 6px;font-size:.85rem}
+.ut-miss{min-height:1.3em;margin:0 0 6px;font-style:italic;color:var(--muted);font-size:.92rem}
+.ut-plain{font:1.08rem/1.6 var(--f-head);margin:2px 0 10px}
+.ut-plain span[class^="ut-"]{font-weight:600}
+.ut-p{margin:2px 0 10px;font-size:1.02rem}
+.ut-why{margin:2px 0 12px;font-style:italic}
+.rd-ut-in .lab{margin:10px 0 2px}
+.rd-ut-in textarea{width:100%;min-height:3.2em}
+.rd-ut-in .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.ut-note{font-size:.82rem;color:var(--muted);font-style:italic}
+
+/* ---------- Find and fix (#write.fix) ---------- */
+.fx-pick,.tq-qs{margin:6px 0 12px}
+.fx-best{font-size:.78rem;color:var(--gilt-ink);margin-left:4px}
+.fx-do{margin:8px 0}
+.fx-types{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 0}
+.fx-types>summary{cursor:pointer;font-family:var(--f-head);font-weight:600}
+.fx-types ul{margin:8px 0 4px;padding-left:1.2em}
+.fx-types li{margin:3px 0}
+.fx-essay{background:var(--card-0,#fffaf0);border:1px solid var(--rule);padding:16px 20px;margin:0 0 12px;font:1.04rem/1.75 var(--f-read,var(--f-body))}
+.fx-essay p{margin:0 0 .9em}.fx-essay p:last-child{margin:0}
+.fx-s{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0 1px;min-height:0;display:inline;cursor:pointer;border-bottom:1px dotted color-mix(in srgb,var(--ink) 40%,transparent);border-radius:0}
+button.fx-s:hover{background:var(--hl,rgba(0,0,0,.05))}
+button.fx-s:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.fx-s.flag{background:color-mix(in srgb,var(--red) 10%,transparent);border-bottom:2px solid var(--red)}
+.fx-s.act{outline:2px solid var(--red);outline-offset:2px}
+.fx-s.found{background:color-mix(in srgb,var(--port) 12%,transparent);border-bottom:2px solid var(--port)}
+.fx-s.missed{background:color-mix(in srgb,var(--red) 12%,transparent);border-bottom:2px dashed var(--red)}
+.fx-s.wrong{text-decoration:line-through 1px var(--muted)}
+.fx-tag{display:inline-block;margin-left:6px;font:600 .74rem/1.3 var(--f-ui);font-variant-caps:small-caps;letter-spacing:.04em;color:var(--red);border:1px solid currentColor;padding:0 5px;vertical-align:1px;text-decoration:none}
+.fx-kind{border:1px solid var(--rule);border-top:2px solid var(--red);padding:10px 14px;margin:0 0 12px;background:var(--card-0,#fffaf0)}
+.fx-kind .row{display:flex;flex-wrap:wrap;gap:6px}
+.fx-picked{font-style:italic;margin:2px 0 8px}
+.fx-un{font-style:italic}
+.fx-row{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.fx-fb{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0;margin:6px 0 12px}
+.fx-fb.ok b{color:var(--port)}
+.fx-fixes{padding-left:1.3em}
+.fx-fixes>li{margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.fx-bad .lab{display:block}
+.fx-bad s{text-decoration-color:var(--red)}
+.fx-fixes .miss .fx-bad .lab{color:var(--red)}
+.fx-why{margin:4px 0 8px;font-style:italic}
+.fx-good{margin-top:6px}.fx-good>summary{cursor:pointer;color:var(--red)}
+.fx-fine ul{padding-left:1.2em}
+
+/* ---------- Two questions, one extract (#write.twoq) ---------- */
+.tq-qs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tq-qs .pq-focus{margin:0}
+@media (max-width:700px){.tq-qs{grid-template-columns:1fr}}
+.tq-x{margin:6px 0}
+.tq-lines{padding-left:1.4em;margin:12px 0}
+.tq-lines>li{padding:8px 0;border-bottom:1px solid var(--rule)}
+.tq-l{margin:0 0 6px;font:1.05rem/1.5 var(--f-read,var(--f-body));font-style:italic}
+.tq-lines .seg button:disabled{opacity:1}
+.tq-lines li.ok .tq-why b{color:var(--port)}
+.tq-lines li.no .tq-why b{color:var(--red)}
+.tq-why{margin:6px 0 0}
+
+/* ---------- Leftover props: nothing tilts (a Reckoning habit), advice reads as a plain ruled note ---------- */
+:root{--tilt:0}
+.advice-label{display:block;transform:none;background:none;padding:0;margin:8px 0 10px;font-family:var(--f-body);font-style:italic;font-size:.98rem;color:var(--muted)}
+.badge.lab-note{background:none;border:0;padding:0 6px 0 0;margin-right:4px;border-right:1px solid var(--rule);border-radius:0;font-family:var(--f-ui);font-style:normal;font-variant-caps:small-caps;letter-spacing:.05em;font-size:.85rem;color:var(--red)}
+.fx-essay .fx-s{display:inline}
+.fx-s.wrong{text-decoration:none;background:none;border-bottom:2px dotted var(--muted)}
+.fx-s.wrong .fx-tag{color:var(--muted)}
+.sy-robin{--wash:var(--wa-brown)}
+
+/* ---------- Hidden scraps and the tree ---------- */
+header.head{position:relative}
+.scrap-wrap{position:absolute;right:52px;bottom:-4px;z-index:3}
+.scrap{width:38px;height:38px;padding:2px;border:0;background:none;min-height:0;cursor:pointer;opacity:.9;transition:transform .25s ease,opacity .25s}
+.scrap svg{width:100%;height:100%}
+.scrap:hover,.scrap:focus-visible{transform:rotate(-8deg) scale(1.12);opacity:1}
+.scrap:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.scrap.got{opacity:.6}
+.scrap-note{position:absolute;right:0;top:44px;width:min(320px,80vw);background:var(--card-0,#fffaf0);border:1px solid var(--rule);border-top:2px solid var(--gilt);padding:10px 12px;font-size:.95rem;line-height:1.45;z-index:20}
+.scrap-note b{display:block;font-family:var(--f-head);font-weight:600;margin-bottom:2px}
+.scrap-note small{display:block;margin-top:6px;color:var(--muted);font-style:italic}
+:root[data-calm] .scrap,.scrap{}
+@media (prefers-reduced-motion:reduce){.scrap{transition:none}.scrap:hover,.scrap:focus-visible{transform:none}}
+:root[data-calm] .scrap{transition:none}:root[data-calm] .scrap:hover{transform:none}
+@media (max-width:640px){.scrap-wrap{right:44px;bottom:-2px}.scrap{width:32px;height:32px}}
+.scr-tree{display:flex;gap:12px;align-items:center;margin:10px auto 12px;max-width:300px;text-align:left}
+.scr-tree svg{width:100px;flex:none}
+.scr-fir{fill:var(--lp-ink,#1b2620);opacity:.82}
+.scr-fir-h{fill:none}
+.scr-pot{fill:var(--wa-brown,#a8805a);stroke:var(--lp-ink,#1b2620);stroke-width:.8}
+.scr-ring{fill:none;stroke:var(--gilt);stroke-width:.9;opacity:.9}
+.scr-hook{stroke:var(--gilt);stroke-width:.6}
+.scr-orn .qk,.scr-orn .qplat{stroke-width:2.4}
+.scr-star{fill:var(--gilt)}
+.scr-tree.lit .scr-fir{opacity:1}
+.scr-cap{margin:0;font-size:.9rem;line-height:1.4;color:var(--muted)}
+.scr-cap b{color:var(--ink);font-weight:600}
+
+/* ---------- Title page on a phone: the title first, then Start here ---------- */
+@media (max-width:899px){.book .bk-title{order:-1}.book .bk-cover{order:1}}
+@media (max-width:640px){.bk-hero{max-width:250px;margin-left:auto;margin-right:auto}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -3004,7 +3130,8 @@ const ART={
   /* a sash window, lit, snow on the sill */
   window:()=>R("qk",8,4,48,54)+R("qh",50,4,6,54)+R("qg",13,9,38,42)+P("qgl","M13 9H51V51H13Z").replace('class="qgl"','class="qg" opacity=".0"')+L("qs","M32 9V51M13 23H51M13 37H51",2.4)+L("qs","M19.3 9V51M25.6 9V23M38.4 9V23M44.7 9V51",.0)+P("qr","M13 9H22C20 18 21 30 19 51H13Z")+P("qr","M51 9H42C44 18 43 30 45 51H51Z")+L("qs","M16 12C17 24 16 38 15.6 50M48 12C47 24 48 38 48.4 50",.6)+P("qk qplat","M4 52C14 48 50 48 60 52L60 58H4Z")+P("qk qplat","M10 9C16 12 22 11 28 9ZM54 9C48 12.6 40 12 36 9Z"),
   /* Bob's comforter */
-  scarf:()=>G("translate(32 0) scale(1.4 1) translate(-32 0)",C("qk",32,6,3.4)+L("qs","M32 9.4V15",2.2)+P("qk","M21 15C26 12.6 38 12.6 43 15L47 57H37.6L32 20.6L26.4 57H17Z")+P("qh","M38.6 17L47 57H41Z")+L("qs","M25.6 20L21.6 55M38.4 20L42.4 55M30 17C31 19 33 19 34 17",.55)+P("qr","M18.4 46.5H28.2L27.8 50H18Z")+P("qr","M35.8 46.5H45.6L46 50H36.2Z")+L("qs","M18 57V62.4M20.6 57V62.6M23.2 57V62.4M25.8 57V62.6M38.4 57V62.4M41 57V62.6M43.6 57V62.4M46.2 57V62.6",.8)),
+  /* Bob's long white comforter, hung on a peg: two ends of different lengths, red bars, fringes (fifth pass: the old one read as trousers) */
+  scarf:()=>G("translate(32 0) scale(1.3 1) translate(-32 0)",C("qk",32,7,2.6)+L("qs","M32 4V2",1.6)+P("qk","M26 10C22 24 21 40 20 54H30C30 40 31 26 32 13Z")+P("qh","M28.5 16C27 30 26.4 42 26 54H30C30 40 31 26 32 13Z")+P("qk","M38 10C42 22 44 34 46 46H36.4C35.6 34 34.4 24 32 13Z")+P("qh","M40 16C42 26 43.4 36 44.6 46H40.4C39.6 36 38.6 26 36.6 16Z")+P("qk","M25 11C27 5 37 5 39 11C36 9 28 9 25 11Z")+L("qsr","M21.6 44.5H30.2M21.3 48.5H30.1",2.2)+L("qsr","M35.8 36H43.8M36.1 40H44.6",2.2)+L("qs","M21 54V59.5M23.6 54V59.5M26.2 54V59.5M28.8 54V59.5M37 46V51.5M39.6 46V51.5M42.2 46V51.5M44.8 46V51.5",.9)),
   /* a house, snow on its roof: Fan's "home" */
   house:()=>P("qk","M8 27L32 12L56 27V58H8Z")+P("qh","M44 19.5L56 27V58H44Z")+L("qsp","M8 33H56M8 39H26M38 39H56M8 45H26M38 45H56M8 51H26M38 51H56",.45)+P("qk qplat","M3 28L32 9L61 28L58 30.6L32 13.6L6 30.6Z")+R("qk",41,5,7,13)+P("qk qplat","M40 4.6H49V7.6H40Z")+L("qs","M44.5 3C43 1 46 -0.6 44.4 -2.6",.9)+R("qg",12,33,10,12)+L("qs","M17 33V45M12 39H22",.9)+R("qg",42,33,10,12)+L("qs","M47 33V45M42 39H52",.9)+R("qk qplat",11,45,12,1.8)+R("qk qplat",41,45,12,1.8)+P("qg","M27 41A5 5 0 0 1 37 41Z")+L("qs","M29.5 39.6L32 36M34.5 39.6L32 36M32 36V41",.6)+P("qr","M27 58V42H37V58Z")+L("qs","M32 42V58M28.6 47H31M33 47H35.4",.6)+C("qg",35.6,51,.9)+R("qk qplat",24,58,16,2)+R("qk qplat",22,60,20,2),
   /* a gas lamp */
@@ -3036,7 +3163,7 @@ const ART={
   /* an exam paper, a tick in red */
   paper:()=>R("qk",14,5,36,54,2)+[14,21,28,35].map(y=>R("qp",20,y,24,2.4)).join("")+R("qp",20,42,14,2.4)+L("qsr","M30 50L36 56L52 36",4.4),
   /* a sealed letter */
-  envelope:()=>R("qk",7,15,50,36,2)+L("qsp","M9 17L32 36L55 17",2.6)+C("qr",32,36,6)+L("qsp","M29 36H35",1.6),
+  envelope:()=>R("qk qplat",6,16,52,34,1.5)+P("qh","M46 18L57 18V49L46 40Z")+L("qs","M7 17L32 37L57 17",1.4)+L("qs","M7 49L26 33M57 49L38 33",1)+P("qr","M27 41L24.5 50L28.6 47.6L30 51L31.5 42Z")+P("qr","M"+Array.from({length:24},(_,i)=>{const t=i/24*Math.PI*2,r=i%2?6.2:7.2;return f(32+r*Math.sin(t))+" "+f(37-r*Math.cos(t))}).join("L")+"Z")+C("qp",32,37,3.2)+L("qsr","M30.4 37H33.6M32 35.4V38.6",1),
   /* a wall calendar */
   calendar:()=>R("qk",9,10,46,46,2)+R("qr",9,10,46,10,2)+C("qp",20,10,2.2)+C("qp",44,10,2.2)+[16,28,40].map(x=>[26,36,46].map(y=>R("qp",x,y,8,6)).join("")).join("")+`<rect class="qsr" x="26" y="34" width="12" height="10" rx="5" style="stroke-width:2.4"/>`,
   /* settings: three sliders */
@@ -3047,6 +3174,8 @@ const ART={
   stairs:()=>P("qk","M6 58V48H18V38H30V28H42V18H58V58Z")+P("qh","M42 18H58V58H42Z")+R("qp",50,6,3,8)+P("qg","M51.5 0C53 2.4 53.6 3.6 53.6 4.4A2 2 0 0 1 49.4 4.4C49.4 3.6 50 2.4 51.5 0Z"),
   /* a reading glass */
   lens:()=>`<circle class="qs" cx="26" cy="26" r="15" style="stroke-width:6"/>`+P("qk","M36.5 40.5L40.5 36.5L56 52Q57 56 52 56Z")+L("qs","M17 22A10 10 0 0 1 24 15",2.4),
+  /* a robin on a twig (fifth pass): the bird of the Victorian Christmas card */
+  robin:()=>L("qs","M4 55C20 53 40 55 60 51",2.2)+L("qs","M48 53L54 47M52 50L58 49",1.2)+P("qk","M17 33L3 24L5 31L13 40Z")+E("qk",30,37,16,12)+C("qk",44,26,8.5)+P("qh","M18 40C24 47 36 49 44 44C38 50 26 50 18 40Z")+P("qr","M40 30C47 31 50 40 44 46C38 49 33 45 33 40C34 35 36 32 40 30Z")+P("qh","M19 32C25 27 33 29 36 37C30 42 22 40 19 32Z")+L("qs","M21 34C26 33 30 35 33 38M22 37C26 37 29 38 31 40",.8)+C("qp",46.6,24.2,1.7)+C("qk",47,24.2,.85)+P("qk","M52 25L58 26.4L52 28.4Z")+L("qs","M27 48L25 54M34 48L35 54",1.3),
   /* a character: a Victorian head in profile, in a top hat */
   bust:()=>E("qk qplat",32,56,22,10)+P("qk qplat","M22 44C22 38 26 35 32 35C38 35 42 38 42 44V50H22Z")+P("qk","M25 20H39C40.4 24 40.8 27.6 40 31C39 34 36 36.4 32 36.4C28 36.4 25 34 24 31C23.2 27.6 23.6 24 25 20Z").replace('class="qk"','class="qk qplat"')+P("qh","M35 21H39C40.4 24 40.8 27.6 40 31C39 34 37 35.6 35 36Z")+L("qs","M28.4 27.6H30.6M33.4 27.6H35.6M32 28.4L31 31.6H33M29.6 33.4Q32 34.6 34.4 33.4",.8)+P("qk","M24 4H40L39 18H25Z")+P("qk","M19 19C23 17 41 17 45 19V21.4H19Z")+R("qr",25,15,14,2.4)+P("qk qplat","M28 36.4L32 42L36 36.4L36 44L32 48L28 44Z")+P("qr","M30 37.6H34L32 41Z")+L("qs","M23 50L20 58M41 50L44 58",.6)
  };
@@ -3124,14 +3253,14 @@ const ART={
  ART.cover.home=plate(300,420,
   /* sky: ruled lines, heavy at the top, thinning to the roofline */
   hl(14,286,16,96,3.4,.95,.18)+hl(14,44,99,122,3.4,.2,.15)+hl(256,286,99,122,3.4,.2,.15)+`<circle cx="226" cy="46" r="13" style="fill:var(--lp-paper);stroke:var(--st-ink,var(--lp-ink));stroke-width:.6"/><circle cx="226" cy="46" r="22" style="fill:none;stroke:var(--lp-paper);stroke-width:7;opacity:.85"/>`+
-  /* the house front: a light brick wash and its coursing */
-  W("color-mix(in srgb,var(--wa-brick) 38%,var(--lp-paper))","M0 122H300V360H0Z",";stroke:none")+brick()+
+  /* the house front: London stock brick, a pale grey-yellow wash, and its coursing (fifth pass: no pink) */
+  W("color-mix(in srgb,var(--wa-stone) 42%,var(--lp-paper))","M0 122H300V360H0Z",";stroke:none")+brick()+
   /* the door-case: cornice, frieze, fluted pilasters */
   W("var(--wa-stone)","M44 96H256V104H248V114H52V104H44Z")+hl(52,248,106,112,2,.5,.5)+snowCap(42,258,96,4,3)+
   W("var(--wa-cream)","M58 114H82V360H58Z")+W("var(--wa-cream)","M218 114H242V360H218Z")+vl(63,77,124,352,4.6,.6)+vl(223,237,124,352,4.6,.6)+
   `<path class="qs" d="M56 124H84M56 352H84M216 124H244M216 352H244" style="stroke-width:1.4"/>`+
   /* the fanlight, lit from inside */
-  C("qgl an-gl qglo",150,180,64)+W("color-mix(in srgb,var(--wa-brass) 75%,var(--lp-paper))","M86 186A64 64 0 0 1 214 186Z")+
+  W("color-mix(in srgb,var(--wa-brass) 75%,var(--lp-paper))","M86 186A64 64 0 0 1 214 186Z")+
   `<path class="qs" d="M150 186V122M150 186L105 141M150 186L195 141M150 186L91 162M150 186L209 162M110 186A40 40 0 0 1 190 186M130 186A20 20 0 0 1 170 186" style="stroke-width:1.1"/>`+
   W("var(--wa-cream)","M84 186H216V194H84Z")+
   /* the door: green paint over grained wood, six bevelled panels */
@@ -3154,7 +3283,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   /* the area railings, left */
   `<path class="qs" d="M8 312H52M8 378H52${[10,17,24,31,38,45].map(x=>`M${x} 304V384`).join("")}" style="stroke-width:1.6"/>`+[10,17,24,31,38,45].map(x=>`<path class="qk" style="fill:var(--lp-ink)" d="M${x} 296L${x+2.2} 304H${x-2.2}Z"/>`).join("")+
   /* the gas lamp, right, on its post */
-  C("qgl an-gl qglo",270,154,40)+`<path class="qs" d="M270 386V196M264 386H276M262 214H278" style="stroke-width:3"/>`+
+  `<path class="qs" d="M270 386V196M264 386H276M262 214H278" style="stroke-width:3"/>`+
   W("color-mix(in srgb,var(--wa-brass) 80%,var(--lp-paper))","M258 150H282L278 192H262Z")+`<path class="qs" d="M270 150V192M260 171H280" style="stroke-width:.8"/>`+
   W("var(--wa-iron)","M254 150L270 136L286 150Z")+W("var(--wa-iron)","M260 192H280V198H260Z")+C("qk",270,133,3)+
   /* falling snow over everything */
@@ -3772,6 +3901,73 @@ const EXTRACTS=[
 {id:"x9",n:5,from:5,to:10,title:"Christmas morning",ctx:"Scrooge wakes in his own bed, and finds that the Spirits have done it all in one night.",focus:"T",
  gloss:[["Laocoön","a Trojan priest, shown in a famous ancient statue tangled in sea-serpents"],["frisked","skipped about playfully"],["winded","out of breath"],["gruel","thin porridge"],["illustrious","famous and splendid"],["transports","bursts of joy"],["lustiest","loudest and heartiest"]]}];
 
+/* Find and fix, and Two questions, one extract (Write, #write.fix; fifth pass, 9 Dec 2026). After Hereafter's Find and fix,
+   built on what AQA's examiner reports for 2023 to 2025 say goes wrong in answers on A Christmas Carol: retelling, context
+   bolted on, labels with nothing behind them, vague messages about kindness, methods named and not explained.
+   FIX_TYPES: the kinds of mistake, [name, what it means].
+   FIXIT: an answer in paragraphs of sentences {t, k, why, fix}. k is the kind of mistake, or absent for a sentence that does
+   its job; why says what is wrong (or right); fix is a better sentence. A misquote's t is wrong on purpose, so the quotation
+   check skips t when k is "misquote"; every other quotation must be exact. pq: the past question (PASTQ id).
+   TWOQ: one extract, two past questions, and lines from the extract; to is 0 (the first question), 1 (the second) or 2 (both). */
+const FIX_TYPES={
+ retell:["Retelling the story","Says what happens, in order, with no point about it. Examiners in 2024 saw answers that recounted the plot instead of naming the lessons."],
+ bolt:["Context bolted on","A true fact about Dickens or the 1840s that does nothing for the argument. Examiners in 2023 saw biography and book prices crowd out the answer."],
+ label:["A label with nothing behind it","A big claim, such as Dickens is a socialist, with no line or moment to back it up. Examiners in 2025 marked these down."],
+ vague:["Too vague","This shows… or be kind to everyone, with nothing precise after it. Which kindness, to whom, and how does Dickens show it?"],
+ spot:["Method spotted, not explained","Names a technique and stops. What does it do, here, to this idea?"],
+ misquote:["Misused quotation","The wrong words, or the wrong speaker."],
+ fact:["Wrong fact","Gets something about the novella wrong."],
+ task:["Off the question","Could be true, but it does not answer the question asked."]};
+const FIXIT=[
+ {id:"greed",n:"Greed",pq:"2023-ss",p:[
+  [{t:"Dickens presents greed as something that slowly replaces love, so that by Belle’s scene Scrooge has already lost the one person who might have saved him.",why:"A clear argument that answers the question in one sentence."},
+   {t:"Belle’s judgement that «Another idol has displaced me» casts money as a false god, and the religious word idol suggests that greed has become a kind of worship.",why:"An exact quotation, a word zoomed in on, and what it suggests."},
+   {t:"Belle tells Scrooge she is releasing him, and he does not argue, and then she leaves, and later we see her married with lots of children.",k:"retell",why:"Four events in order and no idea about any of them.",fix:"Scrooge barely argues when she releases him: greed has made him unable even to fight for what he loves, and Dickens later shows Belle’s full, noisy home as the life he gave up."},
+   {t:"Dickens was born in 1812, and in 1824 his father was sent to the Marshalsea, a prison for people in debt.",k:"bolt",why:"True, but it is a fact about Dickens, not a point about greed in the novella.",fix:"Belle’s diagnosis, «You fear the world too much», suggests that Scrooge’s greed began as fear of being poor, a fear Dickens knew from his own family’s debts."}],
+  [{t:"This shows that Dickens is a socialist who hated rich people.",k:"label",why:"A label with nothing behind it, and not true to the novella: Fezziwig is rich and generous.",fix:"Dickens does not condemn wealth itself: Fezziwig spends his on joy, so the target is greed that cuts a man off from other people."},
+   {t:"Marley’s chain, made of «cash-boxes, keys, padlocks, ledgers, deeds, and heavy purses», shows greed’s effect after death: the things he loved now weigh him down.",why:"A precise quotation used for a precise point about effects."},
+   {t:"Dickens uses a list in Stave 1 to describe Scrooge.",k:"spot",why:"Names the method and stops. What does the list do?",fix:"The list «squeezing, wrenching, grasping, scraping, clutching, covetous» piles up words for taking, so the sentence itself seems to grab."},
+   {t:"Scrooge shows his greed when he says «Bah! Christmas is a humbug!»",k:"misquote",why:"Not his words. He says “Bah!” then “Humbug!”, and they are about Christmas, not money.",fix:"Scrooge’s «Bah!» and «Humbug!» dismiss Christmas in two words, as if anything that cannot be counted must be a fraud."},
+   {t:"By the end the effects of greed are reversed: Scrooge buys «the prize Turkey» for the Cratchits, turning money into food and warmth.",why:"A link to the ending that shows the effect changing."}]]},
+ {id:"lessons",n:"The lessons",pq:"2024-ss",p:[
+  [{t:"Dickens presents Scrooge’s lessons as a sequence, each Spirit teaching something the last one could not.",why:"A clear argument about how the lessons are presented."},
+   {t:"Scrooge is a very interesting character, and readers enjoy the story because it has ghosts in it.",k:"task",why:"It may be true, but it says nothing about the lessons Scrooge learns.",fix:"The first lesson, from the Ghost of Christmas Past, is that Scrooge was once able to feel, which is why he can still change."},
+   {t:"When Scrooge sees his younger self alone at school and cries «Poor boy!», he learns pity by feeling it for himself first.",why:"Names a lesson and shows how Dickens presents it."},
+   {t:"Then the Ghost of Christmas Present takes him to the Cratchits’ house, where they have a small goose and a pudding, and Tiny Tim says God bless us.",k:"retell",why:"What happens, in order. Which lesson does the visit teach?",fix:"At the Cratchits’ table Scrooge learns that a family can be rich in love on a clerk’s wage, which overturns his idea that worth is counted in money."}],
+  [{t:"The Ghost of Christmas Yet to Come warns Scrooge that «Mankind was my business».",k:"misquote",why:"Wrong speaker. Marley says it in Stave 1, and the last Spirit never speaks.",fix:"Marley’s cry that «Mankind was my business» is the lesson the whole novella teaches, and the silent Phantom later shows what happens to a man who ignores it."},
+   {t:"In Stave 4 Scrooge watches Tiny Tim’s funeral.",k:"fact",why:"There is no funeral scene. He sees the family grieving at home, and hears that Bob has been to the grave.",fix:"In Stave 4 Scrooge sees the Cratchits grieving for Tim, and Bob’s visit to the room upstairs makes the loss quiet and close."},
+   {t:"The last lesson becomes a promise: Scrooge vows «I will live in the Past, the Present, and the Future».",why:"An exact quotation that ties the lessons together."},
+   {t:"This shows he has learned his lesson.",k:"vague",why:"Which lesson? Learned how?",fix:"His vow names all three Spirits, which suggests that he has learned to hold memory, pity and consequence together, and not simply to fear his own grave."}]]},
+ {id:"kindness",n:"Kindness",pq:"2025-ss",p:[
+  [{t:"Dickens presents kindness as something that costs little and gives a great deal, to the giver as much as to the one who receives it.",why:"A clear, specific argument."},
+   {t:"Dickens wants us to be kind to everyone at Christmas.",k:"vague",why:"The vague message the 2025 report warned about. Kindness from whom, to whom, and how?",fix:"Dickens suggests that kindness from employers matters most, because they hold power over other people’s happiness, as Scrooge realises at Fezziwig’s ball."},
+   {t:"Watching the ball, Scrooge admits that Fezziwig «has the power to render us happy or unhappy».",why:"An exact quotation from a moment of change."},
+   {t:"Dickens uses the rule of three here.",k:"spot",why:"Names a method and stops. What does it show about kindness?",fix:"Scrooge adds that this power lies «in words and looks», so kindness does not even need money, which takes away his own excuse."}],
+  [{t:"Prince Albert made Christmas trees fashionable in England in the 1840s.",k:"bolt",why:"Christmas trees appear nowhere in the novella, and the fact is not linked to kindness.",fix:"Fred calls Christmas «a kind, forgiving, charitable, pleasant time», so Dickens makes kindness the meaning of the season while its customs were still being settled."},
+   {t:"In Stave 5, «I’ll raise your salary» makes Scrooge’s kindness practical: it is help that changes a family’s life.",why:"A precise point about what kind of kindness it is."},
+   {t:"Scrooge sends the turkey to the Cratchits and signs the card so that they know it is from him.",k:"fact",why:"He sends it secretly: he says Bob “sha’n’t know who sends it”.",fix:"Scrooge sends the turkey secretly, laughing that Bob «sha’n’t know who sends it», so this kindness asks for nothing back."},
+   {t:"For Dickens, kindness is shown in what a person does, which is why the novella ends on deeds rather than feelings.",why:"A conclusion that answers the question."}]]}
+];
+const TWOQ=[
+ {x:"x5",qs:["2023-ss","2022-ss"],hint:"Ask of each line: is it about money and wanting more, about being cut off from others, or both?",lines:[
+  {q:"an eager, greedy, restless motion in the eye",to:0,why:"Greedy says it outright, and restless suggests greed is never satisfied."},
+  {q:"Another idol has displaced me",to:2,why:"For greed, money is the idol. For isolation, this is the moment he loses the one person close to him."},
+  {q:"A golden one.",to:0,why:"Three words that name gold as the rival. A greed line."},
+  {q:"He was not alone, but sat by the side of a fair young girl",to:1,why:"Not alone, for the last time in his past. An isolation line: we know what comes next."},
+  {q:"You fear the world too much",to:2,why:"Greed grows from fear of poverty, and that fear keeps him from trusting anyone. It serves both."},
+  {q:"the master-passion, Gain, engrosses you",to:0,why:"Gain, with a capital, rules him like a passion. A greed line."},
+  {q:"She shook her head.",to:1,why:"No words at all: the gap between them is already too wide. An isolation line."},
+  {q:"I am not changed towards you.",to:1,why:"He cannot see how far away he has gone, which is what isolation does. Better for isolation."}]},
+ {x:"x2",qs:["2020-ss","spec-ss"],hint:"Ask of each line: does it show what the poor suffer, or how Scrooge stands apart from everyone, or both?",lines:[
+  {q:"Many thousands are in want of common necessaries",to:0,why:"Numbers and need: the scale of suffering. A line about the poor."},
+  {q:"Are there no prisons?",to:2,why:"It shows where the poor end up, and how coldly Scrooge places himself outside their lives. Both."},
+  {q:"The Treadmill and the Poor Law are in full vigour, then?",to:0,why:"Names the system the poor were pushed into. A line about the poor."},
+  {q:"when Want is keenly felt, and Abundance rejoices",to:0,why:"Sets the poor against the rich at Christmas. A line about suffering."},
+  {q:"I wish to be left alone",to:1,why:"His wish is to be outside society. An outsider line."},
+  {q:"I don’t make merry myself at Christmas",to:1,why:"He stands outside the season everyone else shares. An outsider line."},
+  {q:"those who are badly off must go there",to:2,why:"The poor are sent away, and so is any duty Scrooge has to them. Both."}]}
+];
+
 /* Games content. WHOSAID: quote ids for Who said it? (speakers only, not the narrator). ORDER: Order the story, in the order it happened
    in Scrooge’s life and the order Dickens tells it. TRUEFALSE: claims with the reason. */
 const WHOSAID=["q08","q09","q10","q11","q13","q15","q16","q17","q20","q21","q22","q23","q24","q25","q26","q27","q28","q29","q30","q31","q32","q33","q37","q42","q44","q45","q46","q50","q51","q52","q55","q57","q58","q61","q62","q63","q64","q65","q66","q67","q68","q70","q71","q72","q73","q74","q75","q76"];
@@ -3873,7 +4069,8 @@ const HELP=[
 "When you see ‘One reading’ or ‘Another reading’, you are being shown an interpretation, not a fact. Good essays hold more than one reading when the book supports it, and say which is stronger.",
 "Facts about the exam (what the objectives are worth, how many marks) come from AQA’s published information. Timings are advice, labelled as advice, and the grade you get comes from your whole qualification."]},
 {id:"text",g:"The novella and its people",title:"Read the text",body:[
-"Each stave page has the whole stave in a fold called Read the stave. Lines from the quotation bank are marked: tap one to look closer.",
+"Read the novella gives the whole text one moment at a time. Tap an underlined word or phrase for its meaning (or set Glosses to Margin), tap a marked line to look closer, and tap a paragraph number to make an extract of it.",
+"Untangle a sentence, above the text, takes one of Dickens’s long sentences from the moment: find who does what, and see it in plain order and in everyday words.",
 "First reading (in Settings) keeps later staves under wraps until you mark each one as read."]},
 {id:"trace",g:"The novella and its people",title:"Trace",body:[
 "Trace lays out the whole book as one line of dots, one dot for each quotation in the bank. Choose a character or a theme and their dots light up, with arcs between linked lines. Then follow the thread step by step."]},
@@ -3882,7 +4079,7 @@ const HELP=[
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
 "Test soon has plans for ten minutes, thirty minutes, the night before and the morning of the exam, and Planner builds a day-by-day plan to a date."]},
 {id:"write",g:"Revision and the exam",title:"Write the essay",body:[
-"The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Extract to essay prints a real extract as the paper does, with a glossary: pick three quotations, connect them to the rest of the novella, write your argument, then the essay against the clock. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice.",
+"The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Extract to essay prints a real extract as the paper does, with a glossary: pick three quotations, connect them to the rest of the novella, write your argument, then the essay against the clock. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice. Find and fix gives you answers with the mistakes examiners see every year, and Two questions, one extract shows how the same extract needs different lines for different questions.",
 "Paragraph shapes and timings are advice. AQA marks the whole answer by best fit."]},
 {id:"light",g:"Finding your way, and comfort",title:"Lighting",body:[
 "Choose Candlelight, Snowlight or Fog in Settings. Auto follows your device’s light or dark setting."]},
@@ -3890,7 +4087,8 @@ const HELP=[
 "The page has small animations: falling snow, a candle, a swinging bell. Switch on Calmer motion in Settings to turn them all off. If your device asks for reduced motion, the page respects that automatically.",
 "Sound is off by default. If you switch it on, you will hear bells and a clock made by your browser. No audio files are used."]},
 {id:"secrets",g:"Finding your way, and comfort",title:"Topper’s list",body:[
-"There are small secrets hidden around the guide. Topper’s list (in the Menu) gives a riddle for each, and every one you find teaches something about the book."]},
+"There are small secrets hidden around the guide. Topper’s list (in the Menu) gives a riddle for each, and every one you find teaches something about the book.",
+"Twelve small pictures, Victorian scraps, are tucked into the heads of some pages. Tap one to find it: it tells you something, and hangs on the tree on the title page."]},
 {id:"year",g:"Finding your way, and comfort",title:"Through the year",body:[
 "On some days of the year a small decoration hangs below the masthead. In December there is a door a day: open today’s for a line from the book."]}];
 const ABOUT={
@@ -4625,7 +4823,31 @@ const GLOSS=[
 ["grocers","shops selling tea, sugar, spices and dried fruit"],
 ["fifteen “Bob”","fifteen shillings: Bob is slang for a shilling, so Dickens makes a pun on Bob Cratchit’s name"],
 ["Christmas bowl of smoking bishop","a hot spiced drink of port, oranges and sugar"],
-["Total Abstinence Principle","the pledge never to drink alcohol; here, Scrooge never sees a ghost again"]
+["Total Abstinence Principle","the pledge never to drink alcohol; here, Scrooge never sees a ghost again"],
+["dead as a door-nail","completely dead: an old saying, which the narrator stops to puzzle over"],
+["Old Scratch","a nickname for the Devil"],
+["dog-days","the hottest days of summer"],
+["Saint Dunstan","a saint said to have caught the Devil by the nose with red-hot tongs"],
+["Cornhill","a busy street in the City of London"],
+["went down a slide","slid along a strip of ice in the street, as children did"],
+["great-coat","a heavy winter overcoat"],
+["lumber-room","a storeroom for old furniture and junk"],
+["the hob","a ledge beside the fire where a pan keeps warm"],
+["intimation","a sign or a hint"],
+["God bless you, merry gentleman","words from an old carol, God Rest You Merry, Gentlemen"],
+["keep Christmas","celebrate Christmas, and live by what it means"],
+["Ali Baba","the woodcutter in a tale from the Arabian Nights, a book Scrooge read as a boy"],
+["Robin Crusoe","Robinson Crusoe, the shipwrecked hero of Daniel Defoe’s novel"],
+["Valentine","Valentine and Orson, twin brothers in an old story; one is brought up by a bear in the woods"],
+["the Genii","magical spirits (genies) from the Arabian Nights"],
+["Hilli-ho","a cheerful shout, like hey there"],
+["pawnbroker’s","a shop that lends money against your belongings, and sells them if you do not pay it back"],
+["beetling","jutting out, overhanging the street"],
+["rings and all","curtain rings included: they took everything they could"],
+["sexton’s spade","the gravedigger’s spade"],
+["Joe Miller","a famous book of jokes of the time"],
+["Ghost of an Idea","a pun: a faint idea, and an idea about a ghost"],
+["out of humour","in a bad mood"]
 ];
 
 /* ================= STEP BY STEP (content) =================
@@ -4932,6 +5154,27 @@ const SBS_TEACH={
  sessions:[["1","Steps 1 and 2","The ten moments, then the eight characters."],["2","Step 3","The six themes, with a moment and a character for each."],["3","Step 4, part one","Three Must know quotations, five lenses each."],["4","Step 4, part two","The other three, then the gap sentences."],["5","Step 5","Read a question and extract, pick three quotations, write one paragraph."],["6","Step 5 again","A new extract and question, with less help."]],
  more:"The Classroom page has big, plain boards for the front of the room."
 };
+
+/* Hidden scraps (fifth pass, 9 Dec 2026), after Hereafter's familiars and the Victorian scrap sheets in the visual
+   references. Twelve small engraved pictures are tucked into the head of a page each. Tap one to find it: it says what it
+   is, and one thing about the novella or its Christmas, and it hangs on the tree on the title page. Found scraps are kept
+   in U.notes.scraps. Separate from Topper's list (EDNA), which are secrets to do; these are things to notice.
+   id; sym: an engraved symbol (ART.symbol); name; v: the view the scrap hides on, with a for the stave of #act; fact:
+   a sentence or two; quotations in « » must be in the novella. */
+const SCRAPS=[
+ {id:"coal",sym:"coal",name:"A lump of coal",v:"act",a:"1",fact:"Bob’s fire is so small that it looks like one coal. In Stave 5 Scrooge tells him to «buy another coal-scuttle before you dot another i»."},
+ {id:"cap",sym:"cap",name:"The extinguisher-cap",v:"act",a:"2",fact:"At the end of Stave 2 Scrooge pushes the extinguisher-cap down over the Ghost of Christmas Past, but he cannot hide its light, which streams out from under it."},
+ {id:"pudding",sym:"pudding",name:"The Cratchits’ pudding",v:"act",a:"3",fact:"It comes in «like a speckled cannon-ball», blazing with brandy, with holly stuck in the top. Nobody says it is a small pudding for a large family."},
+ {id:"turkey",sym:"turkey",name:"The prize Turkey",v:"act",a:"5",fact:"It is «twice the size of Tiny Tim», too heavy to carry, so Scrooge pays for a cab to take it to Camden Town."},
+ {id:"fiddle",sym:"fiddle",name:"The fiddle",v:"people",fact:"At Fezziwig’s ball the fiddler «tuned like fifty stomach-aches», and then played till everyone danced."},
+ {id:"holly",sym:"holly",name:"A sprig of holly",v:"glossary",fact:"Scrooge says that anyone who goes about wishing Merry Christmas should be «buried with a stake of holly through his heart». By Stave 5 he is wishing it to everyone."},
+ {id:"robin",sym:"robin",name:"A robin",v:"context",fact:"Victorian postmen wore red coats and were nicknamed robins, which is one reason robins began to appear on Christmas cards."},
+ {id:"card",sym:"card",name:"A Christmas card",v:"exam",fact:"The first Christmas card was printed in London in 1843, the same year A Christmas Carol was published."},
+ {id:"bells",sym:"bells",name:"The church bells",v:"quotes",fact:"Christmas morning in Stave 5 begins with the bells: «Clash, clang, hammer; ding, dong, bell». Dickens writes them twice, the second time backwards."},
+ {id:"scarf",sym:"scarf",name:"Bob’s comforter",v:"steps",fact:"Bob has no great-coat, only a long white comforter, and on Christmas Eve he goes down a slide on Cornhill, at the end of a lane of boys, twenty times."},
+ {id:"bowl",sym:"bowl",name:"A bowl of smoking bishop",v:"organiser",fact:"Smoking bishop is hot spiced wine with oranges. In Stave 5 Scrooge offers to talk over Bob’s affairs with a bowl of it."},
+ {id:"nightcap",sym:"nightcap",name:"Scrooge’s nightcap",v:"read",fact:"Before Marley comes, Scrooge puts on his dressing-gown, slippers and nightcap and sits down to his gruel: the hardest man in the City, ready for bed."}
+];
 
 /* Topper’s list (the engine calls it EDNA). Each secret: id, riddle, how (mechanic id, src/features/secrets.js), arg, hint, qid (optional), reveal.
    Mechanics used: type (arg typed anywhere, or into Search then Enter), tap (arg: brand, footer, lamp, title, prop.<id>, mount.<id>, q.<quote id>, bell),
@@ -5829,6 +6072,86 @@ const TEXT=[
 }
 ];
 
+/* Untangle a sentence, after Hereafter's Way in (fifth pass, 9 Dec 2026). Dickens's long sentences, one at a time, in the
+   reader: the pupil taps who (or what) acts, what they do, and to whom, what or where; then sees the sentence in plain
+   order and in everyday words, and why Dickens built it that way.
+   q: the sentence exactly as in TEXT, with markers {words|w} who or what acts, {words|v} the action, {words|o} to whom,
+   what or where. With the markers taken out, q must be word for word in TEXT (npm run check:quotes checks it).
+   a: the three questions asked in turn. k: optional labels for the three roles (default who, does, to whom or what).
+   p: the sentence in everyday words. why: one thing about how it is built, a reading. The reader shows a sentence in the
+   moment whose paragraphs contain it. */
+const UNTANGLE=[
+ {q:"{The cold within him|w} {froze|v} {his old features|o}, nipped his pointed nose, shrivelled his cheek, stiffened his gait; made his eyes red, his thin lips blue; and spoke out shrewdly in his grating voice.",
+  a:["What is doing all this to Scrooge?","What does it do first?","What does it freeze?"],
+  p:"The coldness inside him froze his face, sharpened his nose, shrank his cheeks, stiffened his walk, reddened his eyes, turned his lips blue and came out in his harsh voice.",
+  why:"One reading: the cold is the subject of every verb, so it acts on Scrooge as if it were a person. His meanness is doing things to his body."},
+ {q:"{Nobody|w} {ever stopped|v} {him|o} in the street to say, with gladsome looks,",
+  a:["Who is the sentence about? Careful: it is a word for no one.","What does nobody do?","Who is never stopped?"],
+  p:"No one ever stopped him in the street to greet him happily.",
+  why:"The sentence is built on Nobody, and the next few sentences are too: no beggar, no child, not even the blind men’s dogs. The repetition piles up how alone he is."},
+ {q:"{Scrooge|w} {took|v} {his melancholy dinner|o} in his usual melancholy tavern; and having read all the newspapers, and beguiled the rest of the evening with his banker’s-book, went home to bed.",
+  a:["Who acts?","What does he do first?","What does he take?"],
+  p:"Scrooge ate his gloomy dinner in his usual gloomy pub, read all the papers, passed the evening with his bank book, and went home to bed.",
+  why:"Melancholy twice, and usual: this is a routine, the same every night. His evening’s entertainment is his bank book."},
+ {q:"{He|w} {was conscious of|v} {a thousand odours|o} floating in the air, each one connected with a thousand thoughts, and hopes, and joys, and cares long, long, forgotten!",
+  a:["Who notices?","What happens to him?","What does he notice?"],
+  p:"He noticed a thousand smells in the air, each one tied to thoughts, hopes, joys and worries he had forgotten long ago.",
+  why:"The list of thoughts, and hopes, and joys, and cares keeps adding and, and, and, as memories do once they start. Long, long slows it down like a sigh."},
+ {q:"In {came|v} {a fiddler|w} with a music-book, and {went up to|v} {the lofty desk|o}, and made an orchestra of it, and tuned like fifty stomach-aches.",
+  a:["Who arrives? Careful: the verb comes before him.","What does he do?","Where does he go?"],
+  k:["who","does","where"],
+  p:"A fiddler came in with his music, climbed up to the high desk, used it as a stage and tuned up with a terrible noise.",
+  why:"In came puts the action first, so the party bursts in before we know who it is. Fifty stomach-aches is a joke: the narrator is enjoying it too."},
+ {q:"{He|w} was not alone, but {sat by|v} the side of {a fair young girl|o} in a mourning-dress: in whose eyes there were tears, which sparkled in the light that shone out of the Ghost of Christmas Past.",
+  a:["Who is the sentence about?","What does he do?","Beside whom?"],
+  k:["who","does","beside whom"],
+  p:"He was not alone: he sat beside a pretty young woman dressed in black, with tears in her eyes that shone in the Ghost’s light.",
+  why:"The sentence moves from him, to her, to her eyes, to her tears, to the Ghost’s light, like a camera closing in. The light from his past shows him what he has made her feel."},
+ {q:"{Heaped up|v} {on the floor|o}, to form a kind of throne, were {turkeys, geese, game, poultry, brawn, great joints of meat|w}, sucking-pigs, long wreaths of sausages, mince-pies, plum-puddings, barrels of oysters, red-hot chestnuts, cherry-cheeked apples, juicy oranges, luscious pears, immense twelfth-cakes, and seething bowls of punch, that made the chamber dim with their delicious steam.",
+  a:["What is heaped up? Careful: it comes late in the sentence.","What has been done with it all?","Where?"],
+  k:["what","is done","where"],
+  p:"A huge pile of Christmas food (turkeys, geese, meat, sausages, pies, puddings, fruit, cakes and punch) was heaped on the floor like a throne, steaming up the room.",
+  why:"Dickens holds back the subject and then pours out a list of seventeen foods. The sentence is as overloaded as the floor: plenty you can almost smell."},
+ {q:"{Mrs. Cratchit|w} {left|v} {the room|o} alone—too nervous to bear witnesses—to take the pudding up and bring it in.",
+  a:["Who acts?","What does she do?","What does she leave?"],
+  p:"Mrs Cratchit went out of the room on her own, too nervous to have anyone watching, to fetch the pudding.",
+  why:"The dashes break in with her nerves, as she might. A pudding is a family drama in this house, which is the joke and the warmth of it."},
+ {q:"From the foldings of its robe, {it|w} {brought|v} {two children|o}; wretched, abject, frightful, hideous, miserable.",
+  a:["Who acts? (It is the Spirit.)","What does it do?","What does it bring out?"],
+  p:"From the folds of its robe, the Spirit brought out two children: poor, wretched, frightening, ugly and miserable.",
+  why:"Five adjectives after a semicolon, with no and. The list does not soften or finish: the children are shown, not explained."},
+ {q:"{It|o} {was shrouded|v} in {a deep black garment|w}, which concealed its head, its face, its form, and left nothing of it visible save one outstretched hand.",
+  a:["What covers the Phantom?","What has been done to it?","What is covered?"],
+  k:["what","is done","to what"],
+  p:"A deep black robe covered it, hiding its head, face and body, so that all you could see was one pointing hand.",
+  why:"Was shrouded is passive: we never see who dressed it, and a shroud is what the dead are wrapped in. Head, face, form: each thing taken away leaves only the hand."},
+ {q:"{Upon the floor within|o}, {were piled up|v} {heaps of rusty keys, nails, chains, hinges|w}, files, scales, weights, and refuse iron of all kinds.",
+  a:["What is piled up? It comes after the verb.","What has been done with it?","Where?"],
+  k:["what","is done","where"],
+  p:"Heaps of rusty keys, nails, chains, hinges, files, scales, weights and scrap iron were piled on the floor inside.",
+  why:"Set it beside the heaped-up feast in Stave 3: the same inverted shape, but here the heap is rusty scrap. One reading: it is Marley’s chain broken up for sale."},
+ {q:"{The mother|w} {laid|v} {her work|o} upon the table, and put her hand up to her face.",
+  a:["Who acts?","What does she do first?","What does she put down?"],
+  p:"Mrs Cratchit put down her sewing and covered her face.",
+  why:"A short, plain sentence in a stave full of long ones. Dickens does not tell us she is crying: we see her hand go up."},
+ {q:"{Scrooge|w} crept towards it, trembling as he went; and following the finger, {read|v} upon the stone of the neglected grave {his own name|o}, Ebenezer Scrooge.",
+  a:["Who acts?","What does he do at the end?","What does he read?"],
+  p:"Shaking, Scrooge crept towards the grave, followed the pointing finger and read his own name on the stone: Ebenezer Scrooge.",
+  why:"Dickens makes us wait: crept, trembling, following, upon the stone, neglected grave. His own name is held back to the last words of the sentence, as it is from Scrooge."},
+ {q:"Running to the window, {he|w} {opened|v} {it|o}, and put out his head.",
+  a:["Who acts?","What does he do?","What does he open?"],
+  p:"He ran to the window, opened it and leaned out.",
+  why:"Three quick actions, the opposite of Stave 1, where he shut himself in and checked every room."},
+ {q:"{He|w} went to church, and walked about the streets, and watched the people hurrying to and fro, and patted children on the head, and questioned beggars, and looked down into the kitchens of houses, and up to the windows, and {found|v} that {everything could yield him pleasure|o}.",
+  a:["Who acts?","What does he discover at the end? Find the last verb.","What does he find?"],
+  p:"He went to church, walked the streets, watched people, patted children, talked to beggars, looked into kitchens and windows, and found that everything could make him happy.",
+  why:"And, and, and: the list goes on like a happy walk. Set it beside Nobody ever stopped him in Stave 1: now he stops for everyone."},
+ {q:"Some people laughed to see the alteration in him, but {he|w} {let|v} {them|o} laugh, and little heeded them;",
+  a:["Who acts, after the but?","What does he do?","Whom does he let laugh?"],
+  p:"Some people laughed at how much he had changed, but he let them, and hardly noticed.",
+  why:"Scrooge, who once hated other people’s merriment, now lets them laugh at him. The but turns the sentence the way he has turned."}
+];
+
 /* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words).
    Quotations in “ ” must be in the novella. Shapes and timings are advice, not AQA rules. */
 const THESIS={
@@ -6083,7 +6406,7 @@ const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","The novella"],["read","Read it"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)])),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
- write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.drc","Draft, revise, compare"],["write.timed","45-minute practice"]],
+ write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft, revise, compare"],["write.timed","45-minute practice"]],
  exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
@@ -6126,6 +6449,7 @@ function render(keep){
   try{autoNext(r)}catch(e){console.error(e)}
   try{dykSlip(r)}catch(e){console.error(e)}
   try{eggTag()}catch(e){console.error(e)}
+  try{if(typeof scrapsPlace==="function")scrapsPlace(r)}catch(e){console.error(e)}
   try{cameoPlay()}catch(e){console.error(e)}
   if(!same){RENDERS++;try{trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
   try{setTimeout(checkSeals,80)}catch(e){}
@@ -6787,6 +7111,7 @@ VIEWS.read=(a,b)=>{
      <span class="lab" id="rd-hl">Mark</span><span class="seg" role="group" aria-labelledby="rd-hl">${segBtns("rdHl",hl,[["bank","Lines to know"],["speech","Speech"]])}</span>
      ${"speechSynthesis" in window?`<button type="button" class="tog" data-act="rdAloud" data-egg="aloud" aria-pressed="${!!V.rdAloud}">${V.rdAloud?"Stop reading":"Read aloud"}</button>`:""}
     </div>
+    ${utBox(t.n,pa,pb)}
     <div class="reader rd-text${hl==="speech"?" rd-speech":""}${gl==="margin"?" rd-margin":""}">${pre}${readPartHTML(t,k,hit)}</div>
     <footer class="rd-foot">${prev?`<button type="button" class="btn sm" data-go="read.${prev[0]}.p${prev[1]+1}">← ${esc(pname(prev))}</button>`:"<span></span>"}${next?`<button type="button" class="btn sm pri" data-go="read.${next[0]}.p${next[1]+1}">${esc(pname(next))} →</button>`:goBtn("act."+t.n,"About this stave","sm pri")}</footer>
    </article>
@@ -6805,6 +7130,47 @@ ACT.rdAloud=()=>{try{if(V.rdAloud){speechSynthesis.cancel();V.rdAloud=false;rere
   const txt=[...document.querySelectorAll("#main .rd-p")].map(e=>e.textContent.replace(/\s+/g," ")).join(" ");if(!txt)return;
   speechSynthesis.cancel();const ch=txt.match(/[^.!?]+[.!?”’]*\s*/g)||[txt];V.rdAloud=true;
   ch.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang="en-GB";u.rate=+S.rate||.95;if(i===ch.length-1)u.onend=()=>{V.rdAloud=false;rerender()};speechSynthesis.speak(u)});rerender()}catch(e){}};
+/* ---------- Untangle a sentence (UNTANGLE, untangle.js), after Hereafter's Way in (fifth pass, 9 Dec 2026) ----------
+   In the reader, folded above the text: one of Dickens's long sentences from this moment. The pupil taps who (or what)
+   acts, then the action, then to whom, what or where; then the sentence comes back in plain order, in everyday words,
+   and with one thing about how it is built. For this visit only (V.ut); nothing is saved. */
+const UNT=typeof UNTANGLE!=="undefined"?UNTANGLE:[];
+const UT_R=["w","v","o"],UT_K=["who","does","to whom or what"];
+const utPlain=q=>q.replace(/\{([^|}]+)\|[wvo]\}/g,"$1");
+/* tokens: [text, role or "", trailing punctuation] */
+function utToks(q){const T=[],rx=/\{([^|}]+)\|([wvo])\}|(\S+)/g;let m;
+  while((m=rx.exec(q))){if(m[1]!=null)T.push([m[1],m[2],""]);else if(/^[^A-Za-z’‘“]+$/.test(m[3])&&T.length)T[T.length-1][2]+=m[3];else T.push([m[3],"",""])}return T}
+/* the sentences whose paragraph falls in paragraphs a..b of stave n */
+const utFor=(n,a,b)=>{const T=TXT.find(t=>+t.n===+n);if(!T)return [];return UNT.filter(u=>{const s=utPlain(u.q);for(let i=a;i<=b;i++)if(T.p[i]&&T.p[i].includes(s))return true;return false})};
+const utS=key=>{const s=V.ut||(V.ut={});return s[key]||(s[key]={i:0,step:0,miss:"",shown:false,txt:""})};
+function utInner(key,L){const s=utS(key),d=L[s.i%L.length],T=utToks(d.q),K=d.k||UT_K,done=s.shown||s.step>=3,seen=r=>done||UT_R.indexOf(r)<s.step;
+  let h=`<p class="ut-count">Sentence ${s.i%L.length+1} of ${L.length}</p>`;
+  if(!done)h+=`<p class="ut-ask" id="ut-ask-${key}"><b>${esc(d.a[s.step])}</b> Tap the word${UT_R[s.step]==="w"?"":"s"} that answer it.</p>`;
+  h+=`<p class="ut-line"${done?"":` role="group" aria-labelledby="ut-ask-${key}"`}>${T.map((t,i)=>{const r=t[1]&&seen(t[1])?t[1]:"",lab=r?`<span class="sr"> (${esc(K[UT_R.indexOf(r)])})</span>`:"";
+    return done?`<span class="ut-t${r?" ut-"+r:""}">${esc(t[0])}${lab}</span>${esc(t[2])}`:`<button type="button" class="ut-t${r?" ut-"+r:""}" data-act="utTok" data-i="${i}">${esc(t[0])}${lab}</button>${esc(t[2])}`}).join(" ")}</p>
+   <p class="ut-key" aria-hidden="true">${UT_R.map((r,j)=>`<span class="ut-${r}">${esc(K[j])}</span>`).join("")}</p>
+   <p class="ut-miss" role="status">${esc(s.miss)}</p>`;
+  if(!done)return h+`<div class="row"><button type="button" class="btn sm" data-act="utShow">Just show me</button></div>`;
+  const part=r=>T.filter(t=>t[1]===r).map(t=>t[0]).join(" … ");
+  h+=`<p class="lab">In plain order</p><p class="ut-plain">${UT_R.map(r=>`<span class="ut-${r}">${esc(part(r))}</span>`).join(' <span aria-hidden="true">→</span> ')}</p>
+   <p class="lab">In everyday words</p><p class="ut-p">${esc(d.p)}</p>
+   ${d.why?`<p class="lab">How it is built</p><p class="ut-why">${esc(d.why)}</p>`:""}
+   <label class="lab" for="ut-in-${key}">Now say it your way</label><textarea id="ut-in-${key}" data-in="utTxt" rows="2" placeholder="In my words…">${esc(s.txt)}</textarea>
+   <div class="row"><button type="button" class="btn sm" data-act="utCopy">Copy</button>${L.length>1?`<button type="button" class="btn sm" data-act="utNext">Another sentence</button>`:""}<span class="ut-note">Nothing is saved or marked.</span></div>`;
+  return h}
+function utBox(n,a,b){const L=utFor(n,a,b);if(!L.length)return "";const key=n+"-"+a;
+  return `<details class="rd-ut" data-ut="${key}"${V.utOpen===key?" open":""}><summary><span class="rd-ut-ic" aria-hidden="true">↻</span><span><b>Untangle a sentence</b><small>Dickens writes long. Find who does what, and the sentence comes untangled.</small></span></summary><div class="rd-ut-in">${utInner(key,L)}</div></details>`}
+const utBoxOf=b=>{const box=b.closest(".rd-ut");if(!box)return null;const key=box.dataset.ut,[n,a]=key.split("-").map(Number),R=partRanges(n),r=R.find(([x])=>x===a)||[a,a];return {box,key,L:utFor(n,r[0],r[1])}};
+const utRedraw=(o,focus)=>{const inner=o.box.querySelector(".rd-ut-in");inner.innerHTML=utInner(o.key,o.L);const f=focus&&inner.querySelector(focus);if(f)f.focus()};
+ACT.utTok=b=>{const o=utBoxOf(b);if(!o)return;const s=utS(o.key),d=o.L[s.i%o.L.length],t=utToks(d.q)[+b.dataset.i],r=UT_R[s.step];if(!t||!r)return;
+  if(t[1]===r){s.step++;s.miss=s.step<3?"Yes. Next: "+d.a[s.step]:"Untangled.";utRedraw(o,s.step>=3?".ut-plain":`[data-i="${b.dataset.i}"]`);return}
+  s.miss=r==="w"?"Not that one. Look for who or what is doing the action: it may come after the verb.":r==="v"?"Not that one. Look for the action word: it may come first, or be in two parts.":"Not that one. Look for who, what or where the action is done to.";
+  utRedraw(o,`[data-i="${b.dataset.i}"]`)};
+ACT.utShow=b=>{const o=utBoxOf(b);if(!o)return;utS(o.key).shown=true;utS(o.key).miss="";utRedraw(o,".ut-plain")};
+ACT.utNext=b=>{const o=utBoxOf(b);if(!o)return;const s=utS(o.key);Object.assign(s,{i:s.i+1,step:0,miss:"",shown:false,txt:""});utRedraw(o,".ut-t")};
+ACT.utCopy=b=>{const o=utBoxOf(b);if(!o)return;const v=(o.box.querySelector("textarea")||{}).value||"";if(v.trim())copyText(v.trim());else{const ta=o.box.querySelector("textarea");if(ta)ta.focus()}};
+IN.utTxt=t=>{const o=utBoxOf(t);if(o)utS(o.key).txt=t.value};
+document.addEventListener("toggle",e=>{const d=e.target;if(d instanceof HTMLDetailsElement&&d.classList.contains("rd-ut"))V.utOpen=d.open?d.dataset.ut:null},true);
 /* ================= VIEWS: people and ideas ================= */
 const ARC_NOTE={changes:"Is changed by the story: look for the moment it starts.",unchanged:"Stays as they are, which is part of what Dickens says through them.",between:"Moves, but not all the way: the question is how far."};
 /* one word for each stave: PEOPLE[].path */
@@ -7809,6 +8175,35 @@ function curtainCallCheck(){
   S.curtainCall=true;save();drawTools();
   setTimeout(()=>toast("That is the whole list. All the year is now in Settings, under Lighting."),400)}
 AFTER.person=a=>{};
+/* ================= Hidden scraps (SCRAPS, scraps.js; fifth pass, 9 Dec 2026) =================
+   After Hereafter's familiars. One small engraved scrap sits in the head of each page that has one (SCRAPS[].v, and .a
+   for a stave). Tap it to find it: a note opens in place with its name and one fact, and it hangs on the tree on the
+   title page. Found scraps live in U.notes.scraps ({id:1}); a found scrap stays where it was, quieter, to tap again.
+   Nothing moves under calm or reduced motion. */
+const SCR=typeof SCRAPS!=="undefined"?SCRAPS:[];
+const scrGot=()=>{const o=nb("scraps");return o&&typeof o==="object"?o:{}};
+const scrSVG=k=>(ART.symbol&&ART.symbol[k])||"";
+function scrapsPlace(r){
+  const S=SCR.find(s=>s.v===r.v&&(!s.a||String(s.a)===String(r.a)));if(!S)return;
+  const h=document.querySelector("#main .view > header.head")||document.querySelector("#main .view header");if(!h||h.querySelector(".scrap"))return;
+  const got=!!scrGot()[S.id];
+  h.insertAdjacentHTML("beforeend",`<span class="scrap-wrap"><button type="button" class="scrap${got?" got":""}" data-act="scrapTap" data-id="${S.id}" aria-expanded="false" aria-label="${got?esc(S.name)+": found":"Something small is tucked in here"}" title="${got?esc(S.name):"Something small is tucked in here"}">${scrSVG(S.sym)}</button><span class="scrap-note" role="status" hidden></span></span>`)}
+ACT.scrapTap=b=>{const S=SCR.find(s=>s.id===b.dataset.id);if(!S)return;const note=b.nextElementSibling,open=b.getAttribute("aria-expanded")==="true";
+  if(open){b.setAttribute("aria-expanded","false");note.hidden=true;return}
+  const g=scrGot(),fresh=!g[S.id];if(fresh){g[S.id]=1;nbSet("scraps",g);save()}
+  const n=Object.keys(scrGot()).filter(k=>SCR.some(s=>s.id===k)).length;
+  note.innerHTML=`<b>${esc(S.name)}</b> ${rich(S.fact)}<small>${fresh?`Found. It is hung on the tree on the title page: ${n} of ${SCR.length}.`:`${n} of ${SCR.length} found.`}${n===SCR.length&&fresh?" That is every one. The tree is lit.":""}</small>`;
+  note.hidden=false;b.classList.add("got");b.setAttribute("aria-expanded","true");b.setAttribute("aria-label",S.name+": found");b.title=S.name};
+/* the tree on the title page: twelve hooks, a found scrap on each it has earned, in the order they were listed */
+const SCR_HOOK=[[60,30],[46,48],[74,46],[38,66],[60,62],[84,64],[30,86],[50,82],[72,84],[92,86],[40,104],[80,104]];
+function scrapTree(){if(!SCR.length)return "";const g=scrGot(),n=SCR.filter(s=>g[s.id]).length,all=n===SCR.length;
+  const orn=SCR.map((s,i)=>{const [x,y]=SCR_HOOK[i%SCR_HOOK.length];return g[s.id]?`<g class="scr-orn" transform="translate(${x-9} ${y-6}) scale(.28)">${(scrSVG(s.sym).match(/<g class="sy[\s\S]*<\/g>(?=<\/svg>)/)||[""])[0]}</g><path class="scr-hook" d="M${x} ${y-9}V${y-5}"/>`:`<circle class="scr-ring" cx="${x}" cy="${y}" r="2.4"/>`}).join("");
+  return `<div class="scr-tree${all?" lit":""}"><svg class="st" viewBox="0 0 120 130" aria-hidden="true" focusable="false">
+   <path class="scr-fir" d="M60 4L74 26H66L84 46H72L94 68H80L104 92H86L112 116H8L34 92H16L40 68H26L48 46H36L54 26H46Z"/>
+   <path class="scr-fir-h" d="M60 4L74 26H66L84 46H72L94 68H80L104 92H86L112 116H60Z"/>
+   <rect class="scr-pot" x="52" y="116" width="16" height="12" rx="1"/>
+   ${all?`<path class="scr-star" d="M60 0l2.4 5 5.4.6-4 3.7 1.1 5.4L60 12l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>`:""}${orn}</svg>
+   <p class="scr-cap"><b>${n} of ${SCR.length} scraps found.</b> ${n?"":"Twelve small pictures are tucked into the pages. "}Each one you tap hangs here.</p></div>`}
 const MAP_FIRST=typeof SITE!=="undefined"&&SITE.first||{};
 /* the numbered parts of the text (staves), in order */
 const STV=()=>ACTL.map(a=>a.n).filter(n=>/^\d+$/.test(String(n))).map(Number);
@@ -7848,6 +8243,8 @@ function traceScope(steps,W,ph){
   for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k],h=Math.min(ph?22:34,8+Math.abs(b-a)*.18);s+=`<path class="tr-arc" d="M${a.toFixed(1)} ${Y} Q${((a+b)/2).toFixed(1)} ${(Y-2*h).toFixed(1)} ${b.toFixed(1)} ${Y}"/>`}
   return s+`</svg>`}
 VIEWS.trace=(kind,id)=>{
+  /* with nothing chosen, open on Scrooge's own thread, as Hereafter opens on a motif, never on an empty picker (fifth pass) */
+  if(!kind&&PERSON("scrooge")){kind="person";id="scrooge"}
   const k=kind==="idea"?"idea":kind==="person"?"person":kind==="motif"?"motif":"",tid=k?id:"";
   const ok=k==="person"?!!PERSON(tid)||TRACE_WHO.includes(tid):k==="idea"?!!IDEA(tid):k==="motif"?!!MOTIF(tid):false;
   const steps=ok?traceSteps(k,tid):[],open=steps.filter(st=>frAllowed(st.act)),hid=steps.length-open.length;
@@ -7983,6 +8380,7 @@ const qBlock=()=>{const p=PQ(wqid());return p?`<blockquote class="pq-focus"><p c
 const wcount=s=>{s=String(s||"").trim();return s?s.split(/\s+/).length:0};
 const WRITE_CARDS=[["thesis","Thesis builder","Build one sentence that answers the question.",()=>!!THS],["plan","Essay planner","A stance, three paragraphs and a rival reading, for one question.",()=>true],
  ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
+ ["fix","Find and fix","An answer with the mistakes examiners see every year. Find them, name them, fix them.",()=>typeof FIXIT!=="undefined"&&FIXIT.length>0],["twoq","Two questions, one extract","The same lines, chosen for two different questions.",()=>typeof TWOQ!=="undefined"&&TWOQ.length>0],
  ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","45-minute practice","Plan, write and check against the clock.",()=>true]];
 VIEWS.write=(a)=>{
   const f=WRITE_VIEWS[a];if(f)return f();
@@ -8123,6 +8521,67 @@ function timedStageText(){if(!T||T.id!=="timed45")return "Press Start when you a
   return T.left<=0?"Time. Put your pen down.":m<5?"Plan (first five minutes).":m<40?"Write (until about forty minutes).":"Check: spelling, punctuation and one sentence you could sharpen."}
 setInterval(()=>{const s=document.getElementById("timed-stage");if(s)s.textContent=timedStageText()},1000);
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("textarea.ta[data-store$='.text']")&&e.target.dataset.store.indexOf("notes.timed.")===0){const w=document.getElementById("timed-wc");if(w)w.textContent=wcount(e.target.value)}});
+
+/* ---------- Find and fix (FIXIT, FIX_TYPES, fixit.js; fifth pass, 9 Dec 2026), after Hereafter's Find and fix ----------
+   An answer to a past question, with the mistakes AQA's examiner reports name. Tap a sentence, say what kind of mistake
+   it is, then Check. The best score per answer is kept in U.notes.fix.<id> ("found/total"), the pupil's own fixes in
+   U.notes.fixta.<id>.<sentence>. At Must know the kinds of mistake are open and each answer says how many there are. */
+const FXL=typeof FIXIT!=="undefined"?FIXIT:[],FXT=typeof FIX_TYPES!=="undefined"?FIX_TYPES:{};
+const fxS=()=>V.fx||(V.fx={i:0,flag:{},act:null,checked:false,shown:false});
+const fxSents=E=>{const L=[];E.p.forEach((para,pi)=>para.forEach((s,si)=>L.push({id:pi+"-"+si,s})));return L};
+const fxBest=id=>{const v=nb("fix."+id);return typeof v==="string"&&/^\d{1,2}\/\d{1,2}$/.test(v)?v:""};
+WRITE_VIEWS.fix=()=>{
+  if(!FXL.length)return `${head("Write","Find and fix","")}${empty("Find and fix is not written yet")}`;
+  const F=fxS(),E=FXL[Math.min(F.i,FXL.length-1)],S=fxSents(E),errs=S.filter(x=>x.s.k),P=PQ(E.pq),nf=Object.keys(F.flag).length;
+  const sent=x=>{const fl=F.flag[x.id],c=["fx-s"];if(fl!=null)c.push("flag");if(F.act===x.id)c.push("act");
+    if(F.checked){if(x.s.k&&fl!=null)c.push("found");else if(x.s.k)c.push("missed");else if(fl!=null)c.push("wrong")}
+    const tag=fl?`<span class="fx-tag">${esc(FXT[fl][0])}</span>`:"";
+    return F.checked?`<span class="${c.join(" ")}">${rich(x.s.t,{plain:true})}${tag}</span>`:`<button type="button" class="${c.join(" ")}" data-act="fxSent" data-id="${x.id}" aria-pressed="${fl!=null}">${rich(x.s.t,{plain:true})}${tag}</button>`};
+  let h=`${head("Write","Find and fix","Each answer has mistakes of the kinds examiners point out every year. Find them, name them, then fix them.")}
+  <div class="row fx-pick" role="group" aria-label="Choose an answer">${FXL.map((x,k)=>`<button type="button" class="tog" data-act="fxPick" data-i="${k}" aria-pressed="${k===F.i}">${esc(x.n)}${fxBest(x.id)?` <span class="fx-best">${esc(fxBest(x.id))}</span>`:""}</button>`).join("")}</div>
+  ${P?`<blockquote class="pq-focus"><p class="lab">${esc(String(P.series||P.year))}</p><p class="pq-q">${rich(P.q)}</p></blockquote>`:""}
+  <p class="fx-do">This answer has <b>${errs.length} mistakes</b>. Tap a sentence you think is wrong, then choose what kind of mistake it is. When you have found them all, press <b>Check</b>.</p>
+  <details class="fx-types"${S_SHOW()===1?" open":""}><summary>The kinds of mistake</summary><ul>${Object.keys(FXT).map(k=>`<li><b>${esc(FXT[k][0])}.</b> ${esc(FXT[k][1])}</li>`).join("")}</ul></details>
+  <div class="fx-essay">${E.p.map((para,pi)=>`<p>${para.map((s,si)=>sent({id:pi+"-"+si,s})).join(" ")}</p>`).join("")}</div>`;
+  if(F.act&&!F.checked){const x=S.find(y=>y.id===F.act);
+    h+=`<div class="fx-kind" role="group" aria-labelledby="fx-kh"><p class="lab" id="fx-kh">What kind of mistake is it?</p><p class="fx-picked">${rich(x.s.t.length>110?x.s.t.slice(0,108)+"…":x.s.t,{plain:true})}</p><div class="row">${Object.keys(FXT).map(k=>`<button type="button" class="tog" data-act="fxKind" data-k="${k}" aria-pressed="${F.flag[F.act]===k}" title="${esc(FXT[k][1])}">${esc(FXT[k][0])}</button>`).join("")}<button type="button" class="tog fx-un" data-act="fxKind" data-k="">Not a mistake after all</button></div></div>`}
+  h+=`<div class="row fx-row">${F.checked?`<button type="button" class="btn" data-act="fxAgain">Try again</button>`:`<button type="button" class="btn pri" data-act="fxCheck"${nf?"":" disabled"}>Check (${nf} flagged)</button>`}<button type="button" class="btn" data-act="fxShow">Show all the mistakes</button>${F.i<FXL.length-1?`<button type="button" class="btn" data-act="fxPick" data-i="${F.i+1}">Next answer →</button>`:""}</div>`;
+  if(F.checked){const found=errs.filter(x=>F.flag[x.id]!=null),named=errs.filter(x=>F.flag[x.id]===x.s.k),wrong=S.filter(x=>!x.s.k&&F.flag[x.id]!=null);
+    h+=`<div class="fx-fb${found.length===errs.length&&!wrong.length?" ok":""}" role="status"><p><b>You found ${found.length} of ${errs.length}</b>, and named ${named.length} correctly.${wrong.length?` ${wrong.length===1?"One of your flags was a sentence that does its job, so it takes one off your score.":wrong.length+" of your flags were sentences that do their job, so each takes one off your score."}`:""}</p></div>
+    <ol class="fx-fixes">${errs.map(x=>{const fl=F.flag[x.id];return `<li class="${fl!=null?"got":"miss"}"><p class="fx-bad"><span class="lab">${fl!=null?"Found":"Missed"} · ${esc(FXT[x.s.k][0])}${fl&&fl!==x.s.k?` (you said: ${esc(FXT[fl][0])})`:""}</span><s>${esc(x.s.t)}</s></p><p class="fx-why">${esc(x.s.why)}</p>
+      <label class="lab" for="${fid("notes.fixta."+E.id+"."+x.id)}">Your fix</label>${ta("notes.fixta."+E.id+"."+x.id,"Write the sentence again so that it works…",2,"Your fix")}
+      <details class="fx-good"><summary>Show a fix</summary><p>${rich(x.s.fix)}</p></details></li>`}).join("")}</ol>
+    ${wrong.length?`<div class="fx-fine"><p class="lab">These sentences do their job</p><ul>${wrong.map(x=>`<li><b>${rich(x.s.t,{plain:true})}</b> ${esc(x.s.why||"")}</li>`).join("")}</ul></div>`:""}`}
+  return h+nextStep([["Two questions, one extract","Choose the lines a question needs.",`data-go="write.twoq"`],["Sentence upgrade","Make one weak sentence strong.",`data-go="write.upgrade"`]])};
+const S_SHOW=()=>+S.show||1;
+ACT.fxPick=b=>{V.fx={i:+b.dataset.i,flag:{},act:null,checked:false,shown:false};rerender()};
+ACT.fxSent=b=>{const F=fxS();F.act=b.dataset.id;rerender();const k=document.querySelector(".fx-kind button");if(k)k.focus()};
+ACT.fxKind=b=>{const F=fxS(),id=F.act;if(!id)return;if(b.dataset.k)F.flag[id]=b.dataset.k;else delete F.flag[id];F.act=null;rerender();const s=document.querySelector(`.fx-s[data-id="${id}"]`);if(s)s.focus()};
+ACT.fxCheck=()=>{const F=fxS(),E=FXL[F.i],S=fxSents(E),n=S.filter(x=>x.s.k).length,found=S.filter(x=>x.s.k&&F.flag[x.id]!=null).length,wrong=S.filter(x=>!x.s.k&&F.flag[x.id]!=null).length,sc=Math.max(0,found-wrong);
+  F.checked=true;F.act=null;const prev=fxBest(E.id),pn=prev?+prev.split("/")[0]:-1;if(!F.shown&&sc>pn){nbSet("fix."+E.id,sc+"/"+n);save()}rerender();const f=document.querySelector(".fx-fb");if(f)f.scrollIntoView({block:"nearest"})};
+ACT.fxAgain=()=>{const F=fxS();V.fx={i:F.i,flag:{},act:null,checked:false,shown:false};rerender()};
+ACT.fxShow=()=>{const F=fxS(),E=FXL[F.i];fxSents(E).forEach(x=>{if(x.s.k&&F.flag[x.id]==null)F.flag[x.id]=x.s.k});F.checked=true;F.shown=true;F.act=null;rerender()};
+
+/* ---------- Two questions, one extract (TWOQ): the same lines, chosen for different questions (examiners' advice: task first) ---------- */
+const TQL=typeof TWOQ!=="undefined"?TWOQ:[];
+const tqS=()=>V.tq||(V.tq={i:0,pick:{},checked:false});
+WRITE_VIEWS.twoq=()=>{
+  if(!TQL.length)return `${head("Write","Two questions, one extract","")}${empty("Not written yet")}`;
+  const T=tqS(),Q=TQL[Math.min(T.i,TQL.length-1)],X=XT(Q.x),P=Q.qs.map(PQ),lab=["Question A","Question B","Both"];
+  const done=Object.keys(T.pick).length,right=Q.lines.filter((l,i)=>T.pick[i]===l.to).length;
+  return `${head("Write","Two questions, one extract","The same extract can answer different questions, but not with the same lines. For each line, choose the question it serves best.")}
+  <div class="row" role="group" aria-label="Choose an extract">${TQL.map((x,k)=>{const e=XT(x.x);return `<button type="button" class="tog" data-act="tqPick" data-i="${k}" aria-pressed="${k===T.i}">${esc(e?e.title:x.x)}</button>`}).join("")}</div>
+  <div class="tq-qs">${P.map((p,j)=>p?`<blockquote class="pq-focus tq-q"><p class="lab">${lab[j]} · ${esc(String(p.series||p.year))}</p><p class="pq-q">${rich(p.q)}</p></blockquote>`:"").join("")}</div>
+  ${X?`<p class="tq-x">From <b>${esc(X.title)}</b>, ${esc(actLabel(X.n))}. ${goBtn("extract."+X.id,"Read the whole extract","sm")}</p>`:""}
+  <p class="advice-label tq-hint" data-d="1"><span class="badge lab-note">A way to think</span> ${esc(Q.hint)}</p>
+  <ol class="tq-lines">${Q.lines.map((l,i)=>{const p=T.pick[i];return `<li class="${T.checked?(p===l.to?"ok":"no"):""}"><p class="tq-l">“${esc(l.q)}”</p><div class="seg" role="group" aria-label="Which question does it serve?">${lab.map((t,v)=>`<button type="button" data-act="tqSet" data-l="${i}" data-v="${v}" aria-pressed="${p===v}"${T.checked?" disabled":""}>${t}</button>`).join("")}</div>${T.checked?`<p class="tq-why"><b>${p===l.to?"Yes":"Better: "+lab[l.to]}.</b> ${esc(l.why)}</p>`:""}</li>`}).join("")}</ol>
+  <div class="row">${T.checked?`<button type="button" class="btn" data-act="tqAgain">Try again</button>`:`<button type="button" class="btn pri" data-act="tqCheck"${done?"":" disabled"}>Check (${done} of ${Q.lines.length} chosen)</button>`}${T.i<TQL.length-1?`<button type="button" class="btn" data-act="tqPick" data-i="${T.i+1}">Next extract →</button>`:""}</div>
+  ${T.checked?`<div class="fx-fb${right===Q.lines.length?" ok":""}" role="status"><p><b>${right} of ${Q.lines.length}</b> matched. The point is the choosing: in the exam, pick the three or four lines that do most for the question you have, and leave the rest.</p></div>`:""}
+  ${nextStep([["Find and fix","Spot the mistakes examiners see every year.",`data-go="write.fix"`],["Extract to essay","Take one extract all the way to an answer.",`data-go="extract"`]])}`};
+ACT.tqPick=b=>{V.tq={i:+b.dataset.i,pick:{},checked:false};rerender()};
+ACT.tqSet=b=>{const T=tqS();T.pick[+b.dataset.l]=+b.dataset.v;rerender();const f=document.querySelector(`[data-act="tqSet"][data-l="${b.dataset.l}"][data-v="${b.dataset.v}"]`);if(f)f.focus()};
+ACT.tqCheck=()=>{tqS().checked=true;rerender()};
+ACT.tqAgain=()=>{const T=tqS();V.tq={i:T.i,pick:{},checked:false};rerender()};
 /* ================= VIEW: Extract to essay (#extract[.<xid>[.<focus>]]) =================
    After Hereafter's page of the same name (9 Dec 2026). A real extract from the novella (EXTRACTS: a stave and a run of
    paragraphs from TEXT) printed as the paper prints it, with a glossary beside it, and an exam-style question on a chosen
@@ -8600,6 +9059,7 @@ VIEWS.home=()=>{
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
    ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} staves and looked closer at ${P.looked} of ${QB.filter(q=>q.ex).length} lines</p>`:""}
+   ${typeof scrapTree==="function"?scrapTree():""}
    <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
   </div>
  </div>

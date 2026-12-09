@@ -45,6 +45,7 @@ VIEWS.home=()=>{
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
    ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} staves and looked closer at ${P.looked} of ${QB.filter(q=>q.ex).length} lines</p>`:""}
+   ${typeof scrapTree==="function"?scrapTree():""}
    <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
   </div>
  </div>

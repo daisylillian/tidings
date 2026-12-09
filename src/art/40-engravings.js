@@ -104,7 +104,8 @@
   /* a sash window, lit, snow on the sill */
   window:()=>R("qk",8,4,48,54)+R("qh",50,4,6,54)+R("qg",13,9,38,42)+P("qgl","M13 9H51V51H13Z").replace('class="qgl"','class="qg" opacity=".0"')+L("qs","M32 9V51M13 23H51M13 37H51",2.4)+L("qs","M19.3 9V51M25.6 9V23M38.4 9V23M44.7 9V51",.0)+P("qr","M13 9H22C20 18 21 30 19 51H13Z")+P("qr","M51 9H42C44 18 43 30 45 51H51Z")+L("qs","M16 12C17 24 16 38 15.6 50M48 12C47 24 48 38 48.4 50",.6)+P("qk qplat","M4 52C14 48 50 48 60 52L60 58H4Z")+P("qk qplat","M10 9C16 12 22 11 28 9ZM54 9C48 12.6 40 12 36 9Z"),
   /* Bob's comforter */
-  scarf:()=>G("translate(32 0) scale(1.4 1) translate(-32 0)",C("qk",32,6,3.4)+L("qs","M32 9.4V15",2.2)+P("qk","M21 15C26 12.6 38 12.6 43 15L47 57H37.6L32 20.6L26.4 57H17Z")+P("qh","M38.6 17L47 57H41Z")+L("qs","M25.6 20L21.6 55M38.4 20L42.4 55M30 17C31 19 33 19 34 17",.55)+P("qr","M18.4 46.5H28.2L27.8 50H18Z")+P("qr","M35.8 46.5H45.6L46 50H36.2Z")+L("qs","M18 57V62.4M20.6 57V62.6M23.2 57V62.4M25.8 57V62.6M38.4 57V62.4M41 57V62.6M43.6 57V62.4M46.2 57V62.6",.8)),
+  /* Bob's long white comforter, hung on a peg: two ends of different lengths, red bars, fringes (fifth pass: the old one read as trousers) */
+  scarf:()=>G("translate(32 0) scale(1.3 1) translate(-32 0)",C("qk",32,7,2.6)+L("qs","M32 4V2",1.6)+P("qk","M26 10C22 24 21 40 20 54H30C30 40 31 26 32 13Z")+P("qh","M28.5 16C27 30 26.4 42 26 54H30C30 40 31 26 32 13Z")+P("qk","M38 10C42 22 44 34 46 46H36.4C35.6 34 34.4 24 32 13Z")+P("qh","M40 16C42 26 43.4 36 44.6 46H40.4C39.6 36 38.6 26 36.6 16Z")+P("qk","M25 11C27 5 37 5 39 11C36 9 28 9 25 11Z")+L("qsr","M21.6 44.5H30.2M21.3 48.5H30.1",2.2)+L("qsr","M35.8 36H43.8M36.1 40H44.6",2.2)+L("qs","M21 54V59.5M23.6 54V59.5M26.2 54V59.5M28.8 54V59.5M37 46V51.5M39.6 46V51.5M42.2 46V51.5M44.8 46V51.5",.9)),
   /* a house, snow on its roof: Fan's "home" */
   house:()=>P("qk","M8 27L32 12L56 27V58H8Z")+P("qh","M44 19.5L56 27V58H44Z")+L("qsp","M8 33H56M8 39H26M38 39H56M8 45H26M38 45H56M8 51H26M38 51H56",.45)+P("qk qplat","M3 28L32 9L61 28L58 30.6L32 13.6L6 30.6Z")+R("qk",41,5,7,13)+P("qk qplat","M40 4.6H49V7.6H40Z")+L("qs","M44.5 3C43 1 46 -0.6 44.4 -2.6",.9)+R("qg",12,33,10,12)+L("qs","M17 33V45M12 39H22",.9)+R("qg",42,33,10,12)+L("qs","M47 33V45M42 39H52",.9)+R("qk qplat",11,45,12,1.8)+R("qk qplat",41,45,12,1.8)+P("qg","M27 41A5 5 0 0 1 37 41Z")+L("qs","M29.5 39.6L32 36M34.5 39.6L32 36M32 36V41",.6)+P("qr","M27 58V42H37V58Z")+L("qs","M32 42V58M28.6 47H31M33 47H35.4",.6)+C("qg",35.6,51,.9)+R("qk qplat",24,58,16,2)+R("qk qplat",22,60,20,2),
   /* a gas lamp */
@@ -136,7 +137,7 @@
   /* an exam paper, a tick in red */
   paper:()=>R("qk",14,5,36,54,2)+[14,21,28,35].map(y=>R("qp",20,y,24,2.4)).join("")+R("qp",20,42,14,2.4)+L("qsr","M30 50L36 56L52 36",4.4),
   /* a sealed letter */
-  envelope:()=>R("qk",7,15,50,36,2)+L("qsp","M9 17L32 36L55 17",2.6)+C("qr",32,36,6)+L("qsp","M29 36H35",1.6),
+  envelope:()=>R("qk qplat",6,16,52,34,1.5)+P("qh","M46 18L57 18V49L46 40Z")+L("qs","M7 17L32 37L57 17",1.4)+L("qs","M7 49L26 33M57 49L38 33",1)+P("qr","M27 41L24.5 50L28.6 47.6L30 51L31.5 42Z")+P("qr","M"+Array.from({length:24},(_,i)=>{const t=i/24*Math.PI*2,r=i%2?6.2:7.2;return f(32+r*Math.sin(t))+" "+f(37-r*Math.cos(t))}).join("L")+"Z")+C("qp",32,37,3.2)+L("qsr","M30.4 37H33.6M32 35.4V38.6",1),
   /* a wall calendar */
   calendar:()=>R("qk",9,10,46,46,2)+R("qr",9,10,46,10,2)+C("qp",20,10,2.2)+C("qp",44,10,2.2)+[16,28,40].map(x=>[26,36,46].map(y=>R("qp",x,y,8,6)).join("")).join("")+`<rect class="qsr" x="26" y="34" width="12" height="10" rx="5" style="stroke-width:2.4"/>`,
   /* settings: three sliders */
@@ -147,6 +148,8 @@
   stairs:()=>P("qk","M6 58V48H18V38H30V28H42V18H58V58Z")+P("qh","M42 18H58V58H42Z")+R("qp",50,6,3,8)+P("qg","M51.5 0C53 2.4 53.6 3.6 53.6 4.4A2 2 0 0 1 49.4 4.4C49.4 3.6 50 2.4 51.5 0Z"),
   /* a reading glass */
   lens:()=>`<circle class="qs" cx="26" cy="26" r="15" style="stroke-width:6"/>`+P("qk","M36.5 40.5L40.5 36.5L56 52Q57 56 52 56Z")+L("qs","M17 22A10 10 0 0 1 24 15",2.4),
+  /* a robin on a twig (fifth pass): the bird of the Victorian Christmas card */
+  robin:()=>L("qs","M4 55C20 53 40 55 60 51",2.2)+L("qs","M48 53L54 47M52 50L58 49",1.2)+P("qk","M17 33L3 24L5 31L13 40Z")+E("qk",30,37,16,12)+C("qk",44,26,8.5)+P("qh","M18 40C24 47 36 49 44 44C38 50 26 50 18 40Z")+P("qr","M40 30C47 31 50 40 44 46C38 49 33 45 33 40C34 35 36 32 40 30Z")+P("qh","M19 32C25 27 33 29 36 37C30 42 22 40 19 32Z")+L("qs","M21 34C26 33 30 35 33 38M22 37C26 37 29 38 31 40",.8)+C("qp",46.6,24.2,1.7)+C("qk",47,24.2,.85)+P("qk","M52 25L58 26.4L52 28.4Z")+L("qs","M27 48L25 54M34 48L35 54",1.3),
   /* a character: a Victorian head in profile, in a top hat */
   bust:()=>E("qk qplat",32,56,22,10)+P("qk qplat","M22 44C22 38 26 35 32 35C38 35 42 38 42 44V50H22Z")+P("qk","M25 20H39C40.4 24 40.8 27.6 40 31C39 34 36 36.4 32 36.4C28 36.4 25 34 24 31C23.2 27.6 23.6 24 25 20Z").replace('class="qk"','class="qk qplat"')+P("qh","M35 21H39C40.4 24 40.8 27.6 40 31C39 34 37 35.6 35 36Z")+L("qs","M28.4 27.6H30.6M33.4 27.6H35.6M32 28.4L31 31.6H33M29.6 33.4Q32 34.6 34.4 33.4",.8)+P("qk","M24 4H40L39 18H25Z")+P("qk","M19 19C23 17 41 17 45 19V21.4H19Z")+R("qr",25,15,14,2.4)+P("qk qplat","M28 36.4L32 42L36 36.4L36 44L32 48L28 44Z")+P("qr","M30 37.6H34L32 41Z")+L("qs","M23 50L20 58M41 50L44 58",.6)
  };
@@ -224,14 +227,14 @@
  ART.cover.home=plate(300,420,
   /* sky: ruled lines, heavy at the top, thinning to the roofline */
   hl(14,286,16,96,3.4,.95,.18)+hl(14,44,99,122,3.4,.2,.15)+hl(256,286,99,122,3.4,.2,.15)+`<circle cx="226" cy="46" r="13" style="fill:var(--lp-paper);stroke:var(--st-ink,var(--lp-ink));stroke-width:.6"/><circle cx="226" cy="46" r="22" style="fill:none;stroke:var(--lp-paper);stroke-width:7;opacity:.85"/>`+
-  /* the house front: a light brick wash and its coursing */
-  W("color-mix(in srgb,var(--wa-brick) 38%,var(--lp-paper))","M0 122H300V360H0Z",";stroke:none")+brick()+
+  /* the house front: London stock brick, a pale grey-yellow wash, and its coursing (fifth pass: no pink) */
+  W("color-mix(in srgb,var(--wa-stone) 42%,var(--lp-paper))","M0 122H300V360H0Z",";stroke:none")+brick()+
   /* the door-case: cornice, frieze, fluted pilasters */
   W("var(--wa-stone)","M44 96H256V104H248V114H52V104H44Z")+hl(52,248,106,112,2,.5,.5)+snowCap(42,258,96,4,3)+
   W("var(--wa-cream)","M58 114H82V360H58Z")+W("var(--wa-cream)","M218 114H242V360H218Z")+vl(63,77,124,352,4.6,.6)+vl(223,237,124,352,4.6,.6)+
   `<path class="qs" d="M56 124H84M56 352H84M216 124H244M216 352H244" style="stroke-width:1.4"/>`+
   /* the fanlight, lit from inside */
-  C("qgl an-gl qglo",150,180,64)+W("color-mix(in srgb,var(--wa-brass) 75%,var(--lp-paper))","M86 186A64 64 0 0 1 214 186Z")+
+  W("color-mix(in srgb,var(--wa-brass) 75%,var(--lp-paper))","M86 186A64 64 0 0 1 214 186Z")+
   `<path class="qs" d="M150 186V122M150 186L105 141M150 186L195 141M150 186L91 162M150 186L209 162M110 186A40 40 0 0 1 190 186M130 186A20 20 0 0 1 170 186" style="stroke-width:1.1"/>`+
   W("var(--wa-cream)","M84 186H216V194H84Z")+
   /* the door: green paint over grained wood, six bevelled panels */
@@ -254,7 +257,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   /* the area railings, left */
   `<path class="qs" d="M8 312H52M8 378H52${[10,17,24,31,38,45].map(x=>`M${x} 304V384`).join("")}" style="stroke-width:1.6"/>`+[10,17,24,31,38,45].map(x=>`<path class="qk" style="fill:var(--lp-ink)" d="M${x} 296L${x+2.2} 304H${x-2.2}Z"/>`).join("")+
   /* the gas lamp, right, on its post */
-  C("qgl an-gl qglo",270,154,40)+`<path class="qs" d="M270 386V196M264 386H276M262 214H278" style="stroke-width:3"/>`+
+  `<path class="qs" d="M270 386V196M264 386H276M262 214H278" style="stroke-width:3"/>`+
   W("color-mix(in srgb,var(--wa-brass) 80%,var(--lp-paper))","M258 150H282L278 192H262Z")+`<path class="qs" d="M270 150V192M260 171H280" style="stroke-width:.8"/>`+
   W("var(--wa-iron)","M254 150L270 136L286 150Z")+W("var(--wa-iron)","M260 192H280V198H260Z")+C("qk",270,133,3)+
   /* falling snow over everything */

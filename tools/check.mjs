@@ -76,7 +76,8 @@ function walk(v, root, path, parentKey) {
   if (Array.isArray(v)) { v.forEach((x, i) => walk(x, root, `${path}[${i}]`, parentKey && refListKeys.has(parentKey) ? "__ref" : parentKey)); return; }
   if (v && typeof v === "object") {
     for (const [k, x] of Object.entries(v)) {
-      if ((root === "MODELS" || root === "ESSAY") && k === "qid") continue;   // a past question id, checked below
+      if ((root === "MODELS" || root === "ESSAY") && k === "qid") continue;
+      if (root === "FIXIT" && k === "t" && v.k === "misquote") continue;   // a misquote is wrong on purpose; its fix is checked   // a past question id, checked below
       if (k === "pq" && typeof x === "string") { nq++; if (!PQ_IDS.has(x)) bad(`${root}${path}.pq: ${x} is not in PASTQ`); continue; }
       if (refKeys.has(k) && typeof x === "string" && x) { nq++; if (!BY[x]) bad(`${root}${path}.${k}: ${x} is not in QUOTES`); continue; }
       if (refListKeys.has(k) && Array.isArray(x)) { x.forEach(id => { nq++; if (typeof id === "string" && !BY[id]) bad(`${root}${path}.${k}: ${id} is not in QUOTES`); }); continue; }
@@ -175,6 +176,17 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
   (C.LINKS || []).forEach((l, i) => { const at = `LINKS[${i}]`; if (!BY[l.a] || !BY[l.b]) bad(`${at}: ${l.a} or ${l.b} is not in QUOTES`); else if (l.a >= l.b) bad(`${at}: a must come before b`); str(l.kind, `${at}.kind`); str(l.how, `${at}.how`); });
   (C.CASEBOARD || []).forEach((c, i) => { if (!PP.has(c.who)) bad(`CASEBOARD[${i}].who ${c.who} is not a person`); str(c.clue, `CASEBOARD[${i}].clue`); });
   (C.BLACKOUT || []).forEach((b, i) => { const t = (C.TEXT || []).find(x => x.n === b.stave), n = t ? t.p.filter(p => p.startsWith(b.find)).length : 0; if (n !== 1) bad(`BLACKOUT[${i}]: “${b.find}” must start exactly one paragraph of Stave ${b.stave} (found ${n})`); ["id", "label", "ask"].forEach(k => str(b[k], `BLACKOUT[${i}].${k}`)); });
+  /* Untangle a sentence: the sentence without its markers is word for word in TEXT, with all three roles marked */
+  (C.UNTANGLE || []).forEach((u, i) => { const at = `UNTANGLE[${i}]`, plain = flat(String(u.q || "").replace(/\{([^|}]+)\|[wvo]\}/g, "$1"));
+    if (!NOVEL.some(p => p.includes(plain))) bad(`${at}: the sentence is not word for word in the novella: ${plain.slice(0, 60)}`);
+    ["w", "v", "o"].forEach(r => { if (!new RegExp("\\{[^|}]+\\|" + r + "\\}").test(u.q)) bad(`${at}: no {…|${r}} marker`); });
+    if (!Array.isArray(u.a) || u.a.length !== 3) bad(`${at}: needs three questions in a`); str(u.p, `${at}.p`); if (u.k && u.k.length !== 3) bad(`${at}.k needs three labels`); });
+  /* Find and fix: kinds exist, mistakes have why and fix; Two questions: past questions and extract exist, lines are in TEXT */
+  (C.FIXIT || []).forEach((e, i) => { const at = `FIXIT[${i}] ${e.id}`; if (!PQ_IDS.has(e.pq)) bad(`${at}: pq ${e.pq} is not in PASTQ`);
+    (e.p || []).flat().forEach((s, j) => { str(s.t, `${at} sentence ${j}`); str(s.why, `${at} sentence ${j}.why`); if (s.k) { if (!(C.FIX_TYPES || {})[s.k]) bad(`${at} sentence ${j}: kind ${s.k} is not in FIX_TYPES`); str(s.fix, `${at} sentence ${j}.fix`); } }); });
+  (C.TWOQ || []).forEach((t, i) => { const at = `TWOQ[${i}]`; (t.qs || []).forEach(q => { if (!PQ_IDS.has(q)) bad(`${at}: ${q} is not in PASTQ`); });
+    if (!(C.EXTRACTS || []).some(x => x.id === t.x)) bad(`${at}: extract ${t.x} is not in EXTRACTS`);
+    (t.lines || []).forEach((l, j) => { if (!inNovel(clean(l.q))) bad(`${at} line ${j}: “${l.q}” is not in the novella`); if (![0, 1, 2].includes(l.to)) bad(`${at} line ${j}: to must be 0, 1 or 2`); str(l.why, `${at} line ${j}.why`); }); });
   if (C.POSTER) (C.POSTER.lines || []).forEach(id => { if (!BY[id]) bad(`POSTER.lines: ${id} is not in QUOTES`); });
   (C.PRINTS || []).forEach((f, i) => { str(f.route, `PRINTS[${i}].route`); str(f.sel, `PRINTS[${i}].sel`); str(f.hint, `PRINTS[${i}].hint`); });
   (C.RESOURCES || []).forEach((r, i) => { str(r.title, `RESOURCES[${i}].title`); if (!/^https:\/\//.test(r.url || "")) bad(`RESOURCES[${i}].url must start https://`); });
@@ -210,7 +222,7 @@ else {
   const FILE = join(dir, "test.html");
   writeFileSync(FILE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
   const P0 = (C.PASTQ || [])[0] || {}, P1 = (C.PASTQ || [])[1] || P0, PR0 = "pr-01", M0 = ((C.MODELS || [])[0] || {}).qid || P0.id;
-  const fixed = ["home", "play", "read", "read.3.p3", "read.4.40", "read.1.p9", "people", "ideas", "context", "quotes", "steps", "exam", "pastq", "decode", "models", "glossary", "soon", "planner", "games", "games.who", "games.order", "games.tf", "games.prompt", "games.review", "games.gap", "games.grade", "games.cards", "games.blackout", "extract", "extract.x7.p-scrooge", "extract.x9.m-cold", "extract.nope", "extract.c2-84-87", "extract.c9-1-2", "trace", "trace.person.scrooge", "trace.idea." + (((C.IDEAS || [])[0] || {}).id), "arcs", "write", "write.thesis", "write.plan", "write.worked", "write.upgrade", "write.check", "write.drc", "write.timed", "organiser", "organiser.cards", "organiser.hunt", "book", "classroom", "edna", "act.nope", "read.nope", "person.nobody", "idea.nothing", "steps.9.nope"];
+  const fixed = ["home", "play", "read", "read.3.p3", "read.4.40", "read.1.p9", "people", "ideas", "context", "quotes", "steps", "exam", "pastq", "decode", "models", "glossary", "soon", "planner", "games", "games.who", "games.order", "games.tf", "games.prompt", "games.review", "games.gap", "games.grade", "games.cards", "games.blackout", "extract", "extract.x7.p-scrooge", "extract.x9.m-cold", "extract.nope", "extract.c2-84-87", "extract.c9-1-2", "trace", "trace.person.scrooge", "trace.idea." + (((C.IDEAS || [])[0] || {}).id), "arcs", "write", "write.thesis", "write.plan", "write.worked", "write.upgrade", "write.check", "write.fix", "write.twoq", "write.drc", "write.timed", "organiser", "organiser.cards", "organiser.hunt", "book", "classroom", "edna", "act.nope", "read.nope", "person.nobody", "idea.nothing", "steps.9.nope"];
   const routes = fixed.concat((C.ACTS || []).flatMap(a => ["act." + a.n, "read." + a.n]), (C.PEOPLE || []).map(p => "person." + p.id), (C.IDEAS || []).map(i => "idea." + i.id),
     ["ideas..debates", "context..fixes", "exam..frames", "exam..practice", "models." + M0, "steps.1." + PR0, "decode." + PR0, "pastq..y2025"],
     ["steps.story", "steps.story.10", "steps.people", "steps.ideas", "steps.quotes", "steps.essay", "steps.teachers"].concat((C.SBS_PEOPLE || []).map(p => "steps.people." + p.id), (C.SBS_IDEAS || []).map(i => "steps.ideas." + i.id), (C.SBS_Q || []).map(q => "steps.quotes." + q.qid), (C.PASTQ || []).slice(0, 2).map(p => "steps.essay." + p.id)),

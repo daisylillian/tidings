@@ -187,7 +187,7 @@ const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","The novella"],["read","Read it"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)])),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
- write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.drc","Draft, revise, compare"],["write.timed","45-minute practice"]],
+ write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft, revise, compare"],["write.timed","45-minute practice"]],
  exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
@@ -230,6 +230,7 @@ function render(keep){
   try{autoNext(r)}catch(e){console.error(e)}
   try{dykSlip(r)}catch(e){console.error(e)}
   try{eggTag()}catch(e){console.error(e)}
+  try{if(typeof scrapsPlace==="function")scrapsPlace(r)}catch(e){console.error(e)}
   try{cameoPlay()}catch(e){console.error(e)}
   if(!same){RENDERS++;try{trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
   try{setTimeout(checkSeals,80)}catch(e){}

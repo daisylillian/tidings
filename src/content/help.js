@@ -19,7 +19,8 @@ const HELP=[
 "When you see ‘One reading’ or ‘Another reading’, you are being shown an interpretation, not a fact. Good essays hold more than one reading when the book supports it, and say which is stronger.",
 "Facts about the exam (what the objectives are worth, how many marks) come from AQA’s published information. Timings are advice, labelled as advice, and the grade you get comes from your whole qualification."]},
 {id:"text",g:"The novella and its people",title:"Read the text",body:[
-"Each stave page has the whole stave in a fold called Read the stave. Lines from the quotation bank are marked: tap one to look closer.",
+"Read the novella gives the whole text one moment at a time. Tap an underlined word or phrase for its meaning (or set Glosses to Margin), tap a marked line to look closer, and tap a paragraph number to make an extract of it.",
+"Untangle a sentence, above the text, takes one of Dickens’s long sentences from the moment: find who does what, and see it in plain order and in everyday words.",
 "First reading (in Settings) keeps later staves under wraps until you mark each one as read."]},
 {id:"trace",g:"The novella and its people",title:"Trace",body:[
 "Trace lays out the whole book as one line of dots, one dot for each quotation in the bank. Choose a character or a theme and their dots light up, with arcs between linked lines. Then follow the thread step by step."]},
@@ -28,7 +29,7 @@ const HELP=[
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
 "Test soon has plans for ten minutes, thirty minutes, the night before and the morning of the exam, and Planner builds a day-by-day plan to a date."]},
 {id:"write",g:"Revision and the exam",title:"Write the essay",body:[
-"The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Extract to essay prints a real extract as the paper does, with a glossary: pick three quotations, connect them to the rest of the novella, write your argument, then the essay against the clock. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice.",
+"The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Extract to essay prints a real extract as the paper does, with a glossary: pick three quotations, connect them to the rest of the novella, write your argument, then the essay against the clock. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice. Find and fix gives you answers with the mistakes examiners see every year, and Two questions, one extract shows how the same extract needs different lines for different questions.",
 "Paragraph shapes and timings are advice. AQA marks the whole answer by best fit."]},
 {id:"light",g:"Finding your way, and comfort",title:"Lighting",body:[
 "Choose Candlelight, Snowlight or Fog in Settings. Auto follows your device’s light or dark setting."]},
@@ -36,7 +37,8 @@ const HELP=[
 "The page has small animations: falling snow, a candle, a swinging bell. Switch on Calmer motion in Settings to turn them all off. If your device asks for reduced motion, the page respects that automatically.",
 "Sound is off by default. If you switch it on, you will hear bells and a clock made by your browser. No audio files are used."]},
 {id:"secrets",g:"Finding your way, and comfort",title:"Topper’s list",body:[
-"There are small secrets hidden around the guide. Topper’s list (in the Menu) gives a riddle for each, and every one you find teaches something about the book."]},
+"There are small secrets hidden around the guide. Topper’s list (in the Menu) gives a riddle for each, and every one you find teaches something about the book.",
+"Twelve small pictures, Victorian scraps, are tucked into the heads of some pages. Tap one to find it: it tells you something, and hangs on the tree on the title page."]},
 {id:"year",g:"Finding your way, and comfort",title:"Through the year",body:[
 "On some days of the year a small decoration hangs below the masthead. In December there is a door a day: open today’s for a line from the book."]}];
 const ABOUT={

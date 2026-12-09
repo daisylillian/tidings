@@ -84,6 +84,7 @@ VIEWS.read=(a,b)=>{
      <span class="lab" id="rd-hl">Mark</span><span class="seg" role="group" aria-labelledby="rd-hl">${segBtns("rdHl",hl,[["bank","Lines to know"],["speech","Speech"]])}</span>
      ${"speechSynthesis" in window?`<button type="button" class="tog" data-act="rdAloud" data-egg="aloud" aria-pressed="${!!V.rdAloud}">${V.rdAloud?"Stop reading":"Read aloud"}</button>`:""}
     </div>
+    ${utBox(t.n,pa,pb)}
     <div class="reader rd-text${hl==="speech"?" rd-speech":""}${gl==="margin"?" rd-margin":""}">${pre}${readPartHTML(t,k,hit)}</div>
     <footer class="rd-foot">${prev?`<button type="button" class="btn sm" data-go="read.${prev[0]}.p${prev[1]+1}">← ${esc(pname(prev))}</button>`:"<span></span>"}${next?`<button type="button" class="btn sm pri" data-go="read.${next[0]}.p${next[1]+1}">${esc(pname(next))} →</button>`:goBtn("act."+t.n,"About this stave","sm pri")}</footer>
    </article>
@@ -102,3 +103,44 @@ ACT.rdAloud=()=>{try{if(V.rdAloud){speechSynthesis.cancel();V.rdAloud=false;rere
   const txt=[...document.querySelectorAll("#main .rd-p")].map(e=>e.textContent.replace(/\s+/g," ")).join(" ");if(!txt)return;
   speechSynthesis.cancel();const ch=txt.match(/[^.!?]+[.!?”’]*\s*/g)||[txt];V.rdAloud=true;
   ch.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang="en-GB";u.rate=+S.rate||.95;if(i===ch.length-1)u.onend=()=>{V.rdAloud=false;rerender()};speechSynthesis.speak(u)});rerender()}catch(e){}};
+/* ---------- Untangle a sentence (UNTANGLE, untangle.js), after Hereafter's Way in (fifth pass, 9 Dec 2026) ----------
+   In the reader, folded above the text: one of Dickens's long sentences from this moment. The pupil taps who (or what)
+   acts, then the action, then to whom, what or where; then the sentence comes back in plain order, in everyday words,
+   and with one thing about how it is built. For this visit only (V.ut); nothing is saved. */
+const UNT=typeof UNTANGLE!=="undefined"?UNTANGLE:[];
+const UT_R=["w","v","o"],UT_K=["who","does","to whom or what"];
+const utPlain=q=>q.replace(/\{([^|}]+)\|[wvo]\}/g,"$1");
+/* tokens: [text, role or "", trailing punctuation] */
+function utToks(q){const T=[],rx=/\{([^|}]+)\|([wvo])\}|(\S+)/g;let m;
+  while((m=rx.exec(q))){if(m[1]!=null)T.push([m[1],m[2],""]);else if(/^[^A-Za-z’‘“]+$/.test(m[3])&&T.length)T[T.length-1][2]+=m[3];else T.push([m[3],"",""])}return T}
+/* the sentences whose paragraph falls in paragraphs a..b of stave n */
+const utFor=(n,a,b)=>{const T=TXT.find(t=>+t.n===+n);if(!T)return [];return UNT.filter(u=>{const s=utPlain(u.q);for(let i=a;i<=b;i++)if(T.p[i]&&T.p[i].includes(s))return true;return false})};
+const utS=key=>{const s=V.ut||(V.ut={});return s[key]||(s[key]={i:0,step:0,miss:"",shown:false,txt:""})};
+function utInner(key,L){const s=utS(key),d=L[s.i%L.length],T=utToks(d.q),K=d.k||UT_K,done=s.shown||s.step>=3,seen=r=>done||UT_R.indexOf(r)<s.step;
+  let h=`<p class="ut-count">Sentence ${s.i%L.length+1} of ${L.length}</p>`;
+  if(!done)h+=`<p class="ut-ask" id="ut-ask-${key}"><b>${esc(d.a[s.step])}</b> Tap the word${UT_R[s.step]==="w"?"":"s"} that answer it.</p>`;
+  h+=`<p class="ut-line"${done?"":` role="group" aria-labelledby="ut-ask-${key}"`}>${T.map((t,i)=>{const r=t[1]&&seen(t[1])?t[1]:"",lab=r?`<span class="sr"> (${esc(K[UT_R.indexOf(r)])})</span>`:"";
+    return done?`<span class="ut-t${r?" ut-"+r:""}">${esc(t[0])}${lab}</span>${esc(t[2])}`:`<button type="button" class="ut-t${r?" ut-"+r:""}" data-act="utTok" data-i="${i}">${esc(t[0])}${lab}</button>${esc(t[2])}`}).join(" ")}</p>
+   <p class="ut-key" aria-hidden="true">${UT_R.map((r,j)=>`<span class="ut-${r}">${esc(K[j])}</span>`).join("")}</p>
+   <p class="ut-miss" role="status">${esc(s.miss)}</p>`;
+  if(!done)return h+`<div class="row"><button type="button" class="btn sm" data-act="utShow">Just show me</button></div>`;
+  const part=r=>T.filter(t=>t[1]===r).map(t=>t[0]).join(" … ");
+  h+=`<p class="lab">In plain order</p><p class="ut-plain">${UT_R.map(r=>`<span class="ut-${r}">${esc(part(r))}</span>`).join(' <span aria-hidden="true">→</span> ')}</p>
+   <p class="lab">In everyday words</p><p class="ut-p">${esc(d.p)}</p>
+   ${d.why?`<p class="lab">How it is built</p><p class="ut-why">${esc(d.why)}</p>`:""}
+   <label class="lab" for="ut-in-${key}">Now say it your way</label><textarea id="ut-in-${key}" data-in="utTxt" rows="2" placeholder="In my words…">${esc(s.txt)}</textarea>
+   <div class="row"><button type="button" class="btn sm" data-act="utCopy">Copy</button>${L.length>1?`<button type="button" class="btn sm" data-act="utNext">Another sentence</button>`:""}<span class="ut-note">Nothing is saved or marked.</span></div>`;
+  return h}
+function utBox(n,a,b){const L=utFor(n,a,b);if(!L.length)return "";const key=n+"-"+a;
+  return `<details class="rd-ut" data-ut="${key}"${V.utOpen===key?" open":""}><summary><span class="rd-ut-ic" aria-hidden="true">↻</span><span><b>Untangle a sentence</b><small>Dickens writes long. Find who does what, and the sentence comes untangled.</small></span></summary><div class="rd-ut-in">${utInner(key,L)}</div></details>`}
+const utBoxOf=b=>{const box=b.closest(".rd-ut");if(!box)return null;const key=box.dataset.ut,[n,a]=key.split("-").map(Number),R=partRanges(n),r=R.find(([x])=>x===a)||[a,a];return {box,key,L:utFor(n,r[0],r[1])}};
+const utRedraw=(o,focus)=>{const inner=o.box.querySelector(".rd-ut-in");inner.innerHTML=utInner(o.key,o.L);const f=focus&&inner.querySelector(focus);if(f)f.focus()};
+ACT.utTok=b=>{const o=utBoxOf(b);if(!o)return;const s=utS(o.key),d=o.L[s.i%o.L.length],t=utToks(d.q)[+b.dataset.i],r=UT_R[s.step];if(!t||!r)return;
+  if(t[1]===r){s.step++;s.miss=s.step<3?"Yes. Next: "+d.a[s.step]:"Untangled.";utRedraw(o,s.step>=3?".ut-plain":`[data-i="${b.dataset.i}"]`);return}
+  s.miss=r==="w"?"Not that one. Look for who or what is doing the action: it may come after the verb.":r==="v"?"Not that one. Look for the action word: it may come first, or be in two parts.":"Not that one. Look for who, what or where the action is done to.";
+  utRedraw(o,`[data-i="${b.dataset.i}"]`)};
+ACT.utShow=b=>{const o=utBoxOf(b);if(!o)return;utS(o.key).shown=true;utS(o.key).miss="";utRedraw(o,".ut-plain")};
+ACT.utNext=b=>{const o=utBoxOf(b);if(!o)return;const s=utS(o.key);Object.assign(s,{i:s.i+1,step:0,miss:"",shown:false,txt:""});utRedraw(o,".ut-t")};
+ACT.utCopy=b=>{const o=utBoxOf(b);if(!o)return;const v=(o.box.querySelector("textarea")||{}).value||"";if(v.trim())copyText(v.trim());else{const ta=o.box.querySelector("textarea");if(ta)ta.focus()}};
+IN.utTxt=t=>{const o=utBoxOf(t);if(o)utS(o.key).txt=t.value};
+document.addEventListener("toggle",e=>{const d=e.target;if(d instanceof HTMLDetailsElement&&d.classList.contains("rd-ut"))V.utOpen=d.open?d.dataset.ut:null},true);
