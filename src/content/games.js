@@ -38,6 +38,6 @@ const TRUEFALSE=[
 {s:"Ignorance and Want belong to the Ghost of Christmas Present.",a:false,why:"The Spirit says they are Man’s children, clinging to it for refuge."},
 {s:"Tiny Tim dies at the end of the book.",a:false,why:"In the vision he has died, but the narrator says in Stave 5 that Tim “did not die”."},
 {s:"Belle’s husband saw Scrooge alone in his office on the night Marley was dying.",a:true,why:"“Quite alone in the world, I do believe.”"},
-{s:"Scrooge is seen in Stave 5 raising Bob’s salary on Christmas Day.",a:false,why:"It happens the morning after Christmas, when Bob arrives late."},
+{s:"In Stave 5, Scrooge raises Bob’s salary on Christmas Day.",a:false,why:"It happens the morning after Christmas, when Bob arrives late."},
 {s:"The book is divided into five chapters called staves.",a:true,why:"A stave is a verse of a song or a line of music, to match the title’s carol."},
 {s:"Old Joe buys the dead man’s bed-curtains.",a:true,why:"The charwoman brings them, “rings and all”, with the dead man lying under them."}];

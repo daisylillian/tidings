@@ -81,7 +81,7 @@ turning:"The name on the gravestone, and Scrooge’s vow: “I will honour Chris
 stage:[
 "Dickens withholds the dead man’s name for the whole stave. The reader usually guesses before Scrooge admits it.",
 "The silent Spirit makes Scrooge interpret the scenes for himself.",
-"The narrator speaks directly to Death about a good man whose “good deeds” spring from the wound."],
+"The narrator turns to Death and tells it to strike a good man if it likes, because his “good deeds” will spring from the wound and outlive him."],
 irony:[
 "The charwoman repeats the dead man’s own principle, to take care of yourself, while robbing him.",
 "Scrooge asks for tenderness connected with a death, and is shown the grief for Tim."],

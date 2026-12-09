@@ -11,13 +11,13 @@ const HELP=[
 "If you clear your browser data, your work goes too, so save a copy now and then."]},
 {id:"closer",g:"Quotations",title:"Look closer",body:[
 "Tap Look closer beside a quotation to explode it with five lenses: Meaning, Imagery, Feeling, Writer’s aims and Link. Each lens has a question, a box for your note and a model note to compare with.",
-"Choose how much help you want: Guided, Prompted, Icons or Alone. Help me read it gives the line in plain English, its key word and its method. Below the five: Into writing, what the line helps prove, the lines before and after it, the context that sharpens it and, at Stretch, two readings and a question to argue. Earlier and Later step through every line in the order of the novella."]},
+"Choose how much help you want: Guided, Prompted, Icons or Alone. Help me read it gives the line in plain English, its key word and its method. Under the five lenses you will find Into writing (a sentence that uses the line), what the line helps prove, the lines before and after it, and the context that changes how it reads. At Stretch there are also two readings and a question to argue. Earlier and Later step through the lines in the order of the novella."]},
 {id:"quotes",g:"Quotations",title:"About the quotations",body:[
 "Every quotation in this guide is checked word for word against the text of the novella, so you can trust the wording. Editions vary a little in punctuation, so if your copy differs, use your copy’s wording in class.",
 "If you cannot remember a line exactly in the exam, describe the moment accurately and explain it. Never invent a quotation."]},
 {id:"readings",g:"Quotations",title:"Readings and facts",body:[
 "When you see ‘One reading’ or ‘Another reading’, you are being shown an interpretation, not a fact. Good essays hold more than one reading when the book supports it, and say which is stronger.",
-"Facts about the exam (what the objectives are worth, how many marks) come from AQA’s published information. Timings are advice, labelled as advice, and the grade you get comes from your whole qualification."]},
+"Facts about the exam (what the objectives are worth, how many marks) come from AQA’s published information. Timings are advice, labelled as advice. Your grade comes from your marks on both papers together."]},
 {id:"text",g:"The novella and its people",title:"Read the text",body:[
 "Read the novella gives the whole text one moment at a time. Tap an underlined word or phrase for its meaning (or set Glosses to Margin), tap a marked line to look closer, and tap a paragraph number to make an extract of it.",
 "Untangle a sentence, above the text, takes one of Dickens’s long sentences from the moment: find who does what, and see it in plain order and in everyday words.",
@@ -29,7 +29,7 @@ const HELP=[
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
 "Test soon has plans for ten minutes, thirty minutes, the night before and the morning of the exam, and Planner builds a day-by-day plan to a date."]},
 {id:"write",g:"Revision and the exam",title:"Write the essay",body:[
-"The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Extract to essay prints a real extract as the paper does, with a glossary: pick three quotations, connect them to the rest of the novella, write your argument, then the essay against the clock. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice. Find and fix gives you answers with the mistakes examiners see every year, and Two questions, one extract shows how the same extract needs different lines for different questions.",
+"The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Extract to essay prints a real extract as the paper does, with a glossary. You pick three quotations, connect them to the rest of the novella and write your argument, then write the essay against the clock. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice. Find and fix gives you answers with the mistakes examiners see every year, and Two questions, one extract shows how the same extract needs different lines for different questions.",
 "Paragraph shapes and timings are advice. AQA marks the whole answer by best fit."]},
 {id:"light",g:"Finding your way, and comfort",title:"Lighting",body:[
 "Choose Candlelight, Snowlight or Fog in Settings. Auto follows your device’s light or dark setting."]},
@@ -38,12 +38,12 @@ const HELP=[
 "Sound is off by default. If you switch it on, you will hear bells and a clock made by your browser. No audio files are used."]},
 {id:"secrets",g:"Finding your way, and comfort",title:"Topper’s list",body:[
 "There are small secrets hidden around the guide. Topper’s list (in the Menu) gives a riddle for each, and every one you find teaches something about the book.",
-"Twelve small pictures, Victorian scraps, are tucked into the heads of some pages. Tap one to find it: it tells you something, and hangs on the tree on the title page."]},
+"Twelve small pictures, like Victorian paper scraps, are tucked into the tops of some pages. Tap one to collect it. Each tells you something about the book, then hangs on the tree on the title page."]},
 {id:"year",g:"Finding your way, and comfort",title:"Through the year",body:[
 "On some days of the year a small decoration hangs below the masthead. In December there is a door a day: open today’s for a line from the book."]}];
 const ABOUT={
 title:"About this guide",
 body:[
-"This guide was made for pupils preparing for AQA GCSE English Literature Paper 1. It draws on department notes about the novella, its contexts, its language and structure, and the AQA exam.",
+"This guide was made for pupils preparing for AQA GCSE English Literature Paper 1. It covers the novella, its contexts, its language and structure, and the AQA exam.",
 "The text is the Project Gutenberg edition of A Christmas Carol (1843), which is in the public domain. Interpretations are labelled as interpretations, and the model paragraphs are teaching illustrations.",
 "Spell it: Dickens, Scrooge, Marley, Cratchit, Fezziwig."]};
