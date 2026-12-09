@@ -56,7 +56,7 @@ VIEWS.home=()=>{
   <p class="tp-being">Being a Ghost Story of Christmas.</p>
   <p class="tp-by">By Charles Dickens</p>
   <p class="pg-play">In five staves, first published in December 1843. Newly bound with a guide, for the use of scholars who would know it well.</p>
-  <figure class="bk-hero">${coverArt("home")}<figcaption>Christmas Eve, 1843. <span>Fog in the City, a clerk’s fire of one coal, and a door-knocker about to change its face.</span></figcaption></figure>
+  <figure class="bk-hero"><div class="bk-door">${coverArt("home")}${art("marley")}<button type="button" class="knock-btn" data-egg="knocker" data-act="knockTap" aria-label="The knocker on Scrooge’s door" title="The knocker"></button></div><figcaption>Christmas Eve, 1843. <span>Fog in the City, a clerk’s fire of one coal, and a door-knocker about to change its face.</span></figcaption></figure>
   <ul class="bk-stats">${stats.map(([v,l])=>`<li><b>${v}</b><span>${l}</span></li>`).join("")}</ul>
   <p class="tp-meta">AQA GCSE English Literature · ${esc(SITE.paper)}</p>
   <button type="button" class="lamp" data-egg="lamp" aria-label="A candle on the desk" tabindex="-1">${art("lamp")}</button>
@@ -106,3 +106,5 @@ IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();$$("#hp-list details").forE
   $$("#hp-list .hp-grp").forEach(s=>{s.hidden=!s.querySelector("details:not([hidden])")})};
 
 AFTER.home=()=>{setTimeout(()=>{V.progSeen=true},1600)};
+/* the knocker on the title page: Marley’s face for a moment (secret s23, tap:knocker) */
+ACT.knockTap=b=>{const d=b.closest(".bk-door");if(!d)return;d.classList.add("marley");clearTimeout(ACT.knockTap.t);ACT.knockTap.t=setTimeout(()=>d.classList.remove("marley"),2600)};

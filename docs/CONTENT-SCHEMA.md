@@ -82,7 +82,7 @@ const EXAM={paper:{name:"…", facts:["…"]},          // a string or list also
   note:"Shown under the AO table.", levels:"Shown above the levels table.",
   advice:[{label:"Advice, not an AQA rule", text:"…"}]};   // one label for all is shown once
 const LEVELS=[{lvl:4, marks:"16–20", desc:"Plain-English summary.", key:"Clear"}];   // key: the level word (hidden by Recall)
-const PASTQ=[{id:"2024-01", extract:"Where the extract comes from", year:2024 /* or "Specimen" */, series:"June 2024", paper:"8702/1 Section B", n:"01", q:"The question.", focus:"…", verified:true, note:"Optional."}];
+const PASTQ=[{id:"2024-ss", year:2024 /* or "Specimen" */, series:"June 2024", paper:"8702/1 Section B", n:"08", q:"Starting with this extract, explore how Dickens presents … in A Christmas Carol.", bullets:["how Dickens presents … in this extract","how Dickens presents … in the novel as a whole."], focus:"…", ext:"Which stave and moment the printed extract is", x:"x5" /* optional: the matching EXTRACTS id */, verified:true /* checked against AQA’s paper */, note:"Optional."}];
    // verified:false shows “Reported, not checked against the paper”; years sort newest first, Specimen last
 const DECODE=[{n:1, part:"How does Dickens use…", means:"What it means.", ask:"A question to answer (a box follows).", slip:"A common slip (covered)."}];
 const EXAMINER=[{year:"2025", says:"A summary of the report, in our words.", use:"How to use it."}];   // labelled as a summary, not a quotation
@@ -155,7 +155,8 @@ Each is one plain `const` per name, listed in `tools/content.mjs` `NAMES`, with 
 - `arcs.js`: `ARC_STOPS` (five points), `ARCS` (per person, a 0 to 10 reading at each point), `RELATIONS` (who is tied to whom, and how).
 - `write.js`: `THESIS` (stems), `UPGRADES` (a weak sentence and a better one), `REVISE_TASKS`, `AOCHECK` (scan words, not a mark).
 - `playgames.js`: `GAPLINES` (`qid`, `word`), `WHOAMI` (`people` ids, `never` the joke result’s id, questions, results with qids, `joke`).
-- `classroom.js`: `HINGES` (one right answer and misconceptions; options are shown shuffled, so a `why` must never name an option by letter or position), `CLS_DEBATES`.
+- `classroom.js`: `HINGES` (one right answer and misconceptions; options are shown shuffled, so a `why` must never name an option by letter or position; optional `whys`, one per option in the same order, the feedback for that wrong answer, with `""` for the right one). Every hinge with an `act` also appears in Check yourself on that stave's page. `CLS_DEBATES`.
+- `evidence.js` (seventh pass): `PICKS` (per past question: `pq`, three `best` {id, role, why}, `alt`, a `trap` {id, why}, `other` ids; eight lines in all), `LINKS` ({a: earlier id, b: later id, kind, how}), `LADDERS` ({id, qid, focus, rungs: four sentences from a claim to an argument}) and `LADDER_STEPS` (the four step names and what each adds).
 - Quotations: each `QUOTES` entry may carry `lens:{m,i,f,a,l}` (a model note per lens: Meaning, Imagery, Feeling, Writer’s aims, Link) and `ask:{m,i,f,a,l}` (the guiding question per lens). Until some exist the check only notes the gap; once one entry has them every entry with `ex` must.
 
 ## `sbs.js`: Step by step (`SBS_*`)

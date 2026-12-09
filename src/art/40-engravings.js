@@ -165,7 +165,7 @@
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={review:"review",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells"};
+ const GM={review:"review",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"chain",ladder:"stairs"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */
@@ -276,7 +276,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   +W("var(--wa-red)","M14 12H66C60 60 58 120 70 226H14Z")+vl(20,60,14,224,6,.45)+`<path style="fill:url(#td-hn);opacity:.6" d="M14 12H32V226H14Z"/>`
   +W("var(--wa-red)","M186 12H158C164 60 160 120 150 226H186Z")+vl(160,184,14,224,6,.45)+L("qs","M10 12H190",4)+`<path class="qs" d="M66 12Q70 40 64 60M158 12Q154 40 160 60" style="stroke-width:1.2"/>`
   +`<path class="qs" d="M64 60Q60 62 58 66M160 60Q164 62 166 66" style="stroke-width:2;stroke:var(--wa-brass)"/>`
-  +at(112,118,1.5,S.flame())+W("var(--wa-wood)","M10 214H190V268H10Z")+hl(12,188,218,266,4,.35,.35)+
+  +at(112,118,1.5,S.flame())+W("var(--wa-wood)","M10 214H190V268H10Z")+hl(12,188,218,266,4,.35,.35)
   +at(150,190,.9,S.candle())+at(52,232,.6,S.cap(),-70)+L("qs","M10 268H190",1.4),2);
  /* III The Second of the Three Spirits: the room hung with holly, the feast heaped on the floor, the torch held high */
  ART.cover[3]=scene(W("color-mix(in srgb,var(--wa-green) 30%,var(--lp-paper))","M10 10H190V218H10Z",";stroke:none")+vl(14,186,14,216,8,.35)

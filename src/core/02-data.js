@@ -135,7 +135,7 @@ function qcard(id,o){o=o||{};const q=QUOTE(id);if(!q)return "";
   if(!frAllowed(q.act))return `<figure class="quote locked-q" data-act-n="${esc(q.act)}"><p class="note">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p></figure>`;
   return `<figure class="quote${q.sd?" sd":""}${q.core?" core":""}${isKept(id)?" kept":""}${o.cls?" "+o.cls:""}" data-q="${id}" data-who="${esc(q.who)}" data-act-n="${esc(q.act)}">
    <blockquote class="q-text" data-egg="q.${id}"><p>${qtext(q)}</p></blockquote>
-   <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(typeof partRef==="function"&&partRef(id)?partRef(id)+" · ":actLabel(q.act)+" · ")}${esc(q.moment||"")}</span>${o.themes===false?"":themeChips(q.themes)}</figcaption>
+   <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc((()=>{const w=typeof partRef==="function"&&partRef(id)?partRef(id):actLabel(q.act),m=q.moment||"";return m&&m!==w?w+" · "+m:w})())}</span>${o.themes===false?"":themeChips(q.themes)}</figcaption>
    <div class="q-actions">${lensBtn(id)}${readBtn(id)}${keepBtn(id)}${copyBtn(id)}${o.extra||""}</div></figure>`}
 /* Read it: the line in its paragraph in Read the novella, as Hereafter's Read it in the play */
 const readBtn=id=>{const p=typeof partOf==="function"&&partOf(id),q=QUOTE(id);const to=p?`read.${p.n}.${p.pi+1}`:q&&q.act==="p"?"read.1":"";return to?`<button type="button" class="btn rdq" data-go="${to}" title="Read it in the novella">Read it</button>`:""};

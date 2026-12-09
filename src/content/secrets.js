@@ -46,4 +46,8 @@ reveal:"Scrooge, waking: “I don’t know what to do!” … “I am as light a
 {id:"s21",riddle:"Find the initials at the end of the preface, and tap them.",how:"tap",arg:"sig",hint:"Read the novella, Stave I, the first moment.",
 reveal:"Dickens signed the preface with his initials and the month, December 1843. The book was in the shops on 19 December and had sold out by Christmas Eve."},
 {id:"s22",riddle:"Ask this guide to read a moment aloud.",how:"tap",arg:"aloud",hint:"Read the novella has a button for it.",
-reveal:"Dickens read A Christmas Carol aloud to an audience for the first time in Birmingham in December 1853, to raise money for an institute for working people. He went on giving the reading until 1870."}];
+reveal:"Dickens read A Christmas Carol aloud to an audience for the first time in Birmingham in December 1853, to raise money for an institute for working people. He went on giving the reading until 1870."},
+{id:"s23",riddle:"Tap the knocker on Scrooge’s door, on the title page, and see what Scrooge saw.",how:"tap",arg:"knocker",hint:"The door under the title. Look at it closely.",
+reveal:"Stave I: “not a knocker, but Marley’s face.” It “had a dismal light about it, like a bad lobster in a dark cellar”, with “ghostly spectacles turned up on its ghostly forehead”. Dickens makes the first ghost a face on an ordinary door, so the uncanny starts at home."},
+{id:"s24",riddle:"Scrooge’s first laugh in years was the father of a long, long line of something. Type what.",how:"type",arg:"laughs|brilliantlaughs",hint:"Stave V, just after “Ha ha ha!”",
+reveal:"“The father of a long, long line of brilliant laughs!” A man out of practice for so many years laughs, and the narrator gives the laugh a family tree. Even his joy is described as something that will keep growing."}];

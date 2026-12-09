@@ -47,6 +47,14 @@ Pupil copy follows the No AI-isms rule in CLAUDE.md. Since the clarity pass (9 D
 | `features/year.js` | Through the year: the trim under the masthead on set days (advent candles 1 to 24 Dec, then Christmas, New Year, Halloween, Valentine's) |
 | `features/savedwork.js` | My work: export, import with merge and preview, undo, storage warning |
 
+## Seventh pass notes (9 Dec 2026)
+- Past questions are in AQA's wording: “Starting with this extract, explore how Dickens presents …”, with the two Write about bullets (June 2023 and June 2024 checked against AQA's question papers, `verified:true`; the rest from two published lists that agree). Each names its extract (`ext`) and, where Extract to essay has the same passage, links to it (`x`). The paper says Chapter where the book says Stave; the exam page says so.
+- `features/evidence.js` (after `hub.js` in the manifest): Pick the evidence (`games.pick[.<pq>]`, ported by idea from Reckoning; it replaces the `pkOf` stub in `hub.js`, now a `let`), Link it (`games.link`), Climb the ladder (`games.ladder[.<id>]`), a third games group, Think like an examiner, and Check yourself on every stave page (`VIEWS.act` wrapped; hinges from `HINGES` with that `act`; answers live in `V.hng` for the visit only). Saved under `U.notes`: `pick.<pq>`, `play.pick`, `play.link`, `play.ladder`, `ladder.<id>`.
+- A stave page's hidden scrap sits beside its cover (`#v-act header.head .scrap-wrap`), not on it.
+- On phones: the quotation filters are one sideways-scrolling line per group; the Ways in are two to a row with titles only; tags have no tap-target height.
+- Secrets s23 (tap the knocker on the title page: `ART.marley`, `src/art/50-marley.js`, over the door for 2.6 s) and s24 (type “laughs”).
+- `styles/99zzzzzz-seventh.css` holds all of it.
+
 ## Sixth pass notes (9 Dec 2026)
 - The quote explosion is called **Explode** on the page, as in Hereafter (the button carries `ART.burst`); its dialog reads “I am exploding the quote / Five lenses. Prompts, not boxes.” The five lens icons are Hereafter's (`ART.lens5`; Meaning is a text `?` in `.ic-q`). Code names (`openExplode`, `lensBtn`, `.btn.lens`) are unchanged.
 - Nav labels shortened so the row fits one line at 1280 and above: Novella, Quotes, Notebook (page titles keep their full names).
