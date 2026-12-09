@@ -22,6 +22,7 @@ VIEWS.act=a=>{
   return `${coverArt(String(x.n))}${head(actLabel(x.n),x.title||actLabel(x.n),pick(x,"summary","lede")||"")}
   <div class="row act-bar"><button type="button" class="btn sm" data-act="markStudied" data-p="act.${x.n}" aria-pressed="${done}">${done?"Marked as read":"Mark as read"}</button>${hasText?goBtn("read."+x.n,"Read the stave","sm"):""}${prev?goBtn("act."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("act."+next.n,actLabel(next.n)+" →","sm"):""}</div>
   ${panel("onstage","What happens",beats.length?`<ol class="beats">${beats.map(b=>`<li class="beat">${richBeat(b)}</li>`).join("")}</ol>`:"")}
+  ${hasText&&PRT[x.n]?panel("moments","The moments, one by one",`<ol class="mo-list">${PRT[x.n].parts.map((m,i)=>{const R=(typeof READING!=="undefined"&&READING[x.n+"."+(i+1)])||{};return `<li><button type="button" class="mo" data-go="read.${x.n}.p${i+1}">${artOf("symbol",R.sym)?`<span class="mo-sym" aria-hidden="true">${artOf("symbol",R.sym)}</span>`:""}<span class="mo-n">${x.n}.${i+1}</span><b>${esc(m.t)}</b>${R.sum?`<span class="mo-s">${esc(R.sum)}</span>`:""}<span class="mo-go">Read it →</span></button></li>`}).join("")}</ol>`):""}
   ${panel("learn","What changes, and the turning point",(x.reveals?`<h4 class="lh">What changes</h4><p>${cover(rich(x.reveals))}</p>`:"")+(x.turning?`<h4 class="lh">The turning point</h4><p>${cover(rich(x.turning))}</p>`:""))}
   ${panel("stagecraft","How Dickens tells it",plist(x.stage,"stage"))}
   ${panel("irony","Echoes across the book",plist(x.irony),{d:2})}

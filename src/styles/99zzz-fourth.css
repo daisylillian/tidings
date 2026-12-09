@@ -154,3 +154,23 @@ dialog.ex-dlg{max-width:min(1120px,calc(100vw - 24px))}
 .xsup[open]>summary::before{transform:rotate(45deg)}
 .ex-dlg .xuse-ctx{align-self:start}
 .ex-dlg .ex-meta .chip{min-height:0}
+/* Topper looks in: an engraved head in a top hat, not a black cut-out (which looked like a glitch at the page edge) */
+.art-peek .pk-cut{fill:var(--card);stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
+.art-peek .pk-hat{fill:var(--ink)}.art-peek .pk-hl{stroke:var(--card);opacity:.5}
+.art-peek .pk-eye{fill:var(--ink)}.art-peek .pk-ln{stroke:var(--ink);opacity:.55}
+.edna-peek{filter:drop-shadow(0 1px 0 var(--rule-2))}
+/* the character's object to look out for: a ruled note, not a tilted sticky label */
+.prop{transform:none!important;background:none!important;border-left:2px solid var(--gilt);padding:2px 0 2px 12px!important;font-family:var(--f-body);font-size:1.02rem}
+.prop .lab{color:var(--red);margin-right:4px}
+/* a stave's moments, each a door into Read the novella */
+.mo-list{list-style:none;margin:0;padding:0;display:grid;gap:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:24px}
+.mo{display:grid;grid-template-columns:48px auto minmax(0,1fr);grid-template-rows:auto auto auto;gap:0 10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule-2);padding:10px 2px 12px;color:var(--ink);cursor:pointer}
+.mo:hover b{color:var(--red)}
+.mo-sym{grid-row:1/span 3;align-self:start;width:46px;height:46px}.mo-sym svg{width:100%;height:100%}
+.mo-n{font-family:var(--f-mono);font-variant-caps:normal;font-size:.8rem;color:var(--red)}
+.mo b{font-family:var(--f-poster);font-weight:500;font-size:1.08rem}
+.mo-s{grid-column:2/-1;font-size:.92rem;color:var(--muted);line-height:1.45;margin-top:2px}
+.mo-go{grid-column:2/-1;font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.05em;font-size:.84rem;color:var(--red);margin-top:4px}
+.quote .q-actions{gap:4px!important}
+.quotes>.quote .q-actions .btn,.view figure.quote .q-actions .btn{padding:3px 8px!important;letter-spacing:.02em}
+.quote .btn.copyq{border-style:solid;border-color:transparent;text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:3px}

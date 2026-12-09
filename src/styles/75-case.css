@@ -19,7 +19,7 @@
 .org-sheet{position:relative;background:var(--card);color:var(--ink);border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;padding:20px 20px 16px;margin:6px;counter-reset:orgbox;
  display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .org-sheet>h3{grid-column:1/-1;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(1.25rem,3vw,1.7rem);margin:0;padding-bottom:8px;border-bottom:4px double var(--ink)}
-.org-sheet::after{content:"";position:absolute;right:16px;top:12px;width:34px;height:40px;background:var(--rule-2);opacity:.45;-webkit-mask:var(--art-print) center/contain no-repeat;mask:var(--art-print) center/contain no-repeat}
+
 .org-box{counter-increment:orgbox;border:1px solid var(--ink);padding:10px 12px 8px;break-inside:avoid}
 .org-box>h4{display:flex;gap:8px;align-items:baseline;font-family:var(--f-head);font-stretch:85%;font-weight:750;font-size:1rem;margin:-10px -12px 8px;padding:6px 12px;border-bottom:1px solid var(--ink);background:color-mix(in oklab,var(--card),var(--ink) 6%)}
 .org-box>h4::before{content:counter(orgbox);display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;background:var(--ink);color:var(--card);font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.85rem}

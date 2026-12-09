@@ -22,7 +22,7 @@ VIEWS.person=a=>{
   const byAct=p.byAct&&(Array.isArray(p.byAct)?p.byAct.map((t,k)=>[k+1,t]):Object.keys(p.byAct).map(k=>[k,p.byAct[k]])).filter(([k])=>frAllowed(k));
   const themes=[...new Set(arr(p.key).flatMap(id=>QUOTE(id)?arr(QUOTE(id).themes):[]))];
   const first=p.first&&QUOTE(p.first);
-  return `${head(arcLabel[p.arc]||"Person",p.name,p.tag)}
+  return `${head("Characters",p.name,p.tag)}
   <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each stave:</span> ${pathHTML(p,true)}</p>`:""}${p.also&&p.also!==p.nick?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">Look out for:</span> ${rich(p.prop)}</p>`:""}</div></div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}</div>
   ${panel("about","Who they are",spoilGate(para(p.summary),"This summary may give away what happens later.")+(first?`<h4 class="lh">How Dickens first presents them</h4>${qcard(first.id)}`:""))}
