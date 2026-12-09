@@ -1,29 +1,29 @@
 /* Page phrases, after Hereafter's manner: the page's name becomes the small kicker above, and the phrase, ending in a full stop, is the heading.
    Keyed by the page's name as the engine passes it to head(). A page with no phrase keeps its name as the heading. */
 const PHRASES={
-  "The novella":"Five staves, one change.",
+  "The novella":"The story, stave by stave.",
   "Read the novella":"The whole text, stave by stave.",
-  "Characters":"One man, and the people sent to change him.",
+  "Characters":"Scrooge and the people he meets.",
   "Themes":"What the novella argues.",
   "Context":"The world of 1843.",
   "Arcs and the map":"Who changes, and who is tied to whom.",
   "Quotations":"Lines worth learning by heart.",
-  "Weigh the evidence":"Which line argues back?",
+  "Weigh the evidence":"Test a claim against the text.",
   "Interpretation clinic":"Make the claim fair.",
   "Glossary":"The right word for it.",
   "Write":"From notes to paragraphs.",
   "Thesis builder":"One sentence that answers.",
   "Essay planner":"The extract, then the whole.",
   "Worked examples":"Watch a paragraph being built.",
-  "Sentence upgrade":"Better in two moves.",
+  "Sentence upgrade":"Make one sentence stronger.",
   "AO check":"What your paragraph is doing.",
-  "Draft, revise, compare":"Write it, then write it better.",
+  "Draft, revise, compare":"Write a paragraph, then improve it.",
   "45-minute practice":"Forty-five minutes, start to finish.",
   "Exam room":"Know what each mark is for.",
   "Past questions":"Questions to practise on.",
   "Question decoder":"Read the question first.",
   "Model answers":"Paragraphs to learn from.",
-  "Games":"Play, and remember.",
+  "Games":"Short games to help you remember.",
   "Knowledge organiser":"The novella on one page.",
   "Flashcards":"Say it before you turn it.",
   "Word hunt":"Find the word that matters.",
@@ -32,5 +32,5 @@ const PHRASES={
   "Topper’s list":"What Topper found.",
   "I have a test soon":"When time is short.",
   "Revision planner":"A plan to the day.",
-  "Step by step":"One step, then the next."
+  "Step by step":"Five steps through the novella."
 };

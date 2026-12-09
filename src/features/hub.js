@@ -22,7 +22,7 @@ ACT.planBones=()=>{V.planBones=!V.planBones;rerender()};
 gameCards.push(["blackout","Blackout","Black out a passage of the novella until a message is left.",()=>BO_L.length>0,()=>{const n=BO_L.filter(b=>arr(nb("blackout."+b.id)).length).length;return n?n+" on the go":""}]);
 const GAME_GROUPS=[
  ["remember","Remember it","Quick recall: who said it, the missing word, the order.",["review","who","gap","prompt","tf","order"]],
- ["make","Make something","Black it out, write it, judge it.",["blackout","cards","grade","quiz"]]];
+ ["make","Make something","Blackout poems, postcards and guessing grades.",["blackout","cards","grade","quiz"]]];
 {const _g=VIEWS.games;VIEWS.games=(a,b)=>{if(a&&VIEW_GAMES[a])return _g(a,b);
   const stub=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c;let on=false;try{on=ok()}catch(e){}if(!on)return "";const s=stat();
    const due=k==="review"&&dueToday()>0;

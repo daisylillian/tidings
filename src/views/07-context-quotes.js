@@ -22,7 +22,7 @@ const ctxCard=c=>`<article class="ctx-card" data-era="${esc(c.era)}">${plateArt(
 VIEWS.context=()=>{
   const eras=ERAS.filter(([k])=>CTX.some(c=>c.era===k));const other=CTX.filter(c=>!ERAS.some(([k])=>k===c.era));
   const dyk=DYKS.filter(x=>dykText(x));
-  return `${head(SITE.text,"Context","Context earns marks (AO3) only when it changes how you read a line. Use it as a reason, not as a decoration.")}
+  return `${head(SITE.text,"Context","Context earns marks (AO3) only when it changes how you read a line.")}
   ${eras.map(([k,l])=>panel("era-"+k,l,`${artOf("era",k)?`<div class="era-art" data-era="${esc(k)}" aria-hidden="true">${artOf("era",k)}</div>`:""}<div class="ctx-list">${CTX.filter(c=>c.era===k).map(ctxCard).join("")}</div>`)).join("")}
   ${other.length?panel("era-more","More context",`<div class="ctx-list">${other.map(ctxCard).join("")}</div>`):""}
   ${CTX.length?"":empty("No context cards written yet")}

@@ -4,9 +4,9 @@ const HELP=[
 "A revision guide to A Christmas Carol for AQA GCSE English Literature Paper 1, Section B. It is built around what the marks are given for: knowing the whole novella, reading an extract closely, choosing evidence and writing an argument.",
 "The whole text is here, stave by stave, so you can always go back to the words themselves."]},
 {id:"start",g:"Start here",title:"Three first moves",body:[
-"Not sure where to begin? Read a stave summary in The novella, then try Step by step for a calmer route one thing at a time, then play Review today in Games for five minutes."]},
+"Not sure where to begin? Read a stave summary in The novella, then try Step by step, five short steps from the story to a paragraph, then play Review today in Games for five minutes."]},
 {id:"keep",g:"Start here",title:"Keep a line, and My work",body:[
-"Tap Keep beside a quotation to save it to My notebook, like entering it in a ledger.",
+"Tap Keep beside a quotation to save it to My notebook.",
 "My work lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Save or move my work in Settings. The file is called tidings-my-work followed by the date, and you can load it on another device.",
 "If you clear your browser data, your work goes too, so save a copy now and then."]},
 {id:"closer",g:"Quotations",title:"Explode a quotation",body:[
@@ -25,7 +25,7 @@ const HELP=[
 {id:"trace",g:"The novella and its people",title:"Trace",body:[
 "Trace lays out the whole book as one line of dots, one dot for each quotation in the bank. Choose a character or a theme and their dots light up, with arcs between linked lines. Then follow the thread step by step."]},
 {id:"games",g:"Revision and the exam",title:"Games",body:[
-"Review today brings back what you got wrong, spaced out over days so it sticks. Who said it?, Fill the gap, Order the story and True or false each take a few minutes. After each game there is one small writing task, so a score becomes a sentence."]},
+"Review today brings back what you got wrong, spaced out over days, which helps you remember it. Who said it?, Fill the gap, Order the story and True or false each take a few minutes. After each game there is one short writing task."]},
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
 "Test soon has plans for ten minutes, thirty minutes, the night before and the morning of the exam, and Planner builds a day-by-day plan to a date."]},
 {id:"write",g:"Revision and the exam",title:"Write the essay",body:[

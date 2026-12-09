@@ -68,7 +68,7 @@ VIEWS.planner=()=>{
     body=`<p role="status"><b>${left===0?"Today is the day.":left===1?"One day to go.":left+" days to go."}</b> ${n} of ${T.length} jobs ticked.</p><div class="meter"><span class="meter-bar"><i style="width:${Math.round(n/T.length*100)}%"></i></span></div>
     <ol class="plan">${days.map((ts,d)=>{const dt=new Date(today.getTime()+d*DAY);return `<li class="plan-day${d===0?" today":""}"><h4 class="lh">Day ${d+1} <span class="note">${dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</span></h4>${ts.length?`<ul class="tasks">${ts.map(t=>`<li><label><input type="checkbox" data-ch="rpTick" data-id="${esc(t.id)}"${done[t.id]?" checked":""}> <span>${esc(t.t)}</span></label> <button type="button" class="link" data-go="${t.go}">Open</button></li>`).join("")}</ul>`:`<p class="note">Rest, or play a game.</p>`}</li>`}).join("")}</ol>
     <p class="note">The plan is a suggestion built from this guide, not an exam rule. If you miss a day, carry on from the next unticked job.</p>`}
-  return `${head("Before the test","Revision planner","Choose a date and get a day-by-day plan. Short jobs, one thing at a time.")}
+  return `${head("Before the test","Revision planner","Choose a date and get a day-by-day plan of short jobs.")}
   ${panel("date","When is it?",`<label class="qf-f" for="rp-date"><span class="lab">Test or exam date</span><input class="inp" type="date" id="rp-date" data-ch="rpDate" value="${esc(st.date||"")}" min="${isoDay(today)}"></label>`)}
   ${panel("plan","Your plan",body)}
   ${nextStep([["I have a test soon","Ten minutes, thirty, or the night before.",`data-go="soon"`],["Past questions","Plan one.",`data-go="pastq"`]])}`};

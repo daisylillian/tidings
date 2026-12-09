@@ -2,7 +2,7 @@
    Every quotation in “ ” is found word for word in the novella (TEXT). */
 const PEOPLE=[
 {id:"scrooge",name:"Ebenezer Scrooge",also:"Scrooge; the old sinner",nick:"The miser who learns to keep Christmas",
-tag:"Hard and sharp as flint, until he is not.",
+tag:"Hard and sharp as flint.",
 role:"A rich, solitary moneylender and the survivor of Scrooge and Marley, who is visited by four spirits in one night and wakes on Christmas morning a changed man.",
 arc:"changes",path:["refuses","remembers","watches","fears","acts"],
 prop:"The bed-curtains he hugs in Stave 5: “not torn down, rings and all.”",
@@ -22,7 +22,7 @@ stretch:"Is Scrooge changed by what he sees, or by what he feels about what he s
 foil:{id:"fred",why:"Same family, same city, same Christmas: Fred spends his warmth freely and Scrooge hoards his. Fred shows the choice was always open."}},
 
 {id:"marley",name:"Jacob Marley",also:"Marley’s Ghost",nick:"The partner who comes back to warn",
-tag:"Dead as a door-nail, and still in business.",
+tag:"Mankind was my business.",
 role:"Scrooge’s business partner, dead seven years, who returns wearing the chain he forged in life to warn Scrooge and announce the three Spirits.",
 arc:"unchanged",path:["warns","","","",""],
 prop:"The chain of cash-boxes, keys, padlocks, ledgers, deeds and purses",
@@ -36,8 +36,8 @@ readings:[
 stretch:"Is Marley punished, or is he simply living with what he made?",
 foil:{id:"fezziwig",why:"Two employers from the same world of business: one forged a chain, the other gave a ball."}},
 
-{id:"fred",name:"Fred",also:"Scrooge’s nephew",nick:"The nephew who keeps knocking",
-tag:"All in a glow, and not giving up.",
+{id:"fred",name:"Fred",also:"Scrooge’s nephew",nick:"The nephew who keeps inviting him",
+tag:"A merry Christmas, uncle! God save you!",
 role:"Scrooge’s nephew, the son of his late sister Fan, who invites his uncle to Christmas dinner every year and is refused every year.",
 arc:"unchanged",path:["invites","","laughs","helps","welcomes"],
 prop:"The empty chair at his Christmas table",
@@ -56,7 +56,7 @@ stretch:"Why does Dickens let Fred’s argument fail in Stave 1 and succeed in S
 foil:{id:"scrooge",why:"Fred shows the warmth Scrooge has chosen not to have."}},
 
 {id:"bob",name:"Bob Cratchit",also:"Scrooge’s clerk",nick:"The clerk on fifteen shillings",
-tag:"Warms himself at a candle, and blesses his master anyway.",
+tag:"A Merry Christmas to us all, my dears.",
 role:"Scrooge’s clerk, who works in a cold cell for fifteen shillings a week and goes home to a large, loving family.",
 arc:"unchanged",path:["shivers","","toasts","grieves","is raised"],
 prop:"His white comforter",
@@ -74,8 +74,8 @@ readings:[
 stretch:"Is Bob’s toast to Scrooge admirable, or a sign of how much power Scrooge has?",
 foil:{id:"fezziwig",why:"Bob shows what it is like to work for Scrooge; young Scrooge showed what it was like to work for Fezziwig."}},
 
-{id:"mrsc",name:"Mrs Cratchit",also:"Bob’s wife (she has no first name in the book)",nick:"The one who says it out loud",
-tag:"Brave in ribbons, and nobody’s fool.",
+{id:"mrsc",name:"Mrs Cratchit",also:"Bob’s wife (she has no first name in the book)",nick:"She runs the house on very little",
+tag:"The Founder of the Feast indeed!",
 role:"Bob’s wife, who runs the household on very little, makes the Christmas dinner and refuses to pretend she likes Scrooge.",
 arc:"unchanged",path:["","","cooks","comforts",""],
 prop:"The pudding, smelling like a washing-day",
@@ -105,7 +105,7 @@ stretch:"Does Tim need to be so good for his life to matter?",
 foil:{id:"scrooge",why:"The poorest, weakest character blesses everyone; the richest blesses no one."}},
 
 {id:"fan",name:"Fan",also:"Scrooge’s little sister",nick:"The sister who brings him home",
-tag:"A large heart in a small girl.",
+tag:"Father is so much kinder than he used to be",
 role:"Scrooge’s younger sister, who comes to fetch him from school for Christmas. She died young, leaving one child: Fred.",
 arc:"unchanged",path:["","fetches","","",""],
 prop:"Her clapping hands as she says “I have come to bring you home, dear brother!”",
@@ -134,7 +134,7 @@ readings:[
 stretch:"What does Fezziwig give that costs nothing?",
 foil:{id:"scrooge",why:"Two masters: Fezziwig makes work light, Scrooge makes it a cold cell."}},
 
-{id:"belle",name:"Belle",also:"Scrooge’s former fiancée",nick:"The one who let him go",
+{id:"belle",name:"Belle",also:"Scrooge’s former fiancée",nick:"The fiancée who breaks it off",
 tag:"Another idol has displaced me.",
 role:"The young woman Scrooge was engaged to, who releases him because love of money has taken her place.",
 arc:"unchanged",path:["","releases","","",""],
@@ -209,7 +209,7 @@ readings:[
 stretch:"Why is the boy, Ignorance, the more dangerous of the two?",
 foil:{id:"tim",why:"One child Scrooge can help directly, and two he cannot help alone."}},
 
-{id:"collectors",name:"The charity collectors",also:"Two portly gentlemen",nick:"The visitors with a list",
+{id:"collectors",name:"The charity collectors",also:"Two portly gentlemen",nick:"Two gentlemen collecting for the poor",
 tag:"What shall I put you down for?",
 role:"Two gentlemen collecting money to buy the poor food and fuel at Christmas. Scrooge refuses them in Stave 1 and meets one again in Stave 5.",
 arc:"unchanged",path:["ask","","","","are paid"],
@@ -224,7 +224,7 @@ readings:[
 stretch:"Why does Dickens make Scrooge whisper his donation?",
 foil:{id:"scrooge",why:"They ask on behalf of others; he answers only for himself."}},
 
-{id:"joe",name:"Old Joe and the sellers",also:"Old Joe, the charwoman, Mrs Dilber and the undertaker’s man",nick:"The ones who profit from the death",
+{id:"joe",name:"Old Joe and the sellers",also:"Old Joe, the charwoman, Mrs Dilber and the undertaker’s man",nick:"They sell the dead man’s things",
 tag:"Every person has a right to take care of themselves.",
 role:"A receiver of stolen goods and three people who bring him things taken from the dead man’s room in Stave 4.",
 arc:"unchanged",path:["","","","sell",""],

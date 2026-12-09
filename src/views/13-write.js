@@ -12,11 +12,11 @@ const qBlock=()=>{const p=PQ(wqid());return p?`<blockquote class="pq-focus"><p c
 const wcount=s=>{s=String(s||"").trim();return s?s.split(/\s+/).length:0};
 const WRITE_CARDS=[["thesis","Thesis builder","Build one sentence that answers the question.",()=>!!THS],["plan","Essay planner","A stance, three paragraphs and a rival reading, for one question.",()=>true],
  ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
- ["fix","Find and fix","An answer with the mistakes examiners see every year. Find them, name them, fix them.",()=>typeof FIXIT!=="undefined"&&FIXIT.length>0],["twoq","Two questions, one extract","The same lines, chosen for two different questions.",()=>typeof TWOQ!=="undefined"&&TWOQ.length>0],
+ ["fix","Find and fix","An answer with mistakes that examiners often report. Find each one, say what is wrong and fix it.",()=>typeof FIXIT!=="undefined"&&FIXIT.length>0],["twoq","Two questions, one extract","The same lines, chosen for two different questions.",()=>typeof TWOQ!=="undefined"&&TWOQ.length>0],
  ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","45-minute practice","Plan, write and check against the clock.",()=>true]];
 VIEWS.write=(a)=>{
   const f=WRITE_VIEWS[a];if(f)return f();
-  return `${head(SITE.text,"Write","Tools for the writing itself. Each one takes a small step, and each one saves what you type.")}
+  return `${head(SITE.text,"Write","Tools for the writing itself. Each one saves what you type.")}
   ${panel("tools","Choose a tool",`<div class="cards games">${WRITE_CARDS.map(([k,t,d,ok])=>`<button type="button" class="card game-card" data-go="write.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${k==="timed"&&!timedOn()?`<span class="chip">Off for now</span>`:""}</button>`).join("")}</div>`)}
   ${panel("how","How these fit together",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span></p><ol class="list"><li>Build a <b>thesis</b>: one sentence that answers the question.</li><li><b>Plan</b> three moments and a rival reading.</li><li>Write a paragraph, then <b>upgrade</b> its weakest sentence.</li><li><b>Check</b> it, then <b>draft, revise and compare</b>.</li><li>When you are ready, try the <b>45-minute practice</b>.</li></ol>`)}`};
 const WRITE_VIEWS={};

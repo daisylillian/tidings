@@ -7,6 +7,10 @@ Tidings was forked from Reckoning on 7 Dec 2026 and rebuilt for *A Christmas Car
 ## Writing the copy
 Pupil copy follows the No AI-isms rule in CLAUDE.md. Since the clarity pass (9 Dec 2026), the Look closer model notes (`lens` in `quotes.js`) are short, concrete sentences a Year 10 pupil can say aloud: name the thing, the word or the picture, and avoid abstract nouns ("legible", "material basis", "coexist"). Where `ex.says` and `ex.arg` repeat `lens.m` and `lens.a`, keep them the same text. The page never mentions department notes or files.
 
+Since the phrasing pass (9 Dec 2026, version 15), headings, taglines and card lines are plain descriptions of what is there. Avoid slogan shapes: "X, one Y" ("Five staves, one change"), "X, until he is not", "X, then write it better", "Find them, name them, fix them", "not as a decoration", "one thing at a time" repeated on every card, and pep talk ("You know more than you think"). Character tags (`tag` in `people.js`) are short quotations from the novella.
+
+An open scrap note (`src/features/scraps.js`) closes on a tap outside its `.scrap-wrap` or on Escape (`scrapsClose`, version 16).
+
 ## Map of `src/`
 | Piece | What it holds |
 |---|---|
