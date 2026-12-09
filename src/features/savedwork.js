@@ -189,7 +189,7 @@ function swReload(m,n){clearTimeout(svT);try{localStorage.setItem("td-sw-return"
 /* ---------- the dialogue ---------- */
 const SW_NAMES={"td-set":"Settings","td-u-saved":"Kept lines","td-u-words":"Terms","td-u-eggs":"Secrets found","td-u-studied":"Staves read","td-u-rc":"Review records",
  "td-u-notes":"Your notes and games","td-u-ex":"Notes on quotations","td-u-steps":"Step by step","td-u-plan":"Plans","td-u-bookNotes":"Notes on kept lines","td-u-self":"Self-assessment"};
-const SW_SET={show:"Show level",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",rate:"Reading speed",chosen:"Show chosen",present:"Present",recall:"Recall",sound:"Sound",rung:"Bell rung",lastAct:"Last stave opened",morning:"Morning",year:"Class",timed:"Timed tasks",first:"First reading",cnotes:"Content notes",big:"Bigger buttons",curtainCall:"All the year unlocked",exl:"Look closer help"};
+const SW_SET={show:"Show level",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",rate:"Reading speed",chosen:"Show chosen",present:"Present",recall:"Recall",sound:"Sound",rung:"Bell rung",lastAct:"Last stave opened",morning:"Morning",year:"Class",timed:"Timed tasks",first:"First reading",cnotes:"Content notes",big:"Bigger buttons",curtainCall:"All the year unlocked",exl:"Quote explosion help"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k,path){const base=SW_NAMES[k]||k;path=path||[];if(!path.length)return base;
  if(k==="td-set")return base+" · "+(SW_SET[path[0]]||path[0]);

@@ -25,6 +25,7 @@ Pupil copy follows the No AI-isms rule in CLAUDE.md. Since the clarity pass (9 D
 | `content/scraps.js` | SCRAPS: twelve hidden scraps, one per page head (`v`, `a`), each with a symbol and a fact |
 | `features/scraps.js` | `scrapsPlace(r)` (called from `render`) puts the page's scrap in `header.head`; `ACT.scrapTap` opens its note and keeps it in `U.notes.scraps`; `scrapTree()` draws the tree on the title page |
 | `styles/99zzzz-fifth.css` | Fifth pass, loaded last: Untangle, Find and fix, Two questions, scraps and the tree; `--tilt:0` (nothing tilts) and plain advice labels; phone title page leads with the title |
+| `styles/99zzzzz-sixth.css` | Sixth pass, loaded last (9 Dec 2026, Daisy: like Hereafter): the explosion bursts out as in Hereafter (`.ex-still` on a redraw keeps it still); a page fades in once on arrival and stays still when a click redraws it (`.view.still`); a fold fades in only when the pupil opens it (`.opening`, set in `fold.js`); the navbar is one line of plain links parted by gilt rules; the advent and secret cards sit bottom left, framed on the cover cloth, with a label line, a heading and the line |
 | `content/reading.js` | READING (per moment "stave.part": sym, sum, look) and GLOSS (85 period words and meanings) for Read the novella (9 Dec 2026) |
 | `views/05-play.js` (Read the novella) | `#read.<n>[.p<part>|.<paragraph>]`: one moment at a time after Hereafter's Play page: picker of every moment, the page (symbol, title, what happens), glosses Tap/Margin/Off, Mark lines/speech, Read aloud; side notes (Notice, extracts here, lines to know, numbers); a paragraph number makes an extract (`extract.c<n>-<from>-<to>`, `xCustom` in 15-extract.js). Settings under `U.notes.read` |
 | `styles/99zzz-fourth.css` | Fourth pass (9 Dec 2026), loaded last: Caslon small capitals in place of the inherited mono (`--lab-caps`); the reader; Look closer after Hereafter's dialog (lens colours `--l-m`…`--l-l`, which were never defined); open ruled quotation cards with ❦ for core lines; stave moments list; Topper engraved |
@@ -45,6 +46,11 @@ Pupil copy follows the No AI-isms rule in CLAUDE.md. Since the clarity pass (9 D
 | `features/secrets.js` | Topper’s list (`edna`), every secret mechanic, the bell, sound |
 | `features/year.js` | Through the year: the trim under the masthead on set days (advent candles 1 to 24 Dec, then Christmas, New Year, Halloween, Valentine's) |
 | `features/savedwork.js` | My work: export, import with merge and preview, undo, storage warning |
+
+## Sixth pass notes (9 Dec 2026)
+- The quote explosion is called **Explode** on the page, as in Hereafter (the button carries `ART.burst`); its dialog reads “I am exploding the quote / Five lenses. Prompts, not boxes.” The five lens icons are Hereafter's (`ART.lens5`; Meaning is a text `?` in `.ic-q`). Code names (`openExplode`, `lensBtn`, `.btn.lens`) are unchanged.
+- Nav labels shortened so the row fits one line at 1280 and above: Novella, Quotes, Notebook (page titles keep their full names).
+- The old rotating `td-unfold` keyframe is gone; nothing on the site flips.
 
 ## Routes
 Tabs: `play`, `people`, `ideas`, `context`, `quotes`, `trace`, `glossary` · `write`, `games`, `soon` · `exam`, `organiser` · `book`, `classroom`. Menu extras: `steps`, `edna`, `help`. The Menu is Hereafter's: Title page, then folding group headings that open card grids, the current group open.

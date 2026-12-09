@@ -9,8 +9,8 @@ const HELP=[
 "Tap Keep beside a quotation to save it to My notebook, like entering it in a ledger.",
 "My work lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Save or move my work in Settings. The file is called tidings-my-work followed by the date, and you can load it on another device.",
 "If you clear your browser data, your work goes too, so save a copy now and then."]},
-{id:"closer",g:"Quotations",title:"Look closer",body:[
-"Tap Look closer beside a quotation to explode it with five lenses: Meaning, Imagery, Feeling, Writer’s aims and Link. Each lens has a question, a box for your note and a model note to compare with.",
+{id:"closer",g:"Quotations",title:"Explode a quotation",body:[
+"Tap Explode beside a quotation to take it apart with five lenses: Meaning, Imagery, Feeling, Writer’s aims and Link. Each lens has a question, a box for your note and a model note to compare with.",
 "Choose how much help you want: Guided, Prompted, Icons or Alone. Help me read it gives the line in plain English, its key word and its method. Under the five lenses you will find Into writing (a sentence that uses the line), what the line helps prove, the lines before and after it, and the context that changes how it reads. At Stretch there are also two readings and a question to argue. Earlier and Later step through the lines in the order of the novella."]},
 {id:"quotes",g:"Quotations",title:"About the quotations",body:[
 "Every quotation in this guide is checked word for word against the text of the novella, so you can trust the wording. Editions vary a little in punctuation, so if your copy differs, use your copy’s wording in class.",
@@ -19,7 +19,7 @@ const HELP=[
 "When you see ‘One reading’ or ‘Another reading’, you are being shown an interpretation, not a fact. Good essays hold more than one reading when the book supports it, and say which is stronger.",
 "Facts about the exam (what the objectives are worth, how many marks) come from AQA’s published information. Timings are advice, labelled as advice. Your grade comes from your marks on both papers together."]},
 {id:"text",g:"The novella and its people",title:"Read the text",body:[
-"Read the novella gives the whole text one moment at a time. Tap an underlined word or phrase for its meaning (or set Glosses to Margin), tap a marked line to look closer, and tap a paragraph number to make an extract of it.",
+"Read the novella gives the whole text one moment at a time. Tap an underlined word or phrase for its meaning (or set Glosses to Margin), tap a marked line to explode it, and tap a paragraph number to make an extract of it.",
 "Untangle a sentence, above the text, takes one of Dickens’s long sentences from the moment: find who does what, and see it in plain order and in everyday words.",
 "First reading (in Settings) keeps later staves under wraps until you mark each one as read."]},
 {id:"trace",g:"The novella and its people",title:"Trace",body:[

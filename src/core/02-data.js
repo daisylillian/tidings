@@ -87,7 +87,7 @@ const coverArt=k=>{const s=artOf("cover",k);return s?`<figure class="cover-art" 
 /* a plate the look may have for this key (collage.<person>, person.<person>, idea.<id>, ctx.<id>, …); nothing when it has none */
 const plateArt=(key,cls)=>{const s=artOf("plate",key);return s?`<figure class="plate${cls?" "+cls:""}" data-plate="${esc(key)}" aria-hidden="true">${s}</figure>`:""};
 const loomArt=who=>{const s=artOf("loom");return s?`<figure class="loom-art"${who?` data-hl="${esc(who)}"`:""} aria-hidden="true">${s}</figure>`:""};
-/* ---------- rich text: quotations in « » or “ ” are marked, and tap through to Look closer when they are in the bank ---------- */
+/* ---------- rich text: quotations in « » or “ ” are marked, and tap through to the explosion when they are in the bank ---------- */
 const NORMQ=s=>String(s).replace(/\s+/g," ").replace(/^[«“]+|[»”]+$/g,"").replace(/[.,;:!?…]+$/,"").trim();
 const bankCache={};
 function bankFind(seg){const n=NORMQ(seg);if(!n)return null;if(n in bankCache)return bankCache[n];
@@ -97,7 +97,7 @@ const inText=seg=>{const n=NORMQ(seg).replace(/[‘’]/g,"'").toLowerCase();if(
 function rich(s,o){s=String(s??"");let out="",i=0;const re=/«([^»]*)»|“([^”]*)”/g;let m;
   while((m=re.exec(s))){out+=esc(s.slice(i,m.index));const seg=m[1]!=null?m[1]:m[2],shown=m[1]!=null?"“"+seg+"”":m[0];
     const hit=o&&o.plain?null:bankFind(seg);
-    out+=hit?`<button type="button" class="iq" data-act="explode" data-q="${hit.id}" title="Look closer">${esc(shown)}</button>`:`<span class="iq">${esc(shown)}</span>`;
+    out+=hit?`<button type="button" class="iq" data-act="explode" data-q="${hit.id}" title="Explode this line">${esc(shown)}</button>`:`<span class="iq">${esc(shown)}</span>`;
     i=m.index+m[0].length}
   return out+esc(s.slice(i))}
 const para=(s,cls)=>s?`<p${cls?` class="${cls}"`:""}>${rich(s)}</p>`:"";
@@ -106,7 +106,7 @@ const plist=(a,cls)=>{a=arr(a).filter(Boolean);return a.length?`<ul class="list$
 function richBeat(b){if(typeof b==="string")return rich(b);if(!isObj(b))return "";
   const t=pick(b,"t","text","beat","what","note","d");const q=pick(b,"q","qid");const qq=q&&QUOTE(q);
   const rt=t?rich(t):"";
-  /* the line already stands in the text as a Look closer button: no second copy of it */
+  /* the line already stands in the text as an Explode button: no second copy of it */
   return (b.label?`<span class="badge lab-note">${esc(b.label)}</span> `:"")+rt+(qq&&!rt.includes(`data-q="${qq.id}"`)?` ${qchip(qq.id)}`:"")}
 /* a fold inside a panel: sum is escaped HTML, body is HTML; both are needed. o: {open, cls, d} */
 const fold=(sum,body,o)=>body?`<details class="fold${o&&o.cls?" "+o.cls:""}"${o&&o.open?" open":""}${o&&o.d?` data-d="${o.d}"`:""}><summary>${sum}</summary><div class="fold-body">${body}</div></details>`:"";
@@ -127,7 +127,7 @@ const qRef=q=>`${q.sd?q.text:"“"+q.text+"”"} (${q.sd?"stage direction":whoNa
 const copyBtn=id=>`<button type="button" class="btn copyq" data-act="copyQ" data-q="${id}" title="Copy the line with who says it and where"><span>Copy</span></button>`;
 ACT.copyQ=b=>{const q=QUOTE(b.dataset.q);if(q)copyText(qRef(q))};
 ACT.copyInto=b=>{const q=QUOTE(b.dataset.q);if(q&&q.ex&&q.ex.into)copyText(q.ex.into)};
-const lensBtn=id=>{const q=QUOTE(id);return q&&q.ex?`<button type="button" class="btn lens" data-act="explode" data-q="${id}">${IC.lens}<span>Look closer</span></button>`:""};
+const lensBtn=id=>{const q=QUOTE(id);return q&&q.ex?`<button type="button" class="btn lens" data-act="explode" data-q="${id}">${IC.burst}<span>Explode</span></button>`:""};
 
 /* ---------- quotation cards ---------- */
 function qtext(q){return q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}
@@ -139,7 +139,7 @@ function qcard(id,o){o=o||{};const q=QUOTE(id);if(!q)return "";
    <div class="q-actions">${lensBtn(id)}${readBtn(id)}${keepBtn(id)}${copyBtn(id)}${o.extra||""}</div></figure>`}
 /* Read it: the line in its paragraph in Read the novella, as Hereafter's Read it in the play */
 const readBtn=id=>{const p=typeof partOf==="function"&&partOf(id),q=QUOTE(id);const to=p?`read.${p.n}.${p.pi+1}`:q&&q.act==="p"?"read.1":"";return to?`<button type="button" class="btn rdq" data-go="${to}" title="Read it in the novella">Read it</button>`:""};
-const qchip=id=>{const q=QUOTE(id);if(!q)return "";if(!frAllowed(q.act))return `<span class="qchip locked-chip">A line from ${esc(actLabel(q.act))}</span>`;const t=q.text.length>70?q.text.slice(0,68)+"…":q.text;return `<button type="button" class="qchip" data-act="explode" data-q="${id}" title="Look closer">${q.sd?`<i>${esc(t)}</i>`:`“${esc(t)}”`}</button>`};
+const qchip=id=>{const q=QUOTE(id);if(!q)return "";if(!frAllowed(q.act))return `<span class="qchip locked-chip">A line from ${esc(actLabel(q.act))}</span>`;const t=q.text.length>70?q.text.slice(0,68)+"…":q.text;return `<button type="button" class="qchip" data-act="explode" data-q="${id}" title="Explode this line">${q.sd?`<i>${esc(t)}</i>`:`“${esc(t)}”`}</button>`};
 /* a list of quotation cards, in a grid; a long list shows its first few, then the rest on request (Hereafter's way).
    o.limit: how many to show first (default 8, two rows of four; 0 shows them all). Lists only two or three longer than the limit show whole. */
 const qcards=(ids,o)=>{o=o||{};ids=arr(ids).filter(i=>QUOTE(i));if(!ids.length)return "";const lim=o.limit==null?8:o.limit,cut=lim>0&&ids.length>lim+2;

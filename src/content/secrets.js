@@ -31,7 +31,7 @@ reveal:"Objects carry the argument in this book: a chain, a crutch, a torch, a c
 reveal:"At Fred’s party Topper plays blind man’s buff and, the narrator says, can see perfectly well through his blindfold. One reading: even the party games in this book are about choosing what to see."},
 {id:"s14",riddle:"Get every answer right in Who said it?",how:"perfect-who",hint:"Games, Who said it?",
 reveal:"Who says a line changes what it means: Scrooge’s own words sound very different when the Spirit says them back to him in Stave 3."},
-{id:"s15",riddle:"Look closer at the line about Plenty’s horn.",how:"look",arg:"q35",hint:"The Ghost of Christmas Present’s torch.",qid:"q35",
+{id:"s15",riddle:"Explode the line about Plenty’s horn.",how:"look",arg:"q35",hint:"The Ghost of Christmas Present’s torch.",qid:"q35",
 reveal:"The cornucopia, or horn of plenty, is an old symbol of abundance. Dickens puts it in the hand of a Spirit who scatters blessing on poor dinners."},
 {id:"s16",riddle:"Open the guide after dark.",how:"evening",hint:"Ghost stories are better after the lamps are lit.",
 reveal:"Each Spirit comes at night, and the city clocks are part of the suspense: one o’clock, then one again, then midnight."},

@@ -52,7 +52,7 @@ function eggHowText(e){const n=e.need;
    case "perfect-who":return "get all eight right in Who said it?";
    case "tap":return e.target==="lamp"?"tap the candle on the title page":"tap “"+e.target+"”";
    case "visit":return "open the page “"+e.target+"”";
-   case "look":return "open Look closer on “"+e.target+"”";
+   case "look":return "explode “"+e.target+"”";
    default:return String(e.how||e.mech||"")}}
 const EGGS=EDL.filter(e=>e&&e.id).map(e=>Object.assign({},e,eggMech(e)));
 const eggDo=(mech,quiet)=>EGGS.filter(e=>e.mech===mech&&!eggFound(e.id)).forEach(e=>eggFind(e,quiet));
@@ -61,14 +61,14 @@ const eggFound=id=>U.eggs.includes(id);
 const eggNorm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
 const eggsLeft=()=>EGGS.filter(e=>!eggFound(e.id));
 /* a found secret: no big pop-up. The thing you found gives a soft gilt ripple where it is, and Topper's card slides
-   in at the foot of the page with the secret and a way to look closer. It waits while the pointer is over it and goes by
+   in at the foot of the page with the secret and a way to explode it. It waits while the pointer is over it and goes by
    itself; nothing flashes. The full riddle and reveal stay on Topper's list. */
 let EGGT=null;
 function eggPop(el){if(!el||!el.isConnected)return;el.classList.remove("egg-pop");void el.offsetWidth;el.classList.add("egg-pop");setTimeout(()=>el.classList.remove("egg-pop"),2400)}
 function eggReveal(e,quiet){
   const c=$("#eggcard");if(!c)return;const q=e.qid&&QUOTE(e.qid);
-  c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("calling")}</span><div class="ec-body"><p class="ec-top">Topper’s list <b>${U.eggs.length} of ${EGGS.length}</b></p><p class="ec-t">${rich(e.reveal||e.riddle||"You found one.")}</p>
-   <p class="ec-row">${q?`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Look closer</button>`:""}<button type="button" class="btn sm" data-go="edna">The list</button></p></div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
+  c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("calling")}</span><div class="ec-body"><p class="ec-top">Secret found · ${U.eggs.length} of ${EGGS.length} on Topper’s list</p><h3 class="ec-h">${esc(e.riddle||"You found one.")}</h3><p class="ec-t">${rich(e.reveal||"")}</p>
+   <p class="ec-row">${q?`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Explode</button>`:""}<button type="button" class="btn sm" data-go="edna">The list</button></p></div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
   c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
   clearTimeout(EGGT);const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},quiet?7000:11000)};go();
   c.onmouseenter=()=>clearTimeout(EGGT);c.onmouseleave=go;c.onfocusin=()=>clearTimeout(EGGT)}

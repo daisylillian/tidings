@@ -284,7 +284,7 @@ const SBS_ESSAY={
 
 const SBS_TEACH={
  intro:"A calmer route for pupils moving from a 3 to a 4, or from a 4 to a 5. It chunks the story, the characters, the themes and the quotations, then builds one paragraph from an extract question. Every page has the same shape: a short opening, one thing to do, then three ticks.",
- how:["Show sets the tier. Must know is the whole route for a 4. Useful adds more quotations and a learn-by-heart box. Stretch adds a ‘push it to a 5’ sentence for each quotation.","The five lenses fade: with help (a question and a model), then icons and labels, then icons only, then on your own. It is the same control as Look closer.","Work is saved in this browser under Step by step. Pupils can save it to a file from Settings."],
+ how:["Show sets the tier. Must know is the whole route for a 4. Useful adds more quotations and a learn-by-heart box. Stretch adds a ‘push it to a 5’ sentence for each quotation.","The five lenses fade: with help (a question and a model), then icons and labels, then icons only, then on your own. It is the same control as the quote explosion.","Work is saved in this browser under Step by step. Pupils can save it to a file from Settings."],
  steps:{
   story:"Use the ten moments as a retrieval starter: give a number and ask for the event and the theme, or give a phrase and ask for the moment. For a 5, ask why one moment leads to the next.",
   people:"Say each character’s ‘who, wants, ends’ aloud before reading it. ‘What do they show Scrooge?’ is the quickest route to a clear answer on any character.",

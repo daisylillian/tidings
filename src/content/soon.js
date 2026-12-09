@@ -10,7 +10,7 @@ plans:[
 {id:"thirty",title:"Thirty minutes",tag:"A proper session",steps:[
 "Do the six sentences, then name one moment from each stave.",
 "Do eight Do now questions and mark them.",
-"Explode two lines with Look closer: meaning, imagery, feeling, writer’s aims and link.",
+"Explode two lines: meaning, imagery, feeling, writer’s aims and link.",
 "Plan one past question in five minutes: your answer, the extract, two moments from elsewhere.",
 "Write one paragraph from your plan in ten minutes. Then add one link to another stave."]},
 {id:"night",title:"The night before",tag:"Keep it calm",steps:[
