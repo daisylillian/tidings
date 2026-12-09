@@ -1,0 +1,24 @@
+/* Extract to essay (9 Dec 2026, after Hereafter's page): extracts of the length the paper prints, taken whole from TEXT.
+   id; n the stave; from and to are paragraph indexes in TEXT[n].p (inclusive); title; ctx: what has just happened, for
+   the “At this point in the novella” line; focus: the default question focus (a theme id, or person:<id>);
+   gloss: [word or phrase exactly as it stands in the extract, plain meaning]. The question wording follows AQA’s usual
+   pattern for Section B; these are practice extracts, not past-paper ones, and the page says so. */
+const EXTRACTS=[
+{id:"x1",n:1,from:5,to:7,title:"A tight-fisted hand",ctx:"Having told us that Marley is dead, the narrator introduces his surviving partner.",focus:"I",
+ gloss:[["grindstone","a stone wheel for sharpening blades: hard, endless work"],["covetous","greedily wanting what others have"],["flint","a very hard stone, struck with steel to make sparks"],["rime","frost on a surface"],["dog-days","the hottest days of summer"],["entreaty","pleading"],["bestow a trifle","give a small amount"],["courts","narrow yards between houses"]]},
+{id:"x2",n:1,from:48,to:59,title:"The two gentlemen",ctx:"Two gentlemen come into the counting-house on Christmas Eve, collecting money for the poor.",focus:"R",
+ gloss:[["destitute","with nothing to live on"],["common necessaries","food, fuel and shelter"],["Union workhouses","workhouses run by a group (union) of parishes under the 1834 Poor Law"],["Treadmill","a wheel turned by prisoners walking on it, as punishment"],["in full vigour","working at full strength"],["anonymous","without your name given"],["establishments","the prisons and workhouses"]]},
+{id:"x3",n:2,from:53,to:57,title:"The lonely boy",ctx:"The Ghost of Christmas Past has taken Scrooge back to the school where he spent his boyhood Christmases.",focus:"F",
+ gloss:[["deal forms","benches of cheap pine wood"],["latent","hidden, not yet heard"],["despondent","low in spirits"],["Ali Baba","a hero of the Arabian Nights stories"],["Valentine","a hero of an old romance, with his wild brother Orson"],["Genii","powerful spirits in the Arabian Nights"]]},
+{id:"x4",n:2,from:84,to:91,title:"Fezziwig’s ball",ctx:"The Ghost shows Scrooge the warehouse where he was apprenticed, on Christmas Eve.",focus:"K",
+ gloss:[["capacious","roomy"],["organ of benevolence","the part of the head that phrenologists said showed kindness"],["’prentice","apprentice: a young worker learning a trade"],["Jack Robinson","from the saying ‘before you can say Jack Robinson’: in an instant"],["agility","quickness and ease of movement"],["trimmed","cut, so that the lamps burn bright"]]},
+{id:"x5",n:2,from:109,to:118,title:"Another idol",ctx:"The Ghost says “My time grows short” and shows Scrooge as a young man, with the girl he was engaged to.",focus:"G",
+ gloss:[["avarice","greed for money"],["mourning-dress","black clothes worn after a death"],["idol","something worshipped"],["even-handed","fair to both sides"],["sordid reproach","the shame of being poor"],["master-passion","the desire that rules all the others"],["engrosses","takes up all of"]]},
+{id:"x6",n:3,from:58,to:60,title:"The Cratchits’ dinner",ctx:"The Ghost of Christmas Present takes Scrooge to Bob Cratchit’s house on Christmas Day.",focus:"C",
+ gloss:[["ensued","followed"],["phenomenon","a remarkable thing"],["black swan","a byword for something very rare"],["Eked out","made to go further"],["sufficient","enough"],["livid","pale with fear"]]},
+{id:"x7",n:3,from:140,to:146,title:"Ignorance and Want",ctx:"At the end of his time, the Ghost of Christmas Present shows Scrooge two children hidden in the folds of its robe.",focus:"P",
+ gloss:[["meagre","thin, underfed"],["wolfish","fierce and hungry, like a wolf"],["prostrate","lying low, beaten down"],["degradation","being brought low"],["magnitude","size"],["their degree","their kind and station"],["factious","stirring up division"],["refuge or resource","shelter or help"]]},
+{id:"x8",n:4,from:148,to:159,title:"The neglected grave",ctx:"The Ghost of Christmas Yet To Come has shown Scrooge a dead man no one mourns, and now leads him to a churchyard.",focus:"T",
+ gloss:[["repleted","overfull"],["solemn","serious and grave"],["courses","ways of living"],["foreshadow","show in advance"],["immovable","not moving at all"],["intercourse","meeting and dealings (with the Spirits)"]]},
+{id:"x9",n:5,from:5,to:10,title:"Christmas morning",ctx:"Scrooge wakes in his own bed, and finds that the Spirits have done it all in one night.",focus:"T",
+ gloss:[["Laocoön","a Trojan priest, shown in a famous ancient statue tangled in sea-serpents"],["frisked","skipped about playfully"],["winded","out of breath"],["gruel","thin porridge"],["illustrious","famous and splendid"],["transports","bursts of joy"],["lustiest","loudest and heartiest"]]}];

@@ -67,3 +67,8 @@ html[data-read="clear"] .st-plate>g{filter:none}
 .st-title{--td-door:#4e6f58;--td-door2:#41604b}
 .st .qmane{--wash:color-mix(in srgb,var(--wa-brass) 72%,var(--wa-brown))}
 .idea-pl .st-nick{display:none}
+/* washes for parts of the redrawn symbols (9 Dec 2026) */
+.st .qk.qrobe{--wash:var(--wa-green)}.st .qk.qplat{--wash:var(--wa-cream)}.st .qk.qside{--wash:color-mix(in srgb,var(--wa-stone) 70%,var(--wa-dark))}
+.st .qk.qgrass{--wash:var(--wa-green)}.st .qk.qcoal{--wash:#3b3a36}.st .qk.qvoid{--wash:#26241f}.st .qk.qband{--wash:var(--wa-cream)}
+.st .qk.qghost{--wash:color-mix(in srgb,var(--wa-sky) 75%,var(--lp-paper));opacity:.9}
+.sy-ghost{--wash:var(--wa-sky)}

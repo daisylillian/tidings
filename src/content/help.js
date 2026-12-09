@@ -28,7 +28,7 @@ const HELP=[
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
 "Test soon has plans for ten minutes, thirty minutes, the night before and the morning of the exam, and Planner builds a day-by-day plan to a date."]},
 {id:"write",g:"Revision and the exam",title:"Write the essay",body:[
-"The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice.",
+"The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Extract to essay prints a real extract as the paper does, with a glossary: pick three quotations, connect them to the rest of the novella, write your argument, then the essay against the clock. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice.",
 "Paragraph shapes and timings are advice. AQA marks the whole answer by best fit."]},
 {id:"light",g:"Finding your way, and comfort",title:"Lighting",body:[
 "Choose Candlelight, Snowlight or Fog in Settings. Auto follows your device’s light or dark setting."]},

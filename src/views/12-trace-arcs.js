@@ -83,14 +83,17 @@ function arcChart(on){
   const labs=ARC_ST.map((s,i)=>`<text class="arc-x" x="${X(i)}" y="${H-12}" text-anchor="${i===0?"start":i===xs-1?"end":"middle"}">${i+1}</text>`).join("");
   const lines=ARCS_L.filter(a=>on[a.who]).map(a=>`<g class="arc-g" data-who="${esc(a.who)}"><polyline class="arc-line" fill="none" points="${a.pts.map((p,i)=>X(i)+","+Y(p.v)).join(" ")}"/>${a.pts.map((p,i)=>`<circle class="arc-pt" cx="${X(i)}" cy="${Y(p.v)}" r="5"><title>${esc(a.label+", "+ARC_ST[i]+": "+p.v+" out of 10")}</title></circle>`).join("")}</g>`).join("");
   return `<svg class="arc-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="A reading of how far each chosen character cares for others, from 0 to 10, at the end of each stave">${grid}${labs}${lines}</svg>`}
+/* the people map, after Hereafter's (9 Dec 2026): Scrooge at the centre, everyone else round him, each in a ring with
+   their emblem and their name beneath; lines coloured and dashed by kind. A chosen person lights their own ties. */
 function relationMap(sel){
-  const nodes=relNodes();
-  const W=560,H=420,cx=W/2,cy=H/2,rx=W/2-70,ry=H/2-44;const pos={};nodes.forEach((w,i)=>{const t=-Math.PI/2+i*2*Math.PI/nodes.length;pos[w]=[cx+rx*Math.cos(t),cy+ry*Math.sin(t)]});
-  const edges=REL.filter(r=>pos[r.a]&&pos[r.b]&&(!sel||r.a===sel||r.b===sel));
+  const nodes=relNodes(),hub=nodes.includes("scrooge")?"scrooge":nodes[0],rest=nodes.filter(w=>w!==hub);
+  const W=600,H=470,cx=W/2,cy=H/2-6,rx=W/2-64,ry=H/2-62;const pos={};pos[hub]=[cx,cy];
+  rest.forEach((w,i)=>{const t=-Math.PI/2+(i+.5)*2*Math.PI/rest.length;pos[w]=[cx+rx*Math.cos(t),cy+ry*Math.sin(t)]});
   const dim=r=>sel&&r.a!==sel&&r.b!==sel;
-  return `<svg class="people-map" viewBox="0 0 ${W} ${H}" role="group" aria-label="Who is tied to whom: choose a character to see their ties">
-   ${REL.filter(r=>pos[r.a]&&pos[r.b]).map(r=>`<line class="rel rel-${esc(r.kind)}${dim(r)?" dim":""}" data-kind="${esc(r.kind)}" x1="${pos[r.a][0].toFixed(0)}" y1="${pos[r.a][1].toFixed(0)}" x2="${pos[r.b][0].toFixed(0)}" y2="${pos[r.b][1].toFixed(0)}"><title>${esc(whoName(r.a)+" and "+whoName(r.b)+": "+r.label)}</title></line>`).join("")}
-   ${nodes.map(w=>`<g class="map-node${sel===w?" on":""}" data-who="${w}" data-act="mapPick" role="button" tabindex="0" aria-pressed="${sel===w}" aria-label="${esc(whoName(w))}"><circle cx="${pos[w][0].toFixed(0)}" cy="${pos[w][1].toFixed(0)}" r="26"/><text x="${pos[w][0].toFixed(0)}" y="${(pos[w][1]+4).toFixed(0)}" text-anchor="middle">${esc(whoFirst(w))}</text></g>`).join("")}</svg>`}
+  const emb=w=>{const k=ART.psym&&ART.psym[w],s=k&&ART.symbol&&ART.symbol[k];if(!s)return "";const r=w===hub?24:19;return s.replace("<svg ",`<svg x="${(pos[w][0]-r).toFixed(0)}" y="${(pos[w][1]-r).toFixed(0)}" width="${2*r}" height="${2*r}" style="width:${2*r}px;height:${2*r}px;overflow:visible" `)};
+  return `<svg class="people-map pm2" viewBox="0 0 ${W} ${H}" role="group" aria-label="Who is tied to whom: choose a character to see their ties">
+   ${REL.filter(r=>pos[r.a]&&pos[r.b]).map(r=>`<line class="rel rel-${esc(r.kind)}${dim(r)?" dim":""}${sel&&!dim(r)?" lit":""}" data-kind="${esc(r.kind)}" x1="${pos[r.a][0].toFixed(0)}" y1="${pos[r.a][1].toFixed(0)}" x2="${pos[r.b][0].toFixed(0)}" y2="${pos[r.b][1].toFixed(0)}"><title>${esc(whoName(r.a)+" and "+whoName(r.b)+": "+r.label)}</title></line>`).join("")}
+   ${nodes.map(w=>{const R=w===hub?36:29,on=sel===w,faint=sel&&!on&&!REL.some(r=>(r.a===sel&&r.b===w)||(r.b===sel&&r.a===w));return `<g class="map-node${on?" on":""}${faint?" faint":""}${w===hub?" hub":""}" data-who="${w}" data-act="mapPick" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(whoName(w))}"><circle cx="${pos[w][0].toFixed(0)}" cy="${pos[w][1].toFixed(0)}" r="${R}"/><circle class="mn-in" cx="${pos[w][0].toFixed(0)}" cy="${pos[w][1].toFixed(0)}" r="${R-4}"/>${emb(w)}<text x="${pos[w][0].toFixed(0)}" y="${(pos[w][1]+R+17).toFixed(0)}" text-anchor="middle">${esc(whoFirst(w))}</text></g>`}).join("")}</svg>`}
 const REL_KINDS={family:"Family",work:"Work",love:"Love",care:"Charity and care"};
 const relNodes=()=>{const ids=[...new Set(REL.flatMap(r=>[r.a,r.b]))];const o=PPL.map(p=>p.id);return ids.sort((a,b)=>(o.indexOf(a)+1||99)-(o.indexOf(b)+1||99))};
 VIEWS.arcs=()=>{

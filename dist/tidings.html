@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#1d3b2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:ital,wght@0,300..700;1,300..700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:ital,wght@0,300..700;1,300..700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 /* ENGINE CSS: rules the engine needs to work. The look layer may restyle everything else, but must keep these behaviours.
    Show levels, Recall, Present, calm motion, hidden elements, folding panels, dialogs, screen-reader text. */
@@ -82,8 +82,8 @@ mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .
 .arc-key{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0;list-style:none;font-size:.9em}
 .rel{stroke:currentColor;stroke-width:2;stroke-opacity:.55}.rel.dim{stroke-opacity:.1}
 .rel-harm{stroke:var(--red,#a3162c);stroke-width:3}.rel-family{stroke-dasharray:none}.rel-romance{stroke-dasharray:6 4}.rel-power{stroke-dasharray:2 4}.rel-work{stroke-dasharray:2 4}.rel-love{stroke-dasharray:6 4}.rel-care{stroke:var(--good,#2b6a40);stroke-width:2.6}
-.map-node circle{fill:var(--paper,#fff);stroke:currentColor;stroke-width:2}.map-node text{fill:currentColor;font-size:12px;pointer-events:none}
-.map-node{cursor:pointer}.map-node.on circle{stroke-width:4}.map-node:focus-visible{outline:2px solid currentColor}
+.map-node>circle{fill:var(--paper,#fff);stroke:currentColor;stroke-width:2}.map-node text{fill:currentColor;font-size:12px;pointer-events:none}
+.map-node{cursor:pointer}.map-node.on>circle{stroke-width:4}.map-node:focus-visible{outline:2px solid currentColor}
 .thread{list-style:none;margin:0;padding:0;border-left:3px solid var(--line,#bbb);display:grid;gap:14px}
 .thread-act{padding-left:14px;position:relative}
 .thread-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line,#bbb);margin:0 8px 0 -22px;vertical-align:middle}
@@ -1336,6 +1336,11 @@ html[data-read="clear"] .st-plate>g{filter:none}
 .st-title{--td-door:#4e6f58;--td-door2:#41604b}
 .st .qmane{--wash:color-mix(in srgb,var(--wa-brass) 72%,var(--wa-brown))}
 .idea-pl .st-nick{display:none}
+/* washes for parts of the redrawn symbols (9 Dec 2026) */
+.st .qk.qrobe{--wash:var(--wa-green)}.st .qk.qplat{--wash:var(--wa-cream)}.st .qk.qside{--wash:color-mix(in srgb,var(--wa-stone) 70%,var(--wa-dark))}
+.st .qk.qgrass{--wash:var(--wa-green)}.st .qk.qcoal{--wash:#3b3a36}.st .qk.qvoid{--wash:#26241f}.st .qk.qband{--wash:var(--wa-cream)}
+.st .qk.qghost{--wash:color-mix(in srgb,var(--wa-sky) 75%,var(--lp-paper));opacity:.9}
+.sy-ghost{--wash:var(--wa-sky)}
 
 /* LATER ROOMS AND HOOKS: Morning, folds inside panels, labels, the glossary, mix-ups, debates, timelines, paths, holding Eva */
 /* Morning: the next day. Daylight through the window, the lamp out, the paper a little paler, the decanter empty */
@@ -2471,7 +2476,7 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .pmap .map-wrap{max-width:520px}
 .pmap .people-map{width:100%;height:auto;display:block}
 .pmap .map-node text{font-size:15px}
-.pmap .map-node circle{r:30px}
+
 .pmap-who{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-family:var(--f-head);font-size:1.15rem}
 .pmap-who .pmap-mount{width:44px;flex:none}
 .pmap .rel-list{margin:0 0 8px;padding-left:1.1em;font-size:.92rem}
@@ -2558,6 +2563,84 @@ dialog#edlg{border-top:1px solid var(--rule)}
 .col-fin{display:flex;align-items:center;gap:14px;width:min(420px,80vw);margin:0 0 18px;font-family:var(--f-poster);font-style:italic;font-size:1.25rem;color:var(--ink)}
 .col-fin::before,.col-fin::after{content:"";flex:1;height:4px;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
 .col-fin span::after{content:" \2767";font-style:normal;color:var(--red)}
+
+/* THE PRESS (third pass, 9 Dec 2026): Tidings set like an 1840s Christmas book rather than a screen.
+   Fraunces, soft and a little wonky, for titles, tabs and chips: inky Victorian display type of its own, not Hereafter's
+   Fell, Commonplace's Garamond or Reckoning's Bodoni. Caslon stays for reading. Large type takes a slight ink-spread. */
+:root{--f-poster:"Fraunces","Old Standard TT",Georgia,serif;--w-poster:500;--f-ui:"Fraunces","Old Standard TT",Georgia,serif}
+:is(.h2,.home-title,.brand .wm,.h2s,.h3,.tr-name,.ns-h,.col-fin,.tp-being,.ph3,.ntab,.btn,.chip,.qchip,.lede,.card b){font-variation-settings:"SOFT" 100,"WONK" 1}
+.h2{font-weight:500;letter-spacing:-.01em;font-variation-settings:"opsz" 96,"SOFT" 100,"WONK" 1}
+.home-title{font-weight:600!important;font-variation-settings:"opsz" 120,"SOFT" 60,"WONK" 0!important}
+.brand .wm{font-weight:500;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 1}
+/* letterpress: big type takes a little ink-spread at the edges (off for Clear reading) */
+:is(.head .h2,.home-title,.brand .wm,.tp-being,.col-fin span){filter:url(#td-ink)}
+html[data-read="clear"] :is(.head .h2,.home-title,.brand .wm,.tp-being,.col-fin span){filter:none}
+.ntab{font-weight:400;font-variation-settings:"opsz" 20,"SOFT" 100}
+.tabs .ntab{font-size:1rem!important;letter-spacing:-.01em;font-variation-settings:"opsz" 18,"SOFT" 100}
+.head.has-ph .h2::after{display:none}
+/* the tabs fit one row from 1260px; below that, Menu (as on the sister guides) */
+@media (min-width:900px) and (max-width:1259px){.tabs{display:none!important}.menu-btn{display:inline-flex!important}}
+/* paper: laid lines and chain lines, as in a hand-made sheet, and a little foxing; the cloth: a fine woven grain */
+:root{--laid:repeating-linear-gradient(0deg,color-mix(in srgb,var(--ink) 3.2%,transparent) 0 1px,transparent 1px 7px),
+ repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 4.5%,transparent) 0 1px,transparent 1px 96px);
+ --fox:radial-gradient(circle at 18% 22%,color-mix(in srgb,#8a5a2a 9%,transparent) 0 3px,transparent 7px),radial-gradient(circle at 71% 64%,color-mix(in srgb,#8a5a2a 7%,transparent) 0 2px,transparent 6px),radial-gradient(circle at 43% 87%,color-mix(in srgb,#8a5a2a 6%,transparent) 0 4px,transparent 10px),radial-gradient(circle at 88% 12%,color-mix(in srgb,#8a5a2a 6%,transparent) 0 2px,transparent 5px)}
+body{background:var(--grain),var(--fox),var(--laid),var(--paper);background-size:auto,620px 540px,auto,auto}
+html[data-read="clear"] body{background:var(--paper)}
+.mast{background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),radial-gradient(120% 140% at 30% 0,rgba(255,255,255,.06),transparent 60%),var(--band)}
+:where(.card,.panel,.ex-box,.chain-card){background-image:var(--laid)}
+/* less scrolling: a smaller page head, a closer lede, tighter folds */
+.head .h2{font-size:clamp(2rem,4.8vw,3.15rem)}
+.head{margin-bottom:12px}
+.head .lede{margin-top:6px;font-size:1.06rem}
+.otp{margin-bottom:10px}
+details.panel>summary{min-height:48px}
+/* the people map: rings with emblems, names beneath, ties coloured by kind, the chosen person's ties drawn strong */
+.pmap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:22px;align-items:start}
+.pm2 .rel{stroke-width:2;stroke-opacity:.5}.pm2 .rel.lit{stroke-width:3;stroke-opacity:.95}.pm2 .rel.dim{stroke-opacity:.12}
+.pm2 .rel-family,.rl2 [data-kind="family"] .rl-swatch{stroke:var(--ink);background:var(--ink)}
+.pm2 .rel-work,.rl2 [data-kind="work"] .rl-swatch{stroke:var(--port);background:var(--port)}.pm2 .rel-work{stroke-dasharray:7 4}
+.pm2 .rel-love,.rl2 [data-kind="love"] .rl-swatch{stroke:var(--red);background:var(--red)}.pm2 .rel-love{stroke-dasharray:2 4;stroke-linecap:round}
+.pm2 .rel-care,.rl2 [data-kind="care"] .rl-swatch{stroke:var(--gilt,#b8923a);background:var(--gilt,#b8923a)}
+.pm2 .map-node>circle{fill:var(--card,#fffaf0);stroke:var(--ink);stroke-width:1.4}
+.pm2 .map-node .mn-in{fill:none;stroke:var(--rule-2);stroke-width:.8}
+.pm2 .map-node.on>circle:first-child{stroke:var(--red);stroke-width:3}
+.pm2 .map-node.faint{opacity:.45}
+.pm2 .map-node text{font-family:var(--f-poster);font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--card,#fffaf0);stroke-width:5px;stroke-linejoin:round}
+.pm2 .map-node.on text{fill:var(--red)}
+.pm2 .map-node:hover>circle:first-child{stroke:var(--red)}
+.pmap-side .kick{margin:0}.pmap-name{font-family:var(--f-poster);font-size:1.7rem;font-weight:500;margin:0 0 8px;line-height:1.1}
+.rl2{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.rl2 .rel-item{display:flex;gap:10px;align-items:flex-start;padding:0;border:0}
+.rl2 .rl-swatch{flex:none;width:22px;height:3px;margin-top:.7em}
+.rl2 b{display:block;font-family:var(--f-poster);font-weight:500;font-size:1.05rem}.rl2 small{display:block;color:var(--muted);font-size:.92rem}
+@media (max-width:720px){.pmap{grid-template-columns:1fr}.pm2 .map-node text{font-size:19px}}
+/* Extract to essay */
+.x-controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 16px}
+.x-controls select{min-width:min(300px,80vw)}
+.x-wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:start;margin:0 0 18px}
+.x-wrap>figure.cover-art{order:2;width:150px;margin:0;float:none}
+.xp-paper{background:var(--card,#fffaf0);background-image:var(--laid);border:1px solid var(--ink);box-shadow:inset 0 0 0 4px var(--card,#fffaf0),inset 0 0 0 5px var(--rule-2);padding:22px clamp(16px,3vw,40px) 18px}
+.xp-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:3px double var(--ink);margin-bottom:14px}
+.xp-lead{margin:0 0 6px}.xp-ctx{font-style:italic;color:var(--muted);margin:0 0 14px}.xp-ctx .lab{font-style:normal;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-right:6px}
+.xp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,250px);gap:26px}
+.xp-text p{margin:0 0 .8em;line-height:1.75;text-indent:1.4em}.xp-text p:first-child{text-indent:0}
+.xs{cursor:pointer;border-radius:2px;transition:background .2s}
+.xs:hover{background:color-mix(in srgb,var(--gilt,#b8923a) 18%,transparent)}
+.xs.on{background:color-mix(in srgb,var(--gilt,#b8923a) 34%,transparent);box-shadow:inset 0 -2px 0 var(--red)}
+.xs:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.xp-gl{border-left:1px solid var(--rule-2);padding-left:16px;font-size:.92rem}
+.xp-gl .lab,.x-aos .lab,.xt-col>.lab{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.xp-gl dl{margin:0}.xp-gl div{margin:0 0 9px}.xp-gl dt{font-weight:700;color:var(--red);font-family:var(--f-body)}.xp-gl dd{margin:0;color:var(--muted)}
+.xpq-q{border-top:3px double var(--ink);margin-top:16px;padding-top:12px}.xpq-q p{margin:0 0 6px}.xpq-q ul{margin:0 0 6px}.xp-m{text-align:right;font-weight:700}
+.xm-list{padding-left:1.3em;display:grid;gap:14px}.xm-q{margin:0 0 6px;font-style:italic;border-left:2px solid var(--red);padding-left:10px}
+.xt-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.xt-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.xt-list li{border-top:1px solid var(--rule);padding-top:8px}.xt-ref{margin:0;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.xt-ref b{color:var(--red)}
+.xt-q{margin:4px 0}.xt-s{margin:0;font-size:.95rem;color:var(--muted)}
+.xa-frames{color:var(--muted);font-style:italic}
+.x-ticks{list-style:none;padding:0;display:grid;gap:4px;margin:10px 0}
+.x-aos{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px dashed var(--rule-2);padding:8px 10px}
+@media (max-width:760px){.xp-cols,.xt-cols{grid-template-columns:1fr}.xp-gl{border-left:0;border-top:1px solid var(--rule-2);padding:10px 0 0}.x-wrap>figure.cover-art{display:none}}
+@media (max-width:760px){.x-wrap{grid-template-columns:minmax(0,1fr)}.x-controls>label{flex:1 1 100%}.x-controls select{min-width:0;width:100%}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -2711,7 +2794,7 @@ const ART={
   /* a chamber candlestick */
   candle:()=>C("qgl an-gl",32,13,13)+P("qg","M32 3C35.6 8 36.6 11.4 36.6 13.8A4.6 4.6 0 0 1 27.4 13.8C27.4 11.4 28.4 8 32 3Z")+P("qr","M32 9C33.4 11.4 34 12.8 34 14A2 2 0 0 1 30 14C30 12.8 30.6 11.4 32 9Z")+R("qk",31.4,17,1.2,3)+R("qk",26,20,12,30,1)+P("qh","M33 21H37V49H33Z")+L("qsp","M28.6 23V45",1.2)+R("qk",23,48,18,4,1)+E("qk",32,54,22,5.2)+E("qp",32,53,15,2.2)+`<circle class="qs" cx="54" cy="50" r="4.4" style="stroke-width:2.4"/>`,
   /* the extinguisher cap */
-  cap:()=>P("qk","M32 4L46 50H18Z")+C("qk",32,4,3)+P("qh","M32 8L44 48H36Z")+R("qr",22,38,20,4)+E("qk",32,51,16,3.6)+L("qsp","M28 14L22 44",1.2),
+  cap:()=>C("qgl an-gl",32,54,16)+P("qg","M20 50H44L52 60H12Z").replace('class="qg"','class="qg" opacity=".55"')+L("qs","M14 58L8 62M24 58L22 63M40 58L42 63M50 58L56 62",1)+P("qk","M32 6L45 50H19Z")+P("qh","M32 8L44 48H37Z")+L("qs","M24 36H40M26 28H38M22 44H42",1)+C("qk",32,5,2.6)+L("qs","M43 42C51 42 56 38 56 31",2)+C("qk",56,30,2.6)+R("qr",19,47,26,3),
   /* a sprig of holly */
   holly:()=>sprig(32,30,1),
   /* two bells and a bow */
@@ -2727,7 +2810,7 @@ const ART={
   /* a key */
   key:()=>`<circle class="qs" cx="18" cy="32" r="9.5" style="stroke-width:5"/>`+R("qk",27,29.6,31,4.8,1)+R("qk",47,34,4.6,9)+R("qk",53,34,4.4,6.4)+C("qg",18,32,3),
   /* a purse and three sovereigns */
-  purse:()=>P("qk","M20 20C14 26 10 36 12 46C14 56 50 56 52 46C54 36 50 26 44 20Z")+P("qh","M40 22C46 30 49 38 47 48C45 52 42 53 38 54Z")+R("qk",19,15,26,6,2)+L("qsr","M22 18C26 24 38 24 42 18",2)+[[14,58],[26,59],[38,58.6]].map(([x,y])=>E("qg",x+8,y,6,2.4)).join(""),
+  purse:()=>P("qk","M24 18C16 24 10 34 11 44C12 54 22 58 32 58S52 54 53 44C54 34 48 24 40 18Z")+P("qh","M44 22C50 30 52 40 50 48C48 53 44 56 39 57C45 48 46 34 44 22Z")+L("qs","M28 22C25 32 24 44 26 54M36 22C38 32 39 44 37 55M32 23V56M24 24C20 32 18 40 19 48",.7)+P("qk","M22 9L26 13L29 8L32 13L35 8L38 13L42 9L41 19H23Z")+L("qs","M26 13V18M32 13V18M38 13V18",.6)+L("qsr","M21 19C27 23 37 23 43 19",2)+L("qsr","M43 19C47 22 48 27 46 31",1.4)+C("qr",46,32,2)+E("qg",13,59,7,2.2)+E("qg",13,56,7,2.2)+E("qg",13,53,7,2.2)+E("qg",54,58,6,2.2),
   /* the ledger: an open book, ruled in columns */
   ledger:()=>P("qk","M4 18Q18 12 31 18V56Q18 50 4 56Z")+P("qk","M60 18Q46 12 33 18V56Q46 50 60 56Z")+L("qsp","M8 26H28M8 32H28M8 38H28M8 44H28M36 26H56M36 32H56M36 38H56M36 44H56",1)+L("qsr","M22 17V51M50 17V51",1.2)+L("qsp","M24 29H27M24 35H27M52 29H55M52 41H55",1.4),
   /* a quill in its inkpot */
@@ -2737,11 +2820,11 @@ const ART={
   /* the church tower and its clock */
   tower:()=>P("qk","M22 62V22L32 4L42 22V62Z")+C("qp",32,30,6)+L("qs","M32 30V26M32 30L35 31",1.4)+R("qp",28.4,42,7.2,12,3.6)+P("qh","M34 22H42V62H34Z")+R("qk",18,20,28,3)+P("qp","M22 22L32 6L33 7.4L24 22Z"),
   /* the gravestone, with snow on its shoulders */
-  grave:()=>P("qk","M14 58V24C14 12 22 6 32 6S50 12 50 24V58Z")+P("qh","M40 9C46 13 50 18 50 24V58H42Z")+P("qp","M14 24C14 12 22 6 32 6S50 12 50 24C46 20 42 22 40 18C36 14 30 16 27 14C22 13 18 18 14 24Z")+L("qsp","M22 30H42M24 36H40M26 42H38",1.6)+P("qk","M4 58Q32 52 60 58V62H4Z")+L("qs","M54 58C54 46 56 40 60 36M56 46L60 44",1.4),
+  grave:()=>P("qk qside","M48 22C48 14 46 9 42 7C48 8 52 14 52 22V58H48Z")+P("qh","M48 16H52V58H48Z")+P("qk","M16 58V22C16 12 23 6 32 6S48 12 48 22V58Z")+L("qs","M20 22C20 14 25 10 32 10S44 14 44 22",.5)+`<text x="32" y="30" text-anchor="middle" style="font:700 4.6px Georgia,serif;letter-spacing:.2px;fill:var(--st-ink,var(--lp-ink))">EBENEZER</text><text x="32" y="37" text-anchor="middle" style="font:700 4.6px Georgia,serif;letter-spacing:.2px;fill:var(--st-ink,var(--lp-ink))">SCROOGE</text>`+L("qs","M24 42H40M26 46H38",.5)+L("qs","M21 47L25 50L23 54",.6)+P("qk qgrass","M2 58Q32 54 62 58V63H2Z")+L("qs","M8 58C8 50 11 46 14 43M13 58C14 52 17 48 20 46M18 58C18 54 20 52 22 51M46 58C47 52 50 48 54 46M52 58C53 52 56 50 60 48",1)+leaf(56,47,9,-60),
   /* Tiny Tim's crutch */
   crutch:()=>G("rotate(14 32 32)",R("qk",22,4,20,5,2.4)+L("qs","M26 8L30 40M38 8L34 40",3)+R("qk",26.6,24,10.8,3)+R("qk",29.6,39,4.8,20,1)+R("qr",29,56,6,4,1))+sprig(48,52,.42,10),
   /* the Ghost of Christmas Yet to Come: a hooded shape and a pointing hand */
-  phantom:()=>P("qk","M30 4C20 4 15 14 15 26C15 34 18 38 16 46C14 54 10 58 8 62H50C48 56 44 50 43 42C42 34 45 28 44 20C43 10 38 4 30 4Z")+P("qh","M38 6C44 12 46 22 44 30C42 38 44 48 50 62H42C40 52 38 40 40 28C41 20 40 12 38 6Z")+E("qk",22,22,5,7)+P("qk","M40 30L56 24L58 26L44 36Z")+P("qp","M52 24.6L60 22L61 24L54 26.4ZM53 26.6L58 26L58 27.6L54 28Z"),
+  phantom:()=>P("qk","M30 4C20 4 15 13 15 25C15 34 17 40 15 48C13 55 9 59 7 62H52C49 56 45 49 44 41C43 33 46 27 45 19C44 9 39 4 30 4Z")+P("qh","M38 6C44 12 46 22 44 30C42 38 44 48 50 62H42C40 52 38 40 40 28C41 20 40 12 38 6Z")+P("qk qvoid","M23 15C23 10 26 8 30 8C35 8 38 11 38 16C38 22 35 27 30 27C26 27 23 21 23 15Z")+L("qsp","M22 32C21 42 19 51 15 60M29 31C29 43 28 52 26 61M36 32C37 43 39 52 43 61",.7)+P("qk","M40 30L54 24L56 27L44 36Z")+L("qs","M55 25L62 21M55.6 26.2L62.6 25M55.4 27.2L60.6 29",1.1),
   /* the Ghost of Christmas Present's torch, in the shape of Plenty's horn */
   torch:()=>C("qgl an-gl",44,14,14)+P("qk","M10 58C8 44 18 30 34 24L42 32C30 36 20 46 18 58Z")+P("qh","M14 54C14 44 22 34 34 28L36 30C26 36 20 44 18 56Z")+E("qk",38,28,6,3,"rotate(-45 38 28)")+P("qg","M44 4C50 10 52 16 50 22C48 26 44 28 40 26C36 24 36 18 40 14C40 18 42 18 43 16C44 12 42 8 44 4Z")+P("qr","M44 12C47 16 47 20 45 23C43 24 41 23 41 21C41 19 43 17 44 12Z")+L("qs","M10 58L18 58",2),
   /* the Ghost of Christmas Past: a clear jet of light */
@@ -2749,15 +2832,15 @@ const ART={
   /* Fezziwig's fiddle and bow */
   fiddle:()=>G("rotate(-30 32 32)",P("qk","M32 22C26 22 22 25 22 30C22 33 24 34 24 36C24 38 21 40 21 44C21 51 26 56 32 56S43 51 43 44C43 40 40 38 40 36C40 34 42 33 42 30C42 25 38 22 32 22Z")+P("qh","M36 23C40 25 42 28 41 32C40 35 40 37 41 40C43 46 41 52 36 55Z")+L("qsp","M28 38Q26 41 28 44M36 38Q38 41 36 44",1.4)+R("qk",30.6,6,2.8,17)+C("qk",32,5,3)+R("qk",28,46,8,3))+L("qs","M8 14L56 50",1.6)+L("qsr","M6 12L10 16",3),
   /* Belle's locket */
-  locket:()=>links(32,4,32,22,3)+P("qr","M32 56C22 48 14 42 14 33C14 27 18 23 23 23C27 23 30 25 32 28C34 25 37 23 41 23C46 23 50 27 50 33C50 42 42 48 32 56Z")+P("qg","M32 50C25 44 19 40 19 33C19 30 21 28 23.6 28C27 28 30 31 32 34C34 31 37 28 40.4 28C43 28 45 30 45 33C45 40 39 44 32 50Z").replace('class="qg"','class="qg" opacity=".5"')+L("qsp","M22 31C23 29 25 28 27 28.4",1.4),
+  locket:()=>links(32,2,32,20,3)+`<circle class="qs" cx="32" cy="23" r="3" style="stroke-width:1.8"/>`+E("qg",32,42,14,17)+E("qg",32,42,10.5,13.4)+P("qh","M40 29C45 33 47 40 45 48C44 53 41 56 37 58C42 50 43 38 40 29Z")+L("qs","M32 33C28 35 27 39 29 42C31 45 35 44 35 41C35 38 31 38 30 41M32 51C36 49 37 45 35 42",.8)+L("qsp","M22 36C23 32 26 29 29 28",1),
   /* Ignorance and Want: two children, close together */
-  children:()=>C("qk",22,18,7)+P("qk","M12 62C12 44 14 30 22 28C30 30 32 44 32 62Z")+C("qk",42,22,6.4)+P("qk","M32 62C32 46 34 34 42 32C50 34 52 46 52 62Z")+P("qh","M44 34C48 36 50 46 50 62H44Z")+L("qsp","M16 48L28 50M36 50L48 52",1)+P("qk","M4 62Q32 58 60 62V64H4Z"),
+  children:()=>P("qk qrobe","M0 2H64V10C56 16 46 12 38 16C28 21 16 14 8 18L0 20Z")+[6,14,22,30,38,46,54].map((x,i)=>C("qp",x,[16,15,17,15,14,14,12][i],2.2)).join("")+C("qk",22,22,6)+P("qh","M17 18C19 14 25 14 28 18C26 17 21 17 17 18Z")+L("qs","M20 21.5H21M23.5 21.5H24.5M21 26Q22.4 25 24 26",.8)+P("qk","M12 62L14 38C14 31 17 28 22 28C27 28 30 31 30 38L31 62L27 58L24 63L20 58L16 63Z")+L("qs","M18 34L17 50M26 34L27 50",.6)+C("qk",43,27,5.4)+P("qh","M38.6 25C40 21 46 21 48 24C45 23 42 23 38.6 25Z")+L("qs","M41 27H42M44.4 27H45.4M42 31Q43.2 30 44.6 31",.8)+P("qk","M34 62L35 42C35 36 38 33 43 33C48 33 51 36 51 42L52 62L48 59L45 63L41 59L37 63Z")+P("qh","M46 34C50 36 51 40 51 46L52 62L48 59Z")+L("qs","M33 46C30 44 30 40 33 39M53 46C56 44 56 40 53 39",1),
   /* the workhouse: a long block of barred windows and a bell-cote */
   workhouse:()=>P("qk","M4 58V24L32 12L60 24V58Z")+R("qk",29,4,6,10)+P("qk","M27 6L32 1L37 6Z")+[10,20,40,50].map(x=>[28,40].map(y=>R("qp",x-2.6,y,5.2,7)+L("qs",`M${x} ${y}V${y+7}`,.8)).join("")).join("")+P("qp","M26 58V44A6 6 0 0 1 38 44V58Z")+L("qs","M29 44V58M32 42V58M35 44V58",1)+P("qh","M44 22L60 24V58H44Z"),
   /* the scales */
   scales:()=>C("qk",32,9,3.6)+R("qk",30.4,11,3.2,40)+P("qk","M20 57H44L41 51H23Z")+G("rotate(-8 32 16)",R("qk",8,14.4,48,3.2,1.6)+L("qs","M11 17L5 37M11 17L17 37M53 17L47 37M53 17L59 37",1.2)+P("qg","M3 37H19A8 8 0 0 1 3 37Z")+P("qk","M45 37H61A8 8 0 0 1 45 37Z")),
   /* the prize turkey */
-  turkey:()=>[0,1,2,3,4,5,6].map(i=>{const a=(-75+i*25)*Math.PI/180;return P(i%2?"qh":"qk",`M24 38L${f(24+26*Math.sin(a)-5*Math.cos(a))} ${f(38-26*Math.cos(a)-5*Math.sin(a))}L${f(24+26*Math.sin(a)+5*Math.cos(a))} ${f(38-26*Math.cos(a)+5*Math.sin(a))}Z`)}).join("")+E("qk",34,42,16,13)+P("qk","M44 36C46 28 46 20 50 16C54 14 56 18 54 22L52 26C50 30 50 34 48 38Z")+P("qr","M54 20C56 22 56 26 54 28C53 26 53 23 54 20Z")+P("qg","M55 17L59 18L55 19Z")+L("qs","M30 54L28 62M38 54L40 62",2.2),
+  turkey:()=>E("qk qplat",32,53,29,7)+E("qp",32,52,23,4.4)+P("qk","M11 47C11 33 21 25 33 25C46 25 54 33 54 45C54 49 50 51 46 51H16C13 51 11 49 11 47Z")+P("qh","M44 28C51 32 54 39 54 45C54 48 52 50 48 50C50 43 49 34 44 28Z")+L("qsp","M18 38C22 31 28 29 34 29M20 44C24 39 30 37 36 37",.9)+L("qs","M33 25C32 33 32 42 34 51",.6)+P("qk","M41 41C47 37 53 31 55 26L58 28C57 35 51 42 45 45Z")+P("qp","M55 24L59 21L61 25L58 28Z")+L("qs","M55 24L59 21L61 25L58 28Z",.6)+P("qk","M22 41C16 37 10 32 8 27L5 29C7 36 13 42 19 45Z")+P("qp","M8 25L4 22L3 26L5 29Z")+L("qs","M8 25L4 22L3 26L5 29Z",.6)+sprig(14,56,.34,-20),
   /* a lantern */
   lantern:()=>C("qgl an-gl",32,36,22)+`<circle class="qs" cx="32" cy="6" r="4" style="stroke-width:2.2"/>`+P("qk","M20 18H44L40 10H24Z")+R("qk",18,18,28,4)+R("qg",22,22,20,26)+L("qs","M22 22V48M32 22V48M42 22V48",2.4)+P("qr","M32 30C34 34 35 36 35 38A3 3 0 0 1 29 38C29 36 30 34 32 30Z")+R("qk",18,48,28,4)+P("qk","M22 52H42L38 58H26Z"),
   /* a holly wreath with a red bow */
@@ -2775,13 +2858,13 @@ const ART={
   /* a bowl of gruel and its spoon */
   bowl:()=>L("qs","M24 18C22 14 26 12 24 8M32 18C30 14 34 12 32 8M40 18C38 14 42 12 40 8",1.4)+E("qp",32,30,22,5)+P("qk","M10 30H54C54 44 44 52 32 52S10 44 10 30Z")+P("qh","M40 31H54C53 42 47 49 40 51Z")+E("qk",32,54,10,2.4)+L("qs","M46 24L58 14",2.6),
   /* a grate with one coal */
-  coal:()=>R("qk",8,8,48,6)+P("qk","M12 14H52V56H12ZM16 18V52H48V18Z")+R("qk",18,40,28,3)+L("qs","M22 43V52M28 43V52M34 43V52M40 43V52",2)+P("qk","M28 40C28 34 32 32 36 34C38 36 38 40 36 40Z")+P("qr","M31 34C32 30 34 30 34 27C36 30 36 32 35 34Z"),
+  coal:()=>P("qk qcoal","M18 30L22 22L27 26L31 19L36 24L41 20L45 26L48 30Z")+L("qsp","M24 25L26 24M33 22L34 21M41 24L43 23",.8)+P("qk","M12 54C10 44 12 34 18 28H46L57 18L60 21L54 32C56 40 56 48 52 54Z")+P("qh","M46 30L54 32C56 40 56 48 52 54H45C49 46 49 38 46 30Z")+L("qs","M12 41H55M13 48H54",.9)+[16,24,32,40,48].map(x=>C("qk",x,41,.9)).join("")+R("qk",14,54,38,4,1)+L("qs","M24 28C24 16 40 16 40 28",2.4),
   /* an oyster, shut */
-  oyster:()=>P("qk","M6 40C8 24 22 12 38 12C50 12 58 20 58 30C58 42 46 52 30 52C16 52 6 48 6 40Z")+L("qsp","M12 40C16 30 26 22 40 18M16 46C22 36 32 28 48 22M24 50C30 42 40 34 54 30",1.3)+P("qh","M40 14C52 14 58 22 57 32C55 42 46 50 34 52C44 44 50 34 48 24C47 20 44 16 40 14Z"),
+  oyster:()=>P("qk","M6 42C10 52 22 58 34 57C46 56 56 50 58 40C50 44 40 46 30 46C20 46 12 45 6 42Z")+P("qh","M46 44C52 43 56 42 58 40C56 48 50 53 42 56Z")+L("qs","M14 48C22 52 30 54 40 53M22 54C30 56 38 56 46 54",.6)+E("qp",31,41,22,4)+C("qp",30,40,4.2)+`<circle class="qs" cx="30" cy="40" r="4.2" style="stroke-width:.9"/>`+L("qs","M28.4 38.6A2 2 0 0 1 30.6 37.8",.7)+P("qk","M8 38C10 26 20 12 36 8C46 6 54 10 57 18C58 26 56 32 52 36C44 34 34 34 24 35C16 36 11 37 8 38Z")+L("qs","M14 34C20 26 26 18 36 12M22 34C27 26 33 18 42 11M30 33C35 26 40 20 48 13M38 33C42 28 47 22 54 18M46 34C49 30 53 26 56 25",.7)+P("qh","M50 12C55 16 58 22 56 30C54 33 52 35 50 35C53 28 53 19 50 12Z"),
   /* a Christmas card, holly in the corner */
   card:()=>G("rotate(-6 32 32)",R("qr",10,8,44,50,1)+R("qp",13,11,38,44)+R("qs",16,14,32,38).replace("/>",` style="stroke-width:.8"/>`)+L("qs","M22 40H42M24 45H40",1.4)+C("qk",32,28,6)+P("qk","M26 28L32 20L38 28Z"))+sprig(16,14,.42,-20),
   /* a ghost: an outline that will not hold still, and a length of chain */
-  ghost:()=>`<path class="qs" d="M32 4C22 4 17 12 17 22V50L22 46L26 52L32 46L38 52L42 46L47 50V22C47 12 42 4 32 4Z" style="stroke-width:2.2;stroke-dasharray:3 2.4"/>`+L("qs","M23 12C26 4 38 4 41 12",2.4)+E("qk",27,22,2.4,3)+E("qk",37,22,2.4,3)+links(10,58,54,58,6),
+  ghost:()=>P("qk qghost","M32 6C25 6 21 11 21 18C21 24 24 28 26 30C20 33 16 40 16 50L14 62H50L48 50C48 40 44 33 38 30C40 28 43 24 43 18C43 11 39 6 32 6Z")+L("qs","M22 40L24 62M42 40L40 62M32 34V62",.5)+P("qk qband","M20 16C20 23 24 29 32 30C40 29 44 23 44 16L40 17C40 23 37 26 32 26C27 26 24 23 24 17Z")+P("qk qband","M29 6L32 1L35 6L32 8Z")+C("qk",28,19,1.4)+C("qk",36,19,1.4)+L("qs","M30 23Q32 24 34 23",.8)+links(8,44,56,49,9)+R("qk",4,46,11,8,1)+R("qg",4,49,11,1.6)+P("qk","M52 48H60V56H52Z")+`<path class="qs" d="M54 48V45A2 2 0 0 1 58 45V48" style="stroke-width:1.4"/>`,
   /* the ten-pound note, as a coin */
   coin:()=>E("qk",32,46,18,6)+R("qk",14,36,36,10)+E("qg",32,36,18,6)+E("qk",32,36,12,3.6).replace('class="qk"','class="qk" opacity=".35"')+E("qk",40,26,14,5)+R("qk",26,18,28,8)+E("qg",40,18,14,5),
   /* an open book with a ribbon */
@@ -2880,6 +2963,7 @@ const ART={
   +`<path class="qs" d="M${x} ${y}L${x+i} ${y+i}M${x+w} ${y}L${x+w-i} ${y+i}M${x} ${y+h}L${x+i} ${y+h-i}M${x+w} ${y+h}L${x+w-i} ${y+h-i}" style="stroke-width:.7"/>`
   +`<path style="fill:url(#td-hn);opacity:.8" d="M${x+w} ${y}L${x+w-i} ${y+i}V${y+h-i}H${x+i}L${x} ${y+h}H${x+w}Z"/>`};
  const brick=()=>{let d="";for(let y=126,r=0;y<360;y+=7,r++){d+=`M0 ${y}H52M248 ${y}H300`;for(let x=(r%2?6:0);x<300;x+=16)if(x<52||x>248)d+=`M${x} ${y}V${y+7}`}return `<path class="qs" d="${d}" style="stroke-width:.4;opacity:.55"/>`};
+ const brickOn=(x0,x1,y0,y1)=>{let d="";for(let y=y0,r=0;y<y1;y+=6,r++){d+=`M${x0} ${y}H${x1}`;for(let x=x0+(r%2?6:0);x<x1;x+=13)d+=`M${x} ${y}V${Math.min(y1,y+6)}`}return `<path class="qs" d="${d}" style="stroke-width:.35;opacity:.55"/>`};
  const snowCap=(x0,x1,y,h,seed)=>{const r=rnd(seed);let d=`M${x0} ${y}`;for(let x=x0;x<x1;x+=8)d+=`Q${f(x+4)} ${f(y-h-r()*h)} ${f(Math.min(x1,x+8))} ${y}`;return `<path d="${d}Z" style="fill:#fbf9f2;stroke:var(--st-ink,var(--lp-ink));stroke-width:.7px;vector-effect:non-scaling-stroke"/>`};
  ART.cover.home=plate(300,420,
   /* sky: ruled lines, heavy at the top, thinning to the roofline */
@@ -2922,6 +3006,40 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
  /* I Marley's Ghost, redrawn in the same line as the title page: the door, grained and panelled, the knocker lit, the chain below */
  ART.cover[1]=leaf280(`<g class="st-title">`+W("var(--td-door)","M44 26H156V254H44Z")+vl(46,154,28,252,2.6,.3)+panelD(54,36,40,52)+panelD(106,36,40,52)+panelD(54,176,40,66)+panelD(106,176,40,66)
   +`<path style="fill:url(#td-hn);opacity:.7" d="M146 26H156V254H146Z"/>`+`</g>`+glow(100,124,60)+at(100,122,2.2,S.knocker())+at(100,214,1,S.chain())+ground(200,280,250),1);
+ /* Staves II to V (9 Dec 2026): scenes in the same engraved line as the title page and Stave I, in place of the floating
+    emblems on a dusk sky. Paper ground, ruled skies and walls, light washes. */
+ const scene=(b)=>plate(200,280,b,{cls:"st-act st-title st-scene"});
+ const boards=(y0,y1)=>hl(14,186,y0,y1,6,.35,.35);
+ const bareTree=(x,y,s)=>`<path class="qs" d="M${x} ${y}V${y-60*s}M${x} ${y-30*s}L${x-22*s} ${y-52*s}M${x} ${y-40*s}L${x+20*s} ${y-62*s}M${x-11*s} ${y-41*s}L${x-20*s} ${y-44*s}M${x+10*s} ${y-51*s}L${x+18*s} ${y-50*s}M${x} ${y-60*s}L${x-8*s} ${y-74*s}M${x} ${y-60*s}L${x+6*s} ${y-72*s}" style="stroke-width:${2.2*s}"/>`;
+ /* II The First of the Three Spirits: the bed-curtains drawn aside, light flooding in, the candle on its stand */
+ ART.cover[2]=scene(W("color-mix(in srgb,var(--wa-stone) 50%,var(--lp-paper))","M10 10H190V262H10Z",";stroke:none")+boards(14,258)+vl(14,186,14,258,30,.5)
+  +C("qgl an-gl qglo",112,108,70)+`<path class="qs" d="${Array.from({length:13},(_,i)=>{const a=-Math.PI*.9+i*Math.PI*.8/12;return `M${f(112+30*Math.cos(a))} ${f(108+30*Math.sin(a)+20)}L${f(112+78*Math.cos(a))} ${f(108+78*Math.sin(a)+20)}`}).join("")}" style="stroke-width:.6;stroke:var(--wa-brass)"/>`
+  +W("var(--wa-red)","M14 12H66C60 60 58 120 70 226H14Z")+vl(20,60,14,224,6,.45)+`<path style="fill:url(#td-hn);opacity:.6" d="M14 12H32V226H14Z"/>`
+  +W("var(--wa-red)","M186 12H158C164 60 160 120 150 226H186Z")+vl(160,184,14,224,6,.45)+L("qs","M10 12H190",4)+`<path class="qs" d="M66 12Q70 40 64 60M158 12Q154 40 160 60" style="stroke-width:1.2"/>`
+  +`<path class="qs" d="M64 60Q60 62 58 66M160 60Q164 62 166 66" style="stroke-width:2;stroke:var(--wa-brass)"/>`
+  +at(112,118,1.5,S.flame())+W("var(--wa-wood)","M10 214H190V268H10Z")+hl(12,188,218,266,4,.35,.35)+
+  +at(150,190,.9,S.candle())+at(52,232,.6,S.cap(),-70)+L("qs","M10 268H190",1.4),2);
+ /* III The Second of the Three Spirits: the room hung with holly, the feast heaped on the floor, the torch held high */
+ ART.cover[3]=scene(W("color-mix(in srgb,var(--wa-green) 30%,var(--lp-paper))","M10 10H190V218H10Z",";stroke:none")+vl(14,186,14,216,8,.35)
+  +`<path class="qs" d="M10 40Q55 62 100 40T190 40" style="stroke-width:1.2"/>`+[30,60,100,140,170].map((x,i)=>sprig(x,i%2?50:44,.42,i*30)).join("")
+  +C("qgl an-gl qglo",100,96,52)+at(100,100,1.4,S.torch())
+  +W("var(--wa-wood)","M10 218H190V268H10Z")+hl(12,188,222,266,4,.35,.35)
+  +at(54,206,1.15,S.turkey())+at(144,204,1,S.pudding())+at(100,222,.75,S.bowl())+sprig(20,226,.5,-30)+sprig(180,226,.5,30)+L("qs","M10 268H190",1.4),3);
+ /* IV The Last of the Spirits: a churchyard walled in by houses, a bare tree, the hooded Phantom pointing at one stone */
+ ART.cover[4]=scene(hl(14,186,16,120,3.2,1,.2)+W("color-mix(in srgb,var(--wa-brick) 30%,var(--lp-paper))","M10 96H54V140H10ZM146 88H190V140H146Z")+brickOn(10,54,100,140)+brickOn(146,190,92,140)+`<path class="qs" d="M10 96L32 80L54 96M146 88L168 72L190 88" style="stroke-width:1.4"/>`
+  +W("var(--wa-stone)","M10 140H190V154H10Z")+hl(12,188,143,152,3,.35,.35)+snowCap(10,190,140,2,4)
+  +bareTree(36,226,1.3)
+  +W("color-mix(in srgb,var(--wa-green) 55%,var(--lp-paper))","M10 214Q100 204 190 214V268H10Z")+L("qs","M14 232C30 228 60 230 80 234M110 244C130 240 160 240 186 244M20 256C50 252 90 254 120 258",.5)
+  +at(150,222,1.15,S.grave())+at(64,186,1.6,S.phantom())+W("var(--wa-stone)","M98 238V222C98 216 102 213 107 213S116 216 116 222V238Z")+W("var(--wa-stone)","M176 250V238C176 234 179 232 182 232S188 234 188 238V250Z")+L("qs","M10 268H190",1.4),4);
+ /* V The End of It: the casement flung open on Christmas morning: a bright sky, roofs in snow, a church spire and its bells */
+ ART.cover[5]=scene(hl(30,170,22,150,4.2,.3,.12)+C("qgl an-gl qglo",134,56,38)+`<circle cx="134" cy="56" r="14" style="fill:color-mix(in srgb,var(--wa-brass) 45%,var(--lp-paper));stroke:var(--st-ink,var(--lp-ink));stroke-width:.8"/>`
+  +at(100,120,1.7,S.tower())+at(100,70,.55,S.bells())
+  +W("color-mix(in srgb,var(--wa-brick) 40%,var(--lp-paper))","M30 214V168L52 150L74 168V214Z")+W("color-mix(in srgb,var(--wa-brick) 40%,var(--lp-paper))","M126 214V160L148 142L170 160V214Z")+brickOn(30,74,170,214)+brickOn(126,170,162,214)
+  +snowCap(28,76,168,2,5)+snowCap(124,172,160,2,6)+W("color-mix(in srgb,var(--wa-stone) 60%,var(--lp-paper))","M74 214V180H126V214Z")+hl(76,124,184,212,4,.3,.3)
+  +`<path d="M10 10H190V268H10ZM30 22H170V214H30Z" style="fill:var(--wa-wood);fill-rule:evenodd;stroke:var(--st-ink,var(--lp-ink));stroke-width:1.1px;vector-effect:non-scaling-stroke"/>`+vl(12,28,12,266,3,.3)+vl(172,188,12,266,3,.3)+hl(30,170,12,20,2.6,.3,.3)
+  +W("color-mix(in srgb,var(--wa-sky) 35%,transparent)","M30 22L12 34V206L30 214Z")+L("qs","M21 28V210M12 120L30 118",1.2)
+  +W("color-mix(in srgb,var(--wa-sky) 35%,transparent)","M170 22L188 34V206L170 214Z")+L("qs","M179 28V210M170 118L188 120",1.2)
+  +W("var(--wa-cream)","M22 214H178V226H22Z")+snowCap(22,178,214,2.6,8)+sprig(52,212,.55,-20)+sprig(150,212,.5,20)+hl(12,188,232,266,6,.35,.35)+L("qs","M10 268H190",1.4),5);
 
  /* ================= THE ERAS on Context, 300 by 190 ================= */
  const era=b=>plate(300,190,b,{cls:"st-era"});
@@ -2956,6 +3074,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   past:["flame","a clear jet of light"],present:["torch","a torch shaped like Plenty’s horn"],future:["phantom","a hooded shape, pointing"],children:["children","two children, close together"],
   collectors:["purse","a purse and coins"],joe:["scales","a pair of scales"],narrator:["quill","a quill and ink"],_:["bust","a Victorian head in a top hat"]};
  const mount=(id,label,body)=>`<svg ${NS} viewBox="0 0 120 150" class="sil sil-${id} st" role="img" aria-label="${label}"><ellipse class="m-fr" cx="60" cy="75" rx="57.6" ry="72.6"/><ellipse class="m-bg" cx="60" cy="75" rx="53.6" ry="68.6"/><ellipse class="m-ln" cx="60" cy="75" rx="55.4" ry="70.4"/><g class="cut cprop">${at(60,76,1.34,body)}</g></svg>`;
+ ART.psym={};for(const k in PSYM)ART.psym[k]=PSYM[k][0];
  for(const k in PSYM)ART.person[k]=mount(k,"{{name}}: "+PSYM[k][1],S[PSYM[k][0]]());
 
  /* ================= THE MASTHEAD: a City street on Christmas Eve, 1200 by 170 ================= */
@@ -3010,6 +3129,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
 <linearGradient id="td-sg" x1="0" y1="0" x2="1" y2=".7"><stop offset=".38" stop-color="#000"/><stop offset=".62" stop-color="#555"/><stop offset="1" stop-color="#fff"/></linearGradient>
 <mask id="td-side" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#td-sg)"/></mask>
 <filter id="td-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".7" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="td-ink" x="-2%" y="-10%" width="104%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter>
 <pattern id="td-hn" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect class="td-hn0" width="3" height="3"/><path class="td-hn1" d="M0 .6H3" stroke-width=".9"/></pattern>
 </defs></svg>`;document.body.appendChild(d.firstChild)}}catch(e){}
 })();
@@ -3471,6 +3591,31 @@ ao:[
 {span:"In Stave 5 Dickens shows him acting on the lesson",ao:"AO1",note:"Links the extract to the whole novella."}],
 lift:"Put the empty place beside Ignorance and Want: which problem can Scrooge change directly, and which does Dickens leave with the readers?"}];
 
+/* Extract to essay (9 Dec 2026, after Hereafter's page): extracts of the length the paper prints, taken whole from TEXT.
+   id; n the stave; from and to are paragraph indexes in TEXT[n].p (inclusive); title; ctx: what has just happened, for
+   the “At this point in the novella” line; focus: the default question focus (a theme id, or person:<id>);
+   gloss: [word or phrase exactly as it stands in the extract, plain meaning]. The question wording follows AQA’s usual
+   pattern for Section B; these are practice extracts, not past-paper ones, and the page says so. */
+const EXTRACTS=[
+{id:"x1",n:1,from:5,to:7,title:"A tight-fisted hand",ctx:"Having told us that Marley is dead, the narrator introduces his surviving partner.",focus:"I",
+ gloss:[["grindstone","a stone wheel for sharpening blades: hard, endless work"],["covetous","greedily wanting what others have"],["flint","a very hard stone, struck with steel to make sparks"],["rime","frost on a surface"],["dog-days","the hottest days of summer"],["entreaty","pleading"],["bestow a trifle","give a small amount"],["courts","narrow yards between houses"]]},
+{id:"x2",n:1,from:48,to:59,title:"The two gentlemen",ctx:"Two gentlemen come into the counting-house on Christmas Eve, collecting money for the poor.",focus:"R",
+ gloss:[["destitute","with nothing to live on"],["common necessaries","food, fuel and shelter"],["Union workhouses","workhouses run by a group (union) of parishes under the 1834 Poor Law"],["Treadmill","a wheel turned by prisoners walking on it, as punishment"],["in full vigour","working at full strength"],["anonymous","without your name given"],["establishments","the prisons and workhouses"]]},
+{id:"x3",n:2,from:53,to:57,title:"The lonely boy",ctx:"The Ghost of Christmas Past has taken Scrooge back to the school where he spent his boyhood Christmases.",focus:"F",
+ gloss:[["deal forms","benches of cheap pine wood"],["latent","hidden, not yet heard"],["despondent","low in spirits"],["Ali Baba","a hero of the Arabian Nights stories"],["Valentine","a hero of an old romance, with his wild brother Orson"],["Genii","powerful spirits in the Arabian Nights"]]},
+{id:"x4",n:2,from:84,to:91,title:"Fezziwig’s ball",ctx:"The Ghost shows Scrooge the warehouse where he was apprenticed, on Christmas Eve.",focus:"K",
+ gloss:[["capacious","roomy"],["organ of benevolence","the part of the head that phrenologists said showed kindness"],["’prentice","apprentice: a young worker learning a trade"],["Jack Robinson","from the saying ‘before you can say Jack Robinson’: in an instant"],["agility","quickness and ease of movement"],["trimmed","cut, so that the lamps burn bright"]]},
+{id:"x5",n:2,from:109,to:118,title:"Another idol",ctx:"The Ghost says “My time grows short” and shows Scrooge as a young man, with the girl he was engaged to.",focus:"G",
+ gloss:[["avarice","greed for money"],["mourning-dress","black clothes worn after a death"],["idol","something worshipped"],["even-handed","fair to both sides"],["sordid reproach","the shame of being poor"],["master-passion","the desire that rules all the others"],["engrosses","takes up all of"]]},
+{id:"x6",n:3,from:58,to:60,title:"The Cratchits’ dinner",ctx:"The Ghost of Christmas Present takes Scrooge to Bob Cratchit’s house on Christmas Day.",focus:"C",
+ gloss:[["ensued","followed"],["phenomenon","a remarkable thing"],["black swan","a byword for something very rare"],["Eked out","made to go further"],["sufficient","enough"],["livid","pale with fear"]]},
+{id:"x7",n:3,from:140,to:146,title:"Ignorance and Want",ctx:"At the end of his time, the Ghost of Christmas Present shows Scrooge two children hidden in the folds of its robe.",focus:"P",
+ gloss:[["meagre","thin, underfed"],["wolfish","fierce and hungry, like a wolf"],["prostrate","lying low, beaten down"],["degradation","being brought low"],["magnitude","size"],["their degree","their kind and station"],["factious","stirring up division"],["refuge or resource","shelter or help"]]},
+{id:"x8",n:4,from:148,to:159,title:"The neglected grave",ctx:"The Ghost of Christmas Yet To Come has shown Scrooge a dead man no one mourns, and now leads him to a churchyard.",focus:"T",
+ gloss:[["repleted","overfull"],["solemn","serious and grave"],["courses","ways of living"],["foreshadow","show in advance"],["immovable","not moving at all"],["intercourse","meeting and dealings (with the Spirits)"]]},
+{id:"x9",n:5,from:5,to:10,title:"Christmas morning",ctx:"Scrooge wakes in his own bed, and finds that the Spirits have done it all in one night.",focus:"T",
+ gloss:[["Laocoön","a Trojan priest, shown in a famous ancient statue tangled in sea-serpents"],["frisked","skipped about playfully"],["winded","out of breath"],["gruel","thin porridge"],["illustrious","famous and splendid"],["transports","bursts of joy"],["lustiest","loudest and heartiest"]]}];
+
 /* Games content. WHOSAID: quote ids for Who said it? (speakers only, not the narrator). ORDER: Order the story, in the order it happened
    in Scrooge’s life and the order Dickens tells it. TRUEFALSE: claims with the reason. */
 const WHOSAID=["q08","q09","q10","q11","q13","q15","q16","q17","q20","q21","q22","q23","q24","q25","q26","q27","q28","q29","q30","q31","q32","q33","q37","q42","q44","q45","q46","q50","q51","q52","q55","q57","q58","q61","q62","q63","q64","q65","q66","q67","q68","q70","q71","q72","q73","q74","q75","q76"];
@@ -3581,7 +3726,7 @@ const HELP=[
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
 "Test soon has plans for ten minutes, thirty minutes, the night before and the morning of the exam, and Planner builds a day-by-day plan to a date."]},
 {id:"write",g:"Revision and the exam",title:"Write the essay",body:[
-"The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice.",
+"The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Extract to essay prints a real extract as the paper does, with a glossary: pick three quotations, connect them to the rest of the novella, write your argument, then the essay against the clock. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice.",
 "Paragraph shapes and timings are advice. AQA marks the whole answer by best fit."]},
 {id:"light",g:"Finding your way, and comfort",title:"Lighting",body:[
 "Choose Candlelight, Snowlight or Fog in Settings. Auto follows your device’s light or dark setting."]},
@@ -5600,7 +5745,7 @@ try{document.fonts&&document.fonts.ready.then(()=>fitHint())}catch(e){}
 const TABS=[
  [["play","The novella","The five staves, the whole text, form and structure"],["people","Characters","Who they are, what they show and how Scrooge changes"],["ideas","Themes","The big ideas, and the readings that compete"],["context","Context","1843, the Poor Law, Dickens and Christmas"],["quotes","Quotations","Every quotation to look closer at, keep and weigh"],["trace","Trace","Follow a character or a theme through all five staves"],["glossary","Glossary","Every term, with a line to show it"]],
  [["write","Write","Thesis, plan, upgrade, check, draft and time it"],["games","Games","Review today, who said it, fill the gap and more"],["soon","Test soon","Ten minutes, thirty, or the night before, and a planner to a date"]],
- [["exam","Exam room","Marks, past questions, decoder and models"],["organiser","Organiser","One printable page to revise from"]],
+ [["exam","Exam room","Marks, past questions, decoder and models"],["extract","Extract","A real extract, then the essay, against the clock"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
 const TABOF={act:"play",read:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
@@ -5647,14 +5792,14 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",read:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SECTION={home:"",play:"play",act:"play",read:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"The novella",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","The novella"],["read","Read it"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)])),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
  write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.drc","Draft, revise, compare"],["write.timed","45-minute practice"]],
- exam:()=>[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
+ exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
  games:()=>[["games","All games"],["games.review","Review today"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.order","Order the story"],["games.tf","True or false"],["games.grade","Guess the grade"],["games.cards","Postcards"]]
@@ -5662,7 +5807,7 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",play:"The novella",read:"Read the novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",play:"The novella",read:"Read the novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="read")return "Read "+actLabel(r.a||1);
   if(r.v==="act"){const a=ACTN(r.a);return a?a.title||actLabel(r.a):actLabel(r.a)}
@@ -5921,7 +6066,7 @@ const qMoreBtn=n=>`<button type="button" class="btn sm q-more" data-act="qMore">
 /* a page's title; the look may set a small spot picture beside it (ART.page, by route key, or by view on a view's own page) */
 const pageArt=()=>{const r=typeof ROUTE!=="undefined"&&ROUTE;if(!r)return "";const s=artOf("page",r.key)||(!r.a?artOf("page",r.v):"");return s?`<figure class="page-art" aria-hidden="true">${s}</figure>`:""};
 /* the ring of words that once went round the emblem at the head of a page (not drawn since 6 Dec 2026: the emblem stands alone, as on the other sites) */
-const head=(kick,title,lede)=>{const pa=pageArt(),ph=PHR[title];if(ph){kick=title;title=ph}else if(title&&!/[.?!:]$/.test(title)&&kick&&kick!==SITE.text&&kick!==SITE.paper)title+=".";return `<header class="head${pa?" has-art":""}${ph?" has-ph":""}">${pa}${kick&&kick!=="A Christmas Carol"?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${ph?`<span class="ini" aria-hidden="true">${esc(title[0])}</span><span class="sr">${esc(title[0])}</span>${esc(title.slice(1))}`:esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
+const head=(kick,title,lede)=>{const pa=pageArt();let ph=PHR[title];if(ph){kick=title;title=ph}else if(/[^.]\.$/.test(title||"")&&kick)ph=title;else if(title&&!/[.?!:]$/.test(title)&&kick&&kick!==SITE.text&&kick!==SITE.paper)title+=".";return `<header class="head${pa?" has-art":""}${ph?" has-ph":""}">${pa}${kick&&kick!=="A Christmas Carol"?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${ph?`<span class="ini" aria-hidden="true">${esc(title[0])}</span><span class="sr">${esc(title[0])}</span>${esc(title.slice(1))}`:esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
 const panel=(id,title,body,o)=>body?`<section class="panel${o&&o.cls?" "+o.cls:""}"${o&&o.d?` data-d="${o.d}"`:""}><h3 class="ph3" id="pn-${id}">${esc(title)}${o&&o.d?` ${lvlChip(o.d)}`:""}</h3>${body}</section>`:"";
 const empty=(t,b)=>`<div class="empty"><b>${esc(t)}</b>${b?esc(b):""}</div>`;
 const goBtn=(go,label,cls)=>`<button type="button" class="btn${cls?" "+cls:""}" data-go="${go}">${esc(label)}</button>`;
@@ -6246,7 +6391,7 @@ function cameoPlay(){
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["acts","read"],act:["onstage","key"],person:["about","quotes"],people:["map","cast"],idea:["about","through"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["acts","read"],act:["onstage","key"],person:["about"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"],extract:["micro","tele"]};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
   if(ps.length<3)return;
@@ -6332,8 +6477,8 @@ VIEWS.people=()=>{
   ${panel("foils","Pairs that set each other off",foilPairs().length?`<ul class="list foils">${foilPairs().map(({p,f})=>`<li class="foil-item"><p><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button> and <button type="button" class="link" data-go="person.${f.id}">${esc(f.person.name)}</button></p>${f.why?`<p>${rich(f.why)}</p>`:""}</li>`).join("")}</ul><p class="note">A foil is a character who shows up another by contrast.</p>`:"",{d:2})}
   ${nextStep([["Play Who said it?","Match the line to the speaker.",`data-go="games.who"`],["Order the story","Put Scrooge’s life in order, then as Dickens tells it.",`data-go="games.order"`]])}`};
 /* the people map at the top of People: tap a figure to see only their ties, then open their page */
-const peopleMapHTML=()=>{const sel=V.mapSel||"",rels=sel?REL.filter(r=>r.a===sel||r.b===sel):[];
-  return `<div class="pmap"><div class="map-wrap">${relationMap(sel)}</div><div class="pmap-side" role="status">${sel?`<p class="pmap-who">${personArt(sel,"pmap-mount")}<b>${esc(whoName(sel))}</b></p><ul class="rel-list">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}">${esc(whoName(r.a===sel?r.b:r.a))}: ${esc(r.label)}</li>`).join("")}</ul><p class="row">${PERSON(sel)?goBtn("person."+sel,"Open "+whoFirst(sel)+"’s page","sm pri"):""}<button type="button" class="btn sm" data-act="mapPick" data-who="">Show everyone</button></p>`:`<p class="note">Tap a name to see only that character’s ties. The full map, with a key, is with the arcs.</p><p class="row">${goBtn("arcs","Arcs and the map","sm")}</p>`}</div></div>`};
+const peopleMapHTML=()=>{const sel=V.mapSel||"scrooge",rels=REL.filter(r=>r.a===sel||r.b===sel);
+  return `<div class="pmap"><div class="map-wrap">${relationMap(sel)}</div><div class="pmap-side" role="status"><p class="kick">Ties</p><h4 class="pmap-name">${esc(whoName(sel))}</h4><ul class="rel-list rl2">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><i class="rl-swatch" aria-hidden="true"></i><span><b>${esc(whoName(r.a===sel?r.b:r.a))}</b><small>${esc(r.label)}</small></span></li>`).join("")||`<li class="note">No ties drawn for ${esc(whoFirst(sel))} yet.</li>`}</ul><p class="row">${PERSON(sel)?goBtn("person."+sel,"Open "+whoFirst(sel)+"’s page","sm pri"):""}${goBtn("arcs","Arcs and the full key","sm")}</p></div></div>`};
 VIEWS.person=a=>{
   const p=PERSON(a);if(!p)return `${head("Characters","Not found")}${empty("That character is not in this guide yet","Try the list of characters.")}${goBtn("people","Characters")}`;
   const i=PPL.indexOf(p),prev=PPL[i-1],next=PPL[i+1],foil=foilOf(p);
@@ -7402,14 +7547,17 @@ function arcChart(on){
   const labs=ARC_ST.map((s,i)=>`<text class="arc-x" x="${X(i)}" y="${H-12}" text-anchor="${i===0?"start":i===xs-1?"end":"middle"}">${i+1}</text>`).join("");
   const lines=ARCS_L.filter(a=>on[a.who]).map(a=>`<g class="arc-g" data-who="${esc(a.who)}"><polyline class="arc-line" fill="none" points="${a.pts.map((p,i)=>X(i)+","+Y(p.v)).join(" ")}"/>${a.pts.map((p,i)=>`<circle class="arc-pt" cx="${X(i)}" cy="${Y(p.v)}" r="5"><title>${esc(a.label+", "+ARC_ST[i]+": "+p.v+" out of 10")}</title></circle>`).join("")}</g>`).join("");
   return `<svg class="arc-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="A reading of how far each chosen character cares for others, from 0 to 10, at the end of each stave">${grid}${labs}${lines}</svg>`}
+/* the people map, after Hereafter's (9 Dec 2026): Scrooge at the centre, everyone else round him, each in a ring with
+   their emblem and their name beneath; lines coloured and dashed by kind. A chosen person lights their own ties. */
 function relationMap(sel){
-  const nodes=relNodes();
-  const W=560,H=420,cx=W/2,cy=H/2,rx=W/2-70,ry=H/2-44;const pos={};nodes.forEach((w,i)=>{const t=-Math.PI/2+i*2*Math.PI/nodes.length;pos[w]=[cx+rx*Math.cos(t),cy+ry*Math.sin(t)]});
-  const edges=REL.filter(r=>pos[r.a]&&pos[r.b]&&(!sel||r.a===sel||r.b===sel));
+  const nodes=relNodes(),hub=nodes.includes("scrooge")?"scrooge":nodes[0],rest=nodes.filter(w=>w!==hub);
+  const W=600,H=470,cx=W/2,cy=H/2-6,rx=W/2-64,ry=H/2-62;const pos={};pos[hub]=[cx,cy];
+  rest.forEach((w,i)=>{const t=-Math.PI/2+(i+.5)*2*Math.PI/rest.length;pos[w]=[cx+rx*Math.cos(t),cy+ry*Math.sin(t)]});
   const dim=r=>sel&&r.a!==sel&&r.b!==sel;
-  return `<svg class="people-map" viewBox="0 0 ${W} ${H}" role="group" aria-label="Who is tied to whom: choose a character to see their ties">
-   ${REL.filter(r=>pos[r.a]&&pos[r.b]).map(r=>`<line class="rel rel-${esc(r.kind)}${dim(r)?" dim":""}" data-kind="${esc(r.kind)}" x1="${pos[r.a][0].toFixed(0)}" y1="${pos[r.a][1].toFixed(0)}" x2="${pos[r.b][0].toFixed(0)}" y2="${pos[r.b][1].toFixed(0)}"><title>${esc(whoName(r.a)+" and "+whoName(r.b)+": "+r.label)}</title></line>`).join("")}
-   ${nodes.map(w=>`<g class="map-node${sel===w?" on":""}" data-who="${w}" data-act="mapPick" role="button" tabindex="0" aria-pressed="${sel===w}" aria-label="${esc(whoName(w))}"><circle cx="${pos[w][0].toFixed(0)}" cy="${pos[w][1].toFixed(0)}" r="26"/><text x="${pos[w][0].toFixed(0)}" y="${(pos[w][1]+4).toFixed(0)}" text-anchor="middle">${esc(whoFirst(w))}</text></g>`).join("")}</svg>`}
+  const emb=w=>{const k=ART.psym&&ART.psym[w],s=k&&ART.symbol&&ART.symbol[k];if(!s)return "";const r=w===hub?24:19;return s.replace("<svg ",`<svg x="${(pos[w][0]-r).toFixed(0)}" y="${(pos[w][1]-r).toFixed(0)}" width="${2*r}" height="${2*r}" style="width:${2*r}px;height:${2*r}px;overflow:visible" `)};
+  return `<svg class="people-map pm2" viewBox="0 0 ${W} ${H}" role="group" aria-label="Who is tied to whom: choose a character to see their ties">
+   ${REL.filter(r=>pos[r.a]&&pos[r.b]).map(r=>`<line class="rel rel-${esc(r.kind)}${dim(r)?" dim":""}${sel&&!dim(r)?" lit":""}" data-kind="${esc(r.kind)}" x1="${pos[r.a][0].toFixed(0)}" y1="${pos[r.a][1].toFixed(0)}" x2="${pos[r.b][0].toFixed(0)}" y2="${pos[r.b][1].toFixed(0)}"><title>${esc(whoName(r.a)+" and "+whoName(r.b)+": "+r.label)}</title></line>`).join("")}
+   ${nodes.map(w=>{const R=w===hub?36:29,on=sel===w,faint=sel&&!on&&!REL.some(r=>(r.a===sel&&r.b===w)||(r.b===sel&&r.a===w));return `<g class="map-node${on?" on":""}${faint?" faint":""}${w===hub?" hub":""}" data-who="${w}" data-act="mapPick" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(whoName(w))}"><circle cx="${pos[w][0].toFixed(0)}" cy="${pos[w][1].toFixed(0)}" r="${R}"/><circle class="mn-in" cx="${pos[w][0].toFixed(0)}" cy="${pos[w][1].toFixed(0)}" r="${R-4}"/>${emb(w)}<text x="${pos[w][0].toFixed(0)}" y="${(pos[w][1]+R+17).toFixed(0)}" text-anchor="middle">${esc(whoFirst(w))}</text></g>`}).join("")}</svg>`}
 const REL_KINDS={family:"Family",work:"Work",love:"Love",care:"Charity and care"};
 const relNodes=()=>{const ids=[...new Set(REL.flatMap(r=>[r.a,r.b]))];const o=PPL.map(p=>p.id);return ids.sort((a,b)=>(o.indexOf(a)+1||99)-(o.indexOf(b)+1||99))};
 VIEWS.arcs=()=>{
@@ -7628,6 +7776,66 @@ function timedStageText(){if(!T||T.id!=="timed45")return "Press Start when you a
   return T.left<=0?"Time. Put your pen down.":m<5?"Plan (first five minutes).":m<40?"Write (until about forty minutes).":"Check: spelling, punctuation and one sentence you could sharpen."}
 setInterval(()=>{const s=document.getElementById("timed-stage");if(s)s.textContent=timedStageText()},1000);
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("textarea.ta[data-store$='.text']")&&e.target.dataset.store.indexOf("notes.timed.")===0){const w=document.getElementById("timed-wc");if(w)w.textContent=wcount(e.target.value)}});
+/* ================= VIEW: Extract to essay (#extract[.<xid>[.<focus>]]) =================
+   After Hereafter's page of the same name (9 Dec 2026). A real extract from the novella (EXTRACTS: a stave and a run of
+   paragraphs from TEXT) printed as the paper prints it, with a glossary beside it, and an exam-style question on a chosen
+   focus (a theme, a character or a motif). Then four steps: the microscope (tap up to three sentences in the extract and
+   say what each shows), the telescope (the moments before and after the extract on the same thread, from Trace), the
+   argument (one or two sentences) and the essay against a 45-minute clock. Work is kept under U.notes.ext.<xid>. */
+const XTR=typeof EXTRACTS!=="undefined"?EXTRACTS:[];
+const XT=id=>XTR.find(x=>x.id===id);
+/* focus values: a theme id (R…), "p-<person>" or "m-<motif>" */
+function xFocusList(){return [["Themes",IDL.map(i=>[i.id,i.name])],["Characters",PPL.filter(p=>traceSteps("person",p.id).length>2).map(p=>["p-"+p.id,p.name])],["Motifs",MOT.map(m=>["m-"+m.id,m.name])]]}
+function xFocusKind(f){return /^p-/.test(f)?["person",f.slice(2)]:/^m-/.test(f)?["motif",f.slice(2)]:["idea",f]}
+function xPhrase(f){const [k,id]=xFocusKind(f);if(k==="person")return whoName(id);if(k==="motif"){const m=MOTIF(id);return m?m.name.toLowerCase():id}const n=themeName(id);return n.charAt(0).toLowerCase()+n.slice(1)}
+/* the extract's sentences, paragraph by paragraph: a sentence ends at . ! or ? (with any closing quotation mark) before a space and a capital or an opening mark */
+function xParas(x){const T=TXT.find(t=>+t.n===+x.n);if(!T)return [];let k=0;
+  return T.p.slice(x.from,x.to+1).map(p=>p.split(/(?<=[.!?][”’]?)\s+(?=[“‘A-Z])/).map(s=>({k:k++,s})))}
+const xSent=x=>xParas(x).flat();
+function xPicks(id){const p=nb("ext."+id+".picks");return Array.isArray(p)?p:[]}
+const xGloss=x=>arr(x.gloss);
+/* the paper: header, the line about where we are, the extract (each sentence a button), the glossary, the question */
+function xPaper(x,f){const picks=xPicks(x.id),ph=xPhrase(f);
+  const body=xParas(x).map(ps=>`<p>${ps.map(({k,s})=>`<span class="xs${picks.includes(k)?" on":""}" role="button" tabindex="0" data-act="xPick" data-k="${k}" aria-pressed="${picks.includes(k)}">${esc(s)}</span>`).join(" ")}</p>`).join("");
+  return `<div class="xp-paper"><div class="xp-top"><span>Section B · The 19th-century novel</span><span>Practice extract</span></div>
+   <p class="xp-lead"><b>Read the following extract from Stave ${romanN(+x.n)} of <i>A Christmas Carol</i> and then answer the question that follows.</b></p>
+   <p class="xp-ctx"><span class="lab">At this point in the novella</span> ${esc(x.ctx)}</p>
+   <div class="xp-cols"><div class="xp-text">${body}</div>${xGloss(x).length?`<aside class="xp-gl" aria-label="Glossary"><p class="lab">Glossary</p><dl>${xGloss(x).map(([w,m])=>`<div><dt>${esc(w)}</dt><dd>${esc(m)}</dd></div>`).join("")}</dl></aside>`:""}</div>
+   <div class="xpq-q"><p><b>Starting with this extract, explore how Dickens presents ${esc(ph)} in <i>A Christmas Carol</i>.</b></p><p>Write about:</p><ul><li>how Dickens presents ${esc(ph)} in this extract</li><li>how Dickens presents ${esc(ph)} in the novella as a whole.</li></ul><p class="xp-m">[30 marks]</p></div></div>`}
+/* the telescope: the thread's moments before and after the extract */
+function xTele(x,f){const [k,id]=xFocusKind(f),steps=traceSteps(k,id).filter(st=>st.part&&st.act!=="p");
+  const at=st=>st.act*1e4+st.part.pi,lo=+x.n*1e4+x.from,hi=+x.n*1e4+x.to;
+  const before=steps.filter(st=>at(st)<lo).slice(-3),after=steps.filter(st=>at(st)>hi).slice(0,3);
+  const li=st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says;return `<li><p class="xt-ref"><b>${esc(st.ref)}</b> ${esc(st.moment)}</p><p class="xt-q">${qchip(st.q)}</p>${says?`<p class="xt-s">${rich(says)}</p>`:""}</li>`};
+  const col=(t,l)=>`<div class="xt-col"><p class="lab">${t}</p>${l.length?`<ol class="xt-list">${l.map(li).join("")}</ol>`:`<p class="note">Nothing on this thread ${t==="Before the extract"?"comes before":"comes after"} it. Use the other side, or try another focus.</p>`}</div>`;
+  return `<p class="note">These moments come before and after this extract on the ${esc(xPhrase(f))} thread. Use at least two: one that sets the extract up, one it leads to.</p><div class="xt-cols">${col("Before the extract",before)}${col("After the extract",after)}</div><p class="row">${goBtn("trace."+k+"."+id,"Follow the whole thread in Trace","sm")}</p>`}
+VIEWS.extract=(a,b)=>{
+  if(!XTR.length)return `${head(SITE.paper,"Extract to essay","")}${empty("No extracts yet")}`;
+  const x=XT(a)||XT(nb("ext.last"))||XTR[0],f=b||nb("ext."+x.id+".focus")||x.focus,picks=xPicks(x.id),S_=xSent(x);
+  const opts=xFocusList().map(([g,l])=>`<optgroup label="${g}">${l.map(([v,n])=>`<option value="${esc(v)}"${v===f?" selected":""}>${esc(n)}</option>`).join("")}</optgroup>`).join("");
+  const pickedHTML=picks.length?`<ol class="xm-list">${picks.map(k=>{const s=(S_.find(o=>o.k===k)||{}).s||"",bank=QB.filter(q=>q.act==x.n&&s.includes(q.text)).map(q=>q.id);
+    return `<li><blockquote class="xm-q">${esc(s)}</blockquote>${bank.length?`<p class="row">${bank.map(qchip).join("")}</p>`:""}${ta("notes.ext."+x.id+".m"+k,"What does it show about "+xPhrase(f)+"? Pick out one word and say what it does.",2,"Your note on this quotation")}</li>`}).join("")}</ol>`:`<p class="note">No quotations picked yet.</p>`;
+  return `${head(SITE.paper,"Extract to essay.","A real extract from the novella and an exam-style question. Pick quotations, look closely, connect them to the whole novella, then write.")}
+  <div class="x-controls"><label class="qf-f" for="x-sel"><span class="lab">Extract</span><select id="x-sel" data-ch="xSel">${XTR.map(e=>`<option value="${e.id}"${e.id===x.id?" selected":""}>Stave ${romanN(+e.n)} · ${esc(e.title)}</option>`).join("")}</select></label>
+   <label class="qf-f" for="x-focus"><span class="lab">Question focus</span><select id="x-focus" data-ch="xFocus">${opts}</select></label>
+   <button type="button" class="btn pri" data-act="xRand">Another extract</button></div>
+  ${frAllowed(x.n)?`<div class="x-wrap">${coverArt(String(x.n))}${xPaper(x,f)}</div>
+  ${panel("micro","Step 1 · Microscope: pick up to three quotations",`<p class="note">Tap sentences in the extract above. Look for a word that carries the idea, a list, an image, a question or a change of mood. Then say what each one shows.</p>${pickedHTML}`)}
+  ${panel("tele","Step 2 · Telescope: connect it to the whole novella",xTele(x,f))}
+  ${panel("arg","Step 3 · Argument: answer the question in a sentence or two",`<ul class="xa-frames"><li>Dickens presents ${esc(xPhrase(f))} as ___, but ___.</li><li>In this extract ___; across the novella this becomes ___.</li><li>The obvious reading is ___; it is complicated by ___.</li></ul>${ta("notes.ext."+x.id+".arg","My argument…",3,"Your argument")}`)}
+  ${panel("write","Step 4 · Write: about 45 minutes in the exam",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Section B has one question; most pupils spend about 45 to 50 minutes on it, planning first.</p>${clockHTML("x45",45,"")}${ta("notes.ext."+x.id+".essay","Write your answer here. Start with your argument, not a stock opening.",14,"Your answer")}<p class="note"><span id="x-wc">${wcount(nb("ext."+x.id+".essay"))}</span> words. Kept in this browser only.</p>
+   <ul class="x-ticks">${["The extract, closely","The novella as a whole","The question answered in every paragraph","Short, exact quotations","Context that changes a reading"].map((t,i)=>`<li><label><input type="checkbox" data-ch="xTick" data-i="${i}"${arr(nb("ext."+x.id+".ticks")).includes(i)?" checked":""}> ${esc(t)}</label></li>`).join("")}</ul>
+   <p class="x-aos"><span class="lab">How it is marked</span> <span class="chip">AO1 · Argue (12)</span><span class="chip">AO2 · Analyse (12)</span><span class="chip">AO3 · Context (6)</span></p>`)}`:frLocked(x.n)}
+  ${nextStep([["A model answer","Paragraphs at different grades, marked up.",`data-go="models"`],["Trace the thread","Every moment on it, in order.",`data-go="trace"`]])}`};
+CH.xSel=t=>{nbSet("ext.last",t.value);go("extract."+t.value)};
+CH.xFocus=t=>{const x=XT(ROUTE.a)||XT(nb("ext.last"))||XTR[0];nbSet("ext."+x.id+".focus",t.value);go("extract."+x.id+"."+t.value)};
+CH.xTick=t=>{const x=XT(ROUTE.a)||XT(nb("ext.last"))||XTR[0],k="ext."+x.id+".ticks",l=arr(nb(k)).filter(i=>i!==+t.dataset.i);if(t.checked)l.push(+t.dataset.i);nbSet(k,l);saveSoon()};
+ACT.xRand=()=>{const cur=ROUTE.a||nb("ext.last"),o=XTR.filter(x=>x.id!==cur&&frAllowed(x.n)),x=o[Math.floor(Math.random()*o.length)]||XTR[0];nbSet("ext.last",x.id);go("extract."+x.id)};
+ACT.xPick=b=>{const x=XT(ROUTE.a)||XT(nb("ext.last"))||XTR[0],k=+b.dataset.k,p=xPicks(x.id);let n;
+  if(p.includes(k))n=p.filter(i=>i!==k);else if(p.length>=3){toast("Three is plenty: tap one you have picked to let it go");return}else n=p.concat(k);
+  nbSet("ext."+x.id+".picks",n);nbSet("ext.last",x.id);saveSoon();const y=scrollY;rerender();scrollTo(0,y)};
+document.addEventListener("keydown",e=>{const s=e.target.closest&&e.target.closest(".xs");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();ACT.xPick(s)}});
+document.addEventListener("input",e=>{const t=e.target;if(t.matches&&t.matches("textarea.ta[data-store$='.essay']")&&String(t.dataset.store).indexOf("notes.ext.")===0){const w=document.getElementById("x-wc");if(w)w.textContent=wcount(t.value)}});
 /* ================= VIEW: Knowledge organiser · Flashcards · Word hunt =================
    #organiser (two A4 sheets, built from the content, printable, and copyable as text) · organiser.cards (flashcards) · organiser.hunt (Word hunt)
    Nothing here holds text of its own: it reads SOON, PEOPLE, IDEAS, ORDER, CONTEXT, EXAM, TERMS and QUOTES. */
