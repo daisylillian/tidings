@@ -2,7 +2,7 @@
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["acts","read"],act:["onstage","key"],person:["about"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"],extract:["micro","tele"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["acts","read"],act:["moments","key"],person:["about"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"],extract:["micro","tele"]};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
   if(ps.length<3)return;

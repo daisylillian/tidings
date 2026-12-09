@@ -9,13 +9,13 @@
 html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif}
 
 /* ---------- controls: compact typewriter, sentence case ---------- */
-.tools .tog,.tools .seg button,.pn-all .tog,.otp .tog{font-family:var(--f-mono);font-size:.78rem;font-weight:500;letter-spacing:.01em}
+.tools .tog,.tools .seg button,.pn-all .tog,.otp .tog{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.78rem;font-weight:500;letter-spacing:.01em}
 .tools{gap:6px 8px;padding-top:7px;padding-bottom:7px}
 .tools .tog{min-height:32px;padding:4px 10px;border-width:1px;border-color:color-mix(in oklab,var(--ink),transparent 60%)}
 .tools .seg{border-width:1px}
 .tools .seg button{min-height:30px;padding:3px 11px}
 .tools .lab{font-size:.9rem}
-.tools .tog kbd{font-family:var(--f-mono)}
+.tools .tog kbd{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal)}
 @media (max-width:640px){
  .tools .grp-show .seg button{font-size:.74rem;padding:3px 4px;white-space:nowrap}
  .tools>.tog,.tools>.disp>.tog{min-height:36px;font-size:.76rem}
@@ -45,7 +45,7 @@ html[data-calm] .stage-svg>.lp-ink{filter:none}
 
 /* ---------- On this page, with Open all and Close all ---------- */
 .otp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:4px 0 14px;padding:10px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
-.otp-l{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.02em;color:var(--muted);flex:none}
+.otp-l{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.74rem;letter-spacing:.02em;color:var(--muted);flex:none}
 .otp-j{display:flex;flex-wrap:wrap;gap:4px 16px;flex:1 1 280px}
 .otp .link{font-family:var(--f-head);font-size:1rem;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding:2px 0;min-height:32px}
 .otp .link:hover{color:var(--red);border-bottom-color:currentColor}
@@ -99,8 +99,8 @@ html[data-calm] .mount .cut{filter:none}
 
 /* ---------- small fixes ---------- */
 figure.plate.side~:is(.quote,.quotes,.qcards,h4){clear:both}
-.bk-card .seg button{font-family:var(--f-mono);font-size:.78rem;white-space:nowrap;padding-left:10px;padding-right:10px}
-.q-actions .btn,.btn.sm{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.01em}
+.bk-card .seg button{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.78rem;white-space:nowrap;padding-left:10px;padding-right:10px}
+.q-actions .btn,.btn.sm{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.8rem;letter-spacing:.01em}
 
 /* ---------- emblems in the menu: kept small ---------- */
 .menu .ntab .nt-e svg{width:28px;height:28px}

@@ -5,7 +5,15 @@
    say what each shows), the telescope (the moments before and after the extract on the same thread, from Trace), the
    argument (one or two sentences) and the essay against a 45-minute clock. Work is kept under U.notes.ext.<xid>. */
 const XTR=typeof EXTRACTS!=="undefined"?EXTRACTS:[];
-const XT=id=>XTR.find(x=>x.id===id);
+/* a reader's own extract, from Read the novella: c<stave>-<from>-<to> (paragraph indexes), at most twelve paragraphs.
+   Its context line is the moment's own summary; its glossary is drawn from GLOSS. */
+function xCustom(id){const m=/^c(\d)-(\d+)-(\d+)$/.exec(id||"");if(!m)return null;const n=+m[1],T=TXT.find(t=>+t.n===n);if(!T)return null;
+  const from=Math.max(0,Math.min(+m[2],T.p.length-1)),to=Math.max(from,Math.min(+m[3],from+11,T.p.length-1));
+  const R=partRanges(n);let k=0;R.forEach(([a],i)=>{if(from>=a)k=i});const RD=(typeof READING!=="undefined"&&READING[n+"."+(k+1)])||{},P=PRT[n];
+  const body=T.p.slice(from,to+1).join(" "),gl=(typeof GLOSS!=="undefined"?GLOSS:[]).filter(([w])=>body.includes(w)).slice(0,6);
+  return {id:"c"+n+"-"+from+"-"+to,n,from,to,own:true,title:"Your extract: "+(P&&P.parts[k]?P.parts[k].t:actLabel(n)),ctx:RD.sum||"",focus:(IDL[0]||{}).id||"",gloss:gl}}
+const XT=id=>XTR.find(x=>x.id===id)||xCustom(id);
+const XTR_ALL=()=>XTR;
 /* focus values: a theme id (R…), "p-<person>" or "m-<motif>" */
 function xFocusList(){return [["Themes",IDL.map(i=>[i.id,i.name])],["Characters",PPL.filter(p=>traceSteps("person",p.id).length>2).map(p=>["p-"+p.id,p.name])],["Motifs",MOT.map(m=>["m-"+m.id,m.name])]]}
 function xFocusKind(f){return /^p-/.test(f)?["person",f.slice(2)]:/^m-/.test(f)?["motif",f.slice(2)]:["idea",f]}
@@ -38,7 +46,7 @@ VIEWS.extract=(a,b)=>{
   const pickedHTML=picks.length?`<ol class="xm-list">${picks.map(k=>{const s=(S_.find(o=>o.k===k)||{}).s||"",bank=QB.filter(q=>q.act==x.n&&s.includes(q.text)).map(q=>q.id);
     return `<li><blockquote class="xm-q">${esc(s)}</blockquote>${bank.length?`<p class="row">${bank.map(qchip).join("")}</p>`:""}${ta("notes.ext."+x.id+".m"+k,"What does it show about "+xPhrase(f)+"? Pick out one word and say what it does.",2,"Your note on this quotation")}</li>`}).join("")}</ol>`:`<p class="note">No quotations picked yet.</p>`;
   return `${head(SITE.paper,"Extract to essay.","A real extract from the novella and an exam-style question. Pick quotations, look closely, connect them to the whole novella, then write.")}
-  <div class="x-controls"><label class="qf-f" for="x-sel"><span class="lab">Extract</span><select id="x-sel" data-ch="xSel">${XTR.map(e=>`<option value="${e.id}"${e.id===x.id?" selected":""}>Stave ${romanN(+e.n)} · ${esc(e.title)}</option>`).join("")}</select></label>
+  <div class="x-controls"><label class="qf-f" for="x-sel"><span class="lab">Extract</span><select id="x-sel" data-ch="xSel">${(x.own?[x]:[]).concat(XTR).map(e=>`<option value="${e.id}"${e.id===x.id?" selected":""}>Stave ${romanN(+e.n)} · ${esc(e.title)}</option>`).join("")}</select></label>
    <label class="qf-f" for="x-focus"><span class="lab">Question focus</span><select id="x-focus" data-ch="xFocus">${opts}</select></label>
    <button type="button" class="btn pri" data-act="xRand">Another extract</button></div>
   ${frAllowed(x.n)?`<div class="x-wrap">${coverArt(String(x.n))}${xPaper(x,f)}</div>

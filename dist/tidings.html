@@ -316,11 +316,11 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
 img,svg{max-width:100%}
 ::selection{background:var(--hl);color:var(--ink)}
-.mono{font-family:var(--f-type);font-size:.88em;letter-spacing:.01em}
+.mono{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.88em;letter-spacing:.01em}
 .note{color:var(--muted);font-size:.94em}
 .lab{font-family:var(--f-ui);font-size:.86em;color:var(--muted)}
 .ic{width:1.15em;height:1.15em;vertical-align:-.18em;flex:none}
-kbd{font-family:var(--f-type)}
+kbd{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal)}
 /* buttons: printed card stock, a poster red for the main one */
 .btn,.tog,.seg button,.ntab,.x{font-family:var(--f-ui);font-size:.93rem;font-weight:500;line-height:1.2;letter-spacing:.01em;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);border-radius:3px;padding:7px 16px;min-height:40px;transition:transform .15s,background-color .2s,border-color .2s,box-shadow .2s}
 .btn{display:inline-flex;align-items:center;gap:7px;text-align:left}
@@ -419,7 +419,7 @@ hr{border:0;height:5px;margin:22px auto;width:min(160px,40%);border-top:1px soli
 .menu[hidden]{display:none}
 .menu .ntab.m-top{display:flex;align-items:center;width:100%;min-height:48px;padding:6px 14px;border:1px solid var(--port);border-radius:2px;background:none;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem;color:var(--port);text-align:left}
 .menu .mg{margin-top:6px}
-.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--rule-2);border-radius:2px;background:none;font-family:var(--f-mono);font-size:.75rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--port);cursor:pointer;text-align:left}
+.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--rule-2);border-radius:2px;background:none;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.75rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--port);cursor:pointer;text-align:left}
 .menu .mg-h::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
 .menu .mg-h[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
 .menu .mg-h:hover{border-color:var(--port)}
@@ -524,7 +524,7 @@ main{display:block;max-width:1040px;margin:0 auto;padding:18px var(--gutter) 56p
 .list{padding-left:1.25em}.list li{margin-bottom:.4em}
 .list li::marker{color:var(--gilt)}
 .lvl,.ao-tag,.chip,.badge{display:inline-block;font-family:var(--f-ui);font-weight:600;font-size:.74rem;line-height:1.5;border:1px solid var(--rule-2);border-radius:var(--round);padding:1px 9px;white-space:nowrap;background:var(--card);color:var(--muted);vertical-align:middle;font-style:normal}
-.ao-tag{font-family:var(--f-type);font-weight:400;border-style:dashed;color:var(--port)}
+.ao-tag{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400;border-style:dashed;color:var(--port)}
 .lvl{font-family:var(--f-hand);font-style:italic;font-weight:400;font-size:.84rem;border:0;background:var(--hl);color:var(--ink);border-radius:2px;transform:rotate(calc(var(--tilt) * -2deg))}
 .empty{padding:26px;border:1.5px dashed var(--rule-2);border-radius:var(--radius);text-align:center;color:var(--muted);background:var(--card)}.empty b{display:block;color:var(--ink);font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem}
 .recall-ban{background:var(--pri);color:var(--pri-ink);padding:9px 14px;border-radius:var(--radius);font-family:var(--f-ui)}.recall-ban button{color:inherit;background:none;border:1.5px solid currentColor;border-radius:var(--round);margin-left:6px;padding:2px 10px;min-height:32px}
@@ -587,14 +587,14 @@ button.card.door:hover{transform:none}
 .home-title::first-letter{color:var(--red)}
 .tp-dot{color:var(--red)}
 .tp-line{font-family:var(--f-body);font-style:italic;font-size:clamp(1.1rem,2.4vw,1.35rem);margin:0 0 4px;color:var(--ink)}
-.tp-meta{font-family:var(--f-type);color:var(--muted);font-size:.92rem;margin:0 0 22px}
+.tp-meta{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--muted);font-size:.92rem;margin:0 0 22px}
 .tp-lot{text-align:left;border-top:1px solid var(--rule-2);padding-top:16px;margin-top:8px}
 .tp-lab{font-family:var(--f-body);font-style:italic;color:var(--red);margin:0 0 8px}
-.tp-src{font-family:var(--f-type);color:var(--muted);font-size:.86rem;margin:8px 0 10px}
+.tp-src{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--muted);font-size:.86rem;margin:8px 0 10px}
 /* cut-out words for the line of the day: typed strips, pasted at a slant (as in a found poem) */
 .lot-strips{display:flex;flex-wrap:wrap;gap:8px 6px;margin:0;font-family:var(--f-body);font-size:clamp(1.3rem,3.2vw,1.8rem);line-height:1.1}
 .lot-w{display:inline-block;background:var(--index);color:var(--ink);padding:4px 9px 5px;box-shadow:1px 2px 0 var(--shadow),0 0 0 1px color-mix(in oklab,var(--rule),transparent 40%);transform:rotate(calc(var(--tilt) * var(--wt,-1deg)))}
-.lot-w:nth-child(3n+2){--wt:1.2deg;background:color-mix(in oklab,var(--index),var(--sepia) 14%)}.lot-w:nth-child(3n){--wt:-.4deg;font-family:var(--f-type);font-size:.86em}
+.lot-w:nth-child(3n+2){--wt:1.2deg;background:color-mix(in oklab,var(--index),var(--sepia) 14%)}.lot-w:nth-child(3n){--wt:-.4deg;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.86em}
 .lot-w:nth-child(5n+4){background:var(--ink);color:var(--card)}
 .lamp{display:inline-block;position:relative;width:40px;height:48px;border:0;padding:0;background:none;vertical-align:middle;margin-top:10px}
 .lamp svg{position:relative;z-index:1;width:100%;height:100%}
@@ -604,7 +604,7 @@ button.card.door:hover{transform:none}
 .home-hero .cover-art{float:right;width:min(42%,300px);margin:0 0 12px 18px}
 .greet{font-family:var(--f-hand);font-style:italic;font-size:1.3rem;color:var(--port);margin:0 0 4px}
 .home-sub{font-size:1.25rem;margin:.1em 0 .3em;line-height:1.35}
-.home-meta{color:var(--muted);font-family:var(--f-type);font-size:.95rem}
+.home-meta{color:var(--muted);font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.95rem}
 .home-start{clear:both;margin-top:14px}
 .home-sec{margin:0 0 30px}
 .home-sec>.h3{margin-bottom:12px}
@@ -799,27 +799,20 @@ button.ribbon:hover{height:104px}
 .egg-dots i.on{background:var(--red);border-color:var(--red)}
 #v-home .pg-cast{margin-top:4px}
 
-/* QUOTATIONS: lines cut from a well-used acting edition. Each slip has a sticky tab in the speaker's colour and their
-   silhouette in the corner; the line is underlined in pencil; a kept line is pinned with a red pin.
-   LOOK CLOSER: the Inspector's case file. A manila folder, the line typed on a clipped strip, the evidence on index cards
-   (Exhibit A, B, C…), a 1945 stamp, and the Stretch area as the Inspector's own notebook, inverted, in pencil.
-   THE FIVE LENSES (the department's quote explosion): Meaning, Imagery, Feeling, Writer's aims, Link, each its own
-   colour, arranged round the line; the scaffold fades from guided (1) to icons and labels (2), icons only (3), on your own (4). */
+/* QUOTATIONS and LOOK CLOSER: the base rules. The Tidings look for both (ruled cards, the five lenses round the line,
+   as Hereafter sets them) is in 99zzz-fourth.css; the case file, clips, stamps and exhibits inherited from Reckoning
+   were taken out on 9 Dec 2026. THE FIVE LENSES: Meaning, Imagery, Feeling, Writer's aims, Link, each its own colour;
+   the scaffold fades from Guided (1) to Prompted (2), Icons (3) and Alone (4). */
 .quotes{display:grid;gap:18px}
 .quote{position:relative;margin:0;background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:20px 60px 14px 20px;box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * var(--qt,-.3deg)))}
-.quotes>.quote:nth-child(3n+2){--qt:.35deg}.quotes>.quote:nth-child(3n){--qt:-.1deg}
 /* the sticky tab, in the speaker's colour */
-.quote::before{content:"";position:absolute;right:58px;top:-9px;width:30px;height:18px;background:var(--who-c,var(--muted));opacity:.88;border-radius:2px 2px 0 0;box-shadow:0 -1px 2px var(--shadow)}
-.quote.kept::before{right:auto;left:16px;top:-7px;width:13px;height:13px;border-radius:50%;opacity:1;background:var(--red);box-shadow:1px 2px 2px var(--shadow)}
-.quote::after{content:"";position:absolute;right:12px;top:12px;width:36px;height:44px;background:var(--who-c,var(--muted));opacity:.5;-webkit-mask:var(--who-art,none) center/contain no-repeat;mask:var(--who-art,none) center/contain no-repeat;pointer-events:none}
 .quote.sd{background:color-mix(in oklab,var(--card),var(--sage) 9%)}
 .quote.sd .q-text{font-family:var(--f-body);font-style:italic}
 .q-text{margin:0 0 8px;font-size:1.2rem;line-height:1.5;font-weight:500}
 .q-text p{margin:0}
-.quote:not(.sd) .q-text{text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--pencil),transparent 55%);text-decoration-thickness:1.5px;text-underline-offset:.32em;text-decoration-skip-ink:none}
 .q-meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-family:var(--f-ui);font-size:.86rem;color:var(--muted);margin:0 0 10px}
 .q-who{font-weight:750;font-stretch:88%;color:var(--who-c,var(--port))}
-.q-where{font-family:var(--f-type);font-size:.95em}
+.q-where{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.95em}
 .q-actions{display:flex;gap:8px;flex-wrap:wrap}
 .btn.lens{border-color:var(--ink)}
 .btn.lens .ic{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
@@ -837,26 +830,17 @@ figure.quote .chip.th{color:var(--muted)}
 dialog.ex-dlg,dialog#sdlg,dialog#edlg,dialog.sw-dlg{color:var(--ink);border:1.5px solid var(--rule-2);border-radius:var(--radius);padding:18px;background:var(--card);box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}
 .dlg-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
-.x{border-radius:var(--round);padding:6px 14px;min-height:40px;font-family:var(--f-type);font-weight:400}
-/* the case file */
-dialog.ex-dlg{background:var(--folder);border:0;border-radius:4px;padding:46px 18px 20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7),inset 0 0 0 1px var(--folder-2)}
-dialog.ex-dlg::before{content:"Case file · Brumley" / "";position:absolute;left:18px;top:0;padding:6px 16px 5px;background:var(--folder-2);color:var(--ink);font-family:var(--f-type);font-size:.9rem;border-radius:0 0 8px 8px}
-/* sticky tabs down the right edge of the folder, like a marked-up acting edition */
-dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;height:120px;background:linear-gradient(var(--l-m) 0 18%,transparent 18% 20%,var(--l-i) 20% 38%,transparent 38% 40%,var(--l-f) 40% 58%,transparent 58% 60%,var(--l-a) 60% 78%,transparent 78% 80%,var(--l-l) 80%);opacity:.85;border-radius:2px 0 0 2px}
+.x{border-radius:var(--round);padding:6px 14px;min-height:40px;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400}
 .ex-dlg .dlg-top .mono{font-size:.92rem;color:var(--muted);margin:0 0 4px}
 .ex-dlg .h2s{font-size:clamp(1.4rem,4.8vw,1.9rem)}
 .ex-lvl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .ex-q{position:relative;margin:4px 0 10px;padding:18px 18px 16px 30px;font-size:1.32rem;line-height:1.45;background:var(--index);border:1px solid var(--rule);box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.6deg))}
 .ex-q p{margin:0}
-.ex-q::before{content:"";position:absolute;left:10px;top:-14px;width:13px;height:36px;background:var(--muted);-webkit-mask:var(--art-clip) center/contain no-repeat;mask:var(--art-clip) center/contain no-repeat}
 .ex-meta{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:62px;padding-right:90px;margin-bottom:6px}
-.ex-meta::after{content:"";position:absolute;right:4px;top:-6px;width:76px;height:76px;background:var(--red);opacity:.7;transform:rotate(-12deg);-webkit-mask:var(--art-stamp) center/contain no-repeat;mask:var(--art-stamp) center/contain no-repeat;pointer-events:none}
 .explode{display:grid;gap:14px;align-items:start;margin:12px 0;counter-reset:ex}
 @media (min-width:760px){.explode{grid-template-columns:1fr 1fr}.ex-stretch,.ex-chain,.ex-into{grid-column:1/-1}}
 .ex-box{counter-increment:ex;position:relative;border:1px solid var(--rule);border-top:3px solid var(--index-top);border-radius:2px;padding:12px 14px 12px;background:var(--index);line-height:1.6;box-shadow:var(--lift)}
-.ex-box:nth-child(odd){transform:rotate(calc(var(--tilt) * .25deg))}.ex-box:nth-child(even){transform:rotate(calc(var(--tilt) * -.25deg))}
-.ex-h{font-family:var(--f-type);font-weight:400;font-size:1.06rem;margin:0 0 8px;padding-bottom:6px;border-bottom:1.5px solid var(--index-rule);line-height:1.4;color:var(--ink)}
-.ex-h::before{content:"Exhibit " counter(ex,upper-alpha) ": " / "";color:var(--red)}
+.ex-h{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400;font-size:1.06rem;margin:0 0 8px;padding-bottom:6px;border-bottom:1.5px solid var(--index-rule);line-height:1.4;color:var(--ink)}
 .ex-box p,.ex-box li{line-height:1.6}
 .xb-terms{list-style:none;padding:0}.xb-terms li{margin:0 0 .5em}.xb-terms b{font-family:var(--f-head);font-stretch:88%;color:var(--port)}
 .xb-claim{font-weight:600}
@@ -864,25 +848,14 @@ dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;hei
 .xb-here{}
 .xb-lk{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--rule-2);border-radius:2px;padding:7px 11px;margin:5px 0;line-height:1.4;transition:transform .2s}
 .xb-lk:hover{transform:translateX(3px);border-color:var(--ink)}
-.xb-lk small{display:block;color:var(--muted);font-family:var(--f-type)}
+.xb-lk small{display:block;color:var(--muted);font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal)}
 .xb-rev{display:block;width:100%;text-align:left;border:1.5px dashed var(--rule-2);background:var(--card);border-radius:2px;padding:10px 13px;line-height:1.5}
 .xb-rev .mono{color:var(--red);margin-right:6px}
 .xb-into{margin-top:10px}
-/* Stretch: the Inspector's notebook, off the record */
-.ex-box.ex-stretch{--ink:var(--note-ink);--muted:var(--note-muted);--port:var(--note-acc);--card:color-mix(in oklab,var(--note-bg),var(--note-ink) 8%);--rule:color-mix(in oklab,var(--note-bg),var(--note-ink) 25%);--rule-2:var(--note-muted);
- color:var(--note-ink);background:var(--note-bg);background-image:none;border:0;border-top:3px solid var(--note-acc);line-height:1.6;padding:16px 16px 18px;transform:rotate(calc(var(--tilt) * -.4deg))}
-.ex-stretch .ex-h{font-family:var(--f-hand);font-style:italic;font-size:1.35rem;color:var(--note-acc)}
-.ex-stretch .ex-h::before{color:var(--note-ink)}
-.ex-stretch .ao-tag,.ex-stretch .lvl{background:transparent;color:var(--note-ink);border-color:var(--note-muted)}
-.ex-stretch .xb-rv>div{background:var(--card);padding:10px 12px;border-radius:2px;border:1px dashed var(--note-muted)}
-.ex-stretch .xb-rv>div:first-child{transform:rotate(calc(var(--tilt) * -.6deg))}.ex-stretch .xb-rv>div:last-child{transform:rotate(calc(var(--tilt) * .6deg))}
-.ex-stretch .mono{color:var(--note-acc)}
-.ex-stretch .xb-q{font-family:var(--f-hand);font-style:italic;font-size:1.12rem;margin:10px 0 0}
-.ex-stretch button.iq{color:var(--note-ink)}
 .xb-rv{display:grid;gap:12px}@media (min-width:640px){.xb-rv{grid-template-columns:1fr 1fr}}
 .xb-zoom{margin-top:12px}
 .ex-notes{margin-top:12px}
-.ex-notes .lab{font-family:var(--f-type);color:var(--ink)}
+.ex-notes .lab{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--ink)}
 .dlg-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--folder-2)}
 .dlg-foot .row{margin:0}
 
@@ -892,7 +865,6 @@ dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;hei
 @media (min-width:760px){.xp{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"m q i" "l q f" "l a f" "s s s"}}
 .xp-q{grid-area:q;align-self:center;position:relative;padding:12px 6px}
 .xp-q .ex-q{text-align:left}
-.xp-q::before{content:"";position:absolute;inset:-4px -8px;border:1.5px dashed color-mix(in oklab,var(--pencil),transparent 50%);border-radius:46%;pointer-events:none}
 .xp-zoomline{font-family:var(--f-hand);font-style:italic;color:var(--muted);font-size:1.02rem;margin:6px 0 0}
 mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m),transparent 65%) 55%);color:inherit;padding:0 2px}
 .xp-l{--lc:var(--l-m);position:relative;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--lc);border-radius:2px;padding:12px 14px 12px 60px;min-height:62px;box-shadow:var(--lift);line-height:1.55}
@@ -906,15 +878,14 @@ mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m)
 .xp-p{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:.94rem;margin:0 0 6px}
 .xp-note{font-size:.98rem}
 .xp-note .ta,.xp-solo .ta{min-height:64px}
-.showm{font-family:var(--f-type);font-size:.85rem;background:none;border:1px dashed var(--rule-2);border-radius:var(--radius);padding:3px 10px;min-height:32px;margin-top:6px;color:var(--port)}
+.showm{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.85rem;background:none;border:1px dashed var(--rule-2);border-radius:var(--radius);padding:3px 10px;min-height:32px;margin-top:6px;color:var(--port)}
 .lmodel{font-family:var(--f-hand);font-style:italic;font-size:1.06rem;line-height:1.45;color:var(--ink);background:color-mix(in oklab,var(--index),var(--lc,var(--gilt)) 10%);border-left:3px solid var(--lc,var(--gilt));padding:6px 10px;margin:6px 0 0}
 .xp[data-lvl="3"] .xp-l{padding-top:14px;min-height:64px}
 .xp-solo{grid-area:s;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:12px 14px;box-shadow:var(--lift)}
-.xp[data-lvl="4"] .xp-q::before{border-style:dotted}
 .ex-help{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 6px}
 .ex-help .seg button{font-size:.84rem;padding:5px 10px;min-height:34px}
 .xp-note-all{font-family:var(--f-hand);font-style:italic;font-size:1.02rem}
-.ex-beyond-h{font-family:var(--f-type);font-weight:400;font-size:1.1rem;color:var(--port);border-top:1px dashed var(--folder-2);padding-top:12px;margin-top:14px}
+.ex-beyond-h{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400;font-size:1.1rem;color:var(--port);border-top:1px dashed var(--folder-2);padding-top:12px;margin-top:14px}
 /* the same five lenses as a strip (Exam room, Step by step) and on the Classroom board */
 .lens-strip{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .lens-strip .lens-item{--lc:var(--l-m);position:relative;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--lc);padding:10px 12px 10px 58px;min-height:60px;border-radius:2px}
@@ -926,11 +897,11 @@ mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m)
 .lens-key li{display:inline-flex;align-items:center;gap:6px}
 .ic-lens5{width:1.2em;height:1.2em;vertical-align:-.22em}
 /* search: a typed index */
-#sdlg .inp{font-family:var(--f-type);font-size:1.1rem}
+#sdlg .inp{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:1.1rem}
 .sres{display:grid;gap:2px;margin-top:10px}.sres button{display:flex;gap:10px;text-align:left;background:none;border:0;border-bottom:1px dotted var(--rule-2);padding:9px 2px;min-height:44px;color:var(--ink)}
 .sres button:hover{background:var(--hl)}
-.sres .k{font-family:var(--f-type);font-size:.8rem;color:var(--port);min-width:5.5em}.sres .s{display:block;color:var(--muted);font-size:.86rem}
-/* a secret found: a note from Edna */
+.sres .k{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.8rem;color:var(--port);min-width:5.5em}.sres .s{display:block;color:var(--muted);font-size:.86rem}
+/* a secret found: a note from Topper */
 dialog#edlg{background:var(--index);border-top:4px solid var(--red);padding-top:22px}
 dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font-weight:700;color:var(--port)}
 
@@ -961,7 +932,7 @@ dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font
 .person-card .arc{margin-top:4px}
 .person-card .photo-show{margin:0 14px 14px}
 .role{font-size:1.1rem}
-.arc{font-family:var(--f-type);font-weight:400}
+.arc{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400}
 .arc-changes{background:var(--hl);color:var(--ink);border-color:var(--gilt)}
 .chip.arc-unchanged{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .arc-between{background:repeating-linear-gradient(-45deg,var(--card) 0 5px,var(--blush) 5px 10px);color:var(--ink)}
@@ -970,7 +941,7 @@ dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font
 .person-top{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
 .person-top>div{flex:1 1 240px}
 .prop{font-family:var(--f-hand);font-style:italic;font-size:1.08rem;background:var(--hl);display:inline-block;padding:2px 10px;transform:rotate(calc(var(--tilt) * -1deg));border-radius:2px}
-.prop .lab{font-family:var(--f-type);color:var(--ink)}
+.prop .lab{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--ink)}
 .byact{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
 .byact dt{font-family:var(--f-poster);color:var(--port);white-space:nowrap}
 .byact dd{margin:0}
@@ -994,7 +965,7 @@ dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font
 .chain-item:nth-child(odd) .chain-card{transform:rotate(calc(var(--tilt) * -.3deg))}.chain-item:nth-child(even) .chain-card{transform:rotate(calc(var(--tilt) * .3deg))}
 .chain-card::after{content:"";position:absolute;right:10px;top:10px;width:38px;height:46px;background:var(--who-c,var(--muted));opacity:.5;-webkit-mask:var(--who-art,none) center/contain no-repeat;mask:var(--who-art,none) center/contain no-repeat}
 .chain-card p{margin:0 0 4px}
-.chain-when{font-family:var(--f-type);font-size:.95rem;color:var(--red)}
+.chain-when{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.95rem;color:var(--red)}
 .chain-who{font-family:var(--f-head);font-weight:750;font-stretch:88%}
 .chain-who .link{color:var(--ink)}
 .when{font-family:var(--f-hand);font-style:italic;font-size:.95rem;color:var(--muted)}
@@ -1031,7 +1002,7 @@ dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font
 .album .person-card{background:none;border:0;box-shadow:none;counter-increment:sil;color:var(--album-ink)}
 .album .person-card .pc-main{padding:10px 8px 8px}
 .album .pc-main b{font-family:var(--f-hand);font-style:italic;font-weight:700;font-size:1.32rem;color:var(--album-ink);margin-top:4px}
-.album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-weight:400;font-size:.72rem;color:color-mix(in oklab,var(--album-ink),transparent 35%);display:block}
+.album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400;font-size:.72rem;color:color-mix(in oklab,var(--album-ink),transparent 35%);display:block}
 .album .pc-main span{color:color-mix(in oklab,var(--album-ink),transparent 15%)}
 .album .pc-main .tag{color:var(--who-c,var(--port))}
 .person-card .mount .m-fr{stroke:var(--gilt)}
@@ -1081,7 +1052,7 @@ figure.poster-art{max-width:260px;margin:0 auto 18px;box-shadow:0 18px 30px -18p
 .advice{}
 .pastqs{list-style:none;padding:0;display:grid;gap:12px}
 .pastq{background:var(--index);border:1px solid var(--rule);border-top:3px solid var(--ink);padding:12px 14px;border-radius:2px;box-shadow:var(--lift)}
-.pq-meta{font-family:var(--f-type);font-size:.88rem;color:var(--muted);margin:0 0 6px}
+.pq-meta{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.88rem;color:var(--muted);margin:0 0 6px}
 .pq-q{font-size:1.12rem;margin:0 0 8px;font-weight:500}
 .pq-focus{margin:0 0 14px;padding:10px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
 .decode{list-style:none;padding:0;counter-reset:dec}
@@ -1092,7 +1063,7 @@ figure.poster-art{max-width:260px;margin:0 auto 18px;box-shadow:0 18px 30px -18p
 .model-text{line-height:1.9;font-size:1.04rem;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(1.9em - 1px),var(--index-rule) calc(1.9em - 1px) 1.9em)}
 mark.ao{background:transparent;color:inherit;border-bottom:3px solid var(--gilt);padding-bottom:1px}
 mark.ao-AO1{border-color:var(--ao1)}mark.ao-AO2{border-color:var(--ao2)}mark.ao-AO3{border-color:var(--ao3)}mark.ao-AO4{border-color:var(--ao4)}
-mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
+mark.ao sup{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.66em;margin-right:2px}
 .ao-notes{font-size:.95rem}.aokey{display:flex;gap:8px;flex-wrap:wrap}
 .lift{font-family:var(--f-hand);font-style:italic;font-size:1.06rem}
 .guess-row{display:flex;gap:6px;flex-wrap:wrap}.guess-out{font-family:var(--f-hand);font-style:italic;font-size:1.1rem}
@@ -1113,18 +1084,18 @@ mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
 .opt.wrong,.btn.wrong{border-color:var(--bad);background:color-mix(in oklab,var(--bad) 14%,var(--card))}
 .gfb{margin:12px 0;padding:11px 14px;border-radius:2px;background:var(--index);border:1px solid var(--rule)}
 .gend{text-align:center}.gend .big,.big{font-family:var(--f-poster);font-size:2.4rem;color:var(--port)}
-.count{font-family:var(--f-type);color:var(--muted)}
+.count{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--muted)}
 .ord-seq,.ord-pool{list-style:none;padding:0;display:grid;gap:7px}
 .ord-item{display:flex;gap:8px;width:100%;text-align:left;border:1.5px solid var(--rule-2);background:var(--index);border-radius:2px;padding:9px 11px;min-height:44px;color:var(--ink)}
 .ord-slot.right .ord-item{border-color:var(--good)}.ord-slot.wrong .ord-item{border-color:var(--bad)}
 .ledger .slider-row{margin:0 0 16px}.slider-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-head);font-weight:700}
 .shares{list-style:none;padding:0}.shares li{display:grid;grid-template-columns:7em 1fr 3em;gap:8px;align-items:center;margin:5px 0}
 .share-bar{display:block;height:12px;background:var(--blush);border-radius:2px;overflow:hidden}.share-bar i{display:block;height:100%;background:var(--red)}
-.share-n{font-family:var(--f-type)}
+.share-n{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal)}
 .ask{font-family:var(--f-hand);font-style:italic;font-size:1.15rem}
 .tf-s{font-size:1.15rem}
 /* Edna's list: below stairs, written in pencil */
-.meter{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-family:var(--f-type)}
+.meter{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal)}
 .meter-bar{flex:1;height:12px;background:var(--blush);border-radius:2px;overflow:hidden;border:1px solid var(--rule)}.meter-bar i{display:block;height:100%;background:var(--red)}
 /* Edna's list: a below-stairs notepad, ruled, each entry numbered in her hand */
 .secrets{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 22px;counter-reset:edna}
@@ -1136,14 +1107,14 @@ mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
 .riddle{font-family:var(--f-head);font-style:italic;font-size:1.06rem;margin:0 0 4px}
 .reveal{border-left:2px solid var(--red);padding-left:10px;margin:6px 0}
 .secret .hint{margin:0}
-.hint summary{font-family:var(--f-type);cursor:pointer;color:var(--muted);min-height:32px}
+.hint summary{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);cursor:pointer;color:var(--muted);min-height:32px}
 /* my notebook: kept lines on notebook paper, with a pin */
 .kept-card{background-color:var(--index);background-image:repeating-linear-gradient(to bottom,transparent 0 calc(1.75em - 1px),var(--index-rule) calc(1.75em - 1px) 1.75em);background-position:0 12px;line-height:1.75em}
 .kept-card .ta{background-color:transparent}
 .words{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0}
 .words li,.words>*{font-family:var(--f-hand);font-style:italic}
-.progress{font-family:var(--f-type)}
-.trail{list-style:none;padding:0;border-left:3px solid var(--rule-2);padding-left:14px}.trail li{font-family:var(--f-type);font-size:.92rem;margin-bottom:5px}
+.progress{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal)}
+.trail{list-style:none;padding:0;border-left:3px solid var(--rule-2);padding-left:14px}.trail li{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.92rem;margin-bottom:5px}
 .bp-sw{border-top:1px dashed var(--rule-2);padding-top:10px}
 /* a test soon, the planner, the classroom */
 .soon-q{padding-left:1.4em}.soon-q li{margin-bottom:.8em}.soon-q li::marker{font-family:var(--f-poster);color:var(--port)}
@@ -1153,7 +1124,7 @@ mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
 .plan-day{background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:10px 13px;box-shadow:var(--lift)}
 .plan-day.today{border:2px solid var(--red);background:color-mix(in oklab,var(--card),var(--red) 5%)}
 .tasks{padding-left:1.2em;margin:4px 0 0}
-.clock{font-family:var(--f-type);font-size:1.6rem;letter-spacing:.04em}.clock.low{color:var(--bad)}
+.clock{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:1.6rem;letter-spacing:.04em}.clock.low{color:var(--bad)}
 .clockrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .board{padding:18px;background:var(--board);color:var(--board-ink);border-radius:2px;border:10px solid color-mix(in oklab,var(--board),#6b4a2a 55%);box-shadow:var(--lift);--ink:var(--board-ink);--card:color-mix(in oklab,var(--board),#fff 8%);--muted:color-mix(in oklab,var(--board-ink),var(--board) 25%);--rule:color-mix(in oklab,var(--board-ink),var(--board) 55%);--rule-2:color-mix(in oklab,var(--board-ink),var(--board) 40%);--port:var(--board-ink);--index:color-mix(in oklab,var(--board),#fff 8%)}
 .board-big{font-size:1.8rem;line-height:1.3;font-family:var(--f-hand);font-style:italic}.board-q li{font-size:1.4rem;margin-bottom:.8em}
@@ -1348,7 +1319,7 @@ html[data-morning]{--sky-1:#fff6dc;--sky-2:#bcd6e6;--glow:rgba(255,255,255,0);--
 html[data-morning] .proscenium .scene{filter:saturate(.75) brightness(1.12) sepia(.12)}
 /* folds inside a panel */
 details.fold{border-top:1px dashed var(--rule-2);margin:10px 0 0;padding-top:4px}
-details.fold>summary{cursor:pointer;font-family:var(--f-type);color:var(--port);min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}
+details.fold>summary{cursor:pointer;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--port);min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary::before{content:"";width:.45em;height:.45em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex:none}
 details.fold[open]>summary::before{transform:rotate(45deg)}
@@ -1359,7 +1330,7 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .nick{font-family:var(--f-hand);font-style:italic;color:var(--port)}
 .path,.path-row{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;list-style:none;padding:0;margin:6px 0}
 .pw{display:inline-flex;flex-direction:column;align-items:center;background:var(--index);border:1px solid var(--rule);border-radius:2px;padding:4px 10px;font-family:var(--f-head);font-weight:700;font-stretch:88%}
-.pw small{font-family:var(--f-type);font-weight:400;color:var(--muted);font-size:.72rem}
+.pw small{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400;color:var(--muted);font-size:.72rem}
 .path.big .pw{font-size:1.1rem;padding:6px 14px}
 .pw+.pw::before{content:"";display:none}
 .foil-item{padding:4px 0;margin-bottom:8px}
@@ -1370,7 +1341,7 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .timeline{list-style:none;padding:0;position:relative;border-left:3px solid var(--red);margin-left:8px}
 .tl-item{position:relative;padding:0 0 14px 18px}
 .tl-item::before{content:"";position:absolute;left:-8.5px;top:.35em;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
-.tl-when{font-family:var(--f-type);color:var(--red);margin:0}
+.tl-when{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--red);margin:0}
 .tl-what{font-weight:600;margin:0 0 2px}.tl-why{color:var(--muted);margin:0}
 .chain-q{font-style:italic}
 /* ideas and context: a debate, common mix-ups, did you know? */
@@ -1391,7 +1362,7 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .gl-eg{margin:6px 0}
 .gl-use{font-family:var(--f-hand);font-style:italic;font-size:1.04rem;margin:0}
 /* games, the soon page, teachers */
-.ord-label{font-family:var(--f-type);color:var(--muted)}.ord-clue{font-style:italic}.ord-right{color:var(--good)}.ord-ans{font-family:var(--f-hand);font-style:italic}
+.ord-label{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--muted)}.ord-clue{font-style:italic}.ord-right{color:var(--good)}.ord-ans{font-family:var(--f-hand);font-style:italic}
 .ord-grid{display:grid;gap:10px}@media (min-width:760px){.ord-grid{grid-template-columns:1fr 1fr}}
 .led-reading{font-size:.96rem}
 .six{counter-reset:six;list-style:none;padding:0}.six li{counter-increment:six;position:relative;padding-left:2.4em;margin-bottom:.7em}
@@ -1410,8 +1381,8 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .pc-face{border:0;border-radius:3px;background:var(--photo);color:var(--ink);box-shadow:0 0 0 1px var(--rule),var(--lift);padding:22px 24px}
 .pc-front{background:var(--photo-in);box-shadow:inset 0 0 0 10px var(--photo),inset 0 0 0 11px var(--rule),0 0 0 1px var(--rule),var(--lift);padding:30px 32px;justify-content:center}
 .pc-q{font-family:var(--f-body);font-style:italic;font-size:clamp(1.15rem,3.6vw,1.5rem);line-height:1.45;margin:0;max-width:30ch}
-.pc-by{font-family:var(--f-type);font-size:.85rem;color:var(--muted);margin:0}
-.pc-stamp{position:absolute;right:22px;top:20px;align-self:auto;border:0;border-radius:0;opacity:1;font-size:.78rem;font-family:var(--f-type);background:var(--ticket-1);color:var(--ink);padding:9px 10px;transform:rotate(4deg);outline:4px dotted var(--photo-in);outline-offset:-2px}
+.pc-by{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.85rem;color:var(--muted);margin:0}
+.pc-stamp{position:absolute;right:22px;top:20px;align-self:auto;border:0;border-radius:0;opacity:1;font-size:.78rem;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);background:var(--ticket-1);color:var(--ink);padding:9px 10px;transform:rotate(4deg);outline:4px dotted var(--photo-in);outline-offset:-2px}
 .pc-stamp i{font-style:normal;display:block;border:1px solid currentColor;padding:4px 7px}
 .pc-back{background-image:linear-gradient(90deg,transparent calc(100% - 4px),var(--rule-2) calc(100% - 4px));position:relative}
 .pc-dear,.pc-sig{font-family:var(--f-hand);font-style:italic;font-size:1.1rem;margin:0}
@@ -1422,10 +1393,10 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .org-sheet{position:relative;background:var(--card);color:var(--ink);border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;padding:20px 20px 16px;margin:6px;counter-reset:orgbox;
  display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .org-sheet>h3{grid-column:1/-1;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(1.25rem,3vw,1.7rem);margin:0;padding-bottom:8px;border-bottom:4px double var(--ink)}
-.org-sheet::after{content:"";position:absolute;right:16px;top:12px;width:34px;height:40px;background:var(--rule-2);opacity:.45;-webkit-mask:var(--art-print) center/contain no-repeat;mask:var(--art-print) center/contain no-repeat}
+
 .org-box{counter-increment:orgbox;border:1px solid var(--ink);padding:10px 12px 8px;break-inside:avoid}
 .org-box>h4{display:flex;gap:8px;align-items:baseline;font-family:var(--f-head);font-stretch:85%;font-weight:750;font-size:1rem;margin:-10px -12px 8px;padding:6px 12px;border-bottom:1px solid var(--ink);background:color-mix(in oklab,var(--card),var(--ink) 6%)}
-.org-box>h4::before{content:counter(orgbox);display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;background:var(--ink);color:var(--card);font-family:var(--f-type);font-size:.85rem}
+.org-box>h4::before{content:counter(orgbox);display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;background:var(--ink);color:var(--card);font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.85rem}
 .org-box .list li,.org-box .six li{font-size:.95rem;line-height:1.5}
 
 /* folds: one chevron (the engine's working default draws a second one after the label) */
@@ -1453,8 +1424,8 @@ details.fold>summary{padding:8px 12px}
 /* TRACE, after Hereafter's (8 Dec 2026): the telescope (the whole novella on one line, a point for every moment, the
    thread's moments lit and joined), the three rows to choose from, then the thread as numbered moments. */
 .tr-scope{margin:0 0 22px;padding:4px 0 10px;border-bottom:1px solid var(--rule)}
-.tr-scope-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.tr-follow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:none;border:1px solid var(--red);padding:6px 10px;min-height:32px;cursor:pointer}
+.tr-scope-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 6px;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-follow{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:none;border:1px solid var(--red);padding:6px 10px;min-height:32px;cursor:pointer}
 .tr-follow:hover{background:color-mix(in srgb,var(--red) 8%,transparent)}
 .tr-scope-svg{display:block;width:100%;height:auto;overflow:visible}
 .tr-base{stroke:var(--ink);stroke-width:1.2;opacity:.75}
@@ -1464,7 +1435,7 @@ details.fold>summary{padding:8px 12px}
 .tr-tg{font-variant:small-caps;letter-spacing:.1em;font-size:16px}
 .tr-pt{fill:var(--card,#fffaf0);stroke:color-mix(in srgb,var(--ink) 45%,transparent);stroke-width:1.2}
 .tr-dot{fill:var(--red);stroke:var(--card,#fffaf0);stroke-width:1.5}
-.tr-ref{font-family:var(--f-mono);font-size:10.5px;fill:color-mix(in srgb,var(--ink) 45%,transparent)}
+.tr-ref{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:10.5px;fill:color-mix(in srgb,var(--ink) 45%,transparent)}
 .tr-ref.on{fill:var(--red);font-weight:500}
 .tr-arc{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;opacity:.85}
 .tr-band.locked{opacity:.35}
@@ -1473,7 +1444,7 @@ details.fold>summary{padding:8px 12px}
 .tr-pick{display:grid;gap:14px;margin:0 0 8px}
 .tr-row{display:grid;grid-template-columns:170px 1fr;gap:6px 18px;align-items:start}
 .tr-lab{margin:8px 0 0}
-.tr-lab span{display:block;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-lab span{display:block;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .tr-lab em{display:block;font-family:var(--f-head);font-style:italic;font-size:.86rem;line-height:1.35;color:var(--muted)}
 .tr-opts{display:flex;flex-wrap:wrap;gap:6px}
 .tr-opts .tog{font-family:var(--f-head);font-size:1.02rem}
@@ -1486,13 +1457,13 @@ details.fold>summary{padding:8px 12px}
 .tr-line{margin:0;max-width:34ch;font-size:1.2rem;line-height:1.4}
 .tr-count{margin:0;text-align:right;flex:none}
 .tr-count b{display:block;font-family:var(--f-poster);font-weight:400;font-style:italic;font-size:2.6rem;line-height:1;color:var(--red)}
-.tr-count span{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-count span{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .tr-steps{list-style:none;margin:16px 0 0;padding:0;position:relative}
 .tr-steps::before{content:"";position:absolute;left:33px;top:20px;bottom:20px;border-left:2px dotted var(--red)}
 .tr-step{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;padding:14px 0 14px 88px;border-bottom:1px solid var(--rule);min-height:96px}
 .tr-no{position:absolute;left:0;top:50%;transform:translateY(-50%);width:66px;height:66px;border-radius:50%;border:2px solid var(--red);background:var(--paper,var(--card));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.tr-no b{font-family:var(--f-mono);font-weight:500;font-size:.92rem;color:var(--red)}
-.tr-no small{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tr-no b{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:500;font-size:.92rem;color:var(--red)}
+.tr-no small{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .tr-body h5{margin:0 0 4px;font-family:var(--f-head);font-weight:400;font-size:1.2rem;color:var(--ink)}
 .tr-q{margin:0 0 2px;padding:0;border:0;font-family:var(--f-poster);font-style:italic;font-size:1.18rem;line-height:1.35;color:var(--red)}
 .tr-who{margin:0 0 4px;font-family:var(--f-head);font-style:italic;font-size:.86rem;color:var(--muted)}
@@ -1507,7 +1478,7 @@ details.fold>summary{padding:8px 12px}
 @media print{.tr-scope{display:none}}
 /* Read the novella: the moments as headings in the text, and the line arrived at from Trace */
 .rd-part{margin:26px 0 10px;font-family:var(--f-head);font-weight:400;font-size:1.2rem;color:var(--ink);border-top:1px solid var(--rule);padding-top:12px}
-.rd-part span{font-family:var(--f-mono);font-size:.8rem;color:var(--red);margin-right:6px}
+.rd-part span{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.8rem;color:var(--red);margin-right:6px}
 .rd-p.rd-hit{background:color-mix(in srgb,var(--lp-gold,#c99a3c) 16%,transparent);box-shadow:-10px 0 0 color-mix(in srgb,var(--lp-gold,#c99a3c) 16%,transparent),10px 0 0 color-mix(in srgb,var(--lp-gold,#c99a3c) 16%,transparent)}
 
 /* STEP BY STEP: the calmer route (grades 3 to 5). Calm, roomy, large type, one thing at a time. No folder tabs, no
@@ -1548,14 +1519,14 @@ details.fold>summary{padding:8px 12px}
 .sbv .sbhero.head .h2{font-size:clamp(2.6rem,8vw,4.4rem);line-height:1}
 .sbepi{margin:16px 0 12px;padding:0;border:0}
 .sbepi p{font-family:var(--f-head);font-style:italic;font-size:clamp(1.15rem,2.6vw,1.4rem);line-height:1.4;margin:0}
-.sbepi cite{display:block;font-family:var(--f-type);font-style:normal;font-size:.85rem;color:var(--red);margin-top:4px}
+.sbepi cite{display:block;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-style:normal;font-size:.85rem;color:var(--red);margin-top:4px}
 .sbhero-art{margin:0}.sbhero-art svg{display:block;width:100%;height:auto}
 @media (max-width:700px){.sbhero{grid-template-columns:1fr}.sbhero-art{max-width:260px;justify-self:center;order:-1}}
-.sbkick{font-family:var(--f-type);color:var(--muted);font-size:.95rem;margin:0 0 4px}
+.sbkick{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--muted);font-size:.95rem;margin:0 0 4px}
 .sbv .sbhead .h2,.sbv .sbhero .h2{font-size:clamp(1.8rem,5vw,2.5rem);margin:0 0 6px}
 .sbv .lede{font-size:1.15rem}
 .sbshort,.sbthree{background:var(--index);border:1px solid var(--rule-2);outline:1px solid var(--rule-2);outline-offset:3px;border-radius:2px;padding:16px 20px;margin:4px 4px 26px}
-.sbshort .lab{font-family:var(--f-type);font-weight:400;color:var(--red)}
+.sbshort .lab{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400;color:var(--red)}
 .sbthree{display:block}
 .sbsl{font-size:1.2rem;line-height:1.6;margin:0 0 8px}.sbsl span{display:block}
 .sbshort .sbhear,.sbv .sbhear{margin-top:4px}
@@ -1577,7 +1548,7 @@ details.fold>summary{padding:8px 12px}
 .sbstep .sb-ic{display:block;width:58px;height:58px}.sbstep .sb-ic svg{width:100%;height:100%}
 .sbstep b{font-family:var(--f-head);font-stretch:90%;font-size:1.08rem;line-height:1.25}
 .sbgoal{color:var(--muted);font-size:.92rem;line-height:1.4}
-.sbst{margin-top:auto;padding-top:8px;font-family:var(--f-type);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.sbst{margin-top:auto;padding-top:8px;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.8rem;color:var(--muted);white-space:nowrap}
 .sbstep.part{border-style:dashed;border-color:var(--gilt)}
 .sbstep.done{border-color:var(--good)}.sbstep.done .sbst{color:var(--good);font-weight:700}
 @media (max-width:900px){.sbpath{grid-template-columns:1fr}.sbstep{display:grid;grid-template-columns:auto 52px 1fr;gap:2px 14px;text-align:left;align-items:center;padding:12px 16px}
@@ -1586,19 +1557,19 @@ details.fold>summary{padding:8px 12px}
 .sbaim .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
 .sbaimc{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:start;text-align:left;background:var(--card);border:1.5px solid var(--rule-2);border-radius:var(--radius);padding:14px 18px;color:var(--ink);min-height:64px}
 .sbaimc .sbg{grid-row:1/4;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:3rem;line-height:1;color:var(--red)}
-.sbaimc small{font-family:var(--f-type);font-size:.8rem;color:var(--muted);margin-top:4px}
+.sbaimc small{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.8rem;color:var(--muted);margin-top:4px}
 .sbaimc b{font-family:var(--f-head);font-size:1.15rem}.sbaimc span{color:var(--muted);font-size:.98rem}
 .sbaimc.on{border:2px solid var(--pri);background:color-mix(in oklab,var(--card),var(--pri) 7%)}
 .sbaol{list-style:none;padding:0;margin:8px 0 12px}.sbaol li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;margin:0 0 10px;font-size:1rem;line-height:1.5}
-.sbaom{font-family:var(--f-type);font-size:.8rem;color:var(--port);white-space:nowrap}
+.sbaom{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.8rem;color:var(--port);white-space:nowrap}
 .sbtwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:30px 0}
 .sbtwo>.sbbox{margin:0}
-.sbbox>.lab{font-family:var(--f-type);font-weight:400;color:var(--red)}
+.sbbox>.lab{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400;color:var(--red)}
 .sblevs{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}.sblevs li{display:grid;grid-template-columns:8.5em 1fr;gap:12px;align-items:center;font-size:1rem}
 .sblevs .sbt{justify-self:start}
 .sbtcta{display:flex;gap:20px;align-items:flex-start}.sbtc-em{flex:none;width:72px;height:72px}.sbtc-em svg{width:100%;height:100%}.sbtcta p{margin:4px 0 10px}
 @media (max-width:560px){.sbtc-em{display:none}}
-.sbt{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-type);font-size:.78rem;font-weight:400;border:1px solid currentColor;border-radius:2px;padding:1px 9px;vertical-align:middle;color:var(--port)}
+.sbt{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.78rem;font-weight:400;border:1px solid currentColor;border-radius:2px;padding:1px 9px;vertical-align:middle;color:var(--port)}
 .sbt i{width:7px;height:7px;background:currentColor}
 .sbt[data-t="u"]{color:var(--teal)}.sbt[data-t="x"]{color:var(--plum)}
 
@@ -1615,7 +1586,7 @@ details.fold>summary{padding:8px 12px}
 .sbsp.cur{background:var(--card);border-color:var(--pri)}.sbsp.cur .sb-ic{background:color-mix(in oklab,var(--paper),var(--pri) 12%)}.sbsp.cur .n{color:var(--pri)}
 @media (max-width:760px){.sbspine{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:10px}.sbspine::before,.sbspine li.newact::before{display:none}}
 @media (max-width:420px){.sbsp .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sbsp .sb-ic{width:44px;height:44px}.sbsp .sb-ic svg{width:34px;height:34px}}
-.sbmk{font-family:var(--f-type);color:var(--muted);font-size:.95rem;margin:0 0 4px}
+.sbmk{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--muted);font-size:.95rem;margin:0 0 4px}
 .sbmounts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
 .sbmounts .mount,.sbmb .mount{width:64px}
 .sbmb{background:none;border:0;padding:0;min-height:44px}
@@ -1642,7 +1613,7 @@ details.fold>summary{padding:8px 12px}
 .sbpc{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;background:var(--card);border:1.5px solid var(--rule-2);border-top:4px solid var(--who-c,var(--rule-2));border-radius:var(--radius);padding:14px 10px;color:var(--ink);text-align:center;min-height:44px}
 .sbpc .mount{width:84px}
 .sbpc b{font-family:var(--f-head);font-size:1.05rem}
-.sbchg{font-family:var(--f-type);font-size:.85rem;border:1px solid var(--rule-2);border-radius:2px;padding:1px 8px;color:var(--ink)}
+.sbchg{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.85rem;border:1px solid var(--rule-2);border-radius:2px;padding:1px 8px;color:var(--ink)}
 
 .sbpt{display:flex;gap:18px;align-items:center;margin:0 0 12px}
 .sbq1 .lab{display:block}
@@ -1668,7 +1639,7 @@ details.fold>summary{padding:8px 12px}
 .sbqc .q-text,.sbqc blockquote{margin:0}.sbqc .q-text p{font-family:var(--f-body);font-style:italic;font-size:1.25rem;line-height:1.45;margin:0 0 4px}
 .sbqsay{color:var(--muted)}
 .sbuse{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sbuse .lab{display:inline;margin:0 4px 0 0}
-.sbqd{font-family:var(--f-type);font-size:.85rem;color:var(--good)}
+.sbqd{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.85rem;color:var(--good)}
 
 /* one quotation: the quote in the middle, five lens buttons round it, one lens open at a time */
 .sbcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
@@ -1687,14 +1658,14 @@ details.fold>summary{padding:8px 12px}
 .sblens{border-left:5px solid var(--lc)}
 .sblh{display:flex;gap:14px;align-items:flex-start;margin:0 0 10px}
 .sblh .sbicon{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--lc);color:var(--card);flex:none}.sblh .sbicon svg{width:26px;height:26px}
-.sbln{font-family:var(--f-type);color:var(--lc);margin:0}
+.sbln{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--lc);margin:0}
 .sbq{font-size:1.15rem;margin:2px 0 0}
 .sblnav{justify-content:space-between;margin-top:12px}
 .sbplain .lab{display:block}
 .sbgapline{font-size:1.2rem;line-height:2.1}
 .sbgap{display:inline-block;min-width:5em;min-height:40px;padding:0 8px;background:var(--hl);border:0;border-bottom:2px dashed var(--ink);border-radius:2px;font:inherit;color:var(--muted)}
 .sbgap.shown{background:none;border-bottom-style:solid;color:var(--port);font-weight:700}
-.sbstem{background:var(--index);border:1.5px dashed var(--rule-2);border-radius:var(--radius);padding:10px 14px;font-family:var(--f-type);font-size:1rem}
+.sbstem{background:var(--index);border:1.5px dashed var(--rule-2);border-radius:var(--radius);padding:10px 14px;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:1rem}
 .sbstem .lab{display:inline;margin-right:6px}
 .sbusel{list-style:none;padding:0;display:grid;gap:8px}
 .sbcmp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.sbcmp>div{background:var(--index);border:1px solid var(--rule);border-radius:var(--radius);padding:12px 16px}
@@ -1708,7 +1679,7 @@ details.fold>summary{padding:8px 12px}
 .sbtick[aria-pressed="true"] i{background:var(--good);border-color:var(--good)}
 .sbtick[aria-pressed="true"] i::after{content:"";width:8px;height:15px;border-right:3px solid var(--card);border-bottom:3px solid var(--card);transform:translateY(-2px) rotate(45deg)}
 .sbchk5{margin-top:8px;padding-top:10px;border-top:1px dashed var(--rule-2)}
-.sbkept .kept-mark{font-family:var(--f-type);color:var(--good);border:2px solid currentColor;border-radius:3px;padding:1px 9px;margin-right:6px}
+.sbkept .kept-mark{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--good);border:2px solid currentColor;border-radius:3px;padding:1px 9px;margin-right:6px}
 .sbnext{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}
 .sbtn{background:var(--paper-2);border:1px dashed var(--rule-2);border-radius:var(--radius);padding:10px 16px;margin:12px 0}
 .sbtn>summary{cursor:pointer;font-family:var(--f-ui);font-weight:700;min-height:40px;display:flex;align-items:center}
@@ -1784,7 +1755,7 @@ details.fold>summary{padding:8px 12px}
 .rn-w{display:inline-block;white-space:nowrap}.rn-sp{display:inline-block;width:.45em}
 .rn-l{display:inline-block;padding:0 .08em;margin:0 .02em;transform:rotate(var(--rot,0deg));box-shadow:0 1px 1px rgba(0,0,0,.25);line-height:1.2}
 .rn-f0{font-family:var(--f-poster)}.rn-f1{font-family:var(--f-head);font-weight:900;font-stretch:70%;text-transform:uppercase}.rn-f2{font-family:var(--f-body);font-style:italic}
-.rn-f3{font-family:var(--f-type)}.rn-f4{font-family:var(--f-head);font-weight:400;font-stretch:125%}
+.rn-f3{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal)}.rn-f4{font-family:var(--f-head);font-weight:400;font-stretch:125%}
 .rn-b0{background:#f6efe0}.rn-b1{background:#e7dcc4}.rn-b2{background:#1d1424;color:#f6efe0}.rn-b3{background:#c8233a;color:#fff}.rn-b4{background:#d9d4c7}
 :root[data-read="clear"] .rn-l{font-family:var(--f-body);font-style:normal;font-weight:700;text-transform:none;transform:none}
 
@@ -1800,7 +1771,7 @@ details.fold>summary{padding:8px 12px}
 .cb-p.on{outline:3px solid var(--red);outline-offset:2px;transform:rotate(-2deg) scale(1.04)}
 .cb-p.pinned{opacity:.85}
 .cb-clues{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));position:relative;z-index:1}
-.cb-c{text-align:left;font-family:var(--f-type);font-size:.92rem;line-height:1.35;color:#1d1424;padding:12px 12px 14px;border:0;border-radius:1px;cursor:pointer;
+.cb-c{text-align:left;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.92rem;line-height:1.35;color:#1d1424;padding:12px 12px 14px;border:0;border-radius:1px;cursor:pointer;
  background:#fffdf6;background-image:linear-gradient(transparent 1.3em,rgba(60,90,154,.25) 0);background-size:100% 1.35em;box-shadow:0 3px 6px rgba(0,0,0,.3);transform:rotate(var(--tilt,0deg))}
 .cb-c:disabled{cursor:default;opacity:1}
 .cb-c.pinned{background-color:#fff6e0}
@@ -1834,7 +1805,7 @@ details.fold>summary{padding:8px 12px}
  background:var(--p-bg);background-image:var(--grain);color:var(--p-ink);box-shadow:var(--lift);border:6px solid var(--p-bg);outline:2px solid var(--p-ink);outline-offset:-12px}
 .pst[data-pal="green"]{--p-bg:#e9e3cc;--p-ink:#1f3d2f;--p-hi:#4c7a4e}
 .pst[data-pal="blue"]{--p-bg:#f2d24b;--p-ink:#1c2a4f;--p-hi:#2f4f9a}
-.pst-top{margin:6px 0 0;font-family:var(--f-type);font-size:.85em;letter-spacing:.04em}
+.pst-top{margin:6px 0 0;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.85em;letter-spacing:.04em}
 .pst-h{margin:0;font-family:var(--f-poster);font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.02;color:var(--p-hi);overflow-wrap:anywhere}
 .pst-fig{flex:1;align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:0;margin:0 -22px;background:repeating-conic-gradient(from 0deg at 50% 55%,color-mix(in oklab,var(--p-hi),transparent 78%) 0 7deg,transparent 7deg 14deg)}
 .pst-fig .mount{width:clamp(90px,28vw,150px);height:auto;filter:drop-shadow(3px 3px 0 var(--p-hi))}
@@ -1850,7 +1821,7 @@ details.fold>summary{padding:8px 12px}
 .fp-list li{display:flex;gap:10px;align-items:center}.fp-list li.got{color:var(--muted)}
 .fp-ic{display:inline-block;width:18px;height:22px;flex:none;color:var(--muted)}.fp-list li.got .fp-ic{color:var(--red)}
 .warrant{max-width:440px;margin:0 auto;padding:16px 18px;background:#f4ecd8;background-image:var(--grain);color:#1d1424;border:2px solid #23365e;border-radius:8px;box-shadow:var(--lift)}
-.wr-top{margin:0;font-family:var(--f-type);color:#23365e}
+.wr-top{margin:0;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:#23365e}
 .wr-h{margin:2px 0 10px;font-family:var(--f-poster);color:#23365e}
 .wr-body{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center}.wr-body .mount{width:90px;height:auto}
 .wr-name{font-family:var(--f-hand);font-style:italic;font-size:1.4rem;margin:0;border-bottom:1px solid #23365e}
@@ -2154,13 +2125,13 @@ figure.plate:hover{transform:translateY(-2px)}
 html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif}
 
 /* ---------- controls: compact typewriter, sentence case ---------- */
-.tools .tog,.tools .seg button,.pn-all .tog,.otp .tog{font-family:var(--f-mono);font-size:.78rem;font-weight:500;letter-spacing:.01em}
+.tools .tog,.tools .seg button,.pn-all .tog,.otp .tog{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.78rem;font-weight:500;letter-spacing:.01em}
 .tools{gap:6px 8px;padding-top:7px;padding-bottom:7px}
 .tools .tog{min-height:32px;padding:4px 10px;border-width:1px;border-color:color-mix(in oklab,var(--ink),transparent 60%)}
 .tools .seg{border-width:1px}
 .tools .seg button{min-height:30px;padding:3px 11px}
 .tools .lab{font-size:.9rem}
-.tools .tog kbd{font-family:var(--f-mono)}
+.tools .tog kbd{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal)}
 @media (max-width:640px){
  .tools .grp-show .seg button{font-size:.74rem;padding:3px 4px;white-space:nowrap}
  .tools>.tog,.tools>.disp>.tog{min-height:36px;font-size:.76rem}
@@ -2190,7 +2161,7 @@ html[data-calm] .stage-svg>.lp-ink{filter:none}
 
 /* ---------- On this page, with Open all and Close all ---------- */
 .otp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:4px 0 14px;padding:10px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
-.otp-l{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.02em;color:var(--muted);flex:none}
+.otp-l{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.74rem;letter-spacing:.02em;color:var(--muted);flex:none}
 .otp-j{display:flex;flex-wrap:wrap;gap:4px 16px;flex:1 1 280px}
 .otp .link{font-family:var(--f-head);font-size:1rem;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding:2px 0;min-height:32px}
 .otp .link:hover{color:var(--red);border-bottom-color:currentColor}
@@ -2244,8 +2215,8 @@ html[data-calm] .mount .cut{filter:none}
 
 /* ---------- small fixes ---------- */
 figure.plate.side~:is(.quote,.quotes,.qcards,h4){clear:both}
-.bk-card .seg button{font-family:var(--f-mono);font-size:.78rem;white-space:nowrap;padding-left:10px;padding-right:10px}
-.q-actions .btn,.btn.sm{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.01em}
+.bk-card .seg button{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.78rem;white-space:nowrap;padding-left:10px;padding-right:10px}
+.q-actions .btn,.btn.sm{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.8rem;letter-spacing:.01em}
 
 /* ---------- emblems in the menu: kept small ---------- */
 .menu .ntab .nt-e svg{width:28px;height:28px}
@@ -2274,13 +2245,13 @@ ul.list.dyk .dyk-item{transform:none;margin:0;padding:12px 14px;border-color:var
 
 /* ---------- Your trail: a typed line, as Hereafter's ---------- */
 .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;max-width:1040px;margin:0 auto;padding:12px var(--gutter) 0}
-.crumbs .tr-h{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.02em;color:var(--muted)}
+.crumbs .tr-h{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.74rem;letter-spacing:.02em;color:var(--muted)}
 .crumbs ol{flex:1 1 auto;min-width:0;font-style:normal;font-size:.9rem}
 .crumbs li+li::before{content:"›";width:auto;height:auto;margin:0 8px;background:none;transform:none;color:var(--red);opacity:1}
 .crumbs .link{font-family:var(--f-body);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule-2);min-height:30px}
 .crumbs .link:hover{color:var(--red);border-bottom-color:currentColor}
 .crumbs .crumb-here{color:var(--red);font-weight:600;border-bottom:2px solid currentColor;padding-bottom:1px}
-.crumbs .tr-x{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;min-height:28px;background:none;border:1px solid color-mix(in oklab,var(--ink),transparent 60%);border-radius:2px;color:var(--muted);margin-left:auto}
+.crumbs .tr-x{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.72rem;padding:3px 9px;min-height:28px;background:none;border:1px solid color-mix(in oklab,var(--ink),transparent 60%);border-radius:2px;color:var(--muted);margin-left:auto}
 .crumbs .tr-x:hover{color:var(--ink);border-color:var(--ink)}
 
 /* ---------- section views as chips, the way Hereafter's Quotes hub shows its modes ---------- */
@@ -2309,7 +2280,7 @@ html[data-tap="large"] .subnav button{min-height:44px}
 
 /* ---------- the games hub: every game on one screen, as ticket stubs in three groups ---------- */
 .ghub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 26px;margin:4px 0 22px}
-.ghub-h{font-family:var(--f-mono);font-size:.8rem;font-weight:500;letter-spacing:.02em;color:var(--muted);margin:0;padding:0 0 6px;border-bottom:1px solid var(--rule-2)}
+.ghub-h{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.8rem;font-weight:500;letter-spacing:.02em;color:var(--muted);margin:0;padding:0 0 6px;border-bottom:1px solid var(--rule-2)}
 .ghub-d{font-size:.92rem;color:var(--muted);margin:6px 0 8px;line-height:1.4}
 .ghub-l{display:flex;flex-direction:column;gap:6px}
 .ghub .game-card.gstub{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:0 10px;width:100%;min-height:46px;margin:0;padding:6px 12px 6px 10px;text-align:left;
@@ -2323,7 +2294,7 @@ html[data-tap="large"] .subnav button{min-height:44px}
 .ghub .gstub b{grid-row:1;align-self:end}
 .ghub .gstub .gc-d{grid-column:2;grid-row:2;font-size:.86rem;line-height:1.35;color:var(--muted);margin:1px 0 0;align-self:start}
 .ghub .gstub .chip{grid-row:1/span 2;align-self:center;min-height:0;max-width:12em;overflow:hidden;text-overflow:ellipsis}
-.ghub .gstub .chip{grid-column:3;margin:0;font-family:var(--f-mono);font-size:.72rem;padding:2px 7px;white-space:nowrap}
+.ghub .gstub .chip{grid-column:3;margin:0;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.72rem;padding:2px 7px;white-space:nowrap}
 .ghub .gstub:disabled{opacity:.55}
 .ghub .gstub.due{border-color:var(--red);background:color-mix(in oklab,var(--card),var(--red) 6%)}
 @media (max-width:640px){.ghub{gap:14px}.ghub .game-card.gstub{min-height:44px}}
@@ -2331,14 +2302,14 @@ html[data-tap="large"] .subnav button{min-height:44px}
 /* ---------- Quotations: one-tap filter chips (Hereafter's Quotes) ---------- */
 .qfc{display:grid;gap:8px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--rule-2)}
 .qfc-r{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:baseline;gap:6px 12px}
-.qfc-l{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.02em;color:var(--muted);padding-top:9px}
+.qfc-l{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.74rem;letter-spacing:.02em;color:var(--muted);padding-top:9px}
 .qfc-o{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .qchipf{min-height:36px;padding:5px 11px;border:1px solid color-mix(in oklab,var(--ink),transparent 62%);border-radius:2px;background:var(--card);color:var(--ink);font-family:var(--f-body);font-size:.93rem;line-height:1.2;cursor:pointer}
 .qchipf:hover{border-color:var(--ink)}
 .qchipf[aria-pressed="true"]{background:var(--port);border-color:var(--port);color:var(--paper)}
 .qfc-w .inp{flex:1 1 200px;max-width:320px;min-height:38px}
 .qfc-w .link{margin-left:4px}
-.qf-count{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.02em;color:var(--muted);margin:4px 0 12px}
+.qf-count{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.76rem;letter-spacing:.02em;color:var(--muted);margin:4px 0 12px}
 @media (max-width:640px){.qfc-r{grid-template-columns:1fr;gap:4px}.qfc-l{padding-top:0}.qchipf{min-height:36px;padding:4px 10px;font-size:.9rem}}
 html[data-tap="large"] .qchipf{min-height:44px}
 
@@ -2362,9 +2333,9 @@ html[data-view="steps"] .bar-in{padding-bottom:10px}
 .ex-set{margin:0 0 12px;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
 .ex-set>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:8px 0;cursor:pointer;list-style:none;min-height:40px}
 .ex-set>summary::-webkit-details-marker{display:none}
-.ex-set>summary::before{content:"+";font-family:var(--f-mono);color:var(--red);width:12px}
+.ex-set>summary::before{content:"+";font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--red);width:12px}
 .ex-set[open]>summary::before{content:"−"}
-.ex-set-h{font-family:var(--f-mono);font-size:.78rem;color:var(--ink)}
+.ex-set-h{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.78rem;color:var(--ink)}
 .ex-set-now{font-family:var(--f-body);font-style:italic;font-size:.9rem;color:var(--muted)}
 .ex-set[open]>summary .ex-set-now{display:none}
 .ex-set .ex-lvl{margin:2px 0 8px}
@@ -2441,15 +2412,15 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .hp-start li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;align-content:start;margin:0;padding:14px 16px;background:var(--card);
  border:1px solid color-mix(in oklab,var(--ink),transparent 72%);;border-radius:2px}
 .hp-start li>:not(.hp-n){grid-column:2}
-.hp-n{grid-row:1 / span 3;width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--pri-ink);display:grid;place-items:center;font-family:var(--f-mono);font-size:.85rem}
+.hp-n{grid-row:1 / span 3;width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--pri-ink);display:grid;place-items:center;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.85rem}
 .hp-start b{font-family:var(--f-head);font-weight:500;font-size:1.12rem;color:var(--red);line-height:1.25}
 .hp-start span:not(.hp-n){font-size:.95rem;line-height:1.45}
 .hp-start .btn{justify-self:start;margin-top:6px}
 
 /* the toolbar in Hereafter's spaced capitals, buttons and small labels (Show, Class, Menu), as in the sister books (Daisy, 2 Dec 2026) */
 .tools .tog,.tools .seg button,.tools .btn,.tools .small-btn{text-transform:uppercase;letter-spacing:.09em;font-size:.74rem}
-.tools .lab{font-family:var(--f-mono);font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.menu-btn{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}
+.tools .lab{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.menu-btn{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}
 .menu-btn .mb-now{text-transform:none;letter-spacing:0}
 
 /* proportions matched with the sister books (Daisy, 3 Dec 2026): on phones every button is a full tap target, as in Hereafter
@@ -2472,7 +2443,7 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 /* Glossary: one row of group chips, then the lines a term is named in */
 .gl-chips{margin:0 0 12px}
 .gl-more{margin:6px 0 0}
-.gl-more>summary{cursor:pointer;font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.gl-more>summary{cursor:pointer;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.78rem;color:var(--muted)}
 .gl-lines{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
 
 /* People: the map beside who is tied to whom */
@@ -2488,7 +2459,7 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 
 /* Whose line is it? on the line-of-the-day ticket */
 .lot-who{margin:8px 0 4px}
-.lot-ask{margin:0 0 6px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.lot-ask{margin:0 0 6px;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.8rem;color:var(--muted)}
 .lot-opts{display:flex;flex-wrap:wrap;gap:6px}
 .lot-who.said .lot-said{animation:td-ink-in .6s ease-out both}
 @keyframes td-ink-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
@@ -2503,15 +2474,15 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .ts-row li:nth-child(even) .ts-stamp{transform:rotate(5deg)}
 .ts-stamp svg{width:100%;height:100%;display:block}
 .ts-item b{font-family:var(--f-head);font-size:.86rem;font-weight:500;line-height:1.15}
-.ts-item span:last-child{font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.ts-item span:last-child{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.7rem;color:var(--muted)}
 .ts-seals{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;font-size:.9rem}
 
 /* From the prompt corner: a page of the prompter's book */
 .pc-book{border:1px solid var(--rule-2);padding:12px 14px;background:var(--card-0,transparent);margin:0 0 12px}
-.pc-cue{margin:0 0 8px;font-family:var(--f-mono);font-size:.82rem}
+.pc-cue{margin:0 0 8px;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.82rem}
 .pc-who{font-weight:600}
 .pc-where{color:var(--muted)}
-.pc-hint{margin:0;font-family:var(--f-mono);font-size:1.25rem;line-height:1.6;letter-spacing:.06em;word-spacing:.25em}
+.pc-hint{margin:0;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:1.25rem;line-height:1.6;letter-spacing:.06em;word-spacing:.25em}
 .pc-w b{font-weight:600}
 .pc-line{margin:12px 0 0}
 .pc-try{width:100%;min-height:3.2em}
@@ -2624,8 +2595,8 @@ details.panel>summary{min-height:48px}
 .x-wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:start;margin:0 0 18px}
 .x-wrap>figure.cover-art{order:2;width:150px;margin:0;float:none}
 .xp-paper{background:var(--card,#fffaf0);background-image:var(--laid);border:1px solid var(--ink);box-shadow:inset 0 0 0 4px var(--card,#fffaf0),inset 0 0 0 5px var(--rule-2);padding:22px clamp(16px,3vw,40px) 18px}
-.xp-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:3px double var(--ink);margin-bottom:14px}
-.xp-lead{margin:0 0 6px}.xp-ctx{font-style:italic;color:var(--muted);margin:0 0 14px}.xp-ctx .lab{font-style:normal;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-right:6px}
+.xp-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:3px double var(--ink);margin-bottom:14px}
+.xp-lead{margin:0 0 6px}.xp-ctx{font-style:italic;color:var(--muted);margin:0 0 14px}.xp-ctx .lab{font-style:normal;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-right:6px}
 .xp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,250px);gap:26px}
 .xp-text p{margin:0 0 .8em;line-height:1.75;text-indent:1.4em}.xp-text p:first-child{text-indent:0}
 .xs{cursor:pointer;border-radius:2px;transition:background .2s}
@@ -2633,18 +2604,199 @@ details.panel>summary{min-height:48px}
 .xs.on{background:color-mix(in srgb,var(--gilt,#b8923a) 34%,transparent);box-shadow:inset 0 -2px 0 var(--red)}
 .xs:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 .xp-gl{border-left:1px solid var(--rule-2);padding-left:16px;font-size:.92rem}
-.xp-gl .lab,.x-aos .lab,.xt-col>.lab{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.xp-gl .lab,.x-aos .lab,.xt-col>.lab{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
 .xp-gl dl{margin:0}.xp-gl div{margin:0 0 9px}.xp-gl dt{font-weight:700;color:var(--red);font-family:var(--f-body)}.xp-gl dd{margin:0;color:var(--muted)}
 .xpq-q{border-top:3px double var(--ink);margin-top:16px;padding-top:12px}.xpq-q p{margin:0 0 6px}.xpq-q ul{margin:0 0 6px}.xp-m{text-align:right;font-weight:700}
 .xm-list{padding-left:1.3em;display:grid;gap:14px}.xm-q{margin:0 0 6px;font-style:italic;border-left:2px solid var(--red);padding-left:10px}
 .xt-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.xt-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.xt-list li{border-top:1px solid var(--rule);padding-top:8px}.xt-ref{margin:0;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.xt-ref b{color:var(--red)}
+.xt-list li{border-top:1px solid var(--rule);padding-top:8px}.xt-ref{margin:0;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.xt-ref b{color:var(--red)}
 .xt-q{margin:4px 0}.xt-s{margin:0;font-size:.95rem;color:var(--muted)}
 .xa-frames{color:var(--muted);font-style:italic}
 .x-ticks{list-style:none;padding:0;display:grid;gap:4px;margin:10px 0}
 .x-aos{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px dashed var(--rule-2);padding:8px 10px}
 @media (max-width:760px){.xp-cols,.xt-cols{grid-template-columns:1fr}.xp-gl{border-left:0;border-top:1px solid var(--rule-2);padding:10px 0 0}.x-wrap>figure.cover-art{display:none}}
 @media (max-width:760px){.x-wrap{grid-template-columns:minmax(0,1fr)}.x-controls>label{flex:1 1 100%}.x-controls select{min-width:0;width:100%}}
+
+/* FOURTH PASS (9 Dec 2026): the last of the typewriter goes. Labels, meta lines and small buttons are set as a Victorian
+   printer set them: Caslon small capitals, a little letter-spaced, in place of the monospaced type Tidings inherited. */
+:root{--f-mono:"Libre Caslon Text",Georgia,serif;--f-type:"Libre Caslon Text",Georgia,serif;--lab-caps:small-caps;--lab-ls:.05em}
+html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif;--f-type:"Atkinson Hyperlegible",system-ui,sans-serif;--lab-caps:normal;--lab-ls:normal}
+
+/* READ THE NOVELLA: one moment at a time, on a bound page, as Hereafter's Play page reads a scene */
+.rd-pick{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:12px 0;margin:4px 0 18px;border-top:3px double var(--rule-2);border-bottom:3px double var(--rule-2)}
+.rd-pk-s{display:flex;gap:4px;align-items:center}
+.rd-pk-n{font-family:var(--f-poster);font-size:1.1rem;color:var(--red);min-width:1.6em;text-align:right;margin-right:4px}
+.rd-pick button{min-width:34px;min-height:34px;padding:0 6px;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);font-family:var(--f-body);font-size:.92rem;border-radius:2px;cursor:pointer}
+.rd-pick button:hover{border-color:var(--ink)}
+.rd-pick button[aria-current="true"]{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.rd-wrap{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:start}
+.rd-page{background:var(--card);background-image:var(--laid);border:1px solid var(--rule-2);outline:1px solid var(--rule);outline-offset:-7px;padding:26px 34px 20px}
+.rd-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.rd-sym{width:74px;height:74px;display:block}.rd-sym svg{width:100%;height:100%}
+.rd-head .lab{margin:0 0 2px;color:var(--red)}
+.rd-h{font-family:var(--f-poster);font-weight:500;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;margin:0 0 6px;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 1}
+.rd-sum{margin:0;font-style:italic;color:var(--muted);max-width:60ch;line-height:1.5}
+.rd-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);margin-bottom:16px}
+.rd-tools .seg button{min-height:34px;font-size:.88rem;padding:4px 10px}
+.rd-tools .tog{min-height:34px}
+.rd-text{max-width:none}
+.rd-row{display:grid;grid-template-columns:2.4em minmax(0,66ch);gap:0 10px;align-items:baseline;margin:0 0 .85em;scroll-margin-top:140px}
+.rd-margin .rd-row{grid-template-columns:2.4em minmax(0,60ch) minmax(150px,1fr)}
+.rd-n{background:none;border:0;padding:0;font-family:var(--f-mono);font-variant-caps:normal;font-size:.72rem;color:color-mix(in oklab,var(--muted),transparent 25%);text-align:right;cursor:pointer;min-height:24px}
+.rd-n:hover,.rd-n:focus-visible{color:var(--red);text-decoration:underline}
+.rd-p{margin:0;font-size:1.1rem;line-height:1.78;hyphens:auto}
+.rd-hit .rd-p{background:color-mix(in oklab,var(--hl),transparent 40%);box-shadow:-8px 0 0 color-mix(in oklab,var(--hl),transparent 40%),8px 0 0 color-mix(in oklab,var(--hl),transparent 40%)}
+.rd-g{background:none;border:0;padding:0;font:inherit;color:inherit;border-bottom:1.5px dotted var(--gilt);cursor:help;line-height:inherit}
+.rd-g:hover,.rd-g[aria-expanded="true"]{border-bottom-style:solid;color:var(--port)}
+.rd-gm{font-family:var(--f-body);font-style:italic;font-size:.88em;color:var(--red);padding:0 .25em}
+.rd-gm::before{content:"("}.rd-gm::after{content:")"}
+.rd-margin .rd-gm{display:none!important}.rd-margin .rd-g{cursor:default}
+.rd-mg{font-size:.84rem;line-height:1.4;color:var(--muted);border-left:1px solid var(--rule);padding-left:10px}
+.rd-mg p{margin:0 0 6px}.rd-mg b{color:var(--ink);font-weight:600}
+.rd-speech .rd-sp{background:color-mix(in oklab,var(--gilt),transparent 82%);border-radius:2px}
+.rd-speech .rd-p{color:color-mix(in oklab,var(--ink),transparent 22%)}
+.rd-speech .rd-sp{color:var(--ink)}
+.rd-pre{text-align:center;max-width:58ch;margin:4px auto 22px;padding:12px 0 16px;border-bottom:1px solid var(--rule);font-style:italic;line-height:1.7}
+.rd-pre .lab{font-style:normal}.rd-sig{text-align:right;margin:6px 0 0;font-size:.9rem}
+.rd-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:3px double var(--rule-2)}
+.rd-side{position:sticky;top:76px;display:grid;gap:16px}
+.rd-side section{border-top:1px solid var(--rule-2);padding-top:8px}
+.rd-side .lab{margin:0 0 6px;color:var(--red)}
+.rd-look{margin:0;font-style:italic;line-height:1.55}
+.rd-x{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--rule-2);padding:7px 10px;margin:0 0 6px;border-radius:2px;cursor:pointer;color:var(--ink)}
+.rd-x:hover{border-color:var(--ink)}.rd-x span{display:block;font-family:var(--f-head)}.rd-x small{color:var(--red);font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.05em}
+.rd-qs{display:flex;flex-direction:column;gap:6px}.rd-qs .qchip{font-size:.9rem}
+.rd-num{margin:0 0 8px;font-size:.92rem;color:var(--muted)}.rd-num b{font-family:var(--f-poster);font-size:1.3rem;color:var(--ink);font-weight:500}
+@media (max-width:980px){.rd-wrap{grid-template-columns:minmax(0,1fr)}.rd-side{position:static;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+@media (max-width:640px){.rd-page{padding:16px 14px;outline-offset:-5px}.rd-row,.rd-margin .rd-row{grid-template-columns:1.8em minmax(0,1fr)}.rd-mg{grid-column:2;border-left:0;padding:0 0 0 8px;border-left:2px solid var(--rule)}
+ .rd-sym{width:52px;height:52px}.rd-p{font-size:1.04rem}.rd-pick{gap:6px 14px}.rd-pick button{min-width:32px;min-height:32px}}
+@media print{.rd-pick,.rd-tools,.rd-side,.rd-foot,.rd-n{display:none!important}.rd-page{border:0;outline:0;padding:0}}
+/* the toolbar keeps Hereafter's spaced capitals, set in Caslon: a little tighter so it still fits one row */
+.tools .tog,.tools .seg button,.tools .btn,.tools .small-btn{letter-spacing:.06em;font-size:.72rem;padding-left:9px;padding-right:9px}
+.tools .lab{letter-spacing:.08em}
+
+/* THE FIVE LENS COLOURS (were never defined, so the badges showed blank): Prussian blue, plum, carol red, holly, gilt */
+:root{--l-m:#2d4b72;--l-i:#6c3a68;--l-f:#a3242c;--l-a:#2b5e3f;--l-l:#8a6418}
+:root:is([data-theme="fog"],[data-theme="dark"]){--l-m:#8fb0dc;--l-i:#cf9ccb;--l-f:#f0806f;--l-a:#8cc6a1;--l-l:#dcb766}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--l-m:#8fb0dc;--l-i:#cf9ccb;--l-f:#f0806f;--l-a:#8cc6a1;--l-l:#dcb766}}
+
+/* QUOTATION CARDS, as Hereafter sets its bank: open, ruled, the line first, small capitals beneath, quiet buttons */
+.quotes>.quote,.view figure.quote{background:none!important;background-image:none!important;border:0!important;border-top:1px solid var(--rule-2)!important;border-radius:0;box-shadow:none!important;padding:14px 4px 14px!important}
+.quote .q-text,.quotes>.quote .q-text{font-family:var(--f-poster);font-weight:400;font-size:1.22rem!important;line-height:1.35!important;text-decoration:none;font-variation-settings:"opsz" 30,"SOFT" 100}
+.quote.core{position:relative}.quote.core::after{content:"❦";display:block!important;position:absolute;right:6px;top:12px;width:auto;height:auto;background:none;-webkit-mask:none;mask:none;opacity:1;color:var(--red);font-size:1.05rem}
+.quote.core .q-text{padding-right:22px}
+.qchipf{font-size:.92rem!important;min-height:34px!important;padding:3px 11px!important}
+.qfc-more{display:inline}.qfc-more>summary{display:inline-flex;align-items:center;list-style:none;cursor:pointer}.qfc-more>summary::-webkit-details-marker{display:none}.qfc-more>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 0 3px 8px}.qfc-more[open]>summary::after{transform:rotate(-135deg);margin:3px 0 0 8px}
+.qfc-more[open]{display:contents}
+.quote .q-who{font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.06em;font-weight:600;color:var(--ink)}
+.quote .q-where{font-variant-caps:small-caps;letter-spacing:.05em}
+.quotes>.quote .q-actions .btn{font-size:.8rem}
+.quote .btn.lens{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.quote .btn.lens .ic{color:currentColor}
+
+/* LOOK CLOSER, after Hereafter's explode dialog, in Tidings's own dress: cream page, a ruled frame, the line in Fraunces
+   in the middle, the five lenses round it each with a ring in its colour, and evidence and context set out below */
+dialog.ex-dlg{background:var(--card);background-image:var(--laid);border:1px solid var(--rule-2);outline:1px solid var(--rule);outline-offset:-8px;border-radius:2px;padding:26px 30px 22px;width:min(1120px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+dialog.ex-dlg::before,dialog.ex-dlg::after{content:none;display:none}
+.ex-dlg .dlg-top{align-items:flex-start;gap:14px;margin:0 0 10px;flex-wrap:wrap}
+.ex-dlg .dlg-top .lab{margin:0 0 4px;color:var(--red)}
+.ex-dlg .h2s{font-family:var(--f-poster);font-weight:500;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.1;margin:0;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 1}
+.ex-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.ex-ctl .seg button{min-height:36px;font-size:.84rem;padding:4px 11px}
+.xnav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);margin:0 0 14px}
+.xnav .lab{color:var(--muted);text-align:center}
+.xsup{border:1px dashed var(--rule-2);background:color-mix(in oklab,var(--card),var(--paper) 50%);padding:10px 14px;margin:0 0 16px;border-radius:2px}
+.xsup>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;min-height:30px}
+.xsup>summary::-webkit-details-marker{display:none}
+.xsup>summary::before{content:"▸";color:var(--red);transition:transform .2s}.xsup[open]>summary::before{transform:rotate(90deg)}
+.xsup>summary .lab{color:var(--red)}
+.xplain{font-size:1.14rem;line-height:1.5;margin:10px 0}
+.xwords{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 22px;margin:0 0 8px}
+.xwords>div{border-top:1px solid var(--rule-2);padding-top:6px}
+.xwords dt{font-family:var(--f-poster);color:var(--red);font-size:1.05rem}.xwords dd{margin:2px 0 0;line-height:1.45}
+.xhow{color:var(--muted);line-height:1.55;margin:6px 0}
+.xsteps{font-size:.92rem;color:var(--muted);margin:6px 0 0}.xsteps .lab{color:var(--red);margin-right:6px}
+/* the five round the line: Meaning and Imagery above, Feeling and Writer's aims beside, Link across the foot */
+.ex-dlg .xp{display:grid;gap:14px;margin:0 0 12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"q" "m" "i" "f" "a" "l" "s"}
+@media (min-width:820px){.ex-dlg .xp{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"m q i" "f q a" "l l l" "s s s"}}
+.ex-dlg .xp-q{grid-area:q;align-self:center;text-align:center;padding:18px 10px;border-top:3px double var(--rule-2);border-bottom:3px double var(--rule-2)}
+.ex-dlg .ex-q{margin:0;padding:0;background:none;border:0;box-shadow:none;transform:none;font-family:var(--f-poster);font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.25;text-align:center;font-variation-settings:"opsz" 72,"SOFT" 100}
+.ex-dlg .xp-cap{margin:10px 0 8px;color:var(--muted)}
+.ex-dlg .xp-qa{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.ex-dlg .ex-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;min-height:0;padding:0;margin:10px 0 0}
+.ex-dlg .xp-l{--lc:var(--l-m);background:var(--card);background-image:none;border:1px solid var(--rule-2);border-top:3px solid var(--lc);border-radius:2px;padding:12px 14px;box-shadow:none;min-height:0;line-height:1.5}
+.ex-dlg .xp-l[data-lens="i"]{--lc:var(--l-i)}.ex-dlg .xp-l[data-lens="f"]{--lc:var(--l-f)}.ex-dlg .xp-l[data-lens="a"]{--lc:var(--l-a)}.ex-dlg .xp-l[data-lens="l"]{--lc:var(--l-l)}
+.xp-top{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.ex-dlg .xp-l .xp-ic,.lens-strip .xp-ic{position:static;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:none;border:1.5px solid var(--lc);color:var(--lc);box-shadow:none}
+.ex-dlg .xp-l .xp-ic svg{width:19px;height:19px}
+.ex-dlg .xp-h{margin:0;font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.08em;font-weight:700;font-size:1rem;color:var(--lc)}
+.xp-ao{margin-left:auto;display:flex;gap:4px}
+.ao-tag{display:inline-block;font-family:var(--f-mono);font-variant-caps:normal;font-size:.68rem;letter-spacing:.04em;padding:1px 5px;border:1px solid var(--rule-2);border-radius:2px;color:var(--muted);vertical-align:middle;line-height:1.4}
+.ex-dlg .xp-core{font-family:var(--f-body);font-style:italic;font-weight:400;font-size:1.04rem;margin:0 0 6px}
+.ex-dlg .xp-p{font-size:.88rem;color:var(--muted);font-style:normal;margin:0 0 8px}
+.ex-dlg .xp-note .ta{min-height:58px;border:1px dashed var(--rule-2);background:color-mix(in oklab,var(--card),var(--paper) 40%)}
+.ex-dlg .showm,.lens-strip .showm{background:none;border:0;border-bottom:1px solid var(--lc,var(--red));border-radius:0;padding:0;min-height:24px;margin-top:6px;font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.06em;font-size:.86rem;color:var(--lc,var(--red));cursor:pointer}
+.ex-dlg .lmodel{font-family:var(--f-body);font-style:italic;font-size:.98rem;line-height:1.5;background:color-mix(in oklab,var(--card),var(--lc,var(--gilt)) 8%);border-left:2px solid var(--lc,var(--gilt));padding:6px 10px;margin:8px 0 0}
+/* the scaffold fades: Prompted drops the longer prompt; Icons keeps only the ring and the name; Alone keeps one box */
+.ex-dlg .xp[data-lvl="2"] .xp-p{display:none}
+.ex-dlg .xp[data-lvl="3"] :is(.xp-p,.xp-core,.xp-ao){display:none}
+.ex-dlg .xp[data-lvl="3"] .xp-top{margin:0 0 6px}
+.ex-dlg .xp-solo{grid-area:s;display:none;background:var(--card);border:1px solid var(--rule-2);border-top:3px solid var(--ink);padding:12px 14px}
+.ex-dlg .xp[data-lvl="4"] .xp-solo{display:block}.ex-dlg .xp[data-lvl="4"] .xp-l{display:none}
+.ex-dlg .xp[data-lvl="4"]{grid-template-areas:"q" "s"}
+@media (min-width:820px){.ex-dlg .xp[data-lvl="4"]{grid-template-columns:minmax(0,1fr);grid-template-areas:"q" "s"}}
+.xtip{font-style:italic;color:var(--muted);margin:6px 0 12px}
+.ex-dlg .xb-rev{display:block;width:100%;text-align:left;border:1px dashed var(--rule-2);background:none;padding:10px 14px;line-height:1.5;font-style:italic;color:var(--ink);cursor:pointer}
+.ex-dlg .xb-rev .mono{display:block;font-style:normal;color:var(--red)}
+.ex-dlg .xb-into{border-left:2px solid var(--red);padding:6px 12px;margin:8px 0 0}
+.xuse{display:grid;gap:18px;margin:18px 0 12px;padding-top:16px;border-top:3px double var(--rule-2)}
+@media (min-width:820px){.xuse{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.ex-dlg .ex-box{background:none;border:0;box-shadow:none;transform:none;padding:0;counter-increment:none}
+.xuse .lab{color:var(--red);margin:0 0 6px}
+.xclaim{font-family:var(--f-poster);font-size:1.18rem;line-height:1.4;margin:0 0 10px;font-variation-settings:"opsz" 30,"SOFT" 100}
+.xclaim .lab{display:block;color:var(--port);font-family:var(--f-mono);font-size:.82rem;margin:0 0 2px}
+.ex-dlg .xuse-ctx{background:color-mix(in oklab,var(--card),var(--gilt) 9%);border-left:3px solid var(--l-a);padding:12px 14px}
+.ex-dlg .xb-chain{display:grid;gap:8px}@media (min-width:640px){.ex-dlg .xb-chain{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+.ex-dlg .xb-chain .mono{font-variant-caps:small-caps;color:var(--muted);font-size:.84rem;margin:0 0 4px}
+.ex-dlg .xb-here{background:color-mix(in oklab,var(--card),var(--red) 8%);border:1px solid var(--rule-2);padding:8px 10px}
+.ex-dlg .xb-here .mono{color:var(--red)}
+.ex-dlg .xb-lk{background:var(--card);border:1px solid var(--rule-2);border-radius:2px}
+.ex-dlg .xb-lk small{font-family:var(--f-mono);font-variant-caps:small-caps;color:var(--red)}
+.ex-dlg .xst{border:1px dashed var(--l-a);padding:10px 14px;margin:6px 0 12px}
+.ex-dlg .xst>summary{cursor:pointer;min-height:32px;display:flex;gap:10px;align-items:baseline}.ex-dlg .xst>summary .lab{color:var(--l-a)}
+.ex-dlg .xb-rv{display:grid;gap:12px;margin:10px 0}@media (min-width:640px){.ex-dlg .xb-rv{grid-template-columns:1fr 1fr}}
+.ex-dlg .xb-rv>div{border-top:1px solid var(--rule-2);padding-top:6px}
+.ex-dlg .xb-q .lab{color:var(--l-a);margin-right:6px}
+.ex-dlg .dlg-foot{border-top:1px solid var(--rule-2);padding-top:12px;margin-top:10px}
+@media (max-width:640px){dialog.ex-dlg{padding:18px 14px 16px;outline-offset:-5px}.ex-ctl{margin-left:0}.ex-ctl .seg button{padding:4px 8px;font-size:.8rem}.xnav .lab{font-size:.78rem}}
+dialog.ex-dlg{max-width:min(1120px,calc(100vw - 24px))}
+.ex-dlg #ex-title:focus{outline:none}
+.ex-dlg :is(.xp-l,.xp-solo,.ex-box){box-shadow:none!important}
+.ex-dlg .xp-l{border-top:3px solid var(--lc)!important}
+.xsup>summary::before{content:"";width:7px;height:7px;border-right:1.5px solid var(--red);border-bottom:1.5px solid var(--red);transform:rotate(-45deg);margin-right:2px;align-self:center}
+.xsup[open]>summary::before{transform:rotate(45deg)}
+.ex-dlg .xuse-ctx{align-self:start}
+.ex-dlg .ex-meta .chip{min-height:0}
+/* Topper looks in: an engraved head in a top hat, not a black cut-out (which looked like a glitch at the page edge) */
+.art-peek .pk-cut{fill:var(--card);stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
+.art-peek .pk-hat{fill:var(--ink)}.art-peek .pk-hl{stroke:var(--card);opacity:.5}
+.art-peek .pk-eye{fill:var(--ink)}.art-peek .pk-ln{stroke:var(--ink);opacity:.55}
+.edna-peek{filter:drop-shadow(0 1px 0 var(--rule-2))}
+/* the character's object to look out for: a ruled note, not a tilted sticky label */
+.prop{transform:none!important;background:none!important;border-left:2px solid var(--gilt);padding:2px 0 2px 12px!important;font-family:var(--f-body);font-size:1.02rem}
+.prop .lab{color:var(--red);margin-right:4px}
+/* a stave's moments, each a door into Read the novella */
+.mo-list{list-style:none;margin:0;padding:0;display:grid;gap:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:24px}
+.mo{display:grid;grid-template-columns:48px auto minmax(0,1fr);grid-template-rows:auto auto auto;gap:0 10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule-2);padding:10px 2px 12px;color:var(--ink);cursor:pointer}
+.mo:hover b{color:var(--red)}
+.mo-sym{grid-row:1/span 3;align-self:start;width:46px;height:46px}.mo-sym svg{width:100%;height:100%}
+.mo-n{font-family:var(--f-mono);font-variant-caps:normal;font-size:.8rem;color:var(--red)}
+.mo b{font-family:var(--f-poster);font-weight:500;font-size:1.08rem}
+.mo-s{grid-column:2/-1;font-size:.92rem;color:var(--muted);line-height:1.45;margin-top:2px}
+.mo-go{grid-column:2/-1;font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.05em;font-size:.84rem;color:var(--red);margin-top:4px}
+.quote .q-actions{gap:4px!important}
+.quotes>.quote .q-actions .btn,.view figure.quote .q-actions .btn{padding:3px 8px!important;letter-spacing:.02em}
+.quote .btn.copyq{border-style:solid;border-color:transparent;text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:3px}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -2850,15 +3002,15 @@ const ART={
   /* a holly wreath with a red bow */
   wreath:()=>Array.from({length:12},(_,i)=>{const a=i*30;const r=a*Math.PI/180;return leaf(f(32+18*Math.cos(r)),f(32+18*Math.sin(r)),14,a+100)}).join("")+[30,120,210,300].map(a=>{const r=a*Math.PI/180;return berries(f(30+20*Math.cos(r)),f(30+20*Math.sin(r)),.62)}).join("")+P("qr","M32 52L22 46L22 58ZM32 52L42 46L42 58Z")+C("qr",32,52,3)+P("qr","M30 54L26 64L30 62ZM34 54L38 64L34 62Z"),
   /* a sash window, lit, snow on the sill */
-  window:()=>R("qk",10,6,44,50)+R("qg",14,10,36,42)+L("qs","M32 10V52M14 24H50M14 38H50",3)+P("qp","M6 56C14 52 50 52 58 56V60H6Z")+P("qp","M14 10C20 14 24 12 28 10ZM50 10C46 16 40 14 36 10Z").replace('class="qp"','class="qp" opacity=".8"'),
+  window:()=>R("qk",8,4,48,54)+R("qh",50,4,6,54)+R("qg",13,9,38,42)+P("qgl","M13 9H51V51H13Z").replace('class="qgl"','class="qg" opacity=".0"')+L("qs","M32 9V51M13 23H51M13 37H51",2.4)+L("qs","M19.3 9V51M25.6 9V23M38.4 9V23M44.7 9V51",.0)+P("qr","M13 9H22C20 18 21 30 19 51H13Z")+P("qr","M51 9H42C44 18 43 30 45 51H51Z")+L("qs","M16 12C17 24 16 38 15.6 50M48 12C47 24 48 38 48.4 50",.6)+P("qk qplat","M4 52C14 48 50 48 60 52L60 58H4Z")+P("qk qplat","M10 9C16 12 22 11 28 9ZM54 9C48 12.6 40 12 36 9Z"),
   /* Bob's comforter */
-  scarf:()=>P("qk","M14 8C22 4 42 4 50 8C52 16 48 22 44 24L42 58H32L34 24C30 24 22 22 18 20C14 18 12 12 14 8Z")+R("qr",32,34,10.6,3)+R("qr",32.4,42,10,3)+[33,36,39,42].map(x=>L("qs",`M${x} 58L${x-1} 63`,1.4)).join("")+P("qh","M40 24L38 58H42L44 24Z"),
+  scarf:()=>G("translate(32 0) scale(1.4 1) translate(-32 0)",C("qk",32,6,3.4)+L("qs","M32 9.4V15",2.2)+P("qk","M21 15C26 12.6 38 12.6 43 15L47 57H37.6L32 20.6L26.4 57H17Z")+P("qh","M38.6 17L47 57H41Z")+L("qs","M25.6 20L21.6 55M38.4 20L42.4 55M30 17C31 19 33 19 34 17",.55)+P("qr","M18.4 46.5H28.2L27.8 50H18Z")+P("qr","M35.8 46.5H45.6L46 50H36.2Z")+L("qs","M18 57V62.4M20.6 57V62.6M23.2 57V62.4M25.8 57V62.6M38.4 57V62.4M41 57V62.6M43.6 57V62.4M46.2 57V62.6",.8)),
   /* a house, snow on its roof: Fan's "home" */
-  house:()=>P("qk","M8 30L32 10L56 30V58H8Z")+P("qp","M5 31L32 8L59 31L55 33L32 14L9 33Z")+R("qk",42,10,6,14)+P("qp","M41 10H49V13H41Z")+R("qg",14,36,9,9)+R("qg",41,36,9,9)+P("qr","M27 58V42A5 5 0 0 1 37 42V58Z")+P("qh","M42 26L56 30V58H42Z"),
+  house:()=>P("qk","M8 27L32 12L56 27V58H8Z")+P("qh","M44 19.5L56 27V58H44Z")+L("qsp","M8 33H56M8 39H26M38 39H56M8 45H26M38 45H56M8 51H26M38 51H56",.45)+P("qk qplat","M3 28L32 9L61 28L58 30.6L32 13.6L6 30.6Z")+R("qk",41,5,7,13)+P("qk qplat","M40 4.6H49V7.6H40Z")+L("qs","M44.5 3C43 1 46 -0.6 44.4 -2.6",.9)+R("qg",12,33,10,12)+L("qs","M17 33V45M12 39H22",.9)+R("qg",42,33,10,12)+L("qs","M47 33V45M42 39H52",.9)+R("qk qplat",11,45,12,1.8)+R("qk qplat",41,45,12,1.8)+P("qg","M27 41A5 5 0 0 1 37 41Z")+L("qs","M29.5 39.6L32 36M34.5 39.6L32 36M32 36V41",.6)+P("qr","M27 58V42H37V58Z")+L("qs","M32 42V58M28.6 47H31M33 47H35.4",.6)+C("qg",35.6,51,.9)+R("qk qplat",24,58,16,2)+R("qk qplat",22,60,20,2),
   /* a gas lamp */
-  lamp:()=>C("qgl an-gl",32,16,16)+R("qk",30,26,4,32)+P("qk","M22 58H42L40 54H24Z")+L("qs","M24 28H40",2)+P("qk","M22 12H42L38 6H26Z")+P("qg","M24 12H40L38 26H26Z")+L("qs","M32 12V26",1.4)+R("qk",22,26,20,3),
+  lamp:()=>C("qgl an-gl",32,15,17)+R("qk",30.4,27,3.2,28)+L("qs","M29 34H35M29 44H35",.8)+P("qk","M24 60H40L38 55H26Z")+R("qk",27,53,10,3)+L("qs","M20 27C22 29 42 29 44 27",1.6)+L("qs","M23 28.4L20 31M41 28.4L44 31",1.4)+P("qk","M21 11H43L38 4H26Z")+C("qk",32,2.6,1.6)+P("qg","M23 11H41L37.5 25H26.5Z")+L("qs","M32 11V25M27.6 11L29 25M36.4 11L35 25",.9)+P("qg","M32 15.4C33.4 17.4 34 18.6 34 19.6A2 2 0 0 1 30 19.6C30 18.6 30.6 17.4 32 15.4Z")+R("qk",22,24.6,20,2.6),
   /* a Christmas tree with candles */
-  tree:()=>P("qk","M32 6L44 22H38L50 36H42L56 52H8L22 36H14L26 22H20Z")+P("qh","M32 6L44 22H38L50 36H42L56 52H32Z")+R("qr",24,52,16,10,1)+P("qg","M32 0L33.8 4.6L38.6 4.8L34.8 7.8L36.2 12.4L32 9.8L27.8 12.4L29.2 7.8L25.4 4.8L30.2 4.6Z")+[[24,24],[40,30],[20,42],[44,46],[32,38]].map(([x,y])=>R("qp",x-1,y-5,2,5)+C("qg",x,y-6.6,1.6)).join(""),
+  tree:()=>P("qk","M32 5C30 11 26 15 20 19C23 19.5 25.5 19 28 17.5C26 23.5 20 28.5 13 32C17.5 32.5 22 31.5 25.5 29.5C22.5 36 15.5 41.5 8 45.5C16 46.5 24 44.5 28.5 42H35.5C40 44.5 48 46.5 56 45.5C48.5 41.5 41.5 36 38.5 29.5C42 31.5 46.5 32.5 51 32C44 28.5 38 23.5 36 17.5C38.5 19 41 19.5 44 19C38 15 34 11 32 5Z")+P("qh","M32 5C34 11 38 15 44 19C41 19.5 38.5 19 36 17.5C38 23.5 44 28.5 51 32C46.5 32.5 42 31.5 38.5 29.5C41.5 36 48.5 41.5 56 45.5C48 46.5 40 44.5 35.5 42H32Z")+L("qs","M20 19.5C24 21 28 20.5 30 19M13 32C19 34 25 33 28 31M8 45.5C16 48 24 47 29 44",.5)+R("qk",29,42,6,6)+P("qr","M21 48H43L40 60H24Z")+L("qs","M22.4 52H41.6M23.4 56H40.6",.6)+P("qg","M32 -1L33.6 3.2L38 3.4L34.6 6L35.8 10.2L32 7.8L28.2 10.2L29.4 6L26 3.4L30.4 3.2Z")+[[25,24],[39,26],[19,37],[45,39],[32,34]].map(([x,y])=>R("qk qplat",x-.9,y-4.5,1.8,4.5)+P("qg",`M${x} ${y-8.4}C${x+1} ${y-7} ${x+1.2} ${y-6.2} ${x+1.2} ${y-5.6}A1.2 1.2 0 0 1 ${x-1.2} ${y-5.6}C${x-1.2} ${y-6.2} ${x-1} ${y-7} ${x} ${y-8.4}Z`)).join("")+[[28,27],[40,33],[22,41],[36,40]].map(([x,y])=>C("qr",x,y,1.6)).join(""),
   /* a bowl of gruel and its spoon */
   bowl:()=>L("qs","M24 18C22 14 26 12 24 8M32 18C30 14 34 12 32 8M40 18C38 14 42 12 40 8",1.4)+E("qp",32,30,22,5)+P("qk","M10 30H54C54 44 44 52 32 52S10 44 10 30Z")+P("qh","M40 31H54C53 42 47 49 40 51Z")+E("qk",32,54,10,2.4)+L("qs","M46 24L58 14",2.6),
   /* a grate with one coal */
@@ -2870,7 +3022,7 @@ const ART={
   /* a ghost: an outline that will not hold still, and a length of chain */
   ghost:()=>P("qk qghost","M32 6C25 6 21 11 21 18C21 24 24 28 26 30C20 33 16 40 16 50L14 62H50L48 50C48 40 44 33 38 30C40 28 43 24 43 18C43 11 39 6 32 6Z")+L("qs","M22 40L24 62M42 40L40 62M32 34V62",.5)+P("qk qband","M20 16C20 23 24 29 32 30C40 29 44 23 44 16L40 17C40 23 37 26 32 26C27 26 24 23 24 17Z")+P("qk qband","M29 6L32 1L35 6L32 8Z")+C("qk",28,19,1.4)+C("qk",36,19,1.4)+L("qs","M30 23Q32 24 34 23",.8)+links(8,44,56,49,9)+R("qk",4,46,11,8,1)+R("qg",4,49,11,1.6)+P("qk","M52 48H60V56H52Z")+`<path class="qs" d="M54 48V45A2 2 0 0 1 58 45V48" style="stroke-width:1.4"/>`,
   /* the ten-pound note, as a coin */
-  coin:()=>E("qk",32,46,18,6)+R("qk",14,36,36,10)+E("qg",32,36,18,6)+E("qk",32,36,12,3.6).replace('class="qk"','class="qk" opacity=".35"')+E("qk",40,26,14,5)+R("qk",26,18,28,8)+E("qg",40,18,14,5),
+  coin:()=>E("qk",30,54,20,5)+R("qk",10,48,40,6)+E("qk",30,48,20,5)+R("qk",12,40,40,6)+E("qk",32,40,20,5)+R("qk",14,32,40,6)+E("qk",34,32,20,5)+E("qs",34,32,14,3).replace('class="qs"','class="qs" style="stroke-width:.6"')+L("qs","M28 31Q34 28 40 31M30 33.4Q34 35 38 33.4",.7)+L("qs","M10 50.6V52.6M14 51V53.6M18 51.4V54M22 51.6V54.4M12 42.6V44.6M16 43V45.6M20 43.4V46M24 43.6V46.4M14 34.6V36.6M18 35V37.6M22 35.4V38M26 35.6V38.4",.5)+E("qk",50,22,9,3)+R("qk",41,16,18,6)+E("qk",50,16,9,3),
   /* an open book with a ribbon */
   book:()=>P("qk","M5 17Q19 11 31 17V55Q19 49 5 55Z")+P("qk","M59 17Q45 11 33 17V55Q45 49 59 55Z")+L("qsp","M10 25Q18 21 26 24M10 32Q18 28 26 31M10 39Q18 35 26 38M38 24Q46 21 54 25M38 31Q46 28 54 32M38 38Q46 35 54 39",1.4)+P("qr","M43 13H48V33L45.5 30.5L43 33Z"),
   /* a stack of books */
@@ -2896,7 +3048,7 @@ const ART={
   /* a reading glass */
   lens:()=>`<circle class="qs" cx="26" cy="26" r="15" style="stroke-width:6"/>`+P("qk","M36.5 40.5L40.5 36.5L56 52Q57 56 52 56Z")+L("qs","M17 22A10 10 0 0 1 24 15",2.4),
   /* a character: a Victorian head in profile, in a top hat */
-  bust:()=>P("qk","M24 4H40L39 18H25Z")+P("qk","M18 19C22 17 42 17 46 19L46 21H18Z")+P("qk","M26 21H39C40 25 41 28 43 30L40 31L41 34L39 35C39 38 37 40 34 40V43C40 44 46 48 48 56V60H16V56C18 48 24 44 28 43V39C26 37 25 33 25 29C25 26 25 23 26 21Z")+P("qp","M32 44L36 52L32 58L28 52Z")+P("qr","M30 45H34L32 49Z")
+  bust:()=>E("qk qplat",32,56,22,10)+P("qk qplat","M22 44C22 38 26 35 32 35C38 35 42 38 42 44V50H22Z")+P("qk","M25 20H39C40.4 24 40.8 27.6 40 31C39 34 36 36.4 32 36.4C28 36.4 25 34 24 31C23.2 27.6 23.6 24 25 20Z").replace('class="qk"','class="qk qplat"')+P("qh","M35 21H39C40.4 24 40.8 27.6 40 31C39 34 37 35.6 35 36Z")+L("qs","M28.4 27.6H30.6M33.4 27.6H35.6M32 28.4L31 31.6H33M29.6 33.4Q32 34.6 34.4 33.4",.8)+P("qk","M24 4H40L39 18H25Z")+P("qk","M19 19C23 17 41 17 45 19V21.4H19Z")+R("qr",25,15,14,2.4)+P("qk qplat","M28 36.4L32 42L36 36.4L36 44L32 48L28 44Z")+P("qr","M30 37.6H34L32 41Z")+L("qs","M23 50L20 58M41 50L44 58",.6)
  };
 
  /* every symbol is wrapped in its own group, so the stylesheet can hand-colour it (the --wash of each, src/styles/67-stamps.css) */
@@ -3070,7 +3222,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
  /* a secret's card: a Christmas card */
  ART.calling=emb(S.card(),"ec-card");
  /* Topper, looking in from the corner: the brim of a hat, an eye and a sprig of mistletoe held up */
- ART.peek=`<svg ${NS} viewBox="0 0 64 64" class="art-peek" aria-hidden="true" focusable="false"><rect class="pk-jamb" x="44" y="0" width="20" height="64"/><g class="pk-head"><path class="pk-cut" d="M44 64V30C40 28 36 29 33 31C30 33 27 36 27 41L23 45L26.6 46.4C26 48 26.6 50 28 50.6C27.6 52 28.4 53.4 30 53.6C31.4 54 33 54 34 55C34.6 58 34.6 61 34.6 64Z"/><path class="pk-cut" d="M29 30H44V12H31Z"/><path class="pk-cut" d="M24 30.6C30 28.6 40 28.4 46 30V33C40 31.4 30 31.6 24 33.6Z"/><circle class="pk-eye" cx="30" cy="39.6" r="1.3"/><g class="pk-sprig"><path class="pk-stem" d="M44 22C36 18 30 14 26 8" fill="none" stroke-width="1.4"/><ellipse class="pk-leaf" cx="30" cy="12" rx="4.6" ry="1.8" transform="rotate(-50 30 12)"/><ellipse class="pk-leaf" cx="34" cy="16" rx="4.6" ry="1.8" transform="rotate(20 34 16)"/><circle class="pk-berry" cx="27" cy="9" r="1.8"/><circle class="pk-berry" cx="30.4" cy="8" r="1.6"/></g></g></svg>`;
+ ART.peek=`<svg ${NS} viewBox="0 0 64 64" class="art-peek" aria-hidden="true" focusable="false"><rect class="pk-jamb" x="44" y="0" width="20" height="64"/><g class="pk-head"><path class="pk-cut" d="M44 64V30C40 28 36 29 33 31C30 33 27 36 27 41L23 45L26.6 46.4C26 48 26.6 50 28 50.6C27.6 52 28.4 53.4 30 53.6C31.4 54 33 54 34 55C34.6 58 34.6 61 34.6 64Z"/><path class="pk-hat" d="M29 30H44V12H31Z"/><path class="pk-hl" d="M33 13.6V29M37 13.4V29M41 13.2V29" fill="none" stroke-width=".5"/><path class="pk-hat" d="M24 30.6C30 28.6 40 28.4 46 30V33C40 31.4 30 31.6 24 33.6Z"/><circle class="pk-eye" cx="30" cy="39.6" r="1.1"/><path class="pk-ln" d="M31 37.6Q33 36.8 34.6 37.8M27.4 47.6Q29.6 48.2 30.6 47.2M36 44Q38 48 37 52M40 34V60M42 34V60" fill="none" stroke-width=".6"/><g class="pk-sprig"><path class="pk-stem" d="M44 22C36 18 30 14 26 8" fill="none" stroke-width="1.4"/><ellipse class="pk-leaf" cx="30" cy="12" rx="4.6" ry="1.8" transform="rotate(-50 30 12)"/><ellipse class="pk-leaf" cx="34" cy="16" rx="4.6" ry="1.8" transform="rotate(20 34 16)"/><circle class="pk-berry" cx="27" cy="9" r="1.8"/><circle class="pk-berry" cx="30.4" cy="8" r="1.6"/></g></g></svg>`;
 
  /* ================= THE CHARACTERS: an engraved emblem in a gilt oval, 120 by 150 ================= */
  const PSYM={scrooge:["ledger","a ledger, ruled in columns"],marley:["chain","a chain of cash-boxes and padlocks"],fred:["holly","a sprig of holly"],bob:["scarf","a long white comforter"],
@@ -3713,7 +3865,7 @@ const HELP=[
 "If you clear your browser data, your work goes too, so save a copy now and then."]},
 {id:"closer",g:"Quotations",title:"Look closer",body:[
 "Tap Look closer beside a quotation to explode it with five lenses: Meaning, Imagery, Feeling, Writer’s aims and Link. Each lens has a question, a box for your note and a model note to compare with.",
-"Choose how much help you want: Guided, Icons and labels, Icons only, or On your own. Below the five you will find the method, what the line helps prove and, at Stretch, a word to zoom in on and a question to argue."]},
+"Choose how much help you want: Guided, Prompted, Icons or Alone. Help me read it gives the line in plain English, its key word and its method. Below the five: Into writing, what the line helps prove, the lines before and after it, the context that sharpens it and, at Stretch, two readings and a question to argue. Earlier and Later step through every line in the order of the novella."]},
 {id:"quotes",g:"Quotations",title:"About the quotations",body:[
 "Every quotation in this guide is checked word for word against the text of the novella, so you can trust the wording. Editions vary a little in punctuation, so if your copy differs, use your copy’s wording in class.",
 "If you cannot remember a line exactly in the exam, describe the moment accurately and explain it. Never invent a quotation."]},
@@ -4351,6 +4503,131 @@ const QUOTES=[
 {"id": "q79", "text": "he knew how to keep Christmas well", "who": "narrator", "act": 5, "moment": "The closing verdict", "src": "text", "themes": ["C", "T"], "ex": {"says": "People remember Scrooge for practising Christmas values.", "method": ["narrative-voice"], "how": "The narrator sums up: Scrooge knew how to keep Christmas. The phrase links to his vow.", "context": "Dickens helped shape the Victorian Christmas of family, generosity and goodwill.", "arg": "Dickens shifts the measure of Scrooge’s knowledge from what earns money to how one lives with others.", "earlier": ["q68"], "later": ["q80"], "into": "The narrator says Scrooge “knew how to keep Christmas well”, so the vow of Stave 4 has been kept.", "rv": [{"label": "One reading", "text": "The ending is joyful and complete."}, {"label": "Another reading", "text": "The ending is a challenge to readers: can they keep Christmas too?"}], "w": {"word": "keep", "note": "To keep Christmas is to live by it."}, "st": "What is Dickens asking his readers to do?"}, "lens": {"m": "People remember Scrooge for practising Christmas values.", "i": "“Keep” carries the idea of holding something over time as well as observing a festival.", "f": "The assurance offers closure and leaves an open question for readers about their own conduct.", "a": "Dickens shifts the measure of Scrooge’s knowledge from what earns money to how one lives with others.", "l": "Fred’s defence of Christmas in Stave 1 now has a living example."}},
 {"id": "q80", "text": "God bless Us, Every One!", "who": "narrator", "act": 5, "moment": "The closing blessing", "whoLabel": "Narrator echoing Tiny Tim", "src": "text", "themes": ["C", "R"], "ex": {"says": "The story ends with Tiny Tim’s blessing extended to the narrator and readers.", "method": ["repetition", "cyclical-structure"], "how": "Repetition of Tim’s blessing ends the novella. The cyclical structure leaves us with Tim’s voice.", "context": "Dickens wanted his readers to take the lesson home; the final blessing includes them.", "arg": "Dickens gives the last words to a phrase associated with the child once treated as dispensable.", "earlier": ["q42"], "later": [], "into": "The novella ends with “God bless Us, Every One!”, so Tim’s inclusive blessing becomes the last word for everyone.", "rv": [{"label": "One reading", "text": "The ending is a blessing for all readers."}, {"label": "Another reading", "text": "The capitals make it a public declaration: Dickens addresses society."}], "w": {"word": "Every", "note": "Capitalised. Everyone is included, unlike the “surplus population”."}, "st": "Why does Dickens end with Tim’s words?"}, "lens": {"m": "The story ends with Tiny Tim’s blessing extended to the narrator and readers.", "i": "The wording carries the earlier hearth gathering into a much larger imagined company.", "f": "The direct inclusiveness makes the ending feel like a shared festive address.", "a": "Dickens gives the last words to a phrase associated with the child once treated as dispensable.", "l": "Scrooge’s “surplus population” excluded people. “Every One” explicitly includes them."}}];
 
+/* Read the novella, part by part (the parts are in parts.js). For each moment: sym, the engraved symbol (ART.symbol) at its head; sum, what happens, in a sentence;
+   look, one thing to notice about how Dickens writes it (a question, not an answer). Keyed "stave.part".
+   GLOSS: words a reader in 1843 knew and a pupil now may not. The reader underlines each where it appears in TEXT
+   and shows the meaning on a tap or in the margin. Keep meanings short and plain; no quotation marks inside them. */
+const READING={
+"1.1":{sym:"ledger",sum:"The narrator insists that Marley is dead, then paints Scrooge: cold, mean and alone, in a counting-house as chilly as he is.",look:"The narrator chats to us like someone telling a story by the fire. Where does he joke, and where does the joke turn sharp?"},
+"1.2":{sym:"holly",sum:"Fred calls to wish his uncle a merry Christmas and invite him to dinner. Scrooge answers with ‘Humbug’ and sends him away.",look:"Fred and Scrooge argue about what Christmas is for. Whose speech is longer and warmer, and why might Dickens let him win?"},
+"1.3":{sym:"workhouse",sum:"Two gentlemen collect for the poor. Scrooge points them to the prisons and workhouses, and Bob is let go home for one day.",look:"Scrooge talks like a government report. Which of his words sound like the language of the Poor Law?"},
+"1.4":{sym:"knocker",sum:"Scrooge goes home to his gloomy rooms. The knocker on his door becomes Marley’s face, and he checks every room before bed.",look:"Dickens takes his time before the ghost arrives. How does the slow, ordinary detail make the strange moments stronger?"},
+"1.5":{sym:"chain",sum:"Marley’s Ghost appears in the chain he forged in life, warns Scrooge he can still escape the same fate, and promises three Spirits.",look:"Marley regrets that he ignored ‘mankind’. What does his chain make visible that Scrooge cannot yet see?"},
+"1.6":{sym:"ghost",sum:"Through the window Scrooge sees the air filled with phantoms in chains, wailing because they can no longer help the living.",look:"The phantoms want to help a poor woman and a child and cannot. Why end the stave on that picture?"},
+"2.1":{sym:"cap",sum:"The clock strikes one, and the first Spirit draws back the bed-curtains: a strange figure, both old and child-like, with light streaming from its head.",look:"The Spirit is hard to describe, and the narrator keeps changing his mind. What does that do to us as readers?"},
+"2.2":{sym:"book",sum:"The Spirit takes Scrooge to the country town of his boyhood and to a school where a lonely boy sits reading, left behind for Christmas.",look:"Scrooge weeps for the boy he was. Which details make the boy’s loneliness felt rather than just told?"},
+"2.3":{sym:"house",sum:"His little sister Fan arrives to take him home, because their father is kinder now. The Spirit reminds Scrooge that Fan’s son is Fred.",look:"Fan is full of light and movement. How does Dickens use her to remind Scrooge of what he has lost and what he still has?"},
+"2.4":{sym:"fiddle",sum:"Scrooge sees his old master Fezziwig give a Christmas ball for his workers, and admits that an employer’s kindness costs little and means a great deal.",look:"The ball is full of lists, noise and dancing. How does the writing itself feel generous?"},
+"2.5":{sym:"scales",sum:"An older Scrooge sits with Belle, who releases him from their engagement because a golden idol, money, has taken her place.",look:"Belle speaks gently but plainly. What does she see in Scrooge that he will not admit?"},
+"2.6":{sym:"locket",sum:"Scrooge sees Belle years later, a happy wife and mother in a noisy family home, and hears how he now sits alone. He cannot bear any more.",look:"The children are chaotic and joyful. Why does this scene hurt Scrooge more than any ghost has?"},
+"3.1":{sym:"torch",sum:"Scrooge wakes to find his room hung with holly and heaped with food, and meets the giant Ghost of Christmas Present on a throne of plenty.",look:"Dickens piles food upon food in long lists. What is the effect of so much plenty after so much cold?"},
+"3.2":{sym:"lamp",sum:"The Spirit leads Scrooge through the streets on Christmas morning, among cheerful shoppers and the poor carrying their dinners to the bakers.",look:"The streets are dirty and cold, yet the people are glad. How does Dickens make poverty and joy sit side by side?"},
+"3.3":{sym:"pudding",sum:"At Bob Cratchit’s small home the family share a tiny goose and pudding with delight. Scrooge asks if Tiny Tim will live and hears his own words thrown back.",look:"The Cratchits make a great deal of very little. Where does Dickens make us laugh, and where does he make us look at Tim?"},
+"3.4":{sym:"tower",sum:"The Spirit shows Christmas kept in hard places: by miners on a moor, lighthouse keepers at sea and sailors on a ship.",look:"These people are far from comfort and still sing. What is Dickens saying about Christmas by going this far from London?"},
+"3.5":{sym:"bowl",sum:"At Fred’s party the guests laugh at Scrooge, Fred pities him, and Scrooge joins in the games unseen, guessing as eagerly as anyone.",look:"Fred refuses to give up on his uncle. How does Dickens use laughter at this party to change how we see Scrooge?"},
+"3.6":{sym:"children",sum:"The Spirit ages, and from his robe come two wretched children, Ignorance and Want. When Scrooge asks for help, he hears his own words again.",look:"The children are a warning to society as well as to Scrooge. Why are they described as monsters rather than as pitiable?"},
+"4.1":{sym:"phantom",sum:"A silent, hooded Phantom approaches, pointing. Scrooge is more afraid of it than of anything yet, but says he will follow.",look:"The last Spirit never speaks. What does its silence force Scrooge, and us, to do?"},
+"4.2":{sym:"watch",sum:"In the City, businessmen talk lightly about a man who has died: they will go to the funeral only if lunch is provided.",look:"Nobody here is cruel, only careless. Why might careless talk be more frightening than hatred?"},
+"4.3":{sym:"coin",sum:"In a filthy shop, a laundress, a charwoman and an undertaker’s man sell what they stripped from the dead man, even his bed-curtains and shirt, to Old Joe.",look:"The thieves joke and haggle. How does Dickens make the scene grotesque and darkly funny at the same time?"},
+"4.4":{sym:"candle",sum:"Scrooge stands by the bed where the dead man lies alone, covered by a sheet. He cannot bring himself to lift it.",look:"The narrator speaks directly to Death here. Whose voice is this, and what is it asking us to believe?"},
+"4.5":{sym:"key",sum:"Scrooge asks to see someone moved by the death and is shown a young couple who are relieved: the man who held their debt has died.",look:"The only feeling the death causes is relief. What does that tell Scrooge about the life the dead man lived?"},
+"4.6":{sym:"crutch",sum:"At the Cratchits’ the house is quiet. Tiny Tim has died, and the family comfort each other and promise never to forget him.",look:"After so much noise in Stave III, the Cratchits are hushed. How does Dickens use silence and small actions to show grief?"},
+"4.7":{sym:"grave",sum:"In a neglected churchyard the Phantom points to a grave. Scrooge reads his own name and begs to be allowed to change.",look:"Scrooge asks whether these are things that will be or may be. Why is that question the turning point of the novella?"},
+"5.1":{sym:"window",sum:"Scrooge wakes in his own bed on Christmas morning, laughing and crying, and promises to live in the Past, the Present and the Future.",look:"Scrooge cannot stop talking, laughing and moving. How does the writing show that he has been reborn?"},
+"5.2":{sym:"turkey",sum:"Scrooge sends a boy to buy the prize turkey and has it sent anonymously to the Cratchits, laughing at his own generosity.",look:"Scrooge pays the boy far more than he needs to. How does Dickens turn money into a source of joy?"},
+"5.3":{sym:"purse",sum:"Scrooge walks out among the people and meets one of the charity collectors, whispering a donation that leaves the gentleman astonished.",look:"We are not told the amount. Why might Dickens keep it a secret?"},
+"5.4":{sym:"wreath",sum:"Scrooge gathers his courage, knocks at Fred’s door and is welcomed into the party at once.",look:"Fred’s welcome is instant and complete. What does that say about forgiveness in the novella?"},
+"5.5":{sym:"quill",sum:"Next morning Bob arrives late, and Scrooge pretends to be his old self before raising his salary and promising to help his family.",look:"Scrooge plays a joke on Bob. How does the joke show us both the old Scrooge and the new one?"},
+"5.6":{sym:"bells",sum:"Scrooge becomes a second father to Tiny Tim, who does not die, and a good friend and man. He keeps Christmas well, and so may all of us.",look:"The ending turns from Scrooge to everyone. How does the last line include the reader?"}
+};
+const GLOSS=[
+["’Change","the Royal Exchange in the City of London, where merchants met to trade"],
+["executor","the person who carries out a dead person’s will"],
+["administrator","the person who settles a dead person’s money and debts"],
+["assign","a person to whom property is handed over"],
+["residuary legatee","the person who inherits whatever is left once the will is paid out"],
+["legatee","a person left money or goods in a will"],
+["mourner","a person grieving at a funeral"],
+["door-nail","a large nail studding a door; dead as a door-nail means certainly dead"],
+["ironmongery","metal goods: nails, locks, tools"],
+["covetous","greedy for what others have"],
+["rime","frost"],
+["counting-house","the office where a merchant kept his accounts"],
+["comforter","a long woollen scarf"],
+["humbug","nonsense; a fraud or a trick"],
+["Bedlam","the Bethlem Hospital for the insane in London; a madhouse"],
+["Union workhouses","workhouses run by groups of parishes under the 1834 Poor Law, deliberately harsh"],
+["workhouses","places where the very poor lived and worked in return for food and shelter, on purpose made hard"],
+["Treadmill","a wheel turned by prisoners walking on its steps, as punishment"],
+["Poor Law","the law of 1834 that ended most help for the poor outside the workhouse"],
+["destitute","with nothing at all, not even a home"],
+["surplus population","the people, it was argued, the country had too many of; a phrase from the economist Malthus"],
+["gruel","thin porridge of oats boiled in water"],
+["Mansion House","the home of the Lord Mayor of London"],
+["Lord Mayor","the head of the City of London"],
+["farthing","a quarter of a penny, the smallest coin"],
+["clerk","a worker who copies letters and keeps accounts"],
+["half-a-crown","two shillings and sixpence, a day’s wage or more for a clerk"],
+["shilling","twelve pence; twenty shillings made a pound"],
+["melancholy","deep sadness"],
+["chambers","a set of rooms to live in"],
+["apparition","a ghost, or a strange figure that appears suddenly"],
+["spectre","a ghost"],
+["phantom","a ghost, or something seen that is not really there"],
+["cravat","a scarf worn tied at the neck"],
+["pigtail","a plait of hair at the back of the head, old-fashioned by 1843"],
+["incredulity","refusal to believe"],
+["fettered","chained"],
+["penance","suffering taken on to make up for wrongdoing"],
+["benevolence","goodwill, kindness to others"],
+["forbearance","patience and self-control"],
+["apprentice","a young person learning a trade by working for a master"],
+["warehouse","a building for storing goods"],
+["Sir Roger de Coverley","a lively country dance for many couples"],
+["idol","a false god; something worshipped that does not deserve it"],
+["dowerless","without a dowry, the money a bride brought to a marriage"],
+["prodigiously","enormously"],
+["brawn","pickled meat from a pig’s head"],
+["twelfth-cakes","rich iced cakes eaten on Twelfth Night"],
+["seething bowls of punch","steaming bowls of a hot alcoholic drink"],
+["scabbard","the sheath for a sword"],
+["copper","a large metal pot for boiling washing, also used for the pudding"],
+["blasphemous","disrespectful to God"],
+["Founder of the Feast","the person who pays for and gives the meal"],
+["ogre","a cruel giant in fairy tales"],
+["moor","wild, open high land"],
+["lighthouse","a tower with a light to warn ships of rocks"],
+["Yes and No","a guessing game played with only yes or no answers"],
+["wretched","miserable and in a very poor state"],
+["abject","utterly hopeless and humiliated"],
+["Ignorance","lack of education and knowledge"],
+["Want","poverty and hunger"],
+["shrouded","wrapped, as a body is wrapped for burial"],
+["snuff","powdered tobacco, sniffed up the nose"],
+["obscure","dark, hidden or hard to find"],
+["slipshod","shabby, with shoes worn down at the heels"],
+["offal","the waste parts of an animal"],
+["charwoman","a woman paid by the day to clean"],
+["laundress","a woman who washes clothes for a living"],
+["undertaker","the person who arranges funerals"],
+["calico","cheap cotton cloth"],
+["shroud","the cloth a dead body is wrapped in"],
+["plundered","stolen from, by force"],
+["creditor","a person who is owed money"],
+["churchyard","a graveyard beside a church"],
+["poulterer’s","a shop selling poultry"],
+["prize Turkey","the best turkey in the shop, kept for display"],
+["Camden Town","a district of north London where many clerks lived; Dickens lived there as a boy"],
+["cab","a carriage for hire"],
+["negus","hot wine mixed with water, sugar and spice"],
+["blind-man’s buff","a game in which a blindfolded player tries to catch the others"],
+["poulterers","shops selling chickens, geese, turkeys and game"],
+["grocers","shops selling tea, sugar, spices and dried fruit"],
+["fifteen “Bob”","fifteen shillings: Bob is slang for a shilling, so Dickens makes a pun on Bob Cratchit’s name"],
+["Christmas bowl of smoking bishop","a hot spiced drink of port, oranges and sugar"],
+["Total Abstinence Principle","the pledge never to drink alcohol; here, Scrooge never sees a ghost again"]
+];
+
 /* ================= STEP BY STEP (content) =================
    The calmer, chunked route: short sentences, plain words, one thing at a time. Read by src/views/09-steps.js.
    Every quotation in “ ” must be in the novella; a `quote` field is a short exact phrase of the bank entry named by `qid`.
@@ -4700,7 +4977,11 @@ reveal:"Glad tidings: news of joy, as in the carol. The last stave is Scrooge’
 {id:"s19",riddle:"Tap the school crest at the foot of the page.",how:"tap",arg:"footer",hint:"Scroll right down.",
 reveal:"Scrooge asks a boy in the street what day it is. “To-day!” replied the boy. “Why, Christmas Day.” He has not missed it."},
 {id:"s20",riddle:"Up, up, down, down, left, right, left, right, B, A.",how:"konami",hint:"An old game code, on a keyboard.",
-reveal:"Scrooge, waking: “I don’t know what to do!” … “I am as light as a feather, I am as happy as an angel, I am as merry as a schoolboy.”"}];
+reveal:"Scrooge, waking: “I don’t know what to do!” … “I am as light as a feather, I am as happy as an angel, I am as merry as a schoolboy.”"},
+{id:"s21",riddle:"Find the initials at the end of the preface, and tap them.",how:"tap",arg:"sig",hint:"Read the novella, Stave I, the first moment.",
+reveal:"Dickens signed the preface with his initials and the month, December 1843. The book was in the shops on 19 December and had sold out by Christmas Eve."},
+{id:"s22",riddle:"Ask this guide to read a moment aloud.",how:"tap",arg:"aloud",hint:"Read the novella has a button for it.",
+reveal:"Dickens read A Christmas Carol aloud to an audience for the first time in Birmingham in December 1853, to raise money for an institute for working people. He went on giving the reading until 1870."}];
 
 /* The book this guide is about: names the engine reads instead of writing them in (src/core/02-data.js and the views).
    who: display names for speakers who are not in PEOPLE (minor voices in the bank). */
@@ -6055,10 +6336,12 @@ const lensBtn=id=>{const q=QUOTE(id);return q&&q.ex?`<button type="button" class
 function qtext(q){return q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}
 function qcard(id,o){o=o||{};const q=QUOTE(id);if(!q)return "";
   if(!frAllowed(q.act))return `<figure class="quote locked-q" data-act-n="${esc(q.act)}"><p class="note">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p></figure>`;
-  return `<figure class="quote${q.sd?" sd":""}${isKept(id)?" kept":""}${o.cls?" "+o.cls:""}" data-q="${id}" data-who="${esc(q.who)}" data-act-n="${esc(q.act)}">
+  return `<figure class="quote${q.sd?" sd":""}${q.core?" core":""}${isKept(id)?" kept":""}${o.cls?" "+o.cls:""}" data-q="${id}" data-who="${esc(q.who)}" data-act-n="${esc(q.act)}">
    <blockquote class="q-text" data-egg="q.${id}"><p>${qtext(q)}</p></blockquote>
-   <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span>${o.themes===false?"":themeChips(q.themes)}</figcaption>
-   <div class="q-actions">${lensBtn(id)}${keepBtn(id)}${copyBtn(id)}${o.extra||""}</div></figure>`}
+   <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(typeof partRef==="function"&&partRef(id)?partRef(id)+" · ":actLabel(q.act)+" · ")}${esc(q.moment||"")}</span>${o.themes===false?"":themeChips(q.themes)}</figcaption>
+   <div class="q-actions">${lensBtn(id)}${readBtn(id)}${keepBtn(id)}${copyBtn(id)}${o.extra||""}</div></figure>`}
+/* Read it: the line in its paragraph in Read the novella, as Hereafter's Read it in the play */
+const readBtn=id=>{const p=typeof partOf==="function"&&partOf(id),q=QUOTE(id);const to=p?`read.${p.n}.${p.pi+1}`:q&&q.act==="p"?"read.1":"";return to?`<button type="button" class="btn rdq" data-go="${to}" title="Read it in the novella">Read it</button>`:""};
 const qchip=id=>{const q=QUOTE(id);if(!q)return "";if(!frAllowed(q.act))return `<span class="qchip locked-chip">A line from ${esc(actLabel(q.act))}</span>`;const t=q.text.length>70?q.text.slice(0,68)+"…":q.text;return `<button type="button" class="qchip" data-act="explode" data-q="${id}" title="Look closer">${q.sd?`<i>${esc(t)}</i>`:`“${esc(t)}”`}</button>`};
 /* a list of quotation cards, in a grid; a long list shows its first few, then the rest on request (Hereafter's way).
    o.limit: how many to show first (default 8, two rows of four; 0 shows them all). Lists only two or three longer than the limit show whole. */
@@ -6129,7 +6412,7 @@ const LENSES=[
  ["f","Feeling","♥","What feelings are created?","How does the character feel? What is the tone and the mood? How does the narrator position the reader?"],
  ["a","Writer’s aims","🎯","Why present it like this?","What is Dickens doing here? What is he criticising, exposing or asking his readers to notice?"],
  ["l","Link","🔗","How does it connect beyond this line?","Where does this idea appear again? Does it link to a theme, to the structure, or to context that changes how we read it?"]];
-const EX_LVLS=[[1,"Guided"],[2,"Icons and labels"],[3,"Icons only"],[4,"On your own"]];
+const EX_LVLS=[[1,"Guided"],[2,"Prompted"],[3,"Icons"],[4,"Alone"]];
 const exLvl=()=>{const n=+S.exl;return n>=1&&n<=4?n:1};
 const exZoom=()=>V.exZoom||"passage";
 /* an icon from the look (ART.lens5, or ART.lens used as an object), else a plain character */
@@ -6150,46 +6433,46 @@ function exChainHTML(q,e){
   const link=ids=>arr(ids).filter(x=>QUOTE(x)).map(x=>`<button type="button" class="xb-lk" data-act="exGo" data-q="${x}">${QUOTE(x).sd?"<i>":"“"}${esc(exShort(QUOTE(x)))}${QUOTE(x).sd?"</i>":"”"}<small>${esc(actLabel(QUOTE(x).act))}</small></button>`).join("");
   const earlier=link(e.earlier),later=link(e.later);
   return earlier||later?`<div class="xb-chain">${earlier?`<div><p class="mono">Earlier: what sets it up</p>${earlier}</div>`:""}<div class="xb-here"><p class="mono">Here · ${esc(actLabel(q.act))}</p><p>${q.sd?"<i>":"“"}${esc(exShort(q))}${q.sd?"</i>":"”"}</p></div>${later?`<div><p class="mono">Later: where it pays off</p>${later}</div>`:""}</div>`:""}
+const LENS_AO={m:["AO1","AO2"],i:["AO2"],f:["AO1","AO2"],a:["AO2","AO1"],l:["AO1","AO3"]};
+/* one lens, after Hereafter's: the icon in a ring, the name, its AOs, one question; then the note and a model behind a link.
+   Guided adds the longer prompt; Icons keeps only the ring and the name; On your own hides the five for one box. */
 function lensBox(q,k){
-  const L=LENSES.find(x=>x[0]===k),model=lensModel(q,k),id=q.id;
-  return `<section class="xp-l" data-lens="${k}" aria-label="${esc(L[1])}"><span class="xp-ic" title="${esc(L[1])}">${lensIcon(k)}</span><h4 class="xp-h">${esc(L[1])}</h4>
-   <p class="xp-p">${esc(lensAsk(q,k))}</p><p class="xp-core">${esc(L[3])}</p>
-   <div class="xp-note">${ta("notes.lens."+id+"."+k,"Your note",3,L[1]+": your note")}
+  const L=LENSES.find(x=>x[0]===k),model=lensModel(q,k),id=q.id,ask=lensAsk(q,k);
+  return `<section class="xp-l" data-lens="${k}" aria-label="${esc(L[1])}"><div class="xp-top"><span class="xp-ic" title="${esc(L[1])}">${lensIcon(k)}</span><h4 class="xp-h">${esc(L[1])}</h4><span class="xp-ao">${(LENS_AO[k]||[]).map(a=>`<span class="ao-tag">${a}</span>`).join("")}</span></div>
+   <p class="xp-core">${esc(L[3])}</p>${ask&&ask!==L[3]?`<p class="xp-p">${esc(ask)}</p>`:""}
+   <div class="xp-note">${ta("notes.lens."+id+"."+k,"Your note…",2,L[1]+": your note")}
    ${model?`<button type="button" class="showm" data-act="showModel" data-lab="Show a model note" aria-expanded="false">Show a model note</button><p class="lmodel" hidden>${rich(model,{plain:true})}</p>`:""}</div></section>`}
 function exHTML(id){
   const q=QUOTE(id);if(!q||!q.ex)return "";const e=q.ex,list=exList(),i=list.findIndex(x=>x.id===id),prev=list[i-1],next=list[i+1];
-  const lvl=exLvl(),z=exZoom();
-  const methods=arr(e.method).map(m=>{const t=TERM(m);return t?`<li><b>${esc(t.term||m)}</b> ${rich(t.def||"")} <button type="button" class="link" data-act="addWord" data-w="${esc(t.term||m)}" data-m="${esc(t.def||"")}">Keep term</button></li>`:`<li><b>${esc(m)}</b></li>`}).join("");
+  const lvl=exLvl(),z=exZoom(),pt=typeof partOf==="function"?partOf(id):null,where=actLabel(q.act)+(pt?", "+pt.ref+" "+pt.t:q.moment?" · "+q.moment:"");
+  const methods=arr(e.method).map(m=>{const t=TERM(m);return t?`<div><dt>${esc(t.term||m)}</dt><dd>${rich(t.def||"")} <button type="button" class="link" data-act="addWord" data-w="${esc(t.term||m)}" data-m="${esc(t.def||"")}">Keep term</button></dd></div>`:`<div><dt>${esc(m)}</dt></div>`}).join("");
   const chain=exChainHTML(q,e);
-  const rv=arr(e.rv).length?`<div class="xb-rv">${arr(e.rv).map(r=>`<div><p class="mono">${esc(r.label||"One reading")}</p><p>${rich(r.text||"")}</p></div>`).join("")}</div><p class="note">Which has more evidence? The best answers choose one and still say what the other notices.</p>`:"";
-  const w=e.w&&e.w.word?`<p class="xb-zoom"><span class="mono">Zoom on one word</span> <b>${esc(e.w.word)}</b>${e.w.note?`: ${rich(e.w.note)}`:""}</p>`:"";
-  const st=e.st?`<p class="xb-q"><span class="mono">Argue it</span> ${rich(e.st)}</p>`:"";
-  const zoomLine={word:e.w&&e.w.word?`Take one word: <b>${esc(e.w.word)}</b>. What does it mean, suggest and do here?`:"Pick one word. What does it mean, suggest and do here?",passage:"Take the whole line. What is it doing, and how?",whole:"Step back to the whole play. Where else does this idea, image or choice appear?"}[z];
-  const nums=EX_LVLS.map(([v,l])=>[v,l]);
-  return `<div class="dlg-top">${PERSON(q.who)?`<span class="ex-cameo" aria-hidden="true">${personArt(q.who,"ex-m")}</span>`:""}<div><p class="mono">Look closer · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p><h2 class="h2s" id="ex-title" tabindex="-1">${esc(whoName(q.who,q))}</h2></div><button type="button" class="x" data-act="closeDlg">Close</button></div>
-  <details class="ex-set"${V.exSet?" open":""}><summary><span class="ex-set-h">Show, help and zoom</span><span class="ex-set-now">${esc(["","Must know","Useful","Stretch"][S.show]||"")} · ${esc((EX_LVLS.find(x=>x[0]===lvl)||[,""])[1])} · ${esc({word:"A word",passage:"The passage",whole:"The whole text"}[z]||"")}</span></summary>
-  <div class="ex-lvl"><span class="lab" id="ex-lab">Show</span><span class="seg" role="group" aria-labelledby="ex-lab">${showBtns()}</span><button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}">Recall</button></div>
-  <div class="ex-help"><span class="lab" id="ex-help-lab">How much help</span><span class="seg xp-lvls" role="group" aria-labelledby="ex-help-lab">${nums.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${l}</button>`).join("")}</span>
-   <span class="lab" id="ex-zoom-lab">Zoom</span><span class="seg xp-zoom" role="group" aria-labelledby="ex-zoom-lab">${segBtns("exZoom",z,[["word","A word"],["passage","The passage"],["whole","The whole text"]])}</span></div>
-  </details>
+  const rv=arr(e.rv).length?`<div class="xb-rv">${arr(e.rv).map(r=>`<div><p class="lab">${esc(r.label||"One reading")}</p><p>${rich(r.text||"")}</p></div>`).join("")}</div><p class="note">Which has more evidence? The best answers choose one and still say what the other notices.</p>`:"";
+  const st=e.st?`<p class="xb-q"><span class="lab">Argue it</span> ${rich(e.st)}</p>`:"";
+  const help=`<details class="ex-set xsup"${V.exSet!=null?(V.exSet?" open":""):(S.show===1?" open":"")}><summary><span class="lab">Help me read it</span> Plain English, the key word and the method</summary>
+   ${e.says?`<p class="xplain">${rich(e.says,{plain:true})}</p>`:""}
+   <dl class="xwords">${e.w&&e.w.word?`<div><dt>${esc(e.w.word)}</dt><dd>${rich(e.w.note||"",{plain:true})}</dd></div>`:""}${methods}</dl>
+   ${e.how?`<p class="xhow" data-d="2">${rich(e.how,{plain:true})}</p>`:""}
+   <p class="xsteps"><span class="lab">Then</span> 1 Say it in your own words. 2 Pick the most important word. 3 Open one lens at a time.</p></details>`;
+  const readAt=pt?`read.${pt.n}.${pt.pi+1}`:(q.act==="p"?"read.1":"");
+  return `<div class="dlg-top"><div><p class="lab">Look closer · ${esc(where)}</p><h2 class="h2s" id="ex-title" tabindex="-1">Five lenses, one line.</h2></div>
+   <div class="ex-ctl"><span class="seg xp-lvls" role="group" aria-label="How much help">${EX_LVLS.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${["","Guided","Prompted","Icons","Alone"][v]}</button>`).join("")}</span><button type="button" class="x" data-act="closeDlg">Close</button></div></div>
+  <div class="xnav"><button type="button" class="btn sm" data-act="exStep" data-q="${prev?prev.id:""}" ${prev?"":"disabled"} aria-label="Earlier quotation">← Earlier</button><span class="lab">${i+1} of ${list.length} in the order of the novella</span><button type="button" class="btn sm" data-act="exStep" data-q="${next?next.id:""}" ${next?"":"disabled"} aria-label="Later quotation">Later →</button></div>
+  ${help}
   <div class="xp" data-lvl="${lvl}" data-zoom="${z}">
-   <div class="xp-q" data-who="${esc(q.who)}"><blockquote class="ex-q"><p>${exQuoteHTML(q,e)}</p></blockquote><p class="xp-zoomline note">${zoomLine}</p>${z==="whole"?chain:""}<div class="ex-meta">${themeChips(q.themes)}</div></div>
+   <div class="xp-q" data-who="${esc(q.who)}"><blockquote class="ex-q"><p>${exQuoteHTML(q,e)}</p></blockquote><p class="xp-cap lab">${esc(whoName(q.who,q))} · ${esc(pt?pt.ref:actLabel(q.act))}</p><div class="xp-qa">${keepBtn(id)}</div><div class="ex-meta">${themeChips(q.themes)}</div></div>
    ${LENSES.map(L=>lensBox(q,L[0])).join("")}
-   <div class="xp-solo">${ta("ex."+id+".note","Explode it your own way: what does it mean, what does it show, how does it feel, what is Dickens doing, and where does it link?",7,"Your explosion of this quotation")}
-    <button type="button" class="showm" data-act="showAllModels" aria-expanded="false">Show the five model notes</button><div class="lmodel xp-models" hidden>${LENSES.map(L=>lensModel(q,L[0])?`<p><b>${esc(L[1])}.</b> ${rich(lensModel(q,L[0]),{plain:true})}</p>`:"").join("")}</div></div>
+   <div class="xp-solo"><p class="lab">Your analysis: meaning, image, feeling, aim, link</p>${ta("ex."+id+".note","Picture the five icons round the line. Which of them open it up?",6,"Your explosion of this quotation")}
+    <div class="row"><button type="button" class="btn sm" data-act="exLvl" data-v="3">Show me the icons</button><button type="button" class="showm" data-act="showAllModels" aria-expanded="false">Show the five model notes</button><div class="lmodel xp-models" hidden>${LENSES.map(L=>lensModel(q,L[0])?`<p><b>${esc(L[1])}.</b> ${rich(lensModel(q,L[0]),{plain:true})}</p>`:"").join("")}</div></div></div>
   </div>
-  <p class="note xp-note-all">You do not need all five every time. Use the lenses that help, and spend longest where the line is richest. Then let the notes turn into an argument.</p>
-  <h3 class="ex-h ex-beyond-h">Beyond the five</h3>
-  <div class="explode">
-   ${exBox("ex-method","Name the method","AO2",methods?`<ul class="xb-terms">${methods}</ul><p class="note">Name a method only to explain what it does here.</p>`:"",1)}
-   ${exBox("ex-context","Context","AO3",e.context?`<p>${rich(e.context,{plain:true})}</p>`:"",2)}
-   ${exBox("ex-arg","It helps prove","AO1",e.arg?`<p class="xb-claim">${cover(rich(e.arg,{plain:true}))}</p>`:"",1)}
-   ${exBox("ex-chain","Earlier and later","AO1",z==="whole"?"":chain,2)}
-   ${exBox("ex-into","Into writing","AO1",e.into?`<button type="button" class="xb-rev" data-act="showModel" data-lab="Tap to compare with a model" aria-expanded="false"><span class="mono">Try it first</span> Turn your notes into two or three sentences. Then tap to compare with a model.</button><div class="xb-into" hidden><p class="lab">A model to adapt, not the only answer</p><p>${rich(e.into,{plain:true})}</p><p class="row"><button type="button" class="btn sm" data-act="copyInto" data-q="${esc(q.id)}">Copy this sentence</button></p></div>`:"",2)}
-   ${exBox("ex-stretch","Two readings, a word, a question","AO1",rv+w+st,3)}
-  </div>
-  <div class="dlg-foot"><span class="row">${keepBtn(id)}<button type="button" class="btn" data-go="${q.act!=null&&ACTN(q.act)?"act."+q.act:"play"}">See it in ${esc(actLabel(q.act))}</button></span><span class="row">
-   <button type="button" class="btn sm" data-act="exStep" data-q="${prev?prev.id:""}" ${prev?"":"disabled"} aria-label="Previous quotation">← Previous</button><button type="button" class="btn sm" data-act="exStep" data-q="${next?next.id:""}" ${next?"":"disabled"} aria-label="Next quotation">Next →</button></span></div>`}
+  <p class="xtip">You do not need all five every time. Keep moving from the word, to the sentence, to the whole novella.</p>
+  ${e.into?`<button type="button" class="xb-rev" data-act="showModel" data-lab="Tap to compare with a model" aria-expanded="false"><span class="mono">Into writing</span> Turn your notes into two or three sentences first. Then tap to compare with a model.</button><div class="xb-into" hidden><p class="lab">A model, not the answer</p><p>${rich(e.into,{plain:true})}</p><p class="row"><button type="button" class="link" data-act="copyInto" data-q="${id}">Copy the model</button></p></div>`:""}
+  <section class="xuse">
+   <div class="xuse-arg ex-box ex-arg"><p class="lab">Use it as evidence <span class="ao-tag">AO1</span></p>${e.arg?`<p class="xclaim"><span class="lab">It helps prove</span>${cover(rich(e.arg,{plain:true}))}</p>`:""}${chain}<p class="xtip">Never leave a quotation alone: say what it proves, then connect it to a moment before and after.</p></div>
+   ${e.context?`<div class="xuse-ctx ex-box ex-context"><p class="lab">Context that sharpens it <span class="ao-tag">AO3</span></p><p>${rich(e.context,{plain:true})}</p>${goBtn("context","Open the context pages","sm")}</div>`:""}
+  </section>
+  ${rv||st?`<details class="xst ex-box ex-stretch" data-d="3"${S.show===3?" open":""}><summary><span class="lab">Stretch</span> Two readings, and a question to argue</summary>${rv}${st}</details>`:""}
+  <div class="dlg-foot"><span class="row">${readAt?`<button type="button" class="btn" data-go="${readAt}">Read it in the novella</button>`:""}<button type="button" class="btn" data-go="${q.act!=null&&ACTN(q.act)?"act."+q.act:"play"}">Open ${esc(actLabel(q.act))}</button><button type="button" class="btn" data-go="exam">How this earns marks</button></span></div>`}
 function openExplode(id,opener){
   const q=QUOTE(id);if(!q||!q.ex){toast("There is nothing to look closer at here yet");return}
   const d=$("#dlg");V.exId=id;if(opener)V.exOpener=opener;d.innerHTML=exHTML(id);d.className="ex-dlg";d.dataset.who=q.who;d.dataset.actn=q.act;
@@ -6395,7 +6678,7 @@ function cameoPlay(){
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["acts","read"],act:["onstage","key"],person:["about"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"],extract:["micro","tele"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["acts","read"],act:["moments","key"],person:["about"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"],extract:["micro","tele"]};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
   if(ps.length<3)return;
@@ -6442,29 +6725,86 @@ VIEWS.act=a=>{
   return `${coverArt(String(x.n))}${head(actLabel(x.n),x.title||actLabel(x.n),pick(x,"summary","lede")||"")}
   <div class="row act-bar"><button type="button" class="btn sm" data-act="markStudied" data-p="act.${x.n}" aria-pressed="${done}">${done?"Marked as read":"Mark as read"}</button>${hasText?goBtn("read."+x.n,"Read the stave","sm"):""}${prev?goBtn("act."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("act."+next.n,actLabel(next.n)+" →","sm"):""}</div>
   ${panel("onstage","What happens",beats.length?`<ol class="beats">${beats.map(b=>`<li class="beat">${richBeat(b)}</li>`).join("")}</ol>`:"")}
+  ${hasText&&PRT[x.n]?panel("moments","The moments, one by one",`<ol class="mo-list">${PRT[x.n].parts.map((m,i)=>{const R=(typeof READING!=="undefined"&&READING[x.n+"."+(i+1)])||{};return `<li><button type="button" class="mo" data-go="read.${x.n}.p${i+1}">${artOf("symbol",R.sym)?`<span class="mo-sym" aria-hidden="true">${artOf("symbol",R.sym)}</span>`:""}<span class="mo-n">${x.n}.${i+1}</span><b>${esc(m.t)}</b>${R.sum?`<span class="mo-s">${esc(R.sum)}</span>`:""}<span class="mo-go">Read it →</span></button></li>`}).join("")}</ol>`):""}
   ${panel("learn","What changes, and the turning point",(x.reveals?`<h4 class="lh">What changes</h4><p>${cover(rich(x.reveals))}</p>`:"")+(x.turning?`<h4 class="lh">The turning point</h4><p>${cover(rich(x.turning))}</p>`:""))}
   ${panel("stagecraft","How Dickens tells it",plist(x.stage,"stage"))}
   ${panel("irony","Echoes across the book",plist(x.irony),{d:2})}
   ${panel("key","The lines to know",kq.length?qcards(kq):"")}
   ${panel("stretch","Stretch",x.stretch?`<p class="xb-q">${rich(x.stretch)}</p>`:"",{d:3})}
   ${nextStep([next?["Go on to "+actLabel(next.n),"The next stave.",`data-go="act.${next.n}"`]:["Plan an essay","Pick a past question and take it one step at a time.",`data-go="steps"`],kq[0]?["Look closer at a line",`Take apart one of the lines to know.`,`data-act="explode" data-q="${kq[0]}"`]:null])}`};
-/* ---------- Read the novella: the whole text, with bank quotations marked as Look closer buttons ---------- */
+/* ---------- Read the novella (#read.<stave>[.p<part>|.<paragraph>]), after Hereafter's Play page (9 Dec 2026) ----------
+   One moment at a time (the parts in parts.js), never the whole stave in one scroll. Across the top, every moment in the
+   novella as a numbered button, by stave. The page itself: the moment's symbol, title and what happens (READING), then the
+   text with three reading aids: glosses (GLOSS: tap, margin or off), a highlight (the bank lines, or the speech, so the
+   narrator's voice stands out) and Read aloud. Beside it: one thing to notice, the extracts that fall here (Extract to
+   essay), the lines to know, and the moment in numbers. Any paragraph can be turned into an extract. Settings live under
+   U.notes.read (gl, hl). The preface opens Stave 1.1. */
+const RDG=typeof READING!=="undefined"?READING:{},GLS=typeof GLOSS!=="undefined"?GLOSS:[];
 const readMarks=n=>QB.filter(q=>String(q.act)===String(n)).flatMap(q=>String(q.text).split(/\s*…\s*|\s+\/\s+/).map(s=>s.trim()).filter(s=>s.length>=8).map(s=>({s,id:q.id})));
-function readPara(p,marks){const hits=[];
-  marks.forEach(m=>{const at=p.indexOf(m.s);if(at>=0&&!hits.some(h=>at<h.e&&at+m.s.length>h.b))hits.push({b:at,e:at+m.s.length,id:m.id})});
-  hits.sort((x,y)=>x.b-y.b);let out="",i=0;
-  hits.forEach(h=>{out+=esc(p.slice(i,h.b))+`<button type="button" class="iq rd-q" data-act="explode" data-q="${h.id}" title="Look closer">${esc(p.slice(h.b,h.e))}</button>`;i=h.e});
-  return out+esc(p.slice(i))}
+const glRx=(()=>{let R=null;return ()=>{if(R)return R;const L=GLS.slice().sort((a,b)=>b[0].length-a[0].length);
+  R=L.map(([w,m])=>({w,m,rx:new RegExp("(?<![\\w’-])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\w-])",/^[A-Z’]/.test(w)?"":"i")}));return R}})();
+/* the parts of a stave as [from,to] paragraph ranges */
+function partRanges(n){const T=TXT.find(t=>+t.n===+n);if(!T)return [];const st=partStarts(n);if(!st.length||st.some(s=>s<0))return [[0,T.p.length-1]];
+  return st.map((a,i)=>[i===0?0:a,(st[i+1]!=null?st[i+1]:T.p.length)-1])}
+const rdSet=k=>nb("read."+k);
+/* one paragraph: bank lines as Look closer buttons, glossed words, speech marked */
+function readPara(p,marks,seen){const hits=[],gl=rdSet("gl")||"tap",hl=rdSet("hl")||"bank";
+  marks.forEach(m=>{const at=p.indexOf(m.s);if(at>=0&&!hits.some(h=>at<h.e&&at+m.s.length>h.b))hits.push({b:at,e:at+m.s.length,id:m.id,k:"q"})});
+  if(gl!=="off")glRx().forEach(g=>{if(seen.has(g.w))return;const r=g.rx.exec(p);if(!r)return;const at=r.index,e=at+r[0].length;if(hits.some(h=>at<h.e&&e>h.b))return;seen.add(g.w);hits.push({b:at,e,g,k:"g"})});
+  hits.sort((x,y)=>x.b-y.b);let out="",i=0;const side=[];
+  hits.forEach(h=>{out+=esc(p.slice(i,h.b));const t=esc(p.slice(h.b,h.e));
+    if(h.k==="q")out+=`<button type="button" class="iq rd-q" data-act="explode" data-q="${h.id}" title="Look closer">${t}</button>`;
+    else{out+=`<button type="button" class="rd-g" data-act="rdGloss" aria-expanded="false" aria-label="${t}: what it means">${t}</button><span class="rd-gm" hidden>${esc(h.g.m)}</span>`;side.push(h.g)}
+    i=h.e});
+  out+=esc(p.slice(i));
+  if(hl==="speech")out=out.replace(/“([^”]*)”/g,'<span class="rd-sp">“$1”</span>');
+  return {html:out,side}}
+function readPartHTML(t,k,hit){const R=partRanges(t.n),[a,b]=R[k]||R[0],marks=readMarks(t.n),seen=new Set(),gl=rdSet("gl")||"tap";
+  return t.p.slice(a,b+1).map((p,j)=>{const n=a+j+1,P=readPara(p,marks,seen);
+    return `<div class="rd-row${hit===n?" rd-hit":""}" id="rd-${t.n}-${n}"><button type="button" class="rd-n" data-act="rdPara" data-n="${t.n}" data-p="${n}" aria-label="Paragraph ${n}: make it an extract" title="Make this an extract">${n}</button><p class="rd-p">${P.html}</p>${gl==="margin"&&P.side.length?`<aside class="rd-mg">${P.side.map(g=>`<p><b>${esc(g.w)}</b> ${esc(g.m)}</p>`).join("")}</aside>`:""}</div>`}).join("")}
+const partWords=(t,k)=>{const [a,b]=partRanges(t.n)[k]||[0,0];return t.p.slice(a,b+1).join(" ").split(/\s+/).filter(Boolean).length};
 VIEWS.read=(a,b)=>{
   const t=TXT.find(x=>String(x.n)===String(a))||TXT[0];if(!t)return `${head("The novella","Read the novella")}${empty("The text is not here yet")}`;
   if(!frAllowed(t.n))return `${head(actLabel(t.n),t.title,"")}${frLocked(t.n)}`;
-  const i=TXT.indexOf(t),prev=TXT[i-1],next=TXT[i+1],marks=readMarks(t.n);
-  const pre=i===0&&typeof TEXT_PREFACE!=="undefined"?`<div class="rd-pre"><h3 class="ph3">Preface</h3><p>${esc(TEXT_PREFACE)}</p></div>`:"";
-  if(b)setTimeout(()=>{const e=document.getElementById("rd-"+t.n+"-"+b);if(e)e.scrollIntoView({block:"center"})},60);
-  return `${head("Read the novella",actLabel(t.n)+": "+t.title,"The text as Dickens published it. Marked lines are in the quotation bank: tap one to look closer.")}
-  <div class="row act-bar">${TXT.map(x=>`<button type="button" class="btn sm" data-go="read.${x.n}" aria-current="${x===t}">${esc(actLabel(x.n))}</button>`).join("")}${goBtn("act."+t.n,"About this stave","sm")}</div>
-  <article class="reader" aria-label="${esc(actLabel(t.n))}">${pre}${t.p.map((p,k)=>{const st=partStarts(t.n),pk=st.indexOf(k),P=PRT[t.n];return (pk>=0&&P?`<h3 class="rd-part" id="part-${t.n}-${pk+1}"><span>${t.n}.${pk+1}</span> ${esc(P.parts[pk].t)}</h3>`:"")+`<p class="rd-p${b&&+b===k+1?" rd-hit":""}" id="rd-${t.n}-${k+1}">${readPara(p,marks)}</p>`}).join("")}</article>
-  <div class="row act-bar">${prev?goBtn("read."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("read."+next.n,actLabel(next.n)+" →","sm pri"):goBtn("act."+t.n,"About this stave","sm pri")}</div>`};
+  const R=partRanges(t.n),P=PRT[t.n];let k=0,hit=0;
+  if(/^p\d+$/.test(b||""))k=Math.min(R.length-1,Math.max(0,+b.slice(1)-1));else if(/^\d+$/.test(b||"")){hit=+b;R.forEach(([x],i)=>{if(hit-1>=x)k=i})}
+  const ref=t.n+"."+(k+1),pt=P&&P.parts[k]?P.parts[k].t:t.title,RD=RDG[ref]||{},[pa,pb]=R[k];
+  const all=TXT.filter(x=>frAllowed(x.n)),flat=[];all.forEach(x=>partRanges(x.n).forEach((_,i)=>flat.push([x.n,i])));
+  const at=flat.findIndex(([n,i])=>+n===+t.n&&i===k),prev=flat[at-1],next=flat[at+1];
+  const pname=([n,i])=>{const Q=PRT[n];return n+"."+(i+1)+" · "+(Q&&Q.parts[i]?Q.parts[i].t:actLabel(n))};
+  const picker=`<nav class="rd-pick" aria-label="Every moment in the novella">${all.map(x=>`<div class="rd-pk-s"><span class="rd-pk-n" aria-hidden="true">${romanN(+x.n)}</span>${partRanges(x.n).map((_,i)=>`<button type="button" data-go="read.${x.n}.p${i+1}" aria-current="${+x.n===+t.n&&i===k}" aria-label="${esc(pname([x.n,i]))}" title="${esc(pname([x.n,i]))}">${i+1}</button>`).join("")}</div>`).join("")}</nav>`;
+  const xs=XTR_ALL().filter(x=>+x.n===+t.n&&x.from<=pb&&x.to>=pa),qs=QB.filter(q=>{const o=partOf(q.id);return o&&+o.n===+t.n&&o.k===k}).map(q=>q.id);
+  const w=partWords(t,k),gl=rdSet("gl")||"tap",hl=rdSet("hl")||"bank";
+  if(hit)setTimeout(()=>{const e=document.getElementById("rd-"+t.n+"-"+hit);if(e)e.scrollIntoView({block:"center"})},60);
+  const pre=k===0&&+t.n===1&&typeof TEXT_PREFACE!=="undefined"?`<div class="rd-pre"><p class="lab">Preface</p><p>${readPara(TEXT_PREFACE,readMarks("p"),new Set()).html}</p><p class="rd-sig">Their faithful Friend and Servant,<br><span data-egg="sig">C. D.</span><br>December, 1843.</p></div>`:"";
+  return `${head("Read the novella","Every word, as Dickens wrote it.","One moment at a time. Tap an underlined word for its meaning, a marked line to look closer, or a paragraph number to make an extract of it.")}
+  ${picker}
+  <div class="rd-wrap">
+   <article class="rd-page" aria-labelledby="rd-h">
+    <header class="rd-head">${artOf("symbol",RD.sym)?`<span class="rd-sym" aria-hidden="true">${artOf("symbol",RD.sym)}</span>`:""}<div><p class="lab">${esc(actLabel(t.n))} · ${esc(t.title)} · ${esc(ref)}</p><h3 class="rd-h" id="rd-h">${esc(pt)}</h3>${RD.sum?`<p class="rd-sum">${rich(RD.sum)}</p>`:""}</div></header>
+    <div class="rd-tools">
+     <span class="lab" id="rd-gl">Glosses</span><span class="seg" role="group" aria-labelledby="rd-gl">${segBtns("rdGl",gl,[["tap","Tap"],["margin","Margin"],["off","Off"]])}</span>
+     <span class="lab" id="rd-hl">Mark</span><span class="seg" role="group" aria-labelledby="rd-hl">${segBtns("rdHl",hl,[["bank","Lines to know"],["speech","Speech"]])}</span>
+     ${"speechSynthesis" in window?`<button type="button" class="tog" data-act="rdAloud" data-egg="aloud" aria-pressed="${!!V.rdAloud}">${V.rdAloud?"Stop reading":"Read aloud"}</button>`:""}
+    </div>
+    <div class="reader rd-text${hl==="speech"?" rd-speech":""}${gl==="margin"?" rd-margin":""}">${pre}${readPartHTML(t,k,hit)}</div>
+    <footer class="rd-foot">${prev?`<button type="button" class="btn sm" data-go="read.${prev[0]}.p${prev[1]+1}">← ${esc(pname(prev))}</button>`:"<span></span>"}${next?`<button type="button" class="btn sm pri" data-go="read.${next[0]}.p${next[1]+1}">${esc(pname(next))} →</button>`:goBtn("act."+t.n,"About this stave","sm pri")}</footer>
+   </article>
+   <aside class="rd-side" aria-label="About this moment">
+    ${RD.look?`<section><p class="lab">Notice</p><p class="rd-look">${rich(RD.look)}</p></section>`:""}
+    ${xs.length?`<section><p class="lab">Extracts from here</p>${xs.map(x=>`<button type="button" class="rd-x" data-go="extract.${x.id}"><span>${esc(x.title||("Paragraphs "+(x.from+1)+"–"+(x.to+1)))}</span><small>Extract to essay →</small></button>`).join("")}</section>`:""}
+    ${qs.length?`<section><p class="lab">Lines to know here</p><div class="rd-qs">${qs.map(qchip).join("")}</div></section>`:""}
+    <section><p class="lab">This moment</p><p class="rd-num"><b>${w.toLocaleString("en-GB")}</b> words · about ${Math.max(1,Math.round(w/180))} minutes aloud · ${pb-pa+1} paragraphs</p>${goBtn("act."+t.n,"About "+actLabel(t.n),"sm")}</section>
+   </aside>
+  </div>`};
+ACT.rdGloss=b=>{const m=b.nextElementSibling;if(!m)return;const on=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",on);m.hidden=!on};
+ACT.rdGl=b=>{nbSet("read.gl",b.dataset.v);save();rerender()};
+ACT.rdHl=b=>{nbSet("read.hl",b.dataset.v);save();rerender()};
+ACT.rdPara=b=>{const n=+b.dataset.n,p=+b.dataset.p,len=(TXT.find(t=>+t.n===n)||{p:[]}).p.length,to=Math.min(p+3,len)-1;go("extract.c"+n+"-"+(p-1)+"-"+to)};
+ACT.rdAloud=()=>{try{if(V.rdAloud){speechSynthesis.cancel();V.rdAloud=false;rerender();return}
+  const txt=[...document.querySelectorAll("#main .rd-p")].map(e=>e.textContent.replace(/\s+/g," ")).join(" ");if(!txt)return;
+  speechSynthesis.cancel();const ch=txt.match(/[^.!?]+[.!?”’]*\s*/g)||[txt];V.rdAloud=true;
+  ch.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang="en-GB";u.rate=+S.rate||.95;if(i===ch.length-1)u.onend=()=>{V.rdAloud=false;rerender()};speechSynthesis.speak(u)});rerender()}catch(e){}};
 /* ================= VIEWS: people and ideas ================= */
 const ARC_NOTE={changes:"Is changed by the story: look for the moment it starts.",unchanged:"Stays as they are, which is part of what Dickens says through them.",between:"Moves, but not all the way: the question is how far."};
 /* one word for each stave: PEOPLE[].path */
@@ -6489,7 +6829,7 @@ VIEWS.person=a=>{
   const byAct=p.byAct&&(Array.isArray(p.byAct)?p.byAct.map((t,k)=>[k+1,t]):Object.keys(p.byAct).map(k=>[k,p.byAct[k]])).filter(([k])=>frAllowed(k));
   const themes=[...new Set(arr(p.key).flatMap(id=>QUOTE(id)?arr(QUOTE(id).themes):[]))];
   const first=p.first&&QUOTE(p.first);
-  return `${head(arcLabel[p.arc]||"Person",p.name,p.tag)}
+  return `${head("Characters",p.name,p.tag)}
   <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each stave:</span> ${pathHTML(p,true)}</p>`:""}${p.also&&p.also!==p.nick?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">Look out for:</span> ${rich(p.prop)}</p>`:""}</div></div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}</div>
   ${panel("about","Who they are",spoilGate(para(p.summary),"This summary may give away what happens later.")+(first?`<h4 class="lh">How Dickens first presents them</h4>${qcard(first.id)}`:""))}
@@ -6555,27 +6895,30 @@ VIEWS.context=()=>{
 
 /* ---------- quotations: filter by character, stave, theme ---------- */
 function qfList(){const f=V.qf,s=(f.q||"").trim().toLowerCase();
-  return QB.filter(q=>(!f.ch||q.who===f.ch)&&(!f.act||String(q.act)===String(f.act))&&(!f.th||arr(q.themes).includes(f.th))&&(!f.kept||isKept(q.id))&&(!s||(q.text+" "+whoName(q.who,q)+" "+(q.moment||"")).toLowerCase().includes(s)))}
+  return QB.filter(q=>(!f.ch||q.who===f.ch)&&(!f.act||String(q.act)===String(f.act))&&(!f.th||arr(q.themes).includes(f.th))&&(!f.kept||isKept(q.id))&&(!f.core||q.core)&&(!s||(q.text+" "+whoName(q.who,q)+" "+(q.moment||"")).toLowerCase().includes(s)))}
 function qfBody(){const l=qfList();return `<p class="qf-count" id="qf-count" role="status">Showing ${l.length} of ${QB.length} quotation${QB.length===1?"":"s"}</p>${l.length?qcards(l.map(q=>q.id),{limit:V.qfAll?0:12}):empty("Nothing matches those filters","Try clearing one.")}`}
 /* Show all: the rest of a long list of quotation cards; the first card it shows takes the focus. The bank remembers it while you filter. */
 ACT.qMore=b=>{const g=b.previousElementSibling;if(!g)return;if(b.closest("#qf-body"))V.qfAll=true;g.classList.remove("q-few");const f=g.querySelector(".q-x button");b.remove();if(f)try{f.focus()}catch(e){}};
 /* One-tap filters, Hereafter's way: a row of chips for who, act and idea, then words and Kept only. */
-const qfRow=(f,label,all,cur,opts)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${[["",all]].concat(opts).map(([v,l])=>`<button type="button" class="qchipf" data-act="qfSet" data-f="${f}" data-k="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`).join("")}</span></div>`;
+const qfChip=(f,cur)=>([v,l])=>`<button type="button" class="qchipf" data-act="qfSet" data-f="${f}" data-k="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`;
+/* more: options folded behind Others (open if one of them is chosen), as Hereafter keeps its row of speakers short */
+const qfRow=(f,label,all,cur,opts,more)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${[["",all]].concat(opts).map(qfChip(f,cur)).join("")}${more&&more.length?`<details class="qfc-more"${more.some(([v])=>String(v)===String(cur))?" open":""}><summary class="qchipf">Others</summary>${more.map(qfChip(f,cur)).join("")}</details>`:""}</span></div>`;
 VIEWS.quotes=()=>{
   const WO=SITE.speakers||[],whos=[...new Set(QB.map(q=>q.who))].sort((a,b)=>(WO.indexOf(a)+1||50)-(WO.indexOf(b)+1||50));const acts=[...new Set(QB.map(q=>String(q.act)))].sort();
-  return `${head("","Quotations","Short lines from the novella, in order. Tap the lens to look closer, and the pin to keep a line in your notebook.")}
+  return `${head("","Quotations","Short lines from the novella, in order. Look closer takes a line apart, Read it shows it in the novella, and Keep puts it in your notebook. ❦ marks the core lines: they answer the most questions.")}
   <div class="qfc" role="search" aria-label="Filter the quotations">
-   ${qfRow("ch","Who says it","Everyone",V.qf.ch,whos.map(w=>[w,whoName(w)]))}
+   ${(()=>{const n=w=>QB.filter(q=>q.who===w).length,top=whos.filter(w=>n(w)>=3),rest=whos.filter(w=>n(w)<3);return qfRow("ch","Who says it","Everyone",V.qf.ch,top.map(w=>[w,whoName(w)]),rest.map(w=>[w,whoName(w)]))})()}
    ${qfRow("act","Stave","Whole novella",V.qf.act,acts.map(a=>[a,actLabel(a)]))}
    ${qfRow("th","Theme","Any theme",V.qf.th,IDL.map(i=>[i.id,i.name]))}
-   <div class="qfc-r qfc-w"><label class="qfc-l" for="qf-q">Words</label><span class="qfc-o"><input class="inp" id="qf-q" type="search" data-in="qfQ" value="${esc(V.qf.q||"")}" placeholder="Search the lines"><button type="button" class="qchipf" data-act="qfKept" aria-pressed="${!!V.qf.kept}">Kept only</button><button type="button" class="link" data-act="qfClear">Clear filters</button></span></div>
+   <div class="qfc-r qfc-w"><label class="qfc-l" for="qf-q">Words</label><span class="qfc-o"><input class="inp" id="qf-q" type="search" data-in="qfQ" value="${esc(V.qf.q||"")}" placeholder="Search the lines"><button type="button" class="qchipf" data-act="qfCore" aria-pressed="${!!V.qf.core}" title="The lines that work for the most questions">❦ Core lines only</button><button type="button" class="qchipf" data-act="qfKept" aria-pressed="${!!V.qf.kept}">Kept only</button><button type="button" class="link" data-act="qfClear">Clear filters</button></span></div>
   </div>
   <div id="qf-body">${qfBody()}</div>`};
 const qfRedraw=()=>{const b=$("#qf-body");if(b)b.innerHTML=qfBody()};
 ACT.qfSet=b=>{const f=b.dataset.f;if(!(f in V.qf))return;V.qf[f]=b.dataset.k;$$(`#main [data-act="qfSet"][data-f="${f}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));qfRedraw()};
 IN.qfQ=t=>{V.qf.q=t.value;qfRedraw()};
+ACT.qfCore=b=>{V.qf.core=!V.qf.core;b.setAttribute("aria-pressed",String(V.qf.core));qfRedraw()};
 ACT.qfKept=b=>{V.qf.kept=!V.qf.kept;b.setAttribute("aria-pressed",String(V.qf.kept));qfRedraw()};
-ACT.qfClear=()=>{V.qf={ch:"",act:"",th:"",kept:false,q:""};V.qfAll=false;rerender()};
+ACT.qfClear=()=>{V.qf={ch:"",act:"",th:"",kept:false,core:false,q:""};V.qfAll=false;rerender()};
 
 /* ---------- glossary: TERMS {id: {term, g (group), def, eg (a quotation id), use (a sentence showing it in an answer)}} ---------- */
 const termList=()=>Object.keys(TRM).map(k=>Object.assign({id:k},TERM(k))).filter(t=>t&&t.term);
@@ -7787,7 +8130,15 @@ document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("tex
    say what each shows), the telescope (the moments before and after the extract on the same thread, from Trace), the
    argument (one or two sentences) and the essay against a 45-minute clock. Work is kept under U.notes.ext.<xid>. */
 const XTR=typeof EXTRACTS!=="undefined"?EXTRACTS:[];
-const XT=id=>XTR.find(x=>x.id===id);
+/* a reader's own extract, from Read the novella: c<stave>-<from>-<to> (paragraph indexes), at most twelve paragraphs.
+   Its context line is the moment's own summary; its glossary is drawn from GLOSS. */
+function xCustom(id){const m=/^c(\d)-(\d+)-(\d+)$/.exec(id||"");if(!m)return null;const n=+m[1],T=TXT.find(t=>+t.n===n);if(!T)return null;
+  const from=Math.max(0,Math.min(+m[2],T.p.length-1)),to=Math.max(from,Math.min(+m[3],from+11,T.p.length-1));
+  const R=partRanges(n);let k=0;R.forEach(([a],i)=>{if(from>=a)k=i});const RD=(typeof READING!=="undefined"&&READING[n+"."+(k+1)])||{},P=PRT[n];
+  const body=T.p.slice(from,to+1).join(" "),gl=(typeof GLOSS!=="undefined"?GLOSS:[]).filter(([w])=>body.includes(w)).slice(0,6);
+  return {id:"c"+n+"-"+from+"-"+to,n,from,to,own:true,title:"Your extract: "+(P&&P.parts[k]?P.parts[k].t:actLabel(n)),ctx:RD.sum||"",focus:(IDL[0]||{}).id||"",gloss:gl}}
+const XT=id=>XTR.find(x=>x.id===id)||xCustom(id);
+const XTR_ALL=()=>XTR;
 /* focus values: a theme id (R…), "p-<person>" or "m-<motif>" */
 function xFocusList(){return [["Themes",IDL.map(i=>[i.id,i.name])],["Characters",PPL.filter(p=>traceSteps("person",p.id).length>2).map(p=>["p-"+p.id,p.name])],["Motifs",MOT.map(m=>["m-"+m.id,m.name])]]}
 function xFocusKind(f){return /^p-/.test(f)?["person",f.slice(2)]:/^m-/.test(f)?["motif",f.slice(2)]:["idea",f]}
@@ -7820,7 +8171,7 @@ VIEWS.extract=(a,b)=>{
   const pickedHTML=picks.length?`<ol class="xm-list">${picks.map(k=>{const s=(S_.find(o=>o.k===k)||{}).s||"",bank=QB.filter(q=>q.act==x.n&&s.includes(q.text)).map(q=>q.id);
     return `<li><blockquote class="xm-q">${esc(s)}</blockquote>${bank.length?`<p class="row">${bank.map(qchip).join("")}</p>`:""}${ta("notes.ext."+x.id+".m"+k,"What does it show about "+xPhrase(f)+"? Pick out one word and say what it does.",2,"Your note on this quotation")}</li>`}).join("")}</ol>`:`<p class="note">No quotations picked yet.</p>`;
   return `${head(SITE.paper,"Extract to essay.","A real extract from the novella and an exam-style question. Pick quotations, look closely, connect them to the whole novella, then write.")}
-  <div class="x-controls"><label class="qf-f" for="x-sel"><span class="lab">Extract</span><select id="x-sel" data-ch="xSel">${XTR.map(e=>`<option value="${e.id}"${e.id===x.id?" selected":""}>Stave ${romanN(+e.n)} · ${esc(e.title)}</option>`).join("")}</select></label>
+  <div class="x-controls"><label class="qf-f" for="x-sel"><span class="lab">Extract</span><select id="x-sel" data-ch="xSel">${(x.own?[x]:[]).concat(XTR).map(e=>`<option value="${e.id}"${e.id===x.id?" selected":""}>Stave ${romanN(+e.n)} · ${esc(e.title)}</option>`).join("")}</select></label>
    <label class="qf-f" for="x-focus"><span class="lab">Question focus</span><select id="x-focus" data-ch="xFocus">${opts}</select></label>
    <button type="button" class="btn pri" data-act="xRand">Another extract</button></div>
   ${frAllowed(x.n)?`<div class="x-wrap">${coverArt(String(x.n))}${xPaper(x,f)}</div>
@@ -7853,7 +8204,7 @@ function organiserSheets(){
   const s1=`<article class="org-sheet" data-sheet="1"><h3 class="lh">${esc(SITE.text)}: the story</h3>
    <section class="org-box"><h4 class="lh">The novella in six sentences</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
    <section class="org-box"><h4 class="lh">The themes</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
-   <section class="org-box"><h4 class="lh">The characters</h4><ul class="list org-people">${PPL.slice(0,12).map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).length?` <span class="note">${esc(arr(p.path).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
+   <section class="org-box"><h4 class="lh">The characters</h4><ul class="list org-people">${PPL.slice(0,12).map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).filter(Boolean).length?` <span class="note">${esc(arr(p.path).filter(Boolean).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
    ${orderLife().length?`<section class="org-box"><h4 class="lh">Scrooge’s life, in the order it happened</h4><ol class="list">${orderLife().map(c=>`<li><b>${esc(c.when||"")}.</b> ${rich(c.label||"",{plain:true})}</li>`).join("")}</ol></section>`:""}</article>`;
   const s2=`<article class="org-sheet" data-sheet="2"><h3 class="lh">${esc(SITE.text)}: lines, context and the exam</h3>
    <section class="org-box"><h4 class="lh">Five lines to know</h4><ul class="list org-lines">${orgFive().map(id=>{const q=QUOTE(id);return `<li>${qtext(q)} <span class="note">${orgCv(esc(whoName(q.who,q)+", "+actLabel(q.act)))}</span></li>`}).join("")||`<li class="note">Mark a stave as read to see these.</li>`}</ul></section>

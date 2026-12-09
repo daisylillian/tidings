@@ -42,4 +42,8 @@ reveal:"Glad tidings: news of joy, as in the carol. The last stave is Scrooge’
 {id:"s19",riddle:"Tap the school crest at the foot of the page.",how:"tap",arg:"footer",hint:"Scroll right down.",
 reveal:"Scrooge asks a boy in the street what day it is. “To-day!” replied the boy. “Why, Christmas Day.” He has not missed it."},
 {id:"s20",riddle:"Up, up, down, down, left, right, left, right, B, A.",how:"konami",hint:"An old game code, on a keyboard.",
-reveal:"Scrooge, waking: “I don’t know what to do!” … “I am as light as a feather, I am as happy as an angel, I am as merry as a schoolboy.”"}];
+reveal:"Scrooge, waking: “I don’t know what to do!” … “I am as light as a feather, I am as happy as an angel, I am as merry as a schoolboy.”"},
+{id:"s21",riddle:"Find the initials at the end of the preface, and tap them.",how:"tap",arg:"sig",hint:"Read the novella, Stave I, the first moment.",
+reveal:"Dickens signed the preface with his initials and the month, December 1843. The book was in the shops on 19 December and had sold out by Christmas Eve."},
+{id:"s22",riddle:"Ask this guide to read a moment aloud.",how:"tap",arg:"aloud",hint:"Read the novella has a button for it.",
+reveal:"Dickens read A Christmas Carol aloud to an audience for the first time in Birmingham in December 1853, to raise money for an institute for working people. He went on giving the reading until 1870."}];
