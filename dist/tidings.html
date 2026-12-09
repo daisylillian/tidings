@@ -8543,6 +8543,10 @@ ACT.scrapTap=b=>{const S=SCR.find(s=>s.id===b.dataset.id);if(!S)return;const not
   const n=Object.keys(scrGot()).filter(k=>SCR.some(s=>s.id===k)).length;
   note.innerHTML=`<b>${esc(S.name)}</b> ${rich(S.fact)}<small>${fresh?`Found. It is hung on the tree on the title page: ${n} of ${SCR.length}.`:`${n} of ${SCR.length} found.`}${n===SCR.length&&fresh?" That is every one. The tree is lit.":""}</small>`;
   note.hidden=false;b.classList.add("got");b.setAttribute("aria-expanded","true");b.setAttribute("aria-label",S.name+": found");b.title=S.name};
+/* an open scrap note closes on a tap anywhere outside it, or on Escape */
+function scrapsClose(keep){document.querySelectorAll('.scrap[aria-expanded="true"]').forEach(b=>{if(keep&&keep.contains(b))return;b.setAttribute("aria-expanded","false");const n=b.nextElementSibling;if(n)n.hidden=true})}
+document.addEventListener("click",e=>{const w=e.target.closest&&e.target.closest(".scrap-wrap");scrapsClose(w)});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const o=document.querySelector('.scrap[aria-expanded="true"]');if(!o)return;const back=o.parentNode.contains(document.activeElement);scrapsClose();if(back)o.focus()});
 /* the tree on the title page: twelve hooks, a found scrap on each it has earned, in the order they were listed */
 const SCR_HOOK=[[60,30],[46,48],[74,46],[38,66],[60,62],[84,64],[30,86],[50,82],[72,84],[92,86],[40,104],[80,104]];
 function scrapTree(){if(!SCR.length)return "";const g=scrGot(),n=SCR.filter(s=>g[s.id]).length,all=n===SCR.length;

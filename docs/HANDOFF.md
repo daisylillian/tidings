@@ -9,6 +9,8 @@ Pupil copy follows the No AI-isms rule in CLAUDE.md. Since the clarity pass (9 D
 
 Since the phrasing pass (9 Dec 2026, version 15), headings, taglines and card lines are plain descriptions of what is there. Avoid slogan shapes: "X, one Y" ("Five staves, one change"), "X, until he is not", "X, then write it better", "Find them, name them, fix them", "not as a decoration", "one thing at a time" repeated on every card, and pep talk ("You know more than you think"). Character tags (`tag` in `people.js`) are short quotations from the novella.
 
+An open scrap note (`src/features/scraps.js`) closes on a tap outside its `.scrap-wrap` or on Escape (`scrapsClose`, version 16).
+
 ## Map of `src/`
 | Piece | What it holds |
 |---|---|
