@@ -30,3 +30,4 @@ npm run check          # build, then views, journeys and saved work
 | 8 | 9 Dec 2026 | **live** 1796804606-8212 | Version 7 made live with Daisy's yes |
 | 9 | 9 Dec 2026 | test 1796807034-563e (republished; 1796806142-660d would not open) | Fifth pass: Untangle a sentence and phrase meanings in the reader; Find and fix and Two questions, one extract in Write (from the 2023 to 2025 examiner reports); twelve hidden scraps and a tree on the title page; Trace opens on Scrooge; phone title page; title plate, scarf and envelope redrawn; nothing tilts |
 | 10 | 9 Dec 2026 | **live** 1796807330-95b0 | Version 9 made live with Daisy's yes |
+| 11 | 9 Dec 2026 | **live** 1796814292-d129 | AI-ism and clarity pass: plain-English Look closer notes for all 80 lines; clearer copy in How to use, About, secrets, context, themes, characters, staves, Untangle and the exam page (straight to live, Daisy's request) |
