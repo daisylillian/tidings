@@ -55,12 +55,15 @@ const JOURNEYS = {
     await page.click('#main .quote [data-act="explode"]');
     ok(await until(page, () => document.querySelector("#dlg").open), "Look closer opens the explosion");
     ok(await page.$$eval("#dlg .xp-l", b => b.filter(x => x.offsetParent).length) === 5, "the five lenses show");
-    ok(await page.$$eval("#dlg .ex-box", b => b.filter(x => x.offsetParent).length) >= 1, "the method box shows at Must know");
+    ok(await page.$$eval("#dlg .ex-box", b => b.filter(x => x.offsetParent).length) >= 1, "the evidence box shows at Must know");
+    ok(await page.$eval("#dlg .ex-set", d => d.open), "Help me read it starts open at Must know");
     ok(await page.$$eval("#dlg .ex-stretch", b => b.every(x => !x.offsetParent)), "the Stretch box is hidden at Must know");
-    await page.click('#dlg .ex-set > summary');
-    await page.click('#dlg [data-act="setShow"][data-v="3"]');
+    await page.keyboard.press("Escape"); await until(page, () => !document.querySelector("#dlg").open);
+    await page.click('#tools [data-act="setShow"][data-v="3"]');
+    await page.click('#main .quote [data-act="explode"]');
+    await until(page, () => document.querySelector("#dlg").open);
     ok(await page.$$eval("#dlg .ex-stretch", b => b.every(x => x.offsetParent)), "Stretch inside the dialog shows its box, where the line has one");
-    ok(await page.$$eval("#dlg .ex-context", b => b.every(x => x.offsetParent)), "Useful parts show at Stretch too");
+    ok(await page.$$eval("#dlg .ex-context", b => b.every(x => x.offsetParent)), "the context shows at Stretch too");
     ok(await noOverflow(page), "no sideways scroll");
     await page.keyboard.press("Escape");
     ok(await until(page, () => !document.querySelector("#dlg").open), "Escape closes it");
@@ -433,12 +436,12 @@ const JOURNEYS = {
     await page.locator('#main .quote [data-act="explode"]').first().click();
     ok(await page.$$eval("#dlg .xp-l", l => l.length) === 5, "five lenses");
     ok(await page.$eval("#dlg .xp", x => x.dataset.lvl) === "1", "the first level is Guided");
-    ok(await page.$eval("#dlg .ex-set", d => !d.open), "the dialog's controls start folded, so the quotation comes first");
-    await page.click('#dlg .ex-set > summary');
-    await page.click('#dlg [data-act="exLvl"][data-v="4"]');
-    ok(await page.$eval("#dlg .xp", x => x.dataset.lvl) === "4", "On your own sets level 4");
-    await page.click('#dlg [data-act="exZoom"][data-v="whole"]');
-    ok(await page.$eval("#dlg .xp", x => x.dataset.zoom) === "whole", "the whole-text zoom is chosen");
+    await page.click('#dlg .dlg-top [data-act="exLvl"][data-v="4"]');
+    ok(await page.$eval("#dlg .xp", x => x.dataset.lvl) === "4", "Alone sets level 4");
+    ok(await page.$$eval("#dlg .xp-l", l => l.every(x => !x.offsetParent)) && await page.$eval("#dlg .xp-solo", x => !!x.offsetParent), "Alone hides the five for one box");
+    const n0 = await page.$eval("#dlg .xnav .lab", x => x.textContent);
+    await page.click('#dlg .xnav [data-act="exStep"]:not([disabled]) >> nth=-1');
+    ok(await until(page, n => document.querySelector("#dlg .xnav .lab").textContent !== n, n0), "Later steps to the next line in the novella");
     await page.keyboard.press("Escape"); await page.waitForTimeout(500);
     ok(/"exl":4/.test(await store(page, "td-set") || ""), "the level is saved in settings");
     clean(errors); await ctx.close();
@@ -479,6 +482,27 @@ const JOURNEYS = {
     await goto(page, "trace.idea.R");
     ok(await page.$$eval("#main .tr-step", s => s.length) >= 3, "an idea has its thread too");
     ok(/Trace: Social responsibility/.test(await page.textContent("#crumbs")), "the trail names what was traced");
+    clean(errors); await ctx.close();
+  },
+  async "read the novella: one moment, glosses, speech, an extract from a paragraph"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "read.2.p4");
+    ok(await page.$eval("#main .rd-h", h => /Fezziwig/.test(h.textContent)), "a moment opens on its own page");
+    ok(await page.$$eval("#main .rd-pick button[aria-current=true]", b => b.length) === 1, "the moment is marked in the picker");
+    const n = await page.$$eval("#main .rd-p", p => p.length);
+    ok(n > 5 && n < 40, "only this moment's paragraphs show");
+    await page.click("#main .rd-g >> nth=0");
+    ok(await page.$eval("#main .rd-gm", m => !m.hidden), "tapping an underlined word shows its meaning");
+    await page.click('#main [data-act="rdHl"][data-v="speech"]');
+    ok(await until(page, () => document.querySelectorAll("#main .rd-sp").length > 0), "Speech marks what the characters say");
+    await page.click('#main [data-act="rdGl"][data-v="margin"]');
+    ok(await until(page, () => document.querySelectorAll("#main .rd-mg").length > 0), "Margin sets the meanings beside the text");
+    await page.click('#main .rd-foot .btn.pri');
+    ok(await until(page, () => /#read\.2\.p5/.test(location.hash)), "the next moment follows");
+    await page.click("#main .rd-n >> nth=2");
+    ok(await until(page, () => /^#extract\.c2-/.test(location.hash)), "a paragraph number makes an extract");
+    ok(await until(page, () => document.querySelectorAll("#main .xs").length > 3), "the extract is set as the paper sets it");
+    ok(await noOverflow(page), "no sideways scroll");
     clean(errors); await ctx.close();
   },
   async "extract to essay: pick, connect, write, kept"() {

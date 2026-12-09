@@ -4,7 +4,7 @@ html[data-morning]{--sky-1:#fff6dc;--sky-2:#bcd6e6;--glow:rgba(255,255,255,0);--
 html[data-morning] .proscenium .scene{filter:saturate(.75) brightness(1.12) sepia(.12)}
 /* folds inside a panel */
 details.fold{border-top:1px dashed var(--rule-2);margin:10px 0 0;padding-top:4px}
-details.fold>summary{cursor:pointer;font-family:var(--f-type);color:var(--port);min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}
+details.fold>summary{cursor:pointer;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--port);min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary::before{content:"";width:.45em;height:.45em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex:none}
 details.fold[open]>summary::before{transform:rotate(45deg)}
@@ -15,7 +15,7 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .nick{font-family:var(--f-hand);font-style:italic;color:var(--port)}
 .path,.path-row{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;list-style:none;padding:0;margin:6px 0}
 .pw{display:inline-flex;flex-direction:column;align-items:center;background:var(--index);border:1px solid var(--rule);border-radius:2px;padding:4px 10px;font-family:var(--f-head);font-weight:700;font-stretch:88%}
-.pw small{font-family:var(--f-type);font-weight:400;color:var(--muted);font-size:.72rem}
+.pw small{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400;color:var(--muted);font-size:.72rem}
 .path.big .pw{font-size:1.1rem;padding:6px 14px}
 .pw+.pw::before{content:"";display:none}
 .foil-item{padding:4px 0;margin-bottom:8px}
@@ -26,7 +26,7 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .timeline{list-style:none;padding:0;position:relative;border-left:3px solid var(--red);margin-left:8px}
 .tl-item{position:relative;padding:0 0 14px 18px}
 .tl-item::before{content:"";position:absolute;left:-8.5px;top:.35em;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
-.tl-when{font-family:var(--f-type);color:var(--red);margin:0}
+.tl-when{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--red);margin:0}
 .tl-what{font-weight:600;margin:0 0 2px}.tl-why{color:var(--muted);margin:0}
 .chain-q{font-style:italic}
 /* ideas and context: a debate, common mix-ups, did you know? */
@@ -47,7 +47,7 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .gl-eg{margin:6px 0}
 .gl-use{font-family:var(--f-hand);font-style:italic;font-size:1.04rem;margin:0}
 /* games, the soon page, teachers */
-.ord-label{font-family:var(--f-type);color:var(--muted)}.ord-clue{font-style:italic}.ord-right{color:var(--good)}.ord-ans{font-family:var(--f-hand);font-style:italic}
+.ord-label{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--muted)}.ord-clue{font-style:italic}.ord-right{color:var(--good)}.ord-ans{font-family:var(--f-hand);font-style:italic}
 .ord-grid{display:grid;gap:10px}@media (min-width:760px){.ord-grid{grid-template-columns:1fr 1fr}}
 .led-reading{font-size:.96rem}
 .six{counter-reset:six;list-style:none;padding:0}.six li{counter-increment:six;position:relative;padding-left:2.4em;margin-bottom:.7em}

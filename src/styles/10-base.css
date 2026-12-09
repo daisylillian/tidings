@@ -10,11 +10,11 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
 img,svg{max-width:100%}
 ::selection{background:var(--hl);color:var(--ink)}
-.mono{font-family:var(--f-type);font-size:.88em;letter-spacing:.01em}
+.mono{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.88em;letter-spacing:.01em}
 .note{color:var(--muted);font-size:.94em}
 .lab{font-family:var(--f-ui);font-size:.86em;color:var(--muted)}
 .ic{width:1.15em;height:1.15em;vertical-align:-.18em;flex:none}
-kbd{font-family:var(--f-type)}
+kbd{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal)}
 /* buttons: printed card stock, a poster red for the main one */
 .btn,.tog,.seg button,.ntab,.x{font-family:var(--f-ui);font-size:.93rem;font-weight:500;line-height:1.2;letter-spacing:.01em;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);border-radius:3px;padding:7px 16px;min-height:40px;transition:transform .15s,background-color .2s,border-color .2s,box-shadow .2s}
 .btn{display:inline-flex;align-items:center;gap:7px;text-align:left}

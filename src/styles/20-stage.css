@@ -74,7 +74,7 @@
 .menu[hidden]{display:none}
 .menu .ntab.m-top{display:flex;align-items:center;width:100%;min-height:48px;padding:6px 14px;border:1px solid var(--port);border-radius:2px;background:none;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem;color:var(--port);text-align:left}
 .menu .mg{margin-top:6px}
-.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--rule-2);border-radius:2px;background:none;font-family:var(--f-mono);font-size:.75rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--port);cursor:pointer;text-align:left}
+.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--rule-2);border-radius:2px;background:none;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.75rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--port);cursor:pointer;text-align:left}
 .menu .mg-h::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
 .menu .mg-h[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
 .menu .mg-h:hover{border-color:var(--port)}

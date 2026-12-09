@@ -25,7 +25,7 @@
 .person-card .arc{margin-top:4px}
 .person-card .photo-show{margin:0 14px 14px}
 .role{font-size:1.1rem}
-.arc{font-family:var(--f-type);font-weight:400}
+.arc{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400}
 .arc-changes{background:var(--hl);color:var(--ink);border-color:var(--gilt)}
 .chip.arc-unchanged{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .arc-between{background:repeating-linear-gradient(-45deg,var(--card) 0 5px,var(--blush) 5px 10px);color:var(--ink)}
@@ -34,7 +34,7 @@
 .person-top{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
 .person-top>div{flex:1 1 240px}
 .prop{font-family:var(--f-hand);font-style:italic;font-size:1.08rem;background:var(--hl);display:inline-block;padding:2px 10px;transform:rotate(calc(var(--tilt) * -1deg));border-radius:2px}
-.prop .lab{font-family:var(--f-type);color:var(--ink)}
+.prop .lab{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--ink)}
 .byact{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
 .byact dt{font-family:var(--f-poster);color:var(--port);white-space:nowrap}
 .byact dd{margin:0}
@@ -58,7 +58,7 @@
 .chain-item:nth-child(odd) .chain-card{transform:rotate(calc(var(--tilt) * -.3deg))}.chain-item:nth-child(even) .chain-card{transform:rotate(calc(var(--tilt) * .3deg))}
 .chain-card::after{content:"";position:absolute;right:10px;top:10px;width:38px;height:46px;background:var(--who-c,var(--muted));opacity:.5;-webkit-mask:var(--who-art,none) center/contain no-repeat;mask:var(--who-art,none) center/contain no-repeat}
 .chain-card p{margin:0 0 4px}
-.chain-when{font-family:var(--f-type);font-size:.95rem;color:var(--red)}
+.chain-when{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.95rem;color:var(--red)}
 .chain-who{font-family:var(--f-head);font-weight:750;font-stretch:88%}
 .chain-who .link{color:var(--ink)}
 .when{font-family:var(--f-hand);font-style:italic;font-size:.95rem;color:var(--muted)}
@@ -95,7 +95,7 @@
 .album .person-card{background:none;border:0;box-shadow:none;counter-increment:sil;color:var(--album-ink)}
 .album .person-card .pc-main{padding:10px 8px 8px}
 .album .pc-main b{font-family:var(--f-hand);font-style:italic;font-weight:700;font-size:1.32rem;color:var(--album-ink);margin-top:4px}
-.album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-weight:400;font-size:.72rem;color:color-mix(in oklab,var(--album-ink),transparent 35%);display:block}
+.album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400;font-size:.72rem;color:color-mix(in oklab,var(--album-ink),transparent 35%);display:block}
 .album .pc-main span{color:color-mix(in oklab,var(--album-ink),transparent 15%)}
 .album .pc-main .tag{color:var(--who-c,var(--port))}
 .person-card .mount .m-fr{stroke:var(--gilt)}

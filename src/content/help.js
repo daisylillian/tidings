@@ -11,7 +11,7 @@ const HELP=[
 "If you clear your browser data, your work goes too, so save a copy now and then."]},
 {id:"closer",g:"Quotations",title:"Look closer",body:[
 "Tap Look closer beside a quotation to explode it with five lenses: Meaning, Imagery, Feeling, Writer’s aims and Link. Each lens has a question, a box for your note and a model note to compare with.",
-"Choose how much help you want: Guided, Icons and labels, Icons only, or On your own. Below the five you will find the method, what the line helps prove and, at Stretch, a word to zoom in on and a question to argue."]},
+"Choose how much help you want: Guided, Prompted, Icons or Alone. Help me read it gives the line in plain English, its key word and its method. Below the five: Into writing, what the line helps prove, the lines before and after it, the context that sharpens it and, at Stretch, two readings and a question to argue. Earlier and Later step through every line in the order of the novella."]},
 {id:"quotes",g:"Quotations",title:"About the quotations",body:[
 "Every quotation in this guide is checked word for word against the text of the novella, so you can trust the wording. Editions vary a little in punctuation, so if your copy differs, use your copy’s wording in class.",
 "If you cannot remember a line exactly in the exam, describe the moment accurately and explain it. Never invent a quotation."]},

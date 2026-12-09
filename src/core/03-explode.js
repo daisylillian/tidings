@@ -13,7 +13,7 @@ const LENSES=[
  ["f","Feeling","♥","What feelings are created?","How does the character feel? What is the tone and the mood? How does the narrator position the reader?"],
  ["a","Writer’s aims","🎯","Why present it like this?","What is Dickens doing here? What is he criticising, exposing or asking his readers to notice?"],
  ["l","Link","🔗","How does it connect beyond this line?","Where does this idea appear again? Does it link to a theme, to the structure, or to context that changes how we read it?"]];
-const EX_LVLS=[[1,"Guided"],[2,"Icons and labels"],[3,"Icons only"],[4,"On your own"]];
+const EX_LVLS=[[1,"Guided"],[2,"Prompted"],[3,"Icons"],[4,"Alone"]];
 const exLvl=()=>{const n=+S.exl;return n>=1&&n<=4?n:1};
 const exZoom=()=>V.exZoom||"passage";
 /* an icon from the look (ART.lens5, or ART.lens used as an object), else a plain character */
@@ -34,46 +34,46 @@ function exChainHTML(q,e){
   const link=ids=>arr(ids).filter(x=>QUOTE(x)).map(x=>`<button type="button" class="xb-lk" data-act="exGo" data-q="${x}">${QUOTE(x).sd?"<i>":"“"}${esc(exShort(QUOTE(x)))}${QUOTE(x).sd?"</i>":"”"}<small>${esc(actLabel(QUOTE(x).act))}</small></button>`).join("");
   const earlier=link(e.earlier),later=link(e.later);
   return earlier||later?`<div class="xb-chain">${earlier?`<div><p class="mono">Earlier: what sets it up</p>${earlier}</div>`:""}<div class="xb-here"><p class="mono">Here · ${esc(actLabel(q.act))}</p><p>${q.sd?"<i>":"“"}${esc(exShort(q))}${q.sd?"</i>":"”"}</p></div>${later?`<div><p class="mono">Later: where it pays off</p>${later}</div>`:""}</div>`:""}
+const LENS_AO={m:["AO1","AO2"],i:["AO2"],f:["AO1","AO2"],a:["AO2","AO1"],l:["AO1","AO3"]};
+/* one lens, after Hereafter's: the icon in a ring, the name, its AOs, one question; then the note and a model behind a link.
+   Guided adds the longer prompt; Icons keeps only the ring and the name; On your own hides the five for one box. */
 function lensBox(q,k){
-  const L=LENSES.find(x=>x[0]===k),model=lensModel(q,k),id=q.id;
-  return `<section class="xp-l" data-lens="${k}" aria-label="${esc(L[1])}"><span class="xp-ic" title="${esc(L[1])}">${lensIcon(k)}</span><h4 class="xp-h">${esc(L[1])}</h4>
-   <p class="xp-p">${esc(lensAsk(q,k))}</p><p class="xp-core">${esc(L[3])}</p>
-   <div class="xp-note">${ta("notes.lens."+id+"."+k,"Your note",3,L[1]+": your note")}
+  const L=LENSES.find(x=>x[0]===k),model=lensModel(q,k),id=q.id,ask=lensAsk(q,k);
+  return `<section class="xp-l" data-lens="${k}" aria-label="${esc(L[1])}"><div class="xp-top"><span class="xp-ic" title="${esc(L[1])}">${lensIcon(k)}</span><h4 class="xp-h">${esc(L[1])}</h4><span class="xp-ao">${(LENS_AO[k]||[]).map(a=>`<span class="ao-tag">${a}</span>`).join("")}</span></div>
+   <p class="xp-core">${esc(L[3])}</p>${ask&&ask!==L[3]?`<p class="xp-p">${esc(ask)}</p>`:""}
+   <div class="xp-note">${ta("notes.lens."+id+"."+k,"Your note…",2,L[1]+": your note")}
    ${model?`<button type="button" class="showm" data-act="showModel" data-lab="Show a model note" aria-expanded="false">Show a model note</button><p class="lmodel" hidden>${rich(model,{plain:true})}</p>`:""}</div></section>`}
 function exHTML(id){
   const q=QUOTE(id);if(!q||!q.ex)return "";const e=q.ex,list=exList(),i=list.findIndex(x=>x.id===id),prev=list[i-1],next=list[i+1];
-  const lvl=exLvl(),z=exZoom();
-  const methods=arr(e.method).map(m=>{const t=TERM(m);return t?`<li><b>${esc(t.term||m)}</b> ${rich(t.def||"")} <button type="button" class="link" data-act="addWord" data-w="${esc(t.term||m)}" data-m="${esc(t.def||"")}">Keep term</button></li>`:`<li><b>${esc(m)}</b></li>`}).join("");
+  const lvl=exLvl(),z=exZoom(),pt=typeof partOf==="function"?partOf(id):null,where=actLabel(q.act)+(pt?", "+pt.ref+" "+pt.t:q.moment?" · "+q.moment:"");
+  const methods=arr(e.method).map(m=>{const t=TERM(m);return t?`<div><dt>${esc(t.term||m)}</dt><dd>${rich(t.def||"")} <button type="button" class="link" data-act="addWord" data-w="${esc(t.term||m)}" data-m="${esc(t.def||"")}">Keep term</button></dd></div>`:`<div><dt>${esc(m)}</dt></div>`}).join("");
   const chain=exChainHTML(q,e);
-  const rv=arr(e.rv).length?`<div class="xb-rv">${arr(e.rv).map(r=>`<div><p class="mono">${esc(r.label||"One reading")}</p><p>${rich(r.text||"")}</p></div>`).join("")}</div><p class="note">Which has more evidence? The best answers choose one and still say what the other notices.</p>`:"";
-  const w=e.w&&e.w.word?`<p class="xb-zoom"><span class="mono">Zoom on one word</span> <b>${esc(e.w.word)}</b>${e.w.note?`: ${rich(e.w.note)}`:""}</p>`:"";
-  const st=e.st?`<p class="xb-q"><span class="mono">Argue it</span> ${rich(e.st)}</p>`:"";
-  const zoomLine={word:e.w&&e.w.word?`Take one word: <b>${esc(e.w.word)}</b>. What does it mean, suggest and do here?`:"Pick one word. What does it mean, suggest and do here?",passage:"Take the whole line. What is it doing, and how?",whole:"Step back to the whole play. Where else does this idea, image or choice appear?"}[z];
-  const nums=EX_LVLS.map(([v,l])=>[v,l]);
-  return `<div class="dlg-top">${PERSON(q.who)?`<span class="ex-cameo" aria-hidden="true">${personArt(q.who,"ex-m")}</span>`:""}<div><p class="mono">Look closer · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p><h2 class="h2s" id="ex-title" tabindex="-1">${esc(whoName(q.who,q))}</h2></div><button type="button" class="x" data-act="closeDlg">Close</button></div>
-  <details class="ex-set"${V.exSet?" open":""}><summary><span class="ex-set-h">Show, help and zoom</span><span class="ex-set-now">${esc(["","Must know","Useful","Stretch"][S.show]||"")} · ${esc((EX_LVLS.find(x=>x[0]===lvl)||[,""])[1])} · ${esc({word:"A word",passage:"The passage",whole:"The whole text"}[z]||"")}</span></summary>
-  <div class="ex-lvl"><span class="lab" id="ex-lab">Show</span><span class="seg" role="group" aria-labelledby="ex-lab">${showBtns()}</span><button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}">Recall</button></div>
-  <div class="ex-help"><span class="lab" id="ex-help-lab">How much help</span><span class="seg xp-lvls" role="group" aria-labelledby="ex-help-lab">${nums.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${l}</button>`).join("")}</span>
-   <span class="lab" id="ex-zoom-lab">Zoom</span><span class="seg xp-zoom" role="group" aria-labelledby="ex-zoom-lab">${segBtns("exZoom",z,[["word","A word"],["passage","The passage"],["whole","The whole text"]])}</span></div>
-  </details>
+  const rv=arr(e.rv).length?`<div class="xb-rv">${arr(e.rv).map(r=>`<div><p class="lab">${esc(r.label||"One reading")}</p><p>${rich(r.text||"")}</p></div>`).join("")}</div><p class="note">Which has more evidence? The best answers choose one and still say what the other notices.</p>`:"";
+  const st=e.st?`<p class="xb-q"><span class="lab">Argue it</span> ${rich(e.st)}</p>`:"";
+  const help=`<details class="ex-set xsup"${V.exSet!=null?(V.exSet?" open":""):(S.show===1?" open":"")}><summary><span class="lab">Help me read it</span> Plain English, the key word and the method</summary>
+   ${e.says?`<p class="xplain">${rich(e.says,{plain:true})}</p>`:""}
+   <dl class="xwords">${e.w&&e.w.word?`<div><dt>${esc(e.w.word)}</dt><dd>${rich(e.w.note||"",{plain:true})}</dd></div>`:""}${methods}</dl>
+   ${e.how?`<p class="xhow" data-d="2">${rich(e.how,{plain:true})}</p>`:""}
+   <p class="xsteps"><span class="lab">Then</span> 1 Say it in your own words. 2 Pick the most important word. 3 Open one lens at a time.</p></details>`;
+  const readAt=pt?`read.${pt.n}.${pt.pi+1}`:(q.act==="p"?"read.1":"");
+  return `<div class="dlg-top"><div><p class="lab">Look closer · ${esc(where)}</p><h2 class="h2s" id="ex-title" tabindex="-1">Five lenses, one line.</h2></div>
+   <div class="ex-ctl"><span class="seg xp-lvls" role="group" aria-label="How much help">${EX_LVLS.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${["","Guided","Prompted","Icons","Alone"][v]}</button>`).join("")}</span><button type="button" class="x" data-act="closeDlg">Close</button></div></div>
+  <div class="xnav"><button type="button" class="btn sm" data-act="exStep" data-q="${prev?prev.id:""}" ${prev?"":"disabled"} aria-label="Earlier quotation">← Earlier</button><span class="lab">${i+1} of ${list.length} in the order of the novella</span><button type="button" class="btn sm" data-act="exStep" data-q="${next?next.id:""}" ${next?"":"disabled"} aria-label="Later quotation">Later →</button></div>
+  ${help}
   <div class="xp" data-lvl="${lvl}" data-zoom="${z}">
-   <div class="xp-q" data-who="${esc(q.who)}"><blockquote class="ex-q"><p>${exQuoteHTML(q,e)}</p></blockquote><p class="xp-zoomline note">${zoomLine}</p>${z==="whole"?chain:""}<div class="ex-meta">${themeChips(q.themes)}</div></div>
+   <div class="xp-q" data-who="${esc(q.who)}"><blockquote class="ex-q"><p>${exQuoteHTML(q,e)}</p></blockquote><p class="xp-cap lab">${esc(whoName(q.who,q))} · ${esc(pt?pt.ref:actLabel(q.act))}</p><div class="xp-qa">${keepBtn(id)}</div><div class="ex-meta">${themeChips(q.themes)}</div></div>
    ${LENSES.map(L=>lensBox(q,L[0])).join("")}
-   <div class="xp-solo">${ta("ex."+id+".note","Explode it your own way: what does it mean, what does it show, how does it feel, what is Dickens doing, and where does it link?",7,"Your explosion of this quotation")}
-    <button type="button" class="showm" data-act="showAllModels" aria-expanded="false">Show the five model notes</button><div class="lmodel xp-models" hidden>${LENSES.map(L=>lensModel(q,L[0])?`<p><b>${esc(L[1])}.</b> ${rich(lensModel(q,L[0]),{plain:true})}</p>`:"").join("")}</div></div>
+   <div class="xp-solo"><p class="lab">Your analysis: meaning, image, feeling, aim, link</p>${ta("ex."+id+".note","Picture the five icons round the line. Which of them open it up?",6,"Your explosion of this quotation")}
+    <div class="row"><button type="button" class="btn sm" data-act="exLvl" data-v="3">Show me the icons</button><button type="button" class="showm" data-act="showAllModels" aria-expanded="false">Show the five model notes</button><div class="lmodel xp-models" hidden>${LENSES.map(L=>lensModel(q,L[0])?`<p><b>${esc(L[1])}.</b> ${rich(lensModel(q,L[0]),{plain:true})}</p>`:"").join("")}</div></div></div>
   </div>
-  <p class="note xp-note-all">You do not need all five every time. Use the lenses that help, and spend longest where the line is richest. Then let the notes turn into an argument.</p>
-  <h3 class="ex-h ex-beyond-h">Beyond the five</h3>
-  <div class="explode">
-   ${exBox("ex-method","Name the method","AO2",methods?`<ul class="xb-terms">${methods}</ul><p class="note">Name a method only to explain what it does here.</p>`:"",1)}
-   ${exBox("ex-context","Context","AO3",e.context?`<p>${rich(e.context,{plain:true})}</p>`:"",2)}
-   ${exBox("ex-arg","It helps prove","AO1",e.arg?`<p class="xb-claim">${cover(rich(e.arg,{plain:true}))}</p>`:"",1)}
-   ${exBox("ex-chain","Earlier and later","AO1",z==="whole"?"":chain,2)}
-   ${exBox("ex-into","Into writing","AO1",e.into?`<button type="button" class="xb-rev" data-act="showModel" data-lab="Tap to compare with a model" aria-expanded="false"><span class="mono">Try it first</span> Turn your notes into two or three sentences. Then tap to compare with a model.</button><div class="xb-into" hidden><p class="lab">A model to adapt, not the only answer</p><p>${rich(e.into,{plain:true})}</p><p class="row"><button type="button" class="btn sm" data-act="copyInto" data-q="${esc(q.id)}">Copy this sentence</button></p></div>`:"",2)}
-   ${exBox("ex-stretch","Two readings, a word, a question","AO1",rv+w+st,3)}
-  </div>
-  <div class="dlg-foot"><span class="row">${keepBtn(id)}<button type="button" class="btn" data-go="${q.act!=null&&ACTN(q.act)?"act."+q.act:"play"}">See it in ${esc(actLabel(q.act))}</button></span><span class="row">
-   <button type="button" class="btn sm" data-act="exStep" data-q="${prev?prev.id:""}" ${prev?"":"disabled"} aria-label="Previous quotation">← Previous</button><button type="button" class="btn sm" data-act="exStep" data-q="${next?next.id:""}" ${next?"":"disabled"} aria-label="Next quotation">Next →</button></span></div>`}
+  <p class="xtip">You do not need all five every time. Keep moving from the word, to the sentence, to the whole novella.</p>
+  ${e.into?`<button type="button" class="xb-rev" data-act="showModel" data-lab="Tap to compare with a model" aria-expanded="false"><span class="mono">Into writing</span> Turn your notes into two or three sentences first. Then tap to compare with a model.</button><div class="xb-into" hidden><p class="lab">A model, not the answer</p><p>${rich(e.into,{plain:true})}</p><p class="row"><button type="button" class="link" data-act="copyInto" data-q="${id}">Copy the model</button></p></div>`:""}
+  <section class="xuse">
+   <div class="xuse-arg ex-box ex-arg"><p class="lab">Use it as evidence <span class="ao-tag">AO1</span></p>${e.arg?`<p class="xclaim"><span class="lab">It helps prove</span>${cover(rich(e.arg,{plain:true}))}</p>`:""}${chain}<p class="xtip">Never leave a quotation alone: say what it proves, then connect it to a moment before and after.</p></div>
+   ${e.context?`<div class="xuse-ctx ex-box ex-context"><p class="lab">Context that sharpens it <span class="ao-tag">AO3</span></p><p>${rich(e.context,{plain:true})}</p>${goBtn("context","Open the context pages","sm")}</div>`:""}
+  </section>
+  ${rv||st?`<details class="xst ex-box ex-stretch" data-d="3"${S.show===3?" open":""}><summary><span class="lab">Stretch</span> Two readings, and a question to argue</summary>${rv}${st}</details>`:""}
+  <div class="dlg-foot"><span class="row">${readAt?`<button type="button" class="btn" data-go="${readAt}">Read it in the novella</button>`:""}<button type="button" class="btn" data-go="${q.act!=null&&ACTN(q.act)?"act."+q.act:"play"}">Open ${esc(actLabel(q.act))}</button><button type="button" class="btn" data-go="exam">How this earns marks</button></span></div>`}
 function openExplode(id,opener){
   const q=QUOTE(id);if(!q||!q.ex){toast("There is nothing to look closer at here yet");return}
   const d=$("#dlg");V.exId=id;if(opener)V.exOpener=opener;d.innerHTML=exHTML(id);d.className="ex-dlg";d.dataset.who=q.who;d.dataset.actn=q.act;
