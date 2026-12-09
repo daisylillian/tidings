@@ -152,7 +152,7 @@ const clinicPool=()=>CLN;
 function clinicView(){
   const pool=clinicPool();if(!pool.length)return `${head("Quotations","Interpretation clinic","")}${empty("No patients yet")}`;
   const st=gstate("clinic",()=>({i:0}));st.i=Math.max(0,Math.min(st.i,pool.length-1));const c=pool[st.i],done=nb("clinic."+c.id);
-  return `${head("Quotations","Interpretation clinic","A sentence that says too much needs treatment. Rewrite it so a careful reader would accept it, then compare with one repair.")}
+  return `${head("Quotations","Interpretation clinic","A sentence that says too much needs fixing. Rewrite it so a careful reader would accept it, then compare with one repair.")}
   <section class="panel flat clinic"><p class="count">Patient ${st.i+1} of ${pool.length}</p><p class="clinic-bad"><span class="badge lab-note">The sentence</span> ${esc(c.bad)}</p>
    <label class="lab" for="${fid("notes.clinic_text."+c.id)}">Your repair</label>${ta("notes.clinic_text."+c.id,"Add a tentative word, a short quotation, and say what the line does.",4,"Your repair")}
    <div class="row"><button type="button" class="btn pri" data-act="clinicShow" aria-pressed="${!!done}">${done?"Hide the repair":"Show one repair"}</button>${st.i>0?`<button type="button" class="btn" data-act="clinicGo" data-d="-1">← Previous</button>`:""}${st.i<pool.length-1?`<button type="button" class="btn" data-act="clinicGo" data-d="1">Next →</button>`:""}</div>

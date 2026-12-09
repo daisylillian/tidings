@@ -5,7 +5,7 @@ const PEOPLE=[
 tag:"Hard and sharp as flint, until he is not.",
 role:"A rich, solitary moneylender and the survivor of Scrooge and Marley, who is visited by four spirits in one night and wakes on Christmas morning a changed man.",
 arc:"changes",path:["refuses","remembers","watches","fears","acts"],
-prop:"The bed-curtains he will not let Old Joe’s customers sell",
+prop:"The bed-curtains he hugs in Stave 5: “not torn down, rings and all.”",
 first:"q03",
 summary:"Dickens begins with the finished adult: cold, solitary and sure that the poor are someone else’s business. Then he takes him to pieces. Stave 2 shows how the man was made (a neglected boy, a happy apprentice, a young man who chose Gain over Belle). Stave 3 shows whom his choices affect, and Stave 4 what they will add up to. Stave 5 tests the change in the places where he did harm: the street, the collector, Fred’s door and Bob’s wages. His change is fast, but it is not sudden: pity for his younger self, regret for the carol singer and a wish to speak to his clerk come long before the gravestone.",
 byAct:{
@@ -51,7 +51,7 @@ byAct:{
 key:["q08","q09","q74"],
 readings:[
 {label:"One reading: the voice of the book",text:"Fred says what Dickens wants readers to feel about Christmas, and he says it first, before any ghost appears."},
-{label:"Another reading: more than a mouthpiece",text:"His party also laughs at Scrooge. That gives pupils room to discuss the difference between laughing at someone and shutting them out."}],
+{label:"Another reading: more than a mouthpiece",text:"His party also laughs at Scrooge. Is there a difference between laughing at someone and shutting them out?"}],
 stretch:"Why does Dickens let Fred’s argument fail in Stave 1 and succeed in Stave 5?",
 foil:{id:"scrooge",why:"Fred shows the warmth Scrooge has chosen not to have."}},
 

@@ -58,7 +58,7 @@ readings:[
 stretch:"Which kindness in the book costs nothing, and does it matter more or less than the turkey?",pastq:["2025-ss","2021-ss"]},
 
 {id:"I",name:"Isolation and belonging",line:"Solitary as an oyster.",
-summary:"Scrooge learns a habit of withdrawal that echoes an earlier experience of being left out, then meets its consequences. The oyster, the empty street and the dark rooms become the solitary child at school, then a body no one watches over. The way back is through other people’s doors: Fred’s, above all. Belonging is not only a crowd: the lighthouse keepers are alone and warm, and a crowded city can still leave a man uncared for.",
+summary:"As a neglected boy Scrooge learns to withdraw, and the book shows him where that habit leads. The oyster, the empty street and the dark rooms become the solitary child at school, then a body no one watches over. The way back is through other people’s doors: Fred’s, above all. Belonging has little to do with crowds: the two lighthouse keepers are far from everyone and still warm, while a crowded city can leave a man uncared for.",
 through:[
 {act:1,moment:"The oyster",qid:"q04"},
 {act:1,moment:"Nobody stops him",qid:"q06"},

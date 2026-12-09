@@ -41,7 +41,7 @@ const UNTANGLE=[
  {q:"{Mrs. Cratchit|w} {left|v} {the room|o} alone—too nervous to bear witnesses—to take the pudding up and bring it in.",
   a:["Who acts?","What does she do?","What does she leave?"],
   p:"Mrs Cratchit went out of the room on her own, too nervous to have anyone watching, to fetch the pudding.",
-  why:"The dashes break in with her nerves, as she might. A pudding is a family drama in this house, which is the joke and the warmth of it."},
+  why:"The dashes break the sentence up, the way her nerves keep breaking in. A pudding is a family drama in this house, which is the joke and the warmth of it."},
  {q:"From the foldings of its robe, {it|w} {brought|v} {two children|o}; wretched, abject, frightful, hideous, miserable.",
   a:["Who acts? (It is the Spirit.)","What does it do?","What does it bring out?"],
   p:"From the folds of its robe, the Spirit brought out two children: poor, wretched, frightening, ugly and miserable.",

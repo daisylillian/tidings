@@ -4,6 +4,9 @@ The page is one HTML fragment, `dist/tidings.html`, joined from `src/` in the or
 
 Tidings was forked from Reckoning on 7 Dec 2026 and rebuilt for *A Christmas Carol* on 8 Dec 2026 (first build, PR #1). The engine keeps Reckoning's structure, so Reckoning's docs are a guide to anything not written down here; the differences are below.
 
+## Writing the copy
+Pupil copy follows the No AI-isms rule in CLAUDE.md. Since the clarity pass (9 Dec 2026), the Look closer model notes (`lens` in `quotes.js`) are short, concrete sentences a Year 10 pupil can say aloud: name the thing, the word or the picture, and avoid abstract nouns ("legible", "material basis", "coexist"). Where `ex.says` and `ex.arg` repeat `lens.m` and `lens.a`, keep them the same text. The page never mentions department notes or files.
+
 ## Map of `src/`
 | Piece | What it holds |
 |---|---|
