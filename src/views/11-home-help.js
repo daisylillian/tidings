@@ -50,9 +50,11 @@ VIEWS.home=()=>{
  </div>
  <div class="bk-title prog-leaf">
   ${res?`<button type="button" class="ribbon" data-go="${esc(res.key)}" aria-label="Ribbon: continue reading at ${esc(res.title)}"></button>`:`<i class="ribbon" aria-hidden="true"></i>`}
-  <p class="pg-pres">Charles Dickens’s</p>
-  <h1 class="home-title" data-egg="title">A Christmas Carol</h1>
-  <p class="pg-play">A ghost story of Christmas in five staves, published in December 1843. This is the English Department’s guide to it.</p>
+  <h1 class="home-title" data-egg="title">A Christmas Carol.</h1>
+  <p class="tp-prose">In prose.</p>
+  <p class="tp-being">Being a Ghost Story of Christmas.</p>
+  <p class="tp-by">By Charles Dickens</p>
+  <p class="pg-play">In five staves, first published in December 1843. Newly bound with a guide, for the use of scholars who would know it well.</p>
   <figure class="bk-hero">${coverArt("home")}<figcaption>Christmas Eve, 1843. <span>Fog in the City, a clerk’s fire of one coal, and a door-knocker about to change its face.</span></figcaption></figure>
   <ul class="bk-stats">${stats.map(([v,l])=>`<li><b>${v}</b><span>${l}</span></li>`).join("")}</ul>
   <p class="tp-meta">AQA GCSE English Literature · ${esc(SITE.paper)}</p>

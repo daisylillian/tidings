@@ -30,6 +30,7 @@ src/features/year.js
 src/features/progress.js
 src/views/12-trace-arcs.js
 src/views/13-write.js
+src/views/15-extract.js
 src/views/14-organiser.js
 src/features/hub.js
 src/features/recall.js

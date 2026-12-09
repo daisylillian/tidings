@@ -65,7 +65,7 @@
  --chill:0%;--pf:.85;
  /* type, one job each: Abril Fatface for the wordmark and big titles (an 1840s fat face, as on a part-issue wrapper),
     Old Standard TT for heads, figures and the italic notes, Libre Caslon Text for reading, Libre Franklin for controls */
- --f-poster:"Abril Fatface","Didot",Georgia,serif;--w-poster:400;
+ --f-poster:"Playfair Display","Didot",Georgia,serif;--w-poster:400;
  --f-head:"Old Standard TT","Didot",Georgia,serif;
  --f-bill:"Libre Franklin","Franklin Gothic Medium",system-ui,sans-serif;
  --f-ui:"Libre Franklin","Franklin Gothic Medium",system-ui,sans-serif;

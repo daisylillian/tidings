@@ -52,6 +52,10 @@ html[data-tap="large"] .subnav button{min-height:44px}
 .ghub .gstub .gc-e{grid-column:1;width:28px;height:28px;margin:0;position:static;display:block}
 .ghub .gstub .gc-e svg{width:100%;height:100%;display:block}
 .ghub .gstub b{grid-column:2;font-family:var(--f-head);font-size:1.05rem;font-weight:500;line-height:1.2;margin:0}
+.ghub .gstub .gc-e{grid-row:1/span 2;align-self:center}
+.ghub .gstub b{grid-row:1;align-self:end}
+.ghub .gstub .gc-d{grid-column:2;grid-row:2;font-size:.86rem;line-height:1.35;color:var(--muted);margin:1px 0 0;align-self:start}
+.ghub .gstub .chip{grid-row:1/span 2;align-self:center;min-height:0;max-width:12em;overflow:hidden;text-overflow:ellipsis}
 .ghub .gstub .chip{grid-column:3;margin:0;font-family:var(--f-mono);font-size:.72rem;padding:2px 7px;white-space:nowrap}
 .ghub .gstub:disabled{opacity:.55}
 .ghub .gstub.due{border-color:var(--red);background:color-mix(in oklab,var(--card),var(--red) 6%)}

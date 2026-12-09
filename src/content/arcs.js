@@ -11,7 +11,19 @@ const ARCS=[
 {who:"fred",label:"Fred",pts:[
  {v:9,why:"He refuses to quarrel and invites his uncle anyway."},{v:9,why:"Absent, but Fan’s “large heart” lives on in him."},
  {v:9,why:"He toasts Scrooge at his party and says he will keep asking."},{v:10,why:"In the vision he has been kind to Bob after Tim’s death."},
- {v:10,why:"He welcomes Scrooge without a word of reproach."}]}];
+ {v:10,why:"He welcomes Scrooge without a word of reproach."}]},
+{who:"bob",label:"Bob Cratchit",pts:[
+ {v:8,why:"He wishes Scrooge a merry Christmas, though Scrooge has kept his fire to “one coal”, and runs home to play blind-man’s buff."},
+ {v:8,why:"Absent, but Fezziwig’s warehouse shows the kind of master Bob deserves."},
+ {v:9,why:"He insists on the toast to “the Founder of the Feast” when his wife will not, and carries Tim home on his shoulder."},
+ {v:9,why:"In his grief he still speaks well of Fred and asks the family to remember Tim kindly."},
+ {v:10,why:"He is late, then raised, warmed and helped. His kindness has not changed; his chances have."}]},
+{who:"mrsc",label:"Mrs Cratchit",pts:[
+ {v:7,why:"Not yet seen."},
+ {v:7,why:"Not yet seen."},
+ {v:6,why:"She makes the meal a feast, but calls Scrooge “odious, stingy, hard, unfeeling” and drinks to him only for Bob’s sake and the Day’s."},
+ {v:9,why:"She hides her tears from Bob and comforts the children."},
+ {v:9,why:"Her anger was never cruelty. In Stave 5 the family’s life changes around her."}]}];
 const RELATIONS=[
 {a:"scrooge",b:"marley",kind:"work",label:"Business partners",note:"Partners for many years; Marley is Scrooge’s double, and his warning."},
 {a:"scrooge",b:"fred",kind:"family",label:"Uncle and nephew",note:"Fred keeps inviting him, and in Stave 5 Scrooge asks to be let in."},

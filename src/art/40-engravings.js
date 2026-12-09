@@ -13,10 +13,13 @@
 (()=>{
  if(typeof ART==="undefined")return;
  const NS='xmlns="http://www.w3.org/2000/svg"';
- const P=(c,d)=>`<path class="${c}" d="${d}"/>`;
- const C=(c,x,y,r)=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
- const E=(c,x,y,rx,ry,t)=>`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"${t?` transform="${t}"`:""}/>`;
- const R=(c,x,y,w,h,r)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:""}/>`;
+ /* every washed shape (qk) also carries its own modelling: a copy laid in engraver's hatching that fades in towards the
+    shadow side, lower right, so a shape reads as turned in the light rather than flat. Shown on plates and covers only. */
+ const M=(c,s)=>/^qk\b/.test(c)?s+s.replace(/class="[^"]*"/,'class="qm"'):s;
+ const P=(c,d)=>M(c,`<path class="${c}" d="${d}"/>`);
+ const C=(c,x,y,r)=>M(c,`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`);
+ const E=(c,x,y,rx,ry,t)=>M(c,`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"${t?` transform="${t}"`:""}/>`);
+ const R=(c,x,y,w,h,r)=>M(c,`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:""}/>`);
  const L=(c,d,w)=>`<path class="${c}" d="${d}" style="stroke-width:${w||2}"/>`;
  const G=(t,b,c)=>`<g${t?` transform="${t}"`:""}${c?` class="${c}"`:""}>${b}</g>`;
  const at=(x,y,s,b,r)=>G(`translate(${x} ${y})${r?` rotate(${r})`:""} scale(${s}) translate(-32 -32)`,b);
@@ -28,7 +31,7 @@
   for(let i=10;i>=0;i--){const t=i/10,s=Math.sin(Math.PI*t)*w*(i%2?1:.62);pts.push([t*l,s])}
   const r=a*Math.PI/180,co=Math.cos(r),si=Math.sin(r);
   const d="M"+pts.map(([u,v])=>f(x+u*co-v*si)+" "+f(y+u*si+v*co)).join("L")+"Z";
-  return P(c||"qk",d)+L("qsp",`M${f(x+l*.08*co)} ${f(y+l*.08*si)}L${f(x+l*.9*co)} ${f(y+l*.9*si)}`,Math.max(.6,l*.03))};
+  return P(c||"ql",d)+L("qsp",`M${f(x+l*.08*co)} ${f(y+l*.08*si)}L${f(x+l*.9*co)} ${f(y+l*.9*si)}`,Math.max(.6,l*.03))};
  const berries=(x,y,s)=>C("qr",x,y,3.2*s)+C("qr",x+5*s,y+2*s,3*s)+C("qr",x+1.6*s,y+5.6*s,2.9*s)+C("qp",x-1*s,y-1*s,.8*s);
  const sprig=(x,y,s,a)=>G(`translate(${x} ${y}) rotate(${a||0}) scale(${s})`,leaf(0,0,26,-150)+leaf(0,0,26,-30)+leaf(0,0,22,-95)+berries(-2,-2,1));
  const links=(x0,y0,x1,y1,n,c)=>{let o="";const dx=(x1-x0)/n,dy=(y1-y0)/n,a=Math.atan2(dy,dx)*180/Math.PI,len=Math.hypot(dx,dy);
@@ -38,11 +41,16 @@
  /* ================= THE SYMBOLS: 64 by 64, centred on 32, 32 ================= */
  const S={
   /* Marley's knocker: a brass face on its plate, the ring hanging below */
-  knocker:()=>C("qk",32,25,18)+C("qg",32,25,15)+P("qh","M17 25A15 15 0 0 0 47 25A15 12 0 0 1 17 25Z")+E("qk",26,22,2.6,1.8)+E("qk",38,22,2.6,1.8)+P("qk","M30.6 24H33.4L34.6 30H29.4Z")+L("qs","M26 33Q32 36.4 38 33",1.8)+L("qs","M19 15Q24 10 29 13M45 15Q40 10 35 13",1.4)+C("qk",32,40,2.6)+`<circle class="qs" cx="32" cy="49" r="10" style="stroke-width:4"/>`,
+  /* the knocker: a lion's-head boss with a curled mane, and the ring hanging from its mouth (redrawn 8 Dec 2026) */
+  knocker:()=>P("qk","M"+Array.from({length:97},(_,i)=>{const t=i/96*Math.PI*2,r=16+3*Math.abs(Math.sin(t*7));return f(32+r*Math.sin(t))+" "+f(24-r*Math.cos(t))}).join("L")+"Z").replace('class="qk"','class="qk qmane"')
+   +L("qs",Array.from({length:14},(_,i)=>{const t=(i+.5)/14*Math.PI*2;return `M${f(32+13*Math.sin(t))} ${f(24-13*Math.cos(t))}Q${f(32+17*Math.sin(t+.12))} ${f(24-17*Math.cos(t+.12))} ${f(32+17*Math.sin(t+.3))} ${f(24-17*Math.cos(t+.3))}`}).join(""),.8)
+   +P("qg","M32 10C40 10 45 16 45 24C45 32 39 37 32 37C25 37 19 32 19 24C19 16 24 10 32 10Z")+P("qh","M38 11C44 15 46 23 43 31C41 34 37 36 34 37C39 30 40 19 38 11Z")
+   +L("qs","M23 18L30 20M41 18L34 20M32 21V29Q30 31 28 30M32 29Q34 31 36 30M27 34Q32 32.4 37 34M22 27Q23 31 26 33M42 27Q41 31 38 33",1)+E("qk",27,23,2.4,1.5)+E("qk",37,23,2.4,1.5)+C("qs",27,23,.5)+C("qs",37,23,.5)
+   +`<circle class="qs" cx="32" cy="49" r="10" style="stroke-width:3.6"/>`+L("qsp","M25 50A7 7 0 0 0 30 57",1),
   /* a chamber candlestick */
   candle:()=>C("qgl an-gl",32,13,13)+P("qg","M32 3C35.6 8 36.6 11.4 36.6 13.8A4.6 4.6 0 0 1 27.4 13.8C27.4 11.4 28.4 8 32 3Z")+P("qr","M32 9C33.4 11.4 34 12.8 34 14A2 2 0 0 1 30 14C30 12.8 30.6 11.4 32 9Z")+R("qk",31.4,17,1.2,3)+R("qk",26,20,12,30,1)+P("qh","M33 21H37V49H33Z")+L("qsp","M28.6 23V45",1.2)+R("qk",23,48,18,4,1)+E("qk",32,54,22,5.2)+E("qp",32,53,15,2.2)+`<circle class="qs" cx="54" cy="50" r="4.4" style="stroke-width:2.4"/>`,
   /* the extinguisher cap */
-  cap:()=>P("qk","M32 4L46 50H18Z")+C("qk",32,4,3)+P("qh","M32 8L44 48H36Z")+R("qr",22,38,20,4)+E("qk",32,51,16,3.6)+L("qsp","M28 14L22 44",1.2),
+  cap:()=>C("qgl an-gl",32,54,16)+P("qg","M20 50H44L52 60H12Z").replace('class="qg"','class="qg" opacity=".55"')+L("qs","M14 58L8 62M24 58L22 63M40 58L42 63M50 58L56 62",1)+P("qk","M32 6L45 50H19Z")+P("qh","M32 8L44 48H37Z")+L("qs","M24 36H40M26 28H38M22 44H42",1)+C("qk",32,5,2.6)+L("qs","M43 42C51 42 56 38 56 31",2)+C("qk",56,30,2.6)+R("qr",19,47,26,3),
   /* a sprig of holly */
   holly:()=>sprig(32,30,1),
   /* two bells and a bow */
@@ -58,7 +66,7 @@
   /* a key */
   key:()=>`<circle class="qs" cx="18" cy="32" r="9.5" style="stroke-width:5"/>`+R("qk",27,29.6,31,4.8,1)+R("qk",47,34,4.6,9)+R("qk",53,34,4.4,6.4)+C("qg",18,32,3),
   /* a purse and three sovereigns */
-  purse:()=>P("qk","M20 20C14 26 10 36 12 46C14 56 50 56 52 46C54 36 50 26 44 20Z")+P("qh","M40 22C46 30 49 38 47 48C45 52 42 53 38 54Z")+R("qk",19,15,26,6,2)+L("qsr","M22 18C26 24 38 24 42 18",2)+[[14,58],[26,59],[38,58.6]].map(([x,y])=>E("qg",x+8,y,6,2.4)).join(""),
+  purse:()=>P("qk","M24 18C16 24 10 34 11 44C12 54 22 58 32 58S52 54 53 44C54 34 48 24 40 18Z")+P("qh","M44 22C50 30 52 40 50 48C48 53 44 56 39 57C45 48 46 34 44 22Z")+L("qs","M28 22C25 32 24 44 26 54M36 22C38 32 39 44 37 55M32 23V56M24 24C20 32 18 40 19 48",.7)+P("qk","M22 9L26 13L29 8L32 13L35 8L38 13L42 9L41 19H23Z")+L("qs","M26 13V18M32 13V18M38 13V18",.6)+L("qsr","M21 19C27 23 37 23 43 19",2)+L("qsr","M43 19C47 22 48 27 46 31",1.4)+C("qr",46,32,2)+E("qg",13,59,7,2.2)+E("qg",13,56,7,2.2)+E("qg",13,53,7,2.2)+E("qg",54,58,6,2.2),
   /* the ledger: an open book, ruled in columns */
   ledger:()=>P("qk","M4 18Q18 12 31 18V56Q18 50 4 56Z")+P("qk","M60 18Q46 12 33 18V56Q46 50 60 56Z")+L("qsp","M8 26H28M8 32H28M8 38H28M8 44H28M36 26H56M36 32H56M36 38H56M36 44H56",1)+L("qsr","M22 17V51M50 17V51",1.2)+L("qsp","M24 29H27M24 35H27M52 29H55M52 41H55",1.4),
   /* a quill in its inkpot */
@@ -68,11 +76,11 @@
   /* the church tower and its clock */
   tower:()=>P("qk","M22 62V22L32 4L42 22V62Z")+C("qp",32,30,6)+L("qs","M32 30V26M32 30L35 31",1.4)+R("qp",28.4,42,7.2,12,3.6)+P("qh","M34 22H42V62H34Z")+R("qk",18,20,28,3)+P("qp","M22 22L32 6L33 7.4L24 22Z"),
   /* the gravestone, with snow on its shoulders */
-  grave:()=>P("qk","M14 58V24C14 12 22 6 32 6S50 12 50 24V58Z")+P("qh","M40 9C46 13 50 18 50 24V58H42Z")+P("qp","M14 24C14 12 22 6 32 6S50 12 50 24C46 20 42 22 40 18C36 14 30 16 27 14C22 13 18 18 14 24Z")+L("qsp","M22 30H42M24 36H40M26 42H38",1.6)+P("qk","M4 58Q32 52 60 58V62H4Z")+L("qs","M54 58C54 46 56 40 60 36M56 46L60 44",1.4),
+  grave:()=>P("qk qside","M48 22C48 14 46 9 42 7C48 8 52 14 52 22V58H48Z")+P("qh","M48 16H52V58H48Z")+P("qk","M16 58V22C16 12 23 6 32 6S48 12 48 22V58Z")+L("qs","M20 22C20 14 25 10 32 10S44 14 44 22",.5)+`<text x="32" y="30" text-anchor="middle" style="font:700 4.6px Georgia,serif;letter-spacing:.2px;fill:var(--st-ink,var(--lp-ink))">EBENEZER</text><text x="32" y="37" text-anchor="middle" style="font:700 4.6px Georgia,serif;letter-spacing:.2px;fill:var(--st-ink,var(--lp-ink))">SCROOGE</text>`+L("qs","M24 42H40M26 46H38",.5)+L("qs","M21 47L25 50L23 54",.6)+P("qk qgrass","M2 58Q32 54 62 58V63H2Z")+L("qs","M8 58C8 50 11 46 14 43M13 58C14 52 17 48 20 46M18 58C18 54 20 52 22 51M46 58C47 52 50 48 54 46M52 58C53 52 56 50 60 48",1)+leaf(56,47,9,-60),
   /* Tiny Tim's crutch */
   crutch:()=>G("rotate(14 32 32)",R("qk",22,4,20,5,2.4)+L("qs","M26 8L30 40M38 8L34 40",3)+R("qk",26.6,24,10.8,3)+R("qk",29.6,39,4.8,20,1)+R("qr",29,56,6,4,1))+sprig(48,52,.42,10),
   /* the Ghost of Christmas Yet to Come: a hooded shape and a pointing hand */
-  phantom:()=>P("qk","M30 4C20 4 15 14 15 26C15 34 18 38 16 46C14 54 10 58 8 62H50C48 56 44 50 43 42C42 34 45 28 44 20C43 10 38 4 30 4Z")+P("qh","M38 6C44 12 46 22 44 30C42 38 44 48 50 62H42C40 52 38 40 40 28C41 20 40 12 38 6Z")+E("qk",22,22,5,7)+P("qk","M40 30L56 24L58 26L44 36Z")+P("qp","M52 24.6L60 22L61 24L54 26.4ZM53 26.6L58 26L58 27.6L54 28Z"),
+  phantom:()=>P("qk","M30 4C20 4 15 13 15 25C15 34 17 40 15 48C13 55 9 59 7 62H52C49 56 45 49 44 41C43 33 46 27 45 19C44 9 39 4 30 4Z")+P("qh","M38 6C44 12 46 22 44 30C42 38 44 48 50 62H42C40 52 38 40 40 28C41 20 40 12 38 6Z")+P("qk qvoid","M23 15C23 10 26 8 30 8C35 8 38 11 38 16C38 22 35 27 30 27C26 27 23 21 23 15Z")+L("qsp","M22 32C21 42 19 51 15 60M29 31C29 43 28 52 26 61M36 32C37 43 39 52 43 61",.7)+P("qk","M40 30L54 24L56 27L44 36Z")+L("qs","M55 25L62 21M55.6 26.2L62.6 25M55.4 27.2L60.6 29",1.1),
   /* the Ghost of Christmas Present's torch, in the shape of Plenty's horn */
   torch:()=>C("qgl an-gl",44,14,14)+P("qk","M10 58C8 44 18 30 34 24L42 32C30 36 20 46 18 58Z")+P("qh","M14 54C14 44 22 34 34 28L36 30C26 36 20 44 18 56Z")+E("qk",38,28,6,3,"rotate(-45 38 28)")+P("qg","M44 4C50 10 52 16 50 22C48 26 44 28 40 26C36 24 36 18 40 14C40 18 42 18 43 16C44 12 42 8 44 4Z")+P("qr","M44 12C47 16 47 20 45 23C43 24 41 23 41 21C41 19 43 17 44 12Z")+L("qs","M10 58L18 58",2),
   /* the Ghost of Christmas Past: a clear jet of light */
@@ -80,15 +88,15 @@
   /* Fezziwig's fiddle and bow */
   fiddle:()=>G("rotate(-30 32 32)",P("qk","M32 22C26 22 22 25 22 30C22 33 24 34 24 36C24 38 21 40 21 44C21 51 26 56 32 56S43 51 43 44C43 40 40 38 40 36C40 34 42 33 42 30C42 25 38 22 32 22Z")+P("qh","M36 23C40 25 42 28 41 32C40 35 40 37 41 40C43 46 41 52 36 55Z")+L("qsp","M28 38Q26 41 28 44M36 38Q38 41 36 44",1.4)+R("qk",30.6,6,2.8,17)+C("qk",32,5,3)+R("qk",28,46,8,3))+L("qs","M8 14L56 50",1.6)+L("qsr","M6 12L10 16",3),
   /* Belle's locket */
-  locket:()=>links(32,4,32,22,3)+P("qr","M32 56C22 48 14 42 14 33C14 27 18 23 23 23C27 23 30 25 32 28C34 25 37 23 41 23C46 23 50 27 50 33C50 42 42 48 32 56Z")+P("qg","M32 50C25 44 19 40 19 33C19 30 21 28 23.6 28C27 28 30 31 32 34C34 31 37 28 40.4 28C43 28 45 30 45 33C45 40 39 44 32 50Z").replace('class="qg"','class="qg" opacity=".5"')+L("qsp","M22 31C23 29 25 28 27 28.4",1.4),
+  locket:()=>links(32,2,32,20,3)+`<circle class="qs" cx="32" cy="23" r="3" style="stroke-width:1.8"/>`+E("qg",32,42,14,17)+E("qg",32,42,10.5,13.4)+P("qh","M40 29C45 33 47 40 45 48C44 53 41 56 37 58C42 50 43 38 40 29Z")+L("qs","M32 33C28 35 27 39 29 42C31 45 35 44 35 41C35 38 31 38 30 41M32 51C36 49 37 45 35 42",.8)+L("qsp","M22 36C23 32 26 29 29 28",1),
   /* Ignorance and Want: two children, close together */
-  children:()=>C("qk",22,18,7)+P("qk","M12 62C12 44 14 30 22 28C30 30 32 44 32 62Z")+C("qk",42,22,6.4)+P("qk","M32 62C32 46 34 34 42 32C50 34 52 46 52 62Z")+P("qh","M44 34C48 36 50 46 50 62H44Z")+L("qsp","M16 48L28 50M36 50L48 52",1)+P("qk","M4 62Q32 58 60 62V64H4Z"),
+  children:()=>P("qk qrobe","M0 2H64V10C56 16 46 12 38 16C28 21 16 14 8 18L0 20Z")+[6,14,22,30,38,46,54].map((x,i)=>C("qp",x,[16,15,17,15,14,14,12][i],2.2)).join("")+C("qk",22,22,6)+P("qh","M17 18C19 14 25 14 28 18C26 17 21 17 17 18Z")+L("qs","M20 21.5H21M23.5 21.5H24.5M21 26Q22.4 25 24 26",.8)+P("qk","M12 62L14 38C14 31 17 28 22 28C27 28 30 31 30 38L31 62L27 58L24 63L20 58L16 63Z")+L("qs","M18 34L17 50M26 34L27 50",.6)+C("qk",43,27,5.4)+P("qh","M38.6 25C40 21 46 21 48 24C45 23 42 23 38.6 25Z")+L("qs","M41 27H42M44.4 27H45.4M42 31Q43.2 30 44.6 31",.8)+P("qk","M34 62L35 42C35 36 38 33 43 33C48 33 51 36 51 42L52 62L48 59L45 63L41 59L37 63Z")+P("qh","M46 34C50 36 51 40 51 46L52 62L48 59Z")+L("qs","M33 46C30 44 30 40 33 39M53 46C56 44 56 40 53 39",1),
   /* the workhouse: a long block of barred windows and a bell-cote */
   workhouse:()=>P("qk","M4 58V24L32 12L60 24V58Z")+R("qk",29,4,6,10)+P("qk","M27 6L32 1L37 6Z")+[10,20,40,50].map(x=>[28,40].map(y=>R("qp",x-2.6,y,5.2,7)+L("qs",`M${x} ${y}V${y+7}`,.8)).join("")).join("")+P("qp","M26 58V44A6 6 0 0 1 38 44V58Z")+L("qs","M29 44V58M32 42V58M35 44V58",1)+P("qh","M44 22L60 24V58H44Z"),
   /* the scales */
   scales:()=>C("qk",32,9,3.6)+R("qk",30.4,11,3.2,40)+P("qk","M20 57H44L41 51H23Z")+G("rotate(-8 32 16)",R("qk",8,14.4,48,3.2,1.6)+L("qs","M11 17L5 37M11 17L17 37M53 17L47 37M53 17L59 37",1.2)+P("qg","M3 37H19A8 8 0 0 1 3 37Z")+P("qk","M45 37H61A8 8 0 0 1 45 37Z")),
   /* the prize turkey */
-  turkey:()=>[0,1,2,3,4,5,6].map(i=>{const a=(-75+i*25)*Math.PI/180;return P(i%2?"qh":"qk",`M24 38L${f(24+26*Math.sin(a)-5*Math.cos(a))} ${f(38-26*Math.cos(a)-5*Math.sin(a))}L${f(24+26*Math.sin(a)+5*Math.cos(a))} ${f(38-26*Math.cos(a)+5*Math.sin(a))}Z`)}).join("")+E("qk",34,42,16,13)+P("qk","M44 36C46 28 46 20 50 16C54 14 56 18 54 22L52 26C50 30 50 34 48 38Z")+P("qr","M54 20C56 22 56 26 54 28C53 26 53 23 54 20Z")+P("qg","M55 17L59 18L55 19Z")+L("qs","M30 54L28 62M38 54L40 62",2.2),
+  turkey:()=>E("qk qplat",32,53,29,7)+E("qp",32,52,23,4.4)+P("qk","M11 47C11 33 21 25 33 25C46 25 54 33 54 45C54 49 50 51 46 51H16C13 51 11 49 11 47Z")+P("qh","M44 28C51 32 54 39 54 45C54 48 52 50 48 50C50 43 49 34 44 28Z")+L("qsp","M18 38C22 31 28 29 34 29M20 44C24 39 30 37 36 37",.9)+L("qs","M33 25C32 33 32 42 34 51",.6)+P("qk","M41 41C47 37 53 31 55 26L58 28C57 35 51 42 45 45Z")+P("qp","M55 24L59 21L61 25L58 28Z")+L("qs","M55 24L59 21L61 25L58 28Z",.6)+P("qk","M22 41C16 37 10 32 8 27L5 29C7 36 13 42 19 45Z")+P("qp","M8 25L4 22L3 26L5 29Z")+L("qs","M8 25L4 22L3 26L5 29Z",.6)+sprig(14,56,.34,-20),
   /* a lantern */
   lantern:()=>C("qgl an-gl",32,36,22)+`<circle class="qs" cx="32" cy="6" r="4" style="stroke-width:2.2"/>`+P("qk","M20 18H44L40 10H24Z")+R("qk",18,18,28,4)+R("qg",22,22,20,26)+L("qs","M22 22V48M32 22V48M42 22V48",2.4)+P("qr","M32 30C34 34 35 36 35 38A3 3 0 0 1 29 38C29 36 30 34 32 30Z")+R("qk",18,48,28,4)+P("qk","M22 52H42L38 58H26Z"),
   /* a holly wreath with a red bow */
@@ -106,13 +114,13 @@
   /* a bowl of gruel and its spoon */
   bowl:()=>L("qs","M24 18C22 14 26 12 24 8M32 18C30 14 34 12 32 8M40 18C38 14 42 12 40 8",1.4)+E("qp",32,30,22,5)+P("qk","M10 30H54C54 44 44 52 32 52S10 44 10 30Z")+P("qh","M40 31H54C53 42 47 49 40 51Z")+E("qk",32,54,10,2.4)+L("qs","M46 24L58 14",2.6),
   /* a grate with one coal */
-  coal:()=>R("qk",8,8,48,6)+P("qk","M12 14H52V56H12ZM16 18V52H48V18Z")+R("qk",18,40,28,3)+L("qs","M22 43V52M28 43V52M34 43V52M40 43V52",2)+P("qk","M28 40C28 34 32 32 36 34C38 36 38 40 36 40Z")+P("qr","M31 34C32 30 34 30 34 27C36 30 36 32 35 34Z"),
+  coal:()=>P("qk qcoal","M18 30L22 22L27 26L31 19L36 24L41 20L45 26L48 30Z")+L("qsp","M24 25L26 24M33 22L34 21M41 24L43 23",.8)+P("qk","M12 54C10 44 12 34 18 28H46L57 18L60 21L54 32C56 40 56 48 52 54Z")+P("qh","M46 30L54 32C56 40 56 48 52 54H45C49 46 49 38 46 30Z")+L("qs","M12 41H55M13 48H54",.9)+[16,24,32,40,48].map(x=>C("qk",x,41,.9)).join("")+R("qk",14,54,38,4,1)+L("qs","M24 28C24 16 40 16 40 28",2.4),
   /* an oyster, shut */
-  oyster:()=>P("qk","M6 40C8 24 22 12 38 12C50 12 58 20 58 30C58 42 46 52 30 52C16 52 6 48 6 40Z")+L("qsp","M12 40C16 30 26 22 40 18M16 46C22 36 32 28 48 22M24 50C30 42 40 34 54 30",1.3)+P("qh","M40 14C52 14 58 22 57 32C55 42 46 50 34 52C44 44 50 34 48 24C47 20 44 16 40 14Z"),
+  oyster:()=>P("qk","M6 42C10 52 22 58 34 57C46 56 56 50 58 40C50 44 40 46 30 46C20 46 12 45 6 42Z")+P("qh","M46 44C52 43 56 42 58 40C56 48 50 53 42 56Z")+L("qs","M14 48C22 52 30 54 40 53M22 54C30 56 38 56 46 54",.6)+E("qp",31,41,22,4)+C("qp",30,40,4.2)+`<circle class="qs" cx="30" cy="40" r="4.2" style="stroke-width:.9"/>`+L("qs","M28.4 38.6A2 2 0 0 1 30.6 37.8",.7)+P("qk","M8 38C10 26 20 12 36 8C46 6 54 10 57 18C58 26 56 32 52 36C44 34 34 34 24 35C16 36 11 37 8 38Z")+L("qs","M14 34C20 26 26 18 36 12M22 34C27 26 33 18 42 11M30 33C35 26 40 20 48 13M38 33C42 28 47 22 54 18M46 34C49 30 53 26 56 25",.7)+P("qh","M50 12C55 16 58 22 56 30C54 33 52 35 50 35C53 28 53 19 50 12Z"),
   /* a Christmas card, holly in the corner */
   card:()=>G("rotate(-6 32 32)",R("qr",10,8,44,50,1)+R("qp",13,11,38,44)+R("qs",16,14,32,38).replace("/>",` style="stroke-width:.8"/>`)+L("qs","M22 40H42M24 45H40",1.4)+C("qk",32,28,6)+P("qk","M26 28L32 20L38 28Z"))+sprig(16,14,.42,-20),
   /* a ghost: an outline that will not hold still, and a length of chain */
-  ghost:()=>`<path class="qs" d="M32 4C22 4 17 12 17 22V50L22 46L26 52L32 46L38 52L42 46L47 50V22C47 12 42 4 32 4Z" style="stroke-width:2.2;stroke-dasharray:3 2.4"/>`+L("qs","M23 12C26 4 38 4 41 12",2.4)+E("qk",27,22,2.4,3)+E("qk",37,22,2.4,3)+links(10,58,54,58,6),
+  ghost:()=>P("qk qghost","M32 6C25 6 21 11 21 18C21 24 24 28 26 30C20 33 16 40 16 50L14 62H50L48 50C48 40 44 33 38 30C40 28 43 24 43 18C43 11 39 6 32 6Z")+L("qs","M22 40L24 62M42 40L40 62M32 34V62",.5)+P("qk qband","M20 16C20 23 24 29 32 30C40 29 44 23 44 16L40 17C40 23 37 26 32 26C27 26 24 23 24 17Z")+P("qk qband","M29 6L32 1L35 6L32 8Z")+C("qk",28,19,1.4)+C("qk",36,19,1.4)+L("qs","M30 23Q32 24 34 23",.8)+links(8,44,56,49,9)+R("qk",4,46,11,8,1)+R("qg",4,49,11,1.6)+P("qk","M52 48H60V56H52Z")+`<path class="qs" d="M54 48V45A2 2 0 0 1 58 45V48" style="stroke-width:1.4"/>`,
   /* the ten-pound note, as a coin */
   coin:()=>E("qk",32,46,18,6)+R("qk",14,36,36,10)+E("qg",32,36,18,6)+E("qk",32,36,12,3.6).replace('class="qk"','class="qk" opacity=".35"')+E("qk",40,26,14,5)+R("qk",26,18,28,8)+E("qg",40,18,14,5),
   /* an open book with a ribbon */
@@ -143,6 +151,9 @@
   bust:()=>P("qk","M24 4H40L39 18H25Z")+P("qk","M18 19C22 17 42 17 46 19L46 21H18Z")+P("qk","M26 21H39C40 25 41 28 43 30L40 31L41 34L39 35C39 38 37 40 34 40V43C40 44 46 48 48 56V60H16V56C18 48 24 44 28 43V39C26 37 25 33 25 29C25 26 25 23 26 21Z")+P("qp","M32 44L36 52L32 58L28 52Z")+P("qr","M30 45H34L32 49Z")
  };
 
+ /* every symbol is wrapped in its own group, so the stylesheet can hand-colour it (the --wash of each, src/styles/67-stamps.css) */
+ for(const k in S){const fn=S[k];S[k]=()=>`<g class="sy sy-${k}">${fn()}</g>`}
+
  /* ================= EMBLEMS: one symbol on no ground ================= */
  const emb=(b,cls)=>`<svg ${NS} class="st st-emb${cls?" "+cls:""}" viewBox="-2 -2 68 68" aria-hidden="true" focusable="false">${b}</svg>`;
  const EM={play:"book",read:"candle",act:"book",people:"hat",ideas:"holly",context:"workhouse",quotes:"quill",glossary:"books",games:"pudding",write:"quill",soon:"watch",planner:"calendar",
@@ -164,9 +175,9 @@
  ART.idea={};for(const k in IDS)ART.idea[k]=emb(S[IDS[k]](),"ic ic-idea ic-idea-"+k);
 
  /* ================= PLATES: cream stock, a ruled border with cut corners, an engraved vignette ================= */
- const rule=(w,h)=>{const c=10,o=5,i=9;return `<path class="qs st-rule" d="M${o+c} ${o}H${w-o-c}L${w-o} ${o+c}V${h-o-c}L${w-o-c} ${h-o}H${o+c}L${o} ${h-o-c}V${o+c}Z" style="stroke-width:1.4"/><rect class="qs st-rule" x="${i+4}" y="${i+4}" width="${w-2*i-8}" height="${h-2*i-8}" style="stroke-width:.5"/>`+[[o+c/2,o+c/2],[w-o-c/2,o+c/2],[o+c/2,h-o-c/2],[w-o-c/2,h-o-c/2]].map(([x,y])=>C("qr",x,y,1.6)).join("")};
+ const rule=(w,h)=>{const c=10,o=5,i=9;return `<path class="qs st-rule" d="M${o+c} ${o}H${w-o-c}L${w-o} ${o+c}V${h-o-c}L${w-o-c} ${h-o}H${o+c}L${o} ${h-o-c}V${o+c}Z" style="stroke-width:1.4"/><rect class="qs st-rule" x="${i+4}" y="${i+4}" width="${w-2*i-8}" height="${h-2*i-8}" style="stroke-width:.5"/>`+[[o+c/2,o+c/2],[w-o-c/2,o+c/2],[o+c/2,h-o-c/2],[w-o-c/2,h-o-c/2]].map(([x,y])=>C("qr st-nick",x,y,1.6)).join("")};
  const plate=(w,h,body,o)=>{o=o||{};return `<svg ${NS} class="st st-plate${o.night?" st-night":""}${o.cls?" "+o.cls:""}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"${o.ratio?` preserveAspectRatio="${o.ratio}"`:""}><rect class="${o.night?"qn":"qp"} st-ground" width="${w}" height="${h}"/>${body}${o.norule?"":rule(w,h)}</svg>`};
- const glow=(x,y,r)=>C("qgl an-gl",x,y,r);
+ const glow=(x,y,r)=>C("qgl an-gl qglo",x,y,r);
  /* the ground: a hatched mound with snow along its top */
  const ground=(w,h,y)=>P("qhk",`M0 ${y+6}Q${w*.3} ${y-4} ${w*.55} ${y+2}T${w} ${y}V${h}H0Z`)+P("qp",`M0 ${y+6}Q${w*.3} ${y-4} ${w*.55} ${y+2}T${w} ${y}V${y+4}Q${w*.7} ${y+8} ${w*.5} ${y+6}T0 ${y+10}Z`);
  /* snow falling: dots in two layers, the near layer drifting */
@@ -175,13 +186,13 @@
  const sq=(sym,o)=>{o=o||{};return plate(200,200,(o.disc===false?"":glow(o.dx||100,o.dy||92,o.dr||62))+(o.under||"")+at(o.x||100,o.y||100,o.s||2.2,S[sym](),o.r)+(o.over||""),{cls:o.cls})};
  ART.plate={};
  /* the eight themes: one plate each */
- const IDEA={R:sq("chain",{s:2.3}),P:sq("workhouse",{s:2.2,y:96,under:ground(200,200,150)}),G:sq("purse",{s:2.1,over:at(150,150,.8,S.key(),-30)}),
+ const IDEA={R:sq("chain",{s:2.3}),P:sq("workhouse",{s:2.2,y:96,over:L("qs","M46 166H154",1.2)+L("qs","M60 171H140",.6)}),G:sq("purse",{s:2.1,over:at(150,150,.8,S.key(),-30)}),
   K:sq("turkey",{s:2.2}),I:sq("oyster",{s:2.3}),T:sq("bells",{s:2.2,over:sprig(100,40,.9)}),C:sq("wreath",{s:2.4}),F:sq("crutch",{s:2.2,x:92,over:at(150,150,.8,S.pudding())})};
  for(const k in IDEA)ART.plate["idea."+k]=IDEA[k];
  /* the context tiles: one symbol, centred for the round crop */
  const CX={poorlaw:"workhouse",malthus:"scales",children:"children",ragged:"books",hungry:"bowl",work:"coal",childhood:"book",writer:"quill",festival:"tree",
   charity:"purse",novella:"ledger",ghost:"ghost",allegory:"lantern",publish:"card",piracy:"envelope"};
- for(const k in CX)ART.plate["ctx.c-"+k]=plate(200,200,C("qgl",100,100,76)+at(100,100,2.1,S[CX[k]]()),{norule:true,cls:"st-ctx"});
+ for(const k in CX)ART.plate["ctx.c-"+k]=plate(200,200,at(100,100,2.1,S[CX[k]]()),{norule:true,cls:"st-ctx"});
  ART.plate.chain=sq("chain",{s:2.4});ART.plate.trace=sq("chain",{s:2.3});ART.plate.steps=sq("stairs",{s:2.2});
 
  /* ================= THE STAVES: white-line engravings on a night ground, 200 by 280 ================= */
@@ -197,15 +208,94 @@
  ART.cover[4]=leaf280(at(76,130,2.6,S.phantom())+at(150,200,1.3,S.grave())+ground(200,280,236),4);
  /* V The End of It: the bells and the window flung open */
  ART.cover[5]=leaf280(glow(100,110,80)+at(100,92,2.2,S.bells())+at(100,196,1.5,S.window())+sprig(150,40,.9,30)+ground(200,280,244),5);
- /* the title page: Scrooge's door on Christmas Eve, the knocker, the lamp, the snow */
- ART.cover.home=plate(300,420,snow(300,420,70,11)+
-  P("qhk","M58 70H222V384H58Z")+R("qs",58,70,164,314).replace("/>",` style="stroke-width:3"/>`)+R("qs",70,176,140,198).replace("/>",` style="stroke-width:1.4"/>`)+
-  R("qn",82,190,52,72)+R("qn",146,190,52,72)+R("qn",82,276,52,84)+R("qn",146,276,52,84)+
-  P("qg","M70 164A70 70 0 0 1 210 164Z").replace('class="qg"','class="qg" opacity=".75"')+L("qs","M140 96V164M100 110L140 164M180 110L140 164M74 164H206",1.6)+
-  C("qgl an-gl",140,234,40)+at(140,234,1.7,S.knocker())+C("qg",196,318,3.6)+
-  C("qgl an-gl",262,120,34)+at(262,170,2.3,S.lamp())+
-  `<rect class="qsn" x="40" y="384" width="200" height="10"/><rect class="qsn" x="24" y="396" width="232" height="10"/><rect class="qsn" x="0" y="408" width="300" height="12"/>`+
-  L("qs","M8 300V400M20 300V400M32 300V400M2 306H38",2),{night:true,cls:"st-cover"});
+ /* the title page (redrawn 8 Dec 2026): Scrooge's door on Christmas Eve, engraved in line rather than flat colour.
+    A night sky of ruled lines that thicken towards the top, as the old plates did; brick coursing; a door-case of
+    fluted pilasters and a cornice with snow on it; the fanlight lit from within; a six-panel door with grain and
+    bevelled panels; the knocker; the steps in snow; area railings; a gas lamp. Washes are light, the line does the work. */
+ const hl=(x0,x1,y0,y1,gap,w0,w1,c)=>{let d="",n=Math.round((y1-y0)/gap),o="";for(let i=0;i<=n;i++){const y=f(y0+i*gap),w=f(w0+(w1-w0)*i/Math.max(1,n));o+=`<path class="${c||"qs"}" d="M${x0} ${y}H${x1}" style="stroke-width:${w}"/>`}return o};
+ const vl=(x0,x1,y0,y1,gap,w,c)=>{let d="";for(let x=x0;x<=x1+.01;x+=gap)d+=`M${f(x)} ${y0}V${y1}`;return `<path class="${c||"qs"}" d="${d}" style="stroke-width:${w}"/>`};
+ const W=(fill,d,extra)=>`<path d="${d}" style="fill:${fill};stroke:var(--st-ink,var(--lp-ink));stroke-width:1.1px;vector-effect:non-scaling-stroke;stroke-linejoin:round${extra||""}"/>`;
+ const panelD=(x,y,w,h)=>{const i=6;return W("var(--td-door2)",`M${x} ${y}H${x+w}V${y+h}H${x}Z`)+W("var(--td-door)",`M${x+i} ${y+i}H${x+w-i}V${y+h-i}H${x+i}Z`)
+  +`<path class="qs" d="M${x} ${y}L${x+i} ${y+i}M${x+w} ${y}L${x+w-i} ${y+i}M${x} ${y+h}L${x+i} ${y+h-i}M${x+w} ${y+h}L${x+w-i} ${y+h-i}" style="stroke-width:.7"/>`
+  +`<path style="fill:url(#td-hn);opacity:.8" d="M${x+w} ${y}L${x+w-i} ${y+i}V${y+h-i}H${x+i}L${x} ${y+h}H${x+w}Z"/>`};
+ const brick=()=>{let d="";for(let y=126,r=0;y<360;y+=7,r++){d+=`M0 ${y}H52M248 ${y}H300`;for(let x=(r%2?6:0);x<300;x+=16)if(x<52||x>248)d+=`M${x} ${y}V${y+7}`}return `<path class="qs" d="${d}" style="stroke-width:.4;opacity:.55"/>`};
+ const brickOn=(x0,x1,y0,y1)=>{let d="";for(let y=y0,r=0;y<y1;y+=6,r++){d+=`M${x0} ${y}H${x1}`;for(let x=x0+(r%2?6:0);x<x1;x+=13)d+=`M${x} ${y}V${Math.min(y1,y+6)}`}return `<path class="qs" d="${d}" style="stroke-width:.35;opacity:.55"/>`};
+ const snowCap=(x0,x1,y,h,seed)=>{const r=rnd(seed);let d=`M${x0} ${y}`;for(let x=x0;x<x1;x+=8)d+=`Q${f(x+4)} ${f(y-h-r()*h)} ${f(Math.min(x1,x+8))} ${y}`;return `<path d="${d}Z" style="fill:#fbf9f2;stroke:var(--st-ink,var(--lp-ink));stroke-width:.7px;vector-effect:non-scaling-stroke"/>`};
+ ART.cover.home=plate(300,420,
+  /* sky: ruled lines, heavy at the top, thinning to the roofline */
+  hl(14,286,16,96,3.4,.95,.18)+hl(14,44,99,122,3.4,.2,.15)+hl(256,286,99,122,3.4,.2,.15)+`<circle cx="226" cy="46" r="13" style="fill:var(--lp-paper);stroke:var(--st-ink,var(--lp-ink));stroke-width:.6"/><circle cx="226" cy="46" r="22" style="fill:none;stroke:var(--lp-paper);stroke-width:7;opacity:.85"/>`+
+  /* the house front: a light brick wash and its coursing */
+  W("color-mix(in srgb,var(--wa-brick) 38%,var(--lp-paper))","M0 122H300V360H0Z",";stroke:none")+brick()+
+  /* the door-case: cornice, frieze, fluted pilasters */
+  W("var(--wa-stone)","M44 96H256V104H248V114H52V104H44Z")+hl(52,248,106,112,2,.5,.5)+snowCap(42,258,96,4,3)+
+  W("var(--wa-cream)","M58 114H82V360H58Z")+W("var(--wa-cream)","M218 114H242V360H218Z")+vl(63,77,124,352,4.6,.6)+vl(223,237,124,352,4.6,.6)+
+  `<path class="qs" d="M56 124H84M56 352H84M216 124H244M216 352H244" style="stroke-width:1.4"/>`+
+  /* the fanlight, lit from inside */
+  C("qgl an-gl qglo",150,180,64)+W("color-mix(in srgb,var(--wa-brass) 75%,var(--lp-paper))","M86 186A64 64 0 0 1 214 186Z")+
+  `<path class="qs" d="M150 186V122M150 186L105 141M150 186L195 141M150 186L91 162M150 186L209 162M110 186A40 40 0 0 1 190 186M130 186A20 20 0 0 1 170 186" style="stroke-width:1.1"/>`+
+  W("var(--wa-cream)","M84 186H216V194H84Z")+
+  /* the door: green paint over grained wood, six bevelled panels */
+  W("var(--td-door)","M88 194H212V360H88Z")+vl(90,210,196,358,2.6,.32)+
+  panelD(98,204,46,38)+panelD(156,204,46,38)+panelD(98,256,46,48)+panelD(156,256,46,48)+panelD(98,314,46,38)+panelD(156,314,46,38)+
+  `<path style="fill:url(#td-hn);opacity:.7" d="M200 194H212V360H200Z"/>`+
+  /* the knocker: a face in a boss, a ring hanging below */
+  `<g class="knock">`+C("qgl an-gl",150,248,24)+
+  W("color-mix(in srgb,var(--wa-brass) 80%,var(--lp-ink))","M"+Array.from({length:97},(_,i)=>{const t=i/96*Math.PI*2,r=15.5+2.6*Math.abs(Math.sin(t*7));return f(150+r*Math.sin(t))+" "+f(246-r*Math.cos(t))}).join("L")+"Z")+
+  `<path class="qs" d="${Array.from({length:14},(_,i)=>{const t=(i+.5)/14*Math.PI*2;return `M${f(150+13.5*Math.sin(t))} ${f(246-13.5*Math.cos(t))}Q${f(150+17*Math.sin(t+.12))} ${f(246-17*Math.cos(t+.12))} ${f(150+16.5*Math.sin(t+.3))} ${f(246-16.5*Math.cos(t+.3))}`}).join("")}" style="stroke-width:.6"/>`+
+W("var(--wa-brass)","M150 233C158 233 163 239 163 246C163 254 157 259 150 259C143 259 137 254 137 246C137 239 142 233 150 233Z")+
+  `<path style="fill:url(#td-hm)" d="M156 234C162 238 164 246 161 253C159 256 155 258 152 259C157 252 158 242 156 234Z"/>`+
+  `<path class="qs" d="M142 241Q146 238 149 241M151 241Q154 238 158 241M144 244.5H147.5M152.5 244.5H156M150 242V250Q148 252 146 251M150 250Q152 252 154 251M145 254Q150 257 155 254" style="stroke-width:.9"/>`+
+  `<path d="M150 268m-9 0a9 11 0 1 0 18 0a9 11 0 1 0-18 0" style="fill:none;stroke:var(--st-ink,var(--lp-ink));stroke-width:3.4"/><path d="M143 271A8 10 0 0 0 147 283" style="fill:none;stroke:var(--wa-brass);stroke-width:1.1"/></g>`+
+C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
+  /* the steps, and the snow on them */
+  W("var(--wa-stone)","M78 360H222V372H78Z")+hl(80,220,364,370,2,.4,.4)+snowCap(76,224,360,3,5)+
+  W("var(--wa-stone)","M62 372H238V386H62Z")+hl(64,236,376,384,2,.4,.4)+snowCap(60,240,372,3,9)+
+  W("#fbf9f2","M0 386H300V420H0Z")+`<path class="qs" d="M0 390Q80 386 150 391T300 389" style="stroke-width:.6;opacity:.6"/>`+
+  /* the area railings, left */
+  `<path class="qs" d="M8 312H52M8 378H52${[10,17,24,31,38,45].map(x=>`M${x} 304V384`).join("")}" style="stroke-width:1.6"/>`+[10,17,24,31,38,45].map(x=>`<path class="qk" style="fill:var(--lp-ink)" d="M${x} 296L${x+2.2} 304H${x-2.2}Z"/>`).join("")+
+  /* the gas lamp, right, on its post */
+  C("qgl an-gl qglo",270,154,40)+`<path class="qs" d="M270 386V196M264 386H276M262 214H278" style="stroke-width:3"/>`+
+  W("color-mix(in srgb,var(--wa-brass) 80%,var(--lp-paper))","M258 150H282L278 192H262Z")+`<path class="qs" d="M270 150V192M260 171H280" style="stroke-width:.8"/>`+
+  W("var(--wa-iron)","M254 150L270 136L286 150Z")+W("var(--wa-iron)","M260 192H280V198H260Z")+C("qk",270,133,3)+
+  /* falling snow over everything */
+  snow(300,420,64,11),{cls:"st-cover st-title"});
+ /* I Marley's Ghost, redrawn in the same line as the title page: the door, grained and panelled, the knocker lit, the chain below */
+ ART.cover[1]=leaf280(`<g class="st-title">`+W("var(--td-door)","M44 26H156V254H44Z")+vl(46,154,28,252,2.6,.3)+panelD(54,36,40,52)+panelD(106,36,40,52)+panelD(54,176,40,66)+panelD(106,176,40,66)
+  +`<path style="fill:url(#td-hn);opacity:.7" d="M146 26H156V254H146Z"/>`+`</g>`+glow(100,124,60)+at(100,122,2.2,S.knocker())+at(100,214,1,S.chain())+ground(200,280,250),1);
+ /* Staves II to V (9 Dec 2026): scenes in the same engraved line as the title page and Stave I, in place of the floating
+    emblems on a dusk sky. Paper ground, ruled skies and walls, light washes. */
+ const scene=(b)=>plate(200,280,b,{cls:"st-act st-title st-scene"});
+ const boards=(y0,y1)=>hl(14,186,y0,y1,6,.35,.35);
+ const bareTree=(x,y,s)=>`<path class="qs" d="M${x} ${y}V${y-60*s}M${x} ${y-30*s}L${x-22*s} ${y-52*s}M${x} ${y-40*s}L${x+20*s} ${y-62*s}M${x-11*s} ${y-41*s}L${x-20*s} ${y-44*s}M${x+10*s} ${y-51*s}L${x+18*s} ${y-50*s}M${x} ${y-60*s}L${x-8*s} ${y-74*s}M${x} ${y-60*s}L${x+6*s} ${y-72*s}" style="stroke-width:${2.2*s}"/>`;
+ /* II The First of the Three Spirits: the bed-curtains drawn aside, light flooding in, the candle on its stand */
+ ART.cover[2]=scene(W("color-mix(in srgb,var(--wa-stone) 50%,var(--lp-paper))","M10 10H190V262H10Z",";stroke:none")+boards(14,258)+vl(14,186,14,258,30,.5)
+  +C("qgl an-gl qglo",112,108,70)+`<path class="qs" d="${Array.from({length:13},(_,i)=>{const a=-Math.PI*.9+i*Math.PI*.8/12;return `M${f(112+30*Math.cos(a))} ${f(108+30*Math.sin(a)+20)}L${f(112+78*Math.cos(a))} ${f(108+78*Math.sin(a)+20)}`}).join("")}" style="stroke-width:.6;stroke:var(--wa-brass)"/>`
+  +W("var(--wa-red)","M14 12H66C60 60 58 120 70 226H14Z")+vl(20,60,14,224,6,.45)+`<path style="fill:url(#td-hn);opacity:.6" d="M14 12H32V226H14Z"/>`
+  +W("var(--wa-red)","M186 12H158C164 60 160 120 150 226H186Z")+vl(160,184,14,224,6,.45)+L("qs","M10 12H190",4)+`<path class="qs" d="M66 12Q70 40 64 60M158 12Q154 40 160 60" style="stroke-width:1.2"/>`
+  +`<path class="qs" d="M64 60Q60 62 58 66M160 60Q164 62 166 66" style="stroke-width:2;stroke:var(--wa-brass)"/>`
+  +at(112,118,1.5,S.flame())+W("var(--wa-wood)","M10 214H190V268H10Z")+hl(12,188,218,266,4,.35,.35)+
+  +at(150,190,.9,S.candle())+at(52,232,.6,S.cap(),-70)+L("qs","M10 268H190",1.4),2);
+ /* III The Second of the Three Spirits: the room hung with holly, the feast heaped on the floor, the torch held high */
+ ART.cover[3]=scene(W("color-mix(in srgb,var(--wa-green) 30%,var(--lp-paper))","M10 10H190V218H10Z",";stroke:none")+vl(14,186,14,216,8,.35)
+  +`<path class="qs" d="M10 40Q55 62 100 40T190 40" style="stroke-width:1.2"/>`+[30,60,100,140,170].map((x,i)=>sprig(x,i%2?50:44,.42,i*30)).join("")
+  +C("qgl an-gl qglo",100,96,52)+at(100,100,1.4,S.torch())
+  +W("var(--wa-wood)","M10 218H190V268H10Z")+hl(12,188,222,266,4,.35,.35)
+  +at(54,206,1.15,S.turkey())+at(144,204,1,S.pudding())+at(100,222,.75,S.bowl())+sprig(20,226,.5,-30)+sprig(180,226,.5,30)+L("qs","M10 268H190",1.4),3);
+ /* IV The Last of the Spirits: a churchyard walled in by houses, a bare tree, the hooded Phantom pointing at one stone */
+ ART.cover[4]=scene(hl(14,186,16,120,3.2,1,.2)+W("color-mix(in srgb,var(--wa-brick) 30%,var(--lp-paper))","M10 96H54V140H10ZM146 88H190V140H146Z")+brickOn(10,54,100,140)+brickOn(146,190,92,140)+`<path class="qs" d="M10 96L32 80L54 96M146 88L168 72L190 88" style="stroke-width:1.4"/>`
+  +W("var(--wa-stone)","M10 140H190V154H10Z")+hl(12,188,143,152,3,.35,.35)+snowCap(10,190,140,2,4)
+  +bareTree(36,226,1.3)
+  +W("color-mix(in srgb,var(--wa-green) 55%,var(--lp-paper))","M10 214Q100 204 190 214V268H10Z")+L("qs","M14 232C30 228 60 230 80 234M110 244C130 240 160 240 186 244M20 256C50 252 90 254 120 258",.5)
+  +at(150,222,1.15,S.grave())+at(64,186,1.6,S.phantom())+W("var(--wa-stone)","M98 238V222C98 216 102 213 107 213S116 216 116 222V238Z")+W("var(--wa-stone)","M176 250V238C176 234 179 232 182 232S188 234 188 238V250Z")+L("qs","M10 268H190",1.4),4);
+ /* V The End of It: the casement flung open on Christmas morning: a bright sky, roofs in snow, a church spire and its bells */
+ ART.cover[5]=scene(hl(30,170,22,150,4.2,.3,.12)+C("qgl an-gl qglo",134,56,38)+`<circle cx="134" cy="56" r="14" style="fill:color-mix(in srgb,var(--wa-brass) 45%,var(--lp-paper));stroke:var(--st-ink,var(--lp-ink));stroke-width:.8"/>`
+  +at(100,120,1.7,S.tower())+at(100,70,.55,S.bells())
+  +W("color-mix(in srgb,var(--wa-brick) 40%,var(--lp-paper))","M30 214V168L52 150L74 168V214Z")+W("color-mix(in srgb,var(--wa-brick) 40%,var(--lp-paper))","M126 214V160L148 142L170 160V214Z")+brickOn(30,74,170,214)+brickOn(126,170,162,214)
+  +snowCap(28,76,168,2,5)+snowCap(124,172,160,2,6)+W("color-mix(in srgb,var(--wa-stone) 60%,var(--lp-paper))","M74 214V180H126V214Z")+hl(76,124,184,212,4,.3,.3)
+  +`<path d="M10 10H190V268H10ZM30 22H170V214H30Z" style="fill:var(--wa-wood);fill-rule:evenodd;stroke:var(--st-ink,var(--lp-ink));stroke-width:1.1px;vector-effect:non-scaling-stroke"/>`+vl(12,28,12,266,3,.3)+vl(172,188,12,266,3,.3)+hl(30,170,12,20,2.6,.3,.3)
+  +W("color-mix(in srgb,var(--wa-sky) 35%,transparent)","M30 22L12 34V206L30 214Z")+L("qs","M21 28V210M12 120L30 118",1.2)
+  +W("color-mix(in srgb,var(--wa-sky) 35%,transparent)","M170 22L188 34V206L170 214Z")+L("qs","M179 28V210M170 118L188 120",1.2)
+  +W("var(--wa-cream)","M22 214H178V226H22Z")+snowCap(22,178,214,2.6,8)+sprig(52,212,.55,-20)+sprig(150,212,.5,20)+hl(12,188,232,266,6,.35,.35)+L("qs","M10 268H190",1.4),5);
 
  /* ================= THE ERAS on Context, 300 by 190 ================= */
  const era=b=>plate(300,190,b,{cls:"st-era"});
@@ -240,6 +330,7 @@
   past:["flame","a clear jet of light"],present:["torch","a torch shaped like Plenty’s horn"],future:["phantom","a hooded shape, pointing"],children:["children","two children, close together"],
   collectors:["purse","a purse and coins"],joe:["scales","a pair of scales"],narrator:["quill","a quill and ink"],_:["bust","a Victorian head in a top hat"]};
  const mount=(id,label,body)=>`<svg ${NS} viewBox="0 0 120 150" class="sil sil-${id} st" role="img" aria-label="${label}"><ellipse class="m-fr" cx="60" cy="75" rx="57.6" ry="72.6"/><ellipse class="m-bg" cx="60" cy="75" rx="53.6" ry="68.6"/><ellipse class="m-ln" cx="60" cy="75" rx="55.4" ry="70.4"/><g class="cut cprop">${at(60,76,1.34,body)}</g></svg>`;
+ ART.psym={};for(const k in PSYM)ART.psym[k]=PSYM[k][0];
  for(const k in PSYM)ART.person[k]=mount(k,"{{name}}: "+PSYM[k][1],S[PSYM[k][0]]());
 
  /* ================= THE MASTHEAD: a City street on Christmas Eve, 1200 by 170 ================= */
@@ -289,8 +380,12 @@
  try{if(!document.getElementById("st-defs")){const d=document.createElement("div");
   d.innerHTML=`<svg ${NS} id="st-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <pattern id="td-h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect class="td-h0" width="3" height="3"/><path class="td-h1" d="M0 .6H3" stroke-width=".9"/></pattern>
+<linearGradient id="td-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wa-sky)"/><stop offset="1" stop-color="var(--wa-sky2)"/></linearGradient>
+<pattern id="td-hm" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><path class="td-hn1" d="M0 .5H2.4" stroke-width=".55"/></pattern>
+<linearGradient id="td-sg" x1="0" y1="0" x2="1" y2=".7"><stop offset=".38" stop-color="#000"/><stop offset=".62" stop-color="#555"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<mask id="td-side" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#td-sg)"/></mask>
+<filter id="td-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".7" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="td-ink" x="-2%" y="-10%" width="104%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter>
 <pattern id="td-hn" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect class="td-hn0" width="3" height="3"/><path class="td-hn1" d="M0 .6H3" stroke-width=".9"/></pattern>
 </defs></svg>`;document.body.appendChild(d.firstChild)}}catch(e){}
- /* put the street into the masthead */
- try{const pr=document.querySelector(".proscenium");if(pr&&!pr.querySelector(".stage-svg"))pr.insertAdjacentHTML("afterbegin",ART.stage)}catch(e){}
 })();

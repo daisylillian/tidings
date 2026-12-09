@@ -471,14 +471,32 @@ const JOURNEYS = {
     await goto(page, "trace");
     await page.click('#main [data-go="trace.person.scrooge"]');
     ok(await until(page, () => location.hash === "#trace.person.scrooge"), "a person opens their thread");
-    ok(await page.$$eval("#main .tr-step", s => s.length) >= 3, "the thread lists their lines, step by step");
-    ok(await page.$$eval("#main .tr-wide .tr-dot", d => d.length) >= 3, "their lines light up on the whole novella");
+    ok(await until(page, () => document.querySelectorAll("#main .tr-step").length >= 3), "the thread lists their lines, step by step");
+    ok(await until(page, () => document.querySelectorAll("#main .tr-wide .tr-dot").length >= 3), "their lines light up on the whole novella");
     await page.locator('#main .tr-step [data-act="explode"]').first().click();
     ok(await page.isVisible("#dlg"), "Look closer opens from a step");
     await page.keyboard.press("Escape");
     await goto(page, "trace.idea.R");
     ok(await page.$$eval("#main .tr-step", s => s.length) >= 3, "an idea has its thread too");
     ok(/Trace: Social responsibility/.test(await page.textContent("#crumbs")), "the trail names what was traced");
+    clean(errors); await ctx.close();
+  },
+  async "extract to essay: pick, connect, write, kept"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "extract.x2");
+    ok(await page.$$eval("#main .xp-text .xs", s => s.length) > 8, "the extract prints sentence by sentence");
+    ok(await page.$$eval("#main .xp-gl dt", d => d.length) >= 4, "a glossary sits beside it");
+    ok(/Starting with this extract, explore how Dickens presents social responsibility/.test(await page.textContent("#main .xpq-q")), "the question names the focus");
+    await page.locator("#main .xs").nth(1).click();
+    ok(await until(page, () => document.querySelectorAll("#main .xm-list li").length === 1), "a tapped sentence is picked");
+    await page.locator("#main .xm-list textarea").first().fill("Scrooge answers with institutions, not people.");
+    ok(await page.$$eval("#main .xt-list li", l => l.length) >= 2, "the telescope finds moments on the thread");
+    await page.selectOption("#x-focus", "p-scrooge");
+    ok(await until(page, () => location.hash === "#extract.x2.p-scrooge"), "the focus changes the question");
+    await page.waitForTimeout(900);
+    await page.reload(); await page.waitForTimeout(900);
+    await goto(page, "extract.x2");
+    ok(await page.$$eval("#main .xm-list li", l => l.length) === 1 && (await page.inputValue("#main .xm-list textarea")).includes("institutions"), "the pick and the note survive a reload");
     clean(errors); await ctx.close();
   },
 };
