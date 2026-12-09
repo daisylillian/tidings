@@ -13,7 +13,7 @@ const WROTE={thesis:()=>filledN(nb("thesis_text"))>0,plan:()=>filledN(nb("plan2"
 const SEALS=[
  ["first-stave","The first stave","Mark your first stave as read",()=>actsRead()>=1],
  ["all-staves","The end of it","Mark every stave as read",()=>ACTL.length>0&&actsRead()>=ACTL.length],
- ["close-reader","Close reader","Look closer at ten lines",()=>lookedN()>=10],
+ ["close-reader","Close reader","Explode ten lines",()=>lookedN()>=10],
  ["magpie","Magpie","Keep five lines in your notebook",()=>U.saved.length>=5],
  ["regular","Regular","Finish Review today five times",()=>cnt("review")>=5],
  ["gap-filler","Gap filler","Fill ten gaps in lines",()=>cnt("gap")>=10],

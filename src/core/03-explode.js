@@ -56,7 +56,7 @@ function exHTML(id){
    ${e.how?`<p class="xhow" data-d="2">${rich(e.how,{plain:true})}</p>`:""}
    <p class="xsteps"><span class="lab">Then</span> 1 Say it in your own words. 2 Pick the most important word. 3 Open one lens at a time.</p></details>`;
   const readAt=pt?`read.${pt.n}.${pt.pi+1}`:(q.act==="p"?"read.1":"");
-  return `<div class="dlg-top"><div><p class="lab">Look closer · ${esc(where)}</p><h2 class="h2s" id="ex-title" tabindex="-1">Five lenses, one line.</h2></div>
+  return `<div class="dlg-top"><div><p class="lab">I am exploding the quote · ${esc(where)}</p><h2 class="h2s" id="ex-title" tabindex="-1">Five lenses. Prompts, not boxes.</h2></div>
    <div class="ex-ctl"><span class="seg xp-lvls" role="group" aria-label="How much help">${EX_LVLS.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${["","Guided","Prompted","Icons","Alone"][v]}</button>`).join("")}</span><button type="button" class="x" data-act="closeDlg">Close</button></div></div>
   <div class="xnav"><button type="button" class="btn sm" data-act="exStep" data-q="${prev?prev.id:""}" ${prev?"":"disabled"} aria-label="Earlier quotation">← Earlier</button><span class="lab">${i+1} of ${list.length} in the order of the novella</span><button type="button" class="btn sm" data-act="exStep" data-q="${next?next.id:""}" ${next?"":"disabled"} aria-label="Later quotation">Later →</button></div>
   ${help}
@@ -75,14 +75,14 @@ function exHTML(id){
   ${rv||st?`<details class="xst ex-box ex-stretch" data-d="3"${S.show===3?" open":""}><summary><span class="lab">Stretch</span> Two readings, and a question to argue</summary>${rv}${st}</details>`:""}
   <div class="dlg-foot"><span class="row">${readAt?`<button type="button" class="btn" data-go="${readAt}">Read it in the novella</button>`:""}<button type="button" class="btn" data-go="${q.act!=null&&ACTN(q.act)?"act."+q.act:"play"}">Open ${esc(actLabel(q.act))}</button><button type="button" class="btn" data-go="exam">How this earns marks</button></span></div>`}
 function openExplode(id,opener){
-  const q=QUOTE(id);if(!q||!q.ex){toast("There is nothing to look closer at here yet");return}
-  const d=$("#dlg");V.exId=id;if(opener)V.exOpener=opener;d.innerHTML=exHTML(id);d.className="ex-dlg";d.dataset.who=q.who;d.dataset.actn=q.act;
+  const q=QUOTE(id);if(!q||!q.ex){toast("There is nothing to explode here yet");return}
+  const d=$("#dlg");V.exId=id;if(opener)V.exOpener=opener;d.innerHTML=exHTML(id);d.className="ex-dlg";/* a new quotation bursts open; a redraw of the same one (exRedraw) stays still */d.dataset.who=q.who;d.dataset.actn=q.act;
   openDlg(d);d.scrollTop=0;const h=$("#ex-title");if(h)h.focus({preventScroll:true});
   try{const k="ex."+id;U.notes.seenEx=U.notes.seenEx||{};if(!U.notes.seenEx[id]){U.notes.seenEx[id]=1;saveSoon()}}catch(e){}
   try{eggCheckEx()}catch(e){}
 }
 function exRedraw(){const d=$("#dlg");if(d.open&&V.exId){const y=d.scrollTop,ae=document.activeElement,k=ae&&d.contains(ae)&&ae.dataset&&ae.dataset.act?[ae.dataset.act,ae.dataset.v]:null;
-  d.innerHTML=exHTML(V.exId);d.scrollTop=y;if(k){const el=$$(`#dlg [data-act="${k[0]}"]`).find(x=>x.dataset.v===k[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}}
+  d.innerHTML=exHTML(V.exId);d.classList.add("ex-still");d.scrollTop=y;if(k){const el=$$(`#dlg [data-act="${k[0]}"]`).find(x=>x.dataset.v===k[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}}
 ACT.explode=b=>{openExplode(b.dataset.q,b)};
 /* the dialog's controls fold into one line under the title, so the quotation comes first; open or shut is kept for the visit */
 document.addEventListener("toggle",e=>{const t=e.target;if(t&&t.matches&&t.matches("#dlg .ex-set"))V.exSet=t.open},true);

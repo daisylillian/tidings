@@ -11,7 +11,7 @@ const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title|
 const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
  return [["play","play","Begin the novella","Stave by stave: what happens, how Dickens tells it, and the whole text to read"],["people","people","Meet the characters","Scrooge, the spirits, and everyone they show him"],
  ["ideas","ideas","The themes","Responsibility, poverty, greed, kindness, change and Christmas"],["context","context","Context","1843, the Poor Law, Dickens and Christmas"],
- ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to look closer at"],["trace","trace","Follow a thread","One character or theme, all the way through"],
+ ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to explode"],["trace","trace","Follow a thread","One character or theme, all the way through"],
  ["glossary","glossary","Glossary","The words for the method"],["steps","steps","Step by step","A calmer route, one small step at a time"],
  ["games.review","review","Review today",due.due?due.due+" due today, then something new":"What you are about to forget, brought back"],["games","games","Games",ng?ng+" ways to practise, from Who said it? to Postcards":"Ways to practise"],
  ["write","write","Write","A thesis, a plan, a paragraph, then make it better"],["soon","soon","I have a test soon","Ten minutes, thirty, or the night before"],
@@ -32,7 +32,7 @@ VIEWS.home=()=>{
    due.due?["Review today","games.review",due.due+" due today, then something new"]:null,
    ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","A calmer route: one job at a time"]].filter(Boolean);
   const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||5;
-  const stats=[[nActs,"staves, one Christmas Eve"],[(CAST.length||PPL.length),"characters"],[QB.length,"lines to look closer at"],[EGGS.length,"secrets to find"]];
+  const stats=[[nActs,"staves, one Christmas Eve"],[(CAST.length||PPL.length),"characters"],[QB.length,"lines to explode"],[EGGS.length,"secrets to find"]];
   return `<section class="book${V.progSeen?" seen":""}" aria-label="Title page">
  <div class="bk-cover">
   <p class="bk-spine" aria-hidden="true"><span>Tidings</span><i>◆</i><span>A Christmas Carol</span></p>
@@ -79,7 +79,7 @@ ACT.lotWho=b=>{const id=b.dataset.q,q=QUOTE(id);if(!q)return;const ok=b.dataset.
 
 /* ---------- How to use ----------
    HELP[] {id, title, body[]}: each is a heading that opens. ABOUT {title, body[]} closes the page. */
-const KEYS_HELP=[{id:"keys",g:"Shortcuts",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes Look closer, Search and Settings.","In Look closer, the left and right arrow keys move to the previous or next quotation.","[ and ] go to the previous or next page in the same part of the site.","Hold Alt and press H for the title page, S for Step by step, G for Games, W for Write, Q for Quotations, P for the novella, T for Trace, R for Review today, O for the Organiser and B for My notebook. Alt and C turns Recall on or off, and Alt and M opens the Menu."]}];
+const KEYS_HELP=[{id:"keys",g:"Shortcuts",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes an explosion, Search and Settings.","In an explosion, the left and right arrow keys move to the previous or next quotation.","[ and ] go to the previous or next page in the same part of the site.","Hold Alt and press H for the title page, S for Step by step, G for Games, W for Write, Q for Quotations, P for the novella, T for Trace, R for Review today, O for the Organiser and B for My notebook. Alt and C turns Recall on or off, and Alt and M opens the Menu."]}];
 const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);return `<details class="hp" id="hp-${esc(x.id||i)}"${i<2?" open":""}><summary>${esc(title)}</summary>${arr(x.body).map(t=>para(t)).join("")||loose(x)}</details>`};
 /* How to use opens over the page you are on (as Hereafter's does): from the bar, the Menu, Search or the ? key; old #help links open it too.
    Items with the same g sit under one heading, in the order they first appear; items without one go under "More". */

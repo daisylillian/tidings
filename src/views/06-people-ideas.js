@@ -31,7 +31,7 @@ VIEWS.person=a=>{
   ${panel("readings","Readings",readingsHTML(p.readings)+(themes.length?`<p class="note">Themes this character helps to carry: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""),{d:2})}
   ${panel("foil","Set beside",foil?`<p>${esc(p.name)} is set against <b>${esc(foil.person.name)}</b>${foil.why?": "+rich(foil.why):""}</p>${foil.person.tag?`<p class="note">${rich(foil.person.name+": "+foil.person.tag)}</p>`:""}${goBtn("person."+foil.id,"See "+foil.person.name,"sm")}`:"",{d:2})}
   ${panel("stretch","Stretch",p.stretch?`<p class="xb-q">${rich(p.stretch)}</p>`:"",{d:3})}
-  ${nextStep([["Play Who said it?","Test yourself on "+p.name+" and the rest.",`data-go="games.who"`],p.key&&QUOTE(arr(p.key)[0])?["Look closer at a line","Take apart "+p.name+"’s key line.",`data-act="explode" data-q="${arr(p.key)[0]}"`]:null])}`};
+  ${nextStep([["Play Who said it?","Test yourself on "+p.name+" and the rest.",`data-go="games.who"`],p.key&&QUOTE(arr(p.key)[0])?["Explode a line","Take apart "+p.name+"’s key line.",`data-act="explode" data-q="${arr(p.key)[0]}"`]:null])}`};
 
 const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the evidence supports</dt><dd>${rich(d.known||"")}</dd><dt>What it does not settle, or what complicates it</dt><dd>${rich(d.unknown||"")}</dd><dt>A line you can defend</dt><dd>${cover(rich(d.best||""))}</dd></dl>`,{cls:"debate-fold"});
 VIEWS.ideas=()=>`${head(SITE.text,"Themes","Eight themes run through the novella. Whatever the question, your essay will be arguing about at least one of them.")}

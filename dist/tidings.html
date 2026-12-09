@@ -1,5 +1,5 @@
 <title>Tidings</title>
-<meta name="claude:search" content="A revision guide to Charles Dickens’s A Christmas Carol for GCSE English Literature. Pupils read the novella stave by stave, look closer at quotations, study characters, themes and context, and practise exam answers. Styled like an 1840s Christmas book in holly green, cream and red, with hand-coloured engravings and a title page after Dickens’s own.">
+<meta name="claude:search" content="A revision guide to Charles Dickens’s A Christmas Carol for GCSE English Literature. Pupils read the novella stave by stave, explode quotations, study characters, themes and context, and practise exam answers. Styled like an 1840s Christmas book in holly green, cream and red, with hand-coloured engravings and a title page after Dickens’s own.">
 <meta name="theme-color" content="#1d3b2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1980,8 +1980,7 @@ html[data-clock="strike"] .clock{animation:td-strike 2.2s ease-in-out;display:in
 details.panel[open]>:not(summary){animation:td-unfold .3s ease-out}
 @keyframes td-unfold{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 /* the programme opens: on a first visit the leaf unfolds from the cover's edge, once */
-@media (min-width:900px){.prog:not(.seen) .prog-leaf{animation:td-unfold 1.05s cubic-bezier(.2,.75,.25,1) .25s both}}
-@keyframes td-unfold{0%{transform:rotateY(-82deg);opacity:.25}55%{opacity:1}100%{transform:rotateY(0);opacity:1}}
+/* (the leaf used to turn on a rotating flip; Daisy found it distracting, 9 Dec 2026: it now fades, in 99zzzzz-sixth.css) */
 .prog:not(.seen) .prog-cast .pg-c{animation:td-castin .5s ease-out both}
 .prog:not(.seen) .pg-cast li:nth-child(1) .pg-c{animation-delay:.9s}.prog:not(.seen) .pg-cast li:nth-child(2) .pg-c{animation-delay:.98s}
 .prog:not(.seen) .pg-cast li:nth-child(3) .pg-c{animation-delay:1.06s}.prog:not(.seen) .pg-cast li:nth-child(4) .pg-c{animation-delay:1.14s}
@@ -2924,6 +2923,74 @@ header.head{position:relative}
 @media (max-width:899px){.book .bk-title{order:-1}.book .bk-cover{order:1}}
 @media (max-width:640px){.bk-hero{max-width:250px;margin-left:auto;margin-right:auto}}
 
+/* ================= SIXTH PASS (9 Dec 2026): closer to Hereafter and Commonplace =================
+   Daisy: quote explosions in Hereafter's style with its icons and animation; the flip and unfold that replayed on every
+   click were distracting; the navbar set out like the other sites; the advent and secret cards laid out like theirs. */
+
+/* ---------- the quote explosion: Hereafter's burst ----------
+   The quotation lands, then the five lenses fly out from it, one after another. A redraw of the same quotation (a new help
+   level, Show, Recall) adds .ex-still and nothing moves. Calmer motion and reduced motion stop it in 00-engine.css. */
+@keyframes td-burst{from{opacity:0;transform:translate(var(--fx,0),var(--fy,0)) scale(.72)}to{opacity:1;transform:none}}
+@keyframes td-thump{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:none}}
+.ex-dlg .xp-q{animation:td-thump .45s ease-out both}
+.ex-dlg .xp-l{animation:td-burst .55s cubic-bezier(.2,1.3,.4,1) both}
+.ex-dlg .xp-l[data-lens="m"]{--fx:90px;--fy:60px;animation-delay:.12s}
+.ex-dlg .xp-l[data-lens="i"]{--fx:-90px;--fy:60px;animation-delay:.2s}
+.ex-dlg .xp-l[data-lens="f"]{--fx:90px;--fy:-60px;animation-delay:.28s}
+.ex-dlg .xp-l[data-lens="a"]{--fx:-90px;--fy:-60px;animation-delay:.36s}
+.ex-dlg .xp-l[data-lens="l"]{--fy:-70px;animation-delay:.44s}
+@media (max-width:819px){.ex-dlg .xp-l{--fx:0!important;--fy:-24px!important}}
+.ex-dlg.ex-still :is(.xp-q,.xp-l){animation:none}
+/* Hereafter's five icons: a question mark in the display face, then line drawings, in a ring of the lens colour */
+.ic-q{font-family:var(--f-poster);font-weight:700;font-size:1.25rem;line-height:1}
+.ex-dlg .xp-l .xp-ic,.lens-strip .xp-ic{border-width:2px}
+.ex-dlg .xp-l .xp-ic svg{width:20px;height:20px}
+.ex-dlg .xp-h{font-family:var(--f-mono);font-variant-caps:normal;text-transform:uppercase;letter-spacing:.12em;font-weight:500;font-size:.74rem}
+.ex-dlg .xp-q .ex-q p{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2}
+/* the Explode button carries Hereafter's burst */
+.btn.lens .ic-burst{width:15px;height:15px}
+.btn.lens{color:var(--red);border-color:var(--red)}
+.btn.lens:hover{background:var(--red);color:var(--card,#fffaf0)}
+
+/* ---------- motion that does not repeat itself ----------
+   A page fades in once when you arrive (as in Hereafter); when the same page is redrawn by a click it stays still.
+   The rotating flip is gone; a fold you open yourself fades in, and only then. */
+.view{animation:td-arrive .24s ease-out}
+@keyframes td-arrive{from{opacity:.25}to{opacity:1}}
+.view.still{animation:none}
+details.panel[open]>:not(summary){animation:none}
+details.panel.opening[open]>:not(summary){animation:td-arrive .24s ease-out}
+.prog:not(.seen) .prog-leaf{animation:td-arrive .4s ease-out both}
+.view.still :is(.pg-cast li,.pg-c,.chain-item,.lot-said),.view.still :is(.chain,.through)::before{animation:none!important}
+
+/* ---------- the navbar: one line of plain text links, groups parted by a thin gilt rule, as in Hereafter and Commonplace ---------- */
+.tabs{flex-wrap:wrap!important;column-gap:13px!important;row-gap:0!important;align-items:center}
+.tabs .tgrp,.tabs .tg-b{display:contents}
+.tabs .tgrp+.tgrp::before{content:"";position:static;display:block;flex:none;width:1px;height:1.1em;align-self:center;background:linear-gradient(transparent,var(--band-acc) 25% 75%,transparent);opacity:.75}
+.tabs .tgrp.row-start::before{display:block}
+.tabs .ntab{font-family:var(--f-body);font-weight:400!important;font-size:1.02rem!important;letter-spacing:0!important;white-space:nowrap;padding:4px 0!important;min-height:36px;font-variation-settings:normal!important}
+.tabs .ntab::after{left:0!important;right:0!important;bottom:3px!important}
+html[data-read="clear"] .tabs .ntab{font-family:var(--f-ui)}
+
+/* ---------- the advent and secret cards, laid out as in Hereafter and Commonplace ----------
+   Bottom left, framed with a double rule on the cover cloth: a small label line, a heading, the line, then what to do. */
+.eggcard{left:max(16px,env(safe-area-inset-left))!important;right:auto!important;width:min(440px,calc(100vw - 32px))!important;grid-template-columns:52px minmax(0,1fr)!important;gap:14px!important;
+ padding:18px 44px 18px 18px!important;font-size:1rem!important;background:var(--band);color:var(--band-ink);border:1px solid var(--band-acc);outline:1px solid color-mix(in oklab,var(--band-acc),transparent 35%);outline-offset:-6px;border-radius:0!important;box-shadow:0 12px 34px rgba(0,0,0,.28)!important}
+.eggcard .ec-art svg{width:52px!important;height:auto}
+.eggcard .ec-top{margin:0 0 4px;font-family:var(--f-mono);font-style:normal;font-variant-caps:normal;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:var(--band-acc)}
+.eggcard .ec-top b{font:inherit;color:inherit;margin:0}
+.eggcard .ec-h{margin:0 0 8px;font-family:var(--f-poster);font-weight:500;font-size:1.45rem;line-height:1.12;color:var(--band-ink)}
+.eggcard .ec-q{margin:0 0 8px;padding:0 0 0 12px;border-left:3px solid color-mix(in oklab,var(--red),#fff 30%);font-family:var(--f-body);font-style:italic;font-size:1.08rem;line-height:1.35;color:var(--band-ink)}
+.eggcard .ec-t{display:block!important;-webkit-line-clamp:unset!important;max-height:40vh!important;overflow:auto!important;margin:0 0 10px!important;font-size:.98rem!important;line-height:1.45;color:var(--band-ink)}
+.eggcard .yr-which summary{font-family:var(--f-body);font-style:italic;font-size:.98rem;color:color-mix(in oklab,var(--red),#fff 38%);margin:0 0 8px}
+.eggcard .yr-who{font-family:var(--f-mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--band-muted)}
+.eggcard .ec-row{gap:8px}
+.eggcard .btn{background:transparent!important;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 25%)!important;box-shadow:none!important}
+.eggcard .btn:hover{border-color:var(--band-acc)!important;color:var(--band-acc)!important}
+.eggcard .ec-x{position:absolute;top:8px;right:8px;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 50%)!important;min-height:28px!important;padding:0 8px!important;font-size:1rem!important}
+.eggcard .iq{color:inherit}
+@media (max-width:640px){.eggcard{grid-template-columns:40px minmax(0,1fr)!important;padding:14px 40px 14px 14px!important}.eggcard .ec-art svg{width:40px!important}.eggcard .ec-h{font-size:1.25rem}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -2949,7 +3016,7 @@ header.head{position:relative}
   <a class="col-crest" href="https://fishermore.lancs.sch.uk/" target="_blank" rel="noopener" data-egg="crest" aria-label="Fisher More RC High School website (opens in a new tab)"><i class="seal" aria-hidden="true"></i></a>
   <p class="col-school" data-egg="footer"><span class="sc">Fisher More RC High School</span><span class="motto">Fides · Labore · Caritas</span></p>
 </footer>
-<dialog id="dlg" aria-label="Look closer at a quotation"></dialog>
+<dialog id="dlg" aria-label="Explode a quotation"></dialog>
 <dialog id="sdlg" aria-label="Search"></dialog>
 <dialog id="hdlg" class="hdlg" aria-labelledby="hp-title"></dialog>
 <dialog id="edlg" aria-label="A secret"></dialog>
@@ -3003,18 +3070,19 @@ const ART={
  person:{}
 };
 
-/* THE FIVE LENSES of the department's quote explosion: Meaning (a question mark), Imagery (an eye), Feeling (a heart),
-   Writer's aims (a dartboard with a dart in it), Link (a chain link). Bold cut-paper shapes, currentColor, 24 x 24.
-   ART.lens stays the Look closer reading glass (a string, for art("lens")) and also carries the five as .m .i .f .a .l;
-   the same five are ART.lens5, and the glass alone is ART.lensIcon. */
+/* THE FIVE LENSES of the department's quote explosion, drawn as in Hereafter (9 Dec 2026, Daisy: "the correct icons"):
+   Meaning a question mark, Imagery an open eye, Feeling a heart, Writer's aims a target, Link two chain links. currentColor, 24 x 24.
+   ART.lens stays the reading glass (a string, for art("lens")) and also carries the five as .m .i .f .a .l;
+   the same five are ART.lens5, and the glass alone is ART.lensIcon. ART.burst is the Explode button's mark. */
 (()=>{
  const ic=(k,body)=>`<svg viewBox="0 0 24 24" class="ic ic-lens5 ic-lens-${k}" aria-hidden="true" focusable="false">${body}</svg>`;
  const L={
-  m:ic("m",`<path d="M7.6 8.4a4.4 4.4 0 1 1 6.6 3.8c-1.5.9-2.2 1.8-2.2 3.4v.9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="20.2" r="1.9" fill="currentColor"/>`),
-  i:ic("i",`<path fill-rule="evenodd" d="M1.6 12C4.4 7.2 7.9 4.8 12 4.8s7.6 2.4 10.4 7.2C19.6 16.8 16.1 19.2 12 19.2S4.4 16.8 1.6 12zM12 7.4a4.6 4.6 0 1 0 .01 0z" fill="currentColor"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="13.2" cy="10.8" r=".8" style="fill:var(--card,#fff)"/>`),
-  f:ic("f",`<path d="M12 21.2S3.8 16.4 2.2 11C1.1 7.3 3.4 3.8 7 3.8c2.2 0 3.8 1.2 5 3 1.2-1.8 2.8-3 5-3 3.6 0 5.9 3.5 4.8 7.2C20.2 16.4 12 21.2 12 21.2z" fill="currentColor"/><path d="M6.4 7.6c.6-1 1.6-1.4 2.6-1.2" fill="none" style="stroke:var(--card,#fff)" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>`),
-  a:ic("a",`<path fill-rule="evenodd" d="M11 2.6a9.4 9.4 0 1 0 .01 0zM11 5.2a6.8 6.8 0 1 1-.01 0zM11 7.8a4.2 4.2 0 1 0 .01 0zM11 10.2a1.8 1.8 0 1 1-.01 0z" fill="currentColor"/><path d="M11.4 11.6L21 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M19 1.4l1 2.6 2.6 1-1.6 1.6-2.4-.8-.8-2.4z" fill="currentColor"/>`),
-  l:ic("l",`<path d="M9.6 10.8l-3 3a3.9 3.9 0 0 0 5.5 5.5l3-3M14.4 13.2l3-3a3.9 3.9 0 0 0-5.5-5.5l-3 3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M9.6 14.4l4.8-4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>`)};
+  m:`<span class="ic-q" aria-hidden="true">?</span>`,
+  i:ic("i",`<path d="M1.5 12 Q12 2.5 22.5 12 Q12 21.5 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/>`),
+  f:ic("f",`<path d="M12 21 C4 14.5 1.5 10.5 3.5 6.8 C5.5 3.2 10 3.6 12 7.2 C14 3.6 18.5 3.2 20.5 6.8 C22.5 10.5 20 14.5 12 21Z" fill="currentColor"/>`),
+  a:ic("a",`<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/>`),
+  l:ic("l",`<rect x="2" y="8" width="11" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-30 7.5 12)"/><rect x="11" y="8" width="11" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-30 16.5 12)"/>`)};
+ ART.burst=`<svg viewBox="0 0 16 16" class="ic ic-burst" aria-hidden="true" focusable="false"><path d="M8 1.2v4.1M8 10.7v4.1M1.2 8h4.1M10.7 8h4.1M3.2 3.2l2.9 2.9M9.9 9.9l2.9 2.9M12.8 3.2 9.9 6.1M6.1 9.9l-2.9 2.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>`;
  const glass=ART.lens;
  ART.lensIcon=glass;ART.lens5=L;
  ART.lens=Object.assign(new String(glass),L);
@@ -4059,8 +4127,8 @@ const HELP=[
 "Tap Keep beside a quotation to save it to My notebook, like entering it in a ledger.",
 "My work lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Save or move my work in Settings. The file is called tidings-my-work followed by the date, and you can load it on another device.",
 "If you clear your browser data, your work goes too, so save a copy now and then."]},
-{id:"closer",g:"Quotations",title:"Look closer",body:[
-"Tap Look closer beside a quotation to explode it with five lenses: Meaning, Imagery, Feeling, Writer’s aims and Link. Each lens has a question, a box for your note and a model note to compare with.",
+{id:"closer",g:"Quotations",title:"Explode a quotation",body:[
+"Tap Explode beside a quotation to take it apart with five lenses: Meaning, Imagery, Feeling, Writer’s aims and Link. Each lens has a question, a box for your note and a model note to compare with.",
 "Choose how much help you want: Guided, Prompted, Icons or Alone. Help me read it gives the line in plain English, its key word and its method. Under the five lenses you will find Into writing (a sentence that uses the line), what the line helps prove, the lines before and after it, and the context that changes how it reads. At Stretch there are also two readings and a question to argue. Earlier and Later step through the lines in the order of the novella."]},
 {id:"quotes",g:"Quotations",title:"About the quotations",body:[
 "Every quotation in this guide is checked word for word against the text of the novella, so you can trust the wording. Editions vary a little in punctuation, so if your copy differs, use your copy’s wording in class.",
@@ -4069,7 +4137,7 @@ const HELP=[
 "When you see ‘One reading’ or ‘Another reading’, you are being shown an interpretation, not a fact. Good essays hold more than one reading when the book supports it, and say which is stronger.",
 "Facts about the exam (what the objectives are worth, how many marks) come from AQA’s published information. Timings are advice, labelled as advice. Your grade comes from your marks on both papers together."]},
 {id:"text",g:"The novella and its people",title:"Read the text",body:[
-"Read the novella gives the whole text one moment at a time. Tap an underlined word or phrase for its meaning (or set Glosses to Margin), tap a marked line to look closer, and tap a paragraph number to make an extract of it.",
+"Read the novella gives the whole text one moment at a time. Tap an underlined word or phrase for its meaning (or set Glosses to Margin), tap a marked line to explode it, and tap a paragraph number to make an extract of it.",
 "Untangle a sentence, above the text, takes one of Dickens’s long sentences from the moment: find who does what, and see it in plain order and in everyday words.",
 "First reading (in Settings) keeps later staves under wraps until you mark each one as read."]},
 {id:"trace",g:"The novella and its people",title:"Trace",body:[
@@ -5136,7 +5204,7 @@ const SBS_ESSAY={
 
 const SBS_TEACH={
  intro:"A calmer route for pupils moving from a 3 to a 4, or from a 4 to a 5. It chunks the story, the characters, the themes and the quotations, then builds one paragraph from an extract question. Every page has the same shape: a short opening, one thing to do, then three ticks.",
- how:["Show sets the tier. Must know is the whole route for a 4. Useful adds more quotations and a learn-by-heart box. Stretch adds a ‘push it to a 5’ sentence for each quotation.","The five lenses fade: with help (a question and a model), then icons and labels, then icons only, then on your own. It is the same control as Look closer.","Work is saved in this browser under Step by step. Pupils can save it to a file from Settings."],
+ how:["Show sets the tier. Must know is the whole route for a 4. Useful adds more quotations and a learn-by-heart box. Stretch adds a ‘push it to a 5’ sentence for each quotation.","The five lenses fade: with help (a question and a model), then icons and labels, then icons only, then on your own. It is the same control as the quote explosion.","Work is saved in this browser under Step by step. Pupils can save it to a file from Settings."],
  steps:{
   story:"Use the ten moments as a retrieval starter: give a number and ask for the event and the theme, or give a phrase and ask for the moment. For a 5, ask why one moment leads to the next.",
   people:"Say each character’s ‘who, wants, ends’ aloud before reading it. ‘What do they show Scrooge?’ is the quickest route to a clear answer on any character.",
@@ -5209,7 +5277,7 @@ reveal:"Objects carry the argument in this book: a chain, a crutch, a torch, a c
 reveal:"At Fred’s party Topper plays blind man’s buff and, the narrator says, can see perfectly well through his blindfold. One reading: even the party games in this book are about choosing what to see."},
 {id:"s14",riddle:"Get every answer right in Who said it?",how:"perfect-who",hint:"Games, Who said it?",
 reveal:"Who says a line changes what it means: Scrooge’s own words sound very different when the Spirit says them back to him in Stave 3."},
-{id:"s15",riddle:"Look closer at the line about Plenty’s horn.",how:"look",arg:"q35",hint:"The Ghost of Christmas Present’s torch.",qid:"q35",
+{id:"s15",riddle:"Explode the line about Plenty’s horn.",how:"look",arg:"q35",hint:"The Ghost of Christmas Present’s torch.",qid:"q35",
 reveal:"The cornucopia, or horn of plenty, is an old symbol of abundance. Dickens puts it in the hand of a Spirit who scatters blessing on poor dinners."},
 {id:"s16",riddle:"Open the guide after dark.",how:"evening",hint:"Ghost stories are better after the lamps are lit.",
 reveal:"Each Spirit comes at night, and the city clocks are part of the suspense: one o’clock, then one again, then midnight."},
@@ -5258,7 +5326,7 @@ plans:[
 {id:"thirty",title:"Thirty minutes",tag:"A proper session",steps:[
 "Do the six sentences, then name one moment from each stave.",
 "Do eight Do now questions and mark them.",
-"Explode two lines with Look closer: meaning, imagery, feeling, writer’s aims and link.",
+"Explode two lines: meaning, imagery, feeling, writer’s aims and link.",
 "Plan one past question in five minutes: your answer, the extract, two moments from elsewhere.",
 "Write one paragraph from your plan in ten minutes. Then add one link to another stave."]},
 {id:"night",title:"The night before",tag:"Keep it calm",steps:[
@@ -6263,7 +6331,7 @@ const V={disp:false,qf:{ch:"",act:"",th:"",kept:false,q:""},fold:{},chain:"happe
 
 /* ---------- art and icons (the look layer supplies ART, see src/art) ---------- */
 const art=k=>(typeof ART!=="undefined"&&ART[k])||"";
-const IC={lens:String((typeof ART!=="undefined"&&(ART.lensIcon||(typeof ART.lens==="string"||ART.lens instanceof String?ART.lens:"")))||""),pin:art("pin"),pinned:art("pinned"),bell:art("bell")};
+const IC={lens:String((typeof ART!=="undefined"&&(ART.lensIcon||(typeof ART.lens==="string"||ART.lens instanceof String?ART.lens:"")))||""),burst:String(typeof ART!=="undefined"&&ART.burst||""),pin:art("pin"),pinned:art("pinned"),bell:art("bell")};
 const pcls=id=>String(id).replace(/[^\w-]/g,"");
 
 /* ---------- toasts: never confirm() or alert(), the artifact frame blocks them ---------- */
@@ -6351,10 +6419,10 @@ function fitHint(){const t=$("#tools"),h=t&&$(".showhint",t);if(!h)return;h.clas
 addEventListener("resize",()=>fitHint(),{passive:true});
 try{document.fonts&&document.fonts.ready.then(()=>fitHint())}catch(e){}
 const TABS=[
- [["play","The novella","The five staves, the whole text, form and structure"],["people","Characters","Who they are, what they show and how Scrooge changes"],["ideas","Themes","The big ideas, and the readings that compete"],["context","Context","1843, the Poor Law, Dickens and Christmas"],["quotes","Quotations","Every quotation to look closer at, keep and weigh"],["trace","Trace","Follow a character or a theme through all five staves"],["glossary","Glossary","Every term, with a line to show it"]],
+ [["play","Novella","The five staves, the whole text, form and structure"],["people","Characters","Who they are, what they show and how Scrooge changes"],["ideas","Themes","The big ideas, and the readings that compete"],["context","Context","1843, the Poor Law, Dickens and Christmas"],["quotes","Quotes","Every quotation to explode, keep and weigh"],["trace","Trace","Follow a character or a theme through all five staves"],["glossary","Glossary","Every term, with a line to show it"]],
  [["write","Write","Thesis, plan, upgrade, check, draft and time it"],["games","Games","Review today, who said it, fill the gap and more"],["soon","Test soon","Ten minutes, thirty, or the night before, and a planner to a date"]],
  [["exam","Exam room","Marks, past questions, decoder and models"],["extract","Extract","A real extract, then the essay, against the clock"],["organiser","Organiser","One printable page to revise from"]],
- [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
+ [["book","Notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
 const TABOF={act:"play",read:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
 const ABOUT_LINKS=[["edna","Topper’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
@@ -6614,7 +6682,7 @@ const coverArt=k=>{const s=artOf("cover",k);return s?`<figure class="cover-art" 
 /* a plate the look may have for this key (collage.<person>, person.<person>, idea.<id>, ctx.<id>, …); nothing when it has none */
 const plateArt=(key,cls)=>{const s=artOf("plate",key);return s?`<figure class="plate${cls?" "+cls:""}" data-plate="${esc(key)}" aria-hidden="true">${s}</figure>`:""};
 const loomArt=who=>{const s=artOf("loom");return s?`<figure class="loom-art"${who?` data-hl="${esc(who)}"`:""} aria-hidden="true">${s}</figure>`:""};
-/* ---------- rich text: quotations in « » or “ ” are marked, and tap through to Look closer when they are in the bank ---------- */
+/* ---------- rich text: quotations in « » or “ ” are marked, and tap through to the explosion when they are in the bank ---------- */
 const NORMQ=s=>String(s).replace(/\s+/g," ").replace(/^[«“]+|[»”]+$/g,"").replace(/[.,;:!?…]+$/,"").trim();
 const bankCache={};
 function bankFind(seg){const n=NORMQ(seg);if(!n)return null;if(n in bankCache)return bankCache[n];
@@ -6624,7 +6692,7 @@ const inText=seg=>{const n=NORMQ(seg).replace(/[‘’]/g,"'").toLowerCase();if(
 function rich(s,o){s=String(s??"");let out="",i=0;const re=/«([^»]*)»|“([^”]*)”/g;let m;
   while((m=re.exec(s))){out+=esc(s.slice(i,m.index));const seg=m[1]!=null?m[1]:m[2],shown=m[1]!=null?"“"+seg+"”":m[0];
     const hit=o&&o.plain?null:bankFind(seg);
-    out+=hit?`<button type="button" class="iq" data-act="explode" data-q="${hit.id}" title="Look closer">${esc(shown)}</button>`:`<span class="iq">${esc(shown)}</span>`;
+    out+=hit?`<button type="button" class="iq" data-act="explode" data-q="${hit.id}" title="Explode this line">${esc(shown)}</button>`:`<span class="iq">${esc(shown)}</span>`;
     i=m.index+m[0].length}
   return out+esc(s.slice(i))}
 const para=(s,cls)=>s?`<p${cls?` class="${cls}"`:""}>${rich(s)}</p>`:"";
@@ -6633,7 +6701,7 @@ const plist=(a,cls)=>{a=arr(a).filter(Boolean);return a.length?`<ul class="list$
 function richBeat(b){if(typeof b==="string")return rich(b);if(!isObj(b))return "";
   const t=pick(b,"t","text","beat","what","note","d");const q=pick(b,"q","qid");const qq=q&&QUOTE(q);
   const rt=t?rich(t):"";
-  /* the line already stands in the text as a Look closer button: no second copy of it */
+  /* the line already stands in the text as an Explode button: no second copy of it */
   return (b.label?`<span class="badge lab-note">${esc(b.label)}</span> `:"")+rt+(qq&&!rt.includes(`data-q="${qq.id}"`)?` ${qchip(qq.id)}`:"")}
 /* a fold inside a panel: sum is escaped HTML, body is HTML; both are needed. o: {open, cls, d} */
 const fold=(sum,body,o)=>body?`<details class="fold${o&&o.cls?" "+o.cls:""}"${o&&o.open?" open":""}${o&&o.d?` data-d="${o.d}"`:""}><summary>${sum}</summary><div class="fold-body">${body}</div></details>`:"";
@@ -6654,7 +6722,7 @@ const qRef=q=>`${q.sd?q.text:"“"+q.text+"”"} (${q.sd?"stage direction":whoNa
 const copyBtn=id=>`<button type="button" class="btn copyq" data-act="copyQ" data-q="${id}" title="Copy the line with who says it and where"><span>Copy</span></button>`;
 ACT.copyQ=b=>{const q=QUOTE(b.dataset.q);if(q)copyText(qRef(q))};
 ACT.copyInto=b=>{const q=QUOTE(b.dataset.q);if(q&&q.ex&&q.ex.into)copyText(q.ex.into)};
-const lensBtn=id=>{const q=QUOTE(id);return q&&q.ex?`<button type="button" class="btn lens" data-act="explode" data-q="${id}">${IC.lens}<span>Look closer</span></button>`:""};
+const lensBtn=id=>{const q=QUOTE(id);return q&&q.ex?`<button type="button" class="btn lens" data-act="explode" data-q="${id}">${IC.burst}<span>Explode</span></button>`:""};
 
 /* ---------- quotation cards ---------- */
 function qtext(q){return q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}
@@ -6666,7 +6734,7 @@ function qcard(id,o){o=o||{};const q=QUOTE(id);if(!q)return "";
    <div class="q-actions">${lensBtn(id)}${readBtn(id)}${keepBtn(id)}${copyBtn(id)}${o.extra||""}</div></figure>`}
 /* Read it: the line in its paragraph in Read the novella, as Hereafter's Read it in the play */
 const readBtn=id=>{const p=typeof partOf==="function"&&partOf(id),q=QUOTE(id);const to=p?`read.${p.n}.${p.pi+1}`:q&&q.act==="p"?"read.1":"";return to?`<button type="button" class="btn rdq" data-go="${to}" title="Read it in the novella">Read it</button>`:""};
-const qchip=id=>{const q=QUOTE(id);if(!q)return "";if(!frAllowed(q.act))return `<span class="qchip locked-chip">A line from ${esc(actLabel(q.act))}</span>`;const t=q.text.length>70?q.text.slice(0,68)+"…":q.text;return `<button type="button" class="qchip" data-act="explode" data-q="${id}" title="Look closer">${q.sd?`<i>${esc(t)}</i>`:`“${esc(t)}”`}</button>`};
+const qchip=id=>{const q=QUOTE(id);if(!q)return "";if(!frAllowed(q.act))return `<span class="qchip locked-chip">A line from ${esc(actLabel(q.act))}</span>`;const t=q.text.length>70?q.text.slice(0,68)+"…":q.text;return `<button type="button" class="qchip" data-act="explode" data-q="${id}" title="Explode this line">${q.sd?`<i>${esc(t)}</i>`:`“${esc(t)}”`}</button>`};
 /* a list of quotation cards, in a grid; a long list shows its first few, then the rest on request (Hereafter's way).
    o.limit: how many to show first (default 8, two rows of four; 0 shows them all). Lists only two or three longer than the limit show whole. */
 const qcards=(ids,o)=>{o=o||{};ids=arr(ids).filter(i=>QUOTE(i));if(!ids.length)return "";const lim=o.limit==null?8:o.limit,cut=lim>0&&ids.length>lim+2;
@@ -6779,7 +6847,7 @@ function exHTML(id){
    ${e.how?`<p class="xhow" data-d="2">${rich(e.how,{plain:true})}</p>`:""}
    <p class="xsteps"><span class="lab">Then</span> 1 Say it in your own words. 2 Pick the most important word. 3 Open one lens at a time.</p></details>`;
   const readAt=pt?`read.${pt.n}.${pt.pi+1}`:(q.act==="p"?"read.1":"");
-  return `<div class="dlg-top"><div><p class="lab">Look closer · ${esc(where)}</p><h2 class="h2s" id="ex-title" tabindex="-1">Five lenses, one line.</h2></div>
+  return `<div class="dlg-top"><div><p class="lab">I am exploding the quote · ${esc(where)}</p><h2 class="h2s" id="ex-title" tabindex="-1">Five lenses. Prompts, not boxes.</h2></div>
    <div class="ex-ctl"><span class="seg xp-lvls" role="group" aria-label="How much help">${EX_LVLS.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${["","Guided","Prompted","Icons","Alone"][v]}</button>`).join("")}</span><button type="button" class="x" data-act="closeDlg">Close</button></div></div>
   <div class="xnav"><button type="button" class="btn sm" data-act="exStep" data-q="${prev?prev.id:""}" ${prev?"":"disabled"} aria-label="Earlier quotation">← Earlier</button><span class="lab">${i+1} of ${list.length} in the order of the novella</span><button type="button" class="btn sm" data-act="exStep" data-q="${next?next.id:""}" ${next?"":"disabled"} aria-label="Later quotation">Later →</button></div>
   ${help}
@@ -6798,14 +6866,14 @@ function exHTML(id){
   ${rv||st?`<details class="xst ex-box ex-stretch" data-d="3"${S.show===3?" open":""}><summary><span class="lab">Stretch</span> Two readings, and a question to argue</summary>${rv}${st}</details>`:""}
   <div class="dlg-foot"><span class="row">${readAt?`<button type="button" class="btn" data-go="${readAt}">Read it in the novella</button>`:""}<button type="button" class="btn" data-go="${q.act!=null&&ACTN(q.act)?"act."+q.act:"play"}">Open ${esc(actLabel(q.act))}</button><button type="button" class="btn" data-go="exam">How this earns marks</button></span></div>`}
 function openExplode(id,opener){
-  const q=QUOTE(id);if(!q||!q.ex){toast("There is nothing to look closer at here yet");return}
-  const d=$("#dlg");V.exId=id;if(opener)V.exOpener=opener;d.innerHTML=exHTML(id);d.className="ex-dlg";d.dataset.who=q.who;d.dataset.actn=q.act;
+  const q=QUOTE(id);if(!q||!q.ex){toast("There is nothing to explode here yet");return}
+  const d=$("#dlg");V.exId=id;if(opener)V.exOpener=opener;d.innerHTML=exHTML(id);d.className="ex-dlg";/* a new quotation bursts open; a redraw of the same one (exRedraw) stays still */d.dataset.who=q.who;d.dataset.actn=q.act;
   openDlg(d);d.scrollTop=0;const h=$("#ex-title");if(h)h.focus({preventScroll:true});
   try{const k="ex."+id;U.notes.seenEx=U.notes.seenEx||{};if(!U.notes.seenEx[id]){U.notes.seenEx[id]=1;saveSoon()}}catch(e){}
   try{eggCheckEx()}catch(e){}
 }
 function exRedraw(){const d=$("#dlg");if(d.open&&V.exId){const y=d.scrollTop,ae=document.activeElement,k=ae&&d.contains(ae)&&ae.dataset&&ae.dataset.act?[ae.dataset.act,ae.dataset.v]:null;
-  d.innerHTML=exHTML(V.exId);d.scrollTop=y;if(k){const el=$$(`#dlg [data-act="${k[0]}"]`).find(x=>x.dataset.v===k[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}}
+  d.innerHTML=exHTML(V.exId);d.classList.add("ex-still");d.scrollTop=y;if(k){const el=$$(`#dlg [data-act="${k[0]}"]`).find(x=>x.dataset.v===k[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}}
 ACT.explode=b=>{openExplode(b.dataset.q,b)};
 /* the dialog's controls fold into one line under the title, so the quotation comes first; open or shut is kept for the visit */
 document.addEventListener("toggle",e=>{const t=e.target;if(t&&t.matches&&t.matches("#dlg .ex-set"))V.exSet=t.open},true);
@@ -7012,7 +7080,8 @@ function foldPanels(r){
     const head=s.firstElementChild,id=head.id.replace(/^pn-/,"");
     const sum=document.createElement("summary");sum.append(head);d.append(sum);while(s.firstChild)d.append(s.firstChild);
     d.open=id in st?st[id]:FOLD_OPEN[r.v]?FOLD_OPEN[r.v].includes(id):i<1;
-    d.addEventListener("toggle",()=>{st[id]=d.open});
+    d.addEventListener("toggle",()=>{st[id]=d.open;if(!d.open)d.classList.remove("opening")});
+    sum.addEventListener("click",()=>{if(!d.open)d.classList.add("opening")});   /* only a fold the pupil opens fades in */
     s.replaceWith(d);
   });
   /* On this page: a jump to each section, then Open all and Close all, as in the sister books. The title page writes its own list. */
@@ -7033,8 +7102,8 @@ VIEWS.play=(a,b)=>{
   const stage=ACTL.filter(x=>arr(x.stage).length),irony=ACTL.filter(x=>arr(x.irony).length);
   return `${head(SITE.text,"The novella","A short novel in five staves, published for Christmas 1843. Open a stave to see what happens, how Dickens tells it, and the lines to know, or read the whole text.")}
   ${panel("acts","The five staves",ACTL.length?`<div class="cards acts">${ACTL.map(actCard).join("")}</div>`:empty("No staves written yet"))}
-  ${TXT.length?panel("read","Read the novella",`<p class="note">The whole text, stave by stave. The lines in the quotation bank are marked: tap one to look closer.</p><div class="cards tools">${TXT.map(t=>`<button type="button" class="card" data-go="read.${t.n}"><b>${esc(actLabel(t.n))}</b><span>${esc(t.title)}</span></button>`).join("")}</div>`):""}
-  ${panel("ways","Ways in",`<p class="note">There is more than one way into a story. Start where you are most curious.</p><div class="cards tools"><button type="button" class="card" data-go="people"><b>A character</b><span>Who they are, and how they change.</span></button><button type="button" class="card" data-go="quotes"><b>A line</b><span>Pick one and look closer.</span></button><button type="button" class="card" data-go="ideas"><b>A theme</b><span>Responsibility, poverty, greed, kindness, change.</span></button><button type="button" class="card" data-go="trace"><b>A thread</b><span>Follow one character or theme through every stave.</span></button><button type="button" class="card" data-go="steps"><b>A question</b><span>Start from an exam question and work backwards.</span></button></div>`)}
+  ${TXT.length?panel("read","Read the novella",`<p class="note">The whole text, stave by stave. The lines in the quotation bank are marked: tap one to explode it.</p><div class="cards tools">${TXT.map(t=>`<button type="button" class="card" data-go="read.${t.n}"><b>${esc(actLabel(t.n))}</b><span>${esc(t.title)}</span></button>`).join("")}</div>`):""}
+  ${panel("ways","Ways in",`<p class="note">There is more than one way into a story. Start where you are most curious.</p><div class="cards tools"><button type="button" class="card" data-go="people"><b>A character</b><span>Who they are, and how they change.</span></button><button type="button" class="card" data-go="quotes"><b>A line</b><span>Pick one and explode it.</span></button><button type="button" class="card" data-go="ideas"><b>A theme</b><span>Responsibility, poverty, greed, kindness, change.</span></button><button type="button" class="card" data-go="trace"><b>A thread</b><span>Follow one character or theme through every stave.</span></button><button type="button" class="card" data-go="steps"><b>A question</b><span>Start from an exam question and work backwards.</span></button></div>`)}
   ${typeof threadHTML==="function"?panel("whole","The whole novella on one thread",`<p class="note">Every dot is a line in the quotation bank, in order, stave by stave. Choose a character or a theme in Trace and their lines light up.</p>${threadHTML([])}<p class="row">${goBtn("trace","Trace something","sm pri")}</p>`):""}
   ${panel("stagecraft","How Dickens tells it: the narrator, the ghosts, the cold",stage.length?stage.map(x=>`<div class="stage-block"><h4 class="lh">${esc(actLabel(x.n))}</h4>${plist(x.stage)}</div>`).join(""):"",{})}
   ${panel("irony","Echoes across the book",irony.length?irony.map(x=>`<div class="stage-block"><h4 class="lh">${esc(actLabel(x.n))}</h4>${plist(x.irony)}</div>`).join(""):"",{d:2})}
@@ -7055,7 +7124,7 @@ VIEWS.act=a=>{
   ${panel("irony","Echoes across the book",plist(x.irony),{d:2})}
   ${panel("key","The lines to know",kq.length?qcards(kq):"")}
   ${panel("stretch","Stretch",x.stretch?`<p class="xb-q">${rich(x.stretch)}</p>`:"",{d:3})}
-  ${nextStep([next?["Go on to "+actLabel(next.n),"The next stave.",`data-go="act.${next.n}"`]:["Plan an essay","Pick a past question and take it one step at a time.",`data-go="steps"`],kq[0]?["Look closer at a line",`Take apart one of the lines to know.`,`data-act="explode" data-q="${kq[0]}"`]:null])}`};
+  ${nextStep([next?["Go on to "+actLabel(next.n),"The next stave.",`data-go="act.${next.n}"`]:["Plan an essay","Pick a past question and take it one step at a time.",`data-go="steps"`],kq[0]?["Explode a line",`Take apart one of the lines to know.`,`data-act="explode" data-q="${kq[0]}"`]:null])}`};
 /* ---------- Read the novella (#read.<stave>[.p<part>|.<paragraph>]), after Hereafter's Play page (9 Dec 2026) ----------
    One moment at a time (the parts in parts.js), never the whole stave in one scroll. Across the top, every moment in the
    novella as a numbered button, by stave. The page itself: the moment's symbol, title and what happens (READING), then the
@@ -7071,13 +7140,13 @@ const glRx=(()=>{let R=null;return ()=>{if(R)return R;const L=GLS.slice().sort((
 function partRanges(n){const T=TXT.find(t=>+t.n===+n);if(!T)return [];const st=partStarts(n);if(!st.length||st.some(s=>s<0))return [[0,T.p.length-1]];
   return st.map((a,i)=>[i===0?0:a,(st[i+1]!=null?st[i+1]:T.p.length)-1])}
 const rdSet=k=>nb("read."+k);
-/* one paragraph: bank lines as Look closer buttons, glossed words, speech marked */
+/* one paragraph: bank lines as Explode buttons, glossed words, speech marked */
 function readPara(p,marks,seen){const hits=[],gl=rdSet("gl")||"tap",hl=rdSet("hl")||"bank";
   marks.forEach(m=>{const at=p.indexOf(m.s);if(at>=0&&!hits.some(h=>at<h.e&&at+m.s.length>h.b))hits.push({b:at,e:at+m.s.length,id:m.id,k:"q"})});
   if(gl!=="off")glRx().forEach(g=>{if(seen.has(g.w))return;const r=g.rx.exec(p);if(!r)return;const at=r.index,e=at+r[0].length;if(hits.some(h=>at<h.e&&e>h.b))return;seen.add(g.w);hits.push({b:at,e,g,k:"g"})});
   hits.sort((x,y)=>x.b-y.b);let out="",i=0;const side=[];
   hits.forEach(h=>{out+=esc(p.slice(i,h.b));const t=esc(p.slice(h.b,h.e));
-    if(h.k==="q")out+=`<button type="button" class="iq rd-q" data-act="explode" data-q="${h.id}" title="Look closer">${t}</button>`;
+    if(h.k==="q")out+=`<button type="button" class="iq rd-q" data-act="explode" data-q="${h.id}" title="Explode this line">${t}</button>`;
     else{out+=`<button type="button" class="rd-g" data-act="rdGloss" aria-expanded="false" aria-label="${t}: what it means">${t}</button><span class="rd-gm" hidden>${esc(h.g.m)}</span>`;side.push(h.g)}
     i=h.e});
   out+=esc(p.slice(i));
@@ -7101,7 +7170,7 @@ VIEWS.read=(a,b)=>{
   const w=partWords(t,k),gl=rdSet("gl")||"tap",hl=rdSet("hl")||"bank";
   if(hit)setTimeout(()=>{const e=document.getElementById("rd-"+t.n+"-"+hit);if(e)e.scrollIntoView({block:"center"})},60);
   const pre=k===0&&+t.n===1&&typeof TEXT_PREFACE!=="undefined"?`<div class="rd-pre"><p class="lab">Preface</p><p>${readPara(TEXT_PREFACE,readMarks("p"),new Set()).html}</p><p class="rd-sig">Their faithful Friend and Servant,<br><span data-egg="sig">C. D.</span><br>December, 1843.</p></div>`:"";
-  return `${head("Read the novella","Every word, as Dickens wrote it.","One moment at a time. Tap an underlined word for its meaning, a marked line to look closer, or a paragraph number to make an extract of it.")}
+  return `${head("Read the novella","Every word, as Dickens wrote it.","One moment at a time. Tap an underlined word for its meaning, a marked line to explode it, or a paragraph number to make an extract of it.")}
   ${picker}
   <div class="rd-wrap">
    <article class="rd-page" aria-labelledby="rd-h">
@@ -7204,7 +7273,7 @@ VIEWS.person=a=>{
   ${panel("readings","Readings",readingsHTML(p.readings)+(themes.length?`<p class="note">Themes this character helps to carry: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""),{d:2})}
   ${panel("foil","Set beside",foil?`<p>${esc(p.name)} is set against <b>${esc(foil.person.name)}</b>${foil.why?": "+rich(foil.why):""}</p>${foil.person.tag?`<p class="note">${rich(foil.person.name+": "+foil.person.tag)}</p>`:""}${goBtn("person."+foil.id,"See "+foil.person.name,"sm")}`:"",{d:2})}
   ${panel("stretch","Stretch",p.stretch?`<p class="xb-q">${rich(p.stretch)}</p>`:"",{d:3})}
-  ${nextStep([["Play Who said it?","Test yourself on "+p.name+" and the rest.",`data-go="games.who"`],p.key&&QUOTE(arr(p.key)[0])?["Look closer at a line","Take apart "+p.name+"’s key line.",`data-act="explode" data-q="${arr(p.key)[0]}"`]:null])}`};
+  ${nextStep([["Play Who said it?","Test yourself on "+p.name+" and the rest.",`data-go="games.who"`],p.key&&QUOTE(arr(p.key)[0])?["Explode a line","Take apart "+p.name+"’s key line.",`data-act="explode" data-q="${arr(p.key)[0]}"`]:null])}`};
 
 const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the evidence supports</dt><dd>${rich(d.known||"")}</dd><dt>What it does not settle, or what complicates it</dt><dd>${rich(d.unknown||"")}</dd><dt>A line you can defend</dt><dd>${cover(rich(d.best||""))}</dd></dl>`,{cls:"debate-fold"});
 VIEWS.ideas=()=>`${head(SITE.text,"Themes","Eight themes run through the novella. Whatever the question, your essay will be arguing about at least one of them.")}
@@ -7257,7 +7326,7 @@ VIEWS.context=()=>{
   ${CTX.length?"":empty("No context cards written yet")}
   ${panel("fixes","Common mix-ups",FXS.length?`<p class="note">Things pupils often get wrong about the novella, each with a better version. Say the better version before you tap to check it.</p><ul class="list fixes">${FXS.map(fixHTML).join("")}</ul>`:"")}
   ${panel("dyk","Did you know?",dyk.length?`<ul class="list dyk">${dyk.map(dykHTML).join("")}</ul>`:"")}
-  ${nextStep([["Explode a line with its context","Context belongs in the Look closer box too.",`data-go="quotes"`],["Past questions","See which ones ask for context.",`data-go="pastq"`]])}`};
+  ${nextStep([["Explode a line with its context","Context belongs in the explosion too.",`data-go="quotes"`],["Past questions","See which ones ask for context.",`data-go="pastq"`]])}`};
 
 /* ---------- quotations: filter by character, stave, theme ---------- */
 function qfList(){const f=V.qf,s=(f.q||"").trim().toLowerCase();
@@ -7271,7 +7340,7 @@ const qfChip=(f,cur)=>([v,l])=>`<button type="button" class="qchipf" data-act="q
 const qfRow=(f,label,all,cur,opts,more)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${[["",all]].concat(opts).map(qfChip(f,cur)).join("")}${more&&more.length?`<details class="qfc-more"${more.some(([v])=>String(v)===String(cur))?" open":""}><summary class="qchipf">Others</summary>${more.map(qfChip(f,cur)).join("")}</details>`:""}</span></div>`;
 VIEWS.quotes=()=>{
   const WO=SITE.speakers||[],whos=[...new Set(QB.map(q=>q.who))].sort((a,b)=>(WO.indexOf(a)+1||50)-(WO.indexOf(b)+1||50));const acts=[...new Set(QB.map(q=>String(q.act)))].sort();
-  return `${head("","Quotations","Short lines from the novella, in order. Look closer takes a line apart, Read it shows it in the novella, and Keep puts it in your notebook. ❦ marks the core lines: they answer the most questions.")}
+  return `${head("","Quotations","Short lines from the novella, in order. Explode takes a line apart, Read it shows it in the novella, and Keep puts it in your notebook. ❦ marks the core lines: they answer the most questions.")}
   <div class="qfc" role="search" aria-label="Filter the quotations">
    ${(()=>{const n=w=>QB.filter(q=>q.who===w).length,top=whos.filter(w=>n(w)>=3),rest=whos.filter(w=>n(w)<3);return qfRow("ch","Who says it","Everyone",V.qf.ch,top.map(w=>[w,whoName(w)]),rest.map(w=>[w,whoName(w)]))})()}
    ${qfRow("act","Stave","Whole novella",V.qf.act,acts.map(a=>[a,actLabel(a)]))}
@@ -7297,7 +7366,7 @@ VIEWS.glossary=()=>{
   <div class="qfc gl-chips" role="group" aria-label="Show one group"><div class="qfc-r"><span class="qfc-l">Group</span><span class="qfc-o">${[["","All"]].concat(gs.map(g=>[g,g])).map(([v,l])=>`<button type="button" class="qchipf" data-act="glGroup" data-k="${esc(v)}" aria-pressed="${(V.glG||"")===v}">${esc(l)}</button>`).join("")}</span></div></div>
   <p class="row"><label class="sr" for="gl-q">Filter terms</label><input class="inp" id="gl-q" type="search" data-in="glFilter" placeholder="Filter, for example irony"><span class="note" id="gl-count" role="status">${ts.filter(t=>!V.glG||(t.g||"Terms")===V.glG).length} terms</span></p>
   ${gs.filter(g=>!V.glG||V.glG===g).map(g=>panel("g-"+pcls(g).toLowerCase(),g+" ("+ts.filter(t=>(t.g||"Terms")===g).length+")",`<dl class="glossary">${ts.filter(t=>(t.g||"Terms")===g).map(termHTML).join("")}</dl>`)).join("")||empty("No terms written yet")}
-  ${nextStep([["Look closer at a line","Each quotation names its methods.",`data-go="quotes"`],["Sentence frames","Use a term to say what a choice does.",`data-go="exam..frames"`]])}`};
+  ${nextStep([["Explode a line","Each quotation names its methods.",`data-go="quotes"`],["Sentence frames","Use a term to say what a choice does.",`data-go="exam..frames"`]])}`};
 ACT.glGroup=b=>{V.glG=b.dataset.k||"";rerender()};
 IN.glFilter=t=>{const q=t.value.trim().toLowerCase();let n=0;$$("#main .gl-item").forEach(d=>{const on=!q||d.dataset.t.includes(q);d.hidden=!on;if(on)n++});
   $$("#main details.panel").forEach(p=>{const any=!!$$(".gl-item",p).some(x=>!x.hidden);p.hidden=!any;if(q&&any)p.open=true});
@@ -7331,7 +7400,7 @@ VIEWS.exam=()=>{
   ${panel("aos","What the marks are for",rows.length?`<div class="matrix-wrap"><table class="aos"><thead><tr><th scope="col">Objective</th><th scope="col">Marks</th><th scope="col">What it asks for</th></tr></thead><tbody>${rows.map(r=>`<tr class="${aoClass(r.ao)}"><th scope="row"><span class="ao-tag">${esc(r.ao)}</span></th><td>${esc(r.marks)}</td><td>${rich(r.means||"")}</td></tr>`).join("")}</tbody></table></div>${total&&rows.some(r=>String(r.ao).toUpperCase()==="AO4")?`<p class="note">AO1 to AO3 add up to ${total} marks. AO4, spelling, punctuation and grammar, is marked in addition.</p>`:""}${EXM.note?`<p>${rich(EXM.note)}</p>`:""}`:"")}
   ${panel("levels","Levels of response",lv.length||EXM.levels?`${EXM.levels?`<p>${rich(EXM.levels)}</p>`:""}${lv.length?`<div class="matrix-wrap"><table class="levels"><thead><tr><th scope="col">Level</th><th scope="col">Marks</th><th scope="col">In plain English</th></tr></thead><tbody>${lv.map(l=>`<tr class="lvl-${esc(l.lvl)}"><th scope="row">Level ${esc(l.lvl)}</th><td>${esc(l.marks)}</td><td>${rich(l.desc||"")}${l.key?` <span class="lvl-key">Key word: ${kw(l.key)}</span>`:""}</td></tr>`).join("")}</tbody></table></div><p class="note">These descriptions summarise the levels in plain English. The exam board’s mark scheme has its own wording.</p>`:""}`:"")}
   ${panel("advice","Advice (not an exam rule)",adv.length?`<p class="advice-label">${advLabels.length===1?badge(advLabels[0])+" ":`<span class="badge lab-note">Advice</span> `}These are teaching suggestions. The exam board does not require any of them.</p>${advLabels.length===1?plist(adv.map(a=>isObj(a)?pick(a,"text","t")||"":a),"advice"):plist(adv,"advice")}`:"")}
-  ${panel("lenses","Five lenses for any line",`<p class="note">The quote explosion: five questions, each with an icon. The same five drive Step 4 and the Look closer box, where the prompts fade as you get better at asking them yourself.</p>${lensStrip()}<p class="row">${goBtn("quotes","Try one on a quotation","sm")}</p>`)}
+  ${panel("lenses","Five lenses for any line",`<p class="note">The quote explosion: five questions, each with an icon. The same five drive Step 4 and every explosion, where the prompts fade as you get better at asking them yourself.</p>${lensStrip()}<p class="row">${goBtn("quotes","Try one on a quotation","sm")}</p>`)}
   ${panel("frames","Sentence frames",FRM.length?`<p class="advice-label"><span class="badge lab-note">Support, not a formula</span> Frames to start from. Replace every [slot] with something about this question, and drop any part that does not help.</p>${FRM.map(f=>fold(esc(f.label||"A frame"),`<p class="frame">${frameHTML(f.text||"")}</p>`)).join("")}`:"")}
   ${panel("examiner","What examiners have said",EXR.length?`<p class="advice-label"><span class="badge lab-note">Summary, not a quotation</span> Summarised in our own words from AQA examiners’ reports. Read the full reports for their exact wording.</p>${EXR.map((x,i)=>fold(`<b>${esc(x.year)}</b>: examiners’ report`,`<p><b>What they said:</b> ${rich(x.says||"")}</p>${x.use?`<p><b>How to use it:</b> ${cover(rich(x.use))}</p>`:""}`,{open:i===0})).join("")}`:"")}
   ${panel("practice","Practice questions",PRL.length?`<p class="advice-label"><span class="badge pend">Practice, not AQA past questions</span> ${esc((PRC&&PRC.note)||"Written for this guide to practise on.")}</p>${pracGroups().map(g=>fold(`<b>${esc(g.g)}</b> (${g.list.length})`,`<ul class="pastqs">${g.list.map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm"))).join("")}</ul>`)).join("")}`:"")}
@@ -7503,7 +7572,7 @@ function sbStory(b){const n=Math.min(SBSP.length,Math.max(1,parseInt(b,10)||1)),
   return sbHead(st)+`<section class="sbsec sbmoment" aria-labelledby="sb-m" data-act-n="${esc(m.act)}">${dots}
    <article class="sbcard"><p class="sbmk">Moment ${n} of ${SBSP.length} · ${esc(act)}</p><h3 class="h3" id="sb-m">${esc(m.t)}</h3>
    <p class="sbmounts" aria-hidden="true">${arr(m.people).map(sbMount).join("")}</p>
-   <dl class="sbfour"><div><dt>What happens</dt><dd>${cover(rich(m.ev))}${sbSay(m.ev)}</dd></div><div><dt>How the people are</dt><dd>${cover(esc(m.who))}</dd></div><div><dt>Big ideas</dt><dd>${arr(m.idea).map(k=>`<button type="button" class="link sb-idealink" data-go="steps.ideas.${k}">${sbIdeaChip(k)}</button>`).join(" ")}</dd></div><div><dt>One phrase</dt><dd>${QUOTE(m.qid)&&QUOTE(m.qid).ex?`<button type="button" class="iq sbphrase" data-act="explode" data-q="${m.qid}" title="Look closer">“${esc(m.quote)}”</button>`:`<span class="iq">“${esc(m.quote)}”</span>`} <span class="note">${esc(whoName(QUOTE(m.qid).who))}</span>${SBQ.some(q=>q.qid===m.qid)?` ${goBtn("steps.quotes."+m.qid,"Explode it","sm")}`:""}</dd></div></dl>
+   <dl class="sbfour"><div><dt>What happens</dt><dd>${cover(rich(m.ev))}${sbSay(m.ev)}</dd></div><div><dt>How the people are</dt><dd>${cover(esc(m.who))}</dd></div><div><dt>Big ideas</dt><dd>${arr(m.idea).map(k=>`<button type="button" class="link sb-idealink" data-go="steps.ideas.${k}">${sbIdeaChip(k)}</button>`).join(" ")}</dd></div><div><dt>One phrase</dt><dd>${QUOTE(m.qid)&&QUOTE(m.qid).ex?`<button type="button" class="iq sbphrase" data-act="explode" data-q="${m.qid}" title="Explode this line">“${esc(m.quote)}”</button>`:`<span class="iq">“${esc(m.quote)}”</span>`} <span class="note">${esc(whoName(QUOTE(m.qid).who))}</span>${SBQ.some(q=>q.qid===m.qid)?` ${goBtn("steps.quotes."+m.qid,"Explode it","sm")}`:""}</dd></div></dl>
    <div class="row sbmnav">${prev?goBtn("steps.story."+(n-1),"← "+prev.t,"sm"):""}${next?goBtn("steps.story."+(n+1),next.t+" →","sm pri"):""}</div></article>
    ${sbMC("story"+n,ask,opts,opts.indexOf(next?next.t:prev.t),next?`After ‘${esc(m.t)}’ comes ‘${esc(next.t)}’.`:`The play ends after ‘${esc(prev.t)}’.`)}</section>
   ${fold("All ten at a glance",`<ol class="sbglance">${SBSP.map((x,k)=>`<li><button type="button" class="link" data-go="steps.story.${k+1}"><b>${k+1}. ${esc(x.t)}</b></button> ${esc(x.ev.split(/(?<=\.)\s/)[0])}</li>`).join("")}</ol>`,{cls:"sbfold"})}
@@ -7952,7 +8021,7 @@ function eggHowText(e){const n=e.need;
    case "perfect-who":return "get all eight right in Who said it?";
    case "tap":return e.target==="lamp"?"tap the candle on the title page":"tap “"+e.target+"”";
    case "visit":return "open the page “"+e.target+"”";
-   case "look":return "open Look closer on “"+e.target+"”";
+   case "look":return "explode “"+e.target+"”";
    default:return String(e.how||e.mech||"")}}
 const EGGS=EDL.filter(e=>e&&e.id).map(e=>Object.assign({},e,eggMech(e)));
 const eggDo=(mech,quiet)=>EGGS.filter(e=>e.mech===mech&&!eggFound(e.id)).forEach(e=>eggFind(e,quiet));
@@ -7961,14 +8030,14 @@ const eggFound=id=>U.eggs.includes(id);
 const eggNorm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
 const eggsLeft=()=>EGGS.filter(e=>!eggFound(e.id));
 /* a found secret: no big pop-up. The thing you found gives a soft gilt ripple where it is, and Topper's card slides
-   in at the foot of the page with the secret and a way to look closer. It waits while the pointer is over it and goes by
+   in at the foot of the page with the secret and a way to explode it. It waits while the pointer is over it and goes by
    itself; nothing flashes. The full riddle and reveal stay on Topper's list. */
 let EGGT=null;
 function eggPop(el){if(!el||!el.isConnected)return;el.classList.remove("egg-pop");void el.offsetWidth;el.classList.add("egg-pop");setTimeout(()=>el.classList.remove("egg-pop"),2400)}
 function eggReveal(e,quiet){
   const c=$("#eggcard");if(!c)return;const q=e.qid&&QUOTE(e.qid);
-  c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("calling")}</span><div class="ec-body"><p class="ec-top">Topper’s list <b>${U.eggs.length} of ${EGGS.length}</b></p><p class="ec-t">${rich(e.reveal||e.riddle||"You found one.")}</p>
-   <p class="ec-row">${q?`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Look closer</button>`:""}<button type="button" class="btn sm" data-go="edna">The list</button></p></div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
+  c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("calling")}</span><div class="ec-body"><p class="ec-top">Secret found · ${U.eggs.length} of ${EGGS.length} on Topper’s list</p><h3 class="ec-h">${esc(e.riddle||"You found one.")}</h3><p class="ec-t">${rich(e.reveal||"")}</p>
+   <p class="ec-row">${q?`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Explode</button>`:""}<button type="button" class="btn sm" data-go="edna">The list</button></p></div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
   c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
   clearTimeout(EGGT);const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},quiet?7000:11000)};go();
   c.onmouseenter=()=>clearTimeout(EGGT);c.onmouseleave=go;c.onfocusin=()=>clearTimeout(EGGT)}
@@ -8095,20 +8164,23 @@ function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();co
  const d=document.createElement("div");d.id="yr";d.className="yr yr-"+T.k;d.innerHTML=h;host.appendChild(d)}
 
 /* ---------- the card: Topper's card, with its own words ---------- */
-function yrCard(art,top,body){const c=$("#eggcard");if(!c)return;
- c.innerHTML=`<span class="ec-art yr-art" aria-hidden="true">${art}</span><div class="ec-body yr-ec"><p class="ec-top">${top}</p>${body}</div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
+/* laid out as in Hereafter and Commonplace (Daisy, 9 Dec 2026): a framed card at the foot of the page on the left, a small
+   label line, a heading, the line, then what to do with it and the buttons */
+function yrCard(art,top,body,title){const c=$("#eggcard");if(!c)return;
+ c.innerHTML=`<span class="ec-art yr-art" aria-hidden="true">${art}</span><div class="ec-body yr-ec"><p class="ec-top">${top}</p>${title?`<h3 class="ec-h">${esc(title)}</h3>`:""}${body}</div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
  c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");clearTimeout(EGGT);
  const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},16000)};go();
  c.onmouseenter=()=>clearTimeout(EGGT);c.onmouseleave=go;c.onfocusin=()=>clearTimeout(EGGT)}
 function yrRing(b){if(b&&b.closest(".yr")&&!$("html").hasAttribute("data-calm")){b.classList.remove("rung");void b.offsetWidth;b.classList.add("rung")}}
-const yrLook=q=>`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Look closer</button>`;
+const yrLook=q=>`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Explode</button>`;
 ACT.yrDay=b=>{const k=b.dataset.k,D=YD[k],q=D&&QUOTE(D.qid);if(!q)return;yrRing(b);const isNew=yrKeep(k);
  const body=frAllowed(q.act)?`<p class="ec-t yr-q">“${esc(q.text)}”</p><p class="yr-who">${esc(whoName(q.who,q))} · ${esc(actLabel(q.act))}</p><p class="ec-t">${rich(D.note)}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p>`;
- yrCard(YR_ART[D.charm]||"",`${esc(D.name)} <b>${isNew?yrDays(yrGot())+" of "+YR_ORDER.length+" days found":"found before"}</b>`,`<p class="yr-title">${esc(D.title)}</p>${body}<p class="ec-row">${frAllowed(q.act)?yrLook(q):""}<button type="button" class="btn sm" data-go="edna">Through the year</button></p>`)};
+ yrCard(YR_ART[D.charm]||"",`${esc(D.name)} · ${isNew?yrDays(yrGot())+" of "+YR_ORDER.length+" days found":"found before"}`,`${body}<p class="ec-row">${frAllowed(q.act)?yrLook(q):""}<button type="button" class="btn sm" data-go="edna">Through the year</button></p>`,D.title)};
 ACT.yrDoor=b=>{const T=yrToday(),max=T&&T.k==="advent"?T.door:24;const n=Math.max(1,Math.min(+b.dataset.n||1,max));const q=yrDoorQ(n);if(!q)return;yrRing(b);yrKeep("a"+n);
  const nav=(n>1?`<button type="button" class="btn sm" data-act="yrDoor" data-n="${n-1}">← Door ${n-1}</button>`:"")+(n<max?`<button type="button" class="btn sm" data-act="yrDoor" data-n="${n+1}">Door ${n+1} →</button>`:"");
- const body=frAllowed(q.act)?`<p class="ec-t yr-q">${q.sd?"<i>"+esc(q.text)+"</i>":"“"+esc(q.text)+"”"}</p><details class="yr-which"><summary>${q.sd?"Where is it?":"Who said it?"}</summary><p class="yr-who">${esc(whoName(q.who,q))} · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p></details><p class="ec-row">${yrLook(q)}${nav}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p><p class="ec-row">${nav}</p>`;
- yrCard(YR_ART.cracker,`Advent <b>door ${n} of 24</b>`,body)};
+ const close=`<button type="button" class="btn sm" data-act="closeE">Close</button>`;
+ const body=frAllowed(q.act)?`<blockquote class="ec-q yr-q">${q.sd?"<i>"+esc(q.text)+"</i>":"“"+esc(q.text)+"”"}</blockquote><details class="yr-which"><summary>Name ${q.sd?"the moment":"the speaker"}, then check</summary><p class="yr-who">${esc(whoName(q.who,q))} · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p></details><p class="ec-t">Then say what one word in it does.</p><p class="ec-row">${yrLook(q)}${nav}${close}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p><p class="ec-row">${nav}${close}</p>`;
+ yrCard(YR_ART.cracker,`Advent · door ${n} of 24`,body,q.sd?"Where is it?":"Who said it?")};
 
 /* ---------- Through the year, on Topper's list (a plain section, not a panel: a third panel would fold the list) ---------- */
 {const _e=VIEWS.edna;VIEWS.edna=(a,b)=>{const f=yrGot(),n=yrDoors(f);
@@ -8131,7 +8203,7 @@ const WROTE={thesis:()=>filledN(nb("thesis_text"))>0,plan:()=>filledN(nb("plan2"
 const SEALS=[
  ["first-stave","The first stave","Mark your first stave as read",()=>actsRead()>=1],
  ["all-staves","The end of it","Mark every stave as read",()=>ACTL.length>0&&actsRead()>=ACTL.length],
- ["close-reader","Close reader","Look closer at ten lines",()=>lookedN()>=10],
+ ["close-reader","Close reader","Explode ten lines",()=>lookedN()>=10],
  ["magpie","Magpie","Keep five lines in your notebook",()=>U.saved.length>=5],
  ["regular","Regular","Finish Review today five times",()=>cnt("review")>=5],
  ["gap-filler","Gap filler","Fill ten gaps in lines",()=>cnt("gap")>=10],
@@ -8861,7 +8933,7 @@ VIEWS.soon=()=>{
   ${panel("model","One model",m?`${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}<article class="model"><span class="chip grade">Grade ${esc(m.grade)}</span><p class="model-text">${A.html}</p>${A.notes}${m.lift?`<p class="lift"><b>What would lift it:</b> ${rich(m.lift)}</p>`:""}</article><p class="note">A teaching illustration, not an AQA-marked script.</p><p class="row"><button type="button" class="btn sm" data-act="soonModel">Another model</button></p>`:`<p class="note">Models are not written yet.</p>`)}
   ${panel("checklist","Before you go in",checklist.length?`<p class="advice-label"><span class="badge lab-note">Checklist, not an exam rule</span> Tick what is true.</p><ul class="tasks soon-ck">${checklist.map((t,i)=>`<li><label><input type="checkbox" data-ch="soonTick" data-i="${i}"${ck[i]?" checked":""}> <span>${rich(t)}</span></label></li>`).join("")}</ul>`:"")}
   ${panel("panic","If you panic",panic.length?`<p class="advice-label"><span class="badge lab-note">Advice, not an exam rule</span></p>${plist(panic)}`:"")}
-  ${panel("next","One next step",`<p>Choose one and do it now.</p><div class="cards tools"><button type="button" class="card" data-go="games.who"><b>Who said it?</b><span>Eight quick lines.</span></button><button type="button" class="card" data-go="steps"><b>Plan a question</b><span>Take one through Step by step.</span></button><button type="button" class="card" data-go="quotes"><b>Learn three lines</b><span>Look closer at each, keep them.</span></button></div><p class="row"><button type="button" class="btn sm" data-act="soonDone">${wk.last===new Date().toDateString()?"Done today":"I have done it"}</button> <button type="button" class="btn sm" data-go="planner">More than a week to go? Make a plan.</button></p>`)}`};
+  ${panel("next","One next step",`<p>Choose one and do it now.</p><div class="cards tools"><button type="button" class="card" data-go="games.who"><b>Who said it?</b><span>Eight quick lines.</span></button><button type="button" class="card" data-go="steps"><b>Plan a question</b><span>Take one through Step by step.</span></button><button type="button" class="card" data-go="quotes"><b>Learn three lines</b><span>Explode each, keep them.</span></button></div><p class="row"><button type="button" class="btn sm" data-act="soonDone">${wk.last===new Date().toDateString()?"Done today":"I have done it"}</button> <button type="button" class="btn sm" data-go="planner">More than a week to go? Make a plan.</button></p>`)}`};
 ACT.soonModel=()=>{V.soon.m=null;rerender()};
 ACT.soonNew=()=>{V.soon.dn=soonDoNow();rerender()};
 ACT.soonDone=()=>{const w=soonWk();w.last=new Date().toDateString();w.n=(w.n||0)+1;nbSet("soon",w);save();toast("Ticked. Tomorrow’s job is waiting.");rerender()};
@@ -8919,8 +8991,8 @@ VIEWS.book=()=>{
   const w=U.words;
   return `${head("Yours","My notebook","What you keep: lines, notes, words and the pages you have been to. It lives in this browser. Save it to a file from My work below.")}
   ${panel("kept",`Kept lines (${kept.length})`,kept.length?`<div class="quotes">${kept.map(keptCard).join("")}</div>`:`<p class="note">Nothing kept yet. Press the pin beside a quotation to keep it.</p><p class="row">${goBtn("quotes","Find lines to keep","sm")}</p>`)}
-  ${panel("notes","Your notes and drafts",(noted.length||doneSteps()||answered?`<ul class="list">${noted.length?`<li>${noted.length} note${noted.length===1?"":"s"} on quotations: ${noted.slice(0,8).map(id=>`<button type="button" class="qchip" data-act="explode" data-q="${esc(id)}">${QUOTE(id)?esc(QUOTE(id).text.slice(0,36))+"…":esc(id)}</button>`).join(" ")}</li>`:""}${doneSteps()?`<li>${doneSteps()} step${doneSteps()===1?"":"s"} written in Step by step. ${goBtn("steps","Open","sm")}</li>`:""}${answered?`<li>${answered} Interrogation answer${answered===1?"":"s"}. ${goBtn("games.interrogate","Open","sm")}</li>`:""}</ul>`:`<p class="note">Notes you write in Look closer and Step by step will gather here.</p>`))}
-  ${panel("words",`Terms (${w.length})`,w.length?`<ul class="list words">${w.map((x,i)=>`<li><b>${esc(x.w)}</b> ${esc(x.m)} <button type="button" class="link" data-act="dropWord" data-i="${i}">Remove</button></li>`).join("")}</ul>`:`<p class="note">Press “Keep term” next to a method in Look closer to collect it here.</p>`,{d:2})}
+  ${panel("notes","Your notes and drafts",(noted.length||doneSteps()||answered?`<ul class="list">${noted.length?`<li>${noted.length} note${noted.length===1?"":"s"} on quotations: ${noted.slice(0,8).map(id=>`<button type="button" class="qchip" data-act="explode" data-q="${esc(id)}">${QUOTE(id)?esc(QUOTE(id).text.slice(0,36))+"…":esc(id)}</button>`).join(" ")}</li>`:""}${doneSteps()?`<li>${doneSteps()} step${doneSteps()===1?"":"s"} written in Step by step. ${goBtn("steps","Open","sm")}</li>`:""}${answered?`<li>${answered} Interrogation answer${answered===1?"":"s"}. ${goBtn("games.interrogate","Open","sm")}</li>`:""}</ul>`:`<p class="note">Notes you write in an explosion and in Step by step will gather here.</p>`))}
+  ${panel("words",`Terms (${w.length})`,w.length?`<ul class="list words">${w.map((x,i)=>`<li><b>${esc(x.w)}</b> ${esc(x.m)} <button type="button" class="link" data-act="dropWord" data-i="${i}">Remove</button></li>`).join("")}</ul>`:`<p class="note">Press “Keep term” next to a method in an explosion to collect it here.</p>`,{d:2})}
   ${panel("seals","Seals",sealsHTML())}
   ${panel("progress","Your progress",`<ul class="list progress"><li>Staves read: ${acts} of ${ACTL.length}</li><li>Quotations looked closer at: ${looked} of ${QB.filter(q=>q.ex).length}</li><li>Lines kept: ${kept.length}</li><li>Games: ${[["who","Who said it?"],["tf","True or false"],["order","Order the story"],["gap","Fill the gap"]].map(([k,l])=>best(k,"best")?l+" best "+best(k,"best"):"").filter(Boolean).join(", ")||"not played yet"}</li><li>Reviews due: ${dueToday()} ${goBtn("games.review","Review today","sm")}</li><li>Reviews finished: ${cnt("review")}</li><li>Topper’s list: ${U.eggs.length} of ${EGGS.length} found ${goBtn("edna","Open","sm")}</li></ul>`)}
   ${panel("trail","Your trail",trail.length?`<ol class="trail">${trail.slice(0,12).map(([k,t,iso])=>`<li><button type="button" class="link" data-go="${esc(k)}">${esc(t)}</button> <span class="note">${esc(ago(iso))}</span></li>`).join("")}</ol>`:`<p class="note">The pages you open will appear here.</p>`)}
@@ -9025,7 +9097,7 @@ const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title|
 const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
  return [["play","play","Begin the novella","Stave by stave: what happens, how Dickens tells it, and the whole text to read"],["people","people","Meet the characters","Scrooge, the spirits, and everyone they show him"],
  ["ideas","ideas","The themes","Responsibility, poverty, greed, kindness, change and Christmas"],["context","context","Context","1843, the Poor Law, Dickens and Christmas"],
- ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to look closer at"],["trace","trace","Follow a thread","One character or theme, all the way through"],
+ ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to explode"],["trace","trace","Follow a thread","One character or theme, all the way through"],
  ["glossary","glossary","Glossary","The words for the method"],["steps","steps","Step by step","A calmer route, one small step at a time"],
  ["games.review","review","Review today",due.due?due.due+" due today, then something new":"What you are about to forget, brought back"],["games","games","Games",ng?ng+" ways to practise, from Who said it? to Postcards":"Ways to practise"],
  ["write","write","Write","A thesis, a plan, a paragraph, then make it better"],["soon","soon","I have a test soon","Ten minutes, thirty, or the night before"],
@@ -9046,7 +9118,7 @@ VIEWS.home=()=>{
    due.due?["Review today","games.review",due.due+" due today, then something new"]:null,
    ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","A calmer route: one job at a time"]].filter(Boolean);
   const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||5;
-  const stats=[[nActs,"staves, one Christmas Eve"],[(CAST.length||PPL.length),"characters"],[QB.length,"lines to look closer at"],[EGGS.length,"secrets to find"]];
+  const stats=[[nActs,"staves, one Christmas Eve"],[(CAST.length||PPL.length),"characters"],[QB.length,"lines to explode"],[EGGS.length,"secrets to find"]];
   return `<section class="book${V.progSeen?" seen":""}" aria-label="Title page">
  <div class="bk-cover">
   <p class="bk-spine" aria-hidden="true"><span>Tidings</span><i>◆</i><span>A Christmas Carol</span></p>
@@ -9093,7 +9165,7 @@ ACT.lotWho=b=>{const id=b.dataset.q,q=QUOTE(id);if(!q)return;const ok=b.dataset.
 
 /* ---------- How to use ----------
    HELP[] {id, title, body[]}: each is a heading that opens. ABOUT {title, body[]} closes the page. */
-const KEYS_HELP=[{id:"keys",g:"Shortcuts",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes Look closer, Search and Settings.","In Look closer, the left and right arrow keys move to the previous or next quotation.","[ and ] go to the previous or next page in the same part of the site.","Hold Alt and press H for the title page, S for Step by step, G for Games, W for Write, Q for Quotations, P for the novella, T for Trace, R for Review today, O for the Organiser and B for My notebook. Alt and C turns Recall on or off, and Alt and M opens the Menu."]}];
+const KEYS_HELP=[{id:"keys",g:"Shortcuts",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes an explosion, Search and Settings.","In an explosion, the left and right arrow keys move to the previous or next quotation.","[ and ] go to the previous or next page in the same part of the site.","Hold Alt and press H for the title page, S for Step by step, G for Games, W for Write, Q for Quotations, P for the novella, T for Trace, R for Review today, O for the Organiser and B for My notebook. Alt and C turns Recall on or off, and Alt and M opens the Menu."]}];
 const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);return `<details class="hp" id="hp-${esc(x.id||i)}"${i<2?" open":""}><summary>${esc(title)}</summary>${arr(x.body).map(t=>para(t)).join("")||loose(x)}</details>`};
 /* How to use opens over the page you are on (as Hereafter's does): from the bar, the Menu, Search or the ? key; old #help links open it too.
    Items with the same g sit under one heading, in the order they first appear; items without one go under "More". */
@@ -9311,7 +9383,7 @@ function swReload(m,n){clearTimeout(svT);try{localStorage.setItem("td-sw-return"
 /* ---------- the dialogue ---------- */
 const SW_NAMES={"td-set":"Settings","td-u-saved":"Kept lines","td-u-words":"Terms","td-u-eggs":"Secrets found","td-u-studied":"Staves read","td-u-rc":"Review records",
  "td-u-notes":"Your notes and games","td-u-ex":"Notes on quotations","td-u-steps":"Step by step","td-u-plan":"Plans","td-u-bookNotes":"Notes on kept lines","td-u-self":"Self-assessment"};
-const SW_SET={show:"Show level",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",rate:"Reading speed",chosen:"Show chosen",present:"Present",recall:"Recall",sound:"Sound",rung:"Bell rung",lastAct:"Last stave opened",morning:"Morning",year:"Class",timed:"Timed tasks",first:"First reading",cnotes:"Content notes",big:"Bigger buttons",curtainCall:"All the year unlocked",exl:"Look closer help"};
+const SW_SET={show:"Show level",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",rate:"Reading speed",chosen:"Show chosen",present:"Present",recall:"Recall",sound:"Sound",rung:"Bell rung",lastAct:"Last stave opened",morning:"Morning",year:"Class",timed:"Timed tasks",first:"First reading",cnotes:"Content notes",big:"Bigger buttons",curtainCall:"All the year unlocked",exl:"Quote explosion help"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k,path){const base=SW_NAMES[k]||k;path=path||[];if(!path.length)return base;
  if(k==="td-set")return base+" · "+(SW_SET[path[0]]||path[0]);

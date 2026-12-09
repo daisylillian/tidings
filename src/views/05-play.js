@@ -6,8 +6,8 @@ VIEWS.play=(a,b)=>{
   const stage=ACTL.filter(x=>arr(x.stage).length),irony=ACTL.filter(x=>arr(x.irony).length);
   return `${head(SITE.text,"The novella","A short novel in five staves, published for Christmas 1843. Open a stave to see what happens, how Dickens tells it, and the lines to know, or read the whole text.")}
   ${panel("acts","The five staves",ACTL.length?`<div class="cards acts">${ACTL.map(actCard).join("")}</div>`:empty("No staves written yet"))}
-  ${TXT.length?panel("read","Read the novella",`<p class="note">The whole text, stave by stave. The lines in the quotation bank are marked: tap one to look closer.</p><div class="cards tools">${TXT.map(t=>`<button type="button" class="card" data-go="read.${t.n}"><b>${esc(actLabel(t.n))}</b><span>${esc(t.title)}</span></button>`).join("")}</div>`):""}
-  ${panel("ways","Ways in",`<p class="note">There is more than one way into a story. Start where you are most curious.</p><div class="cards tools"><button type="button" class="card" data-go="people"><b>A character</b><span>Who they are, and how they change.</span></button><button type="button" class="card" data-go="quotes"><b>A line</b><span>Pick one and look closer.</span></button><button type="button" class="card" data-go="ideas"><b>A theme</b><span>Responsibility, poverty, greed, kindness, change.</span></button><button type="button" class="card" data-go="trace"><b>A thread</b><span>Follow one character or theme through every stave.</span></button><button type="button" class="card" data-go="steps"><b>A question</b><span>Start from an exam question and work backwards.</span></button></div>`)}
+  ${TXT.length?panel("read","Read the novella",`<p class="note">The whole text, stave by stave. The lines in the quotation bank are marked: tap one to explode it.</p><div class="cards tools">${TXT.map(t=>`<button type="button" class="card" data-go="read.${t.n}"><b>${esc(actLabel(t.n))}</b><span>${esc(t.title)}</span></button>`).join("")}</div>`):""}
+  ${panel("ways","Ways in",`<p class="note">There is more than one way into a story. Start where you are most curious.</p><div class="cards tools"><button type="button" class="card" data-go="people"><b>A character</b><span>Who they are, and how they change.</span></button><button type="button" class="card" data-go="quotes"><b>A line</b><span>Pick one and explode it.</span></button><button type="button" class="card" data-go="ideas"><b>A theme</b><span>Responsibility, poverty, greed, kindness, change.</span></button><button type="button" class="card" data-go="trace"><b>A thread</b><span>Follow one character or theme through every stave.</span></button><button type="button" class="card" data-go="steps"><b>A question</b><span>Start from an exam question and work backwards.</span></button></div>`)}
   ${typeof threadHTML==="function"?panel("whole","The whole novella on one thread",`<p class="note">Every dot is a line in the quotation bank, in order, stave by stave. Choose a character or a theme in Trace and their lines light up.</p>${threadHTML([])}<p class="row">${goBtn("trace","Trace something","sm pri")}</p>`):""}
   ${panel("stagecraft","How Dickens tells it: the narrator, the ghosts, the cold",stage.length?stage.map(x=>`<div class="stage-block"><h4 class="lh">${esc(actLabel(x.n))}</h4>${plist(x.stage)}</div>`).join(""):"",{})}
   ${panel("irony","Echoes across the book",irony.length?irony.map(x=>`<div class="stage-block"><h4 class="lh">${esc(actLabel(x.n))}</h4>${plist(x.irony)}</div>`).join(""):"",{d:2})}
@@ -28,7 +28,7 @@ VIEWS.act=a=>{
   ${panel("irony","Echoes across the book",plist(x.irony),{d:2})}
   ${panel("key","The lines to know",kq.length?qcards(kq):"")}
   ${panel("stretch","Stretch",x.stretch?`<p class="xb-q">${rich(x.stretch)}</p>`:"",{d:3})}
-  ${nextStep([next?["Go on to "+actLabel(next.n),"The next stave.",`data-go="act.${next.n}"`]:["Plan an essay","Pick a past question and take it one step at a time.",`data-go="steps"`],kq[0]?["Look closer at a line",`Take apart one of the lines to know.`,`data-act="explode" data-q="${kq[0]}"`]:null])}`};
+  ${nextStep([next?["Go on to "+actLabel(next.n),"The next stave.",`data-go="act.${next.n}"`]:["Plan an essay","Pick a past question and take it one step at a time.",`data-go="steps"`],kq[0]?["Explode a line",`Take apart one of the lines to know.`,`data-act="explode" data-q="${kq[0]}"`]:null])}`};
 /* ---------- Read the novella (#read.<stave>[.p<part>|.<paragraph>]), after Hereafter's Play page (9 Dec 2026) ----------
    One moment at a time (the parts in parts.js), never the whole stave in one scroll. Across the top, every moment in the
    novella as a numbered button, by stave. The page itself: the moment's symbol, title and what happens (READING), then the
@@ -44,13 +44,13 @@ const glRx=(()=>{let R=null;return ()=>{if(R)return R;const L=GLS.slice().sort((
 function partRanges(n){const T=TXT.find(t=>+t.n===+n);if(!T)return [];const st=partStarts(n);if(!st.length||st.some(s=>s<0))return [[0,T.p.length-1]];
   return st.map((a,i)=>[i===0?0:a,(st[i+1]!=null?st[i+1]:T.p.length)-1])}
 const rdSet=k=>nb("read."+k);
-/* one paragraph: bank lines as Look closer buttons, glossed words, speech marked */
+/* one paragraph: bank lines as Explode buttons, glossed words, speech marked */
 function readPara(p,marks,seen){const hits=[],gl=rdSet("gl")||"tap",hl=rdSet("hl")||"bank";
   marks.forEach(m=>{const at=p.indexOf(m.s);if(at>=0&&!hits.some(h=>at<h.e&&at+m.s.length>h.b))hits.push({b:at,e:at+m.s.length,id:m.id,k:"q"})});
   if(gl!=="off")glRx().forEach(g=>{if(seen.has(g.w))return;const r=g.rx.exec(p);if(!r)return;const at=r.index,e=at+r[0].length;if(hits.some(h=>at<h.e&&e>h.b))return;seen.add(g.w);hits.push({b:at,e,g,k:"g"})});
   hits.sort((x,y)=>x.b-y.b);let out="",i=0;const side=[];
   hits.forEach(h=>{out+=esc(p.slice(i,h.b));const t=esc(p.slice(h.b,h.e));
-    if(h.k==="q")out+=`<button type="button" class="iq rd-q" data-act="explode" data-q="${h.id}" title="Look closer">${t}</button>`;
+    if(h.k==="q")out+=`<button type="button" class="iq rd-q" data-act="explode" data-q="${h.id}" title="Explode this line">${t}</button>`;
     else{out+=`<button type="button" class="rd-g" data-act="rdGloss" aria-expanded="false" aria-label="${t}: what it means">${t}</button><span class="rd-gm" hidden>${esc(h.g.m)}</span>`;side.push(h.g)}
     i=h.e});
   out+=esc(p.slice(i));
@@ -74,7 +74,7 @@ VIEWS.read=(a,b)=>{
   const w=partWords(t,k),gl=rdSet("gl")||"tap",hl=rdSet("hl")||"bank";
   if(hit)setTimeout(()=>{const e=document.getElementById("rd-"+t.n+"-"+hit);if(e)e.scrollIntoView({block:"center"})},60);
   const pre=k===0&&+t.n===1&&typeof TEXT_PREFACE!=="undefined"?`<div class="rd-pre"><p class="lab">Preface</p><p>${readPara(TEXT_PREFACE,readMarks("p"),new Set()).html}</p><p class="rd-sig">Their faithful Friend and Servant,<br><span data-egg="sig">C. D.</span><br>December, 1843.</p></div>`:"";
-  return `${head("Read the novella","Every word, as Dickens wrote it.","One moment at a time. Tap an underlined word for its meaning, a marked line to look closer, or a paragraph number to make an extract of it.")}
+  return `${head("Read the novella","Every word, as Dickens wrote it.","One moment at a time. Tap an underlined word for its meaning, a marked line to explode it, or a paragraph number to make an extract of it.")}
   ${picker}
   <div class="rd-wrap">
    <article class="rd-page" aria-labelledby="rd-h">

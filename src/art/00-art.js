@@ -11,18 +11,19 @@ const ART={
  person:{}
 };
 
-/* THE FIVE LENSES of the department's quote explosion: Meaning (a question mark), Imagery (an eye), Feeling (a heart),
-   Writer's aims (a dartboard with a dart in it), Link (a chain link). Bold cut-paper shapes, currentColor, 24 x 24.
-   ART.lens stays the Look closer reading glass (a string, for art("lens")) and also carries the five as .m .i .f .a .l;
-   the same five are ART.lens5, and the glass alone is ART.lensIcon. */
+/* THE FIVE LENSES of the department's quote explosion, drawn as in Hereafter (9 Dec 2026, Daisy: "the correct icons"):
+   Meaning a question mark, Imagery an open eye, Feeling a heart, Writer's aims a target, Link two chain links. currentColor, 24 x 24.
+   ART.lens stays the reading glass (a string, for art("lens")) and also carries the five as .m .i .f .a .l;
+   the same five are ART.lens5, and the glass alone is ART.lensIcon. ART.burst is the Explode button's mark. */
 (()=>{
  const ic=(k,body)=>`<svg viewBox="0 0 24 24" class="ic ic-lens5 ic-lens-${k}" aria-hidden="true" focusable="false">${body}</svg>`;
  const L={
-  m:ic("m",`<path d="M7.6 8.4a4.4 4.4 0 1 1 6.6 3.8c-1.5.9-2.2 1.8-2.2 3.4v.9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="20.2" r="1.9" fill="currentColor"/>`),
-  i:ic("i",`<path fill-rule="evenodd" d="M1.6 12C4.4 7.2 7.9 4.8 12 4.8s7.6 2.4 10.4 7.2C19.6 16.8 16.1 19.2 12 19.2S4.4 16.8 1.6 12zM12 7.4a4.6 4.6 0 1 0 .01 0z" fill="currentColor"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="13.2" cy="10.8" r=".8" style="fill:var(--card,#fff)"/>`),
-  f:ic("f",`<path d="M12 21.2S3.8 16.4 2.2 11C1.1 7.3 3.4 3.8 7 3.8c2.2 0 3.8 1.2 5 3 1.2-1.8 2.8-3 5-3 3.6 0 5.9 3.5 4.8 7.2C20.2 16.4 12 21.2 12 21.2z" fill="currentColor"/><path d="M6.4 7.6c.6-1 1.6-1.4 2.6-1.2" fill="none" style="stroke:var(--card,#fff)" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>`),
-  a:ic("a",`<path fill-rule="evenodd" d="M11 2.6a9.4 9.4 0 1 0 .01 0zM11 5.2a6.8 6.8 0 1 1-.01 0zM11 7.8a4.2 4.2 0 1 0 .01 0zM11 10.2a1.8 1.8 0 1 1-.01 0z" fill="currentColor"/><path d="M11.4 11.6L21 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M19 1.4l1 2.6 2.6 1-1.6 1.6-2.4-.8-.8-2.4z" fill="currentColor"/>`),
-  l:ic("l",`<path d="M9.6 10.8l-3 3a3.9 3.9 0 0 0 5.5 5.5l3-3M14.4 13.2l3-3a3.9 3.9 0 0 0-5.5-5.5l-3 3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M9.6 14.4l4.8-4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>`)};
+  m:`<span class="ic-q" aria-hidden="true">?</span>`,
+  i:ic("i",`<path d="M1.5 12 Q12 2.5 22.5 12 Q12 21.5 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/>`),
+  f:ic("f",`<path d="M12 21 C4 14.5 1.5 10.5 3.5 6.8 C5.5 3.2 10 3.6 12 7.2 C14 3.6 18.5 3.2 20.5 6.8 C22.5 10.5 20 14.5 12 21Z" fill="currentColor"/>`),
+  a:ic("a",`<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/>`),
+  l:ic("l",`<rect x="2" y="8" width="11" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-30 7.5 12)"/><rect x="11" y="8" width="11" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-30 16.5 12)"/>`)};
+ ART.burst=`<svg viewBox="0 0 16 16" class="ic ic-burst" aria-hidden="true" focusable="false"><path d="M8 1.2v4.1M8 10.7v4.1M1.2 8h4.1M10.7 8h4.1M3.2 3.2l2.9 2.9M9.9 9.9l2.9 2.9M12.8 3.2 9.9 6.1M6.1 9.9l-2.9 2.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>`;
  const glass=ART.lens;
  ART.lensIcon=glass;ART.lens5=L;
  ART.lens=Object.assign(new String(glass),L);
