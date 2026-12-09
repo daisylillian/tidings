@@ -12,6 +12,7 @@ const qBlock=()=>{const p=PQ(wqid());return p?`<blockquote class="pq-focus"><p c
 const wcount=s=>{s=String(s||"").trim();return s?s.split(/\s+/).length:0};
 const WRITE_CARDS=[["thesis","Thesis builder","Build one sentence that answers the question.",()=>!!THS],["plan","Essay planner","A stance, three paragraphs and a rival reading, for one question.",()=>true],
  ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
+ ["fix","Find and fix","An answer with the mistakes examiners see every year. Find them, name them, fix them.",()=>typeof FIXIT!=="undefined"&&FIXIT.length>0],["twoq","Two questions, one extract","The same lines, chosen for two different questions.",()=>typeof TWOQ!=="undefined"&&TWOQ.length>0],
  ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","45-minute practice","Plan, write and check against the clock.",()=>true]];
 VIEWS.write=(a)=>{
   const f=WRITE_VIEWS[a];if(f)return f();
@@ -152,3 +153,64 @@ function timedStageText(){if(!T||T.id!=="timed45")return "Press Start when you a
   return T.left<=0?"Time. Put your pen down.":m<5?"Plan (first five minutes).":m<40?"Write (until about forty minutes).":"Check: spelling, punctuation and one sentence you could sharpen."}
 setInterval(()=>{const s=document.getElementById("timed-stage");if(s)s.textContent=timedStageText()},1000);
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("textarea.ta[data-store$='.text']")&&e.target.dataset.store.indexOf("notes.timed.")===0){const w=document.getElementById("timed-wc");if(w)w.textContent=wcount(e.target.value)}});
+
+/* ---------- Find and fix (FIXIT, FIX_TYPES, fixit.js; fifth pass, 9 Dec 2026), after Hereafter's Find and fix ----------
+   An answer to a past question, with the mistakes AQA's examiner reports name. Tap a sentence, say what kind of mistake
+   it is, then Check. The best score per answer is kept in U.notes.fix.<id> ("found/total"), the pupil's own fixes in
+   U.notes.fixta.<id>.<sentence>. At Must know the kinds of mistake are open and each answer says how many there are. */
+const FXL=typeof FIXIT!=="undefined"?FIXIT:[],FXT=typeof FIX_TYPES!=="undefined"?FIX_TYPES:{};
+const fxS=()=>V.fx||(V.fx={i:0,flag:{},act:null,checked:false,shown:false});
+const fxSents=E=>{const L=[];E.p.forEach((para,pi)=>para.forEach((s,si)=>L.push({id:pi+"-"+si,s})));return L};
+const fxBest=id=>{const v=nb("fix."+id);return typeof v==="string"&&/^\d{1,2}\/\d{1,2}$/.test(v)?v:""};
+WRITE_VIEWS.fix=()=>{
+  if(!FXL.length)return `${head("Write","Find and fix","")}${empty("Find and fix is not written yet")}`;
+  const F=fxS(),E=FXL[Math.min(F.i,FXL.length-1)],S=fxSents(E),errs=S.filter(x=>x.s.k),P=PQ(E.pq),nf=Object.keys(F.flag).length;
+  const sent=x=>{const fl=F.flag[x.id],c=["fx-s"];if(fl!=null)c.push("flag");if(F.act===x.id)c.push("act");
+    if(F.checked){if(x.s.k&&fl!=null)c.push("found");else if(x.s.k)c.push("missed");else if(fl!=null)c.push("wrong")}
+    const tag=fl?`<span class="fx-tag">${esc(FXT[fl][0])}</span>`:"";
+    return F.checked?`<span class="${c.join(" ")}">${rich(x.s.t,{plain:true})}${tag}</span>`:`<button type="button" class="${c.join(" ")}" data-act="fxSent" data-id="${x.id}" aria-pressed="${fl!=null}">${rich(x.s.t,{plain:true})}${tag}</button>`};
+  let h=`${head("Write","Find and fix","Each answer has mistakes of the kinds examiners point out every year. Find them, name them, then fix them.")}
+  <div class="row fx-pick" role="group" aria-label="Choose an answer">${FXL.map((x,k)=>`<button type="button" class="tog" data-act="fxPick" data-i="${k}" aria-pressed="${k===F.i}">${esc(x.n)}${fxBest(x.id)?` <span class="fx-best">${esc(fxBest(x.id))}</span>`:""}</button>`).join("")}</div>
+  ${P?`<blockquote class="pq-focus"><p class="lab">${esc(String(P.series||P.year))}</p><p class="pq-q">${rich(P.q)}</p></blockquote>`:""}
+  <p class="fx-do">This answer has <b>${errs.length} mistakes</b>. Tap a sentence you think is wrong, then choose what kind of mistake it is. When you have found them all, press <b>Check</b>.</p>
+  <details class="fx-types"${S_SHOW()===1?" open":""}><summary>The kinds of mistake</summary><ul>${Object.keys(FXT).map(k=>`<li><b>${esc(FXT[k][0])}.</b> ${esc(FXT[k][1])}</li>`).join("")}</ul></details>
+  <div class="fx-essay">${E.p.map((para,pi)=>`<p>${para.map((s,si)=>sent({id:pi+"-"+si,s})).join(" ")}</p>`).join("")}</div>`;
+  if(F.act&&!F.checked){const x=S.find(y=>y.id===F.act);
+    h+=`<div class="fx-kind" role="group" aria-labelledby="fx-kh"><p class="lab" id="fx-kh">What kind of mistake is it?</p><p class="fx-picked">${rich(x.s.t.length>110?x.s.t.slice(0,108)+"…":x.s.t,{plain:true})}</p><div class="row">${Object.keys(FXT).map(k=>`<button type="button" class="tog" data-act="fxKind" data-k="${k}" aria-pressed="${F.flag[F.act]===k}" title="${esc(FXT[k][1])}">${esc(FXT[k][0])}</button>`).join("")}<button type="button" class="tog fx-un" data-act="fxKind" data-k="">Not a mistake after all</button></div></div>`}
+  h+=`<div class="row fx-row">${F.checked?`<button type="button" class="btn" data-act="fxAgain">Try again</button>`:`<button type="button" class="btn pri" data-act="fxCheck"${nf?"":" disabled"}>Check (${nf} flagged)</button>`}<button type="button" class="btn" data-act="fxShow">Show all the mistakes</button>${F.i<FXL.length-1?`<button type="button" class="btn" data-act="fxPick" data-i="${F.i+1}">Next answer →</button>`:""}</div>`;
+  if(F.checked){const found=errs.filter(x=>F.flag[x.id]!=null),named=errs.filter(x=>F.flag[x.id]===x.s.k),wrong=S.filter(x=>!x.s.k&&F.flag[x.id]!=null);
+    h+=`<div class="fx-fb${found.length===errs.length&&!wrong.length?" ok":""}" role="status"><p><b>You found ${found.length} of ${errs.length}</b>, and named ${named.length} correctly.${wrong.length?` ${wrong.length===1?"One of your flags was a sentence that does its job, so it takes one off your score.":wrong.length+" of your flags were sentences that do their job, so each takes one off your score."}`:""}</p></div>
+    <ol class="fx-fixes">${errs.map(x=>{const fl=F.flag[x.id];return `<li class="${fl!=null?"got":"miss"}"><p class="fx-bad"><span class="lab">${fl!=null?"Found":"Missed"} · ${esc(FXT[x.s.k][0])}${fl&&fl!==x.s.k?` (you said: ${esc(FXT[fl][0])})`:""}</span><s>${esc(x.s.t)}</s></p><p class="fx-why">${esc(x.s.why)}</p>
+      <label class="lab" for="${fid("notes.fixta."+E.id+"."+x.id)}">Your fix</label>${ta("notes.fixta."+E.id+"."+x.id,"Write the sentence again so that it works…",2,"Your fix")}
+      <details class="fx-good"><summary>Show a fix</summary><p>${rich(x.s.fix)}</p></details></li>`}).join("")}</ol>
+    ${wrong.length?`<div class="fx-fine"><p class="lab">These sentences do their job</p><ul>${wrong.map(x=>`<li><b>${rich(x.s.t,{plain:true})}</b> ${esc(x.s.why||"")}</li>`).join("")}</ul></div>`:""}`}
+  return h+nextStep([["Two questions, one extract","Choose the lines a question needs.",`data-go="write.twoq"`],["Sentence upgrade","Make one weak sentence strong.",`data-go="write.upgrade"`]])};
+const S_SHOW=()=>+S.show||1;
+ACT.fxPick=b=>{V.fx={i:+b.dataset.i,flag:{},act:null,checked:false,shown:false};rerender()};
+ACT.fxSent=b=>{const F=fxS();F.act=b.dataset.id;rerender();const k=document.querySelector(".fx-kind button");if(k)k.focus()};
+ACT.fxKind=b=>{const F=fxS(),id=F.act;if(!id)return;if(b.dataset.k)F.flag[id]=b.dataset.k;else delete F.flag[id];F.act=null;rerender();const s=document.querySelector(`.fx-s[data-id="${id}"]`);if(s)s.focus()};
+ACT.fxCheck=()=>{const F=fxS(),E=FXL[F.i],S=fxSents(E),n=S.filter(x=>x.s.k).length,found=S.filter(x=>x.s.k&&F.flag[x.id]!=null).length,wrong=S.filter(x=>!x.s.k&&F.flag[x.id]!=null).length,sc=Math.max(0,found-wrong);
+  F.checked=true;F.act=null;const prev=fxBest(E.id),pn=prev?+prev.split("/")[0]:-1;if(!F.shown&&sc>pn){nbSet("fix."+E.id,sc+"/"+n);save()}rerender();const f=document.querySelector(".fx-fb");if(f)f.scrollIntoView({block:"nearest"})};
+ACT.fxAgain=()=>{const F=fxS();V.fx={i:F.i,flag:{},act:null,checked:false,shown:false};rerender()};
+ACT.fxShow=()=>{const F=fxS(),E=FXL[F.i];fxSents(E).forEach(x=>{if(x.s.k&&F.flag[x.id]==null)F.flag[x.id]=x.s.k});F.checked=true;F.shown=true;F.act=null;rerender()};
+
+/* ---------- Two questions, one extract (TWOQ): the same lines, chosen for different questions (examiners' advice: task first) ---------- */
+const TQL=typeof TWOQ!=="undefined"?TWOQ:[];
+const tqS=()=>V.tq||(V.tq={i:0,pick:{},checked:false});
+WRITE_VIEWS.twoq=()=>{
+  if(!TQL.length)return `${head("Write","Two questions, one extract","")}${empty("Not written yet")}`;
+  const T=tqS(),Q=TQL[Math.min(T.i,TQL.length-1)],X=XT(Q.x),P=Q.qs.map(PQ),lab=["Question A","Question B","Both"];
+  const done=Object.keys(T.pick).length,right=Q.lines.filter((l,i)=>T.pick[i]===l.to).length;
+  return `${head("Write","Two questions, one extract","The same extract can answer different questions, but not with the same lines. For each line, choose the question it serves best.")}
+  <div class="row" role="group" aria-label="Choose an extract">${TQL.map((x,k)=>{const e=XT(x.x);return `<button type="button" class="tog" data-act="tqPick" data-i="${k}" aria-pressed="${k===T.i}">${esc(e?e.title:x.x)}</button>`}).join("")}</div>
+  <div class="tq-qs">${P.map((p,j)=>p?`<blockquote class="pq-focus tq-q"><p class="lab">${lab[j]} · ${esc(String(p.series||p.year))}</p><p class="pq-q">${rich(p.q)}</p></blockquote>`:"").join("")}</div>
+  ${X?`<p class="tq-x">From <b>${esc(X.title)}</b>, ${esc(actLabel(X.n))}. ${goBtn("extract."+X.id,"Read the whole extract","sm")}</p>`:""}
+  <p class="advice-label tq-hint" data-d="1"><span class="badge lab-note">A way to think</span> ${esc(Q.hint)}</p>
+  <ol class="tq-lines">${Q.lines.map((l,i)=>{const p=T.pick[i];return `<li class="${T.checked?(p===l.to?"ok":"no"):""}"><p class="tq-l">“${esc(l.q)}”</p><div class="seg" role="group" aria-label="Which question does it serve?">${lab.map((t,v)=>`<button type="button" data-act="tqSet" data-l="${i}" data-v="${v}" aria-pressed="${p===v}"${T.checked?" disabled":""}>${t}</button>`).join("")}</div>${T.checked?`<p class="tq-why"><b>${p===l.to?"Yes":"Better: "+lab[l.to]}.</b> ${esc(l.why)}</p>`:""}</li>`}).join("")}</ol>
+  <div class="row">${T.checked?`<button type="button" class="btn" data-act="tqAgain">Try again</button>`:`<button type="button" class="btn pri" data-act="tqCheck"${done?"":" disabled"}>Check (${done} of ${Q.lines.length} chosen)</button>`}${T.i<TQL.length-1?`<button type="button" class="btn" data-act="tqPick" data-i="${T.i+1}">Next extract →</button>`:""}</div>
+  ${T.checked?`<div class="fx-fb${right===Q.lines.length?" ok":""}" role="status"><p><b>${right} of ${Q.lines.length}</b> matched. The point is the choosing: in the exam, pick the three or four lines that do most for the question you have, and leave the rest.</p></div>`:""}
+  ${nextStep([["Find and fix","Spot the mistakes examiners see every year.",`data-go="write.fix"`],["Extract to essay","Take one extract all the way to an answer.",`data-go="extract"`]])}`};
+ACT.tqPick=b=>{V.tq={i:+b.dataset.i,pick:{},checked:false};rerender()};
+ACT.tqSet=b=>{const T=tqS();T.pick[+b.dataset.l]=+b.dataset.v;rerender();const f=document.querySelector(`[data-act="tqSet"][data-l="${b.dataset.l}"][data-v="${b.dataset.v}"]`);if(f)f.focus()};
+ACT.tqCheck=()=>{tqS().checked=true;rerender()};
+ACT.tqAgain=()=>{const T=tqS();V.tq={i:T.i,pick:{},checked:false};rerender()};

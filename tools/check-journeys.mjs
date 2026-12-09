@@ -505,6 +505,37 @@ const JOURNEYS = {
     ok(await noOverflow(page), "no sideways scroll");
     clean(errors); await ctx.close();
   },
+  async "untangle a sentence, find and fix, two questions, a hidden scrap"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "read.1.p1");
+    await page.click("#main .rd-ut summary");
+    await page.click('#main .ut-t >> text="nipped"');
+    ok(await until(page, () => /Not that one/.test(document.querySelector("#main .ut-miss").textContent)), "a wrong word says what to look for");
+    await page.click('#main .ut-t >> text="The cold within him"');
+    await page.click('#main .ut-t >> text="froze"');
+    await page.click('#main .ut-t >> text="his old features"');
+    ok(await until(page, () => !!document.querySelector("#main .ut-plain")), "three right taps untangle the sentence");
+    await goto(page, "write.fix");
+    const n = await page.$$eval("#main .fx-s", s => s.length);
+    await page.click("#main .fx-s >> nth=2");
+    await page.click('#main [data-act="fxKind"][data-k="retell"]');
+    await page.click('#main [data-act="fxCheck"]');
+    ok(await until(page, () => /You found 1 of/.test((document.querySelector("#main .fx-fb") || {}).textContent || "")), "a flagged retelling is found");
+    ok(await page.$$eval("#main .fx-fixes textarea", t => t.length) > 2 && n > 6, "each mistake has a box for a fix");
+    await page.reload(); await page.waitForTimeout(400);
+    ok(await page.$eval("#main .fx-best", b => /^1\//.test(b.textContent.trim())), "the best score is kept");
+    await goto(page, "write.twoq");
+    await page.click('#main [data-act="tqSet"][data-l="0"][data-v="0"]');
+    await page.click('#main [data-act="tqCheck"]');
+    ok(await until(page, () => /Yes\./.test(document.querySelector("#main .tq-why").textContent)), "a line chosen for the right question says yes");
+    await goto(page, "context");
+    await page.click("#main .scrap");
+    ok(await until(page, () => !document.querySelector("#main .scrap-note").hidden), "a scrap tells its story in place");
+    await goto(page, "home");
+    ok(await page.$eval("#main .scr-cap", c => /^1 of 12/.test(c.textContent)), "the scrap hangs on the tree");
+    ok(await noOverflow(page), "no sideways scroll");
+    clean(errors); await ctx.close();
+  },
   async "extract to essay: pick, connect, write, kept"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "extract.x2");
