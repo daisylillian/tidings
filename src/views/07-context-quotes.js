@@ -42,7 +42,7 @@ const qfChip=(f,cur)=>([v,l])=>`<button type="button" class="qchipf" data-act="q
 const qfRow=(f,label,all,cur,opts,more)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${[["",all]].concat(opts).map(qfChip(f,cur)).join("")}${more&&more.length?`<details class="qfc-more"${more.some(([v])=>String(v)===String(cur))?" open":""}><summary class="qchipf">Others</summary>${more.map(qfChip(f,cur)).join("")}</details>`:""}</span></div>`;
 VIEWS.quotes=()=>{
   const WO=SITE.speakers||[],whos=[...new Set(QB.map(q=>q.who))].sort((a,b)=>(WO.indexOf(a)+1||50)-(WO.indexOf(b)+1||50));const acts=[...new Set(QB.map(q=>String(q.act)))].sort();
-  return `${head("","Quotations","Short lines from the novella, in order. Explode takes a line apart, Read it shows it in the novella, and Keep puts it in your notebook. ❦ marks the core lines: they answer the most questions.")}
+  return `${head("","Quotes","Short lines from the novella, in order. Explode takes a line apart, Read it shows it in the novella, and Keep puts it in your notebook. ❦ marks the core lines: they answer the most questions.")}
   <div class="qfc" role="search" aria-label="Filter the quotations">
    ${(()=>{const n=w=>QB.filter(q=>q.who===w).length,top=whos.filter(w=>n(w)>=3),rest=whos.filter(w=>n(w)<3);return qfRow("ch","Who says it","Everyone",V.qf.ch,top.map(w=>[w,whoName(w)]),rest.map(w=>[w,whoName(w)]))})()}
    ${qfRow("act","Stave","Whole novella",V.qf.act,acts.map(a=>[a,actLabel(a)]))}

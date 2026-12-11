@@ -7,7 +7,7 @@ const PHRASES={
   "Themes":"What the novella argues.",
   "Context":"The world of 1843.",
   "Arcs and the map":"Who changes, and who is tied to whom.",
-  "Quotations":"Lines worth learning by heart.",
+  "Quotes":"Lines worth learning by heart.",
   "Weigh the evidence":"Test a claim against the text.",
   "Interpretation clinic":"Make the claim fair.",
   "Glossary":"The right word for it.",
