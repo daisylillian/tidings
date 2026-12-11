@@ -92,3 +92,6 @@ Keys `td-` (`td3-` … `td9-` reserved for later families): `td-set` settings, `
 - The bank's 80 lines carry Daisy's five lenses but no Stretch box (two readings, a word, a question): Look closer's Stretch section is empty until those are written.
 - Past questions are recorded from the department's files; their wording is to be checked against AQA's papers.
 - No live link yet.
+
+## Cross-site set A (11 Dec 2026)
+Names and wayfinding aligned with the sister sites: Notebook is My notebook (tab and Menu); the saving panel is Save or move my work; How to use opens with "Choose your year and how much to show". Version 17. Shared vocabulary from now on: **My notebook** (kept lines and notes), **Save or move my work** (the saving dialog), **How much to show** and **year** together as How to use's first step.

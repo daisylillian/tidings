@@ -36,3 +36,4 @@ npm run check          # build, then views, journeys and saved work
 | 14 | 9 Dec 2026 | **live** 1796821494-df08 | Version 13 (the seventh pass) made live with Daisy's yes |
 | 15 | 9 Dec 2026 | **live** 1796821951-a60f | Phrasing pass: trite taglines and AI-isms rewritten in plain words (title page, page headings, character tags and nicknames, cards, How to use, Test soon); straight to live, Daisy's request |
 | 16 | 9 Dec 2026 | **live** 1796830373-e42b | A hidden scrap's note now closes when you tap anywhere else, or press Escape (straight to live, Daisy's request) |
+| 17 | 11 Dec 2026 | **live** 1796995295-455b | Names and wayfinding like the sister sites (cross-site set A): Notebook is now My notebook in the tabs and Menu, the saving panel is Save or move my work everywhere, and How to use opens with "Choose your year and how much to show". |
