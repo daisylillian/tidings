@@ -19,6 +19,13 @@ advice:[
 {label:"Advice, not an AQA rule",text:"AQA sets no order and no ratio for extract and whole text. You can start with the extract or fit it into a journey through the book."},
 {label:"Advice, not an AQA rule",text:"There is no required number of quotations, paragraphs or words. An accurate reference to an event can support a point when you cannot remember the exact words."},
 {label:"Advice, not an AQA rule",text:"A short opening claim about this question beats a rehearsed history of Victorian England."}],
+check:[
+"Have I answered the question on the paper, every part of it, and not one I prepared earlier?",
+"Have I written about the extract and about the novella as a whole? Both are required.",
+"Have I made an argument, and supported each point with a quotation or a precise reference to a moment?",
+"Have I explained how Dickens’s choices (the Spirits, the narrator, the order of the staves) shape the meaning, not just named them?",
+"Is my context about this question, not a history lesson?",
+"Have I left time for Shakespeare? Section A is on the same paper and needs its own 50 minutes."],
 levels:"The 30-mark answer is placed in one of six levels by best fit. Levels are mark bands for this answer, not GCSE grades: your grade comes from your total across both papers."};
 
 const LEVELS=[

@@ -159,7 +159,7 @@ function dispPanel(){
    <div class="dp-g"><span class="dp-h">How much help</span><div class="dp-tg">
      ${tgBtn("setRecall","","Recall",S.recall,"Hide key words and answers so you can test yourself")}
      ${tgBtn("tglS","first","First reading",S.first,"Hide what happens later until you have marked each stave as read")}${tgBtn("tglS","cnotes","Content notes",S.cnotes,"A short note before pages that deal with death, grief or a child’s illness")}
-     ${tgBtn("tglTimed","","Timed tasks",timedOn(),"Show the 45-minute practice and timers")}</div>
+     ${tgBtn("tglTimed","","Timed tasks",timedOn(),"Show the 50-minute practice and timers")}</div>
      <p class="note">Recall hides key words and covers answers: say it first, then tap to check. First reading keeps later staves under wraps.</p></div>
    <div class="dp-g"><span class="dp-h">How it looks</span>
    <div class="disp-row"><span class="lab">Text size</span><span class="seg" role="group" aria-label="Text size">${segBtns("setSize",S.size,[["s","A−"],["m","A"],["l","A+"],["xl","A++"]])}</span></div>
@@ -187,7 +187,7 @@ const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","The novella"],["read","Read it"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)])),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
- write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft, revise, compare"],["write.timed","45-minute practice"]],
+ write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft, revise, compare"],["write.timed","50-minute practice"]],
  exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),

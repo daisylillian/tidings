@@ -4114,6 +4114,13 @@ advice:[
 {label:"Advice, not an AQA rule",text:"AQA sets no order and no ratio for extract and whole text. You can start with the extract or fit it into a journey through the book."},
 {label:"Advice, not an AQA rule",text:"There is no required number of quotations, paragraphs or words. An accurate reference to an event can support a point when you cannot remember the exact words."},
 {label:"Advice, not an AQA rule",text:"A short opening claim about this question beats a rehearsed history of Victorian England."}],
+check:[
+"Have I answered the question on the paper, every part of it, and not one I prepared earlier?",
+"Have I written about the extract and about the novella as a whole? Both are required.",
+"Have I made an argument, and supported each point with a quotation or a precise reference to a moment?",
+"Have I explained how Dickens’s choices (the Spirits, the narrator, the order of the staves) shape the meaning, not just named them?",
+"Is my context about this question, not a history lesson?",
+"Have I left time for Shakespeare? Section A is on the same paper and needs its own 50 minutes."],
 levels:"The 30-mark answer is placed in one of six levels by best fit. Levels are mark bands for this answer, not GCSE grades: your grade comes from your total across both papers."};
 
 const LEVELS=[
@@ -4874,7 +4881,7 @@ const PHRASES={
   "Sentence upgrade":"Make one sentence stronger.",
   "AO check":"What your paragraph is doing.",
   "Draft, revise, compare":"Write a paragraph, then improve it.",
-  "45-minute practice":"Forty-five minutes, start to finish.",
+  "50-minute practice":"Fifty minutes, start to finish.",
   "Exam room":"Know what each mark is for.",
   "Past questions":"Questions to practise on.",
   "Question decoder":"Read the question first.",
@@ -6723,7 +6730,7 @@ function dispPanel(){
    <div class="dp-g"><span class="dp-h">How much help</span><div class="dp-tg">
      ${tgBtn("setRecall","","Recall",S.recall,"Hide key words and answers so you can test yourself")}
      ${tgBtn("tglS","first","First reading",S.first,"Hide what happens later until you have marked each stave as read")}${tgBtn("tglS","cnotes","Content notes",S.cnotes,"A short note before pages that deal with death, grief or a child’s illness")}
-     ${tgBtn("tglTimed","","Timed tasks",timedOn(),"Show the 45-minute practice and timers")}</div>
+     ${tgBtn("tglTimed","","Timed tasks",timedOn(),"Show the 50-minute practice and timers")}</div>
      <p class="note">Recall hides key words and covers answers: say it first, then tap to check. First reading keeps later staves under wraps.</p></div>
    <div class="dp-g"><span class="dp-h">How it looks</span>
    <div class="disp-row"><span class="lab">Text size</span><span class="seg" role="group" aria-label="Text size">${segBtns("setSize",S.size,[["s","A−"],["m","A"],["l","A+"],["xl","A++"]])}</span></div>
@@ -6751,7 +6758,7 @@ const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","The novella"],["read","Read it"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)])),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
- write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft, revise, compare"],["write.timed","45-minute practice"]],
+ write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft, revise, compare"],["write.timed","50-minute practice"]],
  exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
@@ -7267,10 +7274,10 @@ const NEXT_DEFAULT={
  "games.review":[["Fill the gap","Finish the line from memory.",go_("games.gap")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
  "write.worked":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Step by step","Five short steps, from the story to a paragraph.",go_("steps")]],
  "write.thesis":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Sentence upgrade","Sharpen the verbs.",go_("write.upgrade")]],
- "write.plan":[["Draft, revise, compare","Write one paragraph, then improve it.",go_("write.drc")],["45-minute practice","Plan, write, check.",go_("write.timed")]],
+ "write.plan":[["Draft, revise, compare","Write one paragraph, then improve it.",go_("write.drc")],["50-minute practice","Plan, write, check.",go_("write.timed")]],
  "write.upgrade":[["AO check","Check a paragraph of your own.",go_("write.check")],["Draft, revise, compare","One paragraph, three goes.",go_("write.drc")]],
  "write.check":[["Draft, revise, compare","Improve what is missing.",go_("write.drc")],["Model answers","See the same moves in a model.",go_("models")]],
- "write.drc":[["AO check","Count what your paragraph does.",go_("write.check")],["45-minute practice","Try the whole thing against the clock.",go_("write.timed")]],
+ "write.drc":[["AO check","Count what your paragraph does.",go_("write.check")],["50-minute practice","Try the whole thing against the clock.",go_("write.timed")]],
  "write.timed":[["AO check","Check the paragraph you wrote.",go_("write.check")],["Model answers","Compare with a model.",go_("models")]]};
 function autoNext(r){
   const m=$("#main .view");if(!m||r.v==="home"||$(".nextstep",m))return;
@@ -7677,6 +7684,7 @@ VIEWS.exam=()=>{
   ${panel("aos","What the marks are for",rows.length?`<div class="matrix-wrap"><table class="aos"><thead><tr><th scope="col">Objective</th><th scope="col">Marks</th><th scope="col">What it asks for</th></tr></thead><tbody>${rows.map(r=>`<tr class="${aoClass(r.ao)}"><th scope="row"><span class="ao-tag">${esc(r.ao)}</span></th><td>${esc(r.marks)}</td><td>${rich(r.means||"")}</td></tr>`).join("")}</tbody></table></div>${total&&rows.some(r=>String(r.ao).toUpperCase()==="AO4")?`<p class="note">AO1 to AO3 add up to ${total} marks. AO4, spelling, punctuation and grammar, is marked in addition.</p>`:""}${EXM.note?`<p>${rich(EXM.note)}</p>`:""}`:"")}
   ${panel("levels","Levels of response",lv.length||EXM.levels?`${EXM.levels?`<p>${rich(EXM.levels)}</p>`:""}${lv.length?`<div class="matrix-wrap"><table class="levels"><thead><tr><th scope="col">Level</th><th scope="col">Marks</th><th scope="col">In plain English</th></tr></thead><tbody>${lv.map(l=>`<tr class="lvl-${esc(l.lvl)}"><th scope="row">Level ${esc(l.lvl)}</th><td>${esc(l.marks)}</td><td>${rich(l.desc||"")}${l.key?` <span class="lvl-key">Key word: ${kw(l.key)}</span>`:""}</td></tr>`).join("")}</tbody></table></div><p class="note">These descriptions summarise the levels in plain English. The exam board’s mark scheme has its own wording.</p>`:""}`:"")}
   ${panel("advice","Advice (not an exam rule)",adv.length?`<p class="advice-label">${advLabels.length===1?badge(advLabels[0])+" ":`<span class="badge lab-note">Advice</span> `}These are teaching suggestions. The exam board does not require any of them.</p>${advLabels.length===1?plist(adv.map(a=>isObj(a)?pick(a,"text","t")||"":a),"advice"):plist(adv,"advice")}`:"")}
+  ${arr(EXM.check).length?panel("check","Before you finish",`<p class="note">Six questions to ask in the last few minutes, from what examiners reward. Tick them in your head, then fix the one that fails.</p><ol class="list">${arr(EXM.check).map(c=>`<li>${rich(c)}</li>`).join("")}</ol>`):""}
   ${panel("lenses","Five lenses for any line",`<p class="note">The quote explosion: five questions, each with an icon. The same five drive Step 4 and every explosion, where the prompts fade as you get better at asking them yourself.</p>${lensStrip()}<p class="row">${goBtn("quotes","Try one on a quotation","sm")}</p>`)}
   ${panel("frames","Sentence frames",FRM.length?`<p class="advice-label"><span class="badge lab-note">Support, not a formula</span> Frames to start from. Replace every [slot] with something about this question, and drop any part that does not help.</p>${FRM.map(f=>fold(esc(f.label||"A frame"),`<p class="frame">${frameHTML(f.text||"")}</p>`)).join("")}`:"")}
   ${panel("examiner","What examiners have said",EXR.length?`<p class="advice-label"><span class="badge lab-note">Summary, not a quotation</span> Summarised in our own words from AQA examiners’ reports. Read the full reports for their exact wording.</p>${EXR.map((x,i)=>fold(`<b>${esc(x.year)}</b>: examiners’ report`,`<p><b>What they said:</b> ${rich(x.says||"")}</p>${x.use?`<p><b>How to use it:</b> ${cover(rich(x.use))}</p>`:""}`,{open:i===0})).join("")}`:"")}
@@ -8734,12 +8742,12 @@ const wcount=s=>{s=String(s||"").trim();return s?s.split(/\s+/).length:0};
 const WRITE_CARDS=[["thesis","Thesis builder","Build one sentence that answers the question.",()=>!!THS],["plan","Essay planner","A stance, three paragraphs and a rival reading, for one question.",()=>true],
  ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
  ["fix","Find and fix","An answer with mistakes that examiners often report. Find each one, say what is wrong and fix it.",()=>typeof FIXIT!=="undefined"&&FIXIT.length>0],["twoq","Two questions, one extract","The same lines, chosen for two different questions.",()=>typeof TWOQ!=="undefined"&&TWOQ.length>0],
- ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","45-minute practice","Plan, write and check against the clock.",()=>true]];
+ ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","50-minute practice","Plan, write and check against the clock.",()=>true]];
 VIEWS.write=(a)=>{
   const f=WRITE_VIEWS[a];if(f)return f();
   return `${head(SITE.text,"Write","Tools for the writing itself. Each one saves what you type.")}
   ${panel("tools","Choose a tool",`<div class="cards games">${WRITE_CARDS.map(([k,t,d,ok])=>`<button type="button" class="card game-card" data-go="write.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${k==="timed"&&!timedOn()?`<span class="chip">Off for now</span>`:""}</button>`).join("")}</div>`)}
-  ${panel("how","How these fit together",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span></p><ol class="list"><li>Build a <b>thesis</b>: one sentence that answers the question.</li><li><b>Plan</b> three moments and a rival reading.</li><li>Write a paragraph, then <b>upgrade</b> its weakest sentence.</li><li><b>Check</b> it, then <b>draft, revise and compare</b>.</li><li>When you are ready, try the <b>45-minute practice</b>.</li></ol>`)}`};
+  ${panel("how","How these fit together",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span></p><ol class="list"><li>Build a <b>thesis</b>: one sentence that answers the question.</li><li><b>Plan</b> three moments and a rival reading.</li><li>Write a paragraph, then <b>upgrade</b> its weakest sentence.</li><li><b>Check</b> it, then <b>draft, revise and compare</b>.</li><li>When you are ready, try the <b>50-minute practice</b>.</li></ol>`)}`};
 const WRITE_VIEWS={};
 
 /* ---------- Thesis builder ---------- */
@@ -8859,19 +8867,19 @@ WRITE_VIEWS.drc=()=>{
     <div class="row">${goBtn("write.check","Scan the rewritten paragraph","sm")}</div></div></section>${a&&b&&String(o.why||"").trim()?nowUse("drc"):""}`};
 ACT.drcMove=b=>{nbSet("drc."+wqid()+".move",b.dataset.k);rerender()};
 
-/* ---------- 45-minute practice: plan, write, check against the clock (timed tasks) ---------- */
+/* ---------- 50-minute practice (Paper 1: two essays in 1 hour 45; the clock id stays timed45): plan, write, check against the clock (timed tasks) ---------- */
 WRITE_VIEWS.timed=()=>{
-  if(!timedOn())return `${head("Write","45-minute practice","")}<section class="panel flat">${empty("Timed tasks are off","Year 10 meets timed writing later. Switch it on when you are ready.")}<div class="row"><button type="button" class="btn pri" data-act="tglTimed">Turn timed tasks on</button>${goBtn("write.plan","Plan an essay instead")}</div></section>`;
+  if(!timedOn())return `${head("Write","50-minute practice","")}<section class="panel flat">${empty("Timed tasks are off","Year 10 meets timed writing later. Switch it on when you are ready.")}<div class="row"><button type="button" class="btn pri" data-act="tglTimed">Turn timed tasks on</button>${goBtn("write.plan","Plan an essay instead")}</div></section>`;
   const qid=wqid(),path="notes.timed."+qid+".text",txt=nb("timed."+qid+".text")||"";
-  return `${head("Write","45-minute practice","One question and 45 minutes. Plan, write, then check.")}
-  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> About five minutes to plan, thirty-five to write and five to check is one way to spend forty-five minutes. Use what suits you.</p>
+  return `${head("Write","50-minute practice","One question and 50 minutes, as in Section B. Plan, write, then check.")}
+  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> About seven minutes to read and plan, forty to write and three to check is one way to spend fifty minutes. Use what suits you.</p>
   <section class="panel flat timed"><div class="row">${questionPick("tm-q")}</div>${qBlock()}
-   <div class="row clockrow">${clockHTML("timed45",45,"45 minutes")}</div>
+   <div class="row clockrow">${clockHTML("timed45",50,"50 minutes")}</div>
    <p class="timed-stage" id="timed-stage" role="status" aria-live="polite">${timedStageText()}</p>
    <label class="lab" for="${fid(path)}">Your essay</label>${ta(path,"Plan in the margin or on paper, then write.",18,"Your essay")}
    <p class="note"><span id="timed-wc">${wcount(txt)}</span> words</p><div class="row">${goBtn("write.check","Scan a paragraph","sm")}${goBtn("write.plan","Open the planner","sm")}</div></section>`};
-function timedStageText(){if(!T||T.id!=="timed45")return "Press Start when you are ready. Plan first.";const used=45*60-T.left,m=used/60;
-  return T.left<=0?"Time. Put your pen down.":m<5?"Plan (first five minutes).":m<40?"Write (until about forty minutes).":"Check: spelling, punctuation and one sentence you could sharpen."}
+function timedStageText(){if(!T||T.id!=="timed45")return "Press Start when you are ready. Plan first.";const used=50*60-T.left,m=used/60;
+  return T.left<=0?"Time. Put your pen down.":m<7?"Read and plan (first seven minutes).":m<47?"Write (until about forty-seven minutes).":"Check: spelling, punctuation and one sentence you could sharpen."}
 setInterval(()=>{const s=document.getElementById("timed-stage");if(s)s.textContent=timedStageText()},1000);
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("textarea.ta[data-store$='.text']")&&e.target.dataset.store.indexOf("notes.timed.")===0){const w=document.getElementById("timed-wc");if(w)w.textContent=wcount(e.target.value)}});
 
@@ -8940,7 +8948,7 @@ ACT.tqAgain=()=>{const T=tqS();V.tq={i:T.i,pick:{},checked:false};rerender()};
    paragraphs from TEXT) printed as the paper prints it, with a glossary beside it, and an exam-style question on a chosen
    focus (a theme, a character or a motif). Then four steps: the microscope (tap up to three sentences in the extract and
    say what each shows), the telescope (the moments before and after the extract on the same thread, from Trace), the
-   argument (one or two sentences) and the essay against a 45-minute clock. Work is kept under U.notes.ext.<xid>. */
+   argument (one or two sentences) and the essay against a 50-minute clock. Work is kept under U.notes.ext.<xid>. */
 const XTR=typeof EXTRACTS!=="undefined"?EXTRACTS:[];
 /* a reader's own extract, from Read the novella: c<stave>-<from>-<to> (paragraph indexes), at most twelve paragraphs.
    Its context line is the moment's own summary; its glossary is drawn from GLOSS. */
@@ -8990,7 +8998,7 @@ VIEWS.extract=(a,b)=>{
   ${panel("micro","Step 1 · Microscope: pick up to three quotations",`<p class="note">Tap sentences in the extract above. Look for a word that carries the idea, a list, an image, a question or a change of mood. Then say what each one shows.</p>${pickedHTML}`)}
   ${panel("tele","Step 2 · Telescope: connect it to the whole novella",xTele(x,f))}
   ${panel("arg","Step 3 · Argument: answer the question in a sentence or two",`<ul class="xa-frames"><li>Dickens presents ${esc(xPhrase(f))} as ___, but ___.</li><li>In this extract ___; across the novella this becomes ___.</li><li>The obvious reading is ___; it is complicated by ___.</li></ul>${ta("notes.ext."+x.id+".arg","My argument…",3,"Your argument")}`)}
-  ${panel("write","Step 4 · Write: about 45 minutes in the exam",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Section B has one question; most pupils spend about 45 to 50 minutes on it, planning first.</p>${clockHTML("x45",45,"")}${ta("notes.ext."+x.id+".essay","Write your answer here. Start with your argument, not a stock opening.",14,"Your answer")}<p class="note"><span id="x-wc">${wcount(nb("ext."+x.id+".essay"))}</span> words. Kept in this browser only.</p>
+  ${panel("write","Step 4 · Write: about 50 minutes in the exam",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Section B has one question; allow about 50 minutes for it, planning first, and protect the same for Shakespeare.</p>${clockHTML("x45",50,"")}${ta("notes.ext."+x.id+".essay","Write your answer here. Start with your argument, not a stock opening.",14,"Your answer")}<p class="note"><span id="x-wc">${wcount(nb("ext."+x.id+".essay"))}</span> words. Kept in this browser only.</p>
    <ul class="x-ticks">${["The extract, closely","The novella as a whole","The question answered in every paragraph","Short, exact quotations","Context that changes a reading"].map((t,i)=>`<li><label><input type="checkbox" data-ch="xTick" data-i="${i}"${arr(nb("ext."+x.id+".ticks")).includes(i)?" checked":""}> ${esc(t)}</label></li>`).join("")}</ul>
    <p class="x-aos"><span class="lab">How it is marked</span> <span class="chip">AO1 · Argue (12)</span><span class="chip">AO2 · Analyse (12)</span><span class="chip">AO3 · Context (6)</span></p>`)}`:frLocked(x.n)}
   ${nextStep([["A model answer","Paragraphs at different grades, marked up.",`data-go="models"`],["Trace the thread","Every moment on it, in order.",`data-go="trace"`]])}`};

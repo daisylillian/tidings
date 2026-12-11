@@ -13,12 +13,12 @@ const wcount=s=>{s=String(s||"").trim();return s?s.split(/\s+/).length:0};
 const WRITE_CARDS=[["thesis","Thesis builder","Build one sentence that answers the question.",()=>!!THS],["plan","Essay planner","A stance, three paragraphs and a rival reading, for one question.",()=>true],
  ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
  ["fix","Find and fix","An answer with mistakes that examiners often report. Find each one, say what is wrong and fix it.",()=>typeof FIXIT!=="undefined"&&FIXIT.length>0],["twoq","Two questions, one extract","The same lines, chosen for two different questions.",()=>typeof TWOQ!=="undefined"&&TWOQ.length>0],
- ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","45-minute practice","Plan, write and check against the clock.",()=>true]];
+ ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","50-minute practice","Plan, write and check against the clock.",()=>true]];
 VIEWS.write=(a)=>{
   const f=WRITE_VIEWS[a];if(f)return f();
   return `${head(SITE.text,"Write","Tools for the writing itself. Each one saves what you type.")}
   ${panel("tools","Choose a tool",`<div class="cards games">${WRITE_CARDS.map(([k,t,d,ok])=>`<button type="button" class="card game-card" data-go="write.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${k==="timed"&&!timedOn()?`<span class="chip">Off for now</span>`:""}</button>`).join("")}</div>`)}
-  ${panel("how","How these fit together",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span></p><ol class="list"><li>Build a <b>thesis</b>: one sentence that answers the question.</li><li><b>Plan</b> three moments and a rival reading.</li><li>Write a paragraph, then <b>upgrade</b> its weakest sentence.</li><li><b>Check</b> it, then <b>draft, revise and compare</b>.</li><li>When you are ready, try the <b>45-minute practice</b>.</li></ol>`)}`};
+  ${panel("how","How these fit together",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span></p><ol class="list"><li>Build a <b>thesis</b>: one sentence that answers the question.</li><li><b>Plan</b> three moments and a rival reading.</li><li>Write a paragraph, then <b>upgrade</b> its weakest sentence.</li><li><b>Check</b> it, then <b>draft, revise and compare</b>.</li><li>When you are ready, try the <b>50-minute practice</b>.</li></ol>`)}`};
 const WRITE_VIEWS={};
 
 /* ---------- Thesis builder ---------- */
@@ -138,19 +138,19 @@ WRITE_VIEWS.drc=()=>{
     <div class="row">${goBtn("write.check","Scan the rewritten paragraph","sm")}</div></div></section>${a&&b&&String(o.why||"").trim()?nowUse("drc"):""}`};
 ACT.drcMove=b=>{nbSet("drc."+wqid()+".move",b.dataset.k);rerender()};
 
-/* ---------- 45-minute practice: plan, write, check against the clock (timed tasks) ---------- */
+/* ---------- 50-minute practice (Paper 1: two essays in 1 hour 45; the clock id stays timed45): plan, write, check against the clock (timed tasks) ---------- */
 WRITE_VIEWS.timed=()=>{
-  if(!timedOn())return `${head("Write","45-minute practice","")}<section class="panel flat">${empty("Timed tasks are off","Year 10 meets timed writing later. Switch it on when you are ready.")}<div class="row"><button type="button" class="btn pri" data-act="tglTimed">Turn timed tasks on</button>${goBtn("write.plan","Plan an essay instead")}</div></section>`;
+  if(!timedOn())return `${head("Write","50-minute practice","")}<section class="panel flat">${empty("Timed tasks are off","Year 10 meets timed writing later. Switch it on when you are ready.")}<div class="row"><button type="button" class="btn pri" data-act="tglTimed">Turn timed tasks on</button>${goBtn("write.plan","Plan an essay instead")}</div></section>`;
   const qid=wqid(),path="notes.timed."+qid+".text",txt=nb("timed."+qid+".text")||"";
-  return `${head("Write","45-minute practice","One question and 45 minutes. Plan, write, then check.")}
-  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> About five minutes to plan, thirty-five to write and five to check is one way to spend forty-five minutes. Use what suits you.</p>
+  return `${head("Write","50-minute practice","One question and 50 minutes, as in Section B. Plan, write, then check.")}
+  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> About seven minutes to read and plan, forty to write and three to check is one way to spend fifty minutes. Use what suits you.</p>
   <section class="panel flat timed"><div class="row">${questionPick("tm-q")}</div>${qBlock()}
-   <div class="row clockrow">${clockHTML("timed45",45,"45 minutes")}</div>
+   <div class="row clockrow">${clockHTML("timed45",50,"50 minutes")}</div>
    <p class="timed-stage" id="timed-stage" role="status" aria-live="polite">${timedStageText()}</p>
    <label class="lab" for="${fid(path)}">Your essay</label>${ta(path,"Plan in the margin or on paper, then write.",18,"Your essay")}
    <p class="note"><span id="timed-wc">${wcount(txt)}</span> words</p><div class="row">${goBtn("write.check","Scan a paragraph","sm")}${goBtn("write.plan","Open the planner","sm")}</div></section>`};
-function timedStageText(){if(!T||T.id!=="timed45")return "Press Start when you are ready. Plan first.";const used=45*60-T.left,m=used/60;
-  return T.left<=0?"Time. Put your pen down.":m<5?"Plan (first five minutes).":m<40?"Write (until about forty minutes).":"Check: spelling, punctuation and one sentence you could sharpen."}
+function timedStageText(){if(!T||T.id!=="timed45")return "Press Start when you are ready. Plan first.";const used=50*60-T.left,m=used/60;
+  return T.left<=0?"Time. Put your pen down.":m<7?"Read and plan (first seven minutes).":m<47?"Write (until about forty-seven minutes).":"Check: spelling, punctuation and one sentence you could sharpen."}
 setInterval(()=>{const s=document.getElementById("timed-stage");if(s)s.textContent=timedStageText()},1000);
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("textarea.ta[data-store$='.text']")&&e.target.dataset.store.indexOf("notes.timed.")===0){const w=document.getElementById("timed-wc");if(w)w.textContent=wcount(e.target.value)}});
 
