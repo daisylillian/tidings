@@ -135,7 +135,7 @@ const TABS=[
  [["play","Novella","The five staves, the whole text, form and structure"],["people","Characters","Who they are, what they show and how Scrooge changes"],["ideas","Themes","The big ideas, and the readings that compete"],["context","Context","1843, the Poor Law, Dickens and Christmas"],["quotes","Quotes","Every quotation to explode, keep and weigh"],["trace","Trace","Follow a character or a theme through all five staves"],["glossary","Glossary","Every term, with a line to show it"]],
  [["write","Write","Thesis, plan, upgrade, check, draft and time it"],["games","Games","Review today, who said it, fill the gap and more"],["soon","Test soon","Ten minutes, thirty, or the night before, and a planner to a date"]],
  [["exam","Exam room","Marks, past questions, decoder and models"],["extract","Extract","A real extract, then the essay, against the clock"],["organiser","Organiser","One printable page to revise from"]],
- [["book","Notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
+ [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
 const TABOF={act:"play",read:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
 const ABOUT_LINKS=[["edna","Topper’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];

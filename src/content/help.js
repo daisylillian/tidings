@@ -5,9 +5,9 @@ const HELP=[
 "The whole text is here, stave by stave, so you can always go back to the words themselves."]},
 {id:"start",g:"Start here",title:"Three first moves",body:[
 "Not sure where to begin? Read a stave summary in The novella, then try Step by step, five short steps from the story to a paragraph, then play Review today in Games for five minutes."]},
-{id:"keep",g:"Start here",title:"Keep a line, and My work",body:[
+{id:"keep",g:"Start here",title:"Keep a line, and save your work",body:[
 "Tap Keep beside a quotation to save it to My notebook.",
-"My work lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Save or move my work in Settings. The file is called tidings-my-work followed by the date, and you can load it on another device.",
+"Your notebook lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Save or move my work in Settings. The file is called tidings-my-work followed by the date, and you can load it on another device.",
 "If you clear your browser data, your work goes too, so save a copy now and then."]},
 {id:"closer",g:"Quotations",title:"Explode a quotation",body:[
 "Tap Explode beside a quotation to take it apart with five lenses: Meaning, Imagery, Feeling, Writer’s aims and Link. Each lens has a question, a box for your note and a model note to compare with.",
