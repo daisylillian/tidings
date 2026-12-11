@@ -66,3 +66,6 @@
 .mast:has(.yr:not([hidden]))~:is(.subnav,.crumbs):not([hidden]){padding-top:40px}
 .mast:has(.yr:not([hidden]))~.crumbs:not([hidden])~.subnav{padding-top:12px}
 .mast:has(.yr:not([hidden]))~.subnav[hidden]~main{padding-top:22px}
+/* the trim hangs below the masthead: whatever comes first under it (Your trail, the section chips or the page) starts below it */
+.mast:has(.yr)+.crumbs:not([hidden]),.mast:has(.yr)+.crumbs[hidden]+.subnav:not([hidden]){margin-top:26px}
+.mast:has(.yr)+.crumbs[hidden]+.subnav[hidden]+#main>.view:not(#v-home){padding-top:26px}
