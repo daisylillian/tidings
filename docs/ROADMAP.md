@@ -20,3 +20,9 @@ Standing test link: see `site.json` (`test`). Republish to it; never make a new 
 
 ## The brief (Daisy, 7 Dec 2026)
 A Victorian penny serial, leaning that way, with ledger touches; Christmas, winter and Victorian Christmas from her visual references; the same structure as the sister sites (Menu, Trace, Through the year) with a look of its own. See `docs/ART.md`.
+
+## Cross-site alignment (Daisy, 11 Dec 2026)
+From the four-site brainstorm (https://claude.ai/artifact/WsQeYqX8iwQQLCMJ2oEXxv): align what a pupil has to learn to use, keep and sharpen each site's look. Sets A to F, one PR per site per set.
+- ✓ Set A, names and wayfinding (live 11 Dec 2026): Notebook is My notebook (tab and Menu); the saving panel is Save or move my work; How to use opens with "Choose your year and how much to show". Version 17.
+- ✓ Set E, AQA (live 11 Dec 2026): Before you finish in the exam room (`EXAM.check`), and the timed essay at 50 minutes.
+- ☑ Set B: page shape and proportions (live 11 Dec 2026). ☐ Set C: shared tools. ☐ Set D: Classroom and teachers. ☐ Set F: small faults and kit checks. ☐ More its own.

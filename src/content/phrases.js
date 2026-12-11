@@ -18,7 +18,7 @@ const PHRASES={
   "Sentence upgrade":"Make one sentence stronger.",
   "AO check":"What your paragraph is doing.",
   "Draft, revise, compare":"Write a paragraph, then improve it.",
-  "45-minute practice":"Forty-five minutes, start to finish.",
+  "50-minute practice":"Fifty minutes, start to finish.",
   "Exam room":"Know what each mark is for.",
   "Past questions":"Questions to practise on.",
   "Question decoder":"Read the question first.",

@@ -60,10 +60,10 @@ const NEXT_DEFAULT={
  "games.review":[["Fill the gap","Finish the line from memory.",go_("games.gap")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
  "write.worked":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Step by step","Five short steps, from the story to a paragraph.",go_("steps")]],
  "write.thesis":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Sentence upgrade","Sharpen the verbs.",go_("write.upgrade")]],
- "write.plan":[["Draft, revise, compare","Write one paragraph, then improve it.",go_("write.drc")],["45-minute practice","Plan, write, check.",go_("write.timed")]],
+ "write.plan":[["Draft, revise, compare","Write one paragraph, then improve it.",go_("write.drc")],["50-minute practice","Plan, write, check.",go_("write.timed")]],
  "write.upgrade":[["AO check","Check a paragraph of your own.",go_("write.check")],["Draft, revise, compare","One paragraph, three goes.",go_("write.drc")]],
  "write.check":[["Draft, revise, compare","Improve what is missing.",go_("write.drc")],["Model answers","See the same moves in a model.",go_("models")]],
- "write.drc":[["AO check","Count what your paragraph does.",go_("write.check")],["45-minute practice","Try the whole thing against the clock.",go_("write.timed")]],
+ "write.drc":[["AO check","Count what your paragraph does.",go_("write.check")],["50-minute practice","Try the whole thing against the clock.",go_("write.timed")]],
  "write.timed":[["AO check","Check the paragraph you wrote.",go_("write.check")],["Model answers","Compare with a model.",go_("models")]]};
 function autoNext(r){
   const m=$("#main .view");if(!m||r.v==="home"||$(".nextstep",m))return;

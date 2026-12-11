@@ -3,7 +3,7 @@
    paragraphs from TEXT) printed as the paper prints it, with a glossary beside it, and an exam-style question on a chosen
    focus (a theme, a character or a motif). Then four steps: the microscope (tap up to three sentences in the extract and
    say what each shows), the telescope (the moments before and after the extract on the same thread, from Trace), the
-   argument (one or two sentences) and the essay against a 45-minute clock. Work is kept under U.notes.ext.<xid>. */
+   argument (one or two sentences) and the essay against a 50-minute clock. Work is kept under U.notes.ext.<xid>. */
 const XTR=typeof EXTRACTS!=="undefined"?EXTRACTS:[];
 /* a reader's own extract, from Read the novella: c<stave>-<from>-<to> (paragraph indexes), at most twelve paragraphs.
    Its context line is the moment's own summary; its glossary is drawn from GLOSS. */
@@ -53,7 +53,7 @@ VIEWS.extract=(a,b)=>{
   ${panel("micro","Step 1 · Microscope: pick up to three quotations",`<p class="note">Tap sentences in the extract above. Look for a word that carries the idea, a list, an image, a question or a change of mood. Then say what each one shows.</p>${pickedHTML}`)}
   ${panel("tele","Step 2 · Telescope: connect it to the whole novella",xTele(x,f))}
   ${panel("arg","Step 3 · Argument: answer the question in a sentence or two",`<ul class="xa-frames"><li>Dickens presents ${esc(xPhrase(f))} as ___, but ___.</li><li>In this extract ___; across the novella this becomes ___.</li><li>The obvious reading is ___; it is complicated by ___.</li></ul>${ta("notes.ext."+x.id+".arg","My argument…",3,"Your argument")}`)}
-  ${panel("write","Step 4 · Write: about 45 minutes in the exam",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Section B has one question; most pupils spend about 45 to 50 minutes on it, planning first.</p>${clockHTML("x45",45,"")}${ta("notes.ext."+x.id+".essay","Write your answer here. Start with your argument, not a stock opening.",14,"Your answer")}<p class="note"><span id="x-wc">${wcount(nb("ext."+x.id+".essay"))}</span> words. Kept in this browser only.</p>
+  ${panel("write","Step 4 · Write: about 50 minutes in the exam",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Section B has one question; allow about 50 minutes for it, planning first, and protect the same for Shakespeare.</p>${clockHTML("x45",50,"")}${ta("notes.ext."+x.id+".essay","Write your answer here. Start with your argument, not a stock opening.",14,"Your answer")}<p class="note"><span id="x-wc">${wcount(nb("ext."+x.id+".essay"))}</span> words. Kept in this browser only.</p>
    <ul class="x-ticks">${["The extract, closely","The novella as a whole","The question answered in every paragraph","Short, exact quotations","Context that changes a reading"].map((t,i)=>`<li><label><input type="checkbox" data-ch="xTick" data-i="${i}"${arr(nb("ext."+x.id+".ticks")).includes(i)?" checked":""}> ${esc(t)}</label></li>`).join("")}</ul>
    <p class="x-aos"><span class="lab">How it is marked</span> <span class="chip">AO1 · Argue (12)</span><span class="chip">AO2 · Analyse (12)</span><span class="chip">AO3 · Context (6)</span></p>`)}`:frLocked(x.n)}
   ${nextStep([["A model answer","Paragraphs at different grades, marked up.",`data-go="models"`],["Trace the thread","Every moment on it, in order.",`data-go="trace"`]])}`};
