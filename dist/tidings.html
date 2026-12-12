@@ -3263,6 +3263,156 @@ body{transition:color .4s}   /* lighting changes at once, as on Hereafter and Co
 .og-print{margin-top:14px}
 @media (max-width:640px){.og-tiles{grid-template-columns:1fr 1fr}}
 
+:root{--hl-label:var(--f-body);--hl-title:var(--f-head)}
+/* Page shape like Hereafter and Commonplace (Daisy, 12 Dec 2026): the same layout, spacing and kind of wording on every
+   site, each in its own look. Views in a section are a quiet strip of tabs under the trail; a page's folds are numbered
+   sections with a large title and a line saying what is inside, ruled rather than boxed. */
+
+/* views in this section: a strip of small spaced capitals, the current one underlined, as on Commonplace */
+.subnav{display:flex;flex-wrap:wrap;gap:0 2px;padding-top:10px;padding-bottom:0;border-bottom:1px solid var(--rule-2)}
+.subnav button{background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;
+  color:var(--muted)!important;font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;font-weight:500;
+  padding:8px 10px 7px!important;min-height:34px;margin-bottom:-1px}
+.subnav button:hover{color:var(--ink)!important;border-bottom-color:var(--rule)!important}
+.subnav button[aria-current="true"]{color:var(--ink)!important;border-bottom-color:var(--red)!important;font-weight:600}
+html[data-tap="large"] .subnav button{min-height:44px}
+
+/* the head of a page: label, heading, a short lede on the left */
+.head{margin-top:14px;margin-bottom:18px}
+.head .lede{max-width:56ch}
+
+/* sections */
+.otp.secbar{justify-content:space-between;align-items:center;padding:6px 0;margin:6px 0 0;border-top:0;border-bottom:1px solid var(--rule)}
+.otp.secbar .otp-l{font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.72rem}
+details.panel{background:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;
+  padding:0 0 0 46px!important;margin:0!important}
+details.panel>summary{display:grid!important;grid-template-columns:auto 1fr auto;column-gap:14px;align-items:center;margin:0 0 0 -46px!important;
+  padding:14px 0 12px!important;min-height:0;border-radius:0!important;border-bottom:0!important;background:none!important}
+details.panel>summary:hover{background:none!important}
+details.panel>summary:hover .ph3{color:var(--red)}
+details.panel>summary::before{display:none!important}
+details.panel>summary .pn-n{grid-column:1;grid-row:1;align-self:center;display:inline-grid;place-items:center;min-width:32px;height:26px;padding:0 4px;
+  background:var(--red);color:var(--paper);font-family:var(--hl-label);font-size:.74rem;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+details.panel>summary .ph3{grid-column:2;grid-row:1;margin:0;font-family:var(--hl-title);font-size:clamp(1.35rem,2.6vw,1.75rem);line-height:1.15;font-weight:500;letter-spacing:0;color:var(--ink);text-transform:none}
+details.panel>summary .pn-note{grid-column:2;grid-row:2;margin-top:3px;font-family:var(--f-body);font-style:italic;font-size:.95rem;line-height:1.4;color:var(--muted)}
+details.panel>summary::after{grid-column:3;grid-row:1/span 2;align-self:center;content:"Open"!important;width:auto!important;height:auto!important;
+  background:none!important;box-shadow:inset 0 0 0 1px var(--rule)!important;border-radius:0!important;padding:5px 9px 4px;
+  font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.68rem;color:var(--ink);transform:none!important}
+details.panel[open]>summary::after{content:"Close"!important}
+details.panel>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+details.panel[open]{padding-bottom:22px!important}
+details.panel[open]>summary{margin-bottom:6px!important}
+details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle;margin-left:8px}
+@media (max-width:640px){
+ details.panel{padding-left:0!important}
+ details.panel>summary{margin-left:0!important;grid-template-columns:auto 1fr auto;column-gap:10px}
+ details.panel>summary .pn-n{min-width:28px;height:24px}
+ details.panel>summary .ph3{font-size:1.25rem}
+ details.panel>summary .pn-note{grid-column:1/span 2;font-size:.9rem}
+}
+:root:is([data-theme="hard"],[data-theme="light"]) details.panel{box-shadow:none!important;border-bottom:2px solid var(--ink)!important}
+@media print{details.panel>summary::after{display:none!important}}
+
+/* the Timeline (src/views/04-timeline.js), laid out as Hereafter's */
+.tl{margin:16px 0 4px}
+.tl-l,.tl-lab,.tl-meta,.tl-bq>span,.tl-no,.tl-open,.tl-pn span{font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.68rem;font-weight:500}
+.tl-l{color:var(--muted);margin:0 0 6px}
+.tl-line{display:flex;gap:18px;align-items:flex-start}
+.tl-g{min-width:0}
+.tl-gh{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--rule);padding:4px 0 5px;cursor:pointer;color:var(--muted);
+  font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;text-align:center}
+.tl-gh .tl-r{font-family:var(--hl-title);font-size:1rem;letter-spacing:0;text-transform:none;margin-right:4px}
+.tl-g.on .tl-gh{color:var(--red);border-bottom-color:var(--red)}
+.tl-gh:hover{color:var(--ink)}
+.tl-dots{display:flex;justify-content:space-between;padding:12px 2px 0;background:linear-gradient(var(--rule),var(--rule)) left 19px/100% 1px no-repeat}
+.tl-d{display:grid;justify-items:center;gap:5px;background:none;border:0;padding:4px 2px;min-width:22px;cursor:pointer;color:var(--muted)}
+.tl-d i{display:block;width:10px;height:10px;border-radius:50%;border:1px solid var(--ink);background:var(--paper);box-sizing:border-box}
+.tl-d span{font-family:var(--hl-label);font-size:.62rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.tl-d:hover i{background:var(--rule)}
+.tl-d.on i{width:16px;height:16px;margin-top:-3px;background:var(--red);border-color:var(--red);box-shadow:0 0 0 3px color-mix(in oklab,var(--red),transparent 78%)}
+.tl-d.on span{color:var(--red);font-weight:600}
+.tl+.head{margin-top:22px}
+.tl-bq{margin:-6px 0 16px;font-family:var(--f-body);font-style:italic;font-size:1.05rem;color:var(--ink)}
+.tl-bq>span{font-style:normal;color:var(--red);margin-right:8px}
+.tl-cards{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 20px}
+.tl-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:none;border:0;border-right:1px solid var(--rule-2);
+  padding:12px 12px 14px;cursor:pointer;color:var(--ink);min-width:0}
+.tl-card:last-child{border-right:0}
+.tl-card:hover{background:color-mix(in oklab,var(--paper),var(--ink) 4%)}
+.tl-card.on{outline:1px solid var(--red);outline-offset:-1px;background:color-mix(in oklab,var(--paper),var(--red) 6%)}
+.tl-card .tl-sym{width:38px;height:38px;margin-bottom:4px}
+.tl-card .tl-sym svg{width:100%;height:100%;display:block}
+.tl-no{color:var(--muted);font-size:.62rem}
+.tl-card b{font-family:var(--hl-title);font-weight:500;font-size:1.02rem;line-height:1.2}
+.tl-s{font-size:.82rem;line-height:1.35;color:var(--muted)}
+.tl-open{position:absolute;top:8px;right:8px;color:var(--red);font-size:.58rem}
+.tl-mo{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,280px);gap:0 34px;border:1px solid var(--rule);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--rule-2);padding:26px 28px 18px;margin:0 0 26px}
+.tl-meta{color:var(--red);margin:0 0 8px}
+.tl-th{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.tl-th h3{font-family:var(--hl-title);font-weight:500;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.08;margin:0 0 10px}
+.tl-big{flex:none;width:70px;height:70px}.tl-big svg{width:100%;height:100%;display:block}
+.tl-lab{color:var(--red);margin:16px 0 6px}
+.tl-sum{font-size:1.06rem;line-height:1.55;max-width:62ch;margin:0}
+.tl-look{font-style:italic;max-width:62ch;margin:0}
+.tl-go{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tl-side{border-left:1px solid var(--rule-2);padding-left:22px;font-size:.95rem;line-height:1.5}
+.tl-side .tl-lab:first-child{margin-top:0}
+.tl-side p{margin:0 0 6px}
+.tl-pn{grid-column:1/-1;display:flex;justify-content:space-between;gap:14px;margin-top:22px;padding-top:12px;border-top:1px solid var(--rule-2)}
+.tl-pn button{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--ink);display:grid;gap:2px;text-align:left}
+.tl-pn .tl-nx{text-align:right;justify-items:end}
+.tl-pn span{color:var(--muted)}
+.tl-pn b{font-family:var(--f-body);font-style:italic;font-weight:400;font-size:1.02rem}
+.tl-pn button:hover b{color:var(--red)}
+.tl-mo .qcards,.tl-mo .qgrid{margin-top:4px}
+@media (max-width:900px){.tl-mo{grid-template-columns:1fr}.tl-side{border-left:0;padding-left:0;border-top:1px solid var(--rule-2);padding-top:12px;margin-top:16px}}
+@media (max-width:760px){
+ .tl-line{gap:8px}.tl-d{min-width:0;padding:4px 0}.tl-d span{display:none}.tl-gh{font-size:.6rem}.tl-gh .tl-r{display:block;margin:0}
+ .tl-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(150px,46%);overflow-x:auto;scroll-snap-type:x mandatory}
+ .tl-card{scroll-snap-align:start}
+ .tl-mo{padding:18px 16px 14px;box-shadow:none}
+}
+@media print{.tl,.tl-cards,.tl-pn{display:none}}
+
+/* one more tab (Timeline and Novella apart): keep the row on one line on a laptop */
+@media (min-width:1101px) and (max-width:1440px){.tabs{column-gap:10px!important}.tabs .ntab{font-size:.97rem!important}}
+
+/* Explode, laid out as Hereafter's (Daisy, 12 Dec 2026): the line sits at the top of the middle column between its
+   rules, not floating in the middle; the help panel and the lens prompts are set smaller; the lens marks keep their
+   colour in every lighting */
+@media (min-width:820px){.ex-dlg .xp-q{align-self:start;margin-top:0}}
+.ex-dlg .xp-q{padding:22px 12px 18px}
+.ex-dlg .xsup .xplain{font-size:1.04rem;line-height:1.5;margin:6px 0 10px}
+.ex-dlg .xsup .xwords{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 22px;margin:0 0 8px}
+.ex-dlg .xsup .xwords dt{font-size:.95rem}
+.ex-dlg .xsup .xwords dd{font-size:.92rem;line-height:1.45;margin:2px 0 0}
+.ex-dlg .xsup .xhow,.ex-dlg .xsup .xsteps{font-size:.9rem}
+.ex-dlg .xp-core{font-size:.98rem}
+.ex-dlg .xp-p{font-size:.85rem;line-height:1.45}
+.ex-dlg .xp-l .xp-ic,.ex-dlg .xp-l .xp-ic *{color:var(--lc)}
+.ex-dlg .xp-l .xp-ic svg{stroke:currentColor}
+.ex-dlg .xp-l .xp-ic .ic-q{font-weight:700}
+
+/* a character at a glance (dossierHTML in 06-people-ideas.js), as on Hereafter's character pages */
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:0 34px;margin:6px 0 24px;padding:20px 0 4px;border-top:1px solid var(--rule)}
+.dos-lab{font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.68rem;font-weight:500;color:var(--red);margin:0 0 8px}
+.dos-main .dos-lab:not(:first-child){margin-top:20px}
+.dos-use{border:1px solid var(--rule);padding:14px 16px}
+.dos-use p{margin:0;font-size:1.08rem;line-height:1.55}
+.dos-reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.dos-r{border:1px solid var(--rule);padding:12px 14px}
+.dos-rl{display:block;font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.62rem;color:var(--muted);margin-bottom:4px}
+.dos-r b{display:block;font-family:var(--hl-title);font-weight:500;font-size:1.12rem;line-height:1.25;margin-bottom:4px}
+.dos-r p{margin:0;font-size:.93rem;line-height:1.5;color:var(--ink)}
+.dos-j{border-left:1px solid var(--rule-2);padding-left:22px}
+.dos-j ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.dos-a{display:block;font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.08em;font-size:.64rem;color:var(--muted)}
+.dos-a b{color:var(--red);font-weight:600}
+.dos-q{display:block;background:none;border:0;padding:3px 0 2px;text-align:left;cursor:pointer;font-family:var(--f-body);font-style:italic;font-size:1rem;line-height:1.35;color:var(--red)}
+.dos-q:hover{text-decoration:underline;text-underline-offset:3px}
+.dos-t{display:block;font-size:.88rem;line-height:1.45;color:var(--muted)}
+@media (max-width:820px){.dos{grid-template-columns:1fr}.dos-j{border-left:0;padding-left:0;border-top:1px solid var(--rule-2);padding-top:14px;margin-top:18px}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -4732,6 +4882,16 @@ readings:[
 stretch:"Why are there so many children in a ghost story about an old man?",pastq:["2022-ss","2020-ss"]}
 ];
 
+/* The big question for each stave on the Timeline, as Hereafter asks one of each act. The moments themselves come from
+   PARTS (parts.js) and READING (reading.js), and each bank line is placed in its moment by where it falls in the text. */
+const MOMENTS={
+1:{bigQ:"Why does Dickens start the lesson with fear?"},
+2:{bigQ:"Does Stave 2 excuse Scrooge, or explain him?"},
+3:{bigQ:"Can Scrooge’s kindness reach Ignorance and Want?"},
+4:{bigQ:"Is Scrooge changed by fear of death, or by grief for Tim?"},
+5:{bigQ:"Is Scrooge’s change real, and will it last?"}
+};
+
 /* The moments of each stave, numbered as Hereafter numbers its scenes (1.1, 1.2 …). find: the start of the paragraph in
    TEXT (text.js) where the moment begins; the engine places every bank quotation in its moment by where it falls in
    the text. tag: the stave's one word, shown over the whole-novella line on Trace. */
@@ -5747,6 +5907,64 @@ reveal:"Dickens read A Christmas Carol aloud to an audience for the first time i
 reveal:"Stave I: “not a knocker, but Marley’s face.” It “had a dismal light about it, like a bad lobster in a dark cellar”, with “ghostly spectacles turned up on its ghostly forehead”. Dickens makes the first ghost a face on an ordinary door, so the uncanny starts at home."},
 {id:"s24",riddle:"Scrooge’s first laugh in years was the father of a long, long line of something. Type what.",how:"type",arg:"laughs|brilliantlaughs",hint:"Stave V, just after “Ha ha ha!”",
 reveal:"“The father of a long, long line of brilliant laughs!” A man out of practice for so many years laughs, and the narrator gives the laugh a family tree. Even his joy is described as something that will keep growing."}];
+
+/* One line under each folding section's title, saying what is inside (as Hereafter's numbered sections do).
+   Keyed "view.panel" (or "panel" for any page). Plain words: what the section holds, not a slogan. */
+const PANEL_NOTES={
+"play.acts":"What happens in each stave, and the moment it turns.",
+"play.read":"The whole text, one moment at a time.",
+"play.ways":"Ways into the novella, from the plot to the narrator.",
+"play.whole":"Every stave on one line, so you can see the shape.",
+"play.stagecraft":"How the narrator, the ghosts and the weather make meaning.",
+"play.irony":"Moments that answer each other across the book.",
+"act.onstage":"The stave, step by step.",
+"act.moments":"Each moment of the stave, with a line from it.",
+"act.learn":"What changes in Scrooge, and where the stave turns.",
+"act.stagecraft":"How Dickens tells this stave.",
+"act.irony":"Where this stave answers another.",
+"act.key":"The lines from this stave worth learning.",
+"act.stretch":"A harder question about the stave.",
+"act.check":"Quick questions to test yourself.",
+"people.map":"Tap a name to see only that person’s ties.",
+"people.cast":"Everyone who matters, with their role and a word for each stave.",
+"people.arcs":"Who changes, who stays the same, and why.",
+"people.foils":"Two characters side by side show more than one alone.",
+"person.about":"What Dickens uses them for, and how he first shows them.",
+"person.byact":"What they do and how they change, stave by stave.",
+"person.quotes":"Their lines worth learning.",
+"person.readings":"More than one way to read them.",
+"person.foil":"Who they are set against, and why.",
+"person.stretch":"A harder question about this character.",
+"organiser.org-1":"The whole story, short enough to say aloud.",
+"organiser.org-2":"What the novella is about, with a line for each.",
+"organiser.org-3":"Each character in a sentence.",
+"organiser.org-4":"Scrooge’s life in the order it happened, not the order it is told.",
+"organiser.org-5":"Learn these first: they answer the most questions.",
+"organiser.org-6":"Facts that change how you read a line.",
+"organiser.org-7":"One question, starting with an extract, 30 marks.",
+"organiser.org-8":"The words examiners like to see used well.",
+"ideas.five":"Each theme with the lines that carry it.",
+"ideas.matrix":"Where two themes meet in one moment.",
+"ideas.debates":"Questions the novella leaves open, with both sides.",
+"ideas.rivals":"Two readings of the same line, and how to weigh them.",
+"exam.paper":"What the paper asks, and how long you have.",
+"exam.aos":"What each assessment objective rewards.",
+"exam.levels":"What each level of answer looks like.",
+"exam.advice":"Ways to plan and shape an answer. Advice, not rules.",
+"exam.check":"A last check before the time is up.",
+"exam.lenses":"Five questions to ask of any line.",
+"exam.frames":"Sentence starters for each part of a paragraph.",
+"exam.examiner":"What examiners’ reports praise and warn against.",
+"exam.practice":"Questions written in the style of the paper.",
+"exam.tools":"Timers, planners and checklists.",
+"book.kept":"The lines you have kept.",
+"book.notes":"Everything you have written in this guide.",
+"book.words":"Terms you have collected.",
+"book.seals":"One for each thing you have done.",
+"book.progress":"What you have opened and what is left.",
+"book.trail":"The pages you opened, newest first.",
+"book.mywork":"Copy your work out, or bring it in from another device."
+};
 
 /* The book this guide is about: names the engine reads instead of writing them in (src/core/02-data.js and the views).
    who: display names for speakers who are not in PEOPLE (minor voices in the bank). */
@@ -6879,12 +7097,12 @@ function fitHint(){const t=$("#tools"),h=t&&$(".showhint",t);if(!h)return;h.clas
 addEventListener("resize",()=>fitHint(),{passive:true});
 try{document.fonts&&document.fonts.ready.then(()=>fitHint())}catch(e){}
 const TABS=[
- [["play","Novella","The five staves, the whole text, form and structure"],["people","Characters","Who they are, what they show and how Scrooge changes"],["ideas","Themes","The big ideas, and the readings that compete"],["context","Context","1843, the Poor Law, Dickens and Christmas"],["quotes","Quotes","Every quotation to explode, keep and weigh"],["trace","Trace","Follow a character or a theme through all five staves"],["glossary","Glossary","Every term, with a line to show it"]],
+ [["play","Timeline","Every moment of the five staves, in order"],["read","Novella","The whole text, one moment at a time"],["people","Characters","Who they are, what they show and how Scrooge changes"],["ideas","Themes","The big ideas, and the readings that compete"],["context","Context","1843, the Poor Law, Dickens and Christmas"],["quotes","Quotes","Every quotation to explode, keep and weigh"],["trace","Trace","Follow a character or a theme through all five staves"],["glossary","Glossary","Every term, with a line to show it"]],
  [["write","Write","Thesis, plan, upgrade, check, draft and time it"],["games","Games","Review today, who said it, fill the gap and more"],["soon","Test soon","Ten minutes, thirty, or the night before, and a planner to a date"]],
  [["exam","Exam room","Marks, past questions, decoder and models"],["extract","Extract","A real extract, then the essay, against the clock"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
-const TABOF={act:"play",read:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
+const TABOF={act:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
 const ABOUT_LINKS=[["edna","Topper’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the novella, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -6929,11 +7147,11 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",read:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
-const SUB_LABEL={soon:"Test soon",play:"The novella",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
+const SECTION={home:"",play:"play",act:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SUB_LABEL={soon:"Test soon",play:"Timeline",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
- play:()=>[["play","The novella"],["read","Read it"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)])),
+ play:()=>[["play","Timeline"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)])),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
  write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft, revise, compare"],["write.timed","50-minute practice"]],
  exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
@@ -6944,7 +7162,7 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",play:"The novella",read:"Read the novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",play:"Timeline",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="read")return "Read "+actLabel(r.a||1);
   if(r.v==="act"){const a=ACTN(r.a);return a?a.title||actLabel(r.a):actLabel(r.a)}
@@ -7532,7 +7750,8 @@ function cameoPlay(){
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["acts","read"],act:["moments","key"],person:["about"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"],extract:["micro","tele"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["-"],act:["moments","key"],person:["about"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"],extract:["micro","tele"]};
+const PNOTES=typeof PANEL_NOTES!=="undefined"?PANEL_NOTES:{};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
   if(ps.length<3)return;
@@ -7540,7 +7759,12 @@ function foldPanels(r){
   ps.forEach((s,i)=>{
     const d=document.createElement("details");for(const a of s.attributes)d.setAttribute(a.name,a.value);
     const head=s.firstElementChild,id=head.id.replace(/^pn-/,"");
-    const sum=document.createElement("summary");sum.append(head);d.append(sum);while(s.firstChild)d.append(s.firstChild);
+    const sum=document.createElement("summary");
+    /* numbered as Hereafter numbers its sections, with a line under the title saying what is inside */
+    const num=document.createElement("span");num.className="pn-n";num.setAttribute("aria-hidden","true");num.textContent=String(i+1).padStart(2,"0");
+    sum.append(num,head);const note=PNOTES[r.v+"."+id]||PNOTES[id];
+    if(note){const n=document.createElement("span");n.className="pn-note";n.textContent=note;sum.append(n)}
+    d.append(sum);while(s.firstChild)d.append(s.firstChild);
     d.open=id in st?st[id]:FOLD_OPEN[r.v]?FOLD_OPEN[r.v].includes(id):i<1;
     d.addEventListener("toggle",()=>{st[id]=d.open;if(!d.open)d.classList.remove("opening")});
     sum.addEventListener("click",()=>{if(!d.open)d.classList.add("opening")});   /* only a fold the pupil opens fades in */
@@ -7552,19 +7776,56 @@ function foldPanels(r){
   const ctl=`<span class="pn-all"><button type="button" class="tog" data-act="foldAll" data-v="1">Open all</button><button type="button" class="tog" data-act="foldAll" data-v="0">Close all</button></span>`;
   const otp=$("#main .otp");
   if(otp){otp.insertAdjacentHTML("beforeend",ctl);return}
-  const jumps=$$("#main details.panel").map(d=>{const h=$(".ph3",d);return h?`<button type="button" class="link" data-act="jump" data-k="${h.id}"${d.dataset.d?` data-d="${d.dataset.d}"`:""}>${esc((h.firstChild&&h.firstChild.textContent||"").trim())}</button>`:""}).join("");
-  first.insertAdjacentHTML("beforebegin",`<nav class="otp" aria-label="On this page"><span class="otp-l">On this page</span><span class="otp-j">${jumps}</span>${ctl}</nav>`);
+  /* Sections, then Open all and Close all, as on Hereafter: the numbered titles already show the shape of the page */
+  first.insertAdjacentHTML("beforebegin",`<div class="otp secbar"><span class="otp-l">Sections</span>${ctl}</div>`);
 }
 ACT.foldAll=b=>{const open=b.dataset.v==="1";$$("#main details.panel").forEach(d=>{d.open=open})};
+/* ================= TIMELINE: the text as a line of moments =================
+   As Hereafter's Timeline shows Macbeth (Daisy, 12 Dec 2026): the whole text on one line at the top, then the act or stave
+   with its big question, a row of moment cards, and the open moment (what happens, the lines from it, what changes).
+   #play.<n>.<i> opens moment i of act or stave n; #play opens the last moment opened this visit, or the first.
+   TL_GROUPS() is the one place that knows where the moments come from (see the adapter at the foot of this file). */
+const tlRoman=n=>["","I","II","III","IV","V","VI"][n]||String(n);
+function tlPick(a,b){const G=TL_GROUPS();if(!G.length)return null;
+  let g=G.find(x=>String(x.n)===String(a));if(!g&&V.tl)g=G.find(x=>String(x.n)===String(V.tl.n));if(!g)g=G[0];
+  let i=parseInt(b,10);if(!(i>=1&&i<=g.ms.length))i=(!a&&V.tl&&String(V.tl.n)===String(g.n))?V.tl.i:1;
+  V.tl={n:g.n,i};return {G,g,m:g.ms[i-1],i}}
+function timelineHTML(a,b){
+  const P=tlPick(a,b);if(!P)return "";const {G,g,m,i}=P;
+  const all=G.flatMap(x=>x.ms),at=all.indexOf(m),prev=all[at-1],next=all[at+1],x=ACTN(g.n)||{};
+  const line=`<section class="tl" aria-label="${esc(TL_WHOLE)}"><p class="tl-l">${esc(TL_WHOLE)}</p><div class="tl-line">${G.map(gr=>`<div class="tl-g${gr===g?" on":""}" style="flex:${gr.ms.length}">
+     <button type="button" class="tl-gh" data-go="play.${gr.n}.1"><span class="tl-r">${tlRoman(gr.n)}</span> ${esc(gr.tag||"")}</button>
+     <div class="tl-dots">${gr.ms.map(mm=>`<button type="button" class="tl-d${mm===m?" on":""}" data-go="play.${mm.n}.${mm.i}" title="${esc(mm.n+"."+mm.i+" "+mm.t)}" aria-label="${esc(mm.n+"."+mm.i+", "+mm.t)}"${mm===m?' aria-current="step"':""}><i></i><span>${mm.n}.${mm.i}</span></button>`).join("")}</div></div>`).join("")}</div></section>`;
+  const card=mm=>`<button type="button" class="tl-card${mm===m?" on":""}" data-go="play.${mm.n}.${mm.i}"${mm===m?' aria-current="true"':""}>${mm.sym&&artOf("symbol",mm.sym)?`<span class="tl-sym" aria-hidden="true">${artOf("symbol",mm.sym)}</span>`:""}<span class="tl-no">${mm.n}.${mm.i}</span><b>${esc(mm.t)}</b>${mm.sum?`<span class="tl-s">${esc(tlShort(mm.sum))}</span>`:""}${mm===m?`<span class="tl-open">Open</span>`:""}</button>`;
+  const qs=arr(m.q).filter(id=>QUOTE(id));
+  const mo=`<article class="tl-mo" aria-labelledby="tl-t">
+   <div class="tl-main"><p class="tl-meta">${esc(actLabel(g.n))} · Moment ${i} of ${g.ms.length}</p>
+    <div class="tl-th"><h3 id="tl-t">${esc(m.t)}</h3>${m.sym&&artOf("symbol",m.sym)?`<span class="tl-big" aria-hidden="true">${artOf("symbol",m.sym)}</span>`:""}</div>
+    ${m.sum?`<p class="tl-lab">What happens</p><p class="tl-sum">${rich(m.sum)}</p>`:""}
+    ${qs.length?`<p class="tl-lab">${qs.length>1?"Lines from this moment":"The line from this moment"}</p>${qcards(qs,{limit:3})}`:""}
+    ${m.look?`<p class="tl-lab">Look closer</p><p class="tl-look">${rich(m.look)}</p>`:""}
+    <p class="tl-go">${m.read?goBtn(m.read,TL_READ,"sm pri"):""}${goBtn("act."+g.n,"Open the "+actLabel(g.n)+" page","sm")}</p></div>
+   <aside class="tl-side">${x.turning?`<p class="tl-lab">Where ${esc(actLabel(g.n))} turns</p><p>${rich(x.turning)}</p>`:""}${x.reveals?`<p class="tl-lab" data-d="2">What we learn</p><p data-d="2">${rich(x.reveals)}</p>`:""}</aside>
+   <nav class="tl-pn" aria-label="Moments">${prev?`<button type="button" class="tl-pv" data-go="play.${prev.n}.${prev.i}"><span>Previous · ${prev.n}.${prev.i}</span><b>${esc(prev.t)}</b></button>`:"<span></span>"}${next?`<button type="button" class="tl-nx" data-go="play.${next.n}.${next.i}"><span>Next · ${next.n}.${next.i}</span><b>${esc(next.t)}</b></button>`:"<span></span>"}</nav>
+  </article>`;
+  return `${line}${head(actLabel(g.n),(x.title||actLabel(g.n))+".",x.summary||"")}${g.bigQ?`<p class="tl-bq"><span>Big question</span> ${rich(g.bigQ)}</p>`:""}
+   <div class="tl-cards" style="--n:${g.ms.length}">${g.ms.map(card).join("")}</div>${mo}`}
+const tlShort=s=>{s=String(s).replace(/<[^>]+>/g,"");const c=s.search(/[.;:](\s|$)/);return (c>20&&c<110?s.slice(0,c):s.length>96?s.slice(0,92).replace(/\s+\S*$/,"")+" …":s)};
+
+/* adapter: the moments come from PARTS and READING; each bank line sits in the moment where it falls in the text (partOf) */
+const TL_WHOLE="The whole novella · tap a moment",TL_READ="Read it in the novella";
+let TL_CACHE=null;
+function TL_GROUPS(){if(TL_CACHE)return TL_CACHE;const M=typeof MOMENTS!=="undefined"?MOMENTS:{};
+  return TL_CACHE=ACTL.filter(a=>PRT[a.n]).map(a=>({n:a.n,tag:PRT[a.n].tag,bigQ:(M[a.n]||{}).bigQ,ms:arr(PRT[a.n].parts).map((p,k)=>{
+    const R=(typeof READING!=="undefined"&&READING[a.n+"."+(k+1)])||{};
+    return {n:a.n,i:k+1,t:p.t,sum:R.sum||"",sym:R.sym,look:R.look,read:`read.${a.n}.p${k+1}`,q:QB.filter(q=>{const o=partOf(q.id);return o&&o.n===+a.n&&o.k===k}).map(q=>q.id)}})}))}
 /* ================= VIEWS: the novella, the staves, and the text to read ================= */
 const actCard=a=>{const done=U.studied["act."+a.n];
   return `<button type="button" class="card act-card${done?" done":""}" data-go="act.${a.n}">${artOf("cover",a.n)?`<span class="act-cov" aria-hidden="true">${artOf("cover",a.n)}</span>`:""}<span class="act-no">${esc(actLabel(a.n))}</span><b>${esc(a.title||actLabel(a.n))}</b><span>${esc(String(pick(a,"reveals","turning")||"").slice(0,150))}</span>${done?`<span class="chip">Read</span>`:""}</button>`};
 VIEWS.play=(a,b)=>{
   if(a==="games")return VIEWS.games(b,"");
   const stage=ACTL.filter(x=>arr(x.stage).length),irony=ACTL.filter(x=>arr(x.irony).length);
-  return `${head(SITE.text,"The novella","A short novel in five staves, published for Christmas 1843. Open a stave to see what happens, how Dickens tells it, and the lines to know, or read the whole text.")}
-  ${panel("acts","The five staves",ACTL.length?`<div class="cards acts">${ACTL.map(actCard).join("")}</div>`:empty("No staves written yet"))}
-  ${TXT.length?panel("read","Read the novella",`<p class="note">The whole text, stave by stave. The lines in the quotation bank are marked: tap one to explode it.</p><div class="cards tools">${TXT.map(t=>`<button type="button" class="card" data-go="read.${t.n}"><b>${esc(actLabel(t.n))}</b><span>${esc(t.title)}</span></button>`).join("")}</div>`):""}
+  return `${timelineHTML(a,b)}
   ${panel("ways","Ways in",`<p class="note">Choose where to start.</p><div class="cards tools"><button type="button" class="card" data-go="people"><b>A character</b><span>Who they are, and how they change.</span></button><button type="button" class="card" data-go="quotes"><b>A line</b><span>Pick one and explode it.</span></button><button type="button" class="card" data-go="ideas"><b>A theme</b><span>Responsibility, poverty, greed, kindness, change.</span></button><button type="button" class="card" data-go="trace"><b>A thread</b><span>Follow one character or theme through every stave.</span></button><button type="button" class="card" data-go="steps"><b>A question</b><span>Start from an exam question and work backwards.</span></button></div>`)}
   ${typeof threadHTML==="function"?panel("whole","The whole novella on one thread",`<p class="note">Every dot is a line in the quotation bank, in order, stave by stave. Choose a character or a theme in Trace and their lines light up.</p>${threadHTML([])}<p class="row">${goBtn("trace","Trace something","sm pri")}</p>`):""}
   ${panel("stagecraft","How Dickens tells it: the narrator, the ghosts, the cold",stage.length?stage.map(x=>`<div class="stage-block"><h4 class="lh">${esc(actLabel(x.n))}</h4>${plist(x.stage)}</div>`).join(""):"",{})}
@@ -7711,7 +7972,7 @@ function personCard(p){
 const foilPairs=()=>PPL.map(p=>({p,f:foilOf(p)})).filter(x=>x.f);
 VIEWS.people=()=>{
   const groups=["changes","between","unchanged"].map(k=>({k,list:PPL.filter(p=>p.arc===k)})).filter(g=>g.list.length);
-  return `${head(SITE.text,"Characters","One man is changed, and everyone else is there to change him, warn him or show him what he has missed. Ask how each of them does it.")}
+  return `${head(SITE.text,"Characters","Everyone in the novella, and what each of them does to Scrooge. Choose anyone on the map to see their ties; each character has a full page below.")}
   ${REL.length&&typeof relationMap==="function"?panel("map","Who is tied to whom",peopleMapHTML()):""}
   ${panel("cast","The characters",PPL.length?`<div class="album"><div class="cards people">${PPL.map(personCard).join("")}</div></div>`:empty("No characters written yet"))}
   ${panel("arcs","Who changes?",groups.length?`<p class="row">${goBtn("arcs","See the arcs chart and the map of who is tied to whom","sm pri")}${goBtn("trace","Trace a character through the novella","sm")}</p><div class="arcs">${groups.map(g=>`<div class="arc-col arc-${g.k}"><h4 class="lh">${esc(arcLabel[g.k])}</h4><p class="note">${esc(ARC_NOTE[g.k])}</p><ul class="list">${g.list.map(p=>`<li><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button></li>`).join("")}</ul></div>`).join("")}</div>`:"")}
@@ -7729,6 +7990,7 @@ VIEWS.person=a=>{
   return `${head("Characters",p.name,p.tag)}
   <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each stave:</span> ${pathHTML(p,true)}</p>`:""}${p.also&&p.also!==p.nick?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">Look out for:</span> ${rich(p.prop)}</p>`:""}</div></div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}</div>
+  ${dossierHTML(p,byAct)}
   ${panel("about","Who they are",spoilGate(para(p.summary),"This summary may give away what happens later.")+(first?`<h4 class="lh">How Dickens first presents them</h4>${qcard(first.id)}`:""))}
   ${panel("byact","Stave by stave",byAct&&byAct.length?`<dl class="byact by3">${byAct.map(([k,t])=>`<div class="ba"><dt>${esc(actLabel(k))}</dt><dd>${rich(t)}</dd></div>`).join("")}</dl>`:"")}
   ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id)))}
@@ -7758,6 +8020,21 @@ VIEWS.idea=a=>{
   ${panel("stretch","Stretch",i.stretch?`<p class="xb-q">${rich(i.stretch)}</p>`:"",{d:3})}
   ${nextStep([pqs[0]?["Plan a question on "+i.name.toLowerCase(),"Take it through Step by step.",`data-go="steps.essay.${pqs[0].id}"`]:null,["Look at the quotations","Filter by this theme.",`data-act="qfIdea" data-k="${i.id}"`]])}`};
 ACT.qfIdea=b=>{V.qf.th=b.dataset.k;go("quotes")};
+
+const DOS_WRITER="Dickens";
+/* the top of a character's page, in Hereafter's shape (Daisy, 12 Dec 2026): what the writer uses them for and two ways to
+   read them on the left; their journey down the right, act by act, each step with its word and a line to explode */
+const sentences=(t,n)=>{const s=String(t||"").match(/[^.!?]+[.!?]+(\s|$)/g)||[String(t||"")];return s.slice(0,n).join("").trim()};
+function dossierHTML(p,byAct){
+  const firstName=whoFirst(p.id),reads=arr(p.readings).slice(0,2);
+  const keyIn=k=>arr(p.key).map(QUOTE).find(q=>q&&String(q.act)===String(k));
+  const steps=arr(byAct).map(([k,t],i)=>{const q=keyIn(k),w=arr(p.path)[i];
+    return `<li><span class="dos-a">${esc(actLabel(k))}${w?` · <b>${esc(w)}</b>`:""}</span>${q?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:""}<span class="dos-t">${rich(sentences(t,1))}</span></li>`}).join("");
+  const use=sentences(p.summary,2);
+  return `<section class="dos" aria-label="${esc(p.name)} at a glance"><div class="dos-main">
+    ${use?`<p class="dos-lab">What ${DOS_WRITER} uses ${esc(firstName)} for</p><div class="dos-use">${spoilGate(`<p>${rich(use)}</p>`,"This may give away what happens later.")}</div>`:""}
+    ${reads.length?`<p class="dos-lab">${reads.length>1?"Two ways":"One way"} to read ${esc(firstName)}</p><div class="dos-reads">${reads.map((r,i)=>`<div class="dos-r"><span class="dos-rl">Reading ${"AB"[i]}</span><b>${esc(String(r.label||"").replace(/^(One|Another) reading:\s*/i,"").replace(/^./,c=>c.toUpperCase()))}</b><p>${rich(r.text||"")}</p></div>`).join("")}</div>`:""}
+   </div>${steps?`<aside class="dos-j"><p class="dos-lab">Their journey</p><ol>${steps}</ol></aside>`:""}</section>`}
 /* ================= VIEWS: context and quotations ================= */
 const ERAS=typeof SITE!=="undefined"&&SITE.eras||[];
 /* a Did-you-know item is a string or {title, text, label}; the label says how well documented it is */
@@ -7815,7 +8092,7 @@ VIEWS.context=()=>{
     else if(V.cx.mode==="all")body=chips+`<div class="ctx-list">${L.map(ctxCard).join("")}</div>`;
     else body=chips+`<div class="cx-wrap"><nav class="cx-list" aria-label="Context cards"><p class="cx-lab">${L.length} card${L.length===1?"":"s"}</p><ul>${L.map(c=>`<li><button type="button" class="cx-li" data-act="cxOpen" data-k="${esc(c.id)}" aria-current="${c===cur}"><span class="cx-li-e" aria-hidden="true">${artOf("plate","ctx."+c.id)||""}</span><span class="cx-li-t">${esc(c.title)}<small>${esc(cxEraLab(c.era))}</small></span><i class="cx-li-m cx-m${cxMark(c.id)}" aria-hidden="true"></i></button></li>`).join("")}</ul></nav>
       <div class="cx-open" id="cx-open">${cxCard(cur,L.indexOf(cur),L.length)}</div></div>`}
-  return `${head(SITE.text,"Context","Context earns marks (AO3) only when it changes how you read a line. Use it as a reason, not as a decoration.")}
+  return `${head(SITE.text,"Context","Context earns marks (AO3) only when it changes how you read a line. Every card gives a fact, what it changes, and how to weave it into a sentence.")}
   <div class="cx-prog" aria-label="${seen} of ${CTX.length} explored, ${got} got it"><span class="cx-dots" aria-hidden="true">${CTX.map(c=>`<i class="cx-m${cxMark(c.id)}${nb("ctxseen."+c.id)?" seen":""}"></i>`).join("")}</span><span>${seen} of ${CTX.length} explored · ${got} got it</span></div>
   <div class="cx-tabs" role="tablist" aria-label="Context">${tab("cards","Cards",CTX.length+" cards")}${FXS.length?tab("fixes","Common mix-ups",FXS.length+" to fix"):""}${dyk.length?tab("dyk","Did you know?",dyk.length+" facts"):""}</div>
   <div class="cx-body" role="tabpanel">${body}</div>

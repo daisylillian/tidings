@@ -47,3 +47,4 @@ npm run check          # build, then views, journeys and saved work
 | 25 | 12 Dec 2026 | **live** 1797108952-a11d | Context cards laid out like Hereafter's, with their Did you know facts; lighting changes at once; the advent lights fit on phones. |
 | 26 | 12 Dec 2026 | **live** 1797110671-8b20 | Set D: We have read up to on Classroom, so boards never use a line from beyond the stave reached. |
 | 27 | 12 Dec 2026 | **live** 1797111718-9ca8 | Advent lights on phones: a few glow at a time (no wave), and the end pieces and the page no longer overlap the bulbs. |
+| 28 | 12 Dec 2026 | **live** 1797118873-0d3a | Pages more like Hereafter: separate Timeline and Novella tabs, numbered folding sections, person pages open with what Dickens uses them for; Explode fixed in dark mode. |
