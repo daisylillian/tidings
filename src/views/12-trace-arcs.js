@@ -28,13 +28,14 @@ function traceScope(steps,W,ph){
   const cnt=acts.map(n=>PRT[n]?PRT[n].parts.length:1),tot=cnt.reduce((s,x)=>s+x,0),step=(W-L-R-gap*(acts.length-1))/tot;
   const X={};let x=L;acts.forEach((n,i)=>{for(let k=0;k<cnt[i];k++){X[n+"."+(k+1)]=x+step*.5;x+=step}x+=gap});
   const lit=new Set(steps.map(st=>st.ref).filter(Boolean)),order=[...new Set(steps.map(st=>st.ref).filter(r=>r&&X[r]))];
+  const T=k=>(.15+k*.28).toFixed(2)+"s";   /* the thread draws itself in order, as in Hereafter (12 Dec 2026) */
   let s=`<svg class="tr-scope-svg${ph?" tr-ph":" tr-wide"}" viewBox="0 0 ${W} ${ph?104:128}" aria-hidden="true" focusable="false"><line class="tr-base" x1="${L-14}" x2="${W-R+14}" y1="${Y}" y2="${Y}"/>`;
   acts.forEach((n,i)=>{const a=X[n+".1"]-step/2,b=X[n+"."+cnt[i]]+step/2,lock=!frAllowed(n),P=PRT[n];
     s+=`<g class="tr-band${lock?" locked":""}"><path class="tr-brk" d="M${(a+4).toFixed(1)} ${ph?30:40}V${ph?24:32}H${(b-4).toFixed(1)}V${ph?30:40}"/><text class="tr-al" x="${((a+b)/2).toFixed(1)}" y="${ph?18:24}" text-anchor="middle"><tspan class="tr-rn">${romanN(n)}</tspan>${!ph&&P&&P.tag?` <tspan class="tr-tg">${esc(P.tag)}</tspan>`:""}</text>`;
-    for(let k=1;k<=cnt[i];k++){const r=n+"."+k,on=lit.has(r)&&!lock;s+=`<circle class="${on?"tr-dot":"tr-pt"}" cx="${X[r].toFixed(1)}" cy="${Y}" r="${on?(ph?4.6:6.5):(ph?3:4.6)}"/>`+(ph?"":`<text class="tr-ref${on?" on":""}" x="${X[r].toFixed(1)}" y="${Y+24}" text-anchor="middle">${r}</text>`)}
+    for(let k=1;k<=cnt[i];k++){const r=n+"."+k,on=lit.has(r)&&!lock;s+=`<circle class="${on?"tr-dot":"tr-pt"}"${on?` style="--d:${T(Math.max(0,order.indexOf(r)-1))}"`:""} cx="${X[r].toFixed(1)}" cy="${Y}" r="${on?(ph?4.6:6.5):(ph?3:4.6)}"/>`+(ph?"":`<text class="tr-ref${on?" on":""}" x="${X[r].toFixed(1)}" y="${Y+24}" text-anchor="middle">${r}</text>`)}
     s+=`</g>`});
   const pts=order.filter(r=>frAllowed(+r.split(".")[0])).map(r=>X[r]);
-  for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k],h=Math.min(ph?22:34,8+Math.abs(b-a)*.18);s+=`<path class="tr-arc" d="M${a.toFixed(1)} ${Y} Q${((a+b)/2).toFixed(1)} ${(Y-2*h).toFixed(1)} ${b.toFixed(1)} ${Y}"/>`}
+  for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k],h=Math.min(ph?22:34,8+Math.abs(b-a)*.18);s+=`<path class="tr-arc" pathLength="1" style="--d:${T(k-1)}" d="M${a.toFixed(1)} ${Y} Q${((a+b)/2).toFixed(1)} ${(Y-2*h).toFixed(1)} ${b.toFixed(1)} ${Y}"/>`}
   return s+`</svg>`}
 VIEWS.trace=(kind,id)=>{
   /* with nothing chosen, open on Scrooge's own thread, as Hereafter opens on a motif, never on an empty picker (fifth pass) */

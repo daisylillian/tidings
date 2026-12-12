@@ -95,3 +95,12 @@ Keys `td-` (`td3-` … `td9-` reserved for later families): `td-set` settings, `
 
 ## Cross-site set A (11 Dec 2026)
 Names and wayfinding aligned with the sister sites: Notebook is My notebook (tab and Menu); the saving panel is Save or move my work; How to use opens with "Choose your year and how much to show". Version 17. Shared vocabulary from now on: **My notebook** (kept lines and notes), **Save or move my work** (the saving dialog), **How much to show** and **year** together as How to use's first step.
+
+## Shared pages, set 1 (12 Dec 2026)
+`src/styles/99zzzzzzzz-shared.css`: the Settings panel laid out as Hereafter's (as on Reckoning; pressed toggles were white on cream before), Trace arcs draw in order and lit moments pop (`--d` set in `traceScope`), and `.view.within` (set in `render()` when the route changes but the page does not) stops the whole page fading again.
+
+## Shared pages, set 2: Context (12 Dec 2026)
+`VIEWS.context` (`07-context-quotes.js`) is Hereafter's card viewer, as on Reckoning: tabs (Cards, Common mix-ups, Did you know?) in `V.cx`, a search and era chips, a list of cards beside one open card (or All cards). Each card: plate, fact, So what (`why`), the bank lines it quotes, a sentence to weave it in (`notes.ctxw.<id>`), Could you use it in an essay? (`notes.ctx.<id>`), seen in `notes.ctxseen.<id>`. CSS in `99zzzzzzzz-shared.css`.
+
+## Shared pages, set 3: Organiser (12 Dec 2026)
+`VIEWS.organiser` (`14-organiser.js`) on screen is Hereafter's shape: the big question (`SOON.bigQ` in `soon.js`), a Revise it strip (Cover the answers, Flashcards, Word hunt, Games, Test soon), then each box of the A4 sheets as a numbered fold (`orgSecs()` reads them out of `organiserSheets()`, so the sheets stay the one source). The sheets themselves (`.org-print`) are hidden on screen and are what Print the organiser prints. CSS in `99zzzzzzzz-shared.css`. The Glossary already works the same on Reckoning and Tidings (Hereafter has no glossary page), so it is unchanged.

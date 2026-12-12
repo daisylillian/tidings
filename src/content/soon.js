@@ -22,6 +22,8 @@ plans:[
 "Say the six sentences once, quietly.",
 "Look at your three favourite lines and name the word you would zoom in on.",
 "In the exam: read the extract’s introduction, circle the focus, and plan before you write."]}],
+/* the big question the organiser opens on (12 Dec 2026) */
+bigQ:"Will Scrooge stay “solitary as an oyster”, or learn to “honour Christmas in my heart”?",
 sixSentences:[
 "On Christmas Eve the miser Ebenezer Scrooge turns away his nephew Fred, two charity collectors and a carol singer, and grudges his clerk Bob Cratchit a day off.",
 "That night the ghost of his partner Marley, wearing a chain made in life, warns him to change and promises three Spirits.",
