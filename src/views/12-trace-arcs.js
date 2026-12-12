@@ -38,6 +38,7 @@ function traceScope(steps,W,ph){
   return s+`</svg>`}
 VIEWS.trace=(kind,id)=>{
   /* with nothing chosen, open on Scrooge's own thread, as Hereafter opens on a motif, never on an empty picker (fifth pass) */
+  const chose=!!kind;   /* the opening thread is not something the pupil did: it earns no seal (cross-site set F) */
   if(!kind&&PERSON("scrooge")){kind="person";id="scrooge"}
   const k=kind==="idea"?"idea":kind==="person"?"person":kind==="motif"?"motif":"",tid=k?id:"";
   const ok=k==="person"?!!PERSON(tid)||TRACE_WHO.includes(tid):k==="idea"?!!IDEA(tid):k==="motif"?!!MOTIF(tid):false;
@@ -65,7 +66,7 @@ VIEWS.trace=(kind,id)=>{
      ${f?`<div class="tr-essay"><div><p class="kick">Telescope</p><h4>How it changes</h4><p>${m&&m.change?rich(m.change)+" ":""}It begins with ‘${esc(short(f))}’ (${esc(fr||"")})${l?` and ends with ‘${esc(short(l))}’ (${esc(lr||"")})`:""}. Say in one sentence what has changed between those two moments, and why ${SITE.author} wants readers to notice.</p></div>
       <div><p class="kick">Try it</p><h4>An exam-style question</h4><p class="tr-qn">‘${esc(qn)}’</p><p class="note">Pick one moment for the microscope (the extract) and two from this thread for the telescope (the whole novella). This is advice, not an AQA rule.</p></div></div>`:""}
      <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):k==="idea"?goBtn("idea."+tid,"Read about this theme","sm"):""}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
-    if(!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
+    if(chose&&!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
   }
   return `<h2 class="h2 sr" id="trace-h" tabindex="-1">Trace</h2>${scope}${pick}${trail||`<p class="note tr-empty">Choose a character, a theme or a motif. Its moments light up on the whole novella, and the thread opens below.</p>`}`};
 /* the bead thread: one node per bank line, part by part (The novella page) */

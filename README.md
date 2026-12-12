@@ -40,3 +40,5 @@ npm run check          # build, then views, journeys and saved work
 | 18 | 11 Dec 2026 | **live** 1796995604-4a99 | AQA set (cross-site set E): the timed essay and Extract to essay's clock are 50 minutes, as in Paper 1 (two essays in 1 hour 45), with 7 to read and plan, 40 to write, 3 to check; the Exam room gains Before you finish (`EXAM.check`). |
 | 19 | 11 Dec 2026 | **live** 1797006298-ec32 | Page shape (cross-site set B): Start here buttons in spaced capitals, chips and headings clear the Christmas trim, 40px quote chips on phones. |
 | 20 | 11 Dec 2026 | **live** 1797006933-2bb0 | Quotation pages say Quotes on the small line, as the tab does. |
+| 21 | 11 Dec 2026 | **live** 1797008247-6905 | Small fixes (cross-site set F): How to use shows Shortcuts once; opening Trace on its first thread no longer earns the Tracer seal (only choosing a thread does), so no toast arrives unasked; a viewport tag in the page head. |
+| 22 | 12 Dec 2026 | **live** 1797096167-06c4 | Comfort settings (cross-site set C, part 1): Settings gains line and letter spacing and High contrast, as on the sister sites. |
