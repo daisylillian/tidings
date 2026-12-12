@@ -1,6 +1,8 @@
 # Roadmap: Tidings
 
 ## Next up
+
+- [x] Like Hereafter (12 Dec 2026): Timeline page, numbered folding sections, person dossiers, plainer ledes. Separate Novella tab.
 Standing test link: see `site.json` (`test`). Republish to it; never make a new one.
 
 0. ✓ First build (8 Dec 2026, PR #1): the engine forked from Reckoning and reworded for the novella; the whole text embedded with Read the novella (bank lines open Look closer) and every quotation checked against it; Daisy's 80 quote explosions with her five lenses; eight themes, fifteen characters, five staves, context, exam room, Step by step, games (Blackout on passages of the novella, First letters, Order the story, Which character are you?), Topper’s list, advent candles; the penny-serial look with engraved art and four lightings. On the test link for Daisy's yes.

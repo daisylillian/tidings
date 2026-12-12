@@ -7,7 +7,7 @@ function personCard(p){
 const foilPairs=()=>PPL.map(p=>({p,f:foilOf(p)})).filter(x=>x.f);
 VIEWS.people=()=>{
   const groups=["changes","between","unchanged"].map(k=>({k,list:PPL.filter(p=>p.arc===k)})).filter(g=>g.list.length);
-  return `${head(SITE.text,"Characters","One man is changed, and everyone else is there to change him, warn him or show him what he has missed. Ask how each of them does it.")}
+  return `${head(SITE.text,"Characters","Everyone in the novella, and what each of them does to Scrooge. Choose anyone on the map to see their ties; each character has a full page below.")}
   ${REL.length&&typeof relationMap==="function"?panel("map","Who is tied to whom",peopleMapHTML()):""}
   ${panel("cast","The characters",PPL.length?`<div class="album"><div class="cards people">${PPL.map(personCard).join("")}</div></div>`:empty("No characters written yet"))}
   ${panel("arcs","Who changes?",groups.length?`<p class="row">${goBtn("arcs","See the arcs chart and the map of who is tied to whom","sm pri")}${goBtn("trace","Trace a character through the novella","sm")}</p><div class="arcs">${groups.map(g=>`<div class="arc-col arc-${g.k}"><h4 class="lh">${esc(arcLabel[g.k])}</h4><p class="note">${esc(ARC_NOTE[g.k])}</p><ul class="list">${g.list.map(p=>`<li><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button></li>`).join("")}</ul></div>`).join("")}</div>`:"")}
@@ -25,6 +25,7 @@ VIEWS.person=a=>{
   return `${head("Characters",p.name,p.tag)}
   <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each stave:</span> ${pathHTML(p,true)}</p>`:""}${p.also&&p.also!==p.nick?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">Look out for:</span> ${rich(p.prop)}</p>`:""}</div></div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}</div>
+  ${dossierHTML(p,byAct)}
   ${panel("about","Who they are",spoilGate(para(p.summary),"This summary may give away what happens later.")+(first?`<h4 class="lh">How Dickens first presents them</h4>${qcard(first.id)}`:""))}
   ${panel("byact","Stave by stave",byAct&&byAct.length?`<dl class="byact by3">${byAct.map(([k,t])=>`<div class="ba"><dt>${esc(actLabel(k))}</dt><dd>${rich(t)}</dd></div>`).join("")}</dl>`:"")}
   ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id)))}
@@ -54,3 +55,18 @@ VIEWS.idea=a=>{
   ${panel("stretch","Stretch",i.stretch?`<p class="xb-q">${rich(i.stretch)}</p>`:"",{d:3})}
   ${nextStep([pqs[0]?["Plan a question on "+i.name.toLowerCase(),"Take it through Step by step.",`data-go="steps.essay.${pqs[0].id}"`]:null,["Look at the quotations","Filter by this theme.",`data-act="qfIdea" data-k="${i.id}"`]])}`};
 ACT.qfIdea=b=>{V.qf.th=b.dataset.k;go("quotes")};
+
+const DOS_WRITER="Dickens";
+/* the top of a character's page, in Hereafter's shape (Daisy, 12 Dec 2026): what the writer uses them for and two ways to
+   read them on the left; their journey down the right, act by act, each step with its word and a line to explode */
+const sentences=(t,n)=>{const s=String(t||"").match(/[^.!?]+[.!?]+(\s|$)/g)||[String(t||"")];return s.slice(0,n).join("").trim()};
+function dossierHTML(p,byAct){
+  const firstName=whoFirst(p.id),reads=arr(p.readings).slice(0,2);
+  const keyIn=k=>arr(p.key).map(QUOTE).find(q=>q&&String(q.act)===String(k));
+  const steps=arr(byAct).map(([k,t],i)=>{const q=keyIn(k),w=arr(p.path)[i];
+    return `<li><span class="dos-a">${esc(actLabel(k))}${w?` · <b>${esc(w)}</b>`:""}</span>${q?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:""}<span class="dos-t">${rich(sentences(t,1))}</span></li>`}).join("");
+  const use=sentences(p.summary,2);
+  return `<section class="dos" aria-label="${esc(p.name)} at a glance"><div class="dos-main">
+    ${use?`<p class="dos-lab">What ${DOS_WRITER} uses ${esc(firstName)} for</p><div class="dos-use">${spoilGate(`<p>${rich(use)}</p>`,"This may give away what happens later.")}</div>`:""}
+    ${reads.length?`<p class="dos-lab">${reads.length>1?"Two ways":"One way"} to read ${esc(firstName)}</p><div class="dos-reads">${reads.map((r,i)=>`<div class="dos-r"><span class="dos-rl">Reading ${"AB"[i]}</span><b>${esc(String(r.label||"").replace(/^(One|Another) reading:\s*/i,"").replace(/^./,c=>c.toUpperCase()))}</b><p>${rich(r.text||"")}</p></div>`).join("")}</div>`:""}
+   </div>${steps?`<aside class="dos-j"><p class="dos-lab">Their journey</p><ol>${steps}</ol></aside>`:""}</section>`}
