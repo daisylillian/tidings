@@ -43,3 +43,4 @@ npm run check          # build, then views, journeys and saved work
 | 21 | 11 Dec 2026 | **live** 1797008247-6905 | Small fixes (cross-site set F): How to use shows Shortcuts once; opening Trace on its first thread no longer earns the Tracer seal (only choosing a thread does), so no toast arrives unasked; a viewport tag in the page head. |
 | 22 | 12 Dec 2026 | **live** 1797096167-06c4 | Comfort settings (cross-site set C, part 1): Settings gains line and letter spacing and High contrast, as on the sister sites. |
 | 23 | 12 Dec 2026 | **live** 1797097401-06b7 | Lighting changes at once, with no slow fade, as on Hereafter and Commonplace; changing a setting on a phone keeps your place in Settings. |
+| 24 | 12 Dec 2026 | **live** 1797108462-6a60 | Shared pages like Hereafter's (Daisy, 12 Dec 2026): Settings laid out as Hereafter's; Trace arcs draw in order; Context as a card viewer; the Organiser opens on a big question with numbered folds. |
