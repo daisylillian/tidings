@@ -95,3 +95,6 @@ Keys `td-` (`td3-` … `td9-` reserved for later families): `td-set` settings, `
 
 ## Cross-site set A (11 Dec 2026)
 Names and wayfinding aligned with the sister sites: Notebook is My notebook (tab and Menu); the saving panel is Save or move my work; How to use opens with "Choose your year and how much to show". Version 17. Shared vocabulary from now on: **My notebook** (kept lines and notes), **Save or move my work** (the saving dialog), **How much to show** and **year** together as How to use's first step.
+
+## Shared pages, set 1 (12 Dec 2026)
+`src/styles/99zzzzzzzz-shared.css`: the Settings panel laid out as Hereafter's (as on Reckoning; pressed toggles were white on cream before), Trace arcs draw in order and lit moments pop (`--d` set in `traceScope`), and `.view.within` (set in `render()` when the route changes but the page does not) stops the whole page fading again.
