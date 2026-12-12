@@ -2123,7 +2123,16 @@ figure.plate:hover{transform:translateY(-2px)}
    space, and the page below clears the bulbs instead of meeting them */
 @media (max-width:640px){
  .yr-orn{display:none}
- :root:has(.yr .yr-b) #main{padding-top:14px}
+ :root:has(.yr .yr-b) #main{padding-top:28px}
+}
+/* on a phone the 24 bulbs sit close, so a steady step in timing reads as a wave running along the string. Scatter
+   the start of each bulb (--j, a shuffled place in the cycle, YR_J in year.js) so a few glow at a time, as on a wide screen. */
+@media (max-width:640px){.yr-b.lit i,.yr-b.lit i::after{animation-delay:calc(var(--j) * -.115s)}}
+/* the end pieces sat over the first and last bulbs on a phone (Daisy, 12 Dec 2026): the string runs between them instead */
+@media (max-width:640px){
+ .yr:has(.yr-b){left:20px;right:10px}
+ .yr .yr-end{left:-17px}
+ .yr .yr-mist{right:-8px}
 }
 
 /* REFINE (29 Oct 2026): brings the look to the sister books' standard. Calmer stock, one typewriter face for the
@@ -8642,10 +8651,12 @@ const YR_ART={
 const YR_HOLLY='<svg viewBox="0 0 30 22"><path class="yr-leaf" d="M15 11C12 6 7 4 2 5C4 7 3 9 5 10C3 12 4 14 6 14C9 15 13 13 15 11ZM15 11C18 6 23 4 28 5C26 7 27 9 25 10C27 12 26 14 24 14C21 15 17 13 15 11Z"/><circle class="yr-berry" cx="13" cy="13" r="2.3"/><circle class="yr-berry" cx="17" cy="13" r="2.3"/><circle class="yr-berry" cx="15" cy="16.5" r="2.3"/></svg>';
 const YR_BOW='<svg viewBox="0 0 28 26"><path class="yr-red" d="M14 9C10 3 3 2 3 7C3 12 10 12 14 9ZM14 9C18 3 25 2 25 7C25 12 18 12 14 9Z"/><path class="yr-red" d="M13 10L8 24L11 22L13 25ZM15 10L20 24L17 22L15 25Z"/><circle class="yr-gold" cx="14" cy="9.5" r="2.4"/></svg>';
 const YR_MIST='<svg viewBox="0 0 32 30"><path d="M16 0V9" stroke="var(--string)" stroke-width="1.2"/><path class="yr-leaf" d="M16 9C11 9 5 12 3 18C8 18 13 15 16 9ZM16 9C21 9 27 12 29 18C24 18 19 15 16 9ZM16 9C14 14 13 20 15 27C18 21 18 14 16 9Z"/><circle class="yr-berry" cx="13" cy="12" r="2.2"/><circle class="yr-berry" cx="19" cy="12" r="2.2"/><circle class="yr-berry" cx="16" cy="14.5" r="2.2"/></svg>';
+/* each bulb's place in the twinkle: scattered so neighbours never glow in step */
+const YR_J=[3,19,7,17,11,20,9,2,21,14,1,12,6,16,10,5,23,15,4,22,13,0,8,18];
 function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();document.documentElement.classList.toggle("yr-xmas",!!T&&["advent","christmas","hogmanay","newyear"].includes(T.k));if(!T)return;const host=$("#mast");if(!host)return;let h="";
  if(T.k==="advent"||T.k==="christmas"||T.k==="newyear"){const lit=T.k==="advent"?T.door:24;let w="M0 3";for(let i=0;i<24;i++)w+="Q"+(i*100+50)+" 22 "+(i*100+100)+" 3";
   h='<svg class="yr-wire" viewBox="0 0 2400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+w+'" vector-effect="non-scaling-stroke"/></svg>';
-  for(let i=1;i<=24;i++){const x=(7+(i-.5)*(86/24)).toFixed(2),st='left:'+x+'%;--i:'+i,cls="yr-b"+(i<=lit?" lit":"");
+  for(let i=1;i<=24;i++){const x=(7+(i-.5)*(86/24)).toFixed(2),st='left:'+x+'%;--i:'+i+';--j:'+YR_J[i-1],cls="yr-b"+(i<=lit?" lit":"");
    h+=(T.k==="advent"&&i===lit)?'<button type="button" class="'+cls+' today" data-act="yrDoor" data-n="'+i+'" style="'+st+'" aria-label="A candle for '+i+' December. Open today’s door"><i></i></button>':'<span class="'+cls+'" style="'+st+'" aria-hidden="true"><i></i></span>'}
   /* an 1843 parlour: sprigs of holly tied along the garland, a red bow between */
   for(const k of [3,6,9,12,15,18,21]){h+='<span class="yr-orn'+(k%6?' yr-holly':' yr-bow')+'" style="left:'+(7+k*(86/24)).toFixed(2)+'%" aria-hidden="true">'+(k%6?YR_HOLLY:YR_BOW)+'</span>'}
