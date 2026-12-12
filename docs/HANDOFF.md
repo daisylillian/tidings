@@ -98,3 +98,6 @@ Names and wayfinding aligned with the sister sites: Notebook is My notebook (tab
 
 ## Shared pages, set 1 (12 Dec 2026)
 `src/styles/99zzzzzzzz-shared.css`: the Settings panel laid out as Hereafter's (as on Reckoning; pressed toggles were white on cream before), Trace arcs draw in order and lit moments pop (`--d` set in `traceScope`), and `.view.within` (set in `render()` when the route changes but the page does not) stops the whole page fading again.
+
+## Shared pages, set 2: Context (12 Dec 2026)
+`VIEWS.context` (`07-context-quotes.js`) is Hereafter's card viewer, as on Reckoning: tabs (Cards, Common mix-ups, Did you know?) in `V.cx`, a search and era chips, a list of cards beside one open card (or All cards). Each card: plate, fact, So what (`why`), the bank lines it quotes, a sentence to weave it in (`notes.ctxw.<id>`), Could you use it in an essay? (`notes.ctx.<id>`), seen in `notes.ctxseen.<id>`. CSS in `99zzzzzzzz-shared.css`.
