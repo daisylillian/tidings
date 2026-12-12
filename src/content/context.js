@@ -47,19 +47,20 @@ why:"A handsome five-shilling book was aimed at prosperous readers: the very peo
 fact:"A cheap weekly printed an unauthorised version soon afterwards, and Dickens took legal action. Later he gave public readings of the Carol for years.",
 why:"The book’s success shows how many readers wanted it, and how hard it was to control a story once it had spread.",src:"notes"}];
 
+/* ctx: the context card a fact also sits on, as Hereafter's cards each carry a Did you know (12 Dec 2026) */
 const DYK=[
-{id:"d01",sym:"quill",title:"Six weeks",text:"Dickens wrote the whole book in about six weeks in the autumn of 1843. The heavily corrected manuscript survives in New York.",label:"documented"},
-{id:"d02",sym:"book",title:"Sold out by Christmas Eve",text:"The first printing of 6,000 copies, published on 19 December 1843, sold out within days.",label:"documented"},
-{id:"d03",sym:"coin",title:"Bob’s nickname",text:"A shilling was nicknamed a ‘bob’, so Bob Cratchit takes home fifteen copies of his own name each Saturday.",label:"documented"},
-{id:"d04",sym:"ghost",title:"An earlier miser",text:"In The Pickwick Papers Dickens had already told a Christmas tale of a miserable sexton, Gabriel Grub, carried off and reformed by goblins.",label:"documented"},
-{id:"d05",sym:"card",title:"The same year",text:"The first commercial Christmas card was printed in 1843, the year of A Christmas Carol.",label:"documented"},
-{id:"d06",sym:"candle",title:"Readings aloud",text:"Dickens performed the Carol in public readings for years, doing all the voices himself.",label:"documented"},
+{id:"d01",ctx:"c-writer",sym:"quill",title:"Six weeks",text:"Dickens wrote the whole book in about six weeks in the autumn of 1843. The heavily corrected manuscript survives in New York.",label:"documented"},
+{id:"d02",ctx:"c-publish",sym:"book",title:"Sold out by Christmas Eve",text:"The first printing of 6,000 copies, published on 19 December 1843, sold out within days.",label:"documented"},
+{id:"d03",ctx:"c-work",sym:"coin",title:"Bob’s nickname",text:"A shilling was nicknamed a ‘bob’, so Bob Cratchit takes home fifteen copies of his own name each Saturday.",label:"documented"},
+{id:"d04",ctx:"c-ghost",sym:"ghost",title:"An earlier miser",text:"In The Pickwick Papers Dickens had already told a Christmas tale of a miserable sexton, Gabriel Grub, carried off and reformed by goblins.",label:"documented"},
+{id:"d05",ctx:"c-festival",sym:"card",title:"The same year",text:"The first commercial Christmas card was printed in 1843, the year of A Christmas Carol.",label:"documented"},
+{id:"d06",ctx:"c-piracy",sym:"candle",title:"Readings aloud",text:"Dickens performed the Carol in public readings for years, doing all the voices himself.",label:"documented"},
 {id:"d07",sym:"book",title:"Four coloured plates",text:"The first edition had four hand-coloured etchings and four woodcuts by John Leech, among them Mr Fezziwig’s ball and the Ghost of Christmas Present.",label:"documented"},
 {id:"d08",sym:"coin",title:"A disappointing profit",text:"Dickens insisted on a handsome book with gilt edges and coloured plates, sold at five shillings. It sold well, but the costs left him far less money than he had hoped.",label:"documented"},
-{id:"d09",sym:"paper",title:"A pamphlet that became a story",text:"After reading a government report on children working in mines and factories in 1843, Dickens planned a pamphlet on behalf of the poor man’s child. He decided a story would strike ‘a sledge-hammer blow’ harder, and wrote the Carol instead.",label:"documented"},
-{id:"d10",sym:"lamp",title:"Night walks",text:"Dickens said he walked fifteen and twenty miles about the back streets of London at night while he was writing it.",label:"documented"},
-{id:"d11",sym:"bells",title:"Why staves?",text:"Dickens called his chapters staves, the word for the verses of a song, because the book is a carol.",label:"documented"},
-{id:"d12",sym:"children",title:"A ragged school",text:"In September 1843 Dickens visited the Field Lane Ragged School in London, a free school for the poorest children. What he saw there fed into Ignorance and Want.",label:"documented"}];
+{id:"d09",ctx:"c-children",sym:"paper",title:"A pamphlet that became a story",text:"After reading a government report on children working in mines and factories in 1843, Dickens planned a pamphlet on behalf of the poor man’s child. He decided a story would strike ‘a sledge-hammer blow’ harder, and wrote the Carol instead.",label:"documented"},
+{id:"d10",ctx:"c-hungry",sym:"lamp",title:"Night walks",text:"Dickens said he walked fifteen and twenty miles about the back streets of London at night while he was writing it.",label:"documented"},
+{id:"d11",ctx:"c-novella",sym:"bells",title:"Why staves?",text:"Dickens called his chapters staves, the word for the verses of a song, because the book is a carol.",label:"documented"},
+{id:"d12",ctx:"c-ragged",sym:"children",title:"A ragged school",text:"In September 1843 Dickens visited the Field Lane Ragged School in London, a free school for the poorest children. What he saw there fed into Ignorance and Want.",label:"documented"}];
 
 const DEBATES=[
 {id:"b1",q:"Does Scrooge change because he is frightened?",known:"He says he fears the last Spirit more than any other, and his vow comes at his own grave.",unknown:"Whether fear is the whole cause. He pities the boy at school, regrets the carol singer and asks after Tim long before the grave.",best:"Fear speeds the change; feeling for others starts it. The anonymous turkey and the years with Tim suggest it outlasts the fright."},
