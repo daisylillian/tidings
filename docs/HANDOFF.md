@@ -107,3 +107,6 @@ Names and wayfinding aligned with the sister sites: Notebook is My notebook (tab
 
 ## Shared pages follow-ups (12 Dec 2026)
 Did you know facts sit on their context cards (`ctx:` on each `DYK` item names the card). A card shows its first sentence as a summary, then the rest of the fact in an open fold, The facts, then So what?, the weave box, Did you know?, See it in and Could you use it?. Colour tokens change at once; only `html[data-fade]` cross-fades them. On phones (640px and under) the side ornaments hide and the page drops a little lower when the advent lights hang, so the bulbs clear the cover (12 Dec 2026).
+
+## Set D: Classroom and teacher notes (12 Dec 2026)
+Classroom: We have read up to (`V.clsUp`, `upOk`): boards never use a line from beyond the stave the class has reached; it narrows `inFocus`, `tagFocus` and `focusQ`.
