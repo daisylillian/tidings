@@ -45,3 +45,4 @@ npm run check          # build, then views, journeys and saved work
 | 23 | 12 Dec 2026 | **live** 1797097401-06b7 | Lighting changes at once, with no slow fade, as on Hereafter and Commonplace; changing a setting on a phone keeps your place in Settings. |
 | 24 | 12 Dec 2026 | **live** 1797108462-6a60 | Shared pages like Hereafter's (Daisy, 12 Dec 2026): Settings laid out as Hereafter's; Trace arcs draw in order; Context as a card viewer; the Organiser opens on a big question with numbered folds. |
 | 25 | 12 Dec 2026 | **live** 1797108952-a11d | Context cards laid out like Hereafter's, with their Did you know facts; lighting changes at once; the advent lights fit on phones. |
+| 26 | 12 Dec 2026 | **live** 1797110671-8b20 | Set D: We have read up to on Classroom, so boards never use a line from beyond the stave reached. |
