@@ -1139,8 +1139,21 @@ mark.ao sup{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);l
 html[data-boardmode] .board-exit{display:inline-flex!important;position:fixed;top:12px;right:12px;z-index:60}
 html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,.recall-ban),html[data-boardmode] #v-classroom>:is(.head,.cls-focus,.cls-pick,.cls-tools){display:none!important}
 #hdlg{max-width:min(860px,calc(100vw - 24px))}#hdlg .lede{margin:0 0 14px}
-.hp-grp{margin:0 0 14px}.hp-gh{font-family:var(--f-ui);font-weight:600;font-size:.95rem;letter-spacing:.02em;color:var(--muted);margin:0 0 8px}
-.hp{border:1px solid var(--rule);border-radius:2px;padding:9px 13px;margin:0 0 8px;background:var(--card)}.hp summary{cursor:pointer;font-weight:700;font-family:var(--f-head);min-height:32px}
+/* How to use, laid out like Hereafter's: folding groups with a count, numbered lines */
+.hp-search{margin:6px 0 10px;max-width:560px}.hp-search .inp{width:100%}.hp-none{margin:0 0 10px}
+.hp-g{border-top:1px solid var(--rule);max-width:80ch}.hp-g:last-of-type{border-bottom:1px solid var(--rule)}
+.hp-g>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;min-height:44px;padding:10px 0;font-family:var(--f-head);font-size:1.22rem;line-height:1.25}
+.hp-g>summary::-webkit-details-marker{display:none}
+.hp-g>summary::before{content:"+";font-family:var(--f-mono);color:var(--red);width:1em;flex:none}.hp-g[open]>summary::before{content:"−"}
+.hp-c{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.hp-items{margin:0 0 16px;padding:0 0 0 2.6em;display:grid;gap:10px}
+.hp-items>li{padding-left:.2em;line-height:1.55}.hp-items>li::marker{font-family:var(--f-mono);font-size:.8em;color:var(--red)}
+.hp-items>li p{margin:0 0 6px}.hp-items>li p:last-child{margin:0}
+.hp-items b{font-family:var(--f-head);font-weight:500;color:var(--red)}
+.hp-one{padding:0 0 14px 1.6em}.hp-one p{margin:0 0 6px}
+.hp-go{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);background:transparent;color:inherit;min-height:28px;padding:2px 9px;margin-left:6px;vertical-align:.05em;cursor:pointer}
+.hp-go:hover{border-color:currentColor}
+#hdlg .dlg-top .note{margin:4px 0 0}
 /* My work dialog and the storage warning */
 .sw-sec{border-top:1px dashed var(--rule-2);padding-top:12px;margin-top:12px}.sw-row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 .sw-msg.bad{color:var(--bad)}.sw-alert{border:1.5px solid var(--bad);padding:9px;border-radius:2px}
@@ -2134,6 +2147,9 @@ figure.plate:hover{transform:translateY(-2px)}
  .yr .yr-end{left:-17px}
  .yr .yr-mist{right:-8px}
 }
+/* today's light: a tap area of 32px around the small bulb (the bulb itself does not move) */
+.yr-b.today{width:32px;height:34px;margin-left:-16px;z-index:2}
+.yr-b.today::after{left:5px}
 
 /* REFINE (29 Oct 2026): brings the look to the sister books' standard. Calmer stock, one typewriter face for the
    controls, the tab bar always in view on a laptop, a title page set out as an object, On this page with Open all
@@ -2429,7 +2445,7 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .byact.by3 dt{margin:0 0 4px}
 
 /* ---------- How to use: three first moves, numbered, as admission tickets ---------- */
-.hp-start{list-style:none;padding:0;margin:4px 0 22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.hp-start{list-style:none;padding:0;margin:4px 0 22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .hp-start li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;align-content:start;margin:0;padding:14px 16px;background:var(--card);
  border:1px solid color-mix(in oklab,var(--ink),transparent 72%);;border-radius:2px}
 .hp-start li>:not(.hp-n){grid-column:2}
@@ -3367,7 +3383,7 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 .tl-mo .qcards,.tl-mo .qgrid{margin-top:4px}
 @media (max-width:900px){.tl-mo{grid-template-columns:1fr}.tl-side{border-left:0;padding-left:0;border-top:1px solid var(--rule-2);padding-top:12px;margin-top:16px}}
 @media (max-width:760px){
- .tl-line{gap:8px}.tl-d{min-width:0;padding:4px 0}.tl-d span{display:none}.tl-gh{font-size:.6rem}.tl-gh .tl-r{display:block;margin:0}
+ .tl-line{gap:8px}.tl-dots{padding-top:5px}.tl-d{min-width:0;flex:1 1 0;padding:11px 0}.tl-d:not(.on) i{width:8px;height:8px;margin-top:1px}.tl-d span{display:none}.tl-gh{font-size:.6rem}.tl-gh .tl-r{display:block;margin:0}
  .tl-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(150px,46%);overflow-x:auto;scroll-snap-type:x mandatory}
  .tl-card{scroll-snap-align:start}
  .tl-mo{padding:18px 16px 14px;box-shadow:none}
@@ -4721,6 +4737,12 @@ const HELP=[
 {id:"what",g:"Start here",title:"What this guide is",body:[
 "A revision guide to A Christmas Carol for AQA GCSE English Literature Paper 1, Section B. It is built around what the marks are given for: knowing the whole novella, reading an extract closely, choosing evidence and writing an argument.",
 "The whole text is here, stave by stave, so you can always go back to the words themselves."]},
+{id:"steps",g:"Start here",title:"Go step by step",go:"steps",body:[
+"A calmer route through the novella for grades 4 and 5: five short steps from the story to a paragraph, in plain English, with sentence starters, Hear it and three ticks to keep each step. The stairs button in the bar opens it; press it again to return to the full guide."]},
+{id:"search",g:"Start here",title:"Find anything",body:[
+"Search (or the / key) finds any quotation, person, term or page in this guide. Press Enter to open the top result."]},
+{id:"trail",g:"Start here",title:"Retrace your steps",body:[
+"The row at the top of each page, Your trail, lists the pages you have just opened. Tap one to go back to the same place on that page. It lasts until you close the tab."]},
 {id:"start",g:"Start here",title:"Three first moves",body:[
 "Not sure where to begin? Read a stave summary in The novella, then try Step by step, five short steps from the story to a paragraph, then play Review today in Games for five minutes."]},
 {id:"keep",g:"Start here",title:"Keep a line, and save your work",body:[
@@ -4758,7 +4780,16 @@ const HELP=[
 "There are small secrets hidden around the guide. Topper’s list (in the Menu) gives a riddle for each, and every one you find teaches something about the book.",
 "Twelve small pictures, like Victorian paper scraps, are tucked into the tops of some pages. Tap one to collect it. Each tells you something about the book, then hangs on the tree on the title page."]},
 {id:"year",g:"Finding your way, and comfort",title:"Through the year",body:[
-"On some days of the year a small decoration hangs below the masthead. In December there is a door a day: open today’s for a line from the book."]}];
+"On some days of the year a small decoration hangs below the masthead. In December there is a door a day: open today’s for a line from the book."]},
+{id:"settings",g:"Finding your way, and comfort",title:"Make it comfortable",go:"@settings",body:[
+"Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler and Calmer motion. Your choices are remembered on this device."]},
+{id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
+"Classroom puts one board on the screen at a time, sized for the back row. Board mode hides everything else; Full screen, Copy text and Print sit beside it."]},
+{id:"present",g:"Teaching with it",title:"Present",body:[
+"Present, in the bar on a computer and in Settings on a phone, makes the text larger for a board."]},
+{id:"teachers",g:"Teaching with it",title:"Teacher notes",go:"steps.teachers",body:[
+"Step by step has a Teachers switch: a short note for each step, then practical moves for lessons."]}
+];
 const ABOUT={
 title:"About this guide",
 body:[
@@ -10098,30 +10129,38 @@ ACT.lotWho=b=>{const id=b.dataset.q,q=QUOTE(id);if(!q)return;const ok=b.dataset.
 /* ---------- How to use ----------
    HELP[] {id, title, body[]}: each is a heading that opens. ABOUT {title, body[]} closes the page. */
 const KEYS_HELP=[{id:"keys",g:"Shortcuts",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes an explosion, Search and Settings.","In an explosion, the left and right arrow keys move to the previous or next quotation.","[ and ] go to the previous or next page in the same part of the site.","Hold Alt and press H for the title page, S for Step by step, G for Games, W for Write, Q for Quotations, P for the novella, T for Trace, R for Review today, O for the Organiser and B for My notebook. Alt and C turns Recall on or off, and Alt and M opens the Menu."]}];
-const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);return `<details class="hp" id="hp-${esc(x.id||i)}"${i<2?" open":""}><summary>${esc(title)}</summary>${arr(x.body).map(t=>para(t)).join("")||loose(x)}</details>`};
+/* Each item reads as one numbered line, as in Hereafter's guide: its title in bold, then its text. go opens a page ("@settings" opens Settings). */
+const helpEnd=t=>/[.?!:]$/.test(t)?t:t+".";
+const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);const b=arr(x.body);
+  const go=x.go?(x.go==="@settings"?` <button type="button" class="hp-go" data-act="helpSettings">Open</button>`:` <button type="button" class="hp-go" data-go="${esc(x.go)}">Open</button>`):"";
+  return `<li id="hp-${esc(x.id||i)}"><p><b>${esc(helpEnd(title))}</b> ${b.length?rich(b[0]):""}${b.length<2?go:""}</p>${b.slice(1).map((t,k)=>`<p>${rich(t)}${k===b.length-2?go:""}</p>`).join("")}${b.length?"":loose(x)}</li>`};
 /* How to use opens over the page you are on (as Hereafter's does): from the bar, the Menu, Search or the ? key; old #help links open it too.
-   Items with the same g sit under one heading, in the order they first appear; items without one go under "More". */
-const helpGroups=all=>{const out=[];all.forEach(x=>{const g=x.g||"More";let e=out.find(o=>o[0]===g);if(!e)out.push(e=[g,[]]);e[1].push(x)});return out};
+   Items with the same g fold under one heading with a count, in Hereafter's order; any other group follows in the order it first appears. */
+const HELP_ORDER=["Start here","Quotations","The play and its people","The novella and its people","Revision and the exam","Teaching with it","Finding your way, and comfort","Shortcuts"];
+const helpGroups=all=>{const out=[];all.forEach(x=>{const g=x.g||"More";let e=out.find(o=>o[0]===g);if(!e)out.push(e=[g,[]]);e[1].push(x)});
+  const at=g=>{const k=HELP_ORDER.indexOf(g);return k<0?HELP_ORDER.length:k};return out.map((e,i)=>[e,i]).sort((x,y)=>at(x[0][0])-at(y[0][0])||x[1]-y[1]).map(x=>x[0])};
 const helpBody=()=>{
   const list=Array.isArray(HLP)?HLP:HLP?[HLP]:[];
   const all=list.concat(KEYS_HELP);let n=0;
-  return `<div class="dlg-top"><div><p class="mono">A short guide</p><h2 class="h2s" id="hp-title">How to use</h2></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
-  <p class="lede">Three things to start with. Everything else is below: tap a heading to open it, or filter the list.</p>
+  return `<div class="dlg-top"><div><p class="mono">A short guide</p><h2 class="h2s" id="hp-title">How to use</h2><p class="note">Three things to do first, then everything else, folded away. Tap a heading to open it.</p></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
   ${helpStart()}
-  <p class="row"><label class="sr" for="hp-q">Filter help</label><input class="inp" id="hp-q" type="search" data-in="hpFilter" placeholder="Filter, for example Recall"></p>
-  <div id="hp-list">${helpGroups(all).map(([g,xs])=>`<section class="hp-grp">${xs.length===1&&xs[0].title===g?"":`<h3 class="hp-gh">${esc(g)}</h3>`}${xs.map(x=>helpHTML(x,n++)).join("")}</section>`).join("")||empty("Help is not written yet")}</div>
+  <p class="hp-search"><label class="sr" for="hp-q">Find a feature</label><input class="inp" id="hp-q" type="search" data-in="hpFilter" placeholder="Find a feature, for example Recall, overlay, timer" autocomplete="off"></p><p class="note hp-none" hidden>Nothing matches. Try a shorter word.</p>
+  <div id="hp-list">${helpGroups(all).map(([g,xs],gi)=>{const one=xs.length===1&&xs[0].title===g;
+    return `<details class="hp-g"${gi===0?" open":""}><summary><span class="hp-gn">${esc(g)}</span>${one?"":` <span class="hp-c">${xs.length}</span>`}</summary>${one?`<div class="hp-one">${arr(xs[0].body).map(t=>para(t)).join("")}</div>`:`<ol class="hp-items">${xs.map(x=>helpHTML(x,n++)).join("")}</ol>`}</details>`}).join("")||empty("Help is not written yet")}</div>
   ${ABT&&(ABT.title||arr(ABT.body).length)?`<section class="panel flat about"><h3 class="ph3">${esc(ABT.title||"About")}</h3>${arr(ABT.body).map(t=>para(t)).join("")}</section>`:""}`};
 function openHelp(){const d=$("#hdlg");if(!d||d.open)return;d.innerHTML=helpBody();try{d.showModal()}catch(e){d.setAttribute("open","")}}
 ACT.closeHelp=()=>{const d=$("#hdlg");if(d&&d.open)d.close()};
 ACT.helpSettings=b=>{ACT.closeHelp();ACT.toggleDisp(b)};
-/* the three first moves, numbered, as Hereafter's How to use opens */
 const helpStart=()=>`<ol class="hp-start">${[
   ["Choose your year and how much to show.","Year 10 or 11, then <i>Must know</i>, <i>+ Useful</i> or <i>+ Stretch</i>, in the bar at the top (on a phone, your year is in <i>Settings</i>). <i>Must know</i> is the core; the others add more.",""],
   ["Pick a way in.","Each line of the contents on the title page opens one part of the guide. The tabs along the top (on a phone, <i>Menu</i>) do the same.",`<button type="button" class="btn sm" data-go="home">Title page</button>`],
-  ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, a reading ruler and calmer motion.",`<button type="button" class="btn sm" data-act="helpSettings">Open Settings</button>`]
+  ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, spacing, high contrast and calmer motion.",`<button type="button" class="btn sm" data-act="helpSettings">Open Settings</button>`]
  ].map(([h,t,b],i)=>`<li><span class="hp-n" aria-hidden="true">${i+1}</span><b>${h}</b><span>${t}</span>${b}</li>`).join("")}</ol>`;
-IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();$$("#hp-list details").forEach(d=>{const on=!q||d.textContent.toLowerCase().includes(q);d.hidden=!on;if(q&&on)d.open=true});
-  $$("#hp-list .hp-grp").forEach(s=>{s.hidden=!s.querySelector("details:not([hidden])")})};
+IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();let any=false;
+  $$("#hp-list .hp-g").forEach((d,i)=>{const gm=!!q&&d.querySelector("summary").textContent.toLowerCase().includes(q);let n=0;
+    $$(".hp-items > li, .hp-one",d).forEach(li=>{const m=!q||gm||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m)n++});
+    d.hidden=!n;d.open=q?n>0:i===0;if(n)any=true});
+  const no=$("#hdlg .hp-none");if(no)no.hidden=any};
 
 AFTER.home=()=>{setTimeout(()=>{V.progSeen=true},1600)};
 /* the knocker on the title page: Marley’s face for a moment (secret s23, tap:knocker) */
