@@ -3,6 +3,12 @@ const HELP=[
 {id:"what",g:"Start here",title:"What this guide is",body:[
 "A revision guide to A Christmas Carol for AQA GCSE English Literature Paper 1, Section B. It is built around what the marks are given for: knowing the whole novella, reading an extract closely, choosing evidence and writing an argument.",
 "The whole text is here, stave by stave, so you can always go back to the words themselves."]},
+{id:"steps",g:"Start here",title:"Go step by step",go:"steps",body:[
+"A calmer route through the novella for grades 4 and 5: five short steps from the story to a paragraph, in plain English, with sentence starters, Hear it and three ticks to keep each step. The stairs button in the bar opens it; press it again to return to the full guide."]},
+{id:"search",g:"Start here",title:"Find anything",body:[
+"Search (or the / key) finds any quotation, person, term or page in this guide. Press Enter to open the top result."]},
+{id:"trail",g:"Start here",title:"Retrace your steps",body:[
+"The row at the top of each page, Your trail, lists the pages you have just opened. Tap one to go back to the same place on that page. It lasts until you close the tab."]},
 {id:"start",g:"Start here",title:"Three first moves",body:[
 "Not sure where to begin? Read a stave summary in The novella, then try Step by step, five short steps from the story to a paragraph, then play Review today in Games for five minutes."]},
 {id:"keep",g:"Start here",title:"Keep a line, and save your work",body:[
@@ -40,7 +46,16 @@ const HELP=[
 "There are small secrets hidden around the guide. Topper’s list (in the Menu) gives a riddle for each, and every one you find teaches something about the book.",
 "Twelve small pictures, like Victorian paper scraps, are tucked into the tops of some pages. Tap one to collect it. Each tells you something about the book, then hangs on the tree on the title page."]},
 {id:"year",g:"Finding your way, and comfort",title:"Through the year",body:[
-"On some days of the year a small decoration hangs below the masthead. In December there is a door a day: open today’s for a line from the book."]}];
+"On some days of the year a small decoration hangs below the masthead. In December there is a door a day: open today’s for a line from the book."]},
+{id:"settings",g:"Finding your way, and comfort",title:"Make it comfortable",go:"@settings",body:[
+"Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler and Calmer motion. Your choices are remembered on this device."]},
+{id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
+"Classroom puts one board on the screen at a time, sized for the back row. Board mode hides everything else; Full screen, Copy text and Print sit beside it."]},
+{id:"present",g:"Teaching with it",title:"Present",body:[
+"Present, in the bar on a computer and in Settings on a phone, makes the text larger for a board."]},
+{id:"teachers",g:"Teaching with it",title:"Teacher notes",go:"steps.teachers",body:[
+"Step by step has a Teachers switch: a short note for each step, then practical moves for lessons."]}
+];
 const ABOUT={
 title:"About this guide",
 body:[
