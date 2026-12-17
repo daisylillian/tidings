@@ -7,5 +7,17 @@
   "prefix": "td",
   "live": "https://claude.ai/artifact/PbWudKZebkFUBocrhTH45Y",
   "test": "https://claude.ai/artifact/NrgR34Tvy6xBC86FQFF41B",
-  "source": "the whole novella (src/content/text.js) and the QUOTES bank (src/content/quotes.js)"
+  "source": "the whole novella (src/content/text.js) and the QUOTES bank (src/content/quotes.js)",
+  "a11y": {
+    "small": [
+      {
+        "sel": ".tl-d",
+        "why": "the Timeline dots: one per moment across the whole novella, so they share the phone width; every moment is also a numbered section below"
+      },
+      {
+        "sel": ".th-node",
+        "why": "the bead thread: one bead per quotation across the whole novella; every line is also in Quotes"
+      }
+    ]
+  }
 }
