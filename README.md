@@ -50,3 +50,4 @@ npm run check          # build, then views, journeys and saved work
 | 28 | 12 Dec 2026 | **live** 1797118873-0d3a | Pages more like Hereafter: separate Timeline and Novella tabs, numbered folding sections, person pages open with what Dickens uses them for; Explode fixed in dark mode. |
 | 29 | 16 Dec 2026 | **live** 1797423310-d46d | How to use laid out like Hereafter's (three first steps in a row, Find a feature, folding groups with numbered lines) with new entries for Step by step, Search, Your trail, Settings and teaching; bigger tap areas on phones for the Timeline dots and today's advent light. |
 | 30 | 16 Dec 2026 | **live** 1797427297-33b3 | Phones: fold headings (Context card facts) at least 24px to tap; new shared check `check:a11y`. |
+| 31 | 17 Dec 2026 | **live** 1797499852-c0f8 | Visual polish: on a laptop the page sits 38px in from the edge, as on Hereafter and Commonplace, with the menu still on one line. |
