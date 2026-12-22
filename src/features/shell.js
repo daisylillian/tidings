@@ -47,6 +47,7 @@ ACT.ribbon=()=>{const b=bookmark(),r=ROUTE;
 /* ---------- Next step: every page ends with one (pages that make their own keep theirs) ---------- */
 const go_=(v)=>`data-go="${v}"`;
 const NEXT_DEFAULT={
+ quotes:[["Test yourself on them","Finish the line from memory.",go_("games.gap")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
  trace:[["Plan an essay on it","Turn what you traced into a plan.",go_("write.plan")],["Read the novella","See the lines in their place.",go_("read")]],
  write:[["Build a thesis","One sentence that answers the question.",go_("write.thesis")],["Step by step","Five short steps, from the story to a paragraph.",go_("steps")]],
  organiser:[["Test yourself","Review today, a few questions at a time.",go_("games.review")],["Past questions","Pick one and plan it.",go_("pastq")]],

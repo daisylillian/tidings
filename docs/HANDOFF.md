@@ -135,3 +135,10 @@ How to use is laid out as Hereafter's and Commonplace's: three first steps in on
 - `arcChart` (`src/views/12-trace-arcs.js`) is drawn for the width it has, with each name at the end of its line, and sits beside the reasons on a laptop.
 - **The tune**: the Timeline is drawn as a musical stave (`src/views/04-timeline.js`, `.tl-tune`), one note per moment. The higher the note, the more warmly Scrooge treats other people. Data: `TUNE` in `src/content/tune.js`, labelled on the page as one reading. Hear the tune (`ACT.tuneHear`) plays it with WebAudio, only when pressed; it stops when the pupil leaves the page.
 - Styles for all of this: `src/styles/99zzzzzzzzzz-craft.css`. Journeys: "the novella as a tune", "reading: section numbers…".
+
+## Quality pass (22 Dec 2026)
+Improving what was there, no new tools.
+- **Portraits** (`src/art/45-portraits.js`, `src/styles/99zzzzzzzzzzz-portraits.css`): fifteen hand-coloured profiles built by `face()` set `ART.person`. The people map (`relationMap()`) uses them, with Scrooge in the middle. Small motions stop under Calmer motion and reduced motion. The old emblems are gone, except the narrator's quill.
+- **Always in reach** (`src/features/reach.js`, `src/styles/99zzzzzzzzzzzz-reach.css`). Where the tabs fold into the Menu (1259 px and narrower, or a very short window), a fixed strip `#reach` appears once the header has scrolled away: Menu with the page's name, Search, Top. Menu goes to the top and opens the real menu; closed with the button or Escape, it returns to the same place. Wider, the brand row scrolls away and the tabs and tools stay: `headPin()` measures the row and `--mast-h` lifts `.mast`; `--mast-v` is what stays, for anything sticky below it. A Top button appears after a screen or so. No storage.
+- **Your trail on a phone** is one line.
+- Quotes now ends with a Next step (`NEXT_DEFAULT.quotes`).
