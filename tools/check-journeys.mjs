@@ -563,6 +563,34 @@ const JOURNEYS = {
     ok(await page.$$eval("#main .xm-list li", l => l.length) === 1 && (await page.inputValue("#main .xm-list textarea")).includes("institutions"), "the pick and the note survive a reload");
     clean(errors); await ctx.close();
   },
+  async "reading: section numbers have no gaps, a quotation opens from the keyboard"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "act.1");
+    await page.evaluate(() => document.querySelectorAll("#main details").forEach(d => { d.open = true; }));
+    const iq = page.locator('#main .iq[role="button"]:visible').first();
+    await iq.focus(); await page.keyboard.press("Enter");
+    ok(await until(page, () => document.querySelector("#dlg").open), "Enter on a quotation inside a sentence opens it");
+    await page.keyboard.press("Escape");
+    ok(await page.$$eval("#main details.panel .pn-n", n => n.length > 2 && n.every(x => /counter/.test(getComputedStyle(x, "::before").content))), "section numbers are counted by the page");
+    clean(errors); await ctx.close();
+  },
+  async "the novella as a tune"() {
+    for (const w of [1280, 390]) {
+      const { ctx, page, errors } = await fresh(w);
+      await goto(page, "play");
+      ok(await page.$$eval("#main .tl-tune .tl-d", d => d.length) === Object.values(C.TUNE).flat(1).length, `${w}px: every moment is a note`);
+      ok(!!(await page.textContent("#main .tl-say")).trim(), `${w}px: the note says why it is high or low`);
+      await page.click("#main .tl-hear");
+      ok(await until(page, () => document.querySelector(".tl-d.sing") && document.querySelector(".tl-hear").textContent === "Stop"), `${w}px: Hear the tune lights each note`);
+      await page.click("#main .tl-hear");
+      ok(await until(page, () => !document.querySelector(".tl-d.sing") && document.querySelector(".tl-hear").textContent === "Hear the tune"), `${w}px: Stop stops it`);
+      const to = await page.locator("#main .tl-tune .tl-d").nth(9).getAttribute("data-go");
+      await page.locator("#main .tl-tune .tl-d").nth(9).click();
+      ok(await until(page, t => location.hash === "#" + t, to), `${w}px: a note opens its moment`);
+      ok(await noOverflow(page), `${w}px: no sideways scroll`);
+      clean(errors); await ctx.close();
+    }
+  },
 };
 
 let names = Object.keys(JOURNEYS);

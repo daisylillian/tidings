@@ -128,3 +128,10 @@ How to use is laid out as Hereafter's and Commonplace's: three first steps in on
 ## Visual polish pass (17 Dec 2026)
 - `--gutter` is `clamp(16px,3vw,38px)` (was 16px), so the masthead, toolbar, trail and page sit 38px in on a laptop, as on Hereafter and Commonplace; phones keep 16px.
 - To keep the navbar on one line with the wider gutter, the tight nav rule in `99zzzzzzzzz-hlike.css` now applies from 1101px up (10px gap, .95rem).
+
+## Craft pass (22 Dec 2026)
+- Section numbers on folding panels are CSS counters (`.pn-n::before`), so sections hidden by the Show level leave no gap.
+- Quotations inside sentences (`rich()`) are now `<span role="button" tabindex="0" class="iq">`, because a `<button>` cannot wrap across lines and left holes in paragraphs. Style and select them as `.iq[role="button"]`, never `button.iq`. Enter and Space still open them (`01-app-core.js`).
+- `arcChart` (`src/views/12-trace-arcs.js`) is drawn for the width it has, with each name at the end of its line, and sits beside the reasons on a laptop.
+- **The tune**: the Timeline is drawn as a musical stave (`src/views/04-timeline.js`, `.tl-tune`), one note per moment. The higher the note, the more warmly Scrooge treats other people. Data: `TUNE` in `src/content/tune.js`, labelled on the page as one reading. Hear the tune (`ACT.tuneHear`) plays it with WebAudio, only when pressed; it stops when the pupil leaves the page.
+- Styles for all of this: `src/styles/99zzzzzzzzzz-craft.css`. Journeys: "the novella as a tune", "reading: section numbers…".

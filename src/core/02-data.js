@@ -9,6 +9,7 @@ const IDL=typeof IDEAS!=="undefined"?IDEAS:[];
 const CTX=typeof CONTEXT!=="undefined"?CONTEXT:[];
 const TXT=typeof TEXT!=="undefined"?TEXT:[];
 const PRT=typeof PARTS!=="undefined"?PARTS:{};const PHR=typeof PHRASES!=="undefined"?PHRASES:{};
+const TUN=typeof TUNE!=="undefined"?TUNE:{};
 const MOT=typeof MOTIFS!=="undefined"?MOTIFS:[];
 const DYKS=typeof DYK!=="undefined"?DYK:[];
 const EXM=typeof EXAM!=="undefined"?EXAM:{};
@@ -97,7 +98,7 @@ const inText=seg=>{const n=NORMQ(seg).replace(/[‘’]/g,"'").toLowerCase();if(
 function rich(s,o){s=String(s??"");let out="",i=0;const re=/«([^»]*)»|“([^”]*)”/g;let m;
   while((m=re.exec(s))){out+=esc(s.slice(i,m.index));const seg=m[1]!=null?m[1]:m[2],shown=m[1]!=null?"“"+seg+"”":m[0];
     const hit=o&&o.plain?null:bankFind(seg);
-    out+=hit?`<button type="button" class="iq" data-act="explode" data-q="${hit.id}" title="Explode this line">${esc(shown)}</button>`:`<span class="iq">${esc(shown)}</span>`;
+    out+=hit?`<span role="button" tabindex="0" class="iq" data-act="explode" data-q="${hit.id}" title="Explode">${esc(shown)}</span>`:`<span class="iq">${esc(shown)}</span>`;
     i=m.index+m[0].length}
   return out+esc(s.slice(i))}
 const para=(s,cls)=>s?`<p${cls?` class="${cls}"`:""}>${rich(s)}</p>`:"";

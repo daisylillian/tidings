@@ -2,6 +2,9 @@
 
 ## Next up
 
+**Agreed next (Daisy, 22 Dec 2026):** monthly-part wrappers for the staves, ledger columns, engraved initials.
+
+- [x] Craft pass (22 Dec 2026): the Timeline as a tune, clearer Arcs, quotations that wrap, gapless section numbers.
 - [x] Like Hereafter (12 Dec 2026): Timeline page, numbered folding sections, person dossiers, plainer ledes. Separate Novella tab.
 Standing test link: see `site.json` (`test`). Republish to it; never make a new one.
 

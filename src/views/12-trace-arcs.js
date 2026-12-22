@@ -80,12 +80,17 @@ function threadHTML(lit){
    <ul class="thread-nodes">${qs.map(q=>`<li><button type="button" class="th-node${L.has(q.id)?" lit":""}" data-act="explode" data-q="${q.id}" data-who="${esc(q.who)}" title="${esc(whoName(q.who,q)+": "+q.text)}"${frAllowed(q.act)?"":" disabled"}><span class="sr">${esc(whoName(q.who,q)+": "+q.text)}</span></button></li>`).join("")}</ul></li>`}).join("")}</ol>`}
 
 /* ---------- Arcs: how far each character cares for others, at the end of each stave (a reading, not a measurement) ---------- */
+/* drawn to the width of the screen, so the words stay readable on a phone; each line carries its own name at the end */
 function arcChart(on){
-  const W=640,H=260,L=44,B=34,T=14,Rg=16,xs=ARC_ST.length,iw=W-L-Rg,ih=H-T-B;
+  const ph=innerWidth<720,W=ph?360:780,H=ph?300:380,L=26,B=ph?28:52,T=14,Rg=18+Math.max(...ARCS_L.map(a=>a.label.length))*7.6,xs=ARC_ST.length,iw=W-L-Rg,ih=H-T-B;
   const X=i=>L+(xs>1?i*iw/(xs-1):0),Y=v=>T+ih-(v/10)*ih;
   const grid=[0,5,10].map(v=>`<line class="arc-grid" x1="${L}" x2="${W-Rg}" y1="${Y(v)}" y2="${Y(v)}"/><text class="arc-y" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join("");
-  const labs=ARC_ST.map((s,i)=>`<text class="arc-x" x="${X(i)}" y="${H-12}" text-anchor="${i===0?"start":i===xs-1?"end":"middle"}">${i+1}</text>`).join("");
-  const lines=ARCS_L.filter(a=>on[a.who]).map(a=>`<g class="arc-g" data-who="${esc(a.who)}"><polyline class="arc-line" fill="none" points="${a.pts.map((p,i)=>X(i)+","+Y(p.v)).join(" ")}"/>${a.pts.map((p,i)=>`<circle class="arc-pt" cx="${X(i)}" cy="${Y(p.v)}" r="5"><title>${esc(a.label+", "+ARC_ST[i]+": "+p.v+" out of 10")}</title></circle>`).join("")}</g>`).join("");
+  const two=s=>{const w=s.split(" ");let k=1,best=1e9;for(let n=1;n<w.length;n++){const d=Math.abs(w.slice(0,n).join(" ").length-w.slice(n).join(" ").length);if(d<best){best=d;k=n}}return [w.slice(0,k).join(" "),w.slice(k).join(" ")]};
+  const labs=ARC_ST.map((s,i)=>{const [a,b]=two(s),x=X(i).toFixed(1),an=i===0?"start":"middle",x0=i===0?L:x;return ph?`<text class="arc-x" x="${x}" y="${H-8}" text-anchor="middle">${i+1}</text>`:`<text class="arc-x" text-anchor="${an}"><tspan x="${x0}" y="${H-28}">${esc(a)}</tspan><tspan x="${x0}" y="${H-12}">${esc(b)}</tspan></text>`}).join("");
+  const shown=ARCS_L.filter(a=>on[a.who]),ends=shown.map(a=>({a,y:Y(a.pts[a.pts.length-1].v)})).sort((p,q)=>p.y-q.y),gap=ph?15:18;
+  ends.forEach((e,i)=>{if(i)e.y=Math.max(e.y,ends[i-1].y+gap)});
+  for(let i=ends.length-1,lim=T+ih+4;i>=0;i--){if(ends[i].y>lim)ends[i].y=lim;lim=ends[i].y-gap}
+  const lines=shown.map(a=>`<g class="arc-g" data-who="${esc(a.who)}"><polyline class="arc-line" fill="none" points="${a.pts.map((p,i)=>X(i).toFixed(1)+","+Y(p.v).toFixed(1)).join(" ")}"/>${a.pts.map((p,i)=>`<circle class="arc-pt" cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="5"><title>${esc(a.label+", "+ARC_ST[i]+": "+p.v+" out of 10")}</title></circle>`).join("")}<text class="arc-end" x="${(X(xs-1)+11).toFixed(1)}" y="${(ends.find(e=>e.a===a).y+4).toFixed(1)}">${esc(a.label)}</text></g>`).join("");
   return `<svg class="arc-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="A reading of how far each chosen character cares for others, from 0 to 10, at the end of each stave">${grid}${labs}${lines}</svg>`}
 /* the people map, after Hereafter's (9 Dec 2026): Scrooge at the centre, everyone else round him, each in a ring with
    their emblem and their name beneath; lines coloured and dashed by kind. A chosen person lights their own ties. */
@@ -107,9 +112,9 @@ VIEWS.arcs=()=>{
   return `${head(SITE.text,"Arcs and the map","How each character changes, and who is tied to whom. Both are readings: they are ways of seeing the novella, and not measurements of it.")}
   ${panel("arcs","How far do they care for others?",ARCS_L.length?`<p class="advice-label"><span class="badge lab-note">One reading, not a measurement</span> Zero is caring for no one but yourself. Ten is treating everyone as a fellow-passenger. You are meant to disagree with some of these numbers, and say why.</p>
    <div class="row arc-pick" role="group" aria-label="Who to show">${ARCS_L.map(a=>`<button type="button" class="tog" data-act="arcTog" data-who="${a.who}" aria-pressed="${!!on[a.who]}" data-who-c="${a.who}">${esc(a.label)}</button>`).join("")}</div>
-   <div class="arc-wrap">${arcChart(on)}<ol class="arc-key">${ARC_ST.map((s,i)=>`<li><b>${i+1}</b> ${esc(s)}</li>`).join("")}</ol></div>
-   <h4 class="lh">Why these numbers?</h4><div class="row" role="group" aria-label="Whose reasons">${ARCS_L.map(a=>`<button type="button" class="btn sm${a.who===who?" pri":""}" data-act="arcWho" data-who="${a.who}">${esc(a.label)}</button>`).join("")}</div>
-   ${A?`<ol class="arc-why">${A.pts.map((p,i)=>`<li><b>${esc(ARC_ST[i])}: ${p.v}</b> ${rich(p.why)}</li>`).join("")}</ol>`:""}
+   <div class="arc-two"><div class="arc-wrap">${arcChart(on)}<ol class="arc-key">${ARC_ST.map((s,i)=>`<li><b>${i+1}</b> ${esc(s)}</li>`).join("")}</ol></div>
+   <div class="arc-say"><h4 class="lh">Why these numbers?</h4><div class="row" role="group" aria-label="Whose reasons">${ARCS_L.map(a=>`<button type="button" class="btn sm${a.who===who?" pri":""}" data-act="arcWho" data-who="${a.who}">${esc(a.label)}</button>`).join("")}</div>
+   ${A?`<ol class="arc-why">${A.pts.map((p,i)=>`<li><b>${esc(ARC_ST[i])}: ${p.v}</b> ${rich(p.why)}</li>`).join("")}</ol>`:""}</div></div>
    <details class="fold"><summary>The same numbers as a table</summary><div class="fold-body matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Character</th>${ARC_ST.map((s,i)=>`<th scope="col">${i+1}</th>`).join("")}</tr></thead><tbody>${ARCS_L.map(a=>`<tr><th scope="row">${esc(a.label)}</th>${a.pts.map(p=>`<td>${p.v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`:empty("No arcs written yet"))}
   ${panel("map","Who is tied to whom",REL.length?`<p class="advice-label"><span class="badge lab-note">A map of the novella’s ties</span> Choose a character to see only their ties. Lines are coloured by kind.</p>
    <div class="row" role="group" aria-label="Whose ties">${relNodes().map(w=>`<button type="button" class="tog" data-act="mapPick" data-who="${w}" aria-pressed="${sel===w}">${esc(whoFirst(w))}</button>`).join("")}${sel?`<button type="button" class="btn sm" data-act="mapPick" data-who="">Show everyone</button>`:""}</div>
