@@ -124,3 +124,7 @@ How to use is laid out as Hereafter's and Commonplace's: three first steps in on
 ## Phone and motion check (16 Dec 2026)
 - `tools/check-a11y.mjs` (kit 1.1.0, `npm run check:a11y`, its own CI job) walks the page at 390px from the title page, opens every fold, and fails on a control with no name, a control under 24 × 24px that is not inline in text, a console error, or anything still animating with reduced motion on. Deliberate exceptions live in `site.json` `a11y.small`, each with its reason.
 - Fixes it asked for: every `summary` at least 24px tall (the Context card facts fold), in `src/styles/99zzzzzzzzz-hlike.css`.
+
+## Visual polish pass (17 Dec 2026)
+- `--gutter` is `clamp(16px,3vw,38px)` (was 16px), so the masthead, toolbar, trail and page sit 38px in on a laptop, as on Hereafter and Commonplace; phones keep 16px.
+- To keep the navbar on one line with the wider gutter, the tight nav rule in `99zzzzzzzzz-hlike.css` now applies from 1101px up (10px gap, .95rem).
