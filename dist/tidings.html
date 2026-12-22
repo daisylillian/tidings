@@ -821,8 +821,8 @@ button.ribbon:hover{height:104px}
 .btn.lens .ic{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .btn.keep[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
 .iq{background:none;border:0;border-bottom:1.5px dotted var(--gilt);padding:0;font:inherit;color:inherit;cursor:default}
-button.iq{cursor:pointer;color:var(--port);font-style:italic;border-radius:2px}
-button.iq:hover{background:var(--hl);border-bottom-style:solid}
+.iq[role="button"]{cursor:pointer;color:var(--port);font-style:italic;border-radius:2px}
+.iq[role="button"]:hover{background:var(--hl);border-bottom-style:solid}
 .qchip{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--round);padding:3px 11px;font-size:.92rem;text-align:left;min-height:34px}
 .th{border-color:currentColor;background:var(--card)}.th-R{color:var(--th-R)}.th-C{color:var(--th-C)}.th-W{color:var(--th-W)}.th-Y{color:var(--th-Y)}.th-H{color:var(--th-H)}
 /* idea tags are plain labels, as on the other sites: one ink, a hairline, no colour per idea (6 Dec 2026). The idea cards and pages keep their colours. */
@@ -3431,6 +3431,59 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 
 /* every control at least 24px each way on a phone (WCAG 2.2 target size; npm run check:a11y) */
 summary{min-height:24px}
+
+/* ================= Craft pass (22 Dec 2026) ================= */
+/* sections counted here, so one hidden by the Show level never leaves a gap in the numbers */
+#main{counter-reset:pn}
+#main details.panel{counter-increment:pn}
+details.panel>summary .pn-n::before{content:counter(pn,decimal-leading-zero)}
+
+/* a quotation inside a sentence breaks across lines like the rest of the sentence */
+.iq{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* Arcs: the chart beside its reasons, each line named where it ends */
+.arc-two{display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,2fr);gap:10px 34px;align-items:start;margin-top:14px}
+.arc-two .arc-chart{max-width:none}
+.arc-two .arc-say>.lh{margin-top:0}
+.arc-end{fill:var(--arc,currentColor);font-family:var(--f-body);font-size:14px;font-weight:600}
+.arc-two .arc-x,.arc-two .arc-y{font-family:var(--f-body);font-size:12.5px;opacity:.85}
+@media (min-width:720px){.arc-two .arc-key{display:none}}
+@media (max-width:1000px){.arc-two{grid-template-columns:minmax(0,1fr)}}
+
+/* theme cards two to a row on a phone */
+@media (max-width:560px){.cards.ideas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+/* ================= The tune: the Timeline as a carol on a musical stave =================
+   Five lines, 10px apart, run behind every stave of the novella; --p (0 to 9) lifts each note 5px a step from the bottom line. */
+.tl-top{display:flex;align-items:center;gap:6px 16px;margin-bottom:6px;padding-right:46px}
+.tl-hear{flex:none;white-space:nowrap}
+.tl-top .tl-l{margin:0}
+.tl-tune .tl-line{gap:0}
+.tl-tune .tl-gh{border-bottom:0;padding-bottom:0}
+.tl-tune .tl-g.on .tl-gh .tl-r{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.tl-tune .tl-dots{position:relative;height:112px;padding:0 6px;background:repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 10px) left 38px/100% 41px no-repeat}
+/* bar lines, with a heavy one at the very end */
+.tl-tune .tl-dots::after{content:"";position:absolute;right:0;top:38px;width:1.5px;height:41px;background:var(--ink)}
+.tl-tune .tl-g:last-child .tl-dots::after{width:7px;background:linear-gradient(90deg,var(--ink) 1.5px,var(--paper) 1.5px 3.5px,var(--ink) 3.5px)}
+.tl-tune .tl-d{position:relative;flex:1 1 0;min-width:0;padding:0;height:112px;align-content:end}
+.tl-tune .tl-d span{padding-bottom:6px}
+.tl-tune .tl-d i,.tl-tune .tl-d.on i,.tl-tune .tl-d:not(.on) i{position:absolute;left:50%;top:calc(78.5px - var(--p)*5px);width:13px;height:9.5px;margin:0;border:0;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%) rotate(-22deg);box-shadow:none}
+.tl-tune .tl-d::before{content:"";position:absolute;left:calc(50% + 4.6px);top:calc(47px - var(--p)*5px);width:1.5px;height:31px;background:var(--ink)}
+.tl-tune .tl-d.dn::before{left:calc(50% - 6px);top:calc(79px - var(--p)*5px)}
+.tl-tune .tl-d:hover i,.tl-tune .tl-d:hover::before,.tl-tune .tl-d.sing i,.tl-tune .tl-d.sing::before,.tl-tune .tl-d.on::before{background:var(--red)}
+.tl-tune .tl-d.on i{width:16px;height:12px;background:var(--red);outline:3px solid color-mix(in oklab,var(--red),transparent 78%)}
+.tl-tune .tl-d.sing i{width:18px;height:13px}
+.tl-say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 30px;margin-top:6px;align-items:baseline}
+.tl-say p{margin:0}
+.tl-say b{color:var(--red);margin-right:4px;font-variant-numeric:tabular-nums}
+@media (max-width:720px){
+ .tl-tune .tl-dots{padding:0 2px}
+ .tl-tune .tl-d i,.tl-tune .tl-d:not(.on) i{width:9.5px;height:7.5px}
+ .tl-tune .tl-d::before{left:calc(50% + 3px)}
+ .tl-tune .tl-d.dn::before{left:calc(50% - 4.4px)}
+ .tl-tune .tl-d.on i{width:12px;height:10px}
+ .tl-say{grid-template-columns:1fr}
+}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -6848,6 +6901,42 @@ const TEXT=[
 }
 ];
 
+/* The tune: how warmly Scrooge treats other people in each moment, drawn as a note on the Timeline's musical stave.
+   TUNE[stave] has one [height, reason] per part in PARTS. Height 0 is the bottom line, 9 the space above the top line.
+   A reading, not a measurement; it follows the Arcs chart. Quotations in “ ” must be in the novella. */
+const TUNE={
+1:[[1,"He keeps his clerk’s fire so small that it looks like “one coal”."],
+ [0,"He answers Fred’s good wishes with an insult."],
+ [0,"Asked to help the poor, he asks if there are no prisons."],
+ [0,"Alone, and suspicious even of his own front door."],
+ [2,"He begs for comfort. It is for himself, but he has asked somebody for something."],
+ [1,"He sees ghosts who cannot help the poor any more, and goes straight to bed."]],
+2:[[2,"He goes with the Spirit, although he would rather sleep."],
+ [4,"He cries for the boy he was, and wishes he had been kind to the carol singer."],
+ [3,"He remembers that Fred is Fan’s child, and is uneasy."],
+ [5,"He forgets himself at the ball, then wants a word with his own clerk."],
+ [3,"He has to hear Belle say that money has taken her place."],
+ [2,"He cannot bear any more, and presses the cap down on the light."]],
+3:[[4,"This time he asks to be taught."],
+ [4,"He speaks up for poor people whose dinners might be taken away."],
+ [6,"He asks whether Tiny Tim will live."],
+ [4,"He watches people with very little sing together, and says almost nothing."],
+ [6,"He joins in the games and begs to stay until the guests have gone."],
+ [5,"He asks if the children have no refuge, and hears his own words thrown back."]],
+4:[[5,"He is terrified, but he follows “with a thankful heart”."],
+ [4,"He listens to the businessmen and does not yet see what they have to do with him."],
+ [5,"He is disgusted by the thieves, and sees that the dead man’s case might be his own."],
+ [4,"He cannot lift the sheet. He knows what he ought to do and has not the power."],
+ [5,"He asks to see anybody who feels something because of this death."],
+ [6,"He stands in the Cratchits’ quiet house and learns what Tim’s death means to them."],
+ [7,"He promises to honour Christmas and to keep it all the year."]],
+5:[[7,"He laughs, for the first time in years."],
+ [8,"He sends the Cratchits a turkey and does not say who it is from."],
+ [8,"He finds the collector he sent away, and gives a great deal."],
+ [7,"He is nervous: he passes Fred’s door a dozen times before he dares to knock."],
+ [8,"He plays a joke on Bob, then raises his salary."],
+ [9,"He becomes “a second father” to Tiny Tim."]]};
+
 /* Untangle a sentence, after Hereafter's Way in (fifth pass, 9 Dec 2026). Dickens's long sentences, one at a time, in the
    reader: the pupil taps who (or what) acts, what they do, and to whom, what or where; then sees the sentence in plain
    order and in everyday words, and why Dickens built it that way.
@@ -7274,7 +7363,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();ACT.openSearch()}
-  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="button"][data-act],[role="link"][data-go]')){e.preventDefault();e.target.click()}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="button"][data-act],[role="link"][data-go]')&&e.target.click){e.preventDefault();e.target.click()}
   if(e.key==="Escape"&&V.disp){V.disp=false;drawTools();const sb=$("#t-settings");if(sb)sb.focus()}
   if(e.key==="Escape"){const m=$("#menu"),inside=m&&!m.hidden&&m.contains(document.activeElement);closeMenu();if(inside)$("#menu-btn").focus()}
 });
@@ -7318,6 +7407,7 @@ const IDL=typeof IDEAS!=="undefined"?IDEAS:[];
 const CTX=typeof CONTEXT!=="undefined"?CONTEXT:[];
 const TXT=typeof TEXT!=="undefined"?TEXT:[];
 const PRT=typeof PARTS!=="undefined"?PARTS:{};const PHR=typeof PHRASES!=="undefined"?PHRASES:{};
+const TUN=typeof TUNE!=="undefined"?TUNE:{};
 const MOT=typeof MOTIFS!=="undefined"?MOTIFS:[];
 const DYKS=typeof DYK!=="undefined"?DYK:[];
 const EXM=typeof EXAM!=="undefined"?EXAM:{};
@@ -7406,7 +7496,7 @@ const inText=seg=>{const n=NORMQ(seg).replace(/[‘’]/g,"'").toLowerCase();if(
 function rich(s,o){s=String(s??"");let out="",i=0;const re=/«([^»]*)»|“([^”]*)”/g;let m;
   while((m=re.exec(s))){out+=esc(s.slice(i,m.index));const seg=m[1]!=null?m[1]:m[2],shown=m[1]!=null?"“"+seg+"”":m[0];
     const hit=o&&o.plain?null:bankFind(seg);
-    out+=hit?`<button type="button" class="iq" data-act="explode" data-q="${hit.id}" title="Explode this line">${esc(shown)}</button>`:`<span class="iq">${esc(shown)}</span>`;
+    out+=hit?`<span role="button" tabindex="0" class="iq" data-act="explode" data-q="${hit.id}" title="Explode">${esc(shown)}</span>`:`<span class="iq">${esc(shown)}</span>`;
     i=m.index+m[0].length}
   return out+esc(s.slice(i))}
 const para=(s,cls)=>s?`<p${cls?` class="${cls}"`:""}>${rich(s)}</p>`:"";
@@ -7795,7 +7885,7 @@ function foldPanels(r){
     const head=s.firstElementChild,id=head.id.replace(/^pn-/,"");
     const sum=document.createElement("summary");
     /* numbered as Hereafter numbers its sections, with a line under the title saying what is inside */
-    const num=document.createElement("span");num.className="pn-n";num.setAttribute("aria-hidden","true");num.textContent=String(i+1).padStart(2,"0");
+    const num=document.createElement("span");num.className="pn-n";num.setAttribute("aria-hidden","true");   /* the figure is a CSS counter (craft.css): sections hidden by the Show level leave no gap */
     sum.append(num,head);const note=PNOTES[r.v+"."+id]||PNOTES[id];
     if(note){const n=document.createElement("span");n.className="pn-note";n.textContent=note;sum.append(n)}
     d.append(sum);while(s.firstChild)d.append(s.firstChild);
@@ -7827,9 +7917,11 @@ function tlPick(a,b){const G=TL_GROUPS();if(!G.length)return null;
 function timelineHTML(a,b){
   const P=tlPick(a,b);if(!P)return "";const {G,g,m,i}=P;
   const all=G.flatMap(x=>x.ms),at=all.indexOf(m),prev=all[at-1],next=all[at+1],x=ACTN(g.n)||{};
-  const line=`<section class="tl" aria-label="${esc(TL_WHOLE)}"><p class="tl-l">${esc(TL_WHOLE)}</p><div class="tl-line">${G.map(gr=>`<div class="tl-g${gr===g?" on":""}" style="flex:${gr.ms.length}">
+  /* where the content gives a tune, the line of moments is drawn as a musical stave: one note for each moment (see TUNE) */
+  const nt=mm=>arr(TUN[mm.n])[mm.i-1],tune=all.every(nt),now=tune&&nt(m);
+  const line=`<section class="tl${tune?" tl-tune":""}" aria-label="${esc(TL_WHOLE)}"><div class="tl-top"><p class="tl-l">${esc(TL_WHOLE)}</p>${tune?`<button type="button" class="btn sm tl-hear" data-act="tuneHear">${TUNE_ON?"Stop":"Hear the tune"}</button>`:""}</div><div class="tl-line">${G.map(gr=>`<div class="tl-g${gr===g?" on":""}" style="flex:${gr.ms.length}">
      <button type="button" class="tl-gh" data-go="play.${gr.n}.1"><span class="tl-r">${tlRoman(gr.n)}</span> ${esc(gr.tag||"")}</button>
-     <div class="tl-dots">${gr.ms.map(mm=>`<button type="button" class="tl-d${mm===m?" on":""}" data-go="play.${mm.n}.${mm.i}" title="${esc(mm.n+"."+mm.i+" "+mm.t)}" aria-label="${esc(mm.n+"."+mm.i+", "+mm.t)}"${mm===m?' aria-current="step"':""}><i></i><span>${mm.n}.${mm.i}</span></button>`).join("")}</div></div>`).join("")}</div></section>`;
+     <div class="tl-dots">${gr.ms.map(mm=>`<button type="button" class="tl-d${mm===m?" on":""}${tune&&nt(mm)[0]>4?" dn":""}"${tune?` style="--p:${nt(mm)[0]}"`:""} data-go="play.${mm.n}.${mm.i}" title="${esc(mm.n+"."+mm.i+" "+mm.t)}" aria-label="${esc(mm.n+"."+mm.i+", "+mm.t)}"${mm===m?' aria-current="step"':""}><i></i><span>${mm.n}.${mm.i}</span></button>`).join("")}</div></div>`).join("")}</div>${tune?`<div class="tl-say"><p><b>${m.n}.${m.i}</b> ${rich(now[1])}</p><p class="note">Dickens calls his chapters staves, as if the story were a carol. Here the higher the note, the more warmly Scrooge treats other people. It is one reading: which note would you move?</p></div>`:""}</section>`;
   const card=mm=>`<button type="button" class="tl-card${mm===m?" on":""}" data-go="play.${mm.n}.${mm.i}"${mm===m?' aria-current="true"':""}>${mm.sym&&artOf("symbol",mm.sym)?`<span class="tl-sym" aria-hidden="true">${artOf("symbol",mm.sym)}</span>`:""}<span class="tl-no">${mm.n}.${mm.i}</span><b>${esc(mm.t)}</b>${mm.sum?`<span class="tl-s">${esc(tlShort(mm.sum))}</span>`:""}${mm===m?`<span class="tl-open">Open</span>`:""}</button>`;
   const qs=arr(m.q).filter(id=>QUOTE(id));
   const mo=`<article class="tl-mo" aria-labelledby="tl-t">
@@ -7844,10 +7936,21 @@ function timelineHTML(a,b){
   </article>`;
   return `${line}${head(actLabel(g.n),(x.title||actLabel(g.n))+".",x.summary||"")}${g.bigQ?`<p class="tl-bq"><span>Big question</span> ${rich(g.bigQ)}</p>`:""}
    <div class="tl-cards" style="--n:${g.ms.length}">${g.ms.map(card).join("")}</div>${mo}`}
+/* Hear the tune: plays the notes in order, lighting each one. Only ever on this button, so it does not wait for Settings, Sound */
+let TUNE_ON=null;
+function tuneStop(){if(!TUNE_ON)return;TUNE_ON.t.forEach(clearTimeout);try{TUNE_ON.ac.close()}catch(e){}TUNE_ON=null;$$(".tl-d.sing").forEach(d=>d.classList.remove("sing"));const b=$(".tl-hear");if(b)b.textContent="Hear the tune"}
+ACT.tuneHear=b=>{if(TUNE_ON){tuneStop();return}
+  let ac;try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){toast("This browser can’t play the tune.");return}
+  const F=[293.66,329.63,369.99,392,440,493.88,554.37,587.33,659.25,739.99],step=.34,on=TUNE_ON={ac,t:[]};b.textContent="Stop";
+  let at=.08;TL_GROUPS().forEach(g=>g.ms.forEach((mm,k)=>{const n=arr(TUN[mm.n])[mm.i-1];if(!n)return;const len=k===g.ms.length-1?step*2:step,t=ac.currentTime+at,o=ac.createOscillator(),v=ac.createGain();
+    o.type="triangle";o.frequency.value=F[n[0]];v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.16,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+len*1.25);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+len*1.3);
+    on.t.push(setTimeout(()=>{$$(".tl-d.sing").forEach(d=>d.classList.remove("sing"));const d=$(`.tl-d[data-go="play.${mm.n}.${mm.i}"]`);if(d)d.classList.add("sing")},at*1000));at+=len}));
+  on.t.push(setTimeout(tuneStop,(at+.4)*1000))};
+window.addEventListener("hashchange",()=>setTimeout(()=>{if(TUNE_ON&&!$(".tl-hear"))tuneStop()},50));
 const tlShort=s=>{s=String(s).replace(/<[^>]+>/g,"");const c=s.search(/[.;:](\s|$)/);return (c>20&&c<110?s.slice(0,c):s.length>96?s.slice(0,92).replace(/\s+\S*$/,"")+" …":s)};
 
 /* adapter: the moments come from PARTS and READING; each bank line sits in the moment where it falls in the text (partOf) */
-const TL_WHOLE="The whole novella · tap a moment",TL_READ="Read it in the novella";
+const TL_WHOLE="The whole novella as a tune · tap a note",TL_READ="Read it in the novella";
 let TL_CACHE=null;
 function TL_GROUPS(){if(TL_CACHE)return TL_CACHE;const M=typeof MOMENTS!=="undefined"?MOMENTS:{};
   return TL_CACHE=ACTL.filter(a=>PRT[a.n]).map(a=>({n:a.n,tag:PRT[a.n].tag,bigQ:(M[a.n]||{}).bigQ,ms:arr(PRT[a.n].parts).map((p,k)=>{
@@ -9175,12 +9278,17 @@ function threadHTML(lit){
    <ul class="thread-nodes">${qs.map(q=>`<li><button type="button" class="th-node${L.has(q.id)?" lit":""}" data-act="explode" data-q="${q.id}" data-who="${esc(q.who)}" title="${esc(whoName(q.who,q)+": "+q.text)}"${frAllowed(q.act)?"":" disabled"}><span class="sr">${esc(whoName(q.who,q)+": "+q.text)}</span></button></li>`).join("")}</ul></li>`}).join("")}</ol>`}
 
 /* ---------- Arcs: how far each character cares for others, at the end of each stave (a reading, not a measurement) ---------- */
+/* drawn to the width of the screen, so the words stay readable on a phone; each line carries its own name at the end */
 function arcChart(on){
-  const W=640,H=260,L=44,B=34,T=14,Rg=16,xs=ARC_ST.length,iw=W-L-Rg,ih=H-T-B;
+  const ph=innerWidth<720,W=ph?360:780,H=ph?300:380,L=26,B=ph?28:52,T=14,Rg=18+Math.max(...ARCS_L.map(a=>a.label.length))*7.6,xs=ARC_ST.length,iw=W-L-Rg,ih=H-T-B;
   const X=i=>L+(xs>1?i*iw/(xs-1):0),Y=v=>T+ih-(v/10)*ih;
   const grid=[0,5,10].map(v=>`<line class="arc-grid" x1="${L}" x2="${W-Rg}" y1="${Y(v)}" y2="${Y(v)}"/><text class="arc-y" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join("");
-  const labs=ARC_ST.map((s,i)=>`<text class="arc-x" x="${X(i)}" y="${H-12}" text-anchor="${i===0?"start":i===xs-1?"end":"middle"}">${i+1}</text>`).join("");
-  const lines=ARCS_L.filter(a=>on[a.who]).map(a=>`<g class="arc-g" data-who="${esc(a.who)}"><polyline class="arc-line" fill="none" points="${a.pts.map((p,i)=>X(i)+","+Y(p.v)).join(" ")}"/>${a.pts.map((p,i)=>`<circle class="arc-pt" cx="${X(i)}" cy="${Y(p.v)}" r="5"><title>${esc(a.label+", "+ARC_ST[i]+": "+p.v+" out of 10")}</title></circle>`).join("")}</g>`).join("");
+  const two=s=>{const w=s.split(" ");let k=1,best=1e9;for(let n=1;n<w.length;n++){const d=Math.abs(w.slice(0,n).join(" ").length-w.slice(n).join(" ").length);if(d<best){best=d;k=n}}return [w.slice(0,k).join(" "),w.slice(k).join(" ")]};
+  const labs=ARC_ST.map((s,i)=>{const [a,b]=two(s),x=X(i).toFixed(1),an=i===0?"start":"middle",x0=i===0?L:x;return ph?`<text class="arc-x" x="${x}" y="${H-8}" text-anchor="middle">${i+1}</text>`:`<text class="arc-x" text-anchor="${an}"><tspan x="${x0}" y="${H-28}">${esc(a)}</tspan><tspan x="${x0}" y="${H-12}">${esc(b)}</tspan></text>`}).join("");
+  const shown=ARCS_L.filter(a=>on[a.who]),ends=shown.map(a=>({a,y:Y(a.pts[a.pts.length-1].v)})).sort((p,q)=>p.y-q.y),gap=ph?15:18;
+  ends.forEach((e,i)=>{if(i)e.y=Math.max(e.y,ends[i-1].y+gap)});
+  for(let i=ends.length-1,lim=T+ih+4;i>=0;i--){if(ends[i].y>lim)ends[i].y=lim;lim=ends[i].y-gap}
+  const lines=shown.map(a=>`<g class="arc-g" data-who="${esc(a.who)}"><polyline class="arc-line" fill="none" points="${a.pts.map((p,i)=>X(i).toFixed(1)+","+Y(p.v).toFixed(1)).join(" ")}"/>${a.pts.map((p,i)=>`<circle class="arc-pt" cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="5"><title>${esc(a.label+", "+ARC_ST[i]+": "+p.v+" out of 10")}</title></circle>`).join("")}<text class="arc-end" x="${(X(xs-1)+11).toFixed(1)}" y="${(ends.find(e=>e.a===a).y+4).toFixed(1)}">${esc(a.label)}</text></g>`).join("");
   return `<svg class="arc-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="A reading of how far each chosen character cares for others, from 0 to 10, at the end of each stave">${grid}${labs}${lines}</svg>`}
 /* the people map, after Hereafter's (9 Dec 2026): Scrooge at the centre, everyone else round him, each in a ring with
    their emblem and their name beneath; lines coloured and dashed by kind. A chosen person lights their own ties. */
@@ -9202,9 +9310,9 @@ VIEWS.arcs=()=>{
   return `${head(SITE.text,"Arcs and the map","How each character changes, and who is tied to whom. Both are readings: they are ways of seeing the novella, and not measurements of it.")}
   ${panel("arcs","How far do they care for others?",ARCS_L.length?`<p class="advice-label"><span class="badge lab-note">One reading, not a measurement</span> Zero is caring for no one but yourself. Ten is treating everyone as a fellow-passenger. You are meant to disagree with some of these numbers, and say why.</p>
    <div class="row arc-pick" role="group" aria-label="Who to show">${ARCS_L.map(a=>`<button type="button" class="tog" data-act="arcTog" data-who="${a.who}" aria-pressed="${!!on[a.who]}" data-who-c="${a.who}">${esc(a.label)}</button>`).join("")}</div>
-   <div class="arc-wrap">${arcChart(on)}<ol class="arc-key">${ARC_ST.map((s,i)=>`<li><b>${i+1}</b> ${esc(s)}</li>`).join("")}</ol></div>
-   <h4 class="lh">Why these numbers?</h4><div class="row" role="group" aria-label="Whose reasons">${ARCS_L.map(a=>`<button type="button" class="btn sm${a.who===who?" pri":""}" data-act="arcWho" data-who="${a.who}">${esc(a.label)}</button>`).join("")}</div>
-   ${A?`<ol class="arc-why">${A.pts.map((p,i)=>`<li><b>${esc(ARC_ST[i])}: ${p.v}</b> ${rich(p.why)}</li>`).join("")}</ol>`:""}
+   <div class="arc-two"><div class="arc-wrap">${arcChart(on)}<ol class="arc-key">${ARC_ST.map((s,i)=>`<li><b>${i+1}</b> ${esc(s)}</li>`).join("")}</ol></div>
+   <div class="arc-say"><h4 class="lh">Why these numbers?</h4><div class="row" role="group" aria-label="Whose reasons">${ARCS_L.map(a=>`<button type="button" class="btn sm${a.who===who?" pri":""}" data-act="arcWho" data-who="${a.who}">${esc(a.label)}</button>`).join("")}</div>
+   ${A?`<ol class="arc-why">${A.pts.map((p,i)=>`<li><b>${esc(ARC_ST[i])}: ${p.v}</b> ${rich(p.why)}</li>`).join("")}</ol>`:""}</div></div>
    <details class="fold"><summary>The same numbers as a table</summary><div class="fold-body matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Character</th>${ARC_ST.map((s,i)=>`<th scope="col">${i+1}</th>`).join("")}</tr></thead><tbody>${ARCS_L.map(a=>`<tr><th scope="row">${esc(a.label)}</th>${a.pts.map(p=>`<td>${p.v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`:empty("No arcs written yet"))}
   ${panel("map","Who is tied to whom",REL.length?`<p class="advice-label"><span class="badge lab-note">A map of the novella’s ties</span> Choose a character to see only their ties. Lines are coloured by kind.</p>
    <div class="row" role="group" aria-label="Whose ties">${relNodes().map(w=>`<button type="button" class="tog" data-act="mapPick" data-who="${w}" aria-pressed="${sel===w}">${esc(whoFirst(w))}</button>`).join("")}${sel?`<button type="button" class="btn sm" data-act="mapPick" data-who="">Show everyone</button>`:""}</div>

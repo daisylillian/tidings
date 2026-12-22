@@ -174,6 +174,9 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 ```
 `tools/check.mjs` checks every reference, that each phrase is inside its bank entry, the five lenses, gaps, tiers, counts, and the banned words.
 
+## `tune.js`
+`TUNE[stave] = [[height, reason], …]`, one entry per part in `PARTS`, in order. Height 0 (bottom line) to 9 (above the top line) is how warmly Scrooge treats other people in that moment. A reading, so keep the reason to one plain sentence that a pupil could argue with.
+
 ## Ids and checks
 - Idea ids: `R` Social responsibility, `P` Poverty and class, `G` Greed and fear, `K` Kindness and generosity, `I` Isolation and belonging, `T` Redemption and change, `C` Christmas and community, `F` Family and childhood.
 - Person ids: as listed under `people.js`. Staves 1 to 5 (and `"p"` for the preface on a quotation). Context eras: 1843, dickens, christmas, form, after.
