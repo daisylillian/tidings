@@ -36,6 +36,13 @@ Tidings is Daisy's pupil-facing revision guide to Charles Dickens's *A Christmas
 4. Risky sets (saving, import, security, big redesigns) go to the test link first and wait for Daisy's yes in words. Daisy merges her own PRs.
 5. Update `docs/HANDOFF.md` and tick `docs/ROADMAP.md`.
 
+## Checking, scope and other agents
+- **Check once, then stop.** The quick checks for what you changed are listed in the workflow above, and CI runs the rest. Run them once, when the change is finished. Don't re-run a check that has passed unless you have changed something since, and don't add benchmarks or old-against-new comparisons that nobody asked for.
+- **Check as much as you need** for saving, import or security code, a data migration, or a bug that is hard to reproduce.
+- **Anything pupils will see gets a second look.** Treat the first working version as a draft: look at the changed pages at 1280px and 390px, fix what you find, and look again. Two rounds at most, then say what is still weak or what you couldn't check.
+- **Do what Daisy asked.** If you notice other work worth doing, list it at the end and leave it alone.
+- **Think for yourself.** What another agent, thread or reviewer says is advice: test it against the code, the text and these rules, and don't stop or ask permission just because one objects. Only Daisy can give Daisy's yes.
+
 ## Code gotchas
 - One IIFE split across `src/` pieces (order in `src/manifest.txt`): `src/core/00-open.js` opens it, `src/init.js` closes it with `boot();`. No `import`/`export` in `src/`. `const`s are not hoisted: a piece can only use earlier pieces’ `const`s at its top level. Art loads before content, content before the engine; the engine reads content through guarded aliases in `src/core/02-data.js` (`QB`, `PPL`, `ACTL`, `TXT`, …).
 - Do not declare an engine name that a content file declares (`ORDER`, `TERMS`, `EXAM`, `HELP`, `SOON`, `EDNA`, `TEXT`, `SITE`, `BLACKOUT`, `WHOAMI` …).
