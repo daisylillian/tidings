@@ -1,33 +1,36 @@
-/* PORTRAITS (src/art/45-portraits.js): hand-coloured heads, ink line over flat washes, as in the plates of 1843.
-   The ink and the washes are fixed, because the mount behind them stays pale in every lighting. */
-.pt,.pt-map{--pi:#2b2520;--p-skin:#eccdb0}
-.pt :is([class^="pw-"],.pf){stroke:var(--pi);stroke-width:1.05px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.pt .pf{fill:var(--p-skin)}.pt .pfn{stroke:none}
-.pt .pfe{stroke-width:.9px}
-.pt .pc{fill:#d98f77;opacity:.38}.pt .pc2{fill:#cf6a58;opacity:.4}
-.pt .pe{fill:#fffdf6}.pt .pi{fill:var(--pi)}.pt .pb{fill:#d6b266;stroke:var(--pi);stroke-width:.6}
+/* PORTRAITS (src/art/45-portraits.js): the characters face on, an ink line over flat washes, like figures on a sheet for a toy
+   theatre. The ink and the washes are fixed, because the mount behind them stays pale in every lighting. */
+.pt,.pt-map{--pi:#2b2520;--p-skin:#f0d2b4}
+.pt :is([class^="pw-"],.pf){stroke:var(--pi);stroke-width:1.05px;stroke-linejoin:round}
+.pt .pz{fill:var(--pi);stroke:var(--pi);stroke-width:1px;stroke-linejoin:round}
+.pt .pf{fill:var(--p-skin)}
+.pt .pc{fill:#dc7a62;opacity:.5}.pt .pcl{fill:none;stroke:#b5402f;stroke-width:.7;stroke-linecap:round;opacity:.65}
+.pt .pi{fill:var(--pi)}.pt .phl{fill:#fff}.pt .ps{fill:#a08a5c;opacity:.55}.pt .pg-ghost .ps{fill:#7f98a1}
+.pt .pm{fill:#6b2320}.pt .pte{fill:#fffaf0}.pt .pmo{fill:#b9564a;stroke:var(--pi);stroke-width:.7}
 .pt .pk{fill:none;stroke:var(--pi);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
-.pt .ph{fill:none;stroke:var(--pi);stroke-width:.45;stroke-linecap:round;opacity:.55}
-.pt .phw{fill:none;stroke:#cfd6d2;stroke-width:.6;stroke-linecap:round;opacity:.45}
-.pt .pr{fill:none;stroke:#a3242c;opacity:.75}
-.pt .pl{fill:none;stroke:#4f5557;stroke-width:2.4}
-.pt .pw-plum{fill:#7d4a55}.pt .pw-plum2{fill:#95606a}.pt .pw-cap{fill:#f0ead8}.pt .pw-cap2{fill:#e2d8bd}
-.pt .pw-white{fill:#f7f2e4}.pt .pw-red{fill:#b8433f}.pt .pw-red2{fill:#a85149}
-.pt .pw-green{fill:#4f7259}.pt .pw-green2{fill:#3d5c48}.pt .pw-leaf{fill:#5f8a57}.pt .pw-cloth{fill:#6e8f70}
-.pt .pw-brown{fill:#a8805a}.pt .pw-brown2{fill:#7f5f43}.pt .pw-wood{fill:#b9925e}.pt .pw-straw{fill:#dcc083}
-.pt .pw-black{fill:#454540}.pt .pw-black2{fill:#2f2f2c}.pt .pw-iron{fill:#8e928e}.pt .pw-mourn{fill:#3f3d42}
-.pt .pw-hair{fill:#6b4a33}.pt .pw-hair2{fill:#8a6a48}.pt .pw-fair{fill:#d2a75f}.pt .pw-grey{fill:#b9b5a8}.pt .pw-wig{fill:#d8c7a0}
-.pt .pw-gold{fill:#d6b266}.pt .pw-blue{fill:#6f8894}
-.pt .pw-ghost{fill:#aebfc4}.pt .pw-ghost2{fill:#93a9b0}
-.pt .pw-void{fill:#33383a}.pt .pw-hole{fill:#0f1213}
-.pt .pglow{fill:#f3d27a;opacity:.35}.pt .pray{fill:#f6dd94;opacity:.8}
-.pt .pgl{fill:none;stroke:#d6a640;stroke-linecap:round}
-.pt .pice{fill:#cfe0e6;stroke:#6f8b96;stroke-width:.7;stroke-linejoin:round}
-.pt .psm{fill:none;stroke:#8c8a82;stroke-width:1.1;stroke-linecap:round;opacity:.7}
-.pt .pg-ghost{--p-skin:#d3dede;opacity:.86}
-.pt .pg-ghost .pc{opacity:0}
-.pt.sil-children,.pt-children{--p-skin:#dcc793}
-.pt.sil-future .pfe{--p-skin:#dcd6c6}
+.pt .ph{fill:none;stroke:var(--pi);stroke-width:.5;stroke-linecap:round;opacity:.62}
+.pt .phw{fill:none;stroke:#cfd6d2;stroke-width:.6;stroke-linecap:round;opacity:.5}
+.pt .pr{fill:none;stroke:#a3242c;stroke-width:1.5;stroke-linecap:round}
+.pt .pbl{fill:none;stroke:#5d7690;stroke-width:1.9;stroke-linecap:round}
+.pt .pl{fill:none;stroke:#3c4448;stroke-width:3}.pt .pl2{stroke-width:2.2}
+.pt .pb{fill:#e3c06c;stroke:var(--pi);stroke-width:.8}.pt .pbg{fill:none;stroke:var(--pi);stroke-width:.7;stroke-dasharray:1.4 1.2;opacity:.8}
+.pt .pw-plum{fill:#7d4a55}.pt .pw-plum2{fill:#9a6570}.pt .pw-cap{fill:#f3edda}.pt .pw-cap2{fill:#e0d4b6}
+.pt .pw-white{fill:#faf6ea}.pt .pw-red{fill:#bb4540}.pt .pw-red2{fill:#a4433f}
+.pt .pw-green{fill:#4f7a5c}.pt .pw-green2{fill:#365643}.pt .pw-leaf{fill:#5b8a53}.pt .pw-cloth{fill:#6e8f70}
+.pt .pw-brown{fill:#ab8259}.pt .pw-brown2{fill:#7f5e41}.pt .pw-wood{fill:#c19a64}.pt .pw-straw{fill:#e4cc8d}
+.pt .pw-black{fill:#4a4a45}.pt .pw-black2{fill:#34342f}.pt .pw-iron{fill:#9a9e99}.pt .pw-mourn{fill:#45434d}
+.pt .pw-hair{fill:#6f4a33}.pt .pw-hair2{fill:#99724a}.pt .pw-fair{fill:#dbb46a}.pt .pw-grey{fill:#c2beb2}.pt .pw-wig{fill:#e0d0a8}
+.pt .pw-gold{fill:#dfb965}.pt .pw-blue{fill:#6f8fa0}.pt .pw-hand{fill:#e4e0d2}
+.pt .pw-ghost{fill:#b4c5ca}.pt .pw-ghost2{fill:#93abb4}
+.pt .pw-void{fill:#31373b}.pt .pw-hole{fill:#0f1213}
+.pt .pglow{fill:#f3d27a;opacity:.35}.pt .pray{fill:#f3cf6b;opacity:.75}.pt .pray2{fill:#fdf0bd;stroke:#d6a640;stroke-width:1}
+.pt .pgl{fill:none;stroke:#d6a640;stroke-width:1.2;stroke-linecap:round}
+.pt .pice{fill:#cfe3ea;stroke:#5f7f8c;stroke-width:.7;stroke-linejoin:round}
+.pt .psm{fill:none;stroke:#8c8a82;stroke-width:1.2;stroke-linecap:round;opacity:.8}
+.pt .pw-grey2{fill:#9db0b7}
+.pt .pg-ghost{--p-skin:#dbe7e8;--pi:#33464e}.pt .pg-ghost .pw-white{fill:#eef4f3}
+.pt.sil-children{--p-skin:#e3cf98}
+.pt .pw-snow{fill:#e2eaeb}
 /* small movements: the jet of light breathes, the smoke climbs, and a tassel swings or an eye blinks when you point at them */
 .pt .pglow.an-gl,.pt .pray.an-gl{animation:pt-glow 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes pt-glow{0%,100%{opacity:.3}50%{opacity:.6}}
@@ -36,8 +39,8 @@
 .pt .pt-tas{transform-box:fill-box;transform-origin:50% 0}
 :is(.pc-main,.pg-c,.mount):is(:hover,:focus-visible) .pt .pt-tas{animation:pt-swing 1.6s ease-in-out}
 @keyframes pt-swing{25%{transform:rotate(16deg)}60%{transform:rotate(-11deg)}}
-.pt :is(.pe,.pi){transform-box:fill-box;transform-origin:50% 60%}
-:is(.pc-main,.pg-c,.mount):is(:hover,:focus-visible) .pt :is(.pe,.pi){animation:pt-blink .9s ease}
+.pt .pie{transform-box:fill-box;transform-origin:50% 60%}
+:is(.pc-main,.pg-c,.mount):is(:hover,:focus-visible) .pt .pie{animation:pt-blink .9s ease}
 @keyframes pt-blink{0%,40%,70%,100%{transform:none}55%{transform:scaleY(.08)}}
 html[data-calm] .pt *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.pt *{animation:none!important}}
