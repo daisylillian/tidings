@@ -328,12 +328,9 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
  ART.peek=`<svg ${NS} viewBox="0 0 64 64" class="art-peek" aria-hidden="true" focusable="false"><rect class="pk-jamb" x="44" y="0" width="20" height="64"/><g class="pk-head"><path class="pk-cut" d="M44 64V30C40 28 36 29 33 31C30 33 27 36 27 41L23 45L26.6 46.4C26 48 26.6 50 28 50.6C27.6 52 28.4 53.4 30 53.6C31.4 54 33 54 34 55C34.6 58 34.6 61 34.6 64Z"/><path class="pk-hat" d="M29 30H44V12H31Z"/><path class="pk-hl" d="M33 13.6V29M37 13.4V29M41 13.2V29" fill="none" stroke-width=".5"/><path class="pk-hat" d="M24 30.6C30 28.6 40 28.4 46 30V33C40 31.4 30 31.6 24 33.6Z"/><circle class="pk-eye" cx="30" cy="39.6" r="1.1"/><path class="pk-ln" d="M31 37.6Q33 36.8 34.6 37.8M27.4 47.6Q29.6 48.2 30.6 47.2M36 44Q38 48 37 52M40 34V60M42 34V60" fill="none" stroke-width=".6"/><g class="pk-sprig"><path class="pk-stem" d="M44 22C36 18 30 14 26 8" fill="none" stroke-width="1.4"/><ellipse class="pk-leaf" cx="30" cy="12" rx="4.6" ry="1.8" transform="rotate(-50 30 12)"/><ellipse class="pk-leaf" cx="34" cy="16" rx="4.6" ry="1.8" transform="rotate(20 34 16)"/><circle class="pk-berry" cx="27" cy="9" r="1.8"/><circle class="pk-berry" cx="30.4" cy="8" r="1.6"/></g></g></svg>`;
 
  /* ================= THE CHARACTERS: an engraved emblem in a gilt oval, 120 by 150 ================= */
- const PSYM={scrooge:["ledger","a ledger, ruled in columns"],marley:["chain","a chain of cash-boxes and padlocks"],fred:["holly","a sprig of holly"],bob:["scarf","a long white comforter"],
-  mrsc:["pudding","the pudding, with holly"],tim:["crutch","a little crutch"],fan:["house","a house in the snow: home"],fezziwig:["fiddle","a fiddle and bow"],belle:["locket","a locket on a chain"],
-  past:["flame","a clear jet of light"],present:["torch","a torch shaped like Plenty’s horn"],future:["phantom","a hooded shape, pointing"],children:["children","two children, close together"],
-  collectors:["purse","a purse and coins"],joe:["scales","a pair of scales"],narrator:["quill","a quill and ink"],_:["bust","a Victorian head in a top hat"]};
+ /* the characters themselves are drawn in 45-portraits.js; these two have no face to draw */
+ const PSYM={narrator:["quill","a quill and ink"],_:["bust","a Victorian head in a top hat"]};
  const mount=(id,label,body)=>`<svg ${NS} viewBox="0 0 120 150" class="sil sil-${id} st" role="img" aria-label="${label}"><ellipse class="m-fr" cx="60" cy="75" rx="57.6" ry="72.6"/><ellipse class="m-bg" cx="60" cy="75" rx="53.6" ry="68.6"/><ellipse class="m-ln" cx="60" cy="75" rx="55.4" ry="70.4"/><g class="cut cprop">${at(60,76,1.34,body)}</g></svg>`;
- ART.psym={};for(const k in PSYM)ART.psym[k]=PSYM[k][0];
  for(const k in PSYM)ART.person[k]=mount(k,"{{name}}: "+PSYM[k][1],S[PSYM[k][0]]());
 
  /* ================= THE MASTHEAD: a City street on Christmas Eve, 1200 by 170 ================= */

@@ -52,3 +52,4 @@ npm run check          # build, then views, journeys and saved work
 | 30 | 16 Dec 2026 | **live** 1797427297-33b3 | Phones: fold headings (Context card facts) at least 24px to tap; new shared check `check:a11y`. |
 | 31 | 17 Dec 2026 | **live** 1797499852-c0f8 | Visual polish: on a laptop the page sits 38px in from the edge, as on Hereafter and Commonplace, with the menu still on one line. |
 | 32 | 22 Dec 2026 | **live** 1797903485-35ba | The Timeline drawn as a tune, one note per moment, with Hear the tune; clearer Arcs chart; quotations wrap inside sentences; section numbers have no gaps. |
+| 33 | 22 Dec 2026 | **live** 1797908252-004b | Portraits for all fifteen characters; Menu, Search and Top always in reach; one-line trail on phones. |
