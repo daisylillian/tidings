@@ -28,6 +28,6 @@
  .pc-wrap{max-width:none;margin:0;perspective:none}
  .pc-face{width:148mm;min-height:105mm;box-sizing:border-box;margin:0 auto 6mm;border:1pt dashed #555!important;box-shadow:none!important;background:#fff!important;break-inside:avoid}
  .pc-front{padding:14mm}
- .pc-stamp{outline:0;border:1pt solid #000;background:#fff}
+ .pc-pic svg{max-height:62mm}
  .pc-back .ta{border:0;border-bottom:1pt solid #999;background:repeating-linear-gradient(to bottom,transparent 0 7.5mm,#bbb 7.5mm calc(7.5mm + .3pt))}
 }

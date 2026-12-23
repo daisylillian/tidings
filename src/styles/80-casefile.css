@@ -66,12 +66,13 @@
 /* Blackout */
 .bo-who{display:flex;flex-wrap:wrap;margin:0 0 12px}
 .bo-ask{font-family:var(--f-head);font-weight:700}
-.bo-page{background:var(--cv-paper);background-image:var(--grain);color:#1d1424;padding:18px;border-radius:2px;box-shadow:var(--lift)}
+/* a printed page: cream stock and black ink in every lighting, so the words that are left can be read */
+.bo-page{background:#fbf4e2;background-image:var(--grain);color:#1b1a16;padding:20px 24px;border:1px solid var(--rule-2);border-radius:2px;outline:1px solid #d9c9a3;outline-offset:-6px}
 .bo-line{margin:0 0 10px;line-height:2;font-family:var(--f-body)}
 .bo-w{font:inherit;color:inherit;background:none;border:0;padding:0 2px;border-radius:2px;cursor:pointer}
 .bo-w:hover{background:rgba(0,0,0,.08)}
-.bo-w.off{background:#141014;color:transparent;box-shadow:0 0 0 1px #141014;border-radius:1px 3px 2px 3px}
-.bo-w.off:hover{color:#6d6470}
+.bo-w.off{background:#1b1a16;color:transparent;box-shadow:0 0 0 1px #1b1a16;border-radius:1px 3px 2px 3px}
+.bo-w.off:hover{color:#9b9384}
 .bo-left{margin:12px 0}
 .bo-left .lab{display:block}
 

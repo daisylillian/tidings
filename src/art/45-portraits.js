@@ -198,10 +198,44 @@
   +S("red2","M40 101C48 108 72 108 80 101C85 104 85 112 79 114.6C68 119 52 119 41 114.6C35 112 35 104 40 101Z")+S("red2","M55 114L46 130L56 128L60 116L66 128L75 129L65 114Z")+C("pw-white",48,108,1)+C("pw-white",58,111,1)+C("pw-white",70,109,1)
   +L("M65 87L88 97",2.2)+S("white","M85 92H97C98 101 95 107 90.6 107S84.6 101 85 92Z")+P("psm","M91 88C86 80 96 76 91 68C87 62 95 58 92 50");
 
+ /* the four who speak only once, for Who said it?: the charwoman with her bundle, the man of business with the “monstrous chin”,
+    Belle’s husband home with a present, and Caroline’s husband, “careworn and depressed, though he was young” */
+ B.charwoman=()=>S("straw","M76 116C72 98 82 85 97 85C113 86 121 102 117 119C110 133 82 132 76 116Z")+L("M96 86C92 94 90 104 91 114M97 86C103 95 106 104 105 116",.7)+S("straw","M95 87C89 85 85 78 88 73C94 74 97 79 97 84C99 78 104 74 109 76C109 82 103 86 98 87Z")
+  +body("plum",108,45)+S("cloth","M36 106C45 100 53 104 60 109C67 104 75 100 84 106C96 114 97 132 92 150H28C23 132 24 114 36 106Z")+L("M36 108L62 152M84 108L58 152M28 124Q60 134 92 124M27 138Q60 148 93 138M46 104L40 150M74 104L80 150",.6)
+  +S2("grey","M43 56C36 60 33 72 37 84C41 88 46 84 46.6 76Z")+S("skin","M40 56C38.6 78 46 98 60 98S81.4 78 80 56C74 47 46 47 40 56Z")+shade(80,61,67,96,4.6,12,7)
+  +cheeks(13.4,79,5.4)+eyes(67.6,8.8,2.3)+L("M45.6 61.6Q50 57.4 55.6 60.4M74.4 59Q70 55 64.4 58.4",1.9)+L("M60 68C61.4 73 65 75 63.6 78.4Q60.8 80.4 57 78.4",1.2)
+  +grin("M49.6 84.6Q61 90 71.4 83Q70 94 61 94.4T49.6 84.6Z","M52.2 86Q61 89.8 69.2 84.6L68.4 87.6Q61 91.6 53.2 88.2Z")
+  +S("white","M62 14C40 11 26 25 31 47C46 40 76 40 90 47C95 27 82 15 62 14Z")+L("M58 15Q46 24 45 41M66 14.6Q76 24 77 41M61 14V39",.7)+H(80,22,5,1.6,3.2,3,8,.6)
+  +S("cap","M29 49C26 43 32 40.6 36 44C39 39 45 39.6 48 43C51 38 57 38.6 60.6 42C64 38.6 70 38 73 43C76 39.6 82 39 85 44C89 40.6 95 43 92 49C94 56 88 59.4 84 55.4C79 51 73 52 70 55C66 51 62 51.4 60 54C57 51 53 51 50 55C47 52 41 51 36.6 55.4C32 59.4 27 56 29 49Z")+L("M36 44Q35 50 36.6 55M48 43Q47.4 49 50 54.4M60.6 42Q59.6 48 60 53.6M73 43Q71 49 70 54.4M85 44Q83 49 84 55",.6);
+ B.businessman=()=>body("black",102,51)+H(16,128,9,2.6,-2.4,4,15,-1)+S2("black2","M42 104C31 110 29 124 38 135L47 129L45 141L57 156H60V128C51 121 45 113 42 104Z")
+  +S2("grey","M41 50C35 55 34 65 37 73C41 76 45 72 45 64Z")
+  +S("skin","M40 48C38.6 62 31 74 31.6 88C32.6 106 46 112 60 112S87.4 106 88.4 88C89 74 81.4 62 80 48Z")+shade(88,72,70,110,3.4,11,8)+L("M40 93Q48 104 60 104T80 93M47 107Q60 113 73 107",1)
+  +cheeks(17.6,80,6.6)+eyes(63.6,8.4,2.1)+L("M45 57.6Q50 54.8 55.4 57.6M75 57.6Q70 54.8 64.6 57.6",1.8)+L("M47 66.6Q51.6 68.6 56 66.8M64 66.8Q68.4 68.6 73 66.6",.7)
+  +L("M60 64C61.6 69 65.4 71.6 64 74.8Q60.8 77 56.6 74.8",1.3)+L("M51.6 86Q60 82.4 68.6 86.6",1.5)+L("M50 84.8Q50.8 86 50.4 87.6M70 85.4Q69.4 86.6 69.8 88",.8)
+  +S("white","M40 108C50 116 70 116 80 108L82 116C70 125 50 125 38 116Z")+S("red2","M55 118H65L68 131L60 138L52 131Z")+L("M60 120V136",.7)
+  +S("black2","M42 45L39 11C50 7 70 7 81 11L78 45C68 49 52 49 42 45Z")+H(70,12,7,1.5,.2,-1,18,0).replace('class="ph"','class="phw"')+S("grey","M40.8 33C52 37.6 68 37.6 79.2 33L78 44C68 48 52 48 42 44Z")
+  +S("black2","M27 44C34 39 39 42.6 41 43.6C52 47.6 68 47.6 79 43.6C81 42.6 86 39 93 44C90 51 74 53.6 60 53.6S30 51 27 44Z");
+ B.husband=()=>body("blue",106,46)+H(18,130,8,2.8,-2.4,3,14,-1)+S2("grey2","M44 104C34 110 32 122 38 131L46 127L44 138L58 156H60V126C52 121 47 113 44 104Z")
+  +S("skin","M38 55C37 78 45 97 60 97S83 78 82 55C80 43 72 39 60 39S40 43 38 55Z")+shade(82,61,66,96,5.4,12,8)
+  +S2("hair2","M37 56C33 66 35 80 42 88C47 88 47 80 45 72C44 66 44 62 45 56Z")+L("M39 62Q38 74 43 84M81 62Q82 74 77 84",.7)
+  +S("hair2","M36 62C30 44 42 28 60 29C80 27 92 44 84 62C82 54 78 49 72 45C62 50 50 50 44 44C40 50 37 56 36 62Z")+L("M44 44Q48 35 58 31M72 45Q70 36 62 30M40 48Q40 40 46 35",.7)+H(74,33,6,1.9,3,3,6,.8)
+  +cheeks(14,77,5.6)+eyes(66.6,9,2.4)+L("M46 59Q50 55.6 55 57.4M74 59Q70 55.6 65 57.4",1.7)+L("M60.4 67C62.6 71 65 73.6 63.4 76Q61.2 77.8 58.4 76.6",1.2)
+  +grin("M50 82Q60 86.4 70 82Q68.6 92 60 92T50 82Z","M52 83Q60 86.4 68 83L67.4 85.4Q60 88.4 52.6 85.4Z")
+  +S("white","M47 99C52 104 68 104 73 99L70 112L60 120L50 112Z")+S("red","M58 108C50 104 44 108 46 114C48 118 55 115 59 111ZM62 108C70 104 76 108 74 114C72 118 65 115 61 111Z")
+  +S("straw","M70 124L104 116L110 146L76 154Z")+P("pr","M86.6 120L92.6 150M72.8 138.6L107 130.6")+S("red","M87 120C80 118 78 110 83 109C87 109 88 115 88 119C88 113 92 107 96 109C99 113 94 119 88 120Z");
+ B.caroline=()=>body("brown2",107,43)+H(20,132,9,2.6,-2.8,3,14,-1)+S2("brown","M45 105C36 111 34 123 39 133L47 129L45 140L58 156H60V126C52 121 47 114 45 105Z")
+  +S2("skin","M41 62C36 60 34.6 69 38.6 73C40.6 75 43 73 43 70Z")
+  +S("skin","M42 52C41 66 43 74 46 80C49 89 54 94 60 94S71 89 74 80C77 74 79 66 78 52Z")+shade(77.6,60,66,92,3,12,7)+H(46.6,77,6,1,2.4,4.8,1.4,0)+H(73.4,77,5,-1,2.4,-4.4,1.4,0)
+  +S("hair","M40 62C32 50 36 34 52 32C58 25 78 26 82 38C88 46 84 56 80 62C79 55 76 50 71 48C66 53 60 47 56 52C52 47 47 50 44 53C42 56 41 59 40 62Z")+L("M52 32Q46 38 45 50M60 30Q56 40 57 50M70 32Q70 40 71 47M78 38Q79 46 78 53",.7)+H(72,33,6,1.8,2.6,3,6,.8)
+  +cheeks(11.8,76.6,3.6)+eyes(66.4,8.2,2.3)+L("M46.4 62.4Q49.6 58.2 55.4 57.4M73.6 62.4Q70.4 58.2 64.6 57.4",1.6)+L("M47.4 70.2Q51 72.4 55 70.6M65 70.6Q69 72.4 72.6 70.2M54 53.6Q60 51.8 66 53.6",.7)
+  +L("M60 65.6C61.6 70 64 73.6 63.4 76Q61.4 78 58.6 76.8",1.2)+L("M53.6 84.4Q60 88.4 66.4 84.4",1.4)
+  +S("cloth","M42 101C50 108 70 108 78 101C83 105 82 113 76 116L62 126H58L44 116C38 113 37 105 42 101Z")+L("M44 110Q52 116 58 125M76 110Q68 116 62 125M46 104Q60 112 74 104",.7);
+
  const label={scrooge:"a sharp old man in a nightcap, with frosty eyebrows and thin lips",marley:"a pale ghost, a kerchief bound about its head and chin, a chain across its chest",fred:"a laughing young man with a red muffler, holly in his buttonhole",bob:"a thin man in a tall hat and a long white comforter",
   mrsc:"a woman in a white cap with red ribbons",tim:"a small boy in a cap, with a crutch",fan:"a laughing little girl in a travelling bonnet",fezziwig:"a stout old man in a Welsh wig, laughing",belle:"a young woman in a mourning-dress, a tear on her cheek",
   past:"a child-like spirit with long white hair and a jet of light from its head",present:"a smiling giant with brown curls and a holly wreath",future:"a black hood with no face, one hand held out",children:"two ragged, scowling children under a robe",
-  collectors:"two portly gentlemen with a book for subscriptions",joe:"a grey-haired old man smoking a pipe"};
+  collectors:"two portly gentlemen with a book for subscriptions",joe:"a grey-haired old man smoking a pipe",charwoman:"a grinning woman in a mob cap, a bundle on her shoulder",businessman:"a stout man in a tall hat, with a very large chin",
+  husband:"a cheerful man with side-whiskers, holding a present",caroline:"a young man with a careworn face"};
  /* a hat or a pointing hand may break out over the top half of the frame; the robe that shelters the two children stays inside it */
  const LOW="M-10-14H132V75H113.6A53.6 68.6 0 0 1 6.4 75H-10V-14Z",ALL="M6.4 75A53.6 68.6 0 0 1 113.6 75A53.6 68.6 0 0 1 6.4 75Z";
  for(const k in B){const id="pt-"+k+"{{u}}";

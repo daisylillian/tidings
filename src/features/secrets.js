@@ -63,14 +63,14 @@ const eggsLeft=()=>EGGS.filter(e=>!eggFound(e.id));
 /* a found secret: no big pop-up. The thing you found gives a soft gilt ripple where it is, and Topper's card slides
    in at the foot of the page with the secret and a way to explode it. It waits while the pointer is over it and goes by
    itself; nothing flashes. The full riddle and reveal stay on Topper's list. */
-let EGGT=null;
+let EGGT=null,EGGAT=0;
 function eggPop(el){if(!el||!el.isConnected)return;el.classList.remove("egg-pop");void el.offsetWidth;el.classList.add("egg-pop");setTimeout(()=>el.classList.remove("egg-pop"),2400)}
 function eggReveal(e,quiet){
   const c=$("#eggcard");if(!c)return;const q=e.qid&&QUOTE(e.qid);
   c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("calling")}</span><div class="ec-body"><p class="ec-top">Secret found · ${U.eggs.length} of ${EGGS.length} on Topper’s list</p><h3 class="ec-h">${esc(e.riddle||"You found one.")}</h3><p class="ec-t">${rich(e.reveal||"")}</p>
    <p class="ec-row">${q?`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Explode</button>`:""}<button type="button" class="btn sm" data-go="edna">The list</button></p></div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
   c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
-  clearTimeout(EGGT);const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},quiet?7000:11000)};go();
+  EGGAT=Date.now();clearTimeout(EGGT);const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},quiet?7000:11000)};go();
   c.onmouseenter=()=>clearTimeout(EGGT);c.onmouseleave=go;c.onfocusin=()=>clearTimeout(EGGT)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const c=$("#eggcard");if(c&&!c.hidden)ACT.closeE()}});
 ACT.closeE=()=>{const c=$("#eggcard");if(c){c.classList.remove("in");c.hidden=true}clearTimeout(EGGT)};

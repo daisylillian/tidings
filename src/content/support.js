@@ -20,7 +20,7 @@ order:"In one sentence, say why Dickens shows the old Scrooge before the young o
 gap:"Choose one line from the game and write a sentence about the word that was missing. What does that one word do?",
 grade:"Take one paragraph you misjudged. Write the single sentence that would lift it.",
 review:"Pick one thing you got wrong today and write it out correctly in your own words, so it sticks.",
-cards:"Write one sentence on the back of a card that you could drop straight into an essay."
+cards:"Choose a card you have just used. Write one sentence about it that could go straight into an essay."
 };
 const CNOTES=[
 {id:"death",h:"A note before you read",where:["act.4","person.tim","person.joe"],text:"This page deals with death and grief, including the imagined death of a child. You can read it as a study of how the book works. If it is hard to read, take a break, or talk to someone you trust."},

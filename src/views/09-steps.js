@@ -73,7 +73,7 @@ function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last
   return `<header class="sbhero head"><div class="sbhero-t"><p class="sbkick">For grades 3 to 5</p><h2 class="h2" id="sb-h" tabindex="-1">Step by step</h2>
    ${ep?`<blockquote class="sbepi"><p>“${esc(ep.text)}”</p><cite>${esc(whoName(ep.who,ep))}, ${esc(actLabel(ep.act))}</cite></blockquote>`:""}
    <p class="lede">This route takes the novella in small pieces: the story, the characters, the themes and the quotations, then one paragraph of your own.</p></div>
-   ${artOf("sbhero")?`<figure class="sbhero-art" aria-hidden="true">${artOf("sbhero")}</figure>`:""}</header>
+   ${artOf("sbhero")?`<figure class="sbhero-art${SBST.filter(s=>sbDone(s.id)===3).map(s=>" k-"+s.id).join("")}${nextStep?" n-"+nextStep.id:""}" aria-hidden="true">${artOf("sbhero")}</figure>`:""}</header>
   <div class="sbshort sbthree"><p class="lab">In short</p><p class="sbsl"><span>This is a calmer way through A Christmas Carol.</span> <span>There are five steps.</span> <span>Each step has a few things to learn, and three ticks to keep it.</span></p>${sbSay("This is a calmer way through A Christmas Carol. There are five steps. Each step has a few things to learn, and three ticks to keep it.")}</div>
   <section class="sbsec" aria-labelledby="sb-path"><h3 class="ph3" id="sb-path">Your five steps</h3><p class="note">Do them in order. Tick the boxes at the end of each step.</p>
    <ol class="sbpath">${SBST.map(s=>{const d=sbDone(s.id);return `<li><button type="button" class="sbstep${d===3?" done":d?" part":""}" data-go="steps.${s.id}"><span class="n" aria-hidden="true">${s.n}</span>${artOf("sbs",s.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbs",s.id)}</span>`:""}<b>${esc(s.h)}</b><span class="sbgoal">${esc(s.goal)}</span><span class="sbst">${d===3?"Kept":d?d+" of 3 ticked":"Not started"}</span></button></li>`}).join("")}</ol>
@@ -82,7 +82,7 @@ function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last
    <div class="row" role="group" aria-labelledby="sb-aim">${aim.map(([v,g,t,d,s])=>`<button type="button" class="sbaimc${S.show===v?" on":""}" data-act="setShow" data-v="${v}" aria-pressed="${S.show===v}"><span class="sbg" aria-hidden="true">${g}</span><b>${t}</b><span>${d}</span><small>${s}</small></button>`).join("")}</div>
    <p class="note">This sets Show at the top of the page. You can change it any time.</p></section>
   <div class="sbtwo">
-   <section class="sbbox sbao" aria-labelledby="sb-ao"><p class="lab">What the examiner wants</p><h3 class="h3" id="sb-ao">Four things</h3>
+   <section class="sbbox sbao" aria-labelledby="sb-ao"><p class="lab">What the examiner wants</p><h3 class="h3" id="sb-ao">${["","One thing","Two things","Three things","Four things"][ao.length]||"The objectives"}</h3>
     <ul class="sbaol">${ao.map(a=>{const m=String(a.means||"").split(":");const t=m.length>1?m.slice(1).join(":").trim():String(a.means||"");return `<li><span class="ao-tag">${esc(a.ao)}</span> <span><b>${esc(m.length>1?m[0]:"")}.</b> ${esc(t.charAt(0).toUpperCase()+t.slice(1))} <span class="sbaom">${esc(a.marks)} marks</span></span></li>`}).join("")}</ul>
     <p class="row">${goBtn("exam","What each one looks like →","sm")}</p></section>
    <section class="sbbox sblev" aria-labelledby="sb-lev"><p class="lab">How Show works</p><h3 class="h3" id="sb-lev">What to learn first</h3>
@@ -103,7 +103,7 @@ function sbStory(b){const n=Math.min(SBSP.length,Math.max(1,parseInt(b,10)||1)),
    <p class="sbmounts" aria-hidden="true">${arr(m.people).map(sbMount).join("")}</p>
    <dl class="sbfour"><div><dt>What happens</dt><dd>${cover(rich(m.ev))}${sbSay(m.ev)}</dd></div><div><dt>How the people are</dt><dd>${cover(esc(m.who))}</dd></div><div><dt>Big ideas</dt><dd>${arr(m.idea).map(k=>`<button type="button" class="link sb-idealink" data-go="steps.ideas.${k}">${sbIdeaChip(k)}</button>`).join(" ")}</dd></div><div><dt>One phrase</dt><dd>${QUOTE(m.qid)&&QUOTE(m.qid).ex?`<button type="button" class="iq sbphrase" data-act="explode" data-q="${m.qid}" title="Explode this line">“${esc(m.quote)}”</button>`:`<span class="iq">“${esc(m.quote)}”</span>`} <span class="note">${esc(whoName(QUOTE(m.qid).who))}</span>${SBQ.some(q=>q.qid===m.qid)?` ${goBtn("steps.quotes."+m.qid,"Explode it","sm")}`:""}</dd></div></dl>
    <div class="row sbmnav">${prev?goBtn("steps.story."+(n-1),"← "+prev.t,"sm"):""}${next?goBtn("steps.story."+(n+1),next.t+" →","sm pri"):""}</div></article>
-   ${sbMC("story"+n,ask,opts,opts.indexOf(next?next.t:prev.t),next?`After ‘${esc(m.t)}’ comes ‘${esc(next.t)}’.`:`The play ends after ‘${esc(prev.t)}’.`)}</section>
+   ${sbMC("story"+n,ask,opts,opts.indexOf(next?next.t:prev.t),next?`After ‘${esc(m.t)}’ comes ‘${esc(next.t)}’.`:`The story ends after ‘${esc(prev.t)}’.`)}</section>
   ${fold("All ten at a glance",`<ol class="sbglance">${SBSP.map((x,k)=>`<li><button type="button" class="link" data-go="steps.story.${k+1}"><b>${k+1}. ${esc(x.t)}</b></button> ${esc(x.ev.split(/(?<=\.)\s/)[0])}</li>`).join("")}</ol>`,{cls:"sbfold"})}
   ${sbWords(st)}${sbFoot(st)}`}
 /* the same options in the same order every time the page is drawn (so a rerender does not shuffle them) */
@@ -116,13 +116,13 @@ function sbPeople(b){const st=sbStep("people"),cur=SBPE.find(p=>p.id===b);
    return sbHead(st)+`<section class="sbsec sbperson" aria-labelledby="sb-p" data-who="${esc(cur.id)}"><p class="row"><button type="button" class="btn sm" data-go="steps.people">← All the characters</button></p>
     <article class="sbcard"><div class="sbpt">${personArt(cur.id,"big")}<div><h3 class="h3" id="sb-p">${esc(P?P.name:whoName(cur.id))}</h3>${P&&P.arc?`<p><span class="chip arc arc-${pcls(P.arc)}">${esc(arcLabel[P.arc]||P.arc)}</span></p>`:""}</div></div>
     <dl class="sbfour"><div><dt>Who</dt><dd>${cover(esc(cur.who))}</dd></div><div><dt>What they want</dt><dd>${cover(esc(cur.wants))}</dd></div><div><dt>How they end</dt><dd>${cover(esc(cur.end))}</dd></div><div><dt>Do they change?</dt><dd><b>${esc(sbChangeLabel(cur))}</b> ${esc(cur.how)}</dd></div></dl>
-    ${P&&P.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(P,true)}</p>`:""}
+    ${P&&P.path?`<p class="path-row"><span class="lab">${arr(P.path).filter(Boolean).length>1?"One word for each stave:":"In one word:"}</span> ${pathHTML(P,true)}</p>`:""}
     ${P&&P.first&&QUOTE(P.first)?`<p class="sbq1"><span class="lab">A line to know</span> ${qchip(P.first)}</p>`:""}
     <div class="row sbmnav">${prev?goBtn("steps.people."+prev.id,"← "+(PERSON(prev.id)||{}).name,"sm"):""}${next?goBtn("steps.people."+next.id,((PERSON(next.id)||{}).name||"")+" →","sm pri"):""}${goBtn("person."+cur.id,"The full page for this person","sm")}</div></article></section>
     ${sbWords(st)}${sbFoot(st)}`}
   const k=V.sb.pi%SBPE.length,t=SBPE[k],others=SBPE.filter(x=>x!==t),opts=shuffleStable([t].concat(others.slice(k%3,k%3+2)).map(x=>(PERSON(x.id)||{}).name||x.id),k),nm=(PERSON(t.id)||{}).name||t.id;
   return sbHead(st)+`<section class="sbsec" aria-labelledby="sb-who"><h3 class="ph3" id="sb-who">The characters</h3><p class="note">Tap a character to see who they are, what they want and how they end.</p>
-   <ul class="sbpeople">${SBPE.map(p=>{const P=PERSON(p.id);return `<li><button type="button" class="sbpc" data-go="steps.people.${p.id}" data-who="${esc(p.id)}">${personArt(p.id)}<b>${esc(P?P.name:p.id)}</b><span class="sbchg sbchg-${esc(p.change)}">${esc(sbChangeLabel(p))}</span></button></li>`}).join("")}</ul>
+   <ul class="sbpeople">${SBPE.map(p=>{const P=PERSON(p.id);return `<li><button type="button" class="sbpc" data-go="steps.people.${p.id}" data-who="${esc(p.id)}">${personArt(p.id)}<b>${esc(P?P.name:p.id)}</b><span class="sbchg sbchg-${esc(p.change)}">${esc({yes:"Changes",no:"Does not change",little:"Changes a little"}[p.change]||"")}</span></button></li>`}).join("")}</ul>
    ${sbMC("who"+k,`Who wants this? “${esc(t.wants)}”`,opts,opts.indexOf(nm),`${nm}. ${t.how}`)}
    <p class="row"><button type="button" class="btn sm" data-act="sbNextQ">Another question</button></p></section>
   ${sbWords(st)}${sbFoot(st)}`}
@@ -152,7 +152,7 @@ function sbQCard(q){const Q=QUOTE(q.qid),d=sbQDone(q.qid);
    <div class="row"><button type="button" class="btn pri sm" data-go="steps.quotes.${q.qid}">Explode it</button>${sbSay(Q.text)}<span class="sbqd" aria-label="${d} of 3 ticks">${d===3?"Kept":d?d+" of 3":""}</span></div></li>`}
 function sbQuotes(b){const st=sbStep("quotes");if(b&&sbBy(b))return sbQuote(sbBy(b));
   const grp=t=>SBQ.filter(q=>q.tier===t);
-  const how=[["Say it","Read it aloud three times."],["Mean it","Say it in plain English."],["See it","Picture it. What do you see?"],["Place it","Who says it? In which part of the play?"],["Use it","Write one sentence about it."]];
+  const how=[["Say it","Read it aloud three times."],["Mean it","Say it in plain English."],["See it","Picture it. What do you see?"],["Place it","Who says it? In which stave?"],["Use it","Write one sentence about it."]];
   return sbHead(st)+`<section class="sbsec" aria-labelledby="sb-qh"><h3 class="ph3" id="sb-qh">How to learn a quotation</h3><ol class="sbhow">${how.map((h,i)=>`<li><span class="n">${i+1}</span><b>${h[0]}</b><span>${h[1]}</span></li>`).join("")}</ol>
    <div class="sbforget"><p class="lab">If you forget a quotation</p><p>Do not freeze. Describe the moment instead: ‘When the two gentlemen ask for money for the poor, Scrooge asks if the prisons and workhouses are still open.’ Then explain it. It still counts as evidence.</p></div></section>
   <section class="sbsec" aria-labelledby="sb-m6"><h3 class="ph3" id="sb-m6">${sbTierBadge("m")} The ${grp("m").length} to know</h3><p class="note">Learn these first. Each has five questions to answer and a sentence to build.</p><ul class="sbquotes">${grp("m").map(sbQCard).join("")}</ul></section>

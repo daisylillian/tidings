@@ -85,7 +85,7 @@ dialog.ex-dlg::before,dialog.ex-dlg::after{content:none;display:none}
 .ex-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
 .ex-ctl .seg button{min-height:36px;font-size:.84rem;padding:4px 11px}
 .xnav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);margin:0 0 14px}
-.xnav .lab{color:var(--muted);text-align:center}
+.xnav .lab{color:var(--muted);text-align:center}.xnav .btn{white-space:nowrap;flex:none}
 .xsup{border:1px dashed var(--rule-2);background:color-mix(in oklab,var(--card),var(--paper) 50%);padding:10px 14px;margin:0 0 16px;border-radius:2px}
 .xsup>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;min-height:30px}
 .xsup>summary::-webkit-details-marker{display:none}
@@ -117,7 +117,7 @@ dialog.ex-dlg::before,dialog.ex-dlg::after{content:none;display:none}
 .ex-dlg .xp-p{font-size:.88rem;color:var(--muted);font-style:normal;margin:0 0 8px}
 .ex-dlg .xp-note .ta{min-height:58px;border:1px dashed var(--rule-2);background:color-mix(in oklab,var(--card),var(--paper) 40%)}
 .ex-dlg .showm,.lens-strip .showm{background:none;border:0;border-bottom:1px solid var(--lc,var(--red));border-radius:0;padding:0;min-height:24px;margin-top:6px;font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.06em;font-size:.86rem;color:var(--lc,var(--red));cursor:pointer}
-.ex-dlg .lmodel{font-family:var(--f-body);font-style:italic;font-size:.98rem;line-height:1.5;background:color-mix(in oklab,var(--card),var(--lc,var(--gilt)) 8%);border-left:2px solid var(--lc,var(--gilt));padding:6px 10px;margin:8px 0 0}
+.ex-dlg .lmodel{font-family:var(--f-body);font-style:italic;font-size:.98rem;line-height:1.5;background:color-mix(in oklab,var(--card),var(--lc,var(--gilt)) 8%);border:1px solid color-mix(in oklab,var(--lc,var(--gilt)),transparent 50%);padding:8px 12px;margin:8px 0 0}
 /* the scaffold fades: Prompted drops the longer prompt; Icons keeps only the ring and the name; Alone keeps one box */
 .ex-dlg .xp[data-lvl="2"] .xp-p{display:none}
 .ex-dlg .xp[data-lvl="3"] :is(.xp-p,.xp-core,.xp-ao){display:none}
@@ -129,14 +129,14 @@ dialog.ex-dlg::before,dialog.ex-dlg::after{content:none;display:none}
 .xtip{font-style:italic;color:var(--muted);margin:6px 0 12px}
 .ex-dlg .xb-rev{display:block;width:100%;text-align:left;border:1px dashed var(--rule-2);background:none;padding:10px 14px;line-height:1.5;font-style:italic;color:var(--ink);cursor:pointer}
 .ex-dlg .xb-rev .mono{display:block;font-style:normal;color:var(--red)}
-.ex-dlg .xb-into{border-left:2px solid var(--red);padding:6px 12px;margin:8px 0 0}
+.ex-dlg .xb-into{border:1px solid var(--rule-2);background:color-mix(in oklab,var(--card),var(--paper) 40%);padding:12px 16px;margin:8px 0 0}
 .xuse{display:grid;gap:18px;margin:18px 0 12px;padding-top:16px;border-top:3px double var(--rule-2)}
 @media (min-width:820px){.xuse{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 .ex-dlg .ex-box{background:none;border:0;box-shadow:none;transform:none;padding:0;counter-increment:none}
 .xuse .lab{color:var(--red);margin:0 0 6px}
 .xclaim{font-family:var(--f-poster);font-size:1.18rem;line-height:1.4;margin:0 0 10px;font-variation-settings:"opsz" 30,"SOFT" 100}
 .xclaim .lab{display:block;color:var(--port);font-family:var(--f-mono);font-size:.82rem;margin:0 0 2px}
-.ex-dlg .xuse-ctx{background:color-mix(in oklab,var(--card),var(--gilt) 9%);border-left:3px solid var(--l-a);padding:12px 14px}
+.ex-dlg .xuse-ctx{background:color-mix(in oklab,var(--card),var(--gilt) 9%);border:1px solid color-mix(in oklab,var(--l-a),transparent 45%);padding:12px 14px}
 .ex-dlg .xb-chain{display:grid;gap:8px}@media (min-width:640px){.ex-dlg .xb-chain{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
 .ex-dlg .xb-chain .mono{font-variant-caps:small-caps;color:var(--muted);font-size:.84rem;margin:0 0 4px}
 .ex-dlg .xb-here{background:color-mix(in oklab,var(--card),var(--red) 8%);border:1px solid var(--rule-2);padding:8px 10px}
@@ -164,7 +164,7 @@ dialog.ex-dlg{max-width:min(1120px,calc(100vw - 24px))}
 .art-peek .pk-eye{fill:var(--ink)}.art-peek .pk-ln{stroke:var(--ink);opacity:.55}
 .edna-peek{filter:drop-shadow(0 1px 0 var(--rule-2))}
 /* the character's object to look out for: a ruled note, not a tilted sticky label */
-.prop{transform:none!important;background:none!important;border-left:2px solid var(--gilt);padding:2px 0 2px 12px!important;font-family:var(--f-body);font-size:1.02rem}
+.prop{transform:none!important;background:none!important;padding:0!important;font-family:var(--f-body);font-size:1.02rem}
 .prop .lab{color:var(--red);margin-right:4px}
 /* a stave's moments, each a door into Read the novella */
 .mo-list{list-style:none;margin:0;padding:0;display:grid;gap:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:24px}
