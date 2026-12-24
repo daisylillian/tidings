@@ -162,7 +162,6 @@ dialog.ex-dlg{max-width:min(1120px,calc(100vw - 24px))}
 .art-peek .pk-cut{fill:var(--card);stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
 .art-peek .pk-hat{fill:var(--ink)}.art-peek .pk-hl{stroke:var(--card);opacity:.5}
 .art-peek .pk-eye{fill:var(--ink)}.art-peek .pk-ln{stroke:var(--ink);opacity:.55}
-.edna-peek{filter:drop-shadow(0 1px 0 var(--rule-2))}
 /* the character's object to look out for: a ruled note, not a tilted sticky label */
 .prop{transform:none!important;background:none!important;padding:0!important;font-family:var(--f-body);font-size:1.02rem}
 .prop .lab{color:var(--red);margin-right:4px}

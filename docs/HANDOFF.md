@@ -155,3 +155,10 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **Headings** (`src/content/phrases.js`) say what the page is for; a tool the sites share has the same heading on each.
 - **Faults found**: on a character’s page the one-word summaries of the journey were matched to the wrong staves for anyone who is not in every stave (Fred, Bob, Tiny Tim); they are matched by stave now (`arr(p.path)[+k-1]`). Blackout’s page was dark on dark at night. The chosen context card, the lens icons and the envelope lost their lines at night.
 - No coloured stripes down the left edge of a box anywhere: a box is ruled all round. A dotted line down a list of moments, and the marker on the chosen item, stay.
+
+## More its own, and new tools (24 Dec 2026)
+- **The lamplighter** (`src/art/47-scenes.js`; keyframes in `src/styles/99zzzzzzzzzzzzz-scenes.css`): a jointed paper figure. The street is a still picture; the prints, the man and the snow are layers over it (`.ll-over`). He takes three strides from lamp to lamp in 2.3 s, his feet stay where they land, and he stops standing. If the lamps move, the keyframes must be worked out again: the stride has to equal a third of the gap.
+- **Topper** (`ART.peek` in `src/art/40-engravings.js`): drawn again as a toy-theatre figure in his blindfold, and he feels his way out from behind the tabs (`eggCorner()` in `src/features/secrets.js`).
+- **Then and now** and **Break the chain** (`src/features/carolgames.js`; pairs in `src/content/thennow.js`, `THENNOW`): Stave 1 lines matched to the Stave 5 lines that answer them, on a sheet with a fold; and ten links of Scrooge's own chain, one broken by each right answer. Saved in `play.thennow`, `play.chain` and `thennow_line` under `U.notes`.
+- **Timeline**: each stave's scene stands beside its heading. Trail and page titles name the step.
+- **Not done**: “monthly parts” with a number and a price on the staves. *A Christmas Carol* came out whole, on 19 December 1843, so a serial wrapper would teach something untrue.

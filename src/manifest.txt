@@ -36,6 +36,7 @@ src/views/15-extract.js
 src/views/14-organiser.js
 src/features/hub.js
 src/features/evidence.js
+src/features/carolgames.js
 src/features/recall.js
 src/features/soon-planner.js
 src/views/10-book-classroom.js

@@ -28,3 +28,6 @@ Hand-coloured line engravings, after the 1843 hand-coloured plates and the Victo
 `ART.emblem`, `page`, `game`, `symbol`, `sbs`, `sbm`, `idea`, `plate`, `cover`, `era`, `headpiece`, `sbhero`, `write` (keyed by the tool, as in `#write.<tool>`), `pcard` (`p` for the preface, `1` to `5`), `person` (with `_` for anyone else), `stage`, `lamp`, `bell`, `seal`, `ribbon`, `calling`, `peek`, plus `lens`, `lens5`, `lensIcon`, `pin`, `pinned`, `stairs` from `00-art.js`. `ART.kit` hands the drawing tools of `40-engravings.js` to later art files. A missing key draws nothing.
 
 On a dark page an emblem’s ink turns cream (`--st-ink`). A symbol whose lines are drawn on its own cream paper needs its ink kept dark there, as the envelope’s is in `99zzzzzzzzzzzzz-scenes.css`.
+
+## Movement
+- **Anything that walks** (24 Dec 2026) is jointed at hip and knee, and the foot on the ground must not slide. Work out the stride from the distance, then the keyframes. End on a standing pose.

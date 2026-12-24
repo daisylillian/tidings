@@ -27,7 +27,7 @@ reveal:"“Darkness is cheap, and Scrooge liked it.” Light runs through the bo
 reveal:"In Stave 5 Scrooge runs to the window: “Golden sunlight; Heavenly sky; sweet fresh air; merry bells.” The weather of Stave 1 has changed with him."},
 {id:"s12",riddle:"Tap the thing each character carries, on every character’s page.",how:"props-all",hint:"The line that starts ‘Carries’ or names their object.",
 reveal:"Objects carry the argument in this book: a chain, a crutch, a torch, a coal-scuttle. Each one is something you can quote and explain."},
-{id:"s13",riddle:"Topper is playing blind man’s buff. Catch him when he peeks in.",how:"edna-corner",hint:"He comes in from the corner after you have opened a few pages.",
+{id:"s13",riddle:"Topper is playing blind man’s buff. Catch him when he peeks in.",how:"edna-corner",hint:"He comes up behind the tabs at the top of the page after you have opened a few pages.",
 reveal:"At Fred’s party Topper plays blind man’s buff and, the narrator says, can see perfectly well through his blindfold. One reading: even the party games in this book are about choosing what to see."},
 {id:"s14",riddle:"Get every answer right in Who said it?",how:"perfect-who",hint:"Games, Who said it?",
 reveal:"Who says a line changes what it means: Scrooge’s own words sound very different when the Spirit says them back to him in Stave 3."},

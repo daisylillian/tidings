@@ -406,6 +406,21 @@ const JOURNEYS = {
     ok(await noOverflow(page), "models fit a phone");
     clean(errors); await ctx.close();
   },
+  async "games: Then and now pairs the staves, and Break the chain loses its links"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "games.thennow");
+    for (let i = 0; i < 60 && !(await page.locator('[data-act="tnNext"]').count()); i++) { const o = page.locator(".tn-wait .opt"); await o.nth(i % await o.count()).click(); }
+    ok(await page.locator(".tn-row.done .tn-why").count() === 4, "four pairs found, each with what has changed");
+    ok(await noOverflow(page), "the sheet fits a phone");
+    await goto(page, "games.chain");
+    const left = () => page.$eval(".lk-n b", e => +e.textContent);
+    const n0 = await left(); await page.locator(".lk .opt").first().click(); const n1 = await left();
+    const right = await page.locator(".lk .opt.right").count() === 1 && await page.locator(".lk .opt.wrong").count() === 0;
+    ok(n0 === 10 && n1 === n0 + (right ? -1 : 1), "a right answer breaks a link and a wrong one forges another");
+    for (let i = 0; i < 4; i++) { await page.click('[data-act="lkgNext"]'); await page.locator(".lk .opt").first().click(); }
+    ok(await noOverflow(page), "the chain fits a phone");
+    clean(errors); await ctx.close();
+  },
   async "classroom and Present"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "classroom");

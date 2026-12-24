@@ -2,7 +2,7 @@
    The content (EDNA) says which secrets exist: {id, riddle, how (a mechanic id), arg, hint, qid?, reveal}. The engine implements the mechanics:
      type            arg is the word, typed anywhere on the page (not in a box) or into Search and Enter. Several words: arg "a|b"
      bell3           tap the bell in the masthead arg times (3)
-     edna-corner     Topper looks in from the corner of the page a few pages into a visit; tap him
+     edna-corner     Topper comes up behind the tabs in the masthead, a few pages into a visit; tap him
      dim             tap the candle on the title page: the light dims gently and comes back
      morning         in Settings switch Morning on, then off
      props-all       tap the “Look out for” line on arg (6) different characters’ pages
@@ -44,7 +44,7 @@ function eggHowText(e){const n=e.need;
   switch(e.mech){
    case "type":return "type “"+arr(e.words).join("” or “")+"” anywhere on the page, or into Search";
    case "doorbell":return "tap the bell in the masthead "+(n||3)+" times";
-   case "corner":return "wait for Topper to look in from a corner of the page, then tap him";
+   case "corner":return "wait for Topper to come up behind the tabs at the top of the page, then tap him";
    case "props":return "tap the “Look out for” line on "+(n||"each")+" different characters’ pages";
    case "morning":return "in Settings, switch Morning on, then off again";
    case "evening":return "open the page after six in the evening";
@@ -128,12 +128,15 @@ ACT.bell=()=>{
   R.dataset.bell="";setTimeout(()=>{delete R.dataset.bell},700);
   if(!S.rung){S.rung=true;save();toast("Ding, dong, bell.")}
   EGGS.filter(e=>e.mech==="doorbell"&&!eggFound(e.id)&&bellTaps.length>=(e.need||3)).forEach(e=>{bellTaps=[];eggFind(e)})};
-/* Topper in the corner */
-let CORNER={shown:0,at:0};
-function eggCorner(){const e=eggsLeft().find(x=>x.mech==="corner");if(!e||RENDERS<4||RENDERS-CORNER.at<(CORNER.shown>=3?12:5))return;
-  CORNER.shown++;CORNER.at=RENDERS;const b=$("#edna-peek");b.innerHTML=art("peek");b.dataset.corner=String(CORNER.shown%2);b.hidden=false;b.classList.add("in");
-  setTimeout(()=>{b.classList.remove("in");setTimeout(()=>{b.hidden=true},600)},7000)}
-ACT.ednaPeek=()=>{const b=$("#edna-peek");b.hidden=true;EGGS.filter(e=>e.mech==="corner"&&!eggFound(e.id)).forEach(e=>eggFind(e))};
+/* Topper comes up behind the tabs (or, on a phone, behind the Menu button), blindfolded and feeling about, and goes again if
+   nobody catches him. He stays in the masthead and never stands over the page (Dec 2026). */
+let CORNER={shown:0,at:0,t:0};
+function eggCorner(){const e=eggsLeft().find(x=>x.mech==="corner"),b=$("#edna-peek");if(!b||!b.hidden||!e||RENDERS<4||RENDERS-CORNER.at<(CORNER.shown>=3?12:5))return;
+  CORNER.shown++;CORNER.at=RENDERS;b.innerHTML=art("peek");b.hidden=false;
+  const row=[$("#tabs"),$("#menu-btn")].find(x=>x&&x.offsetHeight);if(row)b.style.top=(row.offsetTop-b.offsetHeight)+"px";
+  void b.offsetWidth;b.classList.add("in");clearTimeout(CORNER.t);CORNER.t=setTimeout(topperOut,14000)}
+function topperOut(){const b=$("#edna-peek");if(!b)return;b.classList.remove("in");setTimeout(()=>{if(!b.classList.contains("in"))b.hidden=true},700)}
+ACT.ednaPeek=()=>{clearTimeout(CORNER.t);topperOut();EGGS.filter(e=>e.mech==="corner"&&!eggFound(e.id)).forEach(e=>eggFind(e))};
 /* sound: off by default (Settings → Sound); synthesised, no files */
 let AC=null;
 function tone(f,t0,dur,vol,type){try{if(!S.sound)return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();

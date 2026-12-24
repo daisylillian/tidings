@@ -166,7 +166,7 @@
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={review:"review",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"chain",ladder:"stairs"};
+ const GM={review:"review",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */
@@ -323,8 +323,15 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
  ART.ribbon=`<svg ${NS} viewBox="0 0 24 40" class="ribbon-svg" aria-hidden="true" focusable="false"><path d="M4 0H20V38L12 31L4 38Z" fill="currentColor"/><path d="M7 0V30" stroke="#fff" stroke-opacity=".25" stroke-width="1"/></svg>`;
  /* a secret's card: a Christmas card */
  ART.calling=emb(S.card(),"ec-card");
- /* Topper, looking in from the corner: the brim of a hat, an eye and a sprig of mistletoe held up */
- ART.peek=`<svg ${NS} viewBox="0 0 64 64" class="art-peek" aria-hidden="true" focusable="false"><rect class="pk-jamb" x="44" y="0" width="20" height="64"/><g class="pk-head"><path class="pk-cut" d="M44 64V30C40 28 36 29 33 31C30 33 27 36 27 41L23 45L26.6 46.4C26 48 26.6 50 28 50.6C27.6 52 28.4 53.4 30 53.6C31.4 54 33 54 34 55C34.6 58 34.6 61 34.6 64Z"/><path class="pk-hat" d="M29 30H44V12H31Z"/><path class="pk-hl" d="M33 13.6V29M37 13.4V29M41 13.2V29" fill="none" stroke-width=".5"/><path class="pk-hat" d="M24 30.6C30 28.6 40 28.4 46 30V33C40 31.4 30 31.6 24 33.6Z"/><circle class="pk-eye" cx="30" cy="39.6" r="1.1"/><path class="pk-ln" d="M31 37.6Q33 36.8 34.6 37.8M27.4 47.6Q29.6 48.2 30.6 47.2M36 44Q38 48 37 52M40 34V60M42 34V60" fill="none" stroke-width=".6"/><g class="pk-sprig"><path class="pk-stem" d="M44 22C36 18 30 14 26 8" fill="none" stroke-width="1.4"/><ellipse class="pk-leaf" cx="30" cy="12" rx="4.6" ry="1.8" transform="rotate(-50 30 12)"/><ellipse class="pk-leaf" cx="34" cy="16" rx="4.6" ry="1.8" transform="rotate(20 34 16)"/><circle class="pk-berry" cx="27" cy="9" r="1.8"/><circle class="pk-berry" cx="30.4" cy="8" r="1.6"/></g></g></svg>`;
+ /* Topper, playing blind man's buff: a toy-theatre figure, face on, blindfolded, feeling about in front of him */
+ {const I="var(--st-ink,#222b25)",sk="#f0d2b4",w=(c,d,k)=>`<path d="${d}" style="fill:${c};stroke:${I};stroke-width:${k||1.6};stroke-linejoin:round"/>`,l=(d,k,c)=>`<path d="${d}" style="fill:none;stroke:${c||I};stroke-width:${k||1.4};stroke-linecap:round;stroke-linejoin:round"/>`;
+ ART.peek=`<svg ${NS} viewBox="0 0 96 78" class="art-peek" aria-hidden="true" focusable="false">`
+  +w("#4a5a4f","M22 80C22 62 32 55 41 53H55C64 55 74 62 74 80Z")+w("#f6f1e2","M41 53L48 66L55 53Z")+w("#bb4540","M40 56L48 60L56 56V64L48 61L40 64Z",1.2)
+  +`<g class="tp-arm tp-l">${l("M29 66L15 56L11 46",8.6)}${l("M29 66L15 56L11 46",5.6,"#4a5a4f")}${w(sk,"M7 45C4 40 5 36 7 36.6L9 40L9.4 34C10 32 12 32 12 34.4L12.6 39.6L15 36C16.6 34.8 18 36 17 38.4L15.6 44.6C14.6 48 9 48.4 7 45Z",1.2)}</g>`
+  +`<g class="tp-arm tp-r">${l("M67 66L81 56L85 46",8.6)}${l("M67 66L81 56L85 46",5.6,"#4a5a4f")}${w(sk,"M89 45C92 40 91 36 89 36.6L87 40L86.6 34C86 32 84 32 84 34.4L83.4 39.6L81 36C79.4 34.8 78 36 79 38.4L80.4 44.6C81.4 48 87 48.4 89 45Z",1.2)}</g>`
+  +`<g class="tp-head">${w(sk,"M34 28C34 42 39 53 48 53S62 42 62 28C62 18 34 18 34 28Z")}${w("#6f4a33","M33 32C28 18 36 9 48 9S68 18 63 32C61 26 58 22 54 21C46 23 38 22 36 24C34 27 34 29 33 32Z")}<circle cx="39.6" cy="42.6" r="3.2" style="fill:#dc7a62;opacity:.6"/><circle cx="56.4" cy="42.6" r="3.2" style="fill:#dc7a62;opacity:.6"/>`
+  +w("#bb4540","M33 29Q48 25 63 29V37Q48 34 33 37Z")+w("#bb4540","M62 31L72 26L70 32L75 36L63 35Z",1.3)+[[39,32],[45,30.6],[51,30.6],[57,32]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.2" style="fill:#f6f1e2"/>`).join("")
+  +l("M48 37.6V41.4H46",1.2)+w("#6b2320","M42 45Q48 47.4 54 45Q53 50.4 48 50.4T42 45Z",1)+`</g></svg>`}
 
  /* ================= THE CHARACTERS: an engraved emblem in a gilt oval, 120 by 150 ================= */
  /* the characters themselves are drawn in 45-portraits.js; these two have no face to draw */

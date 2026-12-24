@@ -2,7 +2,7 @@
 
 ## Next up
 
-**Agreed next (Daisy, 22 Dec 2026):** monthly-part wrappers for the staves, ledger columns, engraved initials.
+**More its own, done 24 Dec 2026:** a jointed lamplighter, Topper drawn again, Then and now, Break the chain, scenes on the Timeline. Monthly-part wrappers dropped: the novella was not a serial. Still open: engraved initials for each stave.
 
 - [x] Improving what exists (23 Dec 2026): the characters redrawn as toy-theatre figures; the lamplighter on Step by step; drawn postcards; Write in three groups with a picture for each tool, and Worked examples written; past questions as one list; faces in Who said it? and on the flashcards; plain page headings; one line of tools on phones; night-time faults.
 - [x] Quality pass (22 Dec 2026): portraits for all fifteen characters; Menu, Search and Top always in reach; one-line trail on phones.
