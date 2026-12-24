@@ -155,7 +155,8 @@ const head=(kick,title,lede)=>{const pa=pageArt();let ph=PHR[title];if(ph){kick=
 const panel=(id,title,body,o)=>body?`<section class="panel${o&&o.cls?" "+o.cls:""}"${o&&o.d?` data-d="${o.d}"`:""}><h3 class="ph3" id="pn-${id}">${esc(title)}${o&&o.d?` ${lvlChip(o.d)}`:""}</h3>${body}</section>`:"";
 const empty=(t,b)=>`<div class="empty"><b>${esc(t)}</b>${b?esc(b):""}</div>`;
 const goBtn=(go,label,cls)=>`<button type="button" class="btn${cls?" "+cls:""}" data-go="${go}">${esc(label)}</button>`;
-const personArt=(id,cls)=>{const p=PERSON(id),name=p?p.name:whoName(id);const P=typeof ART!=="undefined"&&ART.person||{};const s=(P[id]||P._||"").replace(/\{\{i\}\}/g,esc((name||"?")[0])).replace(/\{\{name\}\}/g,esc(name));return `<span class="mount mount-${pcls(id)}${cls?" "+cls:""}" data-egg="mount.${pcls(id)}">${s}</span>`};
+let artN=0; /* counts the portraits drawn, so that each one's clip has a name of its own */
+const personArt=(id,cls)=>{const p=PERSON(id),name=p?p.name:whoName(id);const P=typeof ART!=="undefined"&&ART.person||{};const s=(P[id]||P._||"").replace(/\{\{i\}\}/g,esc((name||"?")[0])).replace(/\{\{name\}\}/g,esc(name)).replace(/\{\{u\}\}/g,"-"+(++artN));return `<span class="mount mount-${pcls(id)}${cls?" "+cls:""}" data-egg="mount.${pcls(id)}">${s}</span>`};
 const arcLabel={changes:"Changes",unchanged:"Does not change",between:"Somewhere between"};
 /* a generic renderer for text whose shape the content may vary (Teachers, How to use): strings, lists of strings, {h,items}, {key:[…]} */
 const HEADKEYS=["h","title","name","head","heading","label","q"];

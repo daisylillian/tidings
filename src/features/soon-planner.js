@@ -7,7 +7,7 @@ const qa=(x,qk,ak)=>typeof x==="string"?{q:x,a:""}:{q:pick(x,qk,"q","prompt","p"
 function soonDoNow(){
   const given=SOONC&&arr(SOONC.doNow||SOONC.donow).map(x=>qa(x,"q","a")).filter(x=>x.q);
   if(given&&given.length)return shuffle(given).slice(0,5);
-  return shuffle(QB.filter(q=>!q.sd&&q.who!=="sd")).slice(0,3).map(q=>({q:`Who says “${q.text}”, and in which act?`,a:`${whoName(q.who,q)}, ${actLabel(q.act)}.`}))}
+  return shuffle(QB.filter(q=>!q.sd&&q.who!=="sd")).slice(0,3).map(q=>({q:`Who says “${q.text}”, and in which stave?`,a:`${whoName(q.who,q)}, ${actLabel(q.act)}.`}))}
 function soonRecall(){
   const given=SOONC&&arr(SOONC.recall).map(x=>qa(x,"prompt","answer")).filter(x=>x.q);
   if(given&&given.length)return given;

@@ -8,7 +8,8 @@
    On a night plate (.st-night) ink and paper swap, so the same symbol prints white on black.
    Motion: .an-gl breathes, .an-snow falls, .an-sw sways; all stop under calm motion and reduced motion.
    Contract with the engine: ART.emblem, page, game, symbol, sbs, sbm, idea, plate (idea.*, ctx.*), cover (1 to 5,
-   home), era, headpiece, sbhero, person (cameos), stage (the masthead), lamp, bell, seal, ribbon, calling, peek;
+   home), era, headpiece, person._ (the narrator's quill; the people are in 45-portraits.js), stage (the masthead), lamp,
+   bell, seal, ribbon, calling, peek; ART.kit, the drawing tools below, for 47-scenes.js (sbhero, write, pcard);
    and CSS masks --sil-<person>, --art-thread, --art-tangle, --art-torn, --art-clip, --art-border, --art-tile. */
 (()=>{
  if(typeof ART==="undefined")return;
@@ -312,8 +313,6 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
  /* the catalogue's headpiece: a double rule, holly at the ends, the bells at its heart */
  ART.headpiece=`<svg ${NS} class="st headpiece" viewBox="0 0 600 64" aria-hidden="true" focusable="false">`+R("qk",60,30,200,1.4)+R("qk",60,34,200,.6)+R("qk",340,30,200,1.4)+R("qk",340,34,200,.6)+
   sprig(48,32,.62,-90)+sprig(552,32,.62,90)+at(300,32,.72,S.bells())+`</svg>`;
- /* Step by step's start plate: the stairs and a candle going up them */
- ART.sbhero=plate(240,200,glow(196,40,50)+at(150,122,2.5,S.stairs())+at(54,150,1.2,S.candle()),{cls:"sb-hero"});
  /* the candle on the title-page desk (tap it to dim the light) */
  ART.lamp=`<svg ${NS} class="st st-emb desk-candle" viewBox="-2 -2 68 68" aria-hidden="true" focusable="false">${S.candle()}</svg>`;
  /* the bell in the masthead */
@@ -377,6 +376,8 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   document.documentElement.setAttribute("style",(document.documentElement.getAttribute("style")||"")+css);
  }catch(e){}
  /* the hatching, once */
+ /* the engraver's tools, for the pictures drawn in other files (47-scenes.js) */
+ ART.kit={NS,P,C,E,R,L,G,at,f,rnd,S,leaf,berries,sprig,links,emb,rule,plate,glow,ground,snow,hl,vl,W,brickOn,snowCap,bareTree};
  try{if(!document.getElementById("st-defs")){const d=document.createElement("div");
   d.innerHTML=`<svg ${NS} id="st-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <pattern id="td-h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect class="td-h0" width="3" height="3"/><path class="td-h1" d="M0 .6H3" stroke-width=".9"/></pattern>

@@ -28,13 +28,15 @@ VIEWS.games=(a,b)=>{
   return `${head(SITE.text,"Games","Each game is short, and each trains something the exam asks for: knowing who says what, and the order of events.")}
   ${panel("games","Choose a game",`<div class="cards games">${gameCards.map(([k,t,d,ok,stat])=>`<button type="button" class="card game-card" data-go="games.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${(()=>{const t=ok()?stat():"Needs more content";return t?`<span class="chip">${esc(t)}</span>`:""})()}</button>`).join("")}</div>`)}`};
 const gameHead=(t,d)=>head("Games",t,d);
-const choices=(opts,chosen,right,act,extra)=>`<div class="choices" role="group">${opts.map(([v,l])=>`<button type="button" class="opt${chosen!=null?(v===right?" right":v===chosen?" wrong":""):""}" data-act="${act}" data-k="${esc(v)}"${extra||""}${chosen!=null?" disabled":""}>${esc(l)}</button>`).join("")}</div>`;
+const choices=(opts,chosen,right,act,extra)=>`<div class="choices${opts.some(o=>o[2])?" faces":""}" role="group">${opts.map(([v,l,pic])=>`<button type="button" class="opt${chosen!=null?(v===right?" right":v===chosen?" wrong":""):""}" data-act="${act}" data-k="${esc(v)}"${extra||""}${chosen!=null?" disabled":""}>${pic?`<span class="opt-f" aria-hidden="true">${pic}</span>`:""}<span class="opt-n">${esc(l)}</span></button>`).join("")}</div>`;
+/* the portrait on an answer: the same drawing as on the character's own page, without its hidden secret */
+const faceArt=id=>personArt(id).replace(/ data-egg="[^"]*"/,"");
 /* --- Who said it? --- */
 /* four choices: the speaker and three others, the same three each time for a line, in the cast order */
 function whoOptions(id){const q=QUOTE(id);const order=(typeof SITE!=="undefined"&&SITE.speakers)||[];const all=[...new Set(QB.filter(x=>!x.sd).map(x=>x.who))];
   let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;
   const others=all.filter(w=>w!==q.who).map(w=>[w,cfHash(h,w)]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>x[0]);
-  return [q.who].concat(others).sort((a,b)=>(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99)).map(w=>[w,whoName(w)])}
+  return [q.who].concat(others).sort((a,b)=>(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99)).map(w=>[w,whoName(w),w==="sd"?"":faceArt(w)])}
 const cfHash=(h,w)=>{let x=h;for(const c of w)x=(x*33+c.charCodeAt(0))>>>0;return (x*2654435761)>>>0};
 function whoQ(id,ans,act,nextHTML){const q=QUOTE(id);
   return `<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>${ans==null&&WHH[id]?`<details class="hint"><summary>A hint</summary><p>${rich(WHH[id])}</p></details>`:""}${choices(whoOptions(id),ans,q.who,act)}
@@ -43,7 +45,7 @@ const gstate=(k,init)=>GS[k]||(GS[k]=init());
 const VIEW_GAMES={};
 VIEW_GAMES.who=()=>{
   const st=gstate("who",()=>({list:shuffle(gamePool()).slice(0,8),i:0,score:0,ans:null}));
-  if(st.i>=st.list.length){const b=Math.max(best("who","best"),st.score);return `${gameHead("Who said it?","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Every one. Now try the Interrogation.":"Wrong answers come back in the review queue."}</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="who">Play again</button>${goBtn("games","All games")}</div></section>`}
+  if(st.i>=st.list.length){const b=Math.max(best("who","best"),st.score);return `${gameHead("Who said it?","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Every one. Now try Order the story.":"Wrong answers come back in the review queue."}</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="who">Play again</button>${goBtn("games","All games")}</div></section>`}
   const id=st.list[st.i];
   return `${gameHead("Who said it?",`Question ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}<section class="panel flat">${whoQ(id,st.ans,"whoAns",`<div class="row"><button type="button" class="btn pri" data-act="whoNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
 ACT.whoAns=b=>{const st=GS.who;if(!st||st.ans!=null)return;const id=st.list[st.i],ok=b.dataset.k===QUOTE(id).who;st.ans=b.dataset.k;if(ok)st.score++;mark("who."+id,ok);rerender()};

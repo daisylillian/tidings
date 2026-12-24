@@ -22,7 +22,7 @@ const lensModel=(q,k)=>{const e=q.ex||{};const m=(q.lens&&q.lens[k])||(e.lens&&e
   return {m:e.says,i:e.w&&e.w.note,f:"",a:e.arg,l:e.context}[k]||""};
 const lensAsk=(q,k)=>{const e=q.ex||{};return (q.ask&&q.ask[k])||(e.ask&&e.ask[k])||LENSES.find(x=>x[0]===k)[4]};
 /* the five lenses as a list (the Exam room, Step by step and Classroom use it) */
-const lensStrip=()=>`<ol class="lenses lens-strip">${LENSES.map(L=>`<li class="lens-item" data-lens="${L[0]}"><span class="xp-ic" aria-hidden="true">${lensIcon(L[0])}</span> <b class="lens-n">${esc(L[1])}</b> <span>${esc(L[3])} ${esc(L[4])}</span></li>`).join("")}</ol><p class="note">You do not need all five every time. Move between three sizes as you go: a word, the passage, the whole text.</p>`;
+const lensStrip=()=>`<ol class="lenses lens-strip">${LENSES.map(L=>`<li class="lens-item" data-lens="${L[0]}"><span class="xp-ic" aria-hidden="true">${lensIcon(L[0])}</span> <b class="lens-n">${esc(L[1])}</b> <p class="lens-q">${esc(L[3])}</p> <p class="lens-m">${esc(L[4])}</p></li>`).join("")}</ol><p class="note">You do not need all five every time. Move between three sizes as you go: a word, the passage, the whole text.</p>`;
 const exList=()=>QB.filter(q=>q.ex);
 function exBox(cls,label,ao,body,d){return body?`<section class="ex-box ${cls}"${d?` data-d="${d}"`:""}><h4 class="ex-h">${esc(label)}${ao?` <span class="ao-tag">${ao}</span>`:""}${d>1?" "+lvlChip(d):""}</h4>${body}</section>`:""}
 const exShort=q=>(q.text.length>80?q.text.slice(0,78)+"…":q.text);
@@ -56,7 +56,7 @@ function exHTML(id){
    ${e.how?`<p class="xhow" data-d="2">${rich(e.how,{plain:true})}</p>`:""}
    <p class="xsteps"><span class="lab">Then</span> 1 Say it in your own words. 2 Pick the most important word. 3 Open one lens at a time.</p></details>`;
   const readAt=pt?`read.${pt.n}.${pt.pi+1}`:(q.act==="p"?"read.1":"");
-  return `<div class="dlg-top"><div><p class="lab">I am exploding the quote · ${esc(where)}</p><h2 class="h2s" id="ex-title" tabindex="-1">Five lenses. Prompts, not boxes.</h2></div>
+  return `<div class="dlg-top"><div><p class="lab">${esc(where)}</p><h2 class="h2s" id="ex-title" tabindex="-1">Five ways to look at one line.</h2></div>
    <div class="ex-ctl"><span class="seg xp-lvls" role="group" aria-label="How much help">${EX_LVLS.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${["","Guided","Prompted","Icons","Alone"][v]}</button>`).join("")}</span><button type="button" class="x" data-act="closeDlg">Close</button></div></div>
   <div class="xnav"><button type="button" class="btn sm" data-act="exStep" data-q="${prev?prev.id:""}" ${prev?"":"disabled"} aria-label="Earlier quotation">← Earlier</button><span class="lab">${i+1} of ${list.length} in the order of the novella</span><button type="button" class="btn sm" data-act="exStep" data-q="${next?next.id:""}" ${next?"":"disabled"} aria-label="Later quotation">Later →</button></div>
   ${help}

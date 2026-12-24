@@ -327,7 +327,12 @@ const JOURNEYS = {
     ok(await page.$eval("#pn-frames", h => h.closest(".panel").querySelectorAll("details.fold").length) === C.FRAMES.length, "the exam room folds each sentence frame");
     ok(await count("#main .lens-item") === C.EXPLODE.length, "the five lenses show");
     await goto(page, "person." + C.PEOPLE[0].id);
-    ok(await count("#main .path .pw") === C.PEOPLE[0].path.length && (await page.textContent("#main")).includes(C.PEOPLE[0].nick), "a person shows their nick and their path");
+    ok(await count("#main .dos-w") === C.PEOPLE[0].path.filter(Boolean).length && (await page.textContent("#main")).includes(C.PEOPLE[0].nick), "a person shows their nick and their path");
+    /* someone who is not in every stave: each word stands beside its own stave */
+    const gap = C.PEOPLE.find(p => p.path.some((w, i) => !w && p.path.slice(i + 1).some(Boolean)));
+    if (gap) { await goto(page, "person." + gap.id);
+      const seen = await page.$$eval("#main .dos-j li", l => l.map(x => [x.querySelector(".dos-a").textContent, (x.querySelector(".dos-w") || {}).textContent || ""]));
+      ok(seen.length > 0 && seen.every(([a, w]) => w.toLowerCase() === (gap.path[+a.replace(/\D/g, "") - 1] || "").toLowerCase()), `${gap.id}: each word of the path stands beside its own stave`); }
     await goto(page, "glossary");
     ok(await count("#main .gl-item") === Object.keys(C.TERMS).length, "the glossary lists every term");
     await page.fill("#gl-q", "irony");

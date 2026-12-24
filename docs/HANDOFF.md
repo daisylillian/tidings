@@ -42,6 +42,8 @@ An open scrap note (`src/features/scraps.js`) closes on a tap outside its `.scra
 | `content/*.js` | The novella's content (shape: `docs/CONTENT-SCHEMA.md`). `text.js` is the whole text |
 | `core/01-app-core.js` | Helpers, storage (`S`, `U`, `save()`, `nb`/`nbSet`), Recall, settings and lightings (`THEME_BASE`), `TABS`, routing (`VIEWS`, `SECTION`, `SUB`, `TABOF`, `PAGE_TITLES`), events |
 | `core/02-data.js` | Guarded aliases for content (`QB`, `PPL`, `ACTL`, `TXT` …), lookups, `inText()` (is a pupil's quotation in the novella?), `rich()`, `qcard()`, `richBeat()` (no second copy of a line already in the text), panels |
+| `art/45-portraits.js`, `art/47-scenes.js` | The characters; the lamplighter, the writing tools and the postcards (23 Dec 2026) |
+| `content/steps.js` | STEPS: Worked examples in Write, on June 2023 (23 Dec 2026) |
 | `core/03-explode.js`, `04-search.js` | Look closer; Search (indexes the whole novella too, with a snippet round the match) |
 | `views/05-play.js` | `play` (the novella: staves, Read the novella, ways in, the whole-novella thread, How Dickens tells it, Echoes), `act.<n>` (a stave, with its cover), `read.<n>` (the whole stave; bank lines marked, each opens Look closer) |
 | `views/06` to `14` | Characters and themes, context and quotations, exam room, Step by step, notebook and classroom, title page and How to use, Trace and arcs, Write, organiser |
@@ -89,9 +91,7 @@ Keys `td-` (`td3-` … `td9-` reserved for later families): `td-set` settings, `
 - `npm run check:savedwork`: export, import, merge, undo, malformed files.
 
 ## Known gaps (first build)
-- The bank's 80 lines carry Daisy's five lenses but no Stretch box (two readings, a word, a question): Look closer's Stretch section is empty until those are written.
 - Past questions are recorded from the department's files; their wording is to be checked against AQA's papers.
-- No live link yet.
 
 ## Cross-site set A (11 Dec 2026)
 Names and wayfinding aligned with the sister sites: Notebook is My notebook (tab and Menu); the saving panel is Save or move my work; How to use opens with "Choose your year and how much to show". Version 17. Shared vocabulary from now on: **My notebook** (kept lines and notes), **Save or move my work** (the saving dialog), **How much to show** and **year** together as How to use's first step.
@@ -142,3 +142,16 @@ Improving what was there, no new tools.
 - **Always in reach** (`src/features/reach.js`, `src/styles/99zzzzzzzzzzzz-reach.css`). Where the tabs fold into the Menu (1259 px and narrower, or a very short window), a fixed strip `#reach` appears once the header has scrolled away: Menu with the page's name, Search, Top. Menu goes to the top and opens the real menu; closed with the button or Escape, it returns to the same place. Wider, the brand row scrolls away and the tabs and tools stay: `headPin()` measures the row and `--mast-h` lifts `.mast`; `--mast-v` is what stays, for anything sticky below it. A Top button appears after a screen or so. No storage.
 - **Your trail on a phone** is one line that swipes sideways, scrolled to this page.
 - Quotes now ends with a Next step (`NEXT_DEFAULT.quotes`).
+
+## Improving what exists (23 Dec 2026)
+Every page of the four sites looked at again on a laptop and a phone, light and dark, and the weak parts redone. No new tools and nothing new saved.
+- **Characters** redrawn (`src/art/45-portraits.js`), and four minor speakers added. `src/art/40-engravings.js` hands its drawing tools on as `ART.kit`; `src/art/47-scenes.js` uses them for the lamplighter, the writing tools and the postcards. See `docs/ART.md`. Styles: `src/styles/99zzzzzzzzzzzzz-scenes.css`, loaded last, which holds most of what follows too.
+- **Who said it?** and the character flashcards show the face beside the name (`faceArt()` in `src/features/games.js`; `choices()` takes a picture as an answer’s third item). A flashcard is a card that turns when it is tapped (`ACT.fcFlip`), and its answer is the character’s role, then the quotation.
+- **Postcards** (`src/features/newgames.js`): the scene and the line on the front; on the back a message, an address and a stamp with the speaker’s portrait. A Theme menu chooses the pile.
+- **Write**: the tools in three groups, Plan it, Write it, Check it (`WRITE_GROUPS` in `src/views/13-write.js`), each with its picture; a tool already begun says so. **Worked examples** has its content at last (`STEPS`, `src/content/steps.js`). The Essay planner is a grid on a laptop. The menu of questions names each by its focus (`pqText`, `questionPick(id,label)`).
+- **Past questions** are one list (`pqRow`, `pqBegun` in `src/views/08-exam.js`): year, question, extract, what to do with it, and a Theme filter. “Reported” stands in the year column, explained once under the list.
+- **Look closer**: the quotation stays in view while a pupil writes in the five boxes (`src/features/pinquote.js` sets `--pin-h`).
+- **On a phone** a section with five or more views keeps them on one line that slides sideways, with the current one in the middle (`subStrip()` in `01-app-core.js`; `data-more` says which edge fades).
+- **Headings** (`src/content/phrases.js`) say what the page is for; a tool the sites share has the same heading on each.
+- **Faults found**: on a character’s page the one-word summaries of the journey were matched to the wrong staves for anyone who is not in every stave (Fred, Bob, Tiny Tim); they are matched by stave now (`arr(p.path)[+k-1]`). Blackout’s page was dark on dark at night. The chosen context card, the lens icons and the envelope lost their lines at night.
+- No coloured stripes down the left edge of a box anywhere: a box is ruled all round. A dotted line down a list of moments, and the marker on the chosen item, stay.

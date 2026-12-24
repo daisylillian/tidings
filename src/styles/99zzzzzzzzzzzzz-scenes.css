@@ -1,0 +1,129 @@
+/* THE SCENES (src/art/47-scenes.js) */
+
+/* Step by step: the lamplighter. A lamp burns when its step is kept; he runs towards the next one (--ll-x) */
+.sbhero{grid-template-columns:minmax(0,1fr) minmax(320px,1.12fr);gap:34px}.sbv .sbhero.head{margin-right:0}
+.sbhero-art svg{display:block;width:100%;height:auto;border-radius:2px}
+.ll-g{fill:#c9d3d2}
+.ll-on{opacity:0}
+.ll-n{font-family:var(--f-poster);font-weight:600;font-size:27px;fill:var(--lp-ink);opacity:.72}
+.ll-k text{font-family:var(--f-type);font-size:11.4px;letter-spacing:.02em;fill:var(--lp-ink)}
+:is(.k-story .ll-story,.k-people .ll-people,.k-ideas .ll-ideas,.k-quotes .ll-quotes,.k-essay .ll-essay) .ll-on{opacity:1}
+:is(.k-story .ll-story,.k-people .ll-people,.k-ideas .ll-ideas,.k-quotes .ll-quotes,.k-essay .ll-essay) .ll-g{fill:#f7d479}
+:is(.k-story .ll-story,.k-people .ll-people,.k-ideas .ll-ideas,.k-quotes .ll-quotes,.k-essay .ll-essay) .ll-n{opacity:1}
+.sbhero-art{--ll-x:592}.n-story{--ll-x:40}.n-people{--ll-x:150}.n-ideas{--ll-x:260}.n-quotes{--ll-x:370}.n-essay{--ll-x:480}
+.ll-at{transform:translateX(calc(var(--ll-x) * 1px))}
+.ll-cr{transform-origin:0 0;transform:scaleX(calc((var(--ll-x) - 24) / 640))}
+.ll-run{animation:ll-in 1.5s cubic-bezier(.3,.7,.4,1) both}
+.ll-fl{transform-box:fill-box;transform-origin:50% 90%;animation:ll-fl 2.6s ease-in-out infinite}
+@keyframes ll-in{0%{transform:translate(-62px,0)}20%{transform:translate(-44px,-5px)}40%{transform:translate(-27px,0)}60%{transform:translate(-13px,-4px)}80%{transform:translate(-4px,0)}90%{transform:translate(-1px,-2px)}100%{transform:none}}
+@keyframes ll-fl{0%,100%{transform:none}30%{transform:scale(1.05,.95) skewX(4deg)}60%{transform:scale(.97,1.06) skewX(-3deg)}}
+html[data-calm] :is(.ll-run,.ll-fl){animation:none}
+@media (prefers-reduced-motion:reduce){:is(.ll-run,.ll-fl){animation:none!important}}
+@media (max-width:760px){.sbhero{grid-template-columns:minmax(0,1fr);gap:14px}.sbhero-art{max-width:none;justify-self:stretch;order:-1}.ll-k{display:none}}
+.sb-hero .qsn{stroke:none}
+/* the small thing hidden on a page never sits on its words or on a picture */
+.sbhero .scrap-wrap{right:calc(52.8% + 40px);bottom:-4px}
+@media (max-width:760px){.sbhero .scrap-wrap{right:4px}.sbv .sbhero.head{padding-bottom:28px}}
+@media (max-width:640px){.sbhead .scrap-wrap{top:-10px;bottom:auto;right:0}#v-act header.head .scrap-wrap{top:-8px;bottom:auto;right:152px}#v-organiser header.head:has(.scrap-wrap){padding-bottom:30px}}
+.pc-sg{font-family:var(--f-type);font-size:10px;letter-spacing:.07em;fill:#f3e6bf}
+.pc-gr{font-family:var(--f-type);font-size:4.2px;letter-spacing:.01em;fill:var(--lp-ink)}
+
+/* PAST QUESTIONS: one list, the year once beside each question (as on Reckoning) */
+.pqy{display:grid;grid-template-columns:124px minmax(0,1fr);gap:0 30px;border-top:1px solid var(--rule-2);padding:18px 0 16px}
+.pqyl .pqy:last-child{border-bottom:1px solid var(--rule-2)}
+.pqy-h h3{font-family:var(--f-poster);font-weight:500;font-size:2.15rem;line-height:.95;margin:0;color:var(--ink);font-variant-numeric:lining-nums}
+.pqy-h p{margin:8px 0 0;font-family:var(--f-mono);font-size:.74rem;line-height:1.5;color:var(--muted)}.pqy-h span{display:block}
+.pqy-l{list-style:none;margin:0;padding:0}
+.pqr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:start}
+.pqr+.pqr{border-top:1px dotted var(--rule-2);margin-top:14px;padding-top:14px}
+.pqr .pq-q{margin:0;max-width:56ch;font-size:1.12rem;font-weight:500;line-height:1.42}
+.pqr-m{margin:4px 0 0;font-size:.92rem;color:var(--muted)}
+/* the same button stands in the same place all the way down the list */
+.pqr .row{margin:0;display:grid;grid-template-columns:126px 112px;justify-content:start;gap:2px 0;justify-items:start}
+.pqr .row .btn{white-space:nowrap}
+.btn.sm.pq-lk{border-color:transparent;background:none;box-shadow:none;text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:.24em;padding-inline:7px}
+.btn.sm.pq-lk:hover{text-decoration-color:currentColor;background:var(--hl)}
+.pqy-n{margin:12px 0 0;max-width:66ch;font-size:.88rem;font-style:italic;line-height:1.5;color:var(--muted)}
+@media (max-width:1100px){.pqr{grid-template-columns:minmax(0,1fr)}.pqr .row{display:flex;flex-wrap:wrap}}
+@media (max-width:640px){.pqy{grid-template-columns:minmax(0,1fr);gap:10px}.pqy-h{display:flex;align-items:baseline;gap:14px}.pqy-h p{margin:0}.pqy-h span{display:inline}.pqy-h span+span::before{content:"· "}}
+.pq-both{max-width:66ch;margin:0 0 14px;font-size:1.08rem;line-height:1.5}
+.pqr .pqr-m .lab{color:var(--red);margin-right:4px}
+.pqy-h h3[id$="Specimen"]{font-size:1.4rem;line-height:1.2}
+/* the lens icons are rings of their own colour in every lighting */
+:root:is([data-theme="fog"],[data-theme="dark"]) .lens-strip .lens-item .xp-ic{color:var(--lc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .lens-strip .lens-item .xp-ic{color:var(--lc)}}
+/* the envelope's folds are drawn on its cream paper, so its ink stays dark at night */
+:root:is([data-theme="fog"],[data-theme="dark"]) svg.em-pastq{--st-ink:#2b352e}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) svg.em-pastq{--st-ink:#2b352e}}
+/* Help me read it: one mark, that turns when it opens */
+.ex-dlg .xsup>summary::before,.ex-dlg .xsup[open]>summary::before{content:"";align-self:center;width:.5em;height:.5em;border:solid var(--red);border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);margin:0 2px 0 1px}
+.ex-dlg .xsup[open]>summary::before{transform:rotate(45deg) translate(-1px,-1px)}
+/* Two questions, one extract: the line on the left, its three answers level with it on the right */
+@media (min-width:760px){.tq-lines{padding-left:1.8em}.tq-lines>li{display:list-item}.tq-lines>li .tq-l{display:inline-block;width:calc(100% - 340px);margin:0;vertical-align:middle}.tq-lines>li .seg{vertical-align:middle}}
+/* a definition starts under its term */
+.gl-item dd{margin:0}
+/* only a quotation that opens when tapped is underlined */
+.iq:not([role="button"]){border-bottom:0}
+/* a fold is one ruled box, the same line all round */
+details.fold{border:1px solid var(--rule-2);padding-top:0}
+/* WORKED EXAMPLES: your own question first, then the six steps, their titles in ordinary letters */
+.wx-mine{margin:6px 0 18px}.wx-mine .qf-f{max-width:640px}.wx-mine .pq-focus{margin:10px 0 0}
+details.fold.wx>summary{font-family:var(--f-head);font-variant-caps:normal;letter-spacing:0;font-size:1.12rem;padding:12px 14px;flex-wrap:wrap}
+details.fold.wx>summary i{font-family:var(--f-body);font-weight:400;font-size:1rem;color:var(--muted)}
+details.fold.wx>.fold-body{padding:2px 16px 16px}
+/* the planner on one screen: the stance across the top, three paragraphs side by side, then the rival reading and the last sentence */
+@media (min-width:900px){.plan2{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 16px}.plan2>*{grid-column:1/-1;margin-block:0}
+ .plan2>.plan-box[data-box^="p"]{grid-column:span 2}.plan2>.plan-box[data-box="rival"],.plan2>.plan-box[data-box="end"]{grid-column:span 3}
+ .plan2>.plan-box{display:flex;flex-direction:column}.plan2>.plan-box .ta{flex:1}.plan2>.plan-box[data-box^="p"] .ta{min-height:176px}}
+.plan2 .qf-f,.thesis>.row .qf-f[for="th-q"],.drc .qf-f,.timed .qf-f{max-width:640px}
+/* a switch or a button beside a labelled menu sits level with the menu, not with its label */
+.row:has(>.qf-f){align-items:end}
+.pc-pickrow{align-items:end}.pc-pickrow .qf-f{max-width:320px;flex:0 1 320px}
+
+/* WRITE: three groups, plan, write, check; a picture for each tool */
+.wgroup{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 28px;border-top:1px solid var(--rule-2);padding:20px 0 22px}
+.wg-h h3{margin:0 0 6px;font-family:var(--hl-title);font-weight:500;font-size:1.75rem;line-height:1.1;color:var(--ink)}
+.wg-h p{margin:0;font-style:italic;line-height:1.45;color:var(--muted)}
+.wcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wcard{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px 16px 18px;text-align:left;background:var(--card);border:1px solid var(--rule-2);border-radius:2px;color:var(--ink);cursor:pointer}
+.wcard:hover:not([disabled]),.wcard:focus-visible{border-color:var(--red)}
+.wcard:hover:not([disabled]) b{color:var(--red)}
+.wc-pic{flex:none;width:74px;height:74px}.wc-pic svg{display:block;width:100%;height:100%}
+.wc-t{display:grid;gap:4px}
+.wc-t b{font-family:var(--f-head);font-weight:600;font-size:1.16rem;line-height:1.2}
+.wc-t>span{font-size:.98rem;line-height:1.45;color:var(--muted)}
+.wc-t small{font-family:var(--f-body);font-style:italic;font-size:.94rem;color:var(--red)}
+@media (max-width:1000px){.wgroup{grid-template-columns:minmax(0,1fr);gap:12px}.wg-h p{max-width:60ch}}
+@media (max-width:640px){.wgroup{padding:16px 0 18px}.wcards{grid-template-columns:minmax(0,1fr);gap:8px}.wcard{flex-direction:row;align-items:center;gap:14px;padding:12px}.wc-pic{width:58px;height:58px}}
+
+/* the end of a worked step: the slip to avoid, and the note for teachers */
+.wx-slip{margin:12px 0 0;padding:10px 0 0;border-top:1px dotted var(--rule-2);line-height:1.5;color:var(--muted)}
+.wx-slip b{color:var(--ink)}
+
+/* WHO SAID IT?: each answer has the speaker's portrait, so the line, the name and the face are learnt together */
+.choices.faces{grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:10px}
+.choices.faces .opt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;text-align:center;line-height:1.25}
+.opt-f{display:block;width:74px}.opt-f .mount{display:block;width:100%;filter:none}.opt-f svg{display:block;width:100%;height:auto}
+.choices.faces .opt[disabled]{opacity:1}.choices.faces .opt[disabled]:not(.right):not(.wrong){opacity:.5}
+@media (max-width:640px){.choices.faces{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opt-f{width:60px}}
+
+/* FLASHCARDS: a card on the deck, the picture above, the question in the middle, the answer under a rule when it turns */
+.fc-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;max-width:620px;min-height:290px;margin:6px 0 24px;padding:26px 30px 28px;text-align:center;background:var(--card);border:1px solid var(--rule-2);border-radius:3px;cursor:pointer}
+.fc-card::before,.fc-card::after{content:"";position:absolute;z-index:-1;left:7px;right:-7px;top:7px;bottom:-7px;background:var(--card);border:1px solid var(--rule-2);border-radius:3px}
+.fc-card::after{z-index:-2;left:14px;right:-14px;top:14px;bottom:-14px}
+.fc-card[data-left="1"]::before,.fc-card[data-left="1"]::after,.fc-card[data-left="2"]::after{display:none}
+.panel.fc{position:relative;z-index:0}
+.fc-pic{display:block;width:104px}.fc-pic .mount{display:block;width:100%;filter:none}.fc-pic svg{display:block;width:100%;height:auto}
+.fc-front{margin:0;max-width:26ch;font-family:var(--f-head);font-size:clamp(1.25rem,3.2vw,1.6rem);line-height:1.3;text-wrap:balance}
+.fc-back{margin:0;max-width:44ch;padding-top:14px;border-top:1px solid var(--rule-2);font-size:1.14rem;line-height:1.5}
+.fc-line{display:block;margin-top:8px;font-style:italic;color:var(--red)}
+@media (max-width:640px){.fc-card{min-height:240px;margin-right:14px;padding:20px 18px 22px}.fc-pic{width:84px}}
+/* PHONES: a section with five or more views keeps them on one line that slides sideways, where they took four or five rows */
+@media (max-width:640px){
+  .subnav:has(>button:nth-of-type(5)){flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;position:relative}
+  .subnav:has(>button:nth-of-type(5))::-webkit-scrollbar{display:none}
+  .subnav:has(>button:nth-of-type(5))>button{flex:none;white-space:nowrap;margin-bottom:0}
+  .subnav[data-more="r"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 54px),transparent)}
+  .subnav[data-more="l"]{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 54px),transparent)}
+  .subnav[data-more="lr"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 54px,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(90deg,transparent,#000 54px,#000 calc(100% - 54px),transparent)}
+}

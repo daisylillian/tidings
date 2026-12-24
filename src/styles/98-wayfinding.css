@@ -76,7 +76,7 @@ html[data-tap="large"] .subnav button{min-height:44px}
 html[data-tap="large"] .qchipf{min-height:44px}
 
 /* ---------- person pages: the cameo is the one picture, beside the name and the facts ---------- */
-.person-top .mount.big{width:min(150px,32vw);flex:none}
+.person-top .mount.big{width:min(196px,34vw);flex:none}
 @media (max-width:760px){
  .person-top{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:start;gap:4px 14px}
  .person-top>div{grid-column:2}
