@@ -5,6 +5,7 @@
                   next one. The page says which: classes k-<step id> (kept) and n-<step id> (next) on the figure.
    · ART.write    one picture for each writing tool
    · ART.pcard    the picture side of a postcard, one scene for each stave and one for the preface
+   The lamplighter's run (three strides, slowing to a stand) is worked out so that his feet do not slide.
    Motion is in src/styles/99zzzzzzzzzzzzz-scenes.css, and all of it stops under calm motion and reduced motion. */
 (()=>{
  if(typeof ART==="undefined"||!ART.kit)return;
@@ -34,18 +35,20 @@
   +W("#54584f",`M${x-22} 99L${x-9} 87H${x+9}L${x+22} 99Z`)+W("#54584f",`M${x-5} 87V81H${x+5}V87Z`)+C("qk",x,78,2.8)+W("#54584f",`M${x-13} 140H${x+13}L${x+4} 148H${x-4}Z`)+W(SNOW,`M${x-20} 97.4Q${x-12} 88 ${x-8} 86.4H${x+8}Q${x+12} 88 ${x+20} 97.4Q${x+12} 94 ${x+6} 95.6T${x-6} 95T${x-20} 97.4Z`)
   +`<text class="ll-n" x="${x}" y="131" text-anchor="middle">${n}</text>`)+`<g class="ll-k">${W("var(--lp-paper)",`M${x-39} 267.5H${x+39}V282.5H${x-39}Z`)}<text x="${x}" y="278.8" text-anchor="middle">${name}</text></g></g>`;
  /* the lamplighter, running to the right: his ladder on his shoulder, a light in his hand, his comforter flying behind */
+ /* a leg in two pieces, jointed at hip and knee like a toy-theatre figure, drawn hanging straight down; the stylesheet bends it.
+    The shin is laid down twice, its edge under the thigh and its colour over it, so that no line crosses the knee */
+ const leg=(k,x,w,c,boot)=>{const sh=`M${x} -17V-3`,th=`M${x} -34V-17`;return `<g class="ll-th ll-${k}" style="transform-origin:${x}px -34px"><g class="ll-sh" style="transform-origin:${x}px -17px">${D(sh,w+1.9)}${limb(`M${x} -2L${x+7.4} -1.2`,4.6,boot)}</g>${limb(th,w,c)}<g class="ll-sh" style="transform-origin:${x}px -17px">${D(sh,w,c)}</g></g>`};
  const lighter=()=>{const br="#8a6646",dk="#3d3a35",gr="#4f7a5c",rail="#c19a64";
-  return D("M-47 -47L24 -58M-47 -55L24 -66",3.8)+D("M-47 -47L24 -58M-47 -55L24 -66",2.1,rail)+D([-42,-33,-24,-15,-6,3,12,20].map(x=>`M${x} ${f(-47.8-(x+42)*.155)}v-8`).join(""),1.9)+D([-42,-33,-24,-15,-6,3,12,20].map(x=>`M${x} ${f(-47.8-(x+42)*.155)}v-8`).join(""),.9,rail)
-  +limb("M-2 -33L-11 -19L-25 -17",5.8,br)+limb("M-26 -16.4L-30 -10",4.6,dk)
-  +limb("M3 -33L16 -24L13 -7",6.2,br)+limb("M12.6 -3.6L20 -2.8",4.6,dk)
+  return `<g class="ll-body">`+D("M-47 -47L24 -58M-47 -55L24 -66",3.8)+D("M-47 -47L24 -58M-47 -55L24 -66",2.1,rail)+D([-42,-33,-24,-15,-6,3,12,20].map(x=>`M${x} ${f(-47.8-(x+42)*.155)}v-8`).join(""),1.9)+D([-42,-33,-24,-15,-6,3,12,20].map(x=>`M${x} ${f(-47.8-(x+42)*.155)}v-8`).join(""),.9,rail)
+  +`</g>`  +leg("b",-1,5.8,br,dk)+leg("f",2,6.2,br,dk)+`<g class="ll-body">`
   +W(gr,"M-6 -57C0 -61 8 -61 12 -57L14 -45L12 -32C4 -28.6 -4 -29.6 -8 -32C-14 -27 -21 -24 -29 -25C-24 -30 -20 -36 -12 -44Z")+hatch("M-6 -57L-12 -44C-20 -36 -24 -30 -29 -25C-21 -24 -14 -27 -8 -32C-7 -40 -6 -48 -3 -58Z",.55)+D("M8 -52V-34M3 -50v1M3 -44v1M3 -38v1",1)
-  +W("#bb4540","M0 -60C-9 -67 -18 -61 -28 -66L-30 -60C-20 -56 -11 -59 -1 -55Z")+D("M-28 -66l-4 -1M-29 -63.6l-4 -.4M-30 -61l-4 .6",1,"#a3242c")
+  +`<g class="ll-scarf">`+W("#bb4540","M0 -60C-9 -67 -18 -61 -28 -66L-30 -60C-20 -56 -11 -59 -1 -55Z")+D("M-28 -66l-4 -1M-29 -63.6l-4 -.4M-30 -61l-4 .6",1,"#a3242c")+"</g>"
   +W(SKIN,"M0 -69C0 -78 14 -79 15 -71L18.6 -68L15 -66.6C14.6 -62.6 11 -60 7.4 -60C2.6 -60 0 -64 0 -69Z")+`<circle cx="6.4" cy="-65.8" r="2.4" style="fill:#dc7a62;opacity:.55"/>`+E("qi",10.6,-70.6,1,1.4)+`<path d="M8.6 -65.4Q12.6 -64.6 14.4 -66.6Q14 -61.8 10.8 -62Q8.8 -62.6 8.6 -65.4Z" style="fill:#6b2320;stroke:${INK};stroke-width:.6"/>`
   +W("#6f4a33","M5.4 -76.4C-1 -77 -3 -72 -1.4 -66C-.4 -64.4 1 -65 1.4 -67C1.4 -71 3 -73 5.4 -73.6Z")
   +W("#4a4a45","M-1 -77L-3.6 -90Q4 -93 11.4 -92L14.4 -79Z")+W("#bb4540","M-1.6 -80L13.8 -82L14.4 -79L-1 -77Z")+W("#4a4a45","M-6 -76.4Q6 -81 20 -79.6Q20 -77 17.6 -77Q6 -77.6 -4 -73.8Q-6.4 -74 -6 -76.4Z")+G("translate(0 -79) rotate(-14) scale(.2)",sprig(0,0,1.2))
   +W("#bb4540","M-2 -61Q7 -56 14.6 -60.4L15 -56Q6 -51.6 -3 -56.6Z")
   +D("M31 -40L37 -61",4.2)+D("M31 -40L37 -61",2.4,rail)+`<g class="ll-fl"><circle class="an-gl" cx="38" cy="-68" r="18" style="fill:${LIT};opacity:.3"/><circle cx="38" cy="-68" r="9" style="fill:${LIT};opacity:.55"/>`+P("qg","M38 -80C42 -74 43.4 -70 43 -66.6C42.6 -62.6 40 -60.6 37.4 -60.8C33.8 -61 32 -64 32.6 -67.4C33.2 -71 36.6 -73.6 38 -80Z")+P("qr","M38 -71.6C39.8 -69 40.4 -67 40 -65C39.6 -63 38.4 -62.4 37.2 -62.6C35.4 -63 35 -64.6 35.6 -66.4C36.2 -68.2 37.6 -69 38 -71.6Z")+"</g>"
-  +limb("M1 -53L14 -43L30 -48",5.4,gr)+W(SKIN,"M29 -51.6C32 -53 35.4 -51 35.2 -47.8C35 -44.6 32 -43.6 29.6 -45Z")};
+  +limb("M1 -53L14 -43L30 -48",5.4,gr)+W(SKIN,"M29 -51.6C32 -53 35.4 -51 35.2 -47.8C35 -44.6 32 -43.6 29.6 -45Z")+"</g>"};
  const XS=[94,204,314,424,534],STEPS5=[["story","Story"],["people","Characters"],["ideas","Themes"],["quotes","Quotations"],["essay","Essay"]];
  const street=()=>{const b="var(--wa-brick)",st="var(--wa-stone)",cr="var(--wa-cream)";
   return `<rect x="9" y="9" width="622" height="206" style="fill:url(#td-dusk)"/><rect x="9" y="9" width="622" height="206" style="fill:#5f7683;opacity:.34"/>`+hl(9,631,11,150,3.4,.72,.12)
@@ -66,9 +69,11 @@
  const prints=()=>{let o="";for(let i=0;i<40;i++){const x=16+i*15.4;o+=`<ellipse cx="${f(x)}" cy="${i%2?259:263}" rx="3.2" ry="1.3" style="fill:#9fb0b8;opacity:.75"/>`}return o};
  /* one ruled frame with cut corners, and everything inside it */
  const FRAME="M19 5H621L635 19V281L621 295H19L5 281V19Z",frame=G("",D(FRAME,1.4))+[[12,12],[628,12],[12,288],[628,288]].map(([x,y])=>C("qr",x,y,1.7)).join("");
- ART.sbhero=plate(640,300,`<g clip-path="url(#ll-fr)">`+street()+`<g class="ll-fp" clip-path="url(#ll-cp)">${prints()}</g>`+STEPS5.map(([id,t],i)=>lamp(XS[i],i+1,id,t)).join("")
-  +`<g class="ll-at"><g class="ll-run">${G("translate(0 262) scale(.98)",lighter())}</g></g>`+snow(640,300,64,23)+"</g>"+frame,{cls:"sb-hero st-title",norule:true})
-  .replace("<rect",`<defs><clipPath id="ll-cp"><rect class="ll-cr" x="0" y="250" width="640" height="24"/></clipPath><clipPath id="ll-fr"><path d="M20.6 9H619.4L631 20.6V279.4L619.4 291H20.6L9 279.4V20.6Z"/></clipPath></defs><rect`);
+ /* the street is one still picture; the lamplighter and his footprints lie over it, and the falling snow over them, so the street is never redrawn */
+ const over=(cls,b)=>`<svg class="st ${cls}" viewBox="0 0 640 300" aria-hidden="true" focusable="false">${b}</svg>`;
+ ART.sbhero=plate(640,300,`<g clip-path="url(#ll-fr)">`+street()+STEPS5.map(([id,t],i)=>lamp(XS[i],i+1,id,t)).join("")+"</g>"+frame,{cls:"sb-hero st-title",norule:true})
+  .replace("<rect",`<defs><clipPath id="ll-fr"><path d="M20.6 9H619.4L631 20.6V279.4L619.4 291H20.6L9 279.4V20.6Z"/></clipPath></defs><rect`)
+  +`<div class="ll-over">${over("ll-prints",prints())}${over("ll-man",G("translate(0 262) scale(.98)",lighter()))}${over("ll-snow",snow(640,300,64,23))}</div>`;
 
  /* ================= THE WRITING TOOLS: 64 by 64, like the emblems ================= */
  const chalk="#f3efe2",WR={
