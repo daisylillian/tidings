@@ -5,9 +5,9 @@ Read this first in any new session. It is loaded automatically when this reposit
 ## What this is
 Tidings is Daisy's pupil-facing revision guide to Charles Dickens's *A Christmas Carol* for AQA GCSE English Literature (8702) Paper 1, Section B: one question on the novella, starting with an extract, 30 marks (AO1 12, AO2 12, AO3 6; no AO4). The whole site is **one self-contained HTML page**, `dist/tidings.html`, built from the pieces in `src/`. **Edit `src/`, never `dist/`.** It is published as a claude.ai artifact.
 
-- Test link: https://claude.ai/artifact/NrgR34Tvy6xBC86FQFF41B (also in `site.json`). Made for the first build, 8 Dec 2026. **The standing test link for every set: never make a new one.** A new thread republishes to it after reading it first; redeploys leave `capabilities` out.
-- Live link: https://claude.ai/artifact/PbWudKZebkFUBocrhTH45Y (made live with Daisy's yes, 8 Dec 2026). Small, low-risk sets may go straight here; risky sets (saving, import, security, big redesigns) go to the test link first and wait for Daisy's yes.
-- Engine forked from Reckoning (github.com/daisylillian/reckoning, *An Inspector Calls*), itself from Commonplace and Hereafter. The four now diverge.
+- Test link: https://claude.ai/artifact/NrgR34Tvy6xBC86FQFF41B (also in `site.json`). **The standing test link for every set: never make a new one.** A new thread republishes to it after reading it first; redeploys leave `capabilities` out.
+- Live link: https://claude.ai/artifact/PbWudKZebkFUBocrhTH45Y (pupils use it). Small, low-risk sets may go straight here; risky sets (saving, import, security, big redesigns) go to the test link first and wait for Daisy's yes.
+- Engine forked from Reckoning (github.com/daisylillian/reckoning, *An Inspector Calls*), itself from Commonplace and Hereafter. The sites have since diverged: port by idea, not by diff.
 - Shared tools, CI and `.gitattributes` come from the kit, `daisylillian/revision-kit`: files listed in `kit.lock.json` are changed there, then `npm run sync-kit` here (`npm run kit-check` fails on a local edit). Links, prefix and quotation source are also in `site.json`.
 - Read next: `docs/HANDOFF.md` (the code map, routes, class names), `docs/CONTENT-SCHEMA.md` (how content is written), `docs/ART.md` (the look), `docs/ROADMAP.md` (what next).
 
@@ -47,7 +47,7 @@ Tidings is Daisy's pupil-facing revision guide to Charles Dickens's *A Christmas
 ## Code gotchas
 - One IIFE split across `src/` pieces (order in `src/manifest.txt`): `src/core/00-open.js` opens it, `src/init.js` closes it with `boot();`. No `import`/`export` in `src/`. `const`s are not hoisted: a piece can only use earlier pieces’ `const`s at its top level. Art loads before content, content before the engine; the engine reads content through guarded aliases in `src/core/02-data.js` (`QB`, `PPL`, `ACTL`, `TXT`, …).
 - Do not declare an engine name that a content file declares (`ORDER`, `TERMS`, `EXAM`, `HELP`, `SOON`, `EDNA`, `TEXT`, `SITE`, `BLACKOUT`, `WHOAMI` …).
-- The engine keeps some Reckoning names that pupils never see: `act` routes are staves (`actLabel(n)` gives “Stave n”), `EDNA` is Topper’s list, `edna-corner` is Topper peeking in, `curtainCall` is the All the year reward, `.proscenium` holds the masthead street.
+- The engine keeps some Reckoning names that pupils never see: `act` routes are staves (`actLabel(n)` gives “Stave n”), `EDNA` is Topper’s list, `edna-corner` is Topper peeking in, `curtainCall` is the All the year reward.
 - Views: `VIEWS.name=(a,b)=>html` for `#name.a.b`; add new names to `SECTION` (and `SUB`), `TABOF` and `PAGE_TITLES` in `01-app-core.js`. Clicks are `data-act` → `ACT`, navigation `data-go`, inputs `data-in` (IN) / `data-ch` (CH). `ta(path,…)` saves a textarea into `U` by dotted path.
 - Storage keys are `td-` (and `td3-` … `td9-` for later families): `td-set` holds settings, `td-u-<field>` one key per pupil-work field (`U_FIELDS`). `td-ver` and `td-sw-…` are reserved. **Every new key must be added to the saved-work rules** in `src/features/savedwork.js`; prefer storing under `U.notes` (`nb(path)`, `nbSet(path,v)`). Changing a saved shape means raising `SW_VER` with a migration step. No `rk-`, `cp-` or `lf-` key may appear.
 - Levels: `data-d="2"` shows from Useful, `data-d="3"` only at Stretch. `cover()` hides an answer while Recall is on; `kw()` hides a key word.
