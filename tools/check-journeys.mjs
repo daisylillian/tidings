@@ -714,6 +714,37 @@ const JOURNEYS = {
     ok(await noOverflow(page), "no sideways scroll");
     clean(errors); await ctx.close();
   },
+  async "round five: eight for the tree, out of the extract, another pair of eyes, critics, untangle"() {
+    const { ctx, page, errors } = await fresh(1280);
+    const bare = q => q.replace(/\{([^|}]+)\|[wvo]\}/g, "$1").replace(/\s+/g, " ").trim();
+    await goto(page, "games.eight"); await page.click('#main [data-act="e8Ready"]'); await page.waitForTimeout(400); await page.reload(); await page.waitForTimeout(400);
+    const e8 = JSON.parse(await store(page, "td-u-notes")).eight.ids; ok(e8.length === 8, "eight lines are chosen and kept");
+    const stave = id => (C.QUOTES.find(q => q.id === id) || {}).act, pqs = [...new Set(C.EIGHT.flatMap(e => Object.keys(e.on)))];
+    ok(pqs.every(p => new Set(C.EIGHT.filter(e => e8.includes(e.qid) && e.on[p]).map(e => stave(e.qid))).size >= 2), "the ready-made eight reach every past question from two staves");
+    /* Another pair of eyes: tap exactly the invented sentences */
+    const eye = C.EYES[0].s, made = eye.filter(s => s.made).length;
+    await goto(page, "games.eyes"); for (const [k, s] of eye.entries()) if (s.made) await page.click("#ey-" + k);
+    await page.click('#main [data-act="eyCheck"]');
+    ok((await page.textContent("#main .gfb")).includes(`${made} of ${made}`) && (await page.$$("#main .ey-l .true")).length === eye.length - made, "every invention is caught and the rest are proved");
+    await page.fill("#main .fd-n textarea", "I was there when he slammed the door."); await page.waitForTimeout(500);
+    await goto(page, "write.leap"); await page.click('#main [data-act="lpPick"]'); await page.fill("#main textarea", "This grows in Stave 5."); await page.waitForTimeout(500);
+    await goto(page, "critics"); await page.click("#cr-ruskin-no"); await page.fill("#cr-ruskin textarea", "This misses Tim."); await page.waitForTimeout(500); await page.reload(); await page.waitForTimeout(400);
+    const kept = await store(page, "td-u-notes");
+    ok(/slammed the door/.test(kept) && /misses Tim/.test(kept) && /grows in Stave 5/.test(kept), "all three pieces of writing are kept");
+    ok(await page.getAttribute("#cr-ruskin-no", "aria-pressed") === "true", "the side taken is kept");
+    /* every long sentence: find it, then tap who, does and what in turn */
+    await goto(page, "games.untangle"); const seen = new Set(), all = C.UNTANGLE.length;
+    for (let i = 0; i < all; i++) {
+      const line = (await page.$$eval("#main .ut-line button", b => b.map(x => x.textContent).join(" "))).replace(/\s+/g, " "), letters = s => s.replace(/[^A-Za-z]/g, "");
+      const at = C.UNTANGLE.findIndex(u => letters(bare(u.q)) === letters(line)); seen.add(at); if (at < 0) break;
+      for (const r of ["w", "v", "o"]) { const want = C.UNTANGLE[at].q.match(new RegExp("\\{([^|}]+)\\|" + r + "\\}"))[1];
+        await page.evaluate(w => { const b = [...document.querySelectorAll("#main .ut-line button")].find(x => x.firstChild.textContent === w); if (b) b.click(); }, want); }
+      if (!await page.$("#main .ut-plain")) break;
+      if (i < all - 1) await page.click('#main [data-act="utNext"]');
+    }
+    ok(!!(await page.$("#main .ut-plain")) && seen.size === all && !seen.has(-1), `all ${all} long sentences can be untangled (${seen.size})`);
+    ok(await noOverflow(page), "no sideways scroll"); clean(errors); await ctx.close();
+  },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);

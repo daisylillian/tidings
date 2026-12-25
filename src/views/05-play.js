@@ -136,10 +136,11 @@ function utInner(key,L){const s=utS(key),d=L[s.i%L.length],T=utToks(d.q),K=d.k||
   return h}
 function utBox(n,a,b){const L=utFor(n,a,b);if(!L.length)return "";const key=n+"-"+a;
   return `<details class="rd-ut" data-ut="${key}"${V.utOpen===key?" open":""}><summary><span class="rd-ut-ic" aria-hidden="true">↻</span><span><b>Untangle a sentence</b><small>Dickens writes long sentences. Find who does what, and this one becomes clear.</small></span></summary><div class="rd-ut-in">${utInner(key,L)}</div></details>`}
-const utBoxOf=b=>{const box=b.closest(".rd-ut");if(!box)return null;const key=box.dataset.ut,[n,a]=key.split("-").map(Number),R=partRanges(n),r=R.find(([x])=>x===a)||[a,a];return {box,key,L:utFor(n,r[0],r[1])}};
+const utBoxOf=b=>{const box=b.closest(".rd-ut");if(!box)return null;const key=box.dataset.ut;if(key==="all")return {box,key,L:utAll().map(x=>x.u)};const [n,a]=key.split("-").map(Number),R=partRanges(n),r=R.find(([x])=>x===a)||[a,a];return {box,key,L:utFor(n,r[0],r[1])}};
 const utRedraw=(o,focus)=>{const inner=o.box.querySelector(".rd-ut-in");inner.innerHTML=utInner(o.key,o.L);const f=focus&&inner.querySelector(focus);if(f)f.focus()};
-ACT.utTok=b=>{const o=utBoxOf(b);if(!o)return;const s=utS(o.key),d=o.L[s.i%o.L.length],t=utToks(d.q)[+b.dataset.i],r=UT_R[s.step];if(!t||!r)return;
-  if(t[1]===r){s.step++;s.miss=s.step<3?"Yes. Next: "+d.a[s.step]:"Untangled.";utRedraw(o,s.step>=3?".ut-plain":`[data-i="${b.dataset.i}"]`);return}
+ACT.utTok=b=>{const o=utBoxOf(b);if(!o)return;const s=utS(o.key),d=o.L[s.i%o.L.length],T=utToks(d.q),t=T[+b.dataset.i],r=UT_R[s.step];if(!t||!r)return;
+  /* the same word earlier in the sentence (he … he) is just as right as the marked one */
+  if(t[1]===r||(!t[1]&&T.some(x=>x[1]===r&&x[0].toLowerCase()===t[0].toLowerCase()))){s.step++;s.miss=s.step<3?"Yes. Next: "+d.a[s.step]:"Untangled.";utRedraw(o,s.step>=3?".ut-plain":`[data-i="${b.dataset.i}"]`);return}
   s.miss=r==="w"?"Not that one. Look for who or what is doing the action: it may come after the verb.":r==="v"?"Not that one. Look for the action word: it may come first, or be in two parts.":"Not that one. Look for who, what or where the action is done to.";
   utRedraw(o,`[data-i="${b.dataset.i}"]`)};
 ACT.utShow=b=>{const o=utBoxOf(b);if(!o)return;utS(o.key).shown=true;utS(o.key).miss="";utRedraw(o,".ut-plain")};

@@ -17,15 +17,15 @@
 
 **Learning and revising**
 - ✓ Learn it by heart: snow covers a line a few words at a time, with its picture; it comes back the next day (version 42)
-- ○ Which eight: the smallest set of quotations that reaches the most past questions, then a test on a question picked at random
+- ✓ Which eight: Eight for the tree, `#games.eight` (version 44)
 - ✓ Follow a word: any word through the five staves, or two side by side (version 42)
-- ○ Ghost's-eye view: the same moment told by someone else in the room
+- ✓ Another pair of eyes: five moments told by somebody else, partly invented, `#games.eyes` (version 44)
 - ○ Two-minute recap for a stave: slides, three lines, three questions
 - ○ Mistakes shown first, the better version on opening
 
 **Exam**
 - ○ (low: overlaps Guess the grade) Mark it yourself: an answer beside the six levels, choose one, then see why
-- ○ From extract to whole book: a ladder for getting out of the extract
+- ✓ From extract to whole book: Out of the extract, `#write.leap` (version 44)
 - ✓ First sentences: three ways to begin, for each past question, then your own (version 43)
 - ✓ Fold in the context: one fact, three sentences, then your own (version 42)
 - ✓ Exam room: the paper as a candle clock, the 30 marks as coins, plainer wording (version 42)
@@ -40,8 +40,8 @@
 **Support and stretch**
 - ✓ Read with me: a moment a few sentences at a time, with the picture and the hard words first (version 43)
 - ○ Sentence frames that fade over three goes
-- ○ Critics' corner at Stretch: two readings of a scene and a side to take
-- ○ Then and now comprehension: long Dickens sentences, more of them, untangled
+- ✓ What readers have said: five published views, 1844 to 1940, a line for each side, `#critics` (version 44)
+- ✓ Untangle a sentence: 24 long sentences, and a page for them, `#games.untangle` (version 44)
 
 **Look and movement**
 - ○ The remaining weak plates redrawn; theme pages with their own scene

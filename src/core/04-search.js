@@ -14,6 +14,7 @@ function buildIndex(){
   Object.keys(TRM).forEach(k=>{const t=TERM(k);INDEX.push({k:"Term",t:t.term||k,s:t.def||"",go:"glossary"})});
   PQL.forEach(p=>INDEX.push({k:"Past question",t:p.q,s:[p.year,p.series].filter(Boolean).join(" "),go:"steps.essay."+p.id}));
   DBT.forEach(d=>INDEX.push({k:"Debate",t:d.q,s:d.known||"",go:"ideas..debates"}));
+  CRIT.forEach(c=>INDEX.push({k:"Reader’s view",t:c.name,s:c.where+", "+c.year,go:"critics"}));
   FXS.forEach(f=>INDEX.push({k:"Common mix-up",t:f.wrong,s:f.right||"",go:"context..fixes"}));
   FRM.forEach(f=>INDEX.push({k:"Sentence frame",t:f.label,s:f.text||"",go:"exam..frames"}));
   PRL.forEach(p=>INDEX.push({k:"Practice question",t:p.q,s:p.g,go:"steps.essay."+p.id}));

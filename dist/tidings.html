@@ -4366,6 +4366,29 @@ html[data-calm] .xt-f{animation:none!important}@media (prefers-reduced-motion:re
 html[data-calm] .lp-j{animation:none!important}@media (prefers-reduced-motion:reduce){.lp-j{animation:none!important}}
 @media (min-width:760px){.lp-from{grid-template-columns:minmax(200px,280px) minmax(0,1fr);align-items:start}.lp-to{grid-template-columns:repeat(3,minmax(0,1fr))!important}.lp-o{grid-template-columns:minmax(0,1fr);align-content:start}.lp-pic{max-width:190px}}
 
+/* Another pair of eyes: the sentences as a statement to be tested */
+.ey-h{display:flex;gap:12px;align-items:center;margin:0 0 8px}.ey-h p{margin:0;line-height:1.3}.ey-h b{display:block;font-family:var(--f-poster);font-weight:500;font-size:1.25rem}.ey-f{flex:0 0 48px}.ey-f svg{display:block;width:100%;height:auto}.ey-f .mount{filter:none}
+.ey-l{list-style:none;margin:0 0 12px;padding:0;border-top:1px solid var(--rule)}.ey-l li{border-bottom:1px solid var(--rule)}
+.ey-s{display:block;width:100%;min-height:44px;padding:9px 10px;background:none;border:0;color:var(--ink);font:inherit;font-size:1.06rem;line-height:1.4;text-align:left;cursor:pointer}.ey-s:hover:not([disabled]){background:var(--card)}.ey-s[disabled]{cursor:default}
+.ey-l .on .ey-s{text-decoration:underline wavy var(--red) 1.3px;text-underline-offset:5px;background:var(--card)}.ey-l .made .ey-s{color:var(--red)}
+.ey-w{margin:-3px 0 9px;padding:0 10px;font-size:.96rem;line-height:1.42;color:var(--ink-2,var(--ink))}.ey-l .true .ey-w b{color:var(--good)}
+
+/* What readers have said */
+.cr-l{list-style:none;margin:18px 0 0;padding:0}.cr{padding:20px 0;border-top:1px solid var(--rule-2)}
+.cr>.cr-cut{float:left;width:68px;height:auto;margin:0 14px 8px 0}.cr-b>.h3{margin:0}.cr-m{margin:0 0 8px;color:var(--muted)}
+.cr-q{margin:0 0 8px;padding:0;border:0;font-family:var(--f-poster);font-size:clamp(1.3rem,2.1vw,1.7rem);line-height:1.28}
+.cr-two{clear:both;display:grid;gap:10px 28px;margin:12px 0}.cr-side{border-top:1.5px solid var(--red);padding-top:8px}.cr-side:last-child{border-color:var(--ink)}.cr-side p{margin:0 0 4px}.cr-ln{font-family:var(--f-poster);font-size:1.08rem;line-height:1.35}
+.cr-n{margin-top:10px}.cr-end{border-top:1px solid var(--rule-2);padding-top:14px}
+.cr-way{margin:18px 0}.cr-go{display:flex;gap:18px;align-items:center;width:100%;padding:12px 18px;border:1px solid var(--rule);background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}.cr-go:hover{border-color:var(--ink)}.cr-go .cr-cut{width:52px;flex:0 0 52px}.cr-go b{display:block;font-family:var(--f-poster);font-weight:500;font-size:1.25rem}.cr-go span span{color:var(--muted)}
+@media (min-width:700px){.cr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 26px}.cr>.cr-cut{float:none;margin:0;width:120px}.cr-two{grid-template-columns:1fr 1fr}}
+
+/* an advice line is one sentence: let it run on rather than drop its last word */
+@media (min-width:900px){.advice-label{max-width:none}}
+.rd-ut-in textarea{padding:8px 10px;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);font:inherit}
+
+/* Untangle a sentence on its own page */
+.rd-ut-pg .rd-ut{border:0;margin:0}.rd-ut-pg .rd-ut-in{padding-top:0}.rd-ut-pg .ut-line{font-size:1.2rem;line-height:1.95}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -4618,6 +4641,10 @@ const ART={
   stairs:()=>P("qk","M6 58V48H18V38H30V28H42V18H58V58Z")+P("qh","M42 18H58V58H42Z")+R("qp",50,6,3,8)+P("qg","M51.5 0C53 2.4 53.6 3.6 53.6 4.4A2 2 0 0 1 49.4 4.4C49.4 3.6 50 2.4 51.5 0Z"),
   /* a reading glass */
   lens:()=>`<circle class="qs" cx="26" cy="26" r="15" style="stroke-width:6"/>`+P("qk","M36.5 40.5L40.5 36.5L56 52Q57 56 52 56Z")+L("qs","M17 22A10 10 0 0 1 24 15",2.4),
+  /* a pair of round spectacles, a candle flame in one glass */
+  specs:()=>C("qp",17,36,12)+C("qp",47,36,12)+`<circle class="qs" cx="17" cy="36" r="12" style="stroke-width:3.4"/><circle class="qs" cx="47" cy="36" r="12" style="stroke-width:3.4"/>`+L("qs","M28 33Q32 28 36 33",3)+L("qs","M6 32L2 22M58 32L62 22",2.6)+P("qg","M47 27C50 32 52 35 52 38A5 5 0 0 1 42 38C42 35 44 32 47 27Z")+L("qs","M10 34A8 8 0 0 1 15 29",1.6),
+  /* a ball of thread, one end pulled straight */
+  knot:()=>C("qr",27,30,19)+L("qsp","M10 24C20 14 36 14 44 24M9 32C18 20 38 20 45 33M12 41C20 30 36 30 43 41M18 14C14 26 16 40 24 48M32 12C40 22 40 38 32 48",1.6)+L("qsr","M38 45C44 52 50 46 46 42C42 38 38 46 46 52C50 55 56 55 62 55",2.6),
   /* a robin on a twig (fifth pass): the bird of the Victorian Christmas card */
   robin:()=>L("qs","M4 55C20 53 40 55 60 51",2.2)+L("qs","M48 53L54 47M52 50L58 49",1.2)+P("qk","M17 33L3 24L5 31L13 40Z")+E("qk",30,37,16,12)+C("qk",44,26,8.5)+P("qh","M18 40C24 47 36 49 44 44C38 50 26 50 18 40Z")+P("qr","M40 30C47 31 50 40 44 46C38 49 33 45 33 40C34 35 36 32 40 30Z")+P("qh","M19 32C25 27 33 29 36 37C30 42 22 40 19 32Z")+L("qs","M21 34C26 33 30 35 33 38M22 37C26 37 29 38 31 40",.8)+C("qp",46.6,24.2,1.7)+C("qk",47,24.2,.85)+P("qk","M52 25L58 26.4L52 28.4Z")+L("qs","M27 48L25 54M34 48L35 54",1.3),
   /* a character: a Victorian head in profile, in a top hat */
@@ -4635,7 +4662,7 @@ const ART={
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={review:"review",eight:"tree",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
+ const GM={review:"review",eight:"tree",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */
@@ -7005,6 +7032,12 @@ const HELP=[
 "Type any word and see every place Dickens uses it, stave by stave: each berry is one use. Set a second word beside it to compare the two, such as cold and warm. Fifteen words have a note about the pattern they make."]},
 {id:"with",g:"The novella and its people",title:"Read with me",go:"with",body:[
 "A moment in a few sentences at a time, in large type, with its hard words explained first. These are Dickens’s own words, with nothing left out. Read it to me says each card aloud, and your place is kept."]},
+{id:"untangle",g:"The novella and its people",title:"Untangle a sentence",go:"games.untangle",body:[
+"Tap who acts, then what they do, then what they do it to. The sentence comes back in plain order and in everyday words, with a note on how Dickens built it. You will also find these sentences beside the moment they belong to in the novella."]},
+{id:"eyes",g:"The novella and its people",title:"Another pair of eyes",go:"games.eyes",body:[
+"Five moments told by somebody else in the room. Some of what they say is in the novella and some has been invented. Find the inventions, see the proof, then tell the moment through another character."]},
+{id:"critics",g:"The novella and its people",title:"What readers have said",go:"critics",body:[
+"Five real opinions of the book, from 1844 to 1940, each with a line that supports it and a line that argues back. You do not need critics in the exam. They are here to sharpen your own view."]},
 {id:"trace",g:"The novella and its people",title:"Trace",body:[
 "Trace lays out the whole book as one line of dots, one dot for each quotation in the bank. Choose a character or a theme and their dots light up, with arcs between linked lines. Then follow the thread step by step."]},
 {id:"lantern",g:"The novella and its people",title:"Magic lantern",go:"lantern",body:[
@@ -7016,6 +7049,10 @@ const HELP=[
 {id:"games",g:"Revision and the exam",title:"Games",body:[
 "Review today brings back what you got wrong, spaced out over days, which helps you remember it. Who said it?, Fill the gap, Order the story and True or false each take a few minutes. After each game there is one short writing task.",
 "Fred’s party has games for two or more people: Yes and No, How, When and Where, Blind man’s buff and Topper’s forfeits. In Fifteen shillings a week you do Bob’s shopping for three weeks. The story as a carol and The Twelfth-cake are there for the season, and all year."]},
+{id:"eight",g:"Revision and the exam",title:"Eight for the tree",go:"games.eight",body:[
+"You cannot learn every quotation, so choose eight that work hard. Each past question is a candle on the tree. It half lights when one of your lines answers it, and burns when you have two from different staves. Then test your eight on a question."]},
+{id:"leap",g:"Revision and the exam",title:"Out of the extract",go:"write.leap",body:[
+"The question asks about the extract and about the whole novella. Start from a line in an extract, choose the best place to go next, and see how one sentence joins the two."]},
 {id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
 "One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
 {id:"moment",g:"Teaching with it",title:"A moment on the board",go:"classroom",body:[
@@ -9683,7 +9720,125 @@ const UNTANGLE=[
  {q:"Some people laughed to see the alteration in him, but {he|w} {let|v} {them|o} laugh, and little heeded them;",
   a:["Who acts, after the but?","What does he do?","Whom does he let laugh?"],
   p:"Some people laughed at how much he had changed, but he let them, and hardly noticed.",
-  why:"Scrooge, who once hated other people’s merriment, now lets them laugh at him. The but turns the sentence the way he has turned."}
+  why:"Scrooge, who once hated other people’s merriment, now lets them laugh at him. The but turns the sentence the way he has turned."},
+ {q:"the only time I know of, in the long calendar of the year, when {men and women|w} seem by one consent to {open|v} {their shut-up hearts|o} freely, and to think of people below them as if they really were fellow-passengers to the grave, and not another race of creatures bound on other journeys.",
+  a:["Who acts in Fred’s sentence?","What do they do at Christmas?","What do they open?"],
+  p:"It is the only time of year when everybody seems to agree to open their hearts, and to see poorer people as human beings on the same journey through life, which ends in death for all of us.",
+  why:"This is the end of a sentence of ninety-eight words. Scrooge has just answered Fred in snaps. One reading: Fred’s sentence is generous even in its length, and Scrooge cannot find a place to interrupt."},
+ {q:"Though he looked the phantom through and through, and saw it standing before him; though he felt the chilling influence of its death-cold eyes; and marked the very texture of the folded kerchief bound about its head and chin, which wrapper he had not observed before; {he|w} was still incredulous, and {fought against|v} {his senses|o}.",
+  a:["Who is the main part of the sentence about? Skip everything that starts with Though.","What does he do, at the very end?","What does he fight against?"],
+  k:["who","does","against what"],
+  p:"He could see Marley, feel his cold stare and even make out the cloth tied round his head, but he still refused to believe it.",
+  why:"Though, and though again: the proof piles up first, and the refusal comes last. Scrooge has seen and felt the Ghost, and he argues with his own eyes."},
+ {q:"{Not a latent echo in the house|w}, not a squeak and scuffle from the mice behind the panelling, not a drip from the half-thawed water-spout in the dull yard behind, not a sigh among the leafless boughs of one despondent poplar, not the idle swinging of an empty store-house door, no, not a clicking in the fire, but {fell upon|v} {the heart of Scrooge|o} with a softening influence, and gave a freer passage to his tears.",
+  a:["What is the first sound in the list?","What does every sound do? The verb comes after but.","What does it touch?"],
+  k:["what","does","to what"],
+  p:"Every small sound in the old school (an echo, the mice, a dripping pipe, the wind in a tree, a swinging door, the fire) softened Scrooge’s heart and let him cry.",
+  why:"Not … but is an old way of saying that every one of them did. The list is all tiny, lonely noises, so we have to listen as hard as the boy once did before we reach the heart and the tears."},
+ {q:"In the struggle, if that can be called a struggle in which the Ghost with no visible resistance on its own part was undisturbed by any effort of its adversary, Scrooge observed that its light was burning high and bright; and dimly connecting that with its influence over him, {he|w} {seized|v} {the extinguisher-cap|o}, and by a sudden action pressed it down upon its head.",
+  a:["Who acts?","What does he do? Look for something sudden.","What does he grab?"],
+  p:"Scrooge fought the Ghost, who did not fight back. He saw how bright its light was, guessed that this was where its power came from, grabbed the cap and pushed it down over its head.",
+  why:"The narrator interrupts himself to doubt the word struggle. It makes Scrooge look small and rather silly: he is wrestling with something that is not even trying."},
+ {q:"Then up {rose|v} {Mrs. Cratchit|w}, Cratchit’s wife, {dressed out but poorly in a twice-turned gown|o}, but brave in ribbons, which are cheap and make a goodly show for sixpence;",
+  a:["Who is this about? The name comes after the verb.","What does she do?","How is she dressed?"],
+  k:["who","does","looking how"],
+  p:"Mrs Cratchit stood up. Her dress was old and had been taken apart and re-sewn twice to hide the wear, but she had bright, cheap ribbons on.",
+  why:"But comes twice, and the second one wins: poorly dressed, but brave. Brave can mean splendid as well as courageous, and here she is both."},
+ {q:"{Sitting in among the wares he dealt in|o}, by a charcoal stove, made of old bricks, {was|v} {a grey-haired rascal|w}, nearly seventy years of age;",
+  a:["Who is the sentence about? He is kept waiting until near the end.","Which small word joins him to the place?","Where is he?"],
+  k:["who","is","where"],
+  p:"An old grey-haired crook of nearly seventy was sitting among the things he bought and sold, next to a stove made of old bricks.",
+  why:"We see the junk before we see the man. One reading: old Joe has almost become one of his own wares, as Scrooge nearly became part of his counting-house."},
+ {q:"{He|w} had not gone far, when coming on towards him he {beheld|v} {the portly gentleman|o}, who had walked into his counting-house the day before, and said, “Scrooge and Marley’s, I believe?”",
+  a:["Who sees somebody?","Which verb means saw?","Whom does he see?"],
+  p:"He had only just set off when he saw the large gentleman from yesterday coming towards him, the one who had asked for money for the poor.",
+  why:"Dickens puts the man’s old question back in our ears, so we remember the answer Scrooge gave him. It was only the day before."},
+ {q:"The chuckle with which he said this, and the chuckle with which he paid for the Turkey, and the chuckle with which he paid for the cab, and {the chuckle with which he recompensed the boy|w}, {were only to be exceeded by|v} {the chuckle with which he sat down|o} breathless in his chair again, and chuckled till he cried.",
+  a:["Which is the last chuckle before the verb?","What happens to all these chuckles?","Which chuckle beats them all?"],
+  k:["what","is beaten","by what"],
+  p:"He chuckled as he spoke, as he paid for the turkey, as he paid for the cab and as he paid the boy, and then he sat down and chuckled hardest of all, until he cried.",
+  why:"Five chuckles and then a chuckled: the sentence cannot stop laughing. Three of them come when he is paying for something, which is the real change."}
+];
+
+/* Another pair of eyes (games.eyes) and What readers have said (#critics).
+   EYES: a moment told by somebody else in the room, in our words. s: sentences; p a line from the novella that backs it up, or made (why it is
+   an invention). ask: one question to argue about. own: who else could tell it.
+   CRITICS: real published views, each checked against a printed or library source in December 2026. said: their exact words, in single
+   quotation marks on the page because “ ” is kept for the novella. plain: what they mean. on / against: a line of the novella and why it helps
+   that side. use: a model sentence. AQA does not ask for critics; the page says so. */
+const EYES=[
+{m:"1.2",who:"bob",name:"Bob Cratchit",at:"in the little cell next door, with the door open",
+ s:[{t:"My fire is down to one coal, and he keeps the coal-box in his room.",p:"Scrooge kept the coal-box in his own room"},
+  {t:"When the nephew finished his speech about Christmas, I clapped. I could not help it.",p:"involuntarily applauded"},
+  {t:"I have asked him for more coal twice this week.",made:"Dickens never shows Bob asking. We are told what would happen if he did: Scrooge “predicted that it would be necessary for them to part”."},
+  {t:"I poked the fire to look busy, and put it out altogether.",p:"extinguished the last frail spark for ever"},
+  {t:"He said that one more sound from me would cost me my place.",p:"you’ll keep your Christmas by losing your situation!"},
+  {t:"I thought of giving notice that night, but there was Tim to think of.",made:"We are never told what Bob thinks here. Later he smiles “faintly”, and Dickens leaves the rest to us."}],
+ ask:"Why might Dickens let Bob clap, and then give him almost nothing to say?",own:"Fred, on the way down the street afterwards"},
+{m:"2.4",who:"",name:"Dick Wilkins",at:"Scrooge’s fellow apprentice, on Christmas Eve",
+ s:[{t:"He told us to stop work, and we had the shutters up before you could count to twelve.",p:"came back before you could have got to twelve"},
+  {t:"Ebenezer would rather have stayed at his desk.",made:"The young Scrooge works as hard as Dick to clear the room. Watching him, the old Scrooge “remembered everything, enjoyed everything”."},
+  {t:"We swept the floor and heaped up the fire until it looked like a ballroom.",p:"the floor was swept and watered, the lamps were trimmed, fuel was heaped upon the fire"},
+  {t:"The fiddler climbed up to the high desk and made a dreadful noise tuning.",p:"tuned like fifty stomach-aches"},
+  {t:"When everybody had gone, we talked about how good he was to us.",p:"pouring out their hearts in praise of Fezziwig"},
+  {t:"We added up what it must have cost him.",made:"The Ghost does the adding up: “He has spent but a few pounds of your mortal money”. The apprentices only say thank you."}],
+ ask:"The Ghost calls the apprentices “silly folks”. Why might it say something that Scrooge is bound to disagree with?",own:"Mrs Fezziwig, or the boy from over the way"},
+{m:"3.3",who:"",name:"Martha Cratchit",at:"home late from work on Christmas Day",
+ s:[{t:"We had work to finish last night and clearing up to do this morning.",p:"We’d a deal of work to finish up last night"},
+  {t:"I had brought money home for the goose.",made:"Nobody says who paid for the goose. It would be easy to guess, but a guess is not evidence."},
+  {t:"The little ones told me to hide from Father, so I did.",p:"Hide, Martha, hide!"},
+  {t:"He came in with Tim on his shoulder.",p:"Tiny Tim upon his shoulder"},
+  {t:"He looked so sad that I came out before I was meant to.",p:"came out prematurely from behind the closet door"},
+  {t:"All through dinner I had a feeling that somebody was watching us.",made:"Nobody in the house notices Scrooge or the Spirit. We see him watching, and they never do."}],
+ ask:"Dickens gives this family a joke before he gives them a sorrow. What does the order do to us?",own:"Peter, in his father’s collar"},
+{m:"4.3",who:"",name:"The charwoman",at:"in old Joe’s shop, with a bundle",
+ s:[{t:"I got there first. The other two turned up by chance.",p:"If we haven’t all three met here without meaning it!"},
+  {t:"I had his bed-curtains, and the rings with them.",p:"rings and all, with him lying there"},
+  {t:"I was sorry for him, dying like that.",made:"She calls him “a wicked old screw” and wishes it had been “a little heavier judgment”. She does see why he died alone."},
+  {t:"Somebody had put him in his best shirt to be buried in, so I took it off again.",p:"but I took it off again"},
+  {t:"I told Joe whose things they were.",made:"Nobody in the shop says the dead man’s name. We have probably guessed it, and Scrooge will not."},
+  {t:"If he had been kinder, somebody would have sat with him.",p:"he’d have had somebody to look after him when he was struck with Death"}],
+ ask:"She steals from a dead man, and she also tells the truth about him. How far does Dickens want us to blame her?",own:"Old Joe, or the undertaker’s man"},
+{m:"5.2",who:"",name:"The boy in Sunday clothes",at:"in the street under Scrooge’s window",
+ s:[{t:"An old man shouted down to ask me what day it was.",p:"What’s to-day, my fine fellow?"},
+  {t:"I knew him. He never gave anybody a penny.",made:"The boy gives no sign of knowing him. To the boy he is a cheerful old man at a window, and that may be the point."},
+  {t:"I said that the big turkey was as big as me.",p:"What, the one as big as me?"},
+  {t:"When he told me to go and buy it, I thought he was pulling my leg.",p:"Walk-er!"},
+  {t:"He promised me half a crown if I was back in five minutes.",p:"Come back with him in less than five minutes and I’ll give you half-a-crown!"},
+  {t:"I helped to carry the turkey to Camden Town.",made:"It was too big to carry. “You must have a cab,” Scrooge says, and he pays for that too."}],
+ ask:"Why might the first person Scrooge talks to on Christmas morning be a child?",own:"The poulterer’s man, or the cab driver"}
+];
+const CRITICS=[
+{id:"thackeray",name:"William Makepeace Thackeray",what:"Novelist, soon to be Dickens’s rival",where:"Fraser’s Magazine",year:"1844",
+ said:"a national benefit, and to every man or woman who reads it a personal kindness",
+ plain:"The book does the whole country good, and it makes each reader feel that somebody has been kind to them.",
+ on:{q:"God bless Us, Every One!",t:"The last words are a blessing, and the narrator passes it on to everybody reading."},
+ against:{q:"Doom, unless the writing be erased",t:"This is not a kindness. Part of the book is a threat, and it is made to the reader as well."},
+ use:"Dickens is kind to his readers in the last line, but he has frightened them first with “Doom, unless the writing be erased”."},
+{id:"westminster",name:"A reviewer who did not sign his name",what:"He thought like an economist",where:"The Westminster Review",year:"1844",
+ said:"Who went without turkey and punch in order that Bob Cratchit might get them",
+ plain:"There is only so much to go round. If Bob gets a turkey, somebody else must have lost one, and Dickens keeps quiet about it.",
+ on:{q:"decrease the surplus population",t:"Scrooge talks like this too: there are too many people and not enough to feed them."},
+ against:{q:"It’s hanging there now",t:"Nobody had bought the turkey. It is Christmas morning and the best bird in the shop is still on its hook."},
+ use:"One early reviewer asked who ‘went without’, but Dickens’s prize turkey is still “hanging there now” on Christmas morning, until Scrooge thinks of giving it away."},
+{id:"ruskin",name:"John Ruskin",what:"Critic of art and society",where:"A letter to a friend",year:"1870",
+ said:"mistletoe and pudding",
+ plain:"This is what Ruskin said Christmas meant to Dickens. He thought that the religious story had been left out.",
+ on:{q:"a glowing torch, in shape not unlike Plenty’s horn",t:"The Spirit of Christmas arrives on a heap of turkeys, sausages and puddings."},
+ against:{q:"who made lame beggars walk, and blind men see",t:"Tim goes to church and thinks of Jesus. Marley talks of the Star that led the Wise Men. The religion is there, spoken quietly."},
+ use:"Dickens’s Christmas is full of pudding, but he gives its religious meaning to Tim, who hopes that people will remember “who made lame beggars walk”."},
+{id:"chesterton",name:"G. K. Chesterton",what:"Writer who loved Dickens",where:"Writing about Dickens",year:"early 1900s",
+ said:"Whether the Christmas visions would or would not convert Scrooge, they convert us",
+ plain:"It does not matter whether a real miser would change in a night. The book is working on you.",
+ on:{q:"I am standing in the spirit at your elbow",t:"The narrator steps right up beside the reader, as one of the Spirits might."},
+ against:{q:"the Time before him was his own, to make amends in!",t:"Stave 5 is all about what Scrooge does next. If we do not believe in him, there is not much left."},
+ use:"The narrator claims to be “standing in the spirit at your elbow”, so the reader is haunted too, and may be the one who has to change."},
+{id:"wilson",name:"Edmund Wilson",what:"American critic",where:"The New Republic",year:"1940",
+ said:"Unquestionably he would relapse when the merriment was over",
+ plain:"Scrooge swings from one extreme to the other. When Christmas is finished he will go back to being gloomy.",
+ on:{q:"laughing and crying in the same breath",t:"His joy is wild. Somebody this excited may not stay that way."},
+ against:{q:"it was always said of him, that he knew how to keep Christmas well",t:"The narrator tells us about the years that follow, and says “always”."},
+ use:"Scrooge is “laughing and crying in the same breath”, which might make us doubt him, so Dickens ends with the word “always”."}
 ];
 
 /* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words).
@@ -9901,7 +10056,7 @@ const TABS=[
  [["exam","Exam room","Marks, past questions, decoder and models"],["extract","Extract","A real extract, then the essay, against the clock"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
-const TABOF={word:"trace",with:"read",act:"play",lantern:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon"};
+const TABOF={word:"trace",critics:"ideas",with:"read",act:"play",lantern:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon"};
 const ABOUT_LINKS=[["edna","Topper’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the novella, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -9946,13 +10101,13 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",lantern:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SECTION={home:"",critics:"",play:"play",act:"play",lantern:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"Timeline",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","Timeline"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)]),[["lantern","Magic lantern"]]),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
- write:()=>[["write","Write"],["write.thesis","Thesis builder","Thesis"],["write.plan","Essay planner","Plan"],["write.worked","Worked examples","Examples"],["write.open","First sentences"],["write.leap","Out of the extract"],["write.upgrade","Sentence upgrade","Upgrade"],["write.context","Fold in the context","Fold in context"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise"],["write.timed","50 minutes"]],
+ write:()=>[["write","Write"],["write.thesis","Thesis builder","Thesis"],["write.plan","Essay planner","Plan"],["write.worked","Worked examples","Examples"],["write.open","First sentences","Openings"],["write.leap","Out of the extract","Beyond the extract"],["write.upgrade","Sentence upgrade","Upgrade"],["write.context","Fold in the context","Context"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise","Draft"],["write.timed","50 minutes"]],
  exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["essays","Whole essays"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
@@ -9961,7 +10116,7 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",play:"Timeline",lantern:"Magic lantern",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",critics:"What readers have said",play:"Timeline",lantern:"Magic lantern",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="read")return "Read "+actLabel(r.a||1);
@@ -10400,6 +10555,7 @@ function buildIndex(){
   Object.keys(TRM).forEach(k=>{const t=TERM(k);INDEX.push({k:"Term",t:t.term||k,s:t.def||"",go:"glossary"})});
   PQL.forEach(p=>INDEX.push({k:"Past question",t:p.q,s:[p.year,p.series].filter(Boolean).join(" "),go:"steps.essay."+p.id}));
   DBT.forEach(d=>INDEX.push({k:"Debate",t:d.q,s:d.known||"",go:"ideas..debates"}));
+  CRIT.forEach(c=>INDEX.push({k:"Reader’s view",t:c.name,s:c.where+", "+c.year,go:"critics"}));
   FXS.forEach(f=>INDEX.push({k:"Common mix-up",t:f.wrong,s:f.right||"",go:"context..fixes"}));
   FRM.forEach(f=>INDEX.push({k:"Sentence frame",t:f.label,s:f.text||"",go:"exam..frames"}));
   PRL.forEach(p=>INDEX.push({k:"Practice question",t:p.q,s:p.g,go:"steps.essay."+p.id}));
@@ -10835,10 +10991,11 @@ function utInner(key,L){const s=utS(key),d=L[s.i%L.length],T=utToks(d.q),K=d.k||
   return h}
 function utBox(n,a,b){const L=utFor(n,a,b);if(!L.length)return "";const key=n+"-"+a;
   return `<details class="rd-ut" data-ut="${key}"${V.utOpen===key?" open":""}><summary><span class="rd-ut-ic" aria-hidden="true">↻</span><span><b>Untangle a sentence</b><small>Dickens writes long sentences. Find who does what, and this one becomes clear.</small></span></summary><div class="rd-ut-in">${utInner(key,L)}</div></details>`}
-const utBoxOf=b=>{const box=b.closest(".rd-ut");if(!box)return null;const key=box.dataset.ut,[n,a]=key.split("-").map(Number),R=partRanges(n),r=R.find(([x])=>x===a)||[a,a];return {box,key,L:utFor(n,r[0],r[1])}};
+const utBoxOf=b=>{const box=b.closest(".rd-ut");if(!box)return null;const key=box.dataset.ut;if(key==="all")return {box,key,L:utAll().map(x=>x.u)};const [n,a]=key.split("-").map(Number),R=partRanges(n),r=R.find(([x])=>x===a)||[a,a];return {box,key,L:utFor(n,r[0],r[1])}};
 const utRedraw=(o,focus)=>{const inner=o.box.querySelector(".rd-ut-in");inner.innerHTML=utInner(o.key,o.L);const f=focus&&inner.querySelector(focus);if(f)f.focus()};
-ACT.utTok=b=>{const o=utBoxOf(b);if(!o)return;const s=utS(o.key),d=o.L[s.i%o.L.length],t=utToks(d.q)[+b.dataset.i],r=UT_R[s.step];if(!t||!r)return;
-  if(t[1]===r){s.step++;s.miss=s.step<3?"Yes. Next: "+d.a[s.step]:"Untangled.";utRedraw(o,s.step>=3?".ut-plain":`[data-i="${b.dataset.i}"]`);return}
+ACT.utTok=b=>{const o=utBoxOf(b);if(!o)return;const s=utS(o.key),d=o.L[s.i%o.L.length],T=utToks(d.q),t=T[+b.dataset.i],r=UT_R[s.step];if(!t||!r)return;
+  /* the same word earlier in the sentence (he … he) is just as right as the marked one */
+  if(t[1]===r||(!t[1]&&T.some(x=>x[1]===r&&x[0].toLowerCase()===t[0].toLowerCase()))){s.step++;s.miss=s.step<3?"Yes. Next: "+d.a[s.step]:"Untangled.";utRedraw(o,s.step>=3?".ut-plain":`[data-i="${b.dataset.i}"]`);return}
   s.miss=r==="w"?"Not that one. Look for who or what is doing the action: it may come after the verb.":r==="v"?"Not that one. Look for the action word: it may come first, or be in two parts.":"Not that one. Look for who, what or where the action is done to.";
   utRedraw(o,`[data-i="${b.dataset.i}"]`)};
 ACT.utShow=b=>{const o=utBoxOf(b);if(!o)return;utS(o.key).shown=true;utS(o.key).miss="";utRedraw(o,".ut-plain")};
@@ -12648,7 +12805,7 @@ ACT.planBones=()=>{V.planBones=!V.planBones;rerender()};
 gameCards.push(["blackout","Blackout","Black out a passage of the novella until a message is left.",()=>BO_L.length>0,()=>{const n=BO_L.filter(b=>arr(nb("blackout."+b.id)).length).length;return n?n+" on the go":""}]);
 const GAME_GROUPS=[
  ["remember","Remember it","Quick recall: who said it, the missing word, the order.",["review","who","gap","prompt","tf","order"]],
- ["make","Make something","Blackout poems, postcards and guessing grades.",["blackout","cards","grade","quiz"]]];
+ ["make","Look closely","Long sentences, other voices, blackout poems and grades.",["untangle","eyes","blackout","cards","grade","quiz"]]];
 {const _g=VIEWS.games;VIEWS.games=(a,b)=>{if(a&&VIEW_GAMES[a])return _g(a,b);
   const stub=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c;let on=false;try{on=ok()}catch(e){}if(!on)return "";const s=stat();
    const due=k==="review"&&dueToday()>0;
@@ -13652,6 +13809,60 @@ ACT.e8Check=()=>{GS.eight.done=true;bump("eight");rerender()};
 ACT.e8Back=()=>{GS.eight={seen:arr(GS.eight&&GS.eight.seen)};rerender();scrollTo(0,0)};
 gameCards.push(["eight","Eight for the tree","Which eight lines reach the most past questions? Choose, then test them.",()=>E8.length>0,()=>{const n=e8Ids().length;return n?`${n} of 8 hung`:""}]);
 {const g=GAME_GROUPS.find(x=>x[0]==="think");if(g)g[3].unshift("eight")}
+/* ================= OTHER VOICES =================
+   games.eyes   Another pair of eyes: a moment told by somebody else in the room. Tap what has been made up; the novella backs up the rest.
+   #critics     What readers have said: real views from 1844 to 1940, a line for each side, and which side the pupil takes.
+   Content: EYES and CRITICS (src/content/voices.js). Kept in U.notes.eyes (what the pupil wrote), U.notes.critics (sides taken) and
+   U.notes.critics_say, which saved work covers. */
+const EYL=typeof EYES!=="undefined"?EYES:[],CRIT=typeof CRITICS!=="undefined"?CRITICS:[];
+const eyOk=x=>frAllowed(x.m[0]);
+VIEW_GAMES.eyes=()=>{const L=EYL.filter(eyOk);if(!L.length)return `${gameHead("Another pair of eyes","")}${empty("Read a stave first")}`;
+  const st=GS.eyes&&L[GS.eyes.i]?GS.eyes:(GS.eyes={i:0,pick:[],done:false}),x=L[st.i],made=x.s.map((s,k)=>s.made?k:-1).filter(k=>k>=0),hit=st.pick.filter(k=>made.includes(k)).length,slip=st.pick.length-hit;
+  const face=x.who?faceArt(x.who):"";
+  const row=(s,k)=>{const on=st.pick.includes(k);return `<li class="${st.done?(s.made?"made":"true"):""}${on?" on":""}"><button type="button" class="ey-s" id="ey-${k}" data-act="eyTap" data-k="${k}" aria-pressed="${on}"${st.done?" disabled":""}>${esc(s.t)}</button>${st.done?`<p class="ey-w">${s.made?`<b>Made up${on?", and you caught it":""}.</b> ${rich(s.made)}`:`<b>In the novella${on?", after all":""}:</b> “${esc(s.p)}”`}</p>`:""}</li>`};
+  return `${gameHead("Another pair of eyes","The narrator chooses what we see. Here is the same moment told by somebody else in the room. Some of it is made up: tap the sentences that Dickens never gives us.")}
+  <div class="qfc">${qfcRow("Who",L.map((y,k)=>[String(k),y.name]),String(st.i),"eyGo")}</div>
+  <section class="panel flat">${gtable(gtSlide(x.m,true,esc(lpAt(x.m)),true),`<div class="ey-h">${face?`<span class="ey-f" aria-hidden="true">${face}</span>`:""}<p><b>${esc(x.name)}</b><span>${esc(x.at)}</span></p></div>
+   <ul class="ey-l">${x.s.map(row).join("")}</ul>
+   ${st.done?`<div class="gfb" role="status"><p><b>You caught ${hit} of ${made.length}.</b> ${slip?`${slip===1?"One sentence":slip+" sentences"} you doubted can be proved. `:""}In an essay, a guess has to be written as a guess: “perhaps”, “we are left to imagine”.</p></div>`:`<div class="row"><button type="button" class="btn pri" data-act="eyCheck"${st.pick.length?"":" disabled"}>Check</button><span class="note">There is more than one.</span></div>`}`)}
+   ${st.done?`<div class="fd-n" data-d="2"><h3 class="lh">Something to argue about</h3><p>${rich(x.ask)}</p></div><div class="fd-n"><h3 class="lh">Now you</h3><p>Tell the same moment through somebody else: ${esc(x.own.replace(/^(The|Old|An?) /,m=>m.toLowerCase()))}. Use one thing that the novella tells us and one that you have had to imagine.</p>${ta("notes.eyes.s"+x.m.replace(".","_"),"I was there when …",4,"The moment told by somebody else")}</div>
+   <div class="row">${st.i<L.length-1?`<button type="button" class="btn pri" data-act="eyGo" data-k="${st.i+1}" data-next>Next pair of eyes</button>`:`<button type="button" class="btn pri" data-act="eyGo" data-k="0">Start again</button>`}${goBtn("read."+x.m.split(".")[0]+".p"+x.m.split(".")[1],"Read this moment")}</div>`:""}</section>`};
+ACT.eyTap=b=>{const st=GS.eyes,k=+b.dataset.k;if(!st||st.done)return;st.pick=st.pick.includes(k)?st.pick.filter(x=>x!==k):st.pick.concat(k);rerender();const e=document.getElementById("ey-"+k);if(e)e.focus({preventScroll:true})};
+ACT.eyCheck=()=>{GS.eyes.done=true;bump("eyes");save();rerender()};
+ACT.eyGo=b=>{GS.eyes={i:+b.dataset.k,pick:[],done:false};rerender();scrollTo(0,0)};
+gameCards.push(["eyes","Another pair of eyes","The same moment, told by somebody else in the room. What has been made up?",()=>EYL.some(eyOk),()=>""]);
+
+/* ---------- games.untangle: every long sentence in one place (the reader shows them one moment at a time) ---------- */
+const UTP=UNT.map(u=>{const s=utPlain(u.q);for(const t of TXT){const i=t.p.findIndex(p=>p.includes(s));if(i>=0){return {u,n:t.n,i,k:partRanges(t.n).findLastIndex(([a])=>a<=i)+1}}}return null}).filter(Boolean).sort((a,b)=>a.n-b.n||a.i-b.i);
+const utAll=()=>UTP.filter(x=>frAllowed(x.n));
+VIEW_GAMES.untangle=()=>{const A=utAll();if(!A.length)return `${gameHead("Untangle a sentence","")}${empty("Read a stave first")}`;const s=utS("all"),x=A[s.i%A.length],by=[...new Set(A.map(y=>y.n))];
+  return `${gameHead("Untangle a sentence","Dickens writes long sentences. Find who does what, and even the longest one becomes clear.")}
+  <div class="qfc">${qfcRow("Stave",by.map(n=>[String(n),String(n)]),String(x.n),"utStave")}</div>
+  <section class="panel flat rd-ut-pg">${gtable(gtSlide(x.n+"."+x.k,true,esc(lpAt(x.n+"."+x.k)),true),`<div class="rd-ut" data-ut="all"><div class="rd-ut-in">${utInner("all",A.map(y=>y.u))}</div></div>`)}</section>`};
+ACT.utStave=b=>{const i=utAll().findIndex(x=>x.n===+b.dataset.k);if(i<0)return;Object.assign(utS("all"),{i,step:0,miss:"",shown:false,txt:""});rerender()};
+/* on this page the picture changes with the sentence, so Another sentence draws the whole page again */
+{const _n=ACT.utNext;ACT.utNext=b=>{_n(b);if(b.closest(".rd-ut-pg"))rerender()}}
+gameCards.push(["untangle","Untangle a sentence","The longest sentences in the novella, one at a time. Who does what?",()=>utAll().length>0,()=>""]);
+
+/* ---------- What readers have said ---------- */
+const CR_SIDES=[["yes","I agree"],["part","Partly"],["no","I disagree"]];
+/* a cutting: the paper it came from and the year, drawn as a folded sheet */
+const crCut=c=>`<svg class="st cr-cut" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><path d="M8 10L108 4L114 140L14 146Z" style="fill:#fbf6e6;stroke:var(--ink-line,#1c2a26);stroke-width:1.5"/><path d="M18 40L106 35M19 45L106 40" style="stroke:#1c2a26;stroke-width:1.2"/><text x="61" y="28" text-anchor="middle" transform="rotate(-3.4 61 28)" style="font:600 ${c.year.length>4?14:22}px var(--f-poster);fill:#a3242c">${esc(c.year)}</text>${Array.from({length:14},(_,i)=>`<path d="M${20+i*.32} ${54+i*6}L${(i%5===4?48:58)+i*.32} ${51.7+i*6}M${66+i*.32} ${51.3+i*6}L${(i%6===3?92:104)+i*.32} ${49+i*6}" style="stroke:#6b6a60;stroke-width:1.5;opacity:.65"/>`).join("")}</svg>`;
+VIEWS.critics=()=>{if(!CRIT.length)return `${head("Themes","What readers have said","")}${empty("Nothing here yet")}`;
+  const took=nb("critics")||{},n=CRIT.filter(c=>took[c.id]).length;
+  const side=(l,o)=>`<div class="cr-side"><h4 class="lh">${l}</h4><p class="cr-ln">“${esc(o.q)}”</p><p>${rich(o.t)}</p></div>`;
+  return `${head("Themes","What readers have said","People have been arguing about this book since the winter it came out. Read each view, weigh a line on each side, and say what you think.")}
+  <p class="advice-label"><span class="badge lab-note">Not needed for the exam</span> AQA does not ask you to quote critics. Use them to test your own opinion.</p>
+  <ol class="cr-l">${CRIT.map(c=>{const t=took[c.id];return `<li class="cr" id="cr-${c.id}">${crCut(c)}<div class="cr-b"><h3 class="h3">${esc(c.name)}</h3><p class="cr-m">${esc(c.what)}. ${esc(c.where)}, ${esc(c.year)}.</p><blockquote class="cr-q">‘${esc(c.said)}’</blockquote><p><b>In other words:</b> ${rich(c.plain)}</p>
+    <div class="cr-two">${side("A line on this side",c.on)}${side("A line that argues back",c.against)}</div>
+    <div class="row"><span class="seg" role="group" aria-label="What you think of ${esc(c.name)}’s view">${CR_SIDES.map(([k,l])=>`<button type="button" id="cr-${c.id}-${k}" data-act="crTake" data-c="${c.id}" data-k="${k}" aria-pressed="${t===k}">${l}</button>`).join("")}</span></div>
+    ${t?`<div class="cr-n"><p class="note"><b>A sentence that weighs it:</b> ${rich(c.use)}</p>${ta("notes.critics_say."+c.id,t==="yes"?"This is right, because …":t==="no"?"This misses …":"This is true of …, but …",2,"What you think, with a line to prove it")}</div>`:""}</div></li>`}).join("")}</ol>
+  ${n===CRIT.length?`<p class="cr-end"><b>You have answered all ${n}.</b> The view you found hardest to answer will probably make your best paragraph.</p>`:""}
+  ${nextStep([["Rival readings","Two readings of one question, with lines to sort.",`data-go="ideas..rivals"`],["Whole essays","See an argument carried all the way through.",`data-go="essays"`]])}`};
+ACT.crTake=b=>{const c=b.dataset.c,k=b.dataset.k;nbSet("critics."+c,(nb("critics")||{})[c]===k?"":k);save();const y=scrollY;rerender();scrollTo(0,y);const e=document.getElementById("cr-"+c+"-"+k);if(e)e.focus({preventScroll:true})};
+/* a way in from Themes, above the debates */
+{const _i=VIEWS.ideas;VIEWS.ideas=(a,b)=>{const h=_i(a,b),i=h.lastIndexOf('<section class="nextstep">');if(!CRIT.length||i<0)return h;
+  return h.slice(0,i)+`<section class="cr-way"><button type="button" class="cr-go" data-go="critics">${crCut(CRIT[0])}<span><b>What readers have said</b><span>Five real opinions of this book, from 1844 to 1940. Take a side.</span></span></button></section>`+h.slice(i)}}
 /* ================= VIEWS: title page and How to use ================= */
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};

@@ -32,6 +32,12 @@ const HELP=[
 "Type any word and see every place Dickens uses it, stave by stave: each berry is one use. Set a second word beside it to compare the two, such as cold and warm. Fifteen words have a note about the pattern they make."]},
 {id:"with",g:"The novella and its people",title:"Read with me",go:"with",body:[
 "A moment in a few sentences at a time, in large type, with its hard words explained first. These are Dickens’s own words, with nothing left out. Read it to me says each card aloud, and your place is kept."]},
+{id:"untangle",g:"The novella and its people",title:"Untangle a sentence",go:"games.untangle",body:[
+"Tap who acts, then what they do, then what they do it to. The sentence comes back in plain order and in everyday words, with a note on how Dickens built it. You will also find these sentences beside the moment they belong to in the novella."]},
+{id:"eyes",g:"The novella and its people",title:"Another pair of eyes",go:"games.eyes",body:[
+"Five moments told by somebody else in the room. Some of what they say is in the novella and some has been invented. Find the inventions, see the proof, then tell the moment through another character."]},
+{id:"critics",g:"The novella and its people",title:"What readers have said",go:"critics",body:[
+"Five real opinions of the book, from 1844 to 1940, each with a line that supports it and a line that argues back. You do not need critics in the exam. They are here to sharpen your own view."]},
 {id:"trace",g:"The novella and its people",title:"Trace",body:[
 "Trace lays out the whole book as one line of dots, one dot for each quotation in the bank. Choose a character or a theme and their dots light up, with arcs between linked lines. Then follow the thread step by step."]},
 {id:"lantern",g:"The novella and its people",title:"Magic lantern",go:"lantern",body:[
@@ -43,6 +49,10 @@ const HELP=[
 {id:"games",g:"Revision and the exam",title:"Games",body:[
 "Review today brings back what you got wrong, spaced out over days, which helps you remember it. Who said it?, Fill the gap, Order the story and True or false each take a few minutes. After each game there is one short writing task.",
 "Fred’s party has games for two or more people: Yes and No, How, When and Where, Blind man’s buff and Topper’s forfeits. In Fifteen shillings a week you do Bob’s shopping for three weeks. The story as a carol and The Twelfth-cake are there for the season, and all year."]},
+{id:"eight",g:"Revision and the exam",title:"Eight for the tree",go:"games.eight",body:[
+"You cannot learn every quotation, so choose eight that work hard. Each past question is a candle on the tree. It half lights when one of your lines answers it, and burns when you have two from different staves. Then test your eight on a question."]},
+{id:"leap",g:"Revision and the exam",title:"Out of the extract",go:"write.leap",body:[
+"The question asks about the extract and about the whole novella. Start from a line in an extract, choose the best place to go next, and see how one sentence joins the two."]},
 {id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
 "One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
 {id:"moment",g:"Teaching with it",title:"A moment on the board",go:"classroom",body:[
