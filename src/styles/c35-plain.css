@@ -1,0 +1,11 @@
+/* round ten (25 Dec 2026): the plain versions and the sentence to finish (content/plain.js) */
+.pl-n{margin:14px 0 0}
+.fin{margin:0 0 26px;padding:16px 0 4px;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:4px 28px}
+.fin .lh{grid-column:1/-1;margin:0 0 4px}
+.fin-a{font-size:1.12rem;line-height:1.5;margin:0;grid-row:2/4}
+.fin .ta{margin:0;width:100%}
+.fin .fold{margin:6px 0 0}
+@media (max-width:820px){.fin{grid-template-columns:minmax(0,1fr)}.fin-a{grid-row:auto;margin-bottom:8px}}
+.dos-main .fin{display:block;margin:0;padding:0;border:0}
+.dos-main .fin .lh{margin:0 0 8px;font-size:max(var(--fs-min,0px),.86rem);color:var(--red);font-family:var(--hl-label);font-weight:500}
+.dos-main .fin-a{margin-bottom:8px}

@@ -51,6 +51,8 @@ const JOURNEYS = {
     await page.click('#main .tl-go [data-go^="act."]');
     ok(await until(page, () => /^#act\./.test(location.hash)), "the timeline opens the act page");
     await page.waitForTimeout(250);
+    ok(await page.$eval("details:has(> summary #pn-onstage)", d => d.open), "at Must know the story is open first");
+    await page.click("summary:has(#pn-key)"); await page.waitForTimeout(150);
     ok(await page.$$eval("#main .quote", q => q.length) > 0, "the act shows its key quotations");
     await page.click('#main .quote [data-act="explode"]');
     ok(await until(page, () => document.querySelector("#dlg").open), "Look closer opens the explosion");
@@ -859,6 +861,18 @@ const JOURNEYS = {
     await goto(page, "act.1"); const f0 = await page.$eval("#main .fog", e => +e.style.getPropertyValue("--fog")); await goto(page, "read.1.p1"); await goto(page, "read.1.p2"); await goto(page, "act.1");
     ok(await page.$eval("#main .fog", e => +e.style.getPropertyValue("--fog")) < f0, "the fog is thinner after two moments");
     ok(await noOverflow(page), "no sideways scroll"); clean(errors); await ctx.close();
+  },
+  async "round ten: plain versions at Must know, a sentence to finish, At your elbow"() {
+    const { ctx, page, errors } = await fresh(1280);
+    await goto(page, "person.bob"); const short = await page.textContent("#main .role"); ok(await page.isVisible("#main .pl-n"), "the plain version says that it is one");
+    await page.fill("#main .fin .ta", "because he is kind"); await page.waitForTimeout(500);
+    ok(await page.evaluate(() => /because he is kind/.test(localStorage.getItem("td-u-notes") || "")), "the finished sentence is kept");
+    await page.click("#main .pl-n button"); ok(await page.textContent("#main .role") !== short && !(await page.$("#main .pl-n")), "Useful brings the fuller version");
+    ok(await page.inputValue("#main .fin .ta") === "because he is kind", "and the sentence is still there");
+    await goto(page, "games.elbow"); const L = C.ELBOW;
+    for (const x of L) { const bad = ["far", "head", "near"].find(k => k !== x.at && k !== x.or); await page.click(`[data-act=elbAt][data-k=${bad}]`); if (x === L[0]) ok(!(await page.$("[data-act=elbFx]")) && await page.evaluate(() => document.activeElement !== document.body), "a wrong place does not move on, and the keyboard keeps its place"); await page.click(`[data-act=elbAt][data-k=${x.at}]`); await page.click('[data-act=elbFx][data-i="0"]'); if (x === L[0]) { await page.waitForTimeout(1200); await page.click(".elb-him", { force: true }); ok(await page.evaluate(() => /s17/.test(localStorage.getItem("td-u-eggs") || "")), "tapping the narrator finds a secret") } await page.click("[data-act=elbNext]"); }
+    ok(/You placed 0 of 10/.test(await page.textContent("#main")), "only first tries count"); ok((await page.$$(".elb-t tbody i")).length === L.length, "every line has a dot");
+    clean(errors); await ctx.close();
   },
   async "round nine: the lever slides, a paragraph in slips, the exam clock, sections side by side"() {
     const { ctx, page, errors } = await fresh(1280);

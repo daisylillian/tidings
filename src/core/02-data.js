@@ -66,6 +66,10 @@ const QUOTE=id=>QBY[id];
 const PERSON=id=>PPL.find(p=>p.id===id);
 /* a person's foil is {id, why} (a bare id is also accepted); this returns {id, person, why} or null */
 const foilOf=p=>{const f=p&&p.foil;if(!f)return null;const id=typeof f==="string"?f:f.id,o=PERSON(id);return o?{id,person:o,why:typeof f==="string"?"":f.why||""}:null};
+/* the plain versions (content/plain.js) stand in for the fuller text while Show is on Must know; plainNote() says so, and offers the other */
+const PLN=typeof PLAINLY!=="undefined"?PLAINLY:{},FIN=typeof FINISH!=="undefined"?FINISH:{};
+const plainOf=(kind,id)=>S.show===1&&PLN[kind]&&PLN[kind][id]||null;
+const plainNote=(kind,id)=>plainOf(kind,id)?`<p class="note pl-n">This is the short version, in plain words. <button type="button" class="link" data-act="setShow" data-v="2">Show the fuller one</button></p>`:"";
 const ACTN=n=>ACTL.find(a=>String(a.n)===String(n));
 const IDEA=id=>IDL.find(i=>i.id===id);
 /* practice questions (PRACTICE.items) are made to look like past questions so Step by step, the decoder and the planner can take them: ids pr-01, pr-02 … */

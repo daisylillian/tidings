@@ -76,9 +76,9 @@ function wxLine(l,cov){l=String(l);const m=l.match(/^([^:“”«».]{1,30}):\s+
 function wxExample(s,fade){const ex=s.example;if(!isObj(ex))return "";
   const pq=s.n===STP[0].n&&ex.pq&&PQ(ex.pq),lines=arr(ex.lines),mom=arr(ex.moments).filter(m=>m&&QUOTE(m.q)&&frAllowed(QUOTE(m.q).act)),one=ex.q&&QUOTE(ex.q)&&frAllowed(QUOTE(ex.q).act);
   const setup=!!one||mom.length>0,parts=[];
-  if(pq)parts.push(`<h4 class="lh">The question in the example</h4>`+pqBlock(pq)+(pq.x&&typeof XTR!=="undefined"&&XTR.some(e=>e.id===pq.x)?`<p class="row">${goBtn("extract."+pq.x,"Read the extract","sm")}</p>`:""));
-  if(one)parts.push(`<h4 class="lh">The line</h4>${qcard(ex.q,{themes:false})}`);
-  if(mom.length)parts.push(`<h4 class="lh">The three moments</h4><ol class="moments">${mom.map(m=>`<li class="moment">${qcard(m.q,{themes:false})}<p class="moment-why">${wxLine(m.why||"",fade==="full"?true:2)}</p></li>`).join("")}</ol>`);
+  if(pq)parts.push(`<h3 class="lh">The question in the example</h3>`+pqBlock(pq)+(pq.x&&typeof XTR!=="undefined"&&XTR.some(e=>e.id===pq.x)?`<p class="row">${goBtn("extract."+pq.x,"Read the extract","sm")}</p>`:""));
+  if(one)parts.push(`<h3 class="lh">The line</h3>${qcard(ex.q,{themes:false})}`);
+  if(mom.length)parts.push(`<h3 class="lh">The three moments</h3><ol class="moments">${mom.map(m=>`<li class="moment">${qcard(m.q,{themes:false})}<p class="moment-why">${wxLine(m.why||"",fade==="full"?true:2)}</p></li>`).join("")}</ol>`);
   if(lines.length)parts.push(`<ul class="list ex-lines">${lines.map((l,i)=>`<li>${wxLine(l,fade==="full"?(i>0||setup):(fade==="own"||i>0||setup?2:false))}</li>`).join("")}</ul>`);
   return parts.join("")}
 WRITE_VIEWS.worked=()=>{

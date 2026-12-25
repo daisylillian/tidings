@@ -14,15 +14,15 @@ VIEWS.act=a=>{
   const x=ACTN(a);if(!x)return `${head("The novella",actLabel(a||""))}${empty("This stave is not written yet","Try the list of staves.")}${goBtn("play","The novella")}`;
   if(!frAllowed(x.n))return `${head(actLabel(x.n),x.title||actLabel(x.n),"")}${frLocked(x.n)}`;
   const i=ACTL.indexOf(x),prev=ACTL[i-1],next=ACTL[i+1],done=!!U.studied["act."+x.n];
-  const beats=arr(x.onstage);
+  const pl=plainOf("act",x.n),beats=arr(pl?pl.what:x.onstage),reveals=pl?pl.change:x.reveals,turning=pl?pl.turn:x.turning;
   const kq=arr(x.key).filter(q=>QUOTE(q));
   const hasText=TXT.some(t=>String(t.n)===String(x.n));
   return `${ART.frieze&&ART.frieze[actNo(x.n)]?`<div class="fz-w">${ART.frieze[actNo(x.n)]}<div class="fz-at">${arr(ART.friezeAt[actNo(x.n)]).map(([m,at])=>{const t=PRT[x.n]&&PRT[x.n].parts[m-1];return t?`<button type="button" style="left:${at}%" data-go="read.${x.n}.p${m}" aria-label="${esc(x.n+"."+m+" "+t.t)}"><b>${x.n}.${m}</b><span>${esc(t.t)}</span></button>`:""}).join("")}</div></div>`:""}${head(actLabel(x.n),x.title||actLabel(x.n),pick(x,"summary","lede")||"",x.n)}
   <div class="row act-bar"><button type="button" class="btn sm" data-act="markStudied" data-p="act.${x.n}" aria-pressed="${done}">${done?"Marked as read":"Mark as read"}</button>${hasText?goBtn("read."+x.n,"Read the stave","sm")+goBtn("with."+x.n+".1","Read with me","sm"):""}${prev?goBtn("act."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("act."+next.n,actLabel(next.n)+" →","sm"):""}</div>
-  ${panel("onstage","What happens",beats.length?`<ol class="beats">${beats.map(b=>`<li class="beat">${richBeat(b)}</li>`).join("")}</ol>`:"")}
+  ${panel("onstage","What happens",beats.length?`<ol class="beats">${beats.map(b=>`<li class="beat">${richBeat(b)}</li>`).join("")}</ol>${plainNote("act",x.n)}`:"")}
   ${hasText&&PRT[x.n]?panel("moments","The moments, one by one",`<ol class="mo-list">${PRT[x.n].parts.map((m,i)=>{const R=(typeof READING!=="undefined"&&READING[x.n+"."+(i+1)])||{};return `<li><button type="button" class="mo" data-go="read.${x.n}.p${i+1}">${slideArt(x.n,i+1)}<span class="mo-n">${x.n}.${i+1}</span><b>${esc(m.t)}</b>${R.sum?`<span class="mo-s">${esc(R.sum)}</span>`:""}<span class="mo-go">Read it →</span></button></li>`}).join("")}</ol>`):""}
-  ${panel("learn","What changes, and the turning point",(x.reveals?`<h4 class="lh">What changes</h4><p>${cover(rich(x.reveals))}</p>`:"")+(x.turning?`<h4 class="lh">The turning point</h4><p>${cover(rich(x.turning))}</p>`:""))}
-  ${panel("stagecraft","How Dickens tells it",plist(x.stage,"stage"))}
+  ${panel("learn","What changes, and the turning point",(reveals?`<h4 class="lh">What changes</h4><p>${cover(rich(reveals))}</p>`:"")+(turning?`<h4 class="lh">The turning point</h4><p>${cover(rich(turning))}</p>`:""))}
+  ${panel("stagecraft","How Dickens tells it",plist(pl?pl.how:x.stage,"stage")+(VIEW_GAMES.elbow?`<p class="row">${goBtn("games.elbow","Find the narrator","sm")}</p>`:""))}
   ${panel("irony","Echoes across the book",plist(x.irony),{d:2})}
   ${panel("key","The lines to know",kq.length?qcards(kq):"")}
   ${panel("stretch","A question to argue",x.stretch?`<p class="xb-q">${rich(x.stretch)}</p>`:"",{d:3})}

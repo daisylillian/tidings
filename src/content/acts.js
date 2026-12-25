@@ -2,7 +2,7 @@
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
 {n:1,title:"Marley’s Ghost",
-summary:"Christmas Eve in a cold, foggy City. We meet the finished Scrooge, see how he treats everyone who comes to his door, and then his dead partner comes through it.",
+summary:"Christmas Eve in a cold, foggy City. We see how Scrooge treats everyone who comes to his door. Then his dead partner comes through it.",
 onstage:[
 {t:"The narrator insists that Marley was dead, seven years ago, and introduces his surviving partner: a “squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!”",q:"q03"},
 {t:"In the counting-house Bob Cratchit works by a fire so small it “looked like one coal”, because Scrooge keeps the coal-box in his own room.",q:"q07"},
@@ -67,7 +67,7 @@ key:["q34","q35","q36","q37","q38","q39","q40","q41","q42","q43","q44","q45","q4
 stretch:"Scrooge can help Tim. Can anyone help Ignorance and Want on their own?"},
 
 {n:4,title:"The Last of the Spirits",
-summary:"A silent Phantom shows Scrooge the response to an unnamed man’s death, and Scrooge slowly realises whose it is.",
+summary:"A silent Phantom shows Scrooge how people behave when a certain man dies. Slowly, Scrooge sees who the man is.",
 onstage:[
 {t:"“The Phantom slowly, gravely, silently, approached.” It never speaks. Scrooge says he fears it “more than any spectre I have seen.”",q:"q55"},
 {t:"Businessmen joke that it is “likely to be a very cheap funeral”, and will go only if lunch is provided.",q:"q57"},

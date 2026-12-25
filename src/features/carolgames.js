@@ -21,7 +21,7 @@ VIEW_GAMES.thennow=()=>{
    ${ids.map(id=>{const t=tnOf(id),d=st.done[id],on=st.sel===id;return `<div class="tn-row${d?" done":on?" on":""}${st.just===id?" just":""}">
      ${d?`<p class="tn-a">“${esc(t.a)}”</p><p class="tn-b">“${esc(t.b)}”</p><p class="tn-why"><b>${esc(t.h)}.</b> ${rich(t.why)}<span class="tn-w" data-d="2"> <i>${rich(t.w)}</i></span></p>`
      :`<button type="button" class="tn-a" data-act="tnSel" data-k="${id}" aria-pressed="${on}">“${esc(t.a)}”</button><span class="tn-b tn-gap">${on?"Which line answers it?":""}</span>`}</div>`}).join("")}</div>
-   ${left.length?`<h4 class="lh">From Stave 5</h4>${st.bad?`<p class="gfb" role="status"><b>Not that one.</b> It answers a different line. Look for the same person, place or thing.</p>`:""}<div class="choices tn-wait" role="group" aria-label="Lines from Stave 5">${wait.map(id=>`<button type="button" class="opt${st.bad===id?" wrong":""}" data-act="tnTry" data-k="${id}">“${esc(tnOf(id).b)}”</button>`).join("")}</div>`
+   ${left.length?`<h3 class="lh">From Stave 5</h3>${st.bad?`<p class="gfb" role="status"><b>Not that one.</b> It answers a different line. Look for the same person, place or thing.</p>`:""}<div class="choices tn-wait" role="group" aria-label="Lines from Stave 5">${wait.map(id=>`<button type="button" class="opt${st.bad===id?" wrong":""}" data-act="tnTry" data-k="${id}">“${esc(tnOf(id).b)}”</button>`).join("")}</div>`
    :`<div class="row"><button type="button" class="btn pri" data-act="tnNext">${st.r+1>=rounds?"Finish":"Next sheet"}</button></div>`}
   </section>`};
 ACT.tnSel=b=>{const st=GS.thennow;st.sel=b.dataset.k;st.bad=st.just="";rerender();const n=$(".tn-wait button");if(n)n.focus({preventScroll:true})};

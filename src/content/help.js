@@ -34,6 +34,8 @@ const HELP=[
 "A moment in a few sentences at a time, in large type, with its hard words explained first. These are Dickens’s own words, with nothing left out. Read it to me says each card aloud, and your place is kept."]},
 {id:"untangle",g:"The novella and its people",title:"Untangle a sentence",go:"games.untangle",body:[
 "Tap who acts, then what they do, then what they do it to. The sentence comes back in plain order and in everyday words, with a note on how Dickens built it. You will also find these sentences beside the moment they belong to in the novella."]},
+{id:"elbow",g:"The novella and its people",title:"At your elbow",go:"games.elbow",body:[
+"Ten lines from the narrator. Say where he is standing: across the room, inside a character’s head, or right beside you. He walks there in the picture. Then choose what the line might do to a reader. The narrator is one of Dickens’s methods, so he is worth a sentence in an essay."]},
 {id:"eyes",g:"The novella and its people",title:"Another pair of eyes",go:"games.eyes",body:[
 "Five moments told by somebody else in the room. Some of what they say is in the novella and some has been invented. Find the inventions, see the proof, then tell the moment through another character."]},
 {id:"critics",g:"The novella and its people",title:"What readers have said",go:"critics",body:[
