@@ -52,6 +52,10 @@ src/features/classword.js
 src/features/moments.js
 src/features/eight.js
 src/features/voices.js
+src/features/lesson.js
+src/features/sheets.js
+src/features/recap.js
+src/features/letter.js
 src/views/11-home-help.js
 src/features/reach.js
 src/features/pinquote.js

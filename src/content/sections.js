@@ -47,7 +47,7 @@ const PANEL_NOTES={
 "exam.practice":"Questions written in the style of the paper.",
 "exam.tools":"Timers, planners and checklists.",
 "book.kept":"Every line you pressed Keep on.",
-"book.notes":"Everything you have written in this guide.",
+"book.notes":"Notes on quotations, plans and steps.","book.written":"From the writing tools and games, ready to copy.",
 "book.words":"Terms you have collected.",
 "book.seals":"One for each thing you have done.",
 "book.progress":"What you have opened and what is left.",

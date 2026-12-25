@@ -125,7 +125,7 @@ mark.ao sup{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);l
 .cls-tools{margin:0 0 12px}
 .board-exit{display:none!important}
 html[data-boardmode] .board-exit{display:inline-flex!important;position:fixed;top:12px;right:12px;z-index:60}
-html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,.recall-ban),html[data-boardmode] #v-classroom>:is(.head,.cls-focus,.cls-up,.cls-pick,.cls-tools){display:none!important}
+html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,.recall-ban),html[data-boardmode] #v-classroom>:is(.head,.ls-way,.cls-set,.cls-pick,.cls-tools){display:none!important}
 #hdlg{max-width:min(860px,calc(100vw - 24px))}#hdlg .lede{margin:0 0 14px}
 /* How to use, laid out like Hereafter's: folding groups with a count, numbered lines */
 .hp-search{margin:6px 0 10px;max-width:560px}.hp-search .inp{width:100%}.hp-none{margin:0 0 10px}
