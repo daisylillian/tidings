@@ -4698,6 +4698,103 @@ html[data-calm] .ln-pic g,html[data-calm] .ln-lh{animation:none!important;transi
  html:not([data-present]) .folds>details[open]{grid-column:1/-1}}
 @media print{.folds{display:block}}
 
+/* A PARAGRAPH IN SLIPS (#write.slips, src/features/slips.js): strips of cut paper, a ruled page to put them on, a pin for each one in its place,
+   and three pens. A colour always comes with its name (AO1, AO2, AO3), so nothing depends on seeing the colour. */
+.sl-pick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.sl-top .gt-sl{max-width:150px}
+@media (min-width:760px){.sl-top{grid-template-columns:150px minmax(0,1fr);align-items:center}}
+.sl-steps{display:flex;flex-wrap:wrap;gap:0 22px;margin:14px 0 12px;border-bottom:1px solid var(--rule)}
+.sl-step{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);font:inherit;cursor:pointer}
+.sl-step i{font-style:normal;font-family:var(--f-poster);font-size:1.15rem;color:var(--red)}
+.sl-step[aria-current]{color:var(--ink);border-color:var(--red);font-weight:600}
+.sl-tk{color:var(--good)}
+.sl-do{font-family:var(--f-poster);font-size:clamp(1.15rem,1.8vw,1.35rem);line-height:1.35;margin:0 0 12px;max-width:none}
+.sl-two{display:grid;gap:18px 30px}
+@media (min-width:860px){.sl-two:not(.won){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.sl ul.sl-loose,.sl ol.sl-page{list-style:none;margin:0;padding:0}
+.sl-loose{display:grid;gap:9px;align-content:start}
+.sl-s{display:block;width:100%;text-align:left;font:inherit;line-height:1.45;color:var(--ink)}
+.sl-loose .sl-s,.sl-two .sl-page .sl-s{padding:9px 14px;border:1px solid var(--rule);background:var(--card);cursor:pointer;clip-path:polygon(0 3px,2% 0,30% 2px,62% 0,98% 2px,100% 0,99.6% 50%,100% 100%,70% calc(100% - 2px),38% 100%,3% calc(100% - 2px),0 100%,.4% 60%)}
+.sl-loose li:nth-child(odd) .sl-s{transform:rotate(-.5deg)}.sl-loose li:nth-child(even) .sl-s{transform:rotate(.45deg)}
+.sl-loose .sl-s:hover{transform:none;background:color-mix(in oklab,var(--card),var(--gold,#c79a4b) 18%)}
+.sl-page{counter-reset:slp;border:1px solid var(--rule);background:var(--card);padding:12px 16px 12px 44px!important;position:relative}
+.sl-page>li{counter-increment:slp;position:relative;margin:0 0 7px;max-width:none}
+.sl-page>li:last-child{margin-bottom:0}
+.sl-page>li::before{content:counter(slp);position:absolute;left:-28px;top:8px;font-family:var(--f-poster);color:var(--red);font-size:1.1rem;line-height:1.3}
+.sl-gap{display:block;min-height:44px;border:1px dashed var(--rule)}
+.sl-two .sl-page .sl-s{background:var(--paper,var(--bg));animation:sl-down .3s ease-out both}
+.sl-page .pin>.sl-s{cursor:default;padding-right:34px}
+.sl-page .pin::after{content:"";position:absolute;right:12px;top:9px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e98b85,#a3242c 60%);border:1px solid #5f1016}
+.won .sl-page{padding:18px 22px!important;font-size:1.08rem;line-height:1.6}
+.won .sl-page>li{display:inline;margin:0}.won .sl-page>li::before,.won .sl-page>li::after{content:none}
+.won .sl-page .sl-s{display:inline;border:0;padding:0;background:none;clip-path:none;animation:none}
+.sl-say{margin:12px 0 0}
+@keyframes sl-down{from{transform:translateY(-10px) rotate(1deg);opacity:0}to{transform:none;opacity:1}}
+
+/* what each sentence does */
+.sl-jobs>li{display:grid;gap:2px 20px;align-items:baseline;padding:7px 10px;margin:0!important;border-top:1px solid transparent}
+.sl-jobs>li.now{background:color-mix(in oklab,var(--card),#e2c26c 34%)}
+.sl-jobs .sl-j{color:var(--red);font-family:var(--f-poster);font-weight:500;font-size:1.05rem}
+@media (min-width:760px){.sl-jobs>li{grid-template-columns:minmax(0,1fr) 190px}}
+.sl-ch{margin-top:12px;display:grid!important;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))!important}
+.sl-ch .opt{text-align:left;font-weight:400;line-height:1.35}.sl-ch .opt b{display:block;font-weight:600}.sl-ch small{font-size:max(var(--fs-min,0px),.9rem);color:var(--muted)}
+
+/* three pens */
+.sl-pens{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.sl-pen{--c:var(--ao1);display:flex;align-items:center;gap:8px;min-height:42px;padding:4px 14px 4px 10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;border-radius:2px}
+.sl-pen::before{content:"";width:22px;height:9px;background:var(--c);clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%)}
+.sl-pen[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.p2{--c:var(--ao2)}.p3{--c:var(--ao3)}.sl-ink>.p1{--c:var(--ao1)}
+.sl-ink .sl-s{border:0;background:none;padding:7px 4px;cursor:pointer;min-height:40px}
+.sl-ink .sl-s:hover{background:color-mix(in oklab,var(--card),var(--ink) 6%)}
+.sl-ink>:is(.p1,.p2,.p3) .sl-s span{background:linear-gradient(color-mix(in oklab,var(--c),transparent 78%),color-mix(in oklab,var(--c),transparent 78%)) 0 60%/100% 82% no-repeat;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:2px;text-underline-offset:4px;animation:sl-ink .5s ease-out both}
+.sl-ao{color:var(--c);white-space:nowrap;font-size:max(var(--fs-min,0px),.9rem)}
+.sl-ink .note{margin:0 4px 8px}.sl-ink .yes .note::before{content:"✓ ";color:var(--good)}
+@keyframes sl-ink{from{background-size:0 82%}to{background-size:100% 82%}}
+html[data-calm] .sl *{animation:none!important}html[data-calm] .sl-loose .sl-s{transform:none}
+@media (prefers-reduced-motion:reduce){.sl *{animation:none!important}}
+
+/* THE EXAM CLOCK (#clock, src/features/examclock.js): the paper as one candle, cream wax for Shakespeare and red for the Carol, burning from the top */
+.tk-set{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:end;margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--rule)}
+.tk-set .lab{display:block;margin:0 0 4px}.tk-set .row{margin:0}
+.tk-set .qf-f{flex:none;width:auto}.tk-set input[type="time"]{width:9.5em;min-height:42px;padding:4px 10px;font:600 1.15rem/1.2 var(--f-body,inherit);border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:2px;color-scheme:light}
+:is(html[data-theme="fog"],html[data-theme="dark"]) .tk-set input[type="time"]{color-scheme:dark}
+.tk-main{display:grid;gap:20px 44px}
+@media (min-width:900px){.tk-main{grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);align-items:start}}
+.tk ol.tk-l{list-style:none;margin:0;padding:22px 0 0}
+.tk-l>li{max-width:none;margin:0}
+.tk-h,.tk-r{display:grid;grid-template-columns:46px 4.2em minmax(0,1fr);gap:0 14px}
+.tk-h{align-items:baseline}
+.tk-h b,.tk-h span{grid-column:3}.tk-h{position:relative;padding:8px 0 2px}
+.tk-h b{font-family:var(--f-poster);font-weight:500;font-size:1.3rem;line-height:1.2}.tk-h span{color:var(--muted);font-size:max(var(--fs-min,0px),.92rem)}
+.tk-r{min-height:calc(var(--m)*2.1px + 30px);align-items:start;position:relative}
+.tk-r time{font-family:var(--f-poster);font-size:1.45rem;line-height:1.2;color:var(--red);font-variant-numeric:lining-nums tabular-nums;text-align:right}
+.tk-r p{margin:0 0 8px;color:var(--muted);max-width:none;line-height:1.4}.tk-m{color:var(--muted);font-size:max(var(--fs-min,0px),.92rem);margin-left:4px}
+.tk-wax{--w:#efe3c4;position:relative;align-self:stretch;display:block;width:34px;margin:0 auto;border-inline:1.6px solid #1f2622;background:none}
+.ec>.tk-wax,.tk-r.ec .tk-wax{--w:#a3242c}.tk-r.ex .tk-wax{--w:#d9c48c}
+.tk-wax>i{position:absolute;inset:calc(var(--p,0)*100%) 0 0;background:linear-gradient(90deg,transparent 62%,rgba(31,38,34,.2)),var(--w);border-top:1.6px solid #1f2622}
+/* the headings sit on the candle too, so it is one piece of wax */
+.tk-h::before{content:"";grid-column:1;grid-row:1/span 2;align-self:stretch;width:34px;margin:-8px auto -2px;border-inline:1.6px solid #1f2622;background:linear-gradient(90deg,transparent 62%,rgba(31,38,34,.2)),#efe3c4}
+.tk-h.ec::before{background:linear-gradient(90deg,transparent 62%,rgba(31,38,34,.2)),#a3242c}.tk-h.ex::before{background:linear-gradient(90deg,transparent 62%,rgba(31,38,34,.2)),#d9c48c}
+.tk-l>.tk-h:first-child::before{border-top:1.6px solid #1f2622}
+.run .tk-h.gone::before{background:none;border-color:transparent!important}
+.tk-end{min-height:44px;--m:0}.tk-end .tk-wax{width:46px;height:12px;align-self:start;background:#b98a35;border:1.6px solid #1f2622;border-radius:0 0 8px 8px}
+/* the flame: on the first heading at rest, on the wax that is burning when the clock runs */
+.tk:not(.run) .tk-l>.tk-h:first-child::after,.tk-r.now .tk-wax>i::after{content:"";position:absolute;left:50%;width:15px;height:25px;margin-left:-7.5px;top:-28px;background:radial-gradient(ellipse at 50% 74%,#fff3c4 0 22%,#f6b73c 44%,#e07b23 100%);clip-path:path("M7.5 0C11 7 15 11 15 17C15 22 11.500 25 7.500 25S0 22 0 17C0 11 5 8 7.500 0Z");transform-origin:50% 100%;animation:tk-fl 2.6s ease-in-out infinite}
+.tk:not(.run) .tk-l>.tk-h:first-child::after{left:23px;top:-32px}
+.run .tk-r.gone{opacity:.62}.run .tk-r.gone .tk-wax{border-color:color-mix(in oklab,var(--ink),transparent 70%);border-style:dashed}.run .tk-r.gone .tk-wax>i{display:none}
+.tk-r.now>div>b{color:var(--red)}
+.tk-now{border-block:3px double var(--rule);padding:14px 0 12px;margin:0 0 14px;text-align:center}
+.tk-now p{max-width:none;margin:0 auto}
+.tk-big{font-family:var(--f-poster);font-size:clamp(3.4rem,7vw,5.4rem);line-height:1;font-variant-numeric:lining-nums tabular-nums;margin-bottom:8px!important}
+.tk-what{font-family:var(--f-poster);font-size:1.25rem;line-height:1.3}.tk-left{color:var(--muted);margin-top:8px!important}
+@keyframes tk-fl{0%,100%{transform:none}30%{transform:scaleY(1.09) skewX(-3deg)}65%{transform:scaleY(.95) skewX(3deg)}}
+html[data-present] .run .tk-main{grid-template-columns:minmax(0,1fr)}html[data-present] .run .tk-side{order:-1}html[data-present] .run .tk-side>p{display:none}html[data-present] .run .tk-big{font-size:clamp(5rem,34vh,15rem)}html[data-present] .tk-what{font-size:2rem}
+@media (max-width:640px){.tk-h,.tk-r{grid-template-columns:32px 3.3rem minmax(0,1fr);gap:0 10px}.tk-r time{font-size:1.2rem;white-space:nowrap}.tk-wax,.tk-h::before{width:28px}.tk:not(.run) .tk-l>.tk-h:first-child::after{left:16px}.run .tk-side{order:-1}}
+html[data-calm] .tk *::after,html[data-calm] .tk *::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){.tk *::after{animation:none!important}}
+@media print{.tk-main{grid-template-columns:1.5fr 1fr}.tk-r{min-height:calc(var(--m)*1.5px + 26px)}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5540,6 +5637,8 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   ledger:W("#7b4c3a","M3 14H61V56H3Z")+W("#f6eed8","M6 12Q20 7 32 13V52Q20 46 6 51Z")+W("#efe3c4","M58 12Q44 7 32 13V52Q44 46 58 51Z")+D("M10 20q9 -3 17 0M10 26q9 -3 17 0M10 32q9 -3 17 0M37 20q9 -3 17 0M37 26q9 -3 17 0",1.500)+D("M23.500 11.600V47.500M49.500 10.500V46.500",1.100,"#a3242c")+D("M10 43q9 -3 17 0M37 43q9 -3 17 0M10 45.600q9 -3 17 0M37 45.600q9 -3 17 0",.9),
   /* lose the frame: three picture frames, the last one only a dotted line */
   fade:W("#b9925e","M4 8H36V42H4Z")+W("#f6eed8","M9 13H31V37H9Z")+D("M13 20H27M13 25H27M13 30H22",1.700)+W("#ddcb9d","M24 18H50V46H24Z")+W("#f6eed8","M27 21H47V43H27Z")+D("M31 28H36M31 34H35",1.700)+`<path d="M40 28H61V58H40Z" style="fill:#fbf6e6;stroke:${INK};stroke-width:1.800;stroke-dasharray:3.200 3.200"/>`+D("M45 37H56M45 43H56M45 49H52",1.700,"#a3242c"),
+  /* a paragraph in slips: three strips of paper, one of them pinned */
+  slips:G("rotate(-5 32 16)",W("#f6eed8","M8 8H56V21H8Z")+D("M13 14.5H44",1.8))+G("rotate(3 32 33)",W("#f6d98a","M6 26H54V39H6Z")+D("M11 32.5H46",1.8))+G("rotate(-3 32 50)",W("#efe3c4","M10 44H58V57H10Z")+D("M15 50.5H48",1.8))+C("qr",50,12,3.2)+C("qr",49,31,3.2),
   /* sentence upgrade: a poor fire made up into a good one */
   upgrade:W("var(--wa-stone)","M9 14H55V58H9Z")+D("M9 24H17M9 34H17M9 44H17M47 24H55M47 34H55M47 44H55",.8)+W("#2f2c28","M17 24H47V58H17Z")+P("qg","M32 27C38 34 43 39 42 47C41 52 37 54 32 54S23 52 22 47C21 41 25 40 25.6 34C28.4 36 29 38 29.4 40C31 36 32.4 32 32 27Z")+P("qr","M33 38C36 42 38 44.6 37.6 48.4C37 51.4 34.6 52.4 32 52.4S27 51.4 26.6 48.6C26.4 46 28.4 45 29 43C30.4 44 30.8 45 31 46C32.4 43.6 33.2 41 33 38Z")+[22,28,34,40].map(x=>C("qk qcoal",x+1,53.4,3)).join("")+D("M18.6 50H45.4M18.6 56H45.4",1.8)+W("#e2d6b7","M5 8H59V15H5Z")+at(32,8,.2,sprig(32,32,1)),
   /* draft, revise, compare: the struck-out page and the fair copy */
@@ -7582,6 +7681,10 @@ const HELP=[
 "The Planner shares the jobs out over a calendar up to your exam. Mark the days you cannot revise. If you miss a job, it is shared out again."]},
 {id:"ledger",g:"Revision and the exam",title:"Strike a balance",go:"write.ledger",body:[
 "A claim that somebody could argue with, and six quotations. Enter each one for or against in the ledger, then write one sentence that says which side is stronger."]},
+{id:"clock",g:"Revision and the exam",title:"Exam clock",go:"clock",body:[
+"Put in the time the exam starts, and any extra time, to see when to move from one part of the paper to the next. Print it, or press Start a mock now and the candle burns down while you write. In Present, a class can share it on the board."]},
+{id:"slips",g:"Revision and the exam",title:"A paragraph in slips",go:"write.slips",body:[
+"Six good paragraphs, cut into sentences. Put one back in order, name the job each sentence does, and colour it in by assessment objective. Then do the same to a paragraph of your own, to see what it is made of."]},
 {id:"fade",g:"Revision and the exam",title:"Lose the frame",go:"write.fade",body:[
 "Four things a good paragraph does, such as zooming in on a word. Each has three goes: a whole sentence frame, then only the first words, then no frame at all."]},
 {id:"foldin",g:"Revision and the exam",title:"Fold in the context",go:"write.context",body:[
@@ -9379,6 +9482,59 @@ const SITE={
     tim:"Tiny Tim",mrsc:"Mrs Cratchit"}
 };
 
+/* A paragraph in slips (write.slips, src/features/slips.js): a paragraph cut into its sentences.
+   SLIP_JOBS: what a sentence can be doing. SLIPS: m the moment (for the picture), lvl plain, fuller or stretch, q the question it answers,
+   s the sentences in the order that works: t the words, job one of SLIP_JOBS, ao the objective it mostly serves (or: another that is fair),
+   clue what shows its place (words from the slips in single quotation marks), why what makes it that objective. next is the question for the
+   pupil's own paragraph. Written for this guide. The order is one that works, and the objective is the one a sentence mostly serves: both are
+   teaching, not AQA rules. */
+const SLIP_JOBS=[["point","Answers the question","It says what you think, before any quotation."],["line","Gives the evidence","It brings in the words of the novella."],["close","Looks closely","It says what a word or a method does."],
+ ["world","Brings in 1843","It uses something about the time to explain the text."],["other","Offers another reading","It says what else the words could mean."],["on","Links on","It joins this moment to another part of the novella."]];
+const SLIPS=[
+{id:"oyster",m:"1.1",lvl:"plain",q:"How does Dickens present Scrooge at the start of the novella?",s:[
+ {t:"At the start of the novella, Dickens presents Scrooge as a man who has chosen to be alone.",job:"point",ao:"1",clue:"It answers the question and needs nothing before it.",why:"It gives an answer to the question, which is AO1."},
+ {t:"The narrator calls him “solitary as an oyster”.",job:"line",ao:"1",clue:"‘Him’ needs a name before it, and the next sentences need a quotation to talk about.",why:"Choosing a short quotation to support your point is AO1."},
+ {t:"This simile gives him a hard shell that keeps everyone out, even his own nephew.",job:"close",ao:"2",clue:"‘This simile’ points back to a comparison, so the comparison has to come first.",why:"It names a method and says what it does, which is AO2."},
+ {t:"However, some oysters have a pearl inside, so the same words may hint that there is something good in him.",job:"other",ao:"2",clue:"‘However’ and ‘the same words’ mean that one reading has already been given.",why:"It is still about what the simile suggests, so it is AO2."},
+ {t:"By Stave 5 that hint has come true: he gives money away, and he goes to his nephew’s for dinner.",job:"on",ao:"1",clue:"‘That hint’ is the hint of something good, so this comes straight after it.",why:"Using the whole novella to support your answer is AO1."}],
+ next:"How does Dickens present Bob Cratchit in Stave 1?"},
+{id:"ribbons",m:"3.3",lvl:"plain",q:"How does Dickens present the Cratchit family?",s:[
+ {t:"Dickens presents the Cratchits as poor in money and rich in love.",job:"point",ao:"1",clue:"It answers the question in one sentence, so it leads.",why:"A clear answer to the question is AO1."},
+ {t:"On Christmas Day Mrs Cratchit wears a “twice-turned gown”, but she is “brave in ribbons”.",job:"line",ao:"1",clue:"It gives two quotations, and the next sentence looks at a word from one of them.",why:"It supports the point with evidence, which is AO1."},
+ {t:"“Brave” meant finely dressed, but it also makes us think of courage, as if the ribbons were her way of fighting back.",job:"close",ao:"2",clue:"It explains “brave”, so you must have met “brave in ribbons” already.",why:"It looks at what one word suggests, which is AO2."},
+ {t:"Some readers in 1843 believed that people were poor because they were lazy, so a family as careful and cheerful as this one argues against them.",job:"world",ao:"3",clue:"‘A family as careful and cheerful as this one’ sums up what has just been shown.",why:"It uses what people believed at the time to explain the text, which is AO3."},
+ {t:"It works on Scrooge too, because by the end of the visit he is asking whether Tiny Tim will live.",job:"on",ao:"1",clue:"‘It works on Scrooge too’ means it has already worked on somebody else: the readers.",why:"It follows the idea into another moment, which supports the argument: AO1."}],
+ next:"How does Dickens present Tiny Tim?"},
+{id:"power",m:"2.4",lvl:"fuller",q:"How does Dickens use Fezziwig to explore how employers should behave?",s:[
+ {t:"Dickens uses Fezziwig to show that kindness is a choice every employer can make.",job:"point",ao:"1",clue:"It takes the words of the question and turns them into an answer.",why:"It is the argument of the paragraph, which is AO1."},
+ {t:"Scrooge says that his old master could “render us happy or unhappy; to make our service light or burdensome; a pleasure or a toil”.",job:"line",ao:"1",clue:"‘His old master’ is Fezziwig, who has just been named.",why:"It gives the evidence for the point, which is AO1."},
+ {t:"The three pairs of opposites swing like a set of scales, and each time the employer decides which way they tip.",job:"close",ao:"2",clue:"‘The three pairs of opposites’ are in the quotation, so this must follow it.",why:"It names a pattern in the language and says what it shows, which is AO2."},
+ {t:"This would have struck readers in 1843, when many workers had little protection if a master chose to be cruel.",job:"world",ao:"3",clue:"‘This’ is the idea that the employer decides. It has to come first.",why:"It uses working life at the time to explain the text, which is AO3."},
+ {t:"Scrooge is also describing himself without meaning to, which is why he suddenly wants to “say a word or two to my clerk just now”.",job:"on",ao:"1",or:"2",clue:"‘Also’ adds a last effect, after the effect on readers.",why:"It links Fezziwig to Bob to finish the argument, which is AO1. AO2 is fair as well, if you see it as the effect of what Dickens has done."}],
+ next:"How does Dickens use Scrooge and Bob to explore how employers should behave?"},
+{id:"children",m:"3.6",lvl:"fuller",q:"How does Dickens use Ignorance and Want to present his ideas about society?",s:[
+ {t:"Through Ignorance and Want, Dickens argues that a society is to blame when its children suffer.",job:"point",ao:"1",clue:"It names both children and says what Dickens argues, so it opens.",why:"It is the argument, which is AO1."},
+ {t:"They are described as “wretched, abject, frightful, hideous, miserable”.",job:"line",ao:"1",clue:"‘They’ needs the children to have been named.",why:"It gives the evidence, which is AO1."},
+ {t:"The five adjectives come without an ‘and’, so there is no rest in the list and no chance to look away.",job:"close",ao:"2",clue:"‘The five adjectives’ are the ones in the quotation.",why:"It explains the effect of a list, which is AO2."},
+ {t:"Dickens had visited a school for destitute children a few weeks before he began writing, so he knew that real children lived like this.",job:"world",ao:"3",clue:"‘Like this’ means in the way the list has just described.",why:"It uses something from his life and times to explain the text, which is AO3."},
+ {t:"The Spirit then turns Scrooge’s own question, “Are there no prisons?”, against him, and against any reader who agreed with it in Stave 1.",job:"on",ao:"1",or:"2",clue:"‘Then’ moves on to what happens next, and it reaches back to Stave 1.",why:"It uses another moment to finish the argument, which is AO1. AO2 is fair as well, because an echo is a method."}],
+ next:"How does Dickens use Tiny Tim to present his ideas about society?"},
+{id:"hand",m:"4.1",lvl:"stretch",q:"How does Dickens make the last Spirit frightening?",s:[
+ {t:"Dickens makes the last Spirit frightening by leaving almost everything out.",job:"point",ao:"1",clue:"It answers ‘how’ in the question, and the rest of the paragraph proves it.",why:"It is an argument about the whole description, which is AO1."},
+ {t:"It is “shrouded in a deep black garment, which concealed its head, its face, its form”, with only “one outstretched hand” to be seen.",job:"line",ao:"1",clue:"‘It’ is the last Spirit, and the next sentence needs a list to describe.",why:"It chooses the evidence, which is AO1."},
+ {t:"The list takes away one human feature after another, until all that is left is a hand giving an order.",job:"close",ao:"2",clue:"‘The list’ is in the quotation, and it ends with the hand, as the quotation does.",why:"It explains how the sentence is built and what that does, which is AO2."},
+ {t:"One reading is that the Spirit is blank because it is Scrooge’s own future, which nobody has written yet.",job:"other",ao:"1",or:"2",clue:"It explains why the Spirit is blank, so the blankness has to be shown first.",why:"It is an idea of your own about the whole figure, which is AO1. AO2 is fair as well, because it reads the description as a symbol."},
+ {t:"That would explain why, once he has promised to change, it “shrunk, collapsed, and dwindled down into a bedpost”.",job:"on",ao:"1",clue:"‘That would explain why’ needs an idea before it that could explain something.",why:"It tests the reading against a later moment, which is AO1."}],
+ next:"How does Dickens make Marley’s Ghost frightening?"},
+{id:"feather",m:"5.1",lvl:"stretch",q:"How does Dickens present Scrooge’s change at the end of the novella?",s:[
+ {t:"In Stave 5 Dickens lets us hear that Scrooge has changed before he does a single good deed.",job:"point",ao:"1",clue:"It answers the question and tells us which part of the novella we are in.",why:"It is the argument, which is AO1."},
+ {t:"“I am as light as a feather, I am as happy as an angel, I am as merry as a schoolboy,” he cries.",job:"line",ao:"1",clue:"‘Hear’ in the first sentence promises some speech, and here it is.",why:"It gives the evidence, which is AO1."},
+ {t:"The similes tumble out one after another, and the first undoes the weight of the chain that Marley warned him about.",job:"close",ao:"2",clue:"‘The similes’ are in the speech, and this begins with ‘the first’ of them.",why:"It explains the pattern and the effect of the similes, which is AO2."},
+ {t:"The last goes back furthest, to the “solitary child, neglected by his friends” in Stave 2, as if he were being given that childhood again.",job:"on",ao:"1",or:"2",clue:"‘The last’ comes after ‘the first’.",why:"It joins two staves to build the argument, which is AO1. AO2 is fair as well, because it is still about a simile."},
+ {t:"Many readers in 1843 knew the Bible’s teaching that people must become like little children to enter heaven, so the schoolboy may be a sign that he is saved.",job:"world",ao:"3",clue:"It explains ‘the schoolboy’, and the sentence before it has just brought in his childhood.",why:"It uses what readers of the time believed to explain the text, which is AO3."}],
+ next:"How does Dickens present Scrooge’s change in the way he treats Bob?"}
+];
+
 /* Test soon. Quotations in “ ” must be in the novella. five: quote ids to keep. */
 const SOON={
 intro:"You do not need to read everything. Choose how long you have, and do one job at a time. Each job rings a bell.",
@@ -10869,14 +11025,14 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",critics:"",lesson:"",sheets:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SECTION={home:"",critics:"",lesson:"",sheets:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",clock:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"Timeline",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","Timeline"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)]),[["lantern","Magic lantern"],["recap","The story in two minutes","Two minutes"]]),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
- write:()=>[["write","Write"],["write.thesis","Thesis builder","Thesis"],["write.plan","Essay planner","Plan"],["write.ledger","Strike a balance"],["write.worked","Worked examples","Examples"],["write.fade","Lose the frame"],["write.open","First sentences","Openings"],["write.leap","Out of the extract","Beyond the extract"],["write.upgrade","Sentence upgrade","Upgrade"],["write.context","Fold in the context","Context"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise","Draft"],["write.timed","50 minutes"]],
- exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["essays","Whole essays"]],
+ write:()=>[["write","Write"],["write.thesis","Thesis builder","Thesis"],["write.plan","Essay planner","Plan"],["write.ledger","Strike a balance","Balance"],["write.worked","Worked examples","Examples"],["write.slips","A paragraph in slips","Slips"],["write.fade","Lose the frame","Frames"],["write.open","First sentences","Openings"],["write.leap","Out of the extract","Beyond"],["write.upgrade","Sentence upgrade","Upgrade"],["write.context","Fold in the context","Context"],["write.check","AO check"],["write.fix","Find and fix","Fix"],["write.twoq","Two questions"],["write.drc","Draft and revise","Draft"],["write.timed","50 minutes"]],
+ exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["essays","Whole essays"],["clock","Exam clock"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
  games:()=>[["games","All games"],["games.review","Review today"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.order","Order the story"],["games.tf","True or false"],["games.grade","Guess the grade"],["games.cards","Postcards"]]
@@ -10884,7 +11040,7 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="read")return "Read "+actLabel(r.a||1);
@@ -12025,7 +12181,7 @@ VIEWS.exam=()=>{
   ${panel("frames","Sentence frames",FRM.length?`<p class="advice-label"><span class="badge lab-note">Support, not a formula</span> Frames to start from. Replace every [slot] with something about this question, and drop any part that does not help.</p>${FRM.map(f=>fold(esc(f.label||"A frame"),`<p class="frame">${frameHTML(f.text||"")}</p>`)).join("")}`:"")}
   ${panel("examiner","What examiners have said",EXR.length?`<p class="advice-label"><span class="badge lab-note">Summary, not a quotation</span> The points below come from AQA examiners’ reports, put into plain English. The reports themselves have the exact wording.</p>${EXR.map((x,i)=>fold(`<b>${esc(x.year)}</b>: examiners’ report`,`<p><b>What they said:</b> ${rich(x.says||"")}</p>${x.use?`<p><b>How to use it:</b> ${cover(rich(x.use))}</p>`:""}`,{open:i===0})).join("")}`:"")}
   ${panel("practice","Practice questions",PRL.length?`<p class="advice-label"><span class="badge pend">Practice, not AQA past questions</span> ${esc((PRC&&PRC.note)||"Written for this guide to practise on.")}</p>${pracGroups().map(g=>fold(`<b>${esc(g.g)}</b> (${g.list.length})`,`<ul class="pastqs">${g.list.map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm"))).join("")}</ul>`)).join("")}`:"")}
-  ${panel("tools","Tools for the exam",`<div class="cards tools"><button type="button" class="card" data-go="pastq"><b>Past questions</b><span>Every question to choose from, with a plan button.</span></button><button type="button" class="card" data-go="decode"><b>Question decoder</b><span>Find the command and the focus.</span></button><button type="button" class="card" data-go="models"><b>Model answers</b><span>Annotated by objective, a full essay, and a guess-the-grade game.</span></button><button type="button" class="card" data-go="write.thesis"><b>Plan an essay</b><span>Build a thesis, plan paragraphs, and see worked examples fade away.</span></button><button type="button" class="card" data-go="steps"><b>Step by step</b><span>Five short steps, from the story to a paragraph.</span></button></div>`)}
+  ${panel("tools","Tools for the exam",`<div class="cards tools"><button type="button" class="card" data-go="clock"><b>Exam clock</b><span>When to move on, from your start time, with extra time if you have it.</span></button><button type="button" class="card" data-go="pastq"><b>Past questions</b><span>Every question to choose from, with a plan button.</span></button><button type="button" class="card" data-go="decode"><b>Question decoder</b><span>Find the command and the focus.</span></button><button type="button" class="card" data-go="models"><b>Model answers</b><span>Annotated by objective, a full essay, and a guess-the-grade game.</span></button><button type="button" class="card" data-go="write.thesis"><b>Plan an essay</b><span>Build a thesis, plan paragraphs, and see worked examples fade away.</span></button><button type="button" class="card" data-go="steps"><b>Step by step</b><span>Five short steps, from the story to a paragraph.</span></button></div>`)}
   ${nextStep([["Pick a past question","Then plan it in Step by step.",`data-go="pastq"`],["I have a test soon","Ten minutes, thirty, or the night before.",`data-go="soon"`]])}`};
 /* every past question in one list, newest first: the year stands once beside its question, with where its extract comes from,
    and one row of chips narrows the list to a theme. A question you have begun says so. The two bullets are the same on every
@@ -13158,7 +13314,7 @@ const WRITE_CARDS=[["thesis","Thesis builder","Build one sentence that answers t
  ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","50-minute practice","Plan, write and check against the clock.",()=>true]];
 const WRITE_GROUPS=[["Plan it","Decide what you think, then choose the moments that prove it.",["thesis","plan","twoq"]],["Write it","See how a paragraph is made, then make your own better.",["worked","open","leap","context","upgrade","drc"]],["Check it","Find what is missing while there is still time to fix it.",["check","fix","timed"]]];
 /* has this tool anything saved in it? */
-const wrBegun=k=>{const v=nb({thesis:"thesis_text",plan:"plan2",worked:"worked",upgrade:"up_text",drc:"drc",check:"aocheck",fix:"fix",timed:"timed",context:"foldin_text",open:"openers_text",leap:"leap_text",ledger:"ledger",fade:"fade_text"}[k]||"none"),some=x=>x&&typeof x==="object"?Object.values(x).some(some):typeof x==="string"?x.trim()!=="":false;return some(v)};
+const wrBegun=k=>{const v=nb({thesis:"thesis_text",plan:"plan2",worked:"worked",upgrade:"up_text",drc:"drc",check:"aocheck",fix:"fix",timed:"timed",context:"foldin_text",open:"openers_text",leap:"leap_text",ledger:"ledger",fade:"fade_text",slips:"slips_text"}[k]||"none"),some=x=>x&&typeof x==="object"?Object.values(x).some(some):typeof x==="string"?x.trim()!=="":false;return some(v)};
 VIEWS.write=(a)=>{
   const f=WRITE_VIEWS[a];if(f)return f();
   const card=([k,t,d,ok])=>`<button type="button" class="wcard" data-go="write.${k}"${ok()?"":" disabled"}>${artOf("write",k)?`<span class="wc-pic" aria-hidden="true">${artOf("write",k)}</span>`:""}<span class="wc-t"><b>${esc(t)}</b><span>${esc(d)}</span>${k==="timed"&&!timedOn()?`<small>Off for now</small>`:wrBegun(k)?`<small>Begun. Carry on.</small>`:""}</span></button>`;
@@ -13650,6 +13806,71 @@ WRITE_VIEWS.fade=()=>{const F=FDE.filter(x=>x.goes.every(g=>frAllowed(QUOTE(g.q)
 ACT.faSet=b=>{V.fa={id:b.dataset.id,i:-1,see:false};const y=scrollY;rerender();scrollTo(0,y)};
 ACT.faGo=b=>{V.fa.i=+b.dataset.i;V.fa.see=false;const y=scrollY;rerender();scrollTo(0,y)};
 ACT.faSee=()=>{const T=V.fa;if(!T.see&&wcount(nb(fdKey(FDE.find(x=>x.id===T.id),T.i)))<5){toast("Write yours first, even roughly. Then compare.");return}T.see=!T.see;const y=scrollY;rerender();scrollTo(0,y)};
+/* ================= A PARAGRAPH IN SLIPS =================
+   #write.slips   One paragraph, cut up (SLIPS, src/content/slips.js), in four short tasks: put it in order, name each sentence's job, colour it in
+   by objective, then colour in a paragraph of your own. What is finished is kept under U.notes.slips.<id> {order, jobs, aos, mine}, and the pupil's
+   own paragraph under U.notes.slips_text.<id>. The rest is held for the visit in V.sl. */
+const SLP=typeof SLIPS!=="undefined"?SLIPS:[],SLJ=typeof SLIP_JOBS!=="undefined"?SLIP_JOBS:[];
+const SL_ST=[["order","Put it in order"],["jobs","Name the jobs"],["aos","Colour it in"],["mine","Your own"]],SL_LV={plain:"Clear",fuller:"Fuller",stretch:"Stretch"};
+WRITE_CARDS.push(["slips","A paragraph in slips","A good paragraph, cut into sentences. Put it back together and see what each one is for.",()=>SLP.length>0]);
+WRITE_GROUPS[1][2].splice(1,0,"slips");
+const slDone=(id,k)=>!!(nb("slips."+id)||{})[k];
+const slTick=(id,k)=>{nbSet("slips."+id+"."+k,k==="mine"?nb("slips."+id+".mine")||[]:1);save()};
+const slNew=(i,st)=>{const n=SLP[i].s.length;return {i,st:st||"order",put:Array(n).fill(null),pin:Array(n).fill(false),say:"",j:0,miss:"",pen:"1",ink:Array(n).fill(""),seen:false}};
+const slNow=()=>V.sl||(V.sl=slNew(Math.max(0,SLP.findIndex(x=>!slDone(x.id,"aos")))));
+const slSents=t=>String(t||"").replace(/\s+/g," ").trim().split(/(?<!\b(?:Mr|Mrs|Dr|St)\.)(?<=[.!?]["”’]?)\s+(?=["“‘A-Z])/).map(x=>x.trim()).filter(Boolean);
+const AO_IN={1:"your answer and your evidence",2:"what words and methods do",3:"the world the novella was written in"};
+const slPens=T=>`<div class="sl-pens" role="group" aria-label="Choose a pen">${["1","2","3"].map(k=>`<button type="button" class="sl-pen p${k}" data-act="slPen" data-k="${k}" aria-pressed="${T.pen===k}"><b>AO${k}</b> <span>${AO_IN[k]}</span></button>`).join("")}</div>`;
+const slHead=x=>`<div class="lp-from sl-top">${gtSlide(x.m,true,"",true)}<div><p class="lp-pq">The question</p><p class="lp-q">${esc(x.q)}</p></div></div>`;
+const SL_VIEW={
+ order(x,T){const loose=shuffleStable(x.s.map((_,k)=>k),pkSeed(x.id)+3).filter(k=>!T.put.includes(k)),full=!loose.length,won=T.pin.every(Boolean);
+  return `<p class="sl-do">${won?"That is the paragraph. Read it through once, aloud if you can.":"Tap the slips in the order you would write them. Tap one on the page to take it off again."}</p>
+  <div class="sl-two${won?" won":""}">${won?"":`<ul class="sl-loose" aria-label="Loose slips">${loose.map(k=>`<li><button type="button" class="sl-s" data-act="slPut" data-k="${k}">${esc(x.s[k].t)}</button></li>`).join("")||`<li class="note">All five are on the page.</li>`}</ul>`}
+   <ol class="sl-page" aria-label="Your paragraph">${T.put.map((k,i)=>`<li${T.pin[i]?` class="pin"`:""}>${k==null?`<span class="sl-gap"></span>`:T.pin[i]?`<span class="sl-s">${esc(x.s[k].t)}</span> `:`<button type="button" class="sl-s" data-act="slBack" data-k="${i}">${esc(x.s[k].t)}</button>`}</li>`).join("")}</ol></div>
+  <div role="status">${T.say?`<p class="gfb sl-say">${T.say}</p>`:""}</div>
+  <div class="row">${won?`<button type="button" class="btn pri" data-act="slSt" data-k="jobs">Next: what does each sentence do?</button>`:full?`<button type="button" class="btn pri" data-act="slCheck">Check the order</button>`:""}</div>`},
+ jobs(x,T){const n=x.s.length,end=T.j>=n;
+  return `<p class="sl-do">${end?"Five sentences, and each one has its own work to do.":"What is the marked sentence doing?"}</p>
+  <ol class="sl-page sl-jobs" aria-label="The paragraph">${x.s.map((s,i)=>`<li class="${i===T.j?"now":i<T.j?"done":""}"${i===T.j?' aria-current="true"':""}><span class="sl-s">${esc(s.t)}</span>${i<T.j?`<b class="sl-j">${esc(SLJ.find(j=>j[0]===s.job)[1])}</b>`:""}</li>`).join("")}</ol>
+  <div role="status">${T.miss?`<p class="gfb sl-say">Not that one. ${esc(SLJ.find(j=>j[0]===T.miss)[2].replace(/^It /,"That kind of sentence "))} Look again at this one.</p>`:""}</div>
+  ${end?`<div class="row"><button type="button" class="btn pri" data-act="slSt" data-k="aos">Next: colour it in</button></div>`:`<div class="choices sl-ch" role="group" aria-label="Its job">${SLJ.map(j=>`<button type="button" class="opt" data-act="slJob" data-k="${j[0]}"${T.miss===j[0]?" disabled":""}><b>${esc(j[1])}</b> <small>${esc(j[2])}</small></button>`).join("")}</div>`}`},
+ aos(x,T){const all=T.ink.every(Boolean),ok=(s,k)=>s.ao===k||s.or===k;
+  return `<p class="sl-do">Choose a pen, then tap each sentence that is mostly doing that. Many sentences do a little of everything, so choose the main thing.</p>${slPens(T)}
+  <ol class="sl-page sl-ink" aria-label="The paragraph">${x.s.map((s,i)=>{const k=T.ink[i],r=T.seen&&k;return `<li class="${k?"p"+k:""}${r?ok(s,k)?" yes":" no":""}"><button type="button" class="sl-s" data-act="slInk" data-k="${i}"><span>${esc(s.t)}</span>${k?` <b class="sl-ao">AO${k}</b>`:""}</button>${r?`<p class="note">${ok(s,k)?"":`<b>AO${s.ao}.</b> `}${esc(s.why)}</p>`:""}</li>`}).join("")}</ol>
+  <div class="row">${T.seen?`<button type="button" class="btn pri" data-act="slSt" data-k="mine">Now colour in your own</button>`:`<button type="button" class="btn pri" data-act="slInkCheck"${all?"":" disabled"}>Check the colours</button>`}</div>
+  ${T.seen?`<p class="note">The three objectives are AQA’s. Which one a sentence mostly serves is a judgement, and an examiner reads the whole answer, not one sentence at a time.</p>`:""}`},
+ mine(x,T){const path="notes.slips_text."+x.id,S=slSents(nb("slips_text."+x.id)),ink=arr(nb("slips."+x.id+".mine")),cut=T.cut&&S.length>0,all=cut&&S.every((_,i)=>ink[i]),n=k=>S.filter((_,i)=>ink[i]===k).length,none=["1","2","3"].filter(k=>!n(k));
+  return `<p class="sl-do">${esc(x.next)}</p><p class="note">Write one paragraph. Give an answer, a short quotation, a close look at one word, and one other thing. Then cut it up and colour it in.</p>
+  ${cut?`${slPens(T)}<ol class="sl-page sl-ink" aria-label="Your paragraph">${S.map((s,i)=>`<li class="${ink[i]?"p"+ink[i]:""}"><button type="button" class="sl-s" data-act="slMine" data-k="${i}"><span>${esc(s)}</span>${ink[i]?` <b class="sl-ao">AO${ink[i]}</b>`:""}</button></li>`).join("")}</ol>
+   <div role="status">${all?`<p class="gfb sl-say">${S.length} sentence${S.length===1?"":"s"}: ${["1","2","3"].map(k=>`AO${k}, ${n(k)}`).join("; ")}. ${none.length?`Nothing is coloured for AO${none.join(" or AO")}. ${none.includes("2")?"Choose one word from your quotation and say what it suggests.":none.includes("3")?"That can be fine in one paragraph. If you add some, make it explain a line and do not leave it on its own.":"Say plainly what you think, and give a line that shows it."}`:"All three are here. Now check that each sentence follows from the one before."}</p>`:""}</div>
+   <div class="row"><button type="button" class="btn" data-act="slCut" data-v="">Change the writing</button><button type="button" class="btn" data-act="copy" data-t="${esc(nb("slips_text."+x.id))}">Copy it</button>${goBtn("write.check","Scan it for more","sm")}</div>`
+  :`${ta(path,"Dickens presents …",7,"Your paragraph")}<div class="row"><button type="button" class="btn pri" data-act="slCut" data-v="1">Cut it into sentences</button></div>`}`}};
+WRITE_VIEWS.slips=()=>{if(!SLP.length)return `${head("Write","A paragraph in slips","")}${empty("Not written yet")}`;
+  const T=slNow(),x=SLP[T.i];if(!frAllowed(+x.m[0])&&frLocked)return `${head("Write","A paragraph in slips","")}${frLocked(+x.m[0])}`;
+  return `${head("Write","A paragraph in slips","A good paragraph has been cut into its sentences. Put it back together, then see what each sentence is for.")}
+  <div class="sl-pick" role="group" aria-label="Choose a paragraph">${SLP.map((y,i)=>frAllowed(+y.m[0])?`<button type="button" class="tog" data-act="slPick" data-k="${i}" aria-pressed="${i===T.i}">${i+1}. ${SL_LV[y.lvl]}${slDone(y.id,"aos")?" ✓":""}</button>`:"").join("")}</div>
+  <section class="panel flat sl" data-print="slips">${slHead(x)}
+   <div class="sl-steps" role="group" aria-label="Four tasks">${SL_ST.map(([k,t],i)=>`<button type="button" class="sl-step" data-act="slSt" data-k="${k}"${T.st===k?' aria-current="step"':""}><i aria-hidden="true">${i+1}</i>${t}${slDone(x.id,k)&&(k!=="mine"||wcount(nb("slips_text."+x.id)))?`<span class="sl-tk"> ✓</span>`:""}</button>`).join("")}</div>
+   ${SL_VIEW[T.st](x,T)}</section>
+  ${T.st==="mine"&&T.cut?nextStep([T.i<SLP.length-1?["The next paragraph",SL_LV[SLP[T.i+1].lvl]+": "+SLP[T.i+1].q,`data-act="slPick" data-k="${T.i+1}"`]:["Draft, revise, compare","Take your paragraph further.",`data-go="write.drc"`],["Lose the frame","One move, with less help each time.",`data-go="write.fade"`]]):""}`};
+/* redraw in place, and put the reader back where they were working */
+const slDraw=sel=>{const y=scrollY;rerender();scrollTo(0,y);const e=sel&&$(sel);if(e)e.focus({preventScroll:true})};
+ACT.slPick=b=>{V.sl=slNew(+b.dataset.k);rerender();scrollTo(0,0)};
+ACT.slSt=b=>{const T=slNow(),k=b.dataset.k;V.sl=Object.assign(slNew(T.i,k),{cut:k==="mine"&&arr(nb("slips."+SLP[T.i].id+".mine")).length>0});slDraw(".sl-do+* button,.sl textarea")};
+ACT.slPut=b=>{const T=slNow(),i=T.put.indexOf(null);if(i<0)return;T.put[i]=+b.dataset.k;T.say="";slDraw(T.put.includes(null)?".sl-loose button":'[data-act="slCheck"]')};
+ACT.slBack=b=>{const T=slNow();T.put[+b.dataset.k]=null;T.say="";slDraw(".sl-loose button")};
+ACT.slCheck=()=>{const T=slNow(),x=SLP[T.i],bad=T.put.map((k,i)=>k===i?-1:i).filter(i=>i>=0),ORD=["first","second","third","fourth","fifth","sixth"];
+  T.pin=T.put.map((k,i)=>k===i);
+  if(!bad.length){slTick(x.id,"order");T.say="";slDraw('[data-act="slSt"].btn');return}
+  const at=bad[0],ok=T.pin.filter(Boolean).length;T.put=T.put.map((k,i)=>T.pin[i]?k:null);
+  T.say=`<b>${ok?ok+(ok===1?" is":" are")+" in the right place, and pinned.":"None is in its place yet."}</b> A clue for the ${ORD[at]} slip: ${esc(x.s[at].clue)}`;slDraw(".sl-loose button")};
+ACT.slJob=b=>{const T=slNow(),x=SLP[T.i],k=b.dataset.k;if(x.s[T.j].job===k){T.j++;T.miss="";if(T.j>=x.s.length)slTick(x.id,"jobs")}else T.miss=k;slDraw(T.j>=x.s.length?'.sl .btn.pri':".sl-ch .opt:not([disabled])")};
+ACT.slPen=b=>{slNow().pen=b.dataset.k;slDraw(`.sl-pen[data-k="${b.dataset.k}"]`)};
+ACT.slInk=b=>{const T=slNow(),i=+b.dataset.k;T.seen=false;T.ink[i]=T.ink[i]===T.pen?"":T.pen;slDraw(`[data-act="slInk"][data-k="${i}"]`)};
+ACT.slInkCheck=()=>{const T=slNow();T.seen=true;slTick(SLP[T.i].id,"aos");slDraw('.sl .btn.pri')};
+ACT.slCut=b=>{const T=slNow(),x=SLP[T.i],t=nb("slips_text."+x.id)||"";if(b.dataset.v&&wcount(t)<12){toast("Write a few sentences first.");return}
+  T.cut=!!b.dataset.v;if(T.cut){const S=slSents(t),old=arr(nb("slips."+x.id+".mine"));nbSet("slips."+x.id+".mine",S.map((_,i)=>old[i]||""));save()}slDraw(T.cut?".sl-ink button":".sl textarea")};
+ACT.slMine=b=>{const T=slNow(),x=SLP[T.i],i=+b.dataset.k,m=arr(nb("slips."+x.id+".mine")).slice();m[i]=m[i]===T.pen?"":T.pen;nbSet("slips."+x.id+".mine",m);save();slDraw(`[data-act="slMine"][data-k="${i}"]`)};
 /* ================= THE GAMES HUB, BLACKOUT AND THE PLAN CHECK =================
    The games hub, Hereafter's way: every game on one screen in its groups, with a shelf of best scores underneath.
    games.blackout: a passage of the novella (BLACKOUT, src/content/blackout.js), blacked out word by word until a message is left.
@@ -14403,6 +14624,51 @@ VIEWS.planner=()=>{
 CH.rpOff=t=>{const r=rpState(),d=+t.dataset.d,o=arr(r.off).filter(x=>x!==d);if(t.checked&&o.length<6)o.push(d);r.off=o.sort();nbSet("rp",r);save();rerender()};
 CH.rpDate=t=>{const r=rpState();r.date=t.value;nbSet("rp",r);save();rerender()};
 CH.rpTick=t=>{const r=rpState();r.done=r.done||{};if(t.checked)r.done[t.dataset.id]=true;else delete r.done[t.dataset.id];nbSet("rp",r);save();const m=$(".plan-day");rerender()};
+/* ================= THE EXAM CLOCK =================
+   #clock   Paper 1 as a candle: put in the start time and any extra time, and read off when to move on. "Start now" burns it down for a mock at home or
+   on the board. The split is advice (EXAM in src/content/exam.js: 7 to read and plan, 40 to write, 3 to check, for each essay, with 5 in hand).
+   Choices are kept under U.notes.clock {at, extra, first, run}; run is the moment it was started, so a reload does not lose the time. */
+const CK_LEN=105,CK_JOBS=[["Read and plan",7],["Write",40],["Check",3]];
+const CK_ESSAY={s:{name:"Shakespeare",marks:"30 marks, and 4 for spelling, punctuation and grammar",say:["Read the extract and the question twice. Plan three points.","The extract and the whole play. Keep coming back to the question.","Check spelling and full stops here first: this is the essay with 4 marks for them."]},
+ c:{name:"A Christmas Carol",marks:"30 marks",say:["Read the extract and the question twice. Choose moments from other staves.","The extract and the whole novella. Keep coming back to the question.","Did you answer the question in every paragraph? Is there something about 1843 that explains a line?"]}};
+const ckSet=()=>Object.assign({at:"09:00",extra:"0",first:"s",run:0},nb("clock")||{});
+const ckClock=m=>{m=((Math.round(m)%1440)+1440)%1440;return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")};
+const ckLong=m=>{m=Math.round(m);return Math.floor(m/60)+" hour"+(m<120?"":"s")+(m%60?" "+m%60+" minutes":"")};
+function ckRows(c){const k=1+(+c.extra||0)/100,order=c.first==="c"?["c","s"]:["s","c"],rows=[];let t=0;
+  order.forEach(e=>CK_JOBS.forEach(([job,m],i)=>{rows.push({e,job,say:CK_ESSAY[e].say[i],from:t*k,to:(t+m)*k});t+=m}));
+  rows.push({e:"",job:"In hand",say:"Use it wherever you ran over, or read both answers once more.",from:t*k,to:CK_LEN*k});return rows}
+const ckStart=c=>{if(c.run){const d=new Date(c.run);return d.getHours()*60+d.getMinutes()+d.getSeconds()/60}const [h,m]=String(c.at).split(":").map(Number);return (h||0)*60+(m||0)};
+const ckGone=c=>c.run?(Date.now()-c.run)/60000:0;
+VIEWS.clock=()=>{const c=ckSet();if(c.run&&ckGone(c)>CK_LEN*2)c.run=0;
+  const R0=ckRows(c),s=ckStart(c),end=R0[R0.length-1].to,on=!!c.run,sec=R0[3];
+  return `${head("Exam room","Exam clock","Paper 1 has two essays and one clock. Put in your start time, and see when to move on.")}
+  <section class="tk${on?" run":""}" data-print="clock">
+   <form class="tk-set no-print" onsubmit="return false">${on?"":`<label class="qf-f" for="ck-at"><span class="lab">The exam starts at</span><input type="time" id="ck-at" data-ch="ckAt" value="${esc(c.at)}"></label>`}
+    <div><span class="lab" id="ck-x">Extra time</span><span class="seg" role="group" aria-labelledby="ck-x">${segBtns("ckExtra",c.extra,[["0","None"],["25","25%"],["50","50%"]])}</span></div>
+    <div><span class="lab" id="ck-f">First essay</span><span class="seg" role="group" aria-labelledby="ck-f">${segBtns("ckFirst",c.first,[["s","Shakespeare"],["c","Carol"]])}</span></div>
+    <div class="row">${on?`<button type="button" class="btn" data-act="ckStop">Stop the clock</button>`:`<button type="button" class="btn pri" data-act="ckRun">Start a mock now</button><button type="button" class="btn" data-act="printPage" data-what="clock">Print</button>`}</div></form>
+   <div class="tk-main"><ol class="tk-l" aria-label="When to move on">${R0.map((r,i)=>`${i%3===0?`<li class="tk-h e${r.e||"x"}"><b>${r.e?esc(CK_ESSAY[r.e].name):"The last few minutes"}</b>${r.e?` <span>${CK_ESSAY[r.e].marks}</span>`:""}</li>`:""}<li class="tk-r e${r.e||"x"}" data-i="${i}" style="--m:${(r.to-r.from).toFixed(1)}"><i class="tk-wax" aria-hidden="true"><i></i></i><time>${ckClock(s+r.from)}</time><div><b>${r.job}</b> <span class="tk-m">${Math.round(r.to)-Math.round(r.from)} minutes</span><p>${esc(r.say)}</p></div></li>`).join("")}<li class="tk-r tk-end"><i class="tk-wax" aria-hidden="true"></i><time>${ckClock(s+end)}</time><div><b>Pens down</b></div></li></ol>
+    <aside class="tk-side"><div class="tk-now" role="timer" aria-live="off"><p class="tk-big" id="ck-big">${on?"":ckClock(s+sec.from)}</p><p class="tk-what" id="ck-what">${on?"":`Start your second essay by now, even if the first one is not finished.`}</p><p class="tk-left" id="ck-left">${on?"":`The paper ends at ${ckClock(s+end)}. That is ${ckLong(end)}${+c.extra?` with ${c.extra}% extra time`:""}.`}</p></div>
+     <p>An essay you never start scores nothing, so moving on matters more than one more sentence.</p>
+     <p class="note"><span class="badge lab-note">Advice, not an AQA rule</span> AQA gives the total time and the marks. How you share out the minutes is up to you, and you can answer the two sections in either order. If you have rest breaks, the clock stops for them.</p></aside></div>
+  </section>
+  ${nextStep([["The morning of","Seven calm minutes before you go in.",`data-go="soon.morning"`],["50-minute practice","One essay against the clock.",`data-go="write.timed"`]])}`};
+/* the candle burns down in place: only the clock's own words and the wax change */
+const ckTick=()=>{if(ROUTE.v!=="clock")return;const c=ckSet();if(!c.run)return;const g=ckGone(c),R0=ckRows(c),end=R0[R0.length-1].to,i=R0.findIndex(r=>g<r.to),big=$("#ck-big");if(!big)return;
+  $$(".tk-r[data-i]").forEach((e,k)=>{const r=R0[k],p=Math.max(0,Math.min(1,(g-r.from)/(r.to-r.from)));e.style.setProperty("--p",p.toFixed(3));e.classList.toggle("now",k===i);e.classList.toggle("gone",i<0||k<i);if(k===i)e.setAttribute("aria-current","step");else e.removeAttribute("aria-current")});
+  $$(".tk-h").forEach((h,k)=>h.classList.toggle("gone",i<0||i>=k*3));
+  const r=R0[i],left=(r?r.to:end)-g;big.textContent=r?fmt(Math.ceil(left*60)):"Time";
+  $("#ck-what").textContent=r?(r.e?CK_ESSAY[r.e].name+": "+r.job.toLowerCase():"Time in hand"):"Pens down. Whatever you wrote, you finished a whole paper.";
+  $("#ck-left").textContent=r?(R0[i+1]?"Next, at "+ckClock(ckStart(c)+r.to)+": "+(R0[i+1].e&&R0[i+1].e!==r.e?CK_ESSAY[R0[i+1].e].name+", ":"")+R0[i+1].job.toLowerCase()+". ":"")+"The paper ends at "+ckClock(ckStart(c)+end)+".":"";
+  const k=i<0?"end":String(i);if(V.ckAt!=null&&V.ckAt!==k){try{clockStrike()}catch(e){}}V.ckAt=k};
+AFTER.clock=()=>{V.ckAt=null;ckTick()};
+setInterval(ckTick,1000);
+const ckPut=(k,v)=>{nbSet("clock."+k,v);save()};
+CH.ckAt=t=>{if(!t.value)return;ckPut("at",t.value);keepFocus("ck-at")};
+ACT.ckExtra=b=>{ckPut("extra",b.dataset.v);rerender()};ACT.ckFirst=b=>{ckPut("first",b.dataset.v);rerender()};
+ACT.ckRun=()=>{ckPut("run",Date.now());rerender()};
+ACT.ckStop=b=>{if(!V.ckSure&&ckGone(ckSet())>1){V.ckSure=1;b.textContent="Press again to stop";setTimeout(()=>{V.ckSure=0;if(b.isConnected)b.textContent="Stop the clock"},4000);return}V.ckSure=0;ckPut("run",0);rerender()};
+if(typeof ART!=="undefined"&&ART.page&&ART.write)ART.page.clock=ART.write.timed;
 /* ================= VIEWS: My notebook, classroom ================= */
 const trailRows=()=>arr(U.notes.trail).map(s=>String(s).split("\t")).filter(x=>x[0]&&x[1]);
 const ago=iso=>{const d=Date.now()-new Date(iso).getTime();if(!(d>=0))return "";const m=Math.round(d/6e4);return m<2?"just now":m<60?m+" minutes ago":m<1440?Math.round(m/60)+" hours ago":Math.round(m/1440)+" days ago"};
@@ -14927,7 +15193,7 @@ VIEWS.letter=()=>{const G=ltGot(),n=G.length,left=LTR.filter(x=>!G.includes(x));
 /* ---------- What you have written ---------- */
 const nbPq=id=>PQ(id)?pqName(PQ(id)):"",nbQ=id=>QUOTE(id)?"“"+QUOTE(id).text.slice(0,34)+(QUOTE(id).text.length>34?"…":"")+"”":"";
 /* [path in U.notes, the tool's name, its page, what one key stands for] */
-const NB_FROM=[["plan2","Essay planner","write.plan",nbPq],["openers_text","First sentences","write.open",nbPq],["leap_text","Out of the extract","write.leap",nbPq],["ledger_text","Strike a balance","write.ledger",k=>(BLC.find(x=>x.id===k)||{}).say||""],["fade_text","Lose the frame","write.fade",k=>(FDE.find(x=>x.id===String(k).slice(0,-1))||{}).t||""],["drc","Draft and revise","write.drc",nbPq],["worked","Worked examples","write.worked",nbPq],["up_text","Sentence upgrade","write.upgrade",()=>""],["foldin_text","Fold in the context","write.context",()=>""],["aocheck","AO check","write.check",()=>""],
+const NB_FROM=[["plan2","Essay planner","write.plan",nbPq],["openers_text","First sentences","write.open",nbPq],["leap_text","Out of the extract","write.leap",nbPq],["ledger_text","Strike a balance","write.ledger",k=>(BLC.find(x=>x.id===k)||{}).say||""],["slips_text","A paragraph in slips","write.slips",k=>(SLP.find(x=>x.id===k)||{}).next||""],["fade_text","Lose the frame","write.fade",k=>(FDE.find(x=>x.id===String(k).slice(0,-1))||{}).t||""],["drc","Draft and revise","write.drc",nbPq],["worked","Worked examples","write.worked",nbPq],["up_text","Sentence upgrade","write.upgrade",()=>""],["foldin_text","Fold in the context","write.context",()=>""],["aocheck","AO check","write.check",()=>""],
  ["ext","Extract to essay","extract",id=>(EXTRACTS.find(x=>x.id===id)||{}).title||""],["pick","Pick the evidence","games.pick",nbPq],["eight.say","Eight for the tree","games.eight",nbPq],["cards","Postcards","games.cards",nbQ],["ladder","Climb the ladder","games.ladder",()=>""],["thennow_line","Then and now","games.thennow",()=>""],["fifteen_line","Fifteen shillings a week","games.fifteen",()=>""],["blackout_why","Blackout","games.blackout",()=>""],["carol_verse","A verse of your own","games.carol",()=>""],
  ["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["snr.ans","Test soon: one sentence","soon",nbPq],["snr.plan","Test soon: plan","soon",k=>{const [id,x]=String(k).split("_");return nbPq(id)+", "+({a:"my answer",b:"the extract",c:"another stave",d:"and another"}[x]||"")}],["snr.para","Test soon: paragraph","soon",nbPq],["letter_reply","Reply to Scrooge","letter",()=>""]];
 const nbText=o=>typeof o==="string"?(/\s/.test(o.trim())?[o.trim()]:[]):isObj(o)?Object.values(o).flatMap(nbText):[];

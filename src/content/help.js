@@ -71,6 +71,10 @@ const HELP=[
 "The Planner shares the jobs out over a calendar up to your exam. Mark the days you cannot revise. If you miss a job, it is shared out again."]},
 {id:"ledger",g:"Revision and the exam",title:"Strike a balance",go:"write.ledger",body:[
 "A claim that somebody could argue with, and six quotations. Enter each one for or against in the ledger, then write one sentence that says which side is stronger."]},
+{id:"clock",g:"Revision and the exam",title:"Exam clock",go:"clock",body:[
+"Put in the time the exam starts, and any extra time, to see when to move from one part of the paper to the next. Print it, or press Start a mock now and the candle burns down while you write. In Present, a class can share it on the board."]},
+{id:"slips",g:"Revision and the exam",title:"A paragraph in slips",go:"write.slips",body:[
+"Six good paragraphs, cut into sentences. Put one back in order, name the job each sentence does, and colour it in by assessment objective. Then do the same to a paragraph of your own, to see what it is made of."]},
 {id:"fade",g:"Revision and the exam",title:"Lose the frame",go:"write.fade",body:[
 "Four things a good paragraph does, such as zooming in on a word. Each has three goes: a whole sentence frame, then only the first words, then no frame at all."]},
 {id:"foldin",g:"Revision and the exam",title:"Fold in the context",go:"write.context",body:[

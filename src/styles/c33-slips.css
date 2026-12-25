@@ -1,0 +1,55 @@
+/* A PARAGRAPH IN SLIPS (#write.slips, src/features/slips.js): strips of cut paper, a ruled page to put them on, a pin for each one in its place,
+   and three pens. A colour always comes with its name (AO1, AO2, AO3), so nothing depends on seeing the colour. */
+.sl-pick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.sl-top .gt-sl{max-width:150px}
+@media (min-width:760px){.sl-top{grid-template-columns:150px minmax(0,1fr);align-items:center}}
+.sl-steps{display:flex;flex-wrap:wrap;gap:0 22px;margin:14px 0 12px;border-bottom:1px solid var(--rule)}
+.sl-step{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);font:inherit;cursor:pointer}
+.sl-step i{font-style:normal;font-family:var(--f-poster);font-size:1.15rem;color:var(--red)}
+.sl-step[aria-current]{color:var(--ink);border-color:var(--red);font-weight:600}
+.sl-tk{color:var(--good)}
+.sl-do{font-family:var(--f-poster);font-size:clamp(1.15rem,1.8vw,1.35rem);line-height:1.35;margin:0 0 12px;max-width:none}
+.sl-two{display:grid;gap:18px 30px}
+@media (min-width:860px){.sl-two:not(.won){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.sl ul.sl-loose,.sl ol.sl-page{list-style:none;margin:0;padding:0}
+.sl-loose{display:grid;gap:9px;align-content:start}
+.sl-s{display:block;width:100%;text-align:left;font:inherit;line-height:1.45;color:var(--ink)}
+.sl-loose .sl-s,.sl-two .sl-page .sl-s{padding:9px 14px;border:1px solid var(--rule);background:var(--card);cursor:pointer;clip-path:polygon(0 3px,2% 0,30% 2px,62% 0,98% 2px,100% 0,99.6% 50%,100% 100%,70% calc(100% - 2px),38% 100%,3% calc(100% - 2px),0 100%,.4% 60%)}
+.sl-loose li:nth-child(odd) .sl-s{transform:rotate(-.5deg)}.sl-loose li:nth-child(even) .sl-s{transform:rotate(.45deg)}
+.sl-loose .sl-s:hover{transform:none;background:color-mix(in oklab,var(--card),var(--gold,#c79a4b) 18%)}
+.sl-page{counter-reset:slp;border:1px solid var(--rule);background:var(--card);padding:12px 16px 12px 44px!important;position:relative}
+.sl-page>li{counter-increment:slp;position:relative;margin:0 0 7px;max-width:none}
+.sl-page>li:last-child{margin-bottom:0}
+.sl-page>li::before{content:counter(slp);position:absolute;left:-28px;top:8px;font-family:var(--f-poster);color:var(--red);font-size:1.1rem;line-height:1.3}
+.sl-gap{display:block;min-height:44px;border:1px dashed var(--rule)}
+.sl-two .sl-page .sl-s{background:var(--paper,var(--bg));animation:sl-down .3s ease-out both}
+.sl-page .pin>.sl-s{cursor:default;padding-right:34px}
+.sl-page .pin::after{content:"";position:absolute;right:12px;top:9px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e98b85,#a3242c 60%);border:1px solid #5f1016}
+.won .sl-page{padding:18px 22px!important;font-size:1.08rem;line-height:1.6}
+.won .sl-page>li{display:inline;margin:0}.won .sl-page>li::before,.won .sl-page>li::after{content:none}
+.won .sl-page .sl-s{display:inline;border:0;padding:0;background:none;clip-path:none;animation:none}
+.sl-say{margin:12px 0 0}
+@keyframes sl-down{from{transform:translateY(-10px) rotate(1deg);opacity:0}to{transform:none;opacity:1}}
+
+/* what each sentence does */
+.sl-jobs>li{display:grid;gap:2px 20px;align-items:baseline;padding:7px 10px;margin:0!important;border-top:1px solid transparent}
+.sl-jobs>li.now{background:color-mix(in oklab,var(--card),#e2c26c 34%)}
+.sl-jobs .sl-j{color:var(--red);font-family:var(--f-poster);font-weight:500;font-size:1.05rem}
+@media (min-width:760px){.sl-jobs>li{grid-template-columns:minmax(0,1fr) 190px}}
+.sl-ch{margin-top:12px;display:grid!important;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))!important}
+.sl-ch .opt{text-align:left;font-weight:400;line-height:1.35}.sl-ch .opt b{display:block;font-weight:600}.sl-ch small{font-size:max(var(--fs-min,0px),.9rem);color:var(--muted)}
+
+/* three pens */
+.sl-pens{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.sl-pen{--c:var(--ao1);display:flex;align-items:center;gap:8px;min-height:42px;padding:4px 14px 4px 10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;border-radius:2px}
+.sl-pen::before{content:"";width:22px;height:9px;background:var(--c);clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%)}
+.sl-pen[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.p2{--c:var(--ao2)}.p3{--c:var(--ao3)}.sl-ink>.p1{--c:var(--ao1)}
+.sl-ink .sl-s{border:0;background:none;padding:7px 4px;cursor:pointer;min-height:40px}
+.sl-ink .sl-s:hover{background:color-mix(in oklab,var(--card),var(--ink) 6%)}
+.sl-ink>:is(.p1,.p2,.p3) .sl-s span{background:linear-gradient(color-mix(in oklab,var(--c),transparent 78%),color-mix(in oklab,var(--c),transparent 78%)) 0 60%/100% 82% no-repeat;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:2px;text-underline-offset:4px;animation:sl-ink .5s ease-out both}
+.sl-ao{color:var(--c);white-space:nowrap;font-size:max(var(--fs-min,0px),.9rem)}
+.sl-ink .note{margin:0 4px 8px}.sl-ink .yes .note::before{content:"✓ ";color:var(--good)}
+@keyframes sl-ink{from{background-size:0 82%}to{background-size:100% 82%}}
+html[data-calm] .sl *{animation:none!important}html[data-calm] .sl-loose .sl-s{transform:none}
+@media (prefers-reduced-motion:reduce){.sl *{animation:none!important}}

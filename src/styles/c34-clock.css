@@ -1,0 +1,40 @@
+/* THE EXAM CLOCK (#clock, src/features/examclock.js): the paper as one candle, cream wax for Shakespeare and red for the Carol, burning from the top */
+.tk-set{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:end;margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--rule)}
+.tk-set .lab{display:block;margin:0 0 4px}.tk-set .row{margin:0}
+.tk-set .qf-f{flex:none;width:auto}.tk-set input[type="time"]{width:9.5em;min-height:42px;padding:4px 10px;font:600 1.15rem/1.2 var(--f-body,inherit);border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:2px;color-scheme:light}
+:is(html[data-theme="fog"],html[data-theme="dark"]) .tk-set input[type="time"]{color-scheme:dark}
+.tk-main{display:grid;gap:20px 44px}
+@media (min-width:900px){.tk-main{grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);align-items:start}}
+.tk ol.tk-l{list-style:none;margin:0;padding:22px 0 0}
+.tk-l>li{max-width:none;margin:0}
+.tk-h,.tk-r{display:grid;grid-template-columns:46px 4.2em minmax(0,1fr);gap:0 14px}
+.tk-h{align-items:baseline}
+.tk-h b,.tk-h span{grid-column:3}.tk-h{position:relative;padding:8px 0 2px}
+.tk-h b{font-family:var(--f-poster);font-weight:500;font-size:1.3rem;line-height:1.2}.tk-h span{color:var(--muted);font-size:max(var(--fs-min,0px),.92rem)}
+.tk-r{min-height:calc(var(--m)*2.1px + 30px);align-items:start;position:relative}
+.tk-r time{font-family:var(--f-poster);font-size:1.45rem;line-height:1.2;color:var(--red);font-variant-numeric:lining-nums tabular-nums;text-align:right}
+.tk-r p{margin:0 0 8px;color:var(--muted);max-width:none;line-height:1.4}.tk-m{color:var(--muted);font-size:max(var(--fs-min,0px),.92rem);margin-left:4px}
+.tk-wax{--w:#efe3c4;position:relative;align-self:stretch;display:block;width:34px;margin:0 auto;border-inline:1.6px solid #1f2622;background:none}
+.ec>.tk-wax,.tk-r.ec .tk-wax{--w:#a3242c}.tk-r.ex .tk-wax{--w:#d9c48c}
+.tk-wax>i{position:absolute;inset:calc(var(--p,0)*100%) 0 0;background:linear-gradient(90deg,transparent 62%,rgba(31,38,34,.2)),var(--w);border-top:1.6px solid #1f2622}
+/* the headings sit on the candle too, so it is one piece of wax */
+.tk-h::before{content:"";grid-column:1;grid-row:1/span 2;align-self:stretch;width:34px;margin:-8px auto -2px;border-inline:1.6px solid #1f2622;background:linear-gradient(90deg,transparent 62%,rgba(31,38,34,.2)),#efe3c4}
+.tk-h.ec::before{background:linear-gradient(90deg,transparent 62%,rgba(31,38,34,.2)),#a3242c}.tk-h.ex::before{background:linear-gradient(90deg,transparent 62%,rgba(31,38,34,.2)),#d9c48c}
+.tk-l>.tk-h:first-child::before{border-top:1.6px solid #1f2622}
+.run .tk-h.gone::before{background:none;border-color:transparent!important}
+.tk-end{min-height:44px;--m:0}.tk-end .tk-wax{width:46px;height:12px;align-self:start;background:#b98a35;border:1.6px solid #1f2622;border-radius:0 0 8px 8px}
+/* the flame: on the first heading at rest, on the wax that is burning when the clock runs */
+.tk:not(.run) .tk-l>.tk-h:first-child::after,.tk-r.now .tk-wax>i::after{content:"";position:absolute;left:50%;width:15px;height:25px;margin-left:-7.5px;top:-28px;background:radial-gradient(ellipse at 50% 74%,#fff3c4 0 22%,#f6b73c 44%,#e07b23 100%);clip-path:path("M7.5 0C11 7 15 11 15 17C15 22 11.500 25 7.500 25S0 22 0 17C0 11 5 8 7.500 0Z");transform-origin:50% 100%;animation:tk-fl 2.6s ease-in-out infinite}
+.tk:not(.run) .tk-l>.tk-h:first-child::after{left:23px;top:-32px}
+.run .tk-r.gone{opacity:.62}.run .tk-r.gone .tk-wax{border-color:color-mix(in oklab,var(--ink),transparent 70%);border-style:dashed}.run .tk-r.gone .tk-wax>i{display:none}
+.tk-r.now>div>b{color:var(--red)}
+.tk-now{border-block:3px double var(--rule);padding:14px 0 12px;margin:0 0 14px;text-align:center}
+.tk-now p{max-width:none;margin:0 auto}
+.tk-big{font-family:var(--f-poster);font-size:clamp(3.4rem,7vw,5.4rem);line-height:1;font-variant-numeric:lining-nums tabular-nums;margin-bottom:8px!important}
+.tk-what{font-family:var(--f-poster);font-size:1.25rem;line-height:1.3}.tk-left{color:var(--muted);margin-top:8px!important}
+@keyframes tk-fl{0%,100%{transform:none}30%{transform:scaleY(1.09) skewX(-3deg)}65%{transform:scaleY(.95) skewX(3deg)}}
+html[data-present] .run .tk-main{grid-template-columns:minmax(0,1fr)}html[data-present] .run .tk-side{order:-1}html[data-present] .run .tk-side>p{display:none}html[data-present] .run .tk-big{font-size:clamp(5rem,34vh,15rem)}html[data-present] .tk-what{font-size:2rem}
+@media (max-width:640px){.tk-h,.tk-r{grid-template-columns:32px 3.3rem minmax(0,1fr);gap:0 10px}.tk-r time{font-size:1.2rem;white-space:nowrap}.tk-wax,.tk-h::before{width:28px}.tk:not(.run) .tk-l>.tk-h:first-child::after{left:16px}.run .tk-side{order:-1}}
+html[data-calm] .tk *::after,html[data-calm] .tk *::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){.tk *::after{animation:none!important}}
+@media print{.tk-main{grid-template-columns:1.5fr 1fr}.tk-r{min-height:calc(var(--m)*1.5px + 26px)}}

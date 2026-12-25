@@ -37,6 +37,7 @@ src/views/15-extract.js
 src/views/14-organiser.js
 src/views/16-essays.js
 src/features/balance.js
+src/features/slips.js
 src/features/hub.js
 src/features/evidence.js
 src/features/carolgames.js
@@ -47,6 +48,7 @@ src/features/recall.js
 src/features/follow.js
 src/features/heart.js
 src/features/soon-planner.js
+src/features/examclock.js
 src/views/10-book-classroom.js
 src/features/teams.js
 src/features/classword.js
