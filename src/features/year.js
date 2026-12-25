@@ -68,7 +68,7 @@ ACT.yrDoor=b=>{const T=yrToday(),max=T&&T.k==="advent"?T.door:24;const n=Math.ma
 
 /* ---------- Through the year, on Topper's list (a plain section, not a panel: a third panel would fold the list) ---------- */
 {const _e=VIEWS.edna;VIEWS.edna=(a,b)=>{const f=yrGot(),n=yrDoors(f);
- const row=(ok,t,r)=>`<li class="yr-li${ok?" got":""}"><p class="yr-li-t">${ok?"✓ "+t:t}</p><p class="note">${r}</p></li>`;
+ const row=(ok,t,r,c)=>`<li class="yr-li${ok?" got":""}"><span class="yr-li-a" aria-hidden="true">${YR_ART[c]||""}</span><p class="yr-li-t">${ok?"✓ "+t:t}</p><p class="note">${r}</p></li>`;
  return _e(a,b)+`<section class="yr-sec"><h3 class="ph3">Through the year</h3><p class="note">On certain days something hangs from the top of the page. Come back then and tap it. ${yrDays(f)} of ${YR_ORDER.length} days found.</p><ul class="yr-ul">`+
-  YR_ORDER.map(k=>k==="advent"?row(n>0,"Advent: "+n+" of 24 doors opened","1 to 24 December: a candle for each day, and a line to place"):YD[k]?row(f.has(k),esc(YD[k].name)+(f.has(k)?": "+esc(YD[k].title):""),f.has(k)?"Found":"Come back "+esc(YD[k].when)):"").join("")+`</ul></section>`}}
+  YR_ORDER.map(k=>k==="advent"?row(n>0,"Advent: "+n+" of 24 doors opened","1 to 24 December: a candle for each day, and a line to place","candles"):YD[k]?row(f.has(k),esc(YD[k].name)+(f.has(k)?": "+esc(YD[k].title):""),f.has(k)?"Found":"Come back "+esc(YD[k].when),YD[k].charm):"").join("")+`</ul></section>`}}
 yrTrim();

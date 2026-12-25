@@ -23,10 +23,10 @@ function timelineHTML(a,b){
     ${frAllowed(m.n)&&artOf("slide",m.n+"."+m.i)?`<button type="button" class="tl-pic" data-go="lantern.${m.n}.${m.i}" title="Open in the magic lantern" aria-label="${esc(m.t)}: open in the magic lantern">${slideArt(m.n,m.i)}</button>`:""}
     <h3 id="tl-t">${esc(m.t)}</h3>
     ${m.sum?`<p class="tl-lab">What happens</p><p class="tl-sum">${rich(m.sum)}</p>`:""}
-    ${qs.length?`<p class="tl-lab">${qs.length>1?"Lines from this moment":"The line from this moment"}</p>${qcards(qs,{limit:3})}`:""}
     ${m.look?`<p class="tl-lab">Look closer</p><p class="tl-look">${rich(m.look)}</p>`:""}
-    <p class="tl-go">${m.read?goBtn(m.read,TL_READ,"sm pri"):""}${goBtn("act."+g.n,"Open the "+actLabel(g.n)+" page","sm")}</p></div>
-   <aside class="tl-side">${x.turning?`<p class="tl-lab">Where ${esc(actLabel(g.n))} turns</p><p>${rich(x.turning)}</p>`:""}${x.reveals?`<p class="tl-lab" data-d="2">What we learn</p><p data-d="2">${rich(x.reveals)}</p>`:""}</aside>
+    <p class="tl-go">${m.read?goBtn(m.read,TL_READ,"sm pri"):""}${goBtn("act."+g.n,"Open the "+actLabel(g.n)+" page","sm")}</p>
+    ${qs.length?`<div class="tl-lines"><p class="tl-lab">${qs.length>1?"Lines from this moment":"The line from this moment"}</p>${qcards(qs,{limit:3})}</div>`:""}</div>
+   <aside class="tl-side">${x.turning?`<div><p class="tl-lab">Where ${esc(actLabel(g.n))} turns</p><p>${rich(x.turning)}</p></div>`:""}${x.reveals?`<div data-d="2"><p class="tl-lab">What we learn</p><p>${rich(x.reveals)}</p></div>`:""}</aside>
    <nav class="tl-pn" aria-label="Moments">${prev?`<button type="button" class="tl-pv" data-go="play.${prev.n}.${prev.i}"><span>Previous · ${prev.n}.${prev.i}</span><b>${esc(prev.t)}</b></button>`:"<span></span>"}${next?`<button type="button" class="tl-nx" data-go="play.${next.n}.${next.i}"><span>Next · ${next.n}.${next.i}</span><b>${esc(next.t)}</b></button>`:"<span></span>"}</nav>
   </article>`;
   return `${line}${head(actLabel(g.n),(x.title||actLabel(g.n))+".",x.summary||"",g.n)}${g.bigQ?`<p class="tl-bq"><span>Big question</span> ${rich(g.bigQ)}</p>`:""}

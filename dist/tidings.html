@@ -4536,6 +4536,47 @@ html[data-calm] .sn-bell.ring{animation:none}@media (prefers-reduced-motion:redu
 /* any page printed from the browser: the work, without the controls */
 @media print{#main :is(.btn,.seg,.link[data-act]){display:none!important}#reach{display:none!important}h2,h3,h4{break-after:avoid}}
 
+/* ================= ROUND EIGHT: older pages looked at afresh ================= */
+/* labels above headings: plain words, never spaced capitals */
+.kick,.head>.kick{font-variant:normal!important;letter-spacing:0!important;font-style:italic!important}
+.empty+.btn{margin-top:12px}
+.matrix-wrap+p{margin-top:14px}
+/* Trace: stave by stave, each line beside its picture */
+.tr-steps::before{left:39px;top:8px;bottom:60px}
+.tr-st{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 22px;padding:16px 0;border-top:1px solid var(--rule)}
+.tr-st:first-child{border-top:0}
+.tr-sn{position:relative;margin:0;width:80px;text-align:center}
+.tr-sn b{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 4px;border:2px solid var(--red);border-radius:50%;background:var(--paper);color:var(--red);font-family:var(--f-poster);font-weight:400;font-size:1.35rem}
+.tr-sn span{display:inline-block;padding:2px 4px;background:var(--paper);font-family:var(--f-head);font-style:italic;font-size:max(var(--fs-min,0px),.88rem);color:var(--muted)}
+.tr-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:20px 30px}
+.tr-m{display:grid;grid-template-columns:168px minmax(0,1fr);gap:0 18px;align-items:start}
+.tr-m.bare{grid-template-columns:minmax(0,1fr)}
+.tr-ls{list-style:none;margin:0;padding:0}
+.tr-step{display:block;padding:0 0 12px;border:0;min-height:0}
+.tr-step+.tr-step{border-top:1px dotted var(--rule-2);padding-top:10px}
+.tr-pic{position:relative;display:block;width:100%;padding:0;border:1px solid var(--rule-2);background:none;cursor:pointer}
+.tr-pic:hover{border-color:var(--red)}
+.tr-pic .slide{display:block}
+.tr-pic b{position:absolute;left:0;bottom:0;padding:1px 7px;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-weight:500;font-size:max(var(--fs-min,0px),.8rem)}
+.tr-body h5{margin:0 0 2px;font-size:1rem;color:var(--muted)}
+.tr-q{font-size:1.12rem;line-height:1.32}
+.tr-says{margin:0 0 7px;font-size:.98rem;line-height:1.42}
+@media (max-width:720px){.tr-steps::before{display:none}.tr-st{grid-template-columns:minmax(0,1fr);gap:12px 0}.tr-sn{display:flex;align-items:center;gap:10px;width:auto;text-align:left}.tr-sn b{width:40px;height:40px;margin:0;font-size:1.05rem}.tr-m{grid-template-columns:104px minmax(0,1fr);gap:0 13px}}
+/* the open moment on the Timeline: story and picture, then its lines across the page */
+@media (min-width:901px){.tl-mo{grid-template-columns:minmax(0,1fr)}.tl-mo .tl-pic{width:min(46%,500px)}.tl-side{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;border:0;border-top:1px solid var(--rule-2);margin-top:20px;padding:14px 0 0}.tl-side .tl-lab{margin-top:0}}
+.tl-lines{clear:both;padding-top:4px}
+/* the map of ties, with its key beside it */
+@media (min-width:1001px){.map-two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 40px;align-items:center;margin-top:10px}.map-two .rel-list{gap:0;margin:0}.map-two .rel-item{padding:7px 0;border-bottom:1px solid var(--rule);font-size:.98rem;line-height:1.42}}
+/* the decoder: two by two on a wide screen */
+@media (min-width:1001px){.decode{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.decode-step{margin:0;display:flex;flex-direction:column}.decode-step>:is(textarea,.ta,label){margin-top:auto}}
+/* Step by step: the same card as everywhere else */
+.sbbox{background:var(--card)}
+/* Through the year, as a row of charms */
+.yr-ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px 26px;margin-top:12px}
+.yr-li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;align-content:center;border:0;border-top:1px solid var(--rule);padding:12px 0 4px}
+.yr-li-a{grid-row:1/3;display:grid;place-items:center;height:46px;opacity:.42}.yr-li-a svg{max-width:44px;max-height:42px;display:block}.yr-li.got .yr-li-a{opacity:1}
+.decode-step .note:last-child{margin-top:8px}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -10896,12 +10937,14 @@ const qcards=(ids,o)=>{o=o||{};ids=arr(ids).filter(i=>QUOTE(i));if(!ids.length)r
 const qMoreBtn=n=>`<button type="button" class="btn sm q-more" data-act="qMore">Show all ${n} lines</button>`;
 
 /* ---------- pages and panels ---------- */
+/* a small label above a heading is left out when the menu or the row of tabs already shows the same words */
+let KICKS=null;const kickNew=k=>{KICKS=KICKS||new Set(TABS.flat().map(t=>t[1]).concat(Object.values(PAGE_TITLES),Object.keys(SUB).flatMap(s=>SUB[s]().flatMap(x=>[x[1],x[2]])),["Themes","Quotes","Games","Write"]));return !KICKS.has(k)&&!/^Paper 1/.test(k)};
 /* a page's title; the look may set a small spot picture beside it (ART.page, by route key, or by view on a view's own page) */
 const pageArt=()=>{const r=typeof ROUTE!=="undefined"&&ROUTE;if(!r)return "";const s=artOf("page",r.key)||(!r.a?artOf("page",r.v):"");return s?`<figure class="page-art" aria-hidden="true">${s}</figure>`:""};
 /* the ring of words that once went round the emblem at the head of a page (not drawn since 6 Dec 2026: the emblem stands alone, as on the other sites) */
 /* head(kick,title,lede,n): n, a stave number, gives the heading that stave's engraved initial (ART.initial) */
 const initial=(n,l)=>typeof ART!=="undefined"&&typeof ART.initial==="function"?ART.initial(n,esc(l)):"";
-const head=(kick,title,lede,n)=>{const pa=pageArt();title=String(title||"");let ph=PHR[title];if(ph){kick=title;title=ph}else if(/[^.]\.$/.test(title||"")&&kick)ph=title;else if(title&&!/[.?!:]$/.test(title)&&kick&&kick!==SITE.text&&kick!==SITE.paper)title+=".";return `<header class="head${pa?" has-art":""}${title&&/[A-Z]/.test(title[0])?" has-ph":""}">${pa}${kick&&kick!=="A Christmas Carol"?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${title&&/[A-Z]/.test(title[0])?`<span class="ini${n?" ini-big":""}" aria-hidden="true">${n?initial(n,title[0]):esc(title[0])}</span><span class="sr">${esc(title[0])}</span>${esc(title.slice(1))}`:esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
+const head=(kick,title,lede,n)=>{const pa=pageArt();title=String(title||"");let ph=PHR[title];if(ph){kick=title;title=ph}else if(/[^.]\.$/.test(title||"")&&kick)ph=title;else if(title&&!/[.?!:]$/.test(title)&&kick&&kick!==SITE.text&&kick!==SITE.paper)title+=".";return `<header class="head${pa?" has-art":""}${title&&/[A-Z]/.test(title[0])?" has-ph":""}">${pa}${kick&&kick!=="A Christmas Carol"&&kickNew(kick)?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${title&&/[A-Z]/.test(title[0])?`<span class="ini${n?" ini-big":""}" aria-hidden="true">${n?initial(n,title[0]):esc(title[0])}</span><span class="sr">${esc(title[0])}</span>${esc(title.slice(1))}`:esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
 const panel=(id,title,body,o)=>body?`<section class="panel${o&&o.cls?" "+o.cls:""}"${o&&o.d?` data-d="${o.d}"`:""}><h3 class="ph3" id="pn-${id}">${esc(title)}${o&&o.d?` ${lvlChip(o.d)}`:""}</h3>${body}</section>`:"";
 const empty=(t,b)=>`<div class="empty"><b>${esc(t)}</b>${b?esc(b):""}</div>`;
 const goBtn=(go,label,cls)=>`<button type="button" class="btn${cls?" "+cls:""}" data-go="${go}">${esc(label)}</button>`;
@@ -11334,10 +11377,10 @@ function timelineHTML(a,b){
     ${frAllowed(m.n)&&artOf("slide",m.n+"."+m.i)?`<button type="button" class="tl-pic" data-go="lantern.${m.n}.${m.i}" title="Open in the magic lantern" aria-label="${esc(m.t)}: open in the magic lantern">${slideArt(m.n,m.i)}</button>`:""}
     <h3 id="tl-t">${esc(m.t)}</h3>
     ${m.sum?`<p class="tl-lab">What happens</p><p class="tl-sum">${rich(m.sum)}</p>`:""}
-    ${qs.length?`<p class="tl-lab">${qs.length>1?"Lines from this moment":"The line from this moment"}</p>${qcards(qs,{limit:3})}`:""}
     ${m.look?`<p class="tl-lab">Look closer</p><p class="tl-look">${rich(m.look)}</p>`:""}
-    <p class="tl-go">${m.read?goBtn(m.read,TL_READ,"sm pri"):""}${goBtn("act."+g.n,"Open the "+actLabel(g.n)+" page","sm")}</p></div>
-   <aside class="tl-side">${x.turning?`<p class="tl-lab">Where ${esc(actLabel(g.n))} turns</p><p>${rich(x.turning)}</p>`:""}${x.reveals?`<p class="tl-lab" data-d="2">What we learn</p><p data-d="2">${rich(x.reveals)}</p>`:""}</aside>
+    <p class="tl-go">${m.read?goBtn(m.read,TL_READ,"sm pri"):""}${goBtn("act."+g.n,"Open the "+actLabel(g.n)+" page","sm")}</p>
+    ${qs.length?`<div class="tl-lines"><p class="tl-lab">${qs.length>1?"Lines from this moment":"The line from this moment"}</p>${qcards(qs,{limit:3})}</div>`:""}</div>
+   <aside class="tl-side">${x.turning?`<div><p class="tl-lab">Where ${esc(actLabel(g.n))} turns</p><p>${rich(x.turning)}</p></div>`:""}${x.reveals?`<div data-d="2"><p class="tl-lab">What we learn</p><p>${rich(x.reveals)}</p></div>`:""}</aside>
    <nav class="tl-pn" aria-label="Moments">${prev?`<button type="button" class="tl-pv" data-go="play.${prev.n}.${prev.i}"><span>Previous · ${prev.n}.${prev.i}</span><b>${esc(prev.t)}</b></button>`:"<span></span>"}${next?`<button type="button" class="tl-nx" data-go="play.${next.n}.${next.i}"><span>Next · ${next.n}.${next.i}</span><b>${esc(next.t)}</b></button>`:"<span></span>"}</nav>
   </article>`;
   return `${line}${head(actLabel(g.n),(x.title||actLabel(g.n))+".",x.summary||"",g.n)}${g.bigQ?`<p class="tl-bq"><span>Big question</span> ${rich(g.bigQ)}</p>`:""}
@@ -11757,12 +11800,14 @@ VIEWS.pastq=()=>{
   ${PRL.length?nextStep([["Practice questions","More questions written for this guide, not set by the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
 const qfcRow=(label,opts,cur,act)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${opts.map(([v,l])=>`<button type="button" class="qchipf" data-act="${act}" data-k="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("")}</span></div>`;
 ACT.pqTheme=b=>{V.pqT=b.dataset.k;rerender();const x=$$('[data-act="pqTheme"]').find(e=>e.dataset.k===V.pqT);if(x)x.focus({preventScroll:true})};
+/* each part of the decoder is headed with the words of the question on screen */
+const decHead=(p,n)=>{const m=/(explore how Dickens \w+|how does Dickens present)/.exec(p.q);return n===2?m&&m[1]+"…":n===3?p.focus&&"…"+p.focus:n===4?"…in the novel as a whole":""};
 VIEWS.decode=a=>{
   const p=PQ(a)||PQL[0];const steps=DEC;
   return `${head(SITE.paper,"Question decoder","Take the question apart before you write a word, so that you answer the one on the paper.")}
   <div class="row">${PQL.length?pqSelect("dec-q",p&&p.id,false,true):""}</div>
-  ${p?pqBlock(p):""}
-  ${steps.length?`<ol class="decode">${steps.map((d,i)=>{const x=decItem(d,i);return `<li class="decode-step"><h4 class="lh">${esc(x.h)}</h4><p>${rich(x.t)}</p>${x.ask?`<p class="note"><b>Ask:</b> ${rich(x.ask)}</p>`:""}${p?ta("notes.decode."+p.id+"."+((d&&d.n)||i+1),"Your answer for this question",2):""}${x.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(x.slip))}</p>`:""}</li>`}).join("")}</ol>`:empty("The decoder is not written yet")}
+  ${p?pqBlock(p):""}${p&&hasX(p)?`<p class="row">${goBtn("extract."+p.x,"Read the extract AQA printed","sm")}</p>`:""}
+  ${steps.length?`<ol class="decode">${steps.map((d,i)=>{const x=decItem(d,i);if(p)x.h=decHead(p,(d&&d.n)||i+1)||x.h;return `<li class="decode-step"><h4 class="lh">${esc(x.h)}</h4><p>${rich(x.t)}</p>${x.ask?`<p class="note"><b>Ask:</b> ${rich(x.ask)}</p>`:""}${p?ta("notes.decode."+p.id+"."+((d&&d.n)||i+1),"Your answer for this question",2):""}${x.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(x.slip))}</p>`:""}</li>`}).join("")}</ol>`:empty("The decoder is not written yet")}
   ${p?nextStep([["Plan this question","Take it through Step by step.",`data-go="steps.essay.${p.id}"`],["See the models","How a question is answered at different grades.",`data-go="models${MOD.some(m=>m.qid===p.id)?"."+p.id:""}"`]]):""}`};
 CH["dec-q"]=t=>go("decode."+t.value);
 
@@ -11903,10 +11948,10 @@ function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last
    <div class="row" role="group" aria-labelledby="sb-aim">${aim.map(([v,g,t,d,s])=>`<button type="button" class="sbaimc${S.show===v?" on":""}" data-act="setShow" data-v="${v}" aria-pressed="${S.show===v}"><span class="sbg" aria-hidden="true">${g}</span><b>${t}</b><span>${d}</span><small>${s}</small></button>`).join("")}</div>
    <p class="note">This sets Show at the top of the page. You can change it any time.</p></section>
   <div class="sbtwo">
-   <section class="sbbox sbao" aria-labelledby="sb-ao"><p class="lab">What the examiner wants</p><h3 class="h3" id="sb-ao">${["","One thing","Two things","Three things","Four things"][ao.length]||"The objectives"}</h3>
-    <ul class="sbaol">${ao.map(a=>{const m=String(a.means||"").split(":");const t=m.length>1?m.slice(1).join(":").trim():String(a.means||"");return `<li><span class="ao-tag">${esc(a.ao)}</span> <span><b>${esc(m.length>1?m[0]:"")}.</b> ${esc(t.charAt(0).toUpperCase()+t.slice(1))} <span class="sbaom">${esc(a.marks)} marks</span></span></li>`}).join("")}</ul>
+   <section class="sbbox sbao" aria-labelledby="sb-ao"><h3 class="h3" id="sb-ao">What the examiner wants</h3>
+    <ul class="sbaol">${ao.map(a=>{const m=String(a.means||"").split(":");const t=m.length>1?m.slice(1).join(":").trim():String(a.means||"");return `<li><span class="ao-tag">${esc(a.ao)}</span> <span>${m.length>1?`<b>${esc(m[0])}.</b> `:""}${esc(t.charAt(0).toUpperCase()+t.slice(1))} <span class="sbaom">${esc(a.marks)} marks</span></span></li>`}).join("")}</ul>
     <p class="row">${goBtn("exam","What each one looks like →","sm")}</p></section>
-   <section class="sbbox sblev" aria-labelledby="sb-lev"><p class="lab">How Show works</p><h3 class="h3" id="sb-lev">What to learn first</h3>
+   <section class="sbbox sblev" aria-labelledby="sb-lev"><h3 class="h3" id="sb-lev">What to learn first</h3>
     <ul class="sblevs">${SB_LEVELS.map(([t,d])=>`<li>${sbTierBadge(t)}<span>${d}</span></li>`).join("")}</ul>
     <p class="note">Use Show at the top of the page to choose how much you see.</p></section>
   </div>
@@ -12581,9 +12626,9 @@ ACT.yrDoor=b=>{const T=yrToday(),max=T&&T.k==="advent"?T.door:24;const n=Math.ma
 
 /* ---------- Through the year, on Topper's list (a plain section, not a panel: a third panel would fold the list) ---------- */
 {const _e=VIEWS.edna;VIEWS.edna=(a,b)=>{const f=yrGot(),n=yrDoors(f);
- const row=(ok,t,r)=>`<li class="yr-li${ok?" got":""}"><p class="yr-li-t">${ok?"✓ "+t:t}</p><p class="note">${r}</p></li>`;
+ const row=(ok,t,r,c)=>`<li class="yr-li${ok?" got":""}"><span class="yr-li-a" aria-hidden="true">${YR_ART[c]||""}</span><p class="yr-li-t">${ok?"✓ "+t:t}</p><p class="note">${r}</p></li>`;
  return _e(a,b)+`<section class="yr-sec"><h3 class="ph3">Through the year</h3><p class="note">On certain days something hangs from the top of the page. Come back then and tap it. ${yrDays(f)} of ${YR_ORDER.length} days found.</p><ul class="yr-ul">`+
-  YR_ORDER.map(k=>k==="advent"?row(n>0,"Advent: "+n+" of 24 doors opened","1 to 24 December: a candle for each day, and a line to place"):YD[k]?row(f.has(k),esc(YD[k].name)+(f.has(k)?": "+esc(YD[k].title):""),f.has(k)?"Found":"Come back "+esc(YD[k].when)):"").join("")+`</ul></section>`}}
+  YR_ORDER.map(k=>k==="advent"?row(n>0,"Advent: "+n+" of 24 doors opened","1 to 24 December: a candle for each day, and a line to place","candles"):YD[k]?row(f.has(k),esc(YD[k].name)+(f.has(k)?": "+esc(YD[k].title):""),f.has(k)?"Found":"Come back "+esc(YD[k].when),YD[k].charm):"").join("")+`</ul></section>`}}
 yrTrim();
 /* ================= PROGRESS: counters, seals, All the year =================
    Counters live in U.notes.n.<name> (bump("review") adds one), so saved work already covers them. Seals are worked out from the counters and the rest of
@@ -12729,22 +12774,25 @@ VIEWS.trace=(kind,id)=>{
   const pick=`<div class="tr-pick">${row("Characters","people who change, or show the way",TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>tog("trace.person."+w,k==="person"&&tid===w,whoName(w))).join(""))}
    ${row("Themes","ideas the novella argues",IDL.map(i=>tog("trace.idea."+i.id,k==="idea"&&tid===i.id,i.name)).join(""))}
    ${MOT.length?row("Motifs","images and words that return",MOT.map(m=>tog("trace.motif."+m.id,k==="motif"&&tid===m.id,m.name)).join("")):""}</div>`;
-  const scope=`<div class="tr-scope"><p class="tr-scope-h"><span>Telescope · the whole novella</span>${ok?`<button type="button" class="tr-follow" data-go="trace" aria-label="Stop following ${esc(name)}">Following: ${esc(name)} <span aria-hidden="true">×</span></button>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
+  const scope=`<div class="tr-scope"><p class="tr-scope-h"><span>The whole novella, one point for each moment</span>${ok?`<button type="button" class="tr-follow" data-go="trace" aria-label="Stop following ${esc(name)}">Following: ${esc(name)} <span aria-hidden="true">×</span></button>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
   let trail="";
   if(ok){
     const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null,m=k==="motif"?MOTIF(tid):null;
     const line=p?(p.tag||p.nick||""):i?(i.line||""):m?m.line:"";
-    const items=open.map(st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says;
-      return `<li class="tr-step" data-who="${esc(q.who)}"><span class="tr-no" aria-hidden="true"><b>${esc(st.ref||"P")}</b></span><div class="tr-body"><h5>${esc(st.moment)}</h5><blockquote class="tr-q">‘${esc(q.text)}’</blockquote><p class="tr-who">${esc(whoName(q.who,q))}</p>${says?`<p class="tr-says">${rich(says)}</p>`:""}</div><div class="tr-go">${st.part?`<button type="button" class="btn sm" data-go="read.${st.part.n}.${st.part.pi+1}">Open the moment →</button>`:""}${lensBtn(q.id).replace('class="btn lens"','class="btn sm lens"')}</div></li>`}).join("");
+    const ln=st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says;
+      return `<li class="tr-step" data-who="${esc(q.who)}"><blockquote class="tr-q">“${esc(q.text)}”</blockquote>${k==="person"&&q.who===tid?"":`<p class="tr-who">${esc(whoName(q.who,q))}</p>`}${says?`<p class="tr-says">${rich(says)}</p>`:""}${lensBtn(q.id).replace('class="btn lens"','class="btn sm lens"')}</li>`};
+    /* the thread runs stave by stave: the numeral on the left, then each moment once, with its picture and every line that comes from it */
+    const mom=l=>{const st=l[0],r=st.ref.split("."),pic=st.ref?slideArt(r[0],r[1]):"";return `<li class="tr-m${pic?"":" bare"}">${pic?`<button type="button" class="tr-pic" data-go="read.${st.part.n}.${st.part.pi+1}" aria-label="Read ${esc(st.moment)}">${pic}<b>${esc(st.ref)}</b></button>`:""}<div class="tr-body"><h5>${esc(st.moment)}</h5><ol class="tr-ls">${l.map(ln).join("")}</ol></div></li>`};
+    const items=[...new Set(open.map(st=>st.act))].map(n=>{const P=PRT[n],l=open.filter(st=>st.act===n),key=st=>st.ref+"|"+st.moment;return `<li class="tr-st"><p class="tr-sn"><b>${n==="p"?"P":romanN(n)}</b><span>${n==="p"?"The preface":esc(P&&P.tag||actLabel(n))}</span></p><ol class="tr-cards">${[...new Set(l.map(key))].map(x=>mom(l.filter(st=>key(st)===x))).join("")}</ol></li>`}).join("");
     const f=open[0]&&QUOTE(open[0].q),l=open.length>1&&QUOTE(open[open.length-1].q),fr=open[0]&&open[0].ref,lr=open.length>1&&open[open.length-1].ref;
     const short=q=>{const t=q.text.split(/(?<=[.!?])\s/)[0];return t.length>80?t.slice(0,78)+"…":t};
     const qn=k==="person"?`Starting with this extract, explore how ${SITE.author} presents ${name} in ${SITE.text}.`:`Starting with this extract, explore how ${SITE.author} uses ${k==="motif"?"the motif of "+name.toLowerCase():"ideas about "+name.toLowerCase()} in ${SITE.text}.`;
     trail=`<section class="tr-trail" aria-labelledby="tr-name">
-     <div class="tr-head"><div><p class="kick">${k==="person"?"Trace a character":k==="motif"?"Trace a motif":"Trace a theme"}</p><h3 class="tr-name" id="tr-name">${esc(name)}.</h3>${line?`<p class="tr-line">${rich(line)}</p>`:""}</div><p class="tr-count"><b>${open.length}</b><span>moment${open.length===1?"":"s"} on the thread</span></p></div>
+     <div class="tr-head"><div><h3 class="tr-name" id="tr-name">${esc(name)}.</h3>${line?`<p class="tr-line">${rich(line)}</p>`:""}</div><p class="tr-count"><b>${open.length}</b><span>line${open.length===1?"":"s"} on this thread</span></p></div>
      ${hid?`<p class="note">${hid} more line${hid===1?" is":"s are"} in staves you have not read yet.</p>`:""}
      <ol class="tr-steps">${items}</ol>
-     ${f?`<div class="tr-essay"><div><p class="kick">Telescope</p><h4>How it changes</h4><p>${m&&m.change?rich(m.change)+" ":""}It begins with ‘${esc(short(f))}’ (${esc(fr||"")})${l?` and ends with ‘${esc(short(l))}’ (${esc(lr||"")})`:""}. Say in one sentence what has changed between those two moments, and why ${SITE.author} wants readers to notice.</p></div>
-      <div><p class="kick">Try it</p><h4>An exam-style question</h4><p class="tr-qn">‘${esc(qn)}’</p><p class="note">Pick one moment for the microscope (the extract) and two from this thread for the telescope (the whole novella). This is advice, not an AQA rule.</p></div></div>`:""}
+     ${f?`<div class="tr-essay"><div><h4>How it changes</h4><p>${m&&m.change?rich(m.change)+" ":""}It begins with “${esc(short(f))}” (${esc(fr||"")})${l?` and ends with “${esc(short(l))}” (${esc(lr||"")})`:""}. Say in one sentence what has changed between those two moments, and why ${SITE.author} wants readers to notice.</p></div>
+      <div><h4>An exam-style question</h4><p class="tr-qn">${esc(qn)}</p><p class="note">Pick one line to look at closely, as if it were in the extract, and two more from other staves. This is advice, not an AQA rule.</p></div></div>`:""}
      <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):k==="idea"?goBtn("idea."+tid,"Read about this theme","sm"):""}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
     if(chose&&!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
   }
@@ -12798,8 +12846,8 @@ VIEWS.arcs=()=>{
    <details class="fold"><summary>The same numbers as a table</summary><div class="fold-body matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Character</th>${ARC_ST.map((s,i)=>`<th scope="col">${i+1}</th>`).join("")}</tr></thead><tbody>${ARCS_L.map(a=>`<tr><th scope="row">${esc(a.label)}</th>${a.pts.map(p=>`<td>${p.v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`:empty("No arcs written yet"))}
   ${panel("map","Who is tied to whom",REL.length?`<p class="advice-label"><span class="badge lab-note">A map of the novella’s ties</span> Choose a character to see only their ties. Lines are coloured by kind.</p>
    <div class="row" role="group" aria-label="Whose ties">${relNodes().map(w=>`<button type="button" class="tog" data-act="mapPick" data-who="${w}" aria-pressed="${sel===w}">${esc(whoFirst(w))}</button>`).join("")}${sel?`<button type="button" class="btn sm" data-act="mapPick" data-who="">Show everyone</button>`:""}</div>
-   <div class="map-wrap">${relationMap(sel)}</div>
-   <ul class="rel-list">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><b>${esc(whoName(r.a))} and ${esc(whoName(r.b))}.</b> <span class="chip">${esc(REL_KINDS[r.kind]||r.kind)}</span> ${esc(r.label)}. ${rich(r.note||"")}</li>`).join("")}</ul>`:empty("No ties written yet"))}
+   <div class="map-two"><div class="map-wrap">${relationMap(sel)}</div>
+   <ul class="rel-list">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><b>${esc(whoName(r.a))} and ${esc(whoName(r.b))}.</b> <span class="chip">${esc(REL_KINDS[r.kind]||r.kind)}</span> ${esc(r.label)}. ${rich(r.note||"")}</li>`).join("")}</ul></div>`:empty("No ties written yet"))}
   ${nextStep([["Trace one character","Follow them line by line.",`data-go="trace"`],["Order the story","Scrooge’s life, as it happened and as Dickens tells it.",`data-go="games.order"`]])}`};
 ACT.arcTog=b=>{const o=V.arcOn||(V.arcOn={});o[b.dataset.who]=!o[b.dataset.who];rerender()};
 ACT.arcWho=b=>{V.arcWho=b.dataset.who;rerender()};
@@ -13874,7 +13922,7 @@ function seasonHTML(){const now=new Date(),m=now.getMonth(),dt=rpState().date,le
   if(CKE&&ckIsSeason()){const n=Object.keys(ckDone()).length;return `<p class="td-s"><button type="button" class="link" data-go="games.cake">The Twelfth-cake</button>: twelve ten-minute jobs until 6 January. ${n?n+" done.":""}</p>`}
   return CRL&&m===11?`<p class="td-s"><button type="button" class="link" data-go="games.carol">Sing the story</button>: five verses, one for each stave.</p>`:""}
 gameCards.push(["carol","The story as a carol","Five verses to sing or learn, one for each stave.",()=>!!CRL,()=>""],["cake","The Twelfth-cake","Twelve ten-minute jobs. Ice a slice for each one.",()=>!!CKE,()=>{const n=Object.keys(ckDone()).length;return n?n+" of 12 iced":""}]);
-{const a=GAME_GROUPS.find(g=>g[0]==="remember"),b=GAME_GROUPS.find(g=>g[0]==="party");if(a)a[3].push("carol");(b||a)[3].push("cake")}
+{const a=GAME_GROUPS.find(g=>g[0]==="remember"),b=GAME_GROUPS.find(g=>g[0]==="party");(b||a)[3].push("carol","cake")}
 /* ================= FROM THE PROMPT CORNER =================
    games.prompt: First letters shows who speaks, when, and the first letter of each word. Say or type the line, then see it.
    Lines come from the bank only (spoken lines of sixteen words or fewer). A line you miss is marked wrong in the review queue

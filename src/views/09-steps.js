@@ -82,10 +82,10 @@ function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last
    <div class="row" role="group" aria-labelledby="sb-aim">${aim.map(([v,g,t,d,s])=>`<button type="button" class="sbaimc${S.show===v?" on":""}" data-act="setShow" data-v="${v}" aria-pressed="${S.show===v}"><span class="sbg" aria-hidden="true">${g}</span><b>${t}</b><span>${d}</span><small>${s}</small></button>`).join("")}</div>
    <p class="note">This sets Show at the top of the page. You can change it any time.</p></section>
   <div class="sbtwo">
-   <section class="sbbox sbao" aria-labelledby="sb-ao"><p class="lab">What the examiner wants</p><h3 class="h3" id="sb-ao">${["","One thing","Two things","Three things","Four things"][ao.length]||"The objectives"}</h3>
-    <ul class="sbaol">${ao.map(a=>{const m=String(a.means||"").split(":");const t=m.length>1?m.slice(1).join(":").trim():String(a.means||"");return `<li><span class="ao-tag">${esc(a.ao)}</span> <span><b>${esc(m.length>1?m[0]:"")}.</b> ${esc(t.charAt(0).toUpperCase()+t.slice(1))} <span class="sbaom">${esc(a.marks)} marks</span></span></li>`}).join("")}</ul>
+   <section class="sbbox sbao" aria-labelledby="sb-ao"><h3 class="h3" id="sb-ao">What the examiner wants</h3>
+    <ul class="sbaol">${ao.map(a=>{const m=String(a.means||"").split(":");const t=m.length>1?m.slice(1).join(":").trim():String(a.means||"");return `<li><span class="ao-tag">${esc(a.ao)}</span> <span>${m.length>1?`<b>${esc(m[0])}.</b> `:""}${esc(t.charAt(0).toUpperCase()+t.slice(1))} <span class="sbaom">${esc(a.marks)} marks</span></span></li>`}).join("")}</ul>
     <p class="row">${goBtn("exam","What each one looks like →","sm")}</p></section>
-   <section class="sbbox sblev" aria-labelledby="sb-lev"><p class="lab">How Show works</p><h3 class="h3" id="sb-lev">What to learn first</h3>
+   <section class="sbbox sblev" aria-labelledby="sb-lev"><h3 class="h3" id="sb-lev">What to learn first</h3>
     <ul class="sblevs">${SB_LEVELS.map(([t,d])=>`<li>${sbTierBadge(t)}<span>${d}</span></li>`).join("")}</ul>
     <p class="note">Use Show at the top of the page to choose how much you see.</p></section>
   </div>

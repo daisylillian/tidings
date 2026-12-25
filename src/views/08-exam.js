@@ -52,12 +52,14 @@ VIEWS.pastq=()=>{
   ${PRL.length?nextStep([["Practice questions","More questions written for this guide, not set by the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
 const qfcRow=(label,opts,cur,act)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${opts.map(([v,l])=>`<button type="button" class="qchipf" data-act="${act}" data-k="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("")}</span></div>`;
 ACT.pqTheme=b=>{V.pqT=b.dataset.k;rerender();const x=$$('[data-act="pqTheme"]').find(e=>e.dataset.k===V.pqT);if(x)x.focus({preventScroll:true})};
+/* each part of the decoder is headed with the words of the question on screen */
+const decHead=(p,n)=>{const m=/(explore how Dickens \w+|how does Dickens present)/.exec(p.q);return n===2?m&&m[1]+"…":n===3?p.focus&&"…"+p.focus:n===4?"…in the novel as a whole":""};
 VIEWS.decode=a=>{
   const p=PQ(a)||PQL[0];const steps=DEC;
   return `${head(SITE.paper,"Question decoder","Take the question apart before you write a word, so that you answer the one on the paper.")}
   <div class="row">${PQL.length?pqSelect("dec-q",p&&p.id,false,true):""}</div>
-  ${p?pqBlock(p):""}
-  ${steps.length?`<ol class="decode">${steps.map((d,i)=>{const x=decItem(d,i);return `<li class="decode-step"><h4 class="lh">${esc(x.h)}</h4><p>${rich(x.t)}</p>${x.ask?`<p class="note"><b>Ask:</b> ${rich(x.ask)}</p>`:""}${p?ta("notes.decode."+p.id+"."+((d&&d.n)||i+1),"Your answer for this question",2):""}${x.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(x.slip))}</p>`:""}</li>`}).join("")}</ol>`:empty("The decoder is not written yet")}
+  ${p?pqBlock(p):""}${p&&hasX(p)?`<p class="row">${goBtn("extract."+p.x,"Read the extract AQA printed","sm")}</p>`:""}
+  ${steps.length?`<ol class="decode">${steps.map((d,i)=>{const x=decItem(d,i);if(p)x.h=decHead(p,(d&&d.n)||i+1)||x.h;return `<li class="decode-step"><h4 class="lh">${esc(x.h)}</h4><p>${rich(x.t)}</p>${x.ask?`<p class="note"><b>Ask:</b> ${rich(x.ask)}</p>`:""}${p?ta("notes.decode."+p.id+"."+((d&&d.n)||i+1),"Your answer for this question",2):""}${x.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(x.slip))}</p>`:""}</li>`}).join("")}</ol>`:empty("The decoder is not written yet")}
   ${p?nextStep([["Plan this question","Take it through Step by step.",`data-go="steps.essay.${p.id}"`],["See the models","How a question is answered at different grades.",`data-go="models${MOD.some(m=>m.qid===p.id)?"."+p.id:""}"`]]):""}`};
 CH["dec-q"]=t=>go("decode."+t.value);
 

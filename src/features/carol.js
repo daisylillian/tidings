@@ -66,4 +66,4 @@ function seasonHTML(){const now=new Date(),m=now.getMonth(),dt=rpState().date,le
   if(CKE&&ckIsSeason()){const n=Object.keys(ckDone()).length;return `<p class="td-s"><button type="button" class="link" data-go="games.cake">The Twelfth-cake</button>: twelve ten-minute jobs until 6 January. ${n?n+" done.":""}</p>`}
   return CRL&&m===11?`<p class="td-s"><button type="button" class="link" data-go="games.carol">Sing the story</button>: five verses, one for each stave.</p>`:""}
 gameCards.push(["carol","The story as a carol","Five verses to sing or learn, one for each stave.",()=>!!CRL,()=>""],["cake","The Twelfth-cake","Twelve ten-minute jobs. Ice a slice for each one.",()=>!!CKE,()=>{const n=Object.keys(ckDone()).length;return n?n+" of 12 iced":""}]);
-{const a=GAME_GROUPS.find(g=>g[0]==="remember"),b=GAME_GROUPS.find(g=>g[0]==="party");if(a)a[3].push("carol");(b||a)[3].push("cake")}
+{const a=GAME_GROUPS.find(g=>g[0]==="remember"),b=GAME_GROUPS.find(g=>g[0]==="party");(b||a)[3].push("carol","cake")}
