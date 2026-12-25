@@ -1,4 +1,5 @@
 <title>Tidings</title>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="claude:search" content="A revision guide to Charles Dickens’s A Christmas Carol for GCSE English Literature. Pupils read the novella stave by stave, explode quotations, study characters, themes and context, and practise exam answers. Styled like an 1840s Christmas book in holly green, cream and red, with hand-coloured engravings and a title page after Dickens’s own.">
 <meta name="theme-color" content="#1d3b2e">
@@ -4842,6 +4843,24 @@ html[data-calm] .sg-arms button{animation:none;transition:none}@media (prefers-r
 html[data-calm] .ghub-g>summary::after{transition:none}@media (prefers-reduced-motion:reduce){.ghub-g>summary::after{transition:none}}
 @media (max-width:560px){table.aos,.aos tbody,.aos tr{display:block}.aos thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.aos tr{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:14px 0;border-top:1px solid var(--rule-2)}.aos tbody :is(td,th){display:block;border:0;padding:0;background:none}.aos tbody tr>:nth-child(3){grid-column:1/-1}}
 
+/* The reading desk (features/desk.js, art/58-desk.js): every pose is in the picture, and [data-say] shows one. The words of the line act too. */
+.dk-pic svg{display:block;width:100%;height:auto;border:1px solid var(--rule-2)}.dk-p{display:none}
+.dk-pic[data-say="none"] [data-p="none"],.dk-pic[data-say="growl"] [data-p="growl"],.dk-pic[data-say="falter"] [data-p="falter"],.dk-pic[data-say="cry"] [data-p="cry"],.dk-pic[data-say="glee"] [data-p="glee"],.dk-pic[data-say="mild"] [data-p="mild"],.dk-pic[data-say="broken"] [data-p="broken"],.dk-pic[data-say="temper"] [data-p="temper"],.dk-pic[data-say="beg"] [data-p="beg"],.dk-pic[data-say="whisper"] [data-p="whisper"],.dk-pic[data-say="feign"] [data-p="feign"],.dk-pic[data-say="flat"] [data-p="flat"]{display:block}
+.dk-man{transform-origin:0 0}.dk-who{margin:0 0 4px;color:var(--muted)}.dk-who b{color:var(--ink)}
+.dk-q{margin:0 0 16px;font-family:var(--f-poster);font-size:clamp(1.35rem,2.1vw,1.8rem);line-height:1.4;min-height:2.8em}.dk-w{display:inline-block;transition:none}
+.dk-q[data-say="growl"],.dk-q[data-say="feign"]{font-weight:800}.dk-q[data-say="whisper"]{font-style:italic;font-weight:300;font-size:clamp(1.1rem,1.7vw,1.45rem);line-height:1.7}.dk-q[data-say="mild"]{font-style:italic}.dk-q[data-say="cry"]{font-weight:700;letter-spacing:.03em}.dk-q[data-say="temper"]{font-weight:800;color:var(--red-text,var(--red))}.dk-q[data-say="falter"] .dk-w{letter-spacing:calc(var(--i)*.02em)}.dk-q[data-say="glee"] .dk-w:nth-child(odd){transform:translateY(-.14em) rotate(-2deg)}.dk-q[data-say="glee"] .dk-w:nth-child(even){transform:translateY(.08em) rotate(1.5deg)}.dk-q[data-say="broken"] .dk-w:nth-child(n+2){transform:translateY(calc(var(--i)*.05em)) rotate(1.5deg)}.dk-q[data-say="beg"]{font-weight:300}
+.dk-ws{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.dk-cue{margin:14px 0 10px;padding:12px 0;border-block:1px solid var(--rule-2);font-family:var(--f-poster);font-size:1.2rem;line-height:1.4}.dk-cue .lab{display:block;font-family:var(--f-body);margin-bottom:2px}.dk-try{margin:12px 0}.dk-fact{max-width:72ch}
+.dk-arc{list-style:none;margin:12px 0 18px;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.dk-arc b,.dk-arc span{display:block;line-height:1.35}.dk-arc b{font-weight:600}.dk-mini{background:#7d2f30;border:1px solid var(--rule-2);margin-bottom:8px}.dk-mini svg{display:block;width:100%;height:auto;max-height:190px}
+@media (max-width:560px){.dk-arc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bd-dk{display:grid;gap:16px 36px;align-items:start;margin:8px 0}@container (min-width:760px){.bd-dk{grid-template-columns:minmax(0,46%) minmax(0,1fr)}}.bd-dk .dk-q{font-size:var(--b3,2rem);line-height:1.25;min-height:2.5em}.bd-dk p,.bd-dk .tog{font-size:var(--b1,1.1rem)}
+/* movement, once each time a way is chosen */
+.dk-pic[data-new] [data-p="growl"] .dk-man,.dk-pic[data-new] [data-p="temper"] .dk-man{animation:dk-shake .5s}.dk-pic[data-new] [data-p="cry"] .dk-man,.dk-pic[data-new] [data-p="glee"] .dk-man{animation:dk-up .6s}.dk-pic[data-new] :is([data-p="broken"],[data-p="beg"],[data-p="falter"]) .dk-man{animation:dk-sink .9s}.dk-pic[data-new] :is([data-p="whisper"],[data-p="mild"],[data-p="flat"]) .dk-man{animation:dk-lean .6s}.dk-pic[data-new] [data-p="feign"] .dk-man{animation:dk-shake .4s,dk-up .5s .4s}.dk-pic[data-new] .dk-air{animation:dk-air .8s}
+.dk-q.new .dk-w{animation:dk-in .3s calc(var(--i)*.07s) backwards}.dk-q.new[data-say="falter"] .dk-w,.dk-q.new[data-say="broken"] .dk-w{animation-delay:calc(var(--i)*.2s)}.dk-q.new:is([data-say="glee"],[data-say="temper"]) .dk-w{animation-delay:calc(var(--i)*.04s)}
+@keyframes dk-shake{20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}@keyframes dk-up{0%{transform:scaleY(.96)}45%{transform:translateY(-7px)}}@keyframes dk-sink{0%{transform:translateY(-6px)}}@keyframes dk-lean{0%{transform:rotate(-3deg)}}@keyframes dk-air{0%{opacity:0;transform:scale(.8)}60%{opacity:1;transform:scale(1.04)}}@keyframes dk-in{0%{opacity:0}}
+html[data-calm] :is(.dk-pic,.dk-q) *{animation:none!important}@media (prefers-reduced-motion:reduce){:is(.dk-pic,.dk-q) *{animation:none!important}}
+@media (max-width:760px){.gt-pic:has(.dk-pic){width:100%;max-width:none}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5115,7 +5134,7 @@ const ART={
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={review:"review",eight:"tree",elbow:"candle",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
+ const GM={review:"review",eight:"tree",elbow:"candle",desk:"book",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */
@@ -6619,6 +6638,53 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
  ART.method={listing:pic(listing),simile:pic(simile),metaphor:pic(metaphor),personification:pic(personification),tricolon:pic(tricolon),repetition:pic(repetition),pun:pic(pun),"rhetorical-question":pic(question),antithesis:pic(antithesis),irony:pic(irony),symbol:pic(symbol),motif:pic(motif)};
 })();
 
+/* THE READING DESK: ART.readdesk, a reader at an open crimson desk, as Dickens had one made, in front of an audience. He acts each way of saying a line: every pose is drawn,
+   and c42-desk.css shows the one named by [data-say] on the wrapper. ART.deskman[way] is the pose alone, for the end page. Same theatre as the slides (48-lantern.js). */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit||!ART.kit.scrooge)return;
+ const {W,D,C,E,G,f,hatch,hl,vl,fig,glow,INK,LIT}=ART.kit;
+ const wd="var(--wa-wood)",rd="var(--wa-red)",bs="var(--wa-brass)",HAIR="#6b4a34";
+ /* a moustache and a chin tuft, as he wore them by then; a big mouth pushes the beard down */
+ const beard=big=>G(`translate(0 ${big?3.500:0})`,W(HAIR,"M-5.600 11C-5.600 17 -3 22.500 0 23.500C3 22.500 5.600 17 5.600 11Q0 13.500 -5.600 11Z")+D("M-2 15l.6 5M2 15l-.6 5",.6));
+ const tash=W(HAIR,"M0 4.400C-3 2.600 -7.400 4.400 -8.800 8C-5.600 7 -2 7.800 0 6.400C2 7.800 5.600 7 8.800 8C7.400 4.400 3 2.600 0 4.400Z");
+ const RED="#6b2320",mouth={shut:D("M-2.600 9.400h5.200",1.3),big:`<ellipse cx="0" cy="11" rx="4" ry="4.600" style="fill:${RED};stroke:${INK};stroke-width:.8"/><ellipse cx="0" cy="13.400" rx="2.200" ry="1.600" style="fill:#c95a4c"/>`,o:`<ellipse cx="0" cy="9.800" rx="1.800" ry="2" style="fill:${RED};stroke:${INK};stroke-width:.7"/>`,smile:`<path d="M-4.600 7.800h9.200q-.8 5 -4.600 5t-4.600 -5z" style="fill:${RED};stroke:${INK};stroke-width:.7"/>`,down:D("M-3 10.600q3 -3 6 0",1.4),grit:`<path d="M-4.200 7.600h8.400v3.200h-8.400z" style="fill:#fdfbf4;stroke:${INK};stroke-width:.8"/>`+D("M-1.400 7.600v3.200M1.400 7.600v3.200",.6),side:D("M-3 8.800q3.600 2.800 6 -.4",1.3)};
+ const brow={none:"",cross:D("M-7 -5.600L-1.800 -3.400M7 -5.600L1.800 -3.400",1.6),worry:D("M-7 -3.200L-2.200 -5.800M7 -3.200L2.200 -5.800",1.4),up:D("M-6.600 -6.400q2.200 -1.800 4.400 0M6.600 -6.400q-2.200 -1.800 -4.400 0",1.3)};
+ /* one man, eleven ways of standing: arms, head, brows and mouth do the acting */
+ const man=(o)=>fig(0,0,1.5,{coat:"#3f4a55",hair:["short",HAIR],over:W("#f3edda","M-5 -65H5L7 -40Q0 -37 -7 -40Z")+W(rd,"M-6 -64L0 -61L6 -64V-58L0 -60.600L-6 -58Z")+D("M-4 -46Q0 -43 5 -47",1,"#c99a3c")+C("qr",9,-54,2),legs:"#5d5a52",still:1,hx:o.hx||0,hy:o.hy||-79,f:{shut:o.shut,look:o.look||0,sad:1},la:o.la,ra:o.ra,top:beard(o.m==="big")+mouth[o.m]+tash+brow[o.b||"none"]+(o.top||""),mid:o.mid||""});
+ const tear=`<path d="M-5.600 2q-1.800 3 0 4.200q1.800 -1.200 0 -4.200z" style="fill:#cfe3ea;stroke:${INK};stroke-width:.5"/>`;
+ const P={
+  growl:man({b:"cross",m:"grit",hy:-75,la:[-9,-20,-50,-13,-38],ra:[9,20,-50,13,-38]}),
+  falter:man({b:"worry",m:"o",look:-1,hx:-2,la:[-9,-18,-46,-5,-52],ra:[9,18,-48,12,-34]}),
+  cry:man({b:"worry",m:"big",la:[-9,-24,-66,-28,-86],ra:[9,24,-66,28,-86]}),
+  glee:man({b:"up",m:"smile",hy:-82,la:[-9,-26,-60,-38,-74],ra:[9,26,-60,38,-74]}),
+  mild:man({b:"none",m:"side",la:[-9,-17,-48,-3,-50],ra:[9,20,-46,32,-46]}),
+  broken:man({b:"worry",m:"down",shut:1,hy:-74,hx:-1,top:tear,la:[-9,-19,-50,-12,-34],ra:[9,19,-58,9,-70]}),
+  temper:man({b:"cross",m:"big",la:[-9,-21,-50,-12,-36],ra:[9,25,-60,36,-78]}),
+  beg:man({b:"worry",m:"down",hy:-76,la:[-9,-17,-48,-2,-56],ra:[9,17,-48,2,-56]}),
+  whisper:man({b:"up",m:"side",look:2,hx:3,hy:-76,la:[-9,-19,-48,-10,-36],ra:[9,24,-58,13,-70]}),
+  feign:man({b:"cross",m:"smile",hy:-77,la:[-9,-20,-50,-13,-38],ra:[9,20,-50,13,-38]}),
+  flat:man({b:"none",m:"shut",la:[-9,-14,-47,-12,-32],ra:[9,14,-47,12,-32]}),
+  none:man({b:"none",m:"side",la:[-9,-19,-46,-9,-40],ra:[9,19,-46,9,-40]})};
+ /* the sound of it, drawn in the air on both sides of his head */
+ const both=p=>p+`<g transform="scale(-1 1)">${p}</g>`,L=(d,w,c)=>D(d,w,c||"#fbe7b0");
+ const air={growl:both(L("M34 -112l7 5l-4 6l9 5l-4 6l9 5",2.2)),falter:both(L("M32 -110h6M44 -106h4M54 -100h2",2)),cry:both(L("M34 -122l22 -14M38 -108h28M34 -94l22 12",3)),glee:both(L("M36 -128q6 -9 12 0t12 0M44 -106q6 -9 12 0t12 0",2.2)),mild:both(L("M34 -108q8 -6 16 0",1.6)),broken:both(L("M32 -108l9 4M46 -98l5 7M56 -84l2 8",2)),temper:both(L("M34 -124l18 -16l-2 12l16 -6M36 -104l28 -2",3,"#f2a08a")),beg:both(L("M34 -92q8 4 14 -2M40 -78q9 4 17 -3",1.8)),whisper:both(L("M32 -112q4 5 0 10M39 -115q6 8 0 16",1.3)),feign:both(L("M34 -112l7 5l-4 6l9 5",2)+L("M50 -92q6 -8 12 0",2)),flat:both(L("M34 -106h22",1.6)),none:""};
+ ART.deskman={};Object.keys(P).forEach(k=>{ART.deskman[k]=`<svg viewBox="-62 -146 124 150" class="st st-plate" aria-hidden="true" focusable="false">${air[k]}${P[k]}</svg>`});
+ const pose=Object.keys(P).map(k=>`<g class="dk-p" data-p="${k}"><g class="dk-air">${air[k]}</g><g class="dk-man">${P[k]}</g></g>`).join("");
+ const lamp=x=>glow(x,38,24,.4)+D(`M${x} 14V26`,2.4,bs)+W("#f8eccb",`M${x-9} 28H${x+9}L${x+6} 46H${x-6}Z`)+D(`M${x-10} 28H${x+10}`,2.4,bs);
+ const tass=(x0,x1,y,n)=>{let o="";for(let i=0;i<n;i++){const a=x0+(x1-x0)*i/n,b=x0+(x1-x0)*(i+1)/n;o+=D(`M${f(a)} ${y}Q${f((a+b)/2)} ${y+13} ${f(b)} ${y}`,2,bs)+D(`M${f((a+b)/2)} ${y+6}v7`,2.600,bs)}return o};
+ /* the audience, from behind: hats, bonnets and bare heads, in the dark */
+ const row=(y,s,o)=>`<g style="opacity:${o}">`+[...Array(15)].map((_,i)=>{const x=i*42+(y>262?0:20),k=(i*7+(y>262?3:0))%5;return G(`translate(${x} ${y}) scale(${s})`,`<path style="fill:#1d1813" d="M-19 34C-19 14 -12 9 0 9S19 14 19 34Z"/><circle style="fill:#1d1813" r="11" cy="-2"/>`+(k===0?`<path style="fill:#1d1813" d="M-8.500 -10V-29Q0 -31 8.500 -29V-10Q14 -11 15 -8Q0 -3 -15 -8Q-14 -11 -8.500 -10Z"/>`:k===1?`<path style="fill:#1d1813" d="M-15 8C-19 -12 -10 -20 0 -20S19 -12 15 8Z"/>`:k===2?`<circle style="fill:#1d1813" r="6" cy="-15"/>`:""))}).join("")+"</g>";
+ ART.readdesk=`<svg viewBox="0 0 560 300" class="st st-plate st-pc" aria-hidden="true" focusable="false">`
+  +W("#7d2f30","M0 0H560V198H0Z")+[...Array(19)].map((_,i)=>hatch(`M${i*30+4} 0H${i*30+16}Q${i*30+12} 110 ${i*30+16} 214H${i*30+4}Z`,.34)).join("")+`<ellipse cx="280" cy="122" rx="172" ry="112" style="fill:${LIT};opacity:.2"/>`
+  +W(wd,"M0 196H560V264H0Z")+[212,232,250].map(y=>D(`M0 ${y}H560`,.7)).join("")+lamp(92)+lamp(468)
+  +`<g transform="translate(280 238) scale(1.36) translate(-280 -238)"><g transform="translate(280 230)">${pose}</g>`
+  /* the desk: open at the sides and front, so the whole man could be seen */
+  +W(rd,"M196 158H364V170H196Z")+tass(198,362,170,7)+W(rd,"M200 170H212V232H200ZM348 170H360V232H348Z")+hatch("M352 158H364V170H360V232H354Z",.45)+W(rd,"M192 230H368V238H192Z")
+  +W(rd,"M206 136H244V158H206Z")+D("M206 141H244",1.6,bs)+hatch("M234 142H244V158H234Z",.45)
+  +W("#f6eed8","M296 150L318 154L340 150V157L318 160L296 157Z")+D("M318 154V160",.8)+W("#cfe3ea","M349 146H358L357 158H350Z")
+  +"</g>"+`<path d="M0 262H560V300H0Z" style="fill:#2a211a"/>`+row(272,1,.72)+row(292,1.3,1)+`</svg>`;
+})();
+
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
@@ -7098,7 +7164,7 @@ const DYK=[
 {id:"d03",ctx:"c-work",sym:"coin",title:"Bob’s nickname",text:"A shilling was nicknamed a ‘bob’, so Bob Cratchit takes home fifteen copies of his own name each Saturday.",label:"documented"},
 {id:"d04",ctx:"c-ghost",sym:"ghost",title:"An earlier miser",text:"In The Pickwick Papers Dickens had already told a Christmas tale of a miserable sexton, Gabriel Grub, carried off and reformed by goblins.",label:"documented"},
 {id:"d05",ctx:"c-festival",sym:"card",title:"The same year",text:"The first commercial Christmas card was printed in 1843, the year of A Christmas Carol.",label:"documented"},
-{id:"d06",ctx:"c-piracy",sym:"candle",title:"Readings aloud",text:"Dickens performed the Carol in public readings for years, doing all the voices himself.",label:"documented"},
+{id:"d06",ctx:"c-piracy",sym:"candle",title:"Readings aloud",text:"From December 1853 Dickens performed the Carol to large audiences, doing all the voices himself. In the margins of his copy he wrote notes such as ‘Mystery’ and ‘Cheerful’.",go:["games.desk","Choose the voices yourself"],label:"documented"},
 {id:"d07",sym:"book",title:"Four coloured plates",text:"The first edition had four hand-coloured etchings and four woodcuts by John Leech, among them Mr Fezziwig’s ball and the Ghost of Christmas Present.",label:"documented"},
 {id:"d08",sym:"coin",title:"A disappointing profit",text:"Dickens insisted on a handsome book with gilt edges and coloured plates, sold at five shillings. It sold well, but the costs left him far less money than he had hoped.",label:"documented"},
 {id:"d09",ctx:"c-children",sym:"paper",title:"A pamphlet that became a story",text:"After reading a government report on children working in mines and factories in 1843, Dickens planned a pamphlet on behalf of the poor man’s child. He decided to wait and write something with far more force, and wrote the Carol instead.",label:"documented"},
@@ -7125,6 +7191,73 @@ const FIXES=[
 {wrong:"Dickens tells us what illness Tim has.",right:"The book shows he is disabled and ill but names no diagnosis. Medical guesses are only guesses."},
 {wrong:"The turkey is the main proof that Scrooge has changed.",right:"It is the first sign. The raise, the coal and becoming a second father to Tim show the change lasts."},
 {wrong:"All Victorians thought the poor deserved the workhouse.",right:"The Poor Law had opponents at the time. Dickens was one of many critics."}];
+
+/* The reading desk (games.desk): how a line is said, and how we know. DESK_WAYS: the ways to say it {k: name}, each acted out by the reader in ART.readdesk.
+   DESK: a line, word for word from the novella, {m (the moment), who, to, q, ways:[three], at (the way Dickens marks), cue (his words, word for word), say (how to try it
+   aloud), why (a reading), more (Stretch)}. An open line has no `at`: `fair` says what each way would bring out. DESK_VOICE: Scrooge's lines in order, for the end page. */
+const DESK_WAYS={growl:"Growl it",falter:"Let the voice fail",cry:"Cry it out",glee:"Burst with joy",mild:"Say it gently",broken:"Let the voice break",temper:"Lose your temper",beg:"Beg",whisper:"Whisper it",feign:"Pretend to growl",flat:"Say it flatly"};
+const DESK=[
+{m:"1.2",who:"Scrooge",to:"Fred",q:"Because you fell in love!",ways:["whisper","growl","glee"],at:"growl",
+ cue:"growled Scrooge, as if that were the only one thing in the world more ridiculous than a merry Christmas",
+ say:"Keep it low, at the back of the throat. Stop hard after “love”.",
+ why:"Dogs growl to keep people away. Love is the last thing Scrooge wants to talk about, so he answers with a noise.",
+ more:"Fred has said he married for love. Why might that sting? Think of Stave 2."},
+{m:"1.5",who:"Scrooge",to:"Marley’s Ghost",q:"But you were always a good man of business, Jacob",ways:["falter","temper","flat"],at:"falter",
+ cue:"faltered Scrooge, who now began to apply this to himself",
+ say:"Start well and run out of courage before “Jacob”.",
+ why:"To falter is to lose your nerve partway. It sounds like praise for Marley, but Scrooge is asking about himself: if a good man of business is punished, what will happen to him?",
+ more:"The narrator tells us what Scrooge is thinking as well as how he sounds. Would we have guessed from the words alone?"},
+{m:"1.5",who:"Marley’s Ghost",to:"Scrooge",q:"Mankind was my business.",ways:["mild","whisper","cry"],at:"cry",
+ cue:"cried the Ghost, wringing its hands again",
+ say:"Put all the weight on “Mankind”. Your hands twist together as you say it.",
+ why:"Marley is giving advice, and he is also in pain. Wringing the hands is what people do when it is too late to put something right.",
+ more:"Is Marley more frightened for Scrooge, or sorrier for himself?"},
+{m:"2.3",who:"Fan",to:"Scrooge as a boy",q:"Home, for good and all. Home, for ever and ever.",ways:["glee","beg","flat"],at:"glee",
+ cue:"brimful of glee",
+ say:"Fast and breathless. Let “Home” get louder each time.",
+ why:"“Brimful” means full to the very top, so the joy is about to spill over. It bursts into a stave where a boy has been sitting alone.",
+ more:"The old Scrooge is listening. What does her happiness do to him?"},
+{m:"2.5",who:"Belle",to:"Scrooge as a young man",q:"tell me, would you seek me out and try to win me now?",ways:["temper","mild","cry"],at:"mild",
+ cue:"looking mildly, but with steadiness, upon him",
+ say:"Quiet and level. Hold somebody’s eye all the way to the end.",
+ why:"She does not shout, and that is harder to answer. The steadiness tells us that she has already made up her mind.",
+ more:"Would you feel sorrier for her if she wept? What does Dickens gain by keeping her calm?"},
+{m:"2.6",who:"Scrooge",to:"the first Spirit",q:"remove me from this place",ways:["broken","growl","glee"],at:"broken",
+ cue:"said Scrooge in a broken voice",
+ say:"Let the voice crack on “remove”. It is an order that he no longer has the strength to give.",
+ why:"He has just seen the family he might have had. In Stave 1 his voice kept people away. Now it hardly works.",
+ more:"He asks to be taken away, not to be forgiven. How far has he changed by the end of Stave 2?"},
+{m:"3.3",who:"Mrs Cratchit",to:"Bob",q:"The Founder of the Feast indeed!",ways:["mild","whisper","temper"],at:"temper",
+ cue:"cried Mrs. Cratchit, reddening",
+ say:"Spit out “indeed”. It is the word that turns Bob’s toast upside down.",
+ why:"Bob is generous about Scrooge and his wife is furious. Her red face says what many readers have been thinking all through the thin dinner.",
+ more:"She drinks the toast in the end. Does that make her weak, or kind?"},
+{m:"3.6",who:"The second Spirit",to:"Scrooge",q:"Are there no prisons?",ways:["growl","broken","flat"],
+ cue:"turning on him for the last time with his own words",
+ say:"Turn round first. Then say it.",
+ fair:{growl:"This gives Scrooge his own voice back as well as his own words. He hears how he sounded.",broken:"This makes the Spirit grieve for the children, so the question hurts instead of mocking.",flat:"This is how Scrooge asked it, as if it were a plain fact. That could be the most frightening of the three."},
+ why:"Dickens tells us that the Spirit turns on Scrooge, but he leaves the voice to us. When a writer gives no sound, a reader has to supply one.",
+ more:"Which way would make an audience in 1843 think of itself, and not only of Scrooge?"},
+{m:"4.6",who:"Bob",to:"his family",q:"My little, little child!",ways:["broken","temper","whisper"],at:"broken",
+ cue:"He broke down all at once. He couldn’t help it.",
+ say:"Speak calmly about the green churchyard first. Then let this line catch you out.",
+ why:"Until now Bob has kept his voice steady for his family. The word “little” comes twice, as if he cannot get past it.",
+ more:"The narrator says that Bob “couldn’t help it”. What does he want us to understand about Bob?"},
+{m:"4.7",who:"Scrooge",to:"the last Spirit",q:"Am I that man who lay upon the bed?",ways:["flat","beg","temper"],at:"beg",
+ cue:"he cried, upon his knees",
+ say:"Get lower as you say it. He knows the answer already.",
+ why:"The man whom nobody dared to stop in the street is on his knees. His body says it as clearly as his voice does.",
+ more:"The Phantom never speaks. What does that silence do to a man who is begging?"},
+{m:"5.2",who:"Scrooge",to:"himself",q:"I’ll send it to Bob Cratchit’s!",ways:["growl","whisper","cry"],at:"whisper",
+ cue:"whispered Scrooge, rubbing his hands, and splitting with a laugh",
+ say:"Say it behind your hand, and try not to laugh.",
+ why:"He could boast about the turkey, and he whispers. He wants the Cratchits to have it without knowing who sent it.",
+ more:"He is rubbing his hands. A miser does that over money. What has changed?"},
+{m:"5.5",who:"Scrooge",to:"Bob",q:"What do you mean by coming here at this time of day?",ways:["feign","temper","falter"],at:"feign",
+ cue:"in his accustomed voice, as near as he could feign it",
+ say:"Growl it, and let the smile show at the edges.",
+ why:"To feign is to pretend. The growl of Stave 1 is now something he has to put on, like a costume, and he cannot get it quite right.",
+ more:"Is the joke kind to Bob, who is frightened for his job?"}];
 
 /* Eight for the tree (games.eight): twenty-five lines, and what each one proves for each past question it reaches.
    qid a line in the bank; on {past-question id: one short sentence, starting with what the line shows}.
@@ -7898,6 +8031,8 @@ const HELP=[
 "Tap who acts, then what they do, then what they do it to. The sentence comes back in plain order and in everyday words, with a note on how Dickens built it. You will also find these sentences beside the moment they belong to in the novella."]},
 {id:"elbow",g:"The novella and its people",title:"At your elbow",go:"games.elbow",body:[
 "Ten lines from the narrator. Say where he is standing: across the room, inside a character’s head, or right beside you. He walks there in the picture. Then choose what the line might do to a reader. The narrator is one of Dickens’s methods, so he is worth a sentence in an essay."]},
+{id:"desk",g:"The novella and its people",title:"The reading desk",go:"games.desk",body:[
+"Twelve lines, and a choice of voices for each. Press one and the reader in the picture acts it. Then see the words Dickens uses for ‘said’, what that voice may show, and how to say the line aloud. Writing about how a line is said is writing about the writer’s methods. Teachers have the same lines on a board called ‘How is it said?’."]},
 {id:"eyes",g:"The novella and its people",title:"Another pair of eyes",go:"games.eyes",body:[
 "Five moments told by somebody else in the room. Some of what they say is in the novella and some has been invented. Find the inventions, see the proof, then tell the moment through another character."]},
 {id:"critics",g:"The novella and its people",title:"What readers have said",go:"critics",body:[
@@ -12304,7 +12439,7 @@ VIEWS.act=a=>{
   ${panel("onstage","What happens",beats.length?`<ol class="beats">${beats.map(b=>`<li class="beat">${richBeat(b)}</li>`).join("")}</ol>${plainNote("act",x.n)}`:"")}
   ${hasText&&PRT[x.n]?panel("moments","The moments, one by one",`<ol class="mo-list">${PRT[x.n].parts.map((m,i)=>{const R=(typeof READING!=="undefined"&&READING[x.n+"."+(i+1)])||{};return `<li><button type="button" class="mo" data-go="read.${x.n}.p${i+1}">${slideArt(x.n,i+1)}<span class="mo-n">${x.n}.${i+1}</span><b>${esc(m.t)}</b>${R.sum?`<span class="mo-s">${esc(R.sum)}</span>`:""}<span class="mo-go">Read it →</span></button></li>`}).join("")}</ol>`):""}
   ${panel("learn","What changes, and the turning point",(reveals?`<h4 class="lh">What changes</h4><p>${cover(rich(reveals))}</p>`:"")+(turning?`<h4 class="lh">The turning point</h4><p>${cover(rich(turning))}</p>`:""))}
-  ${panel("stagecraft","How Dickens tells it",plist(pl?pl.how:x.stage,"stage")+(VIEW_GAMES.elbow?`<p class="row">${goBtn("games.elbow","Find the narrator","sm")}</p>`:""))}
+  ${panel("stagecraft","How Dickens tells it",plist(pl?pl.how:x.stage,"stage")+(VIEW_GAMES.elbow?`<p class="row">${goBtn("games.elbow","Find the narrator","sm")} ${goBtn("games.desk","How is it said?","sm")}</p>`:""))}
   ${panel("irony","Echoes across the book",plist(x.irony),{d:2})}
   ${panel("key","The lines to know",kq.length?qcards(kq):"")}
   ${panel("stretch","A question to argue",x.stretch?`<p class="xb-q">${rich(x.stretch)}</p>`:"",{d:3})}
@@ -15230,9 +15365,9 @@ ACT.dropWord=b=>{const i=+b.dataset.i;if(U.words[i]){U.words.splice(i,1);save();
 ACT.addWord=b=>{const w=b.dataset.w;if(!U.words.some(x=>x.w.toLowerCase()===w.toLowerCase())){U.words.push({w,m:b.dataset.m||"",h:""});save();toast("Added to your terms")}else toast("Already in your terms")};
 
 /* ---------- classroom: boards for the front of the room ---------- */
-const BOARDS=[["donow","Do Now"],["quote","A line"],["explode","Explode a line"],["hinge","Hinge question"],["debate","Debate line"],["argue","Argue it"],["cold","Cold call"],["exit","Exit ticket"],["model","Model paragraphs"],["grade","Guess the grade"],["bingo","Bingo"],["pastq","A question"],["timer","Timer"]];
+const BOARDS=[["donow","Do Now"],["quote","A line"],["explode","Explode a line"],["voice","How is it said?"],["hinge","Hinge question"],["debate","Debate line"],["argue","Argue it"],["cold","Cold call"],["exit","Exit ticket"],["model","Model paragraphs"],["grade","Guess the grade"],["bingo","Bingo"],["pastq","A question"],["timer","Timer"]];
 /* the boards by the part of a lesson they suit; a board no group names goes in the last */
-const CLS_GROUPS=[["To start",["donow","moment","cold","timer"]],["To teach",["quote","explode","hinge","argue","debate","pastq","model"]],["To check",null]];
+const CLS_GROUPS=[["To start",["donow","moment","cold","timer"]],["To teach",["quote","explode","voice","hinge","argue","debate","pastq","model"]],["To check",null]];
 /* the focus: the whole text, one character or one stave. The boards that can follow it do. */
 const clsFocus=()=>V.clsF||{k:"all",id:""};
 /* We have read up to (Hereafter's control): boards never use a line from beyond the act the class has reached */
@@ -15287,6 +15422,7 @@ function boardBody(k){
     return `<div class="row"><label class="qf-f" for="cls-e"><span class="lab">Line</span><select id="cls-e" data-ch="clsE">${pool.map(x=>`<option value="${x.id}"${x.id===id?" selected":""}>${esc((whoName(x.who)+": "+x.text).slice(0,80))}</option>`).join("")}</select></label><span class="seg xp-lvls" role="group" aria-label="How much help">${EX_LVLS.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${l}</button>`).join("")}</span><span class="seg xp-zoom" role="group" aria-label="Zoom">${segBtns("exZoom",z,[["word","A word"],["passage","The passage"],["whole","The whole text"]])}</span></div>
     <div class="xp board-xp" data-lvl="${lvl}" data-zoom="${z}"><div class="xp-q" data-who="${esc(q.who)}"><blockquote class="ex-q board-big"><p>${exQuoteHTML(q,q.ex)}</p></blockquote></div>${lens}<div class="xp-solo"><p class="note">On their own: the quotation alone. Ask for meaning, imagery, feeling, aims and link, in any order.</p></div></div>
     <p class="note">The answers are covered. Tap one to show it. Not every lens is needed every time.</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="explode">A different line</button>${lensBtn(id)}</p>`}
+  if(k==="voice")return dkBoard();
   if(k==="argue"){const pool=focusQ(true).filter(q=>q.ex.st);if(!pool.length)return empty("No questions to argue yet");const q=V.clsA&&QUOTE(V.clsA)&&QUOTE(V.clsA).ex.st?QUOTE(V.clsA):QUOTE(bdFirst(pool)),pic=bdPic(q.id);
     return `<div class="bd-line${pic?" pic":""}">${pic}<div><p class="board-big">${rich(q.ex.st)}</p><p class="bd-q sm">${qtext(q)}</p></div></div>${arr(q.ex.rv).length?`<div class="xb-rv">${arr(q.ex.rv).map(r=>`<div><h3 class="lh">${esc(r.label||"One reading")}</h3><p>${hold(rich(r.text||""))}</p></div>`).join("")}</div><p class="note">Argue one side first. Then uncover both, and say which has more evidence behind it.</p>`:""}<p class="row"><button type="button" class="btn" data-act="clsNew" data-k="argue">Another question</button></p>`}
   if(k==="cold"){const f=clsFocus();const p=f.k==="person"&&PERSON(f.id)?PERSON(f.id):V.clsC&&PERSON(V.clsC)?PERSON(V.clsC):PPL[0];if(!p)return empty("No characters yet");
@@ -15350,6 +15486,7 @@ ACT.bingoCall=()=>{const l=QB.filter(q=>q.ex&&arr(q.ex.method).length&&frAllowed
 ACT.bingoNew=()=>{V.bingo={card:bgCard(),on:{},called:null};rerender()};
 ACT.clsNew=b=>{const k=b.dataset.k;
   if(k==="donow")V.clsDn=clsDoNow();
+  if(k==="voice"){const n=dkList().length;V.clsV={i:((V.clsV?V.clsV.i:0)+1)%n,way:""}}
   if(k==="quote"){const p=focusQ(true).filter(q=>q.id!==V.clsQ);if(p.length)V.clsQ=p[Math.floor(Math.random()*p.length)].id}
   if(k==="explode"){const p=focusQ(true).filter(q=>q.id!==V.clsE);if(p.length)V.clsE=p[Math.floor(Math.random()*p.length)].id}
   if(k==="hinge"){const l=HNG.filter(tagFocus);const p=(l.length?l:HNG).filter(x=>x.id!==V.clsH);if(p.length)V.clsH=p[Math.floor(Math.random()*p.length)].id}
@@ -15662,6 +15799,49 @@ ACT.elbFx=b=>{const st=elbS();if(st.fx!=null)return;st.fx=+b.dataset.i;rerender(
 ACT.elbNext=()=>{const st=elbS(),n=elbList().length;Object.assign(st,{i:st.i+1,at:"",miss:[],fx:null});if(st.i>=n){bump("elbow");save()}rerender();scrollTo(0,0)};
 ACT.elbAgain=()=>{GS.elbow=null;rerender();scrollTo(0,0)};
 gameCards.push(["elbow","At your elbow","Where is the narrator standing, and what does that do to you?",()=>elbList().length>0,()=>""]);
+/* ================= THE READING DESK =================
+   games.desk: how is this line said, and how do we know? Choose a way and the reader in the picture acts it; then see the words Dickens uses for it, what that voice may
+   show, and how to say it aloud. At the end, Scrooge's voice from Stave 1 to Stave 5 in six poses, and one sentence to write. Content: DESK, DESK_WAYS (src/content/desk.js).
+   The sentence is kept in U.notes.desk_say. The class board (Classroom, How is it said?) uses the same lines. */
+const DK=typeof DESK!=="undefined"?DESK:[],DKW=typeof DESK_WAYS!=="undefined"?DESK_WAYS:{};
+const dkList=()=>DK.filter(x=>frAllowed(x.m[0]));
+const dkS=()=>GS.desk||(GS.desk={i:0,way:"",miss:[],done:false,log:[]});
+const dkMom=x=>{const [n,k]=x.m.split(".");return `${actLabel(n)}: ${PRT[n].parts[k-1].t}`};
+const dkQ=(x,way,cls)=>`<blockquote class="dk-q ${cls||""}" data-say="${way||"none"}" aria-label="“${esc(x.q)}”"><span aria-hidden="true">“${x.q.split(" ").map((w,i)=>`<span class="dk-w" style="--i:${i}">${esc(w)}</span>`).join(" ")}”</span></blockquote>`;
+const dkPic=(way,extra)=>`<div class="dk-pic" data-say="${way||"none"}"${extra||""} role="img" aria-label="${way?`The reader at the desk acts it: ${esc(DKW[way].toLowerCase())}`:"A bearded man stands at a crimson reading desk with a book, facing an audience"}">${ART.readdesk||""}</div>`;
+const dkCue=x=>`<p class="dk-cue"><span class="lab">${x.at?"How Dickens says it is said":"All that Dickens tells us"}</span> “${esc(x.cue)}”</p>`;
+function dkEnd(L,st){const T=L.filter(x=>x.at),good=st.log.filter(Boolean).length,S=L.filter(x=>x.who==="Scrooge");
+  return `<section class="panel flat"><p class="gfb" role="status"><b>You matched Dickens on ${good} of ${T.length} at the first try.</b> Where you did not, your way may still work on a stage. You would need a reason.</p>
+   ${S.length>1?`<h3 class="lh">Scrooge’s voice, from Stave ${S[0].m[0]} to Stave ${S[S.length-1].m[0]}</h3><ol class="dk-arc">${S.map(x=>`<li><span class="dk-mini" aria-hidden="true">${(ART.deskman||{})[x.at]||""}</span><b>${esc(actLabel(x.m[0]))}</b><span>${esc({growl:"He growls.",falter:"He falters.",broken:"His voice is broken.",beg:"He cries out on his knees.",whisper:"He whispers, laughing.",feign:"He can only pretend to growl."}[x.at]||"")}</span></li>`).join("")}</ol>
+   ${S.length>5?`<p><b>One reading:</b> Scrooge begins with a growl that keeps people away. The Spirits take it from him, and by the end it has turned into a joke.</p>`:""}`:""}
+   <div class="fd-n"><h3 class="lh">One sentence for an essay</h3><p>The word a writer uses for ‘said’ is a method. Choose one from this game and write about it.</p>${ta("notes.desk_say","When Scrooge “…”, his voice shows …, because …",3,"Your sentence about how a line is said")}</div>
+   <div class="row"><button type="button" class="btn" data-act="dkAgain">Start again</button></div></section>`}
+VIEW_GAMES.desk=()=>{const L=dkList(),T="The reading desk",lede="Dickens performed this story himself, with a voice for everybody in it. Choose how you would say each line. Then see how he says it is said.";
+  if(!L.length)return gameHead(T,"")+empty("Read a stave first");
+  const st=dkS();if(st.i>=L.length)return gameHead(T,lede)+dkEnd(L,st)+nextStep([["At your elbow","The other voice in the story: the narrator’s.",`data-go="games.elbow"`],["Learn it by heart","Say a line until you know it.",`data-go="games.heart"`]]);
+  const x=L[st.i],[n,k]=x.m.split("."),way=st.way;
+  const b=w=>`<button type="button" class="opt${st.done&&w===(x.at||way)?" right":st.miss.includes(w)?" wrong":""}" data-act="dkSay" data-k="${w}"${st.done||st.miss.includes(w)?" disabled":""}>${esc(DKW[w])}</button>`;
+  return `${gameHead(T,lede)}
+  <section class="panel flat">${gtable(dkPic(way,V.dkNew?' data-new=""':""),`<p class="count">Line ${st.i+1} of ${L.length} · ${esc(dkMom(x))}</p>
+   <p class="dk-who"><b>${esc(x.who)}</b> to ${esc(x.to)}</p>${dkQ(x,way,V.dkNew?"new":"")}
+   <div class="choices dk-ws" role="group" aria-label="How would you say it?">${x.ways.map(b).join("")}</div>
+   ${!st.done&&st.miss.length?`<p class="gfb" role="status">An actor could try that. Dickens marks it another way. ${st.miss.length>1?"One is left.":"What has just happened to the speaker?"}</p>`:""}
+   ${st.done?`<div role="status">${dkCue(x)}${x.fair?`<p><b>${esc(DKW[way])}:</b> ${rich(x.fair[way])}</p>`:""}<p>${x.fair?"":"<b>One reading:</b> "}${rich(x.why)}</p></div>
+    <p class="dk-try"><b>Say it aloud.</b> ${rich(x.say)}</p>
+    <div data-d="3"><h3 class="lh">To argue about</h3><p>${rich(x.more)}</p></div>
+    <div class="row"><button type="button" class="btn pri" data-act="dkNext" data-next>${st.i+1<L.length?"Next line":"Hear Scrooge change"}</button>${goBtn("read."+n+".p"+k,"Read this moment")}</div>`:""}`)}</section>
+  ${st.i?"":`<p class="note dk-fact">The first public reading was in Birmingham in December 1853. Dickens had a desk made that was open at the sides, so that people could see the whole of him act. In the margins of his own copy he wrote notes to himself: ‘Mystery’ just before Marley’s face appears in the knocker, and ‘Cheerful’ for Fred.</p>`}`};
+ACT.dkSay=b=>{const st=dkS(),x=dkList()[st.i],w=b.dataset.k;if(!x||st.done)return;st.way=w;if(!x.at||w===x.at){st.done=true;if(x.at)st.log[st.i]=!st.miss.length}else st.miss.push(w);V.dkNew=1;rerender();V.dkNew=0};
+ACT.dkNext=()=>{const st=dkS(),n=dkList().length;Object.assign(st,{i:st.i+1,way:"",miss:[],done:false});if(st.i>=n){bump("desk");save()}rerender();scrollTo(0,0)};
+ACT.dkAgain=()=>{GS.desk=null;rerender();scrollTo(0,0)};
+gameCards.push(["desk","The reading desk","How is this line said? Choose a voice, watch it acted, see what Dickens says.",()=>dkList().length>0,()=>""]);
+{const g=GAME_GROUPS.find(g=>g[0]==="make");if(g)g[3].splice(2,0,"desk")}
+/* the class board: everybody says it one way together, then the clue */
+function dkBoard(){const L=dkList();if(!L.length)return empty("No lines yet");const S=V.clsV&&L[V.clsV.i]?V.clsV:(V.clsV={i:0,way:""}),x=L[S.i];
+  return `<div class="bd-dk"><div>${dkPic(S.way,V.dkNew?' data-new=""':"")}</div><div><p class="dk-who"><b>${esc(x.who)}</b> to ${esc(x.to)}. ${esc(dkMom(x))}</p>${dkQ(x,S.way,V.dkNew?"new":"")}
+   <p class="board-sm">Say it together, one way at a time. Which is right, and how do you know?</p><div class="row" role="group" aria-label="Ways to say it">${x.ways.map(w=>`<button type="button" class="tog" data-act="dkBd" data-k="${w}" aria-pressed="${S.way===w}">${esc(DKW[w])}</button>`).join("")}</div>
+   <dl class="bd-qa"><div><dt>What does Dickens tell us?</dt><dd>${hold("“"+esc(x.cue)+"”")}</dd></div><div><dt>What might that voice show?</dt><dd>${hold(rich(x.why,{plain:true}))}</dd></div></dl></div></div><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="voice">Another line</button></p>`}
+ACT.dkBd=b=>{const S=V.clsV;if(!S)return;S.way=S.way===b.dataset.k?"":b.dataset.k;V.dkNew=1;bdRedraw();V.dkNew=0};
 /* ================= A METHOD AT WORK =================
    At the top of the Glossary: twelve short scenes (ART.method) in which a line does what its method is named for. Pick a method and the scene
    plays once; "What does it do here?" is asked before it is answered. "Name it" hides the names and asks which method it was.
@@ -15931,7 +16111,7 @@ const nbPq=id=>PQ(id)?pqName(PQ(id)):"",nbQ=id=>QUOTE(id)?"“"+QUOTE(id).text.s
 /* [path in U.notes, the tool's name, its page, what one key stands for] */
 const NB_FROM=[["plan2","Essay planner","write.plan",nbPq],["openers_text","First sentences","write.open",nbPq],["leap_text","Out of the extract","write.leap",nbPq],["finish","Finish the sentence","people",k=>(PERSON(k)||{}).name||""],["ledger_text","Strike a balance","write.ledger",k=>(BLC.find(x=>x.id===k)||{}).say||""],["slips_text","A paragraph in slips","write.slips",k=>(SLP.find(x=>x.id===k)||{}).next||""],["fade_text","Lose the frame","write.fade",k=>(FDE.find(x=>x.id===String(k).slice(0,-1))||{}).t||""],["drc","Draft and revise","write.drc",nbPq],["worked","Worked examples","write.worked",nbPq],["up_text","Sentence upgrade","write.upgrade",()=>""],["foldin_text","Fold in the context","write.context",()=>""],["aocheck","AO check","write.check",()=>""],
  ["warm_why","How warm is Scrooge?","arcs",()=>""],["ext","Extract to essay","extract",id=>(EXTRACTS.find(x=>x.id===id)||{}).title||""],["pick","Pick the evidence","games.pick",nbPq],["eight.say","Eight for the tree","games.eight",nbPq],["cards","Postcards","games.cards",nbQ],["ladder","Climb the ladder","games.ladder",()=>""],["thennow_line","Then and now","games.thennow",()=>""],["fifteen_line","Fifteen shillings a week","games.fifteen",()=>""],["blackout_why","Blackout","games.blackout",()=>""],["carol_verse","A verse of your own","games.carol",()=>""],
- ["elbow_say","At your elbow","games.elbow",()=>""],["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["snr.ans","Test soon: one sentence","soon",nbPq],["snr.plan","Test soon: plan","soon",k=>{const [id,x]=String(k).split("_");return nbPq(id)+", "+({a:"my answer",b:"the extract",c:"another stave",d:"and another"}[x]||"")}],["snr.para","Test soon: paragraph","soon",nbPq],["letter_reply","Reply to Scrooge","letter",()=>""]];
+ ["elbow_say","At your elbow","games.elbow",()=>""],["desk_say","The reading desk","games.desk",()=>""],["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["snr.ans","Test soon: one sentence","soon",nbPq],["snr.plan","Test soon: plan","soon",k=>{const [id,x]=String(k).split("_");return nbPq(id)+", "+({a:"my answer",b:"the extract",c:"another stave",d:"and another"}[x]||"")}],["snr.para","Test soon: paragraph","soon",nbPq],["letter_reply","Reply to Scrooge","letter",()=>""]];
 const nbText=o=>typeof o==="string"?(/\s/.test(o.trim())?[o.trim()]:[]):isObj(o)?Object.values(o).flatMap(nbText):[];
 function nbWritten(){return NB_FROM.flatMap(([path,name,go,key])=>{const o=nb(path);if(!o)return [];
   const rows=typeof o==="string"?[["",o]]:isObj(o)?Object.entries(o):[];return rows.map(([k,v])=>({name,go,what:key(k)||"",t:nbText(v)})).filter(r=>r.t.length)})}

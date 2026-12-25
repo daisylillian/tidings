@@ -24,9 +24,9 @@ ACT.dropWord=b=>{const i=+b.dataset.i;if(U.words[i]){U.words.splice(i,1);save();
 ACT.addWord=b=>{const w=b.dataset.w;if(!U.words.some(x=>x.w.toLowerCase()===w.toLowerCase())){U.words.push({w,m:b.dataset.m||"",h:""});save();toast("Added to your terms")}else toast("Already in your terms")};
 
 /* ---------- classroom: boards for the front of the room ---------- */
-const BOARDS=[["donow","Do Now"],["quote","A line"],["explode","Explode a line"],["hinge","Hinge question"],["debate","Debate line"],["argue","Argue it"],["cold","Cold call"],["exit","Exit ticket"],["model","Model paragraphs"],["grade","Guess the grade"],["bingo","Bingo"],["pastq","A question"],["timer","Timer"]];
+const BOARDS=[["donow","Do Now"],["quote","A line"],["explode","Explode a line"],["voice","How is it said?"],["hinge","Hinge question"],["debate","Debate line"],["argue","Argue it"],["cold","Cold call"],["exit","Exit ticket"],["model","Model paragraphs"],["grade","Guess the grade"],["bingo","Bingo"],["pastq","A question"],["timer","Timer"]];
 /* the boards by the part of a lesson they suit; a board no group names goes in the last */
-const CLS_GROUPS=[["To start",["donow","moment","cold","timer"]],["To teach",["quote","explode","hinge","argue","debate","pastq","model"]],["To check",null]];
+const CLS_GROUPS=[["To start",["donow","moment","cold","timer"]],["To teach",["quote","explode","voice","hinge","argue","debate","pastq","model"]],["To check",null]];
 /* the focus: the whole text, one character or one stave. The boards that can follow it do. */
 const clsFocus=()=>V.clsF||{k:"all",id:""};
 /* We have read up to (Hereafter's control): boards never use a line from beyond the act the class has reached */
@@ -81,6 +81,7 @@ function boardBody(k){
     return `<div class="row"><label class="qf-f" for="cls-e"><span class="lab">Line</span><select id="cls-e" data-ch="clsE">${pool.map(x=>`<option value="${x.id}"${x.id===id?" selected":""}>${esc((whoName(x.who)+": "+x.text).slice(0,80))}</option>`).join("")}</select></label><span class="seg xp-lvls" role="group" aria-label="How much help">${EX_LVLS.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${l}</button>`).join("")}</span><span class="seg xp-zoom" role="group" aria-label="Zoom">${segBtns("exZoom",z,[["word","A word"],["passage","The passage"],["whole","The whole text"]])}</span></div>
     <div class="xp board-xp" data-lvl="${lvl}" data-zoom="${z}"><div class="xp-q" data-who="${esc(q.who)}"><blockquote class="ex-q board-big"><p>${exQuoteHTML(q,q.ex)}</p></blockquote></div>${lens}<div class="xp-solo"><p class="note">On their own: the quotation alone. Ask for meaning, imagery, feeling, aims and link, in any order.</p></div></div>
     <p class="note">The answers are covered. Tap one to show it. Not every lens is needed every time.</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="explode">A different line</button>${lensBtn(id)}</p>`}
+  if(k==="voice")return dkBoard();
   if(k==="argue"){const pool=focusQ(true).filter(q=>q.ex.st);if(!pool.length)return empty("No questions to argue yet");const q=V.clsA&&QUOTE(V.clsA)&&QUOTE(V.clsA).ex.st?QUOTE(V.clsA):QUOTE(bdFirst(pool)),pic=bdPic(q.id);
     return `<div class="bd-line${pic?" pic":""}">${pic}<div><p class="board-big">${rich(q.ex.st)}</p><p class="bd-q sm">${qtext(q)}</p></div></div>${arr(q.ex.rv).length?`<div class="xb-rv">${arr(q.ex.rv).map(r=>`<div><h3 class="lh">${esc(r.label||"One reading")}</h3><p>${hold(rich(r.text||""))}</p></div>`).join("")}</div><p class="note">Argue one side first. Then uncover both, and say which has more evidence behind it.</p>`:""}<p class="row"><button type="button" class="btn" data-act="clsNew" data-k="argue">Another question</button></p>`}
   if(k==="cold"){const f=clsFocus();const p=f.k==="person"&&PERSON(f.id)?PERSON(f.id):V.clsC&&PERSON(V.clsC)?PERSON(V.clsC):PPL[0];if(!p)return empty("No characters yet");
@@ -144,6 +145,7 @@ ACT.bingoCall=()=>{const l=QB.filter(q=>q.ex&&arr(q.ex.method).length&&frAllowed
 ACT.bingoNew=()=>{V.bingo={card:bgCard(),on:{},called:null};rerender()};
 ACT.clsNew=b=>{const k=b.dataset.k;
   if(k==="donow")V.clsDn=clsDoNow();
+  if(k==="voice"){const n=dkList().length;V.clsV={i:((V.clsV?V.clsV.i:0)+1)%n,way:""}}
   if(k==="quote"){const p=focusQ(true).filter(q=>q.id!==V.clsQ);if(p.length)V.clsQ=p[Math.floor(Math.random()*p.length)].id}
   if(k==="explode"){const p=focusQ(true).filter(q=>q.id!==V.clsE);if(p.length)V.clsE=p[Math.floor(Math.random()*p.length)].id}
   if(k==="hinge"){const l=HNG.filter(tagFocus);const p=(l.length?l:HNG).filter(x=>x.id!==V.clsH);if(p.length)V.clsH=p[Math.floor(Math.random()*p.length)].id}

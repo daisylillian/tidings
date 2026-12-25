@@ -36,6 +36,8 @@ const HELP=[
 "Tap who acts, then what they do, then what they do it to. The sentence comes back in plain order and in everyday words, with a note on how Dickens built it. You will also find these sentences beside the moment they belong to in the novella."]},
 {id:"elbow",g:"The novella and its people",title:"At your elbow",go:"games.elbow",body:[
 "Ten lines from the narrator. Say where he is standing: across the room, inside a character’s head, or right beside you. He walks there in the picture. Then choose what the line might do to a reader. The narrator is one of Dickens’s methods, so he is worth a sentence in an essay."]},
+{id:"desk",g:"The novella and its people",title:"The reading desk",go:"games.desk",body:[
+"Twelve lines, and a choice of voices for each. Press one and the reader in the picture acts it. Then see the words Dickens uses for ‘said’, what that voice may show, and how to say the line aloud. Writing about how a line is said is writing about the writer’s methods. Teachers have the same lines on a board called ‘How is it said?’."]},
 {id:"eyes",g:"The novella and its people",title:"Another pair of eyes",go:"games.eyes",body:[
 "Five moments told by somebody else in the room. Some of what they say is in the novella and some has been invented. Find the inventions, see the proof, then tell the moment through another character."]},
 {id:"critics",g:"The novella and its people",title:"What readers have said",go:"critics",body:[

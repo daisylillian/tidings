@@ -78,6 +78,7 @@
 - ✓ Every Classroom board and lesson step read from the back of the room: the board fills the screen and the writing grows with it (version 52)
 - ✓ Help inside a question (rule out two, which moment, the next word, the next piece) and a harder second step (version 52)
 - ✓ A signpost on Games and Write, lines to learn first, the paper in pictures, and shorter pages on a phone, after going through the site as a new pupil would (version 53)
+- ✓ The reading desk, `#games.desk`, and the board How is it said?; every note on how a line is spoken checked against the text (version 54)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 

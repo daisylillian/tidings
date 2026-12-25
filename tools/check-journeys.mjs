@@ -952,7 +952,7 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1366, height: 768 });
     const pick = k => page.selectOption("#bd-pick", k), size = s => page.$eval(s, e => parseFloat(getComputedStyle(e).fontSize));
     await goto(page, "classroom"); await page.click('#main [data-act="clsBoardMode"]');
-    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 16, "board mode lists every board");
+    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 17, "board mode lists every board");
     let bad = [];
     for (const k of all) { await pick(k); await page.waitForTimeout(60); const r = await page.evaluate(() => { const b = document.querySelector("#board"), t = [...b.querySelectorAll("p,h4,button,li,dd")].filter(e => e.offsetParent && e.textContent.trim().length > 14 && !e.closest("svg")); return { fits: b.getBoundingClientRect().height >= innerHeight - 60, side: document.documentElement.scrollWidth <= innerWidth, thin: t.filter(e => e.getBoundingClientRect().width < 70).length }; }); if (!r.fits || !r.side || r.thin) bad.push(k + JSON.stringify(r)); }
     ok(!bad.length, "every board fills the screen, and nothing on it is squashed" + (bad.length ? ": " + bad.join(" ") : ""));
@@ -987,6 +987,21 @@ const JOURNEYS = {
       await page.click("#main .sg-go.first"); ok(await until(page, r => location.hash === "#" + r, arms[1].go[0][0]), "the first one opens its page");
     }
     await goto(page, "games"); ok(await page.evaluate(() => [...document.querySelectorAll(".ghub-g")].every(d => !d.open)), "on a phone the lists of games start folded"); await page.click("#gh-remember"); ok(await page.$eval('[data-gh="remember"]', d => d.open), "and open at a press");
+    clean(errors); await ctx.close();
+  },
+  async "round fifteen: the reading desk"() {
+    const { ctx, page, errors } = await fresh(1280);
+    await goto(page, "games.desk"); const L = C.DESK, shown = () => page.$$eval("#main .dk-p", l => l.filter(e => getComputedStyle(e).display !== "none").map(e => e.dataset.p).join());
+    ok(await shown() === "none", "he waits at the desk"); let acted = 0;
+    for (const [i, x] of L.entries()) {
+      if (x.at && i % 2 === 0) { const w = x.ways.find(k => k !== x.at); await page.click(`#main [data-act="dkSay"][data-k="${w}"]`); if (await shown() === w && !(await page.$("#main .dk-cue"))) acted++; }
+      const w = x.at || x.ways[1]; await page.click(`#main [data-act="dkSay"][data-k="${w}"]`); if (await shown() === w && (await page.textContent("#main .dk-cue")).includes(x.cue)) acted++;
+      await page.click('#main [data-act="dkNext"]');
+    }
+    ok(acted === L.length + L.filter((x, i) => x.at && i % 2 === 0).length, "he acts every way that is pressed, and Dickens's own words follow the right one");
+    ok(new RegExp("on " + L.filter((x, i) => x.at && i % 2).length + " of " + L.filter(x => x.at).length + " at").test(await page.textContent("#main .gfb")), "only first tries count, and the open line is left out");
+    ok((await page.$$("#main .dk-arc svg")).length === L.filter(x => x.who === "Scrooge").length, "Scrooge's voice from first to last");
+    await page.fill("#main textarea", "He growls."); await page.waitForTimeout(500); await goto(page, "book"); ok((await page.textContent("#main")).includes("He growls."), "the sentence is in My notebook");
     clean(errors); await ctx.close();
   },
   async "always in reach: Menu, Search and Top"() {
