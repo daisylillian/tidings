@@ -62,7 +62,7 @@ stage:[
 "The Spirit repeats Scrooge’s Stave 1 words back to him: the structure itself makes the argument."],
 irony:[
 "Bob toasts the man who pays him fifteen shillings a week as “the Founder of the Feast”.",
-"“Are there no workhouses?” is Scrooge’s own Stave 1 answer, now spoken over two starving children."],
+"“Are there no workhouses?” The Spirit turns Scrooge’s Stave 1 answer to the collectors back on him, over two ragged children."],
 key:["q34","q35","q36","q37","q38","q39","q40","q41","q42","q43","q44","q45","q46","q47","q48","q49","q50","q51","q52"],
 stretch:"Scrooge can help Tim. Can anyone help Ignorance and Want on their own?"},
 

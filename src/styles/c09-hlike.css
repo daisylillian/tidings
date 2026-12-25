@@ -50,7 +50,7 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 
 /* the Timeline (src/views/04-timeline.js), laid out as Hereafter's */
 .tl{margin:16px 0 4px}
-.tl-l,.tl-lab,.tl-meta,.tl-bq>span,.tl-no,.tl-open,.tl-pn span{font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:max(var(--fs-min,0px),.68rem);font-weight:500}
+.tl-l,.tl-lab,.tl-meta,.tl-bq>span,.tl-no,.tl-open,.tl-pn span{font-family:var(--hl-label);font-size:max(var(--fs-min,0px),.86rem);font-weight:500}
 .tl-l{color:var(--muted);margin:0 0 6px}
 .tl-line{display:flex;gap:18px;align-items:flex-start}
 .tl-g{min-width:0}
@@ -130,12 +130,12 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 
 /* a character at a glance (dossierHTML in 06-people-ideas.js): the idea and the two readings, then the journey right across */
 .dos{margin:6px 0 24px;padding:20px 0 4px;border-top:1px solid var(--rule)}
-.dos-lab{font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:max(var(--fs-min,0px),.68rem);font-weight:500;color:var(--red);margin:0 0 8px}
+.dos-lab{font-family:var(--hl-label);font-size:max(var(--fs-min,0px),.86rem);font-weight:500;color:var(--red);margin:0 0 8px}
 .dos-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 28px}
 .dos-use p{margin:0;font-size:1.16rem;line-height:1.5}
 .dos-reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .dos-r{border:1px solid var(--rule);padding:12px 14px}
-.dos-rl{display:block;font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:max(var(--fs-min,0px),.62rem);color:var(--muted);margin-bottom:4px}
+.dos-rl{display:block;font-family:var(--hl-label);font-size:max(var(--fs-min,0px),.80rem);color:var(--muted);margin-bottom:4px}
 .dos-r b{display:block;font-family:var(--hl-title);font-weight:500;font-size:1.12rem;line-height:1.25;margin-bottom:4px}
 .dos-r p{margin:0;font-size:.93rem;line-height:1.5;color:var(--ink)}
 .dos-j{margin-top:26px}
@@ -143,7 +143,7 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 .dos-j li{position:relative;border-top:1px solid var(--rule-2);padding:14px 20px 0 0;min-width:0}
 .dos-j li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--red)}
 .dos-w{display:block;font-family:var(--hl-title);font-weight:500;font-size:1.4rem;line-height:1.2;margin:1px 0 6px}
-.dos-a{display:block;font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.08em;font-size:max(var(--fs-min,0px),.64rem);color:var(--muted)}
+.dos-a{display:block;font-family:var(--hl-label);font-size:max(var(--fs-min,0px),.82rem);color:var(--muted)}
 .dos-q{display:block;background:none;border:0;padding:3px 0 2px;text-align:left;cursor:pointer;font-family:var(--f-body);font-style:italic;font-size:1rem;line-height:1.35;color:var(--red)}
 .dos-q:hover{text-decoration:underline;text-underline-offset:3px}
 .dos-t{display:block;max-width:58ch;font-size:.93rem;line-height:1.48;color:var(--muted)}

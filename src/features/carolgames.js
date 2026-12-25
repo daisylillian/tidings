@@ -53,7 +53,7 @@ VIEW_GAMES.chain=()=>{
    ${itemHTML(it,st,"lkgAns",`<div class="row"><button type="button" class="btn pri" data-act="lkgNext">${st.links<=0?"Take it off":"Next question"}</button></div>`,true)}</section>`};
 ACT.lkgAns=b=>{const st=GS.chain;if(!st||st.ans!=null)return;const it=ITEMS[st.q[st.i%st.q.length]],ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;st.ok=ok;st.asked++;
   if(ok){st.links--;st.right++;st.fx="off"}else{st.fx=st.links<CH_MAX?"on":"";st.links=Math.min(CH_MAX,st.links+1);st.q.splice(Math.min(st.q.length,(st.i%st.q.length)+5),0,it.id)}
-  mark(it.id,ok);toastQ(ok?"right":"wrong");rerender();const n=$('[data-act="lkgNext"]');if(n)n.focus({preventScroll:true})};
+  mark(it.id,ok);rerender();const n=$('[data-act="lkgNext"]');if(n)n.focus({preventScroll:true})};
 ACT.lkgNext=()=>{const st=GS.chain;st.fx="";if(st.links<=0){st.over=true;const p=nb("play.chain")||{};nbSet("play.chain",{best:p.best?Math.min(p.best,st.asked):st.asked,plays:(p.plays||0)+1});bump("chain");save();toastQ("done")}
   st.i++;st.ans=null;rerender()};
 gameCards.push(["chain","Break the chain","Ten links to break. Right answers snap one, wrong ones forge another.",()=>chPool().length>=CH_N+4,()=>{const b=best("chain","best");return b?"Best: "+b+" questions":""}],

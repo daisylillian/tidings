@@ -69,19 +69,19 @@ function lkList(){const ok=LK_L.filter(L=>QUOTE(L.a)&&QUOTE(L.b)&&frAllowed(QUOT
 VIEW_GAMES.link=()=>{
   const st=gstate("link",()=>({list:lkList(),i:0,score:0,ans:null,log:[]}));
   if(!st.list.length)return gameHead("Link it","")+empty("Nothing here yet");
-  if(st.i>=st.list.length)return `${gameHead("Link it","")}${gtEnd({k:"link",log:st.log,say:"Any of these pairs could carry a paragraph, because it takes you from one stave to another.",more:goBtn("trace","Trace a thread"),miss:st.list.filter((x,i)=>!st.log[i]).map(x=>`<li>${qchip(x.L.a)}${qchip(x.L.b)}<span>${rich(x.L.how||"")}</span></li>`)})}`;
+  if(st.i>=st.list.length)return `${gameHead("Link it","")}${gtEnd({k:"link",st,say:"Any of these pairs could carry a paragraph, because it takes you from one stave to another.",more:goBtn("trace","Trace a thread"),miss:gtMissed(st).map(x=>`<li>${qchip(x.L.a)}${qchip(x.L.b)}<span>${rich(x.L.how||"")}</span></li>`)})}`;
   const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans;
   const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${evWho(q)}</span></button>`};
-  return `${gameHead("Link it","Two lines from different staves belong together. Find the second one, and the thread joins them.")}<section class="panel flat lk">${gtCandles(st.log,st.list.length,false,st.i+1)}
+  return `${gameHead("Link it","Two lines from different staves belong together. Find the second one, and the thread joins them.")}<section class="panel flat lk">${gtTop(st)}
    <div class="lk-two${ans!=null?" on":""}${r.dir==="later"?"":" back"}">${gtSlide(partRef(r.shown),true,gtWhere(r.shown),true)}<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 30C25 4 45 58 62 30S88 14 100 30"/></svg>${gtSlide(partRef(r.want),ans!=null,gtWhere(r.want))}</div>
    <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(s)}</p></blockquote><figcaption class="pk-who">${evWho(s)}</figcaption></figure>
    <p class="lh lk-ask">${r.dir==="later"?"Which later line does this one set up?":"Which earlier line does this one answer?"}</p>
    <div class="choices lk-ch" role="group">${r.opts.map(opt).join("")}</div>
-   ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===r.want?"Yes.":"Not quite."}</b> <span class="pk-tag pk-best">${esc(r.L.kind||"A link")}</span> ${rich(r.L.how||"")}</p><div class="row">${lensBtn(r.shown)}${lensBtn(r.want)}</div></div>
-   <div class="row"><button type="button" class="btn pri" data-act="lkNext">${st.i+1>=st.list.length?"See my score":"Next pair"}</button></div>`:""}
+   ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ans===r.want,r.shown)} <span class="pk-tag pk-best">${esc(r.L.kind||"A link")}</span> ${rich(r.L.how||"")}</p><div class="row">${lensBtn(r.shown)}${lensBtn(r.want)}</div></div>
+   ${gtNextBtn(st,"lkNext")}`:""}
   </section>`};
-ACT.lkAns=b=>{const st=GS.link;if(!st||st.ans!=null)return;const r=st.list[st.i];st.ans=b.dataset.k;const ok=st.ans===r.want;st.log.push(ok);if(ok)st.score++;rerender()};
-ACT.lkNext=()=>{const st=GS.link;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.link")||{};nbSet("play.link",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
+ACT.lkAns=b=>{const st=GS.link;if(!st||st.ans!=null)return;const r=st.list[st.i];st.ans=b.dataset.k;const ok=st.ans===r.want;st.log.push(ok);if(ok&&gtFirst(st))st.score++;rerender()};
+ACT.lkNext=()=>{const st=GS.link;gtStep(st);if(st.i>=st.list.length){const p=nb("play.link")||{};nbSet("play.link",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 
 /* ---------- Climb the ladder: four sentences on one line, put in order from a claim to an argument ---------- */
 const ldDone=()=>arr((nb("play.ladder")||{}).done);
@@ -129,5 +129,5 @@ function hngCard(h){const pick_=V.hng&&V.hng[h.id],done=pick_!=null,order=shuffl
 ACT.hngAns=b=>{V.hng=V.hng||{};const k=b.dataset.k;if(V.hng[k]!=null)return;V.hng[k]=+b.dataset.i;rerender()};
 {const _a=VIEWS.act;VIEWS.act=(a,b)=>{const out=_a(a,b),n=String(a||"1"),hs=hngFor(n);
   if(!hs.length)return out;
-  const box=panel("check","Check yourself",`<p class="note">Quick questions on the mix-ups pupils most often make about this stave. Each wrong answer tells you why.</p><ol class="hngs">${hs.map(hngCard).join("")}</ol>`);
+  const box=panel("check","Check yourself",`<p class="note">Whichever answer you pick, you will see why it is right or wrong.</p><ol class="hngs">${hs.map(hngCard).join("")}</ol>`);
   const at=out.indexOf('<section class="nextstep');return at>=0?out.slice(0,at)+box+out.slice(at):out+box}}

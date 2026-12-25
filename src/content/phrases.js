@@ -32,7 +32,7 @@ const PHRASES={
   "Flashcards":"Test yourself with flashcards.",
   "Word hunt":"Find the key word in a quotation.",
   "My notebook":"Everything you have kept.",
-  "Classroom":"Tools for the front of the room.",
+  "Classroom":"Boards to teach from.",
   "Topper’s list":"The secrets you have found.",
   "I have a test soon":"Revision for a test soon.",
   "Revision planner":"Plan your revision.",

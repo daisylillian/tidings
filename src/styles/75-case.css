@@ -17,7 +17,7 @@
 .pc-addr p{margin:0;padding:12px 0 3px;border-bottom:1px solid #ad986c;font-family:var(--f-hand);font-style:italic;font-size:1.12rem}
 .pc-stamp{align-self:flex-end;position:static;display:grid;justify-items:center;gap:3px;width:78px;margin:0 0 14px;padding:5px 5px 6px;border:0;border-radius:0;opacity:1;color:#fff4e4;
  background:#a3242c repeating-linear-gradient(45deg,rgba(255,250,240,.16) 0 1px,transparent 1px 3.5px);box-shadow:inset 0 0 0 1.5px #fff4e4,0 0 0 3px #fbf4e2,0 0 0 4px #ad986c}
-.pc-stamp i{font-family:var(--f-type);font-style:normal;font-size:max(var(--fs-min,0px),.62rem);line-height:1.1;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pc-stamp i{font-family:var(--f-type);font-style:normal;font-size:max(var(--fs-min,0px),.80rem);line-height:1.1;white-space:nowrap}
 .pc-stamp .mount{width:52px;filter:none}.pc-face{--lp-ink:#1b2620;--lp-paper:#f3ead3;--lp-red:#a3242c;--lp-gold:#c99a3c;--st-ink:#1b2620}
 .pc-back .ta::placeholder{color:#666c5c;opacity:1}
 .pc-dear,.pc-sig{font-family:var(--f-hand);font-style:italic;font-size:1.1rem;margin:0 0 8px}

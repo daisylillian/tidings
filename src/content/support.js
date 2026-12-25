@@ -2,8 +2,8 @@
    Quotations in “ ” must be in the novella. */
 const QUIPS={
 keep:["Entered in the ledger.","Kept. Fezziwig would approve.","Put by, like a pudding in the copper.","Kept. Now say why you kept it."],
-right:["Yes. A merry tick from Fezziwig.","Right. Even Scrooge would have to agree.","Correct. Topper is impressed.","Yes, and no humbug about it."],
-wrong:["Not quite. Have another look at the line.","Not that one. The Spirit points elsewhere.","Close, but Scrooge would argue it.","No. Read it again, and the line will tell you."],
+right:["Yes.","Yes. A merry tick from Fezziwig.","Right. Even Scrooge would have to agree.","Correct.","Correct. Topper is impressed.","Yes, and no humbug about it."],
+wrong:["Not quite.","Not that one. The Spirit points elsewhere.","Not this time. Even Scrooge needed more than one Spirit.","No, but you will know it next time."],
 read:["One stave sung.","Marked as read. The clock strikes one.","Done. The Spirit moves on."],
 done:["Done, and entered in the book.","Done. Bob would raise a glass.","Banked, with interest."],
 ribbon:["The ribbon is in this page. The title page will offer it back.","Ribbon in. You can come back to this."],

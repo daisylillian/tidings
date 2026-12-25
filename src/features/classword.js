@@ -25,14 +25,14 @@ VIEW_GAMES.class=(a,b)=>{const st=GS.class;
   if(!st)return `${gameHead("Class words","Your teacher has three words on the board. Type them here, and you will get the same ten questions as everybody else.")}
    <section class="panel flat"><form class="cw-f" data-cw><label for="cw-in">The three words</label><input class="inp" id="cw-in" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="with a space between them" value="${esc(V.cwT||"")}"><button type="submit" class="btn pri">Start</button></form>
    ${V.cwErr?`<p class="cw-e" role="alert">${esc(V.cwErr)}</p>`:""}<p class="note">The first three letters of each word are enough. Nothing you do here is sent to anybody.</p></section>`;
-  if(st.i>=st.list.length)return `${gameHead("Class words","")}${gtEnd({k:"class",act:"cwAgain",again:"Different words",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(x=>x.type==="tf"?`<li><b>${rich(cwAns(x)[0])}</b><span>${rich(cwAns(x)[1])}</span></li>`:missQ(x.q))})}`;
-  return `${gameHead("Class words",st.words.join(", ")+".")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${itemHTML(st.list[st.i],st,"cwAns",`<div class="row"><button type="button" class="btn pri" data-act="cwNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
+  if(st.i>=st.list.length)return `${gameHead("Class words","")}${gtEnd({k:"class",act:"cwAgain",again:"Different words",st,miss:gtMissed(st).map(x=>x.type==="tf"?`<li><b>${rich(cwAns(x)[0])}</b><span>${rich(cwAns(x)[1])}</span></li>`:missQ(x.q))})}`;
+  return `${gameHead("Class words",st.words.join(", ")+".")}<section class="panel flat">${gtTop(st)}${itemHTML(st.list[st.i],st,"cwAns",gtNextBtn(st,"cwNext"))}</section>`};
 document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closest("[data-cw]");if(!f)return;e.preventDefault();V.cwT=$("#cw-in").value;const c=cwRead(V.cwT);
   if(c.err){V.cwErr=c.err;rerender();const x=$("#cw-in");if(x)x.focus();return}
   if(S.first&&!frAllowed(c.read)){V.cwErr="These questions go up to "+actLabel(c.read)+", and First reading is on. Mark the staves you have read, or turn First reading off in Settings.";rerender();return}
   V.cwErr="";GS.class={list:cwList(c),words:c.words,i:0,ans:null,opts:{},log:[]};rerender();scrollTo(0,0)});
-ACT.cwAns=b=>{const st=GS.class;if(!st||st.ans!=null)return;const it=st.list[st.i],ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;st.log.push(ok);if(ITEMS[it.id])mark(it.id,ok);toastQ(ok?"right":"wrong");rerender();const n=$('[data-act="cwNext"]');if(n)n.focus({preventScroll:true})};
-ACT.cwNext=()=>{const st=GS.class;st.i++;st.ans=null;rerender()};
+ACT.cwAns=b=>{const st=GS.class;if(!st||st.ans!=null)return;const it=st.list[st.i],ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;st.log.push(ok);if(gtFirst(st)&&ITEMS[it.id])mark(it.id,ok);rerender();const n=$('[data-act="cwNext"]');if(n)n.focus({preventScroll:true})};
+ACT.cwNext=()=>{const st=GS.class;gtStep(st);rerender()};
 ACT.cwAgain=()=>{GS.class=null;V.cwT="";rerender()};
 gameCards.push(["class","Class words","Three words from your teacher, and the same ten questions as everybody.",()=>true,()=>""]);
 

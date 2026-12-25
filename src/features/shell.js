@@ -6,6 +6,8 @@
 /* ---------- quips: a line in character for the small moments (never the only feedback) ---------- */
 function quip(kind,fallback){const l=arr(QPS[kind]).filter(Boolean);return l.length?l[Math.floor(Math.random()*l.length)]:(fallback||"")}
 const toastQ=(kind,fallback)=>toast(quip(kind,fallback));
+/* the same lines beside an answer, where they cover nothing: which one depends on the question, so it stays put when the page is redrawn */
+const saySo=(ok,key)=>{const l=arr(QPS[ok?"right":"wrong"]);let h=0;for(const c of String(key))h=(h*31+c.charCodeAt(0))>>>0;return `<b>${esc(l.length?l[h%l.length]:ok?"Yes.":"Not quite.")}</b>`};
 
 /* ---------- Your trail (Hereafter's): the places opened in this visit, newest last, up to six. Going back to one
    drops the places after it and restores where you were on that page. Memory only: nothing is saved, no key. ---------- */

@@ -1,8 +1,8 @@
 /* TRACE, after Hereafter's (8 Dec 2026): the telescope (the whole novella on one line, a point for every moment, the
    thread's moments lit and joined), the three rows to choose from, then the thread as numbered moments. */
 .tr-scope{margin:0 0 22px;padding:4px 0 10px;border-bottom:1px solid var(--rule)}
-.tr-scope-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 6px;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.72rem);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.tr-follow{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.72rem);letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:none;border:1px solid var(--red);padding:6px 10px;min-height:32px;cursor:pointer}
+.tr-scope-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 6px;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.90rem);color:var(--muted)}
+.tr-follow{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.90rem);color:var(--red);background:none;border:1px solid var(--red);padding:6px 10px;min-height:32px;cursor:pointer}
 .tr-follow:hover{background:color-mix(in srgb,var(--red) 8%,transparent)}
 .tr-scope-svg{display:block;width:100%;height:auto;overflow:visible}
 .tr-base{stroke:var(--ink);stroke-width:1.2;opacity:.75}
@@ -21,7 +21,7 @@
 .tr-pick{display:grid;gap:14px;margin:0 0 8px}
 .tr-row{display:grid;grid-template-columns:170px 1fr;gap:6px 18px;align-items:start}
 .tr-lab{margin:8px 0 0}
-.tr-lab span{display:block;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.74rem);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-lab span{display:block;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.92rem);color:var(--muted)}
 .tr-lab em{display:block;font-family:var(--f-head);font-style:italic;font-size:max(var(--fs-min,0px),.86rem);line-height:1.35;color:var(--muted)}
 .tr-opts{display:flex;flex-wrap:wrap;gap:6px}
 .tr-opts .tog{font-family:var(--f-head);font-size:1.02rem}
@@ -34,13 +34,13 @@
 .tr-line{margin:0;max-width:34ch;font-size:1.2rem;line-height:1.4}
 .tr-count{margin:0;text-align:right;flex:none}
 .tr-count b{display:block;font-family:var(--f-poster);font-weight:400;font-style:italic;font-size:2.6rem;line-height:1;color:var(--red)}
-.tr-count span{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.7rem);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-count span{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.88rem);color:var(--muted)}
 .tr-steps{list-style:none;margin:16px 0 0;padding:0;position:relative}
 .tr-steps::before{content:"";position:absolute;left:33px;top:20px;bottom:20px;border-left:2px dotted var(--red)}
 .tr-step{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;padding:14px 0 14px 88px;border-bottom:1px solid var(--rule);min-height:96px}
 .tr-no{position:absolute;left:0;top:50%;transform:translateY(-50%);width:66px;height:66px;border-radius:50%;border:2px solid var(--red);background:var(--paper,var(--card));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .tr-no b{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:500;font-size:.92rem;color:var(--red)}
-.tr-no small{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.6rem);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tr-no small{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.78rem);color:var(--muted)}
 .tr-body h5{margin:0 0 4px;font-family:var(--f-head);font-weight:400;font-size:1.2rem;color:var(--ink)}
 .tr-q{margin:0 0 2px;padding:0;border:0;font-family:var(--f-poster);font-style:italic;font-size:1.18rem;line-height:1.35;color:var(--red)}
 .tr-who{margin:0 0 4px;font-family:var(--f-head);font-style:italic;font-size:max(var(--fs-min,0px),.86rem);color:var(--muted)}

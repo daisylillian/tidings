@@ -1,5 +1,5 @@
 /* ================= VIEWS: people and ideas ================= */
-const ARC_NOTE={changes:"Changes over the novella. In an essay, say where the change starts and what starts it.",unchanged:"Does not change. Dickens uses them as a fixed point to measure others against.",between:"Changes a little, but not all the way. In an essay, ask how far they move."};
+const ARC_NOTE={changes:"Changes over the novella. In an essay, say where the change starts and what starts it.",unchanged:"Does not change. Dickens uses them as a fixed point to measure others against.",between:"Changes a little, but not all the way. In an essay, ask how far."};
 /* one word for each stave: PEOPLE[].path */
 /* path has one entry per stave, empty where the character is not there: only the staves they are in are shown */
 const pathHTML=(p,big)=>{const w=arr(p.path).map((x,i)=>[i+1,x]).filter(x=>x[1]);return w.length?`<span class="path${big?" big":""}" role="img" aria-label="${esc((w.length>1?"One word for each stave: ":"In one word: ")+w.map(x=>actLabel(x[0])+", "+x[1]).join("; "))}">${w.map(([n,x])=>`<span class="pw">${big?`<small>${esc(actLabel(n))}</small>`:""}${esc(x)}</span>`).join("")}</span>`:""};
@@ -8,7 +8,7 @@ function personCard(p){
 const foilPairs=()=>PPL.map(p=>({p,f:foilOf(p)})).filter(x=>x.f);
 VIEWS.people=()=>{
   const groups=["changes","between","unchanged"].map(k=>({k,list:PPL.filter(p=>p.arc===k)})).filter(g=>g.list.length);
-  return `${head(SITE.text,"Characters","Everyone in the novella, and what each of them does to Scrooge. Choose anyone on the map to see their ties; each character has a full page below.")}
+  return `${head(SITE.text,"Characters","What each of them wants, and what each of them does to Scrooge.")}
   ${REL.length&&typeof relationMap==="function"?panel("map","Who is tied to whom",peopleMapHTML()):""}
   ${panel("cast","The characters",PPL.length?`<div class="album"><div class="cards people">${PPL.map(personCard).join("")}</div></div>`:empty("No characters written yet"))}
   ${panel("arcs","Who changes?",groups.length?`<p class="row">${goBtn("arcs","See the arcs chart and the map of who is tied to whom","sm pri")}${goBtn("trace","Trace a character through the novella","sm")}</p><div class="arcs">${groups.map(g=>`<div class="arc-col arc-${g.k}"><h4 class="lh">${esc(arcLabel[g.k])}</h4><p class="note">${esc(ARC_NOTE[g.k])}</p><ul class="list">${g.list.map(p=>`<li><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button></li>`).join("")}</ul></div>`).join("")}</div>`:"")}
@@ -26,22 +26,21 @@ VIEWS.person=a=>{
   /* the top of the page already prints the first two sentences of the summary and two readings, so the folds carry on from there */
   const more=String(p.summary||"").slice(sentences(p.summary,2).length).trim();
   return `${head("Characters",p.name,p.tag)}
-  <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.also&&p.also!==p.nick?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">Look out for:</span> ${rich(p.prop)}</p>`:""}</div></div>
+  <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.also&&p.also!==p.nick?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc].replace("uses them",/^The .*s$/.test(p.name)?"uses them":"uses "+whoFirst(p.id)))}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">Look out for:</span> ${rich(p.prop)}</p>`:""}</div></div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}${p.id==="bob"?goBtn("games.fifteen","Try living on his wage","sm"):""}</div>
   ${dossierHTML(p,byAct)}
   ${panel("about",more?"More about them":"How Dickens first presents them",(more?spoilGate(para(more),"This may give away what happens later."):"")+(first?`${more?`<h4 class="lh">How Dickens first presents them</h4>`:""}${qcard(first.id)}`:""))}
-  ${panel("byact","Stave by stave",byAct&&byAct.length?`<dl class="byact by3">${byAct.map(([k,t])=>`<div class="ba"><dt>${esc(actLabel(k))}</dt><dd>${rich(t)}</dd></div>`).join("")}</dl>`:"")}
-  ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id)))}
-  ${panel("readings","Readings",(arr(p.readings).length>2?readingsHTML(arr(p.readings).slice(2)):`<p class="note">Two ways to read ${esc(whoFirst(p.id))} are at the top of this page.</p>`)+(themes.length?`<p class="note">Themes this character helps to carry: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""),{d:2})}
-  ${panel("foil","Set beside",foil?`<p>${esc(p.name)} is set against <b>${esc(foil.person.name)}</b>${foil.why?": "+rich(foil.why):""}</p>${foil.person.tag?`<p class="note">${rich(foil.person.name+": "+foil.person.tag)}</p>`:""}${goBtn("person."+foil.id,"See "+foil.person.name,"sm")}`:"",{d:2})}
-  ${panel("stretch","Stretch",p.stretch?`<p class="xb-q">${rich(p.stretch)}</p>`:"",{d:3})}
+  ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id))+(themes.length?`<p class="note">These lines carry ${themes.length===1?"one theme":"several themes"}: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""))}
+  ${panel("readings","More readings",arr(p.readings).length>2?readingsHTML(arr(p.readings).slice(2)):"",{d:2})}
+  ${panel("foil","Set beside",foil?`<p>${esc(p.name)} is set against <b>${esc(foil.person.name)}</b>${foil.why?": "+rich(foil.why):""}</p>${goBtn("person."+foil.id,"See "+foil.person.name,"sm")}`:"",{d:2})}
+  ${panel("stretch","A question to argue",p.stretch?`<p class="xb-q">${rich(p.stretch)}</p>`:"",{d:3})}
   ${nextStep([["Play Who said it?","Test yourself on "+p.name+" and the rest.",`data-go="games.who"`],p.key&&QUOTE(arr(p.key)[0])?["Explode a line","Take apart "+p.name+"’s key line.",`data-act="explode" data-q="${arr(p.key)[0]}"`]:null])}`};
 
 const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the evidence supports</dt><dd>${rich(d.known||"")}</dd><dt>What it does not settle, or what complicates it</dt><dd>${rich(d.unknown||"")}</dd><dt>A line you can defend</dt><dd>${cover(rich(d.best||""))}</dd></dl>${d.go?`<p class="row">${goBtn(d.go[0],d.go[1],"sm")}</p>`:""}`,{cls:"debate-fold"});
 VIEWS.ideas=()=>`${head(SITE.text,"Themes","Eight themes run through the novella. Whatever the question, your essay will be arguing about at least one of them.")}
   ${panel("five","The themes",`<div class="cards ideas">${IDL.map(i=>`<button type="button" class="card idea-card th-${pcls(i.id)}" data-go="idea.${i.id}"><span class="idea-k">${esc(i.id)}</span>${artOf("idea",i.id)?`<span class="idea-sym" aria-hidden="true">${artOf("idea",i.id)}</span>`:""}${artOf("plate","idea."+i.id)?`<span class="idea-pl" aria-hidden="true">${artOf("plate","idea."+i.id)}</span>`:""}<b>${esc(i.name)}</b><span>${rich(i.line||"",{plain:true})}</span></button>`).join("")||empty("No themes written yet")}</div>`)}
   ${panel("matrix","How the themes connect",IDL.length?`<p class="note">Most quotations carry more than one theme. Numbers show how many lines in the quotation bank carry each theme in each stave.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Theme</th>${ACTL.map(a=>a.n).map(n=>`<th scope="col">${esc(actLabel(n))}</th>`).join("")}</tr></thead><tbody>${IDL.map(i=>`<tr><th scope="row"><button type="button" class="link" data-go="idea.${i.id}">${esc(i.name)}</button></th>${ACTL.map(a=>a.n).map(n=>`<td>${QB.filter(q=>String(q.act)===String(n)&&arr(q.themes).includes(i.id)).length||""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"",{d:2})}
-  ${panel("debates","Debates the novella leaves open",DBT.length?`<p class="note">Questions the novella leaves open. Each one separates what the text supports from what it cannot settle, then gives a position you can argue. Open one at a time.</p>${DBT.map(debateHTML).join("")}`:"")}
+  ${panel("debates","Debates the novella leaves open",DBT.length?`<p class="note">Each one separates what the text supports from what it cannot settle, then gives a position you can argue.</p>${DBT.map(debateHTML).join("")}`:"")}
   ${nextStep([["Filter the quotations by theme","Every line, sorted by theme.",`data-go="quotes"`],["Past questions on these themes","Pick one and plan it.",`data-go="pastq"`]])}`;
 VIEWS.idea=a=>{
   const i=IDEA(a);if(!i)return `${head("Themes","Not found")}${empty("That theme is not in this guide yet","Try the list of themes.")}${goBtn("ideas","Themes")}`;
@@ -55,7 +54,7 @@ VIEWS.idea=a=>{
   ${panel("quotes","Every line that carries it",tagged.length?qcards(tagged):"",{d:2})}
   ${panel("readings","Readings",readingsHTML(i.readings),{d:2})}
   ${panel("pastq","Past questions on it",pqs.length?`<ul class="list pastq">${pqs.map(p=>`<li><span class="pq-yr">${esc(p.year||"")}</span> ${rich(p.q)} ${goBtn("steps.essay."+p.id,"Plan it","sm")}</li>`).join("")}</ul>`:"")}
-  ${panel("stretch","Stretch",i.stretch?`<p class="xb-q">${rich(i.stretch)}</p>`:"",{d:3})}
+  ${panel("stretch","A question to argue",i.stretch?`<p class="xb-q">${rich(i.stretch)}</p>`:"",{d:3})}
   ${nextStep([pqs[0]?["Plan a question on "+i.name.toLowerCase(),"Take it through Step by step.",`data-go="steps.essay.${pqs[0].id}"`]:null,["Look at the quotations","Filter by this theme.",`data-act="qfIdea" data-k="${i.id}"`]])}`};
 ACT.qfIdea=b=>{V.qf.th=b.dataset.k;go("quotes")};
 
@@ -67,7 +66,7 @@ function dossierHTML(p,byAct){
   const firstName=whoFirst(p.id),reads=arr(p.readings).slice(0,2);
   const keyIn=k=>arr(p.key).map(QUOTE).find(q=>q&&String(q.act)===String(k));
   const steps=arr(byAct).map(([k,t])=>{const q=keyIn(k),w=arr(p.path)[+k-1];
-    return `<li><span class="dos-a">${esc(actLabel(k))}</span>${w?`<b class="dos-w">${esc(w.replace(/^./,c=>c.toUpperCase()))}</b>`:""}${q&&!sentences(t,1).includes(q.text)?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:""}<span class="dos-t">${rich(sentences(t,1))}</span></li>`}).join("");
+    return `<li><span class="dos-a">${esc(actLabel(k))}</span>${w?`<b class="dos-w">${esc(w.replace(/^./,c=>c.toUpperCase()))}</b>`:""}${q&&!t.includes(q.text)?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:""}<span class="dos-t">${rich(t)}</span></li>`}).join("");
   const use=sentences(p.summary,2);
   return `<section class="dos" aria-label="${esc(p.name)} at a glance"><div class="dos-main">
     ${use?`<div class="dos-u"><p class="dos-lab">What ${DOS_WRITER} uses ${esc(firstName)} for</p><div class="dos-use">${spoilGate(`<p>${rich(use)}</p>`,"This may give away what happens later.")}</div></div>`:""}

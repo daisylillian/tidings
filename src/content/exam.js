@@ -79,7 +79,7 @@ const EXPLODE=[
 {lens:"link",ask:"Which other precise moment develops, echoes or complicates it?"}];
 
 const PRACTICE={
-note:"These are practice questions written for this guide, not AQA past-paper questions. Each is worth 30 marks. Print the named extract from the text and work outwards.",
+note:"Written for this guide in the style of the paper, and worth 30 marks each. Find the extract in the novella, then work outwards.",
 items:[
 {g:"Original practice routes",q:"Starting with Fan’s arrival at the school in Stave 2, explore how Dickens presents the importance of being welcomed in A Christmas Carol.",bullets:["how Dickens presents being welcomed in this extract","how Dickens presents being welcomed in the novel as a whole."]},
 {g:"Original practice routes",q:"Starting with the two children under the Spirit’s robe in Stave 3, explore how Dickens makes the consequences of neglect disturbing in A Christmas Carol.",bullets:["how Dickens presents neglect in this extract","how Dickens presents neglect in the novel as a whole."]},

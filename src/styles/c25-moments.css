@@ -30,3 +30,10 @@ html[data-calm] .fz *{animation:none!important}@media (prefers-reduced-motion:re
 /* the labels stand under the drawing, not on it; a paper scrap stands clear of the words beside a heading */
 @media (min-width:761px){.fz-w{padding-bottom:33px}.fz-at{bottom:1px}}
 @media (min-width:1101px){.head .scrap-wrap,#v-act header.head .scrap-wrap{right:96px;bottom:-30px}}
+/* the games: what was missed comes round once more, and beside a keyboard each answer shows its number */
+.gcs-again{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.gcs-again p{margin:0}
+@media (hover:hover) and (min-width:900px){
+ #v-games .choices{counter-reset:o}#v-games .choices .opt{position:relative;padding-right:32px}#v-games .choices.faces .opt{padding-right:8px}
+ #v-games .choices .opt::after{counter-increment:o;content:counter(o);position:absolute;right:10px;top:9px;font-family:var(--f-body);font-size:max(var(--fs-min,0px),.8rem);line-height:1;color:var(--ink-2)}
+}
+@media (min-width:1100px){#v-games .gt .choices.faces:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}

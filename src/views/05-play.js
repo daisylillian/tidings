@@ -25,7 +25,7 @@ VIEWS.act=a=>{
   ${panel("stagecraft","How Dickens tells it",plist(x.stage,"stage"))}
   ${panel("irony","Echoes across the book",plist(x.irony),{d:2})}
   ${panel("key","The lines to know",kq.length?qcards(kq):"")}
-  ${panel("stretch","Stretch",x.stretch?`<p class="xb-q">${rich(x.stretch)}</p>`:"",{d:3})}
+  ${panel("stretch","A question to argue",x.stretch?`<p class="xb-q">${rich(x.stretch)}</p>`:"",{d:3})}
   ${nextStep([next?["Go on to "+actLabel(next.n),"The next stave.",`data-go="act.${next.n}"`]:["Plan an essay","Pick a past question and plan it in Step by step.",`data-go="steps"`],kq[0]?["Explode a line",`Take apart one of the lines to know.`,`data-act="explode" data-q="${kq[0]}"`]:null])}`};
 /* ---------- Read the novella (#read.<stave>[.p<part>|.<paragraph>]), after Hereafter's Play page (9 Dec 2026) ----------
    One moment at a time (the parts in parts.js), never the whole stave in one scroll. Across the top, every moment in the
@@ -121,7 +121,7 @@ const utFor=(n,a,b)=>{const T=TXT.find(t=>+t.n===+n);if(!T)return [];return UNT.
 const utS=key=>{const s=V.ut||(V.ut={});return s[key]||(s[key]={i:0,step:0,miss:"",shown:false,txt:""})};
 function utInner(key,L){const s=utS(key),d=L[s.i%L.length],T=utToks(d.q),K=d.k||UT_K,done=s.shown||s.step>=3,seen=r=>done||UT_R.indexOf(r)<s.step;
   let h=`<p class="ut-count">Sentence ${s.i%L.length+1} of ${L.length}</p>`;
-  if(!done)h+=`<p class="ut-ask" id="ut-ask-${key}"><b>${esc(d.a[s.step])}</b> Tap the word${UT_R[s.step]==="w"?"":"s"} that answer it.</p>`;
+  if(!done)h+=`<p class="ut-ask" id="ut-ask-${key}"><b>${esc(d.a[s.step])}</b> Tap the word${UT_R[s.step]==="w"?" that answers":"s that answer"} it.</p>`;
   h+=`<p class="ut-line"${done?"":` role="group" aria-labelledby="ut-ask-${key}"`}>${T.map((t,i)=>{const r=t[1]&&seen(t[1])?t[1]:"",lab=r?`<span class="sr"> (${esc(K[UT_R.indexOf(r)])})</span>`:"";
     return done?`<span class="ut-t${r?" ut-"+r:""}">${esc(t[0])}${lab}</span>${esc(t[2])}`:`<button type="button" class="ut-t${r?" ut-"+r:""}" data-act="utTok" data-i="${i}">${esc(t[0])}${lab}</button>${esc(t[2])}`}).join(" ")}</p>
    <p class="ut-key" aria-hidden="true">${UT_R.map((r,j)=>`<span class="ut-${r}">${esc(K[j])}</span>`).join("")}</p>
@@ -135,7 +135,7 @@ function utInner(key,L){const s=utS(key),d=L[s.i%L.length],T=utToks(d.q),K=d.k||
    <div class="row"><button type="button" class="btn sm" data-act="utCopy">Copy</button>${L.length>1?`<button type="button" class="btn sm" data-act="utNext">Another sentence</button>`:""}<span class="ut-note">Nothing is saved or marked.</span></div>`;
   return h}
 function utBox(n,a,b){const L=utFor(n,a,b);if(!L.length)return "";const key=n+"-"+a;
-  return `<details class="rd-ut" data-ut="${key}"${V.utOpen===key?" open":""}><summary><span class="rd-ut-ic" aria-hidden="true">↻</span><span><b>Untangle a sentence</b><small>Dickens writes long. Find who does what, and the sentence comes untangled.</small></span></summary><div class="rd-ut-in">${utInner(key,L)}</div></details>`}
+  return `<details class="rd-ut" data-ut="${key}"${V.utOpen===key?" open":""}><summary><span class="rd-ut-ic" aria-hidden="true">↻</span><span><b>Untangle a sentence</b><small>Dickens writes long sentences. Find who does what, and this one becomes clear.</small></span></summary><div class="rd-ut-in">${utInner(key,L)}</div></details>`}
 const utBoxOf=b=>{const box=b.closest(".rd-ut");if(!box)return null;const key=box.dataset.ut,[n,a]=key.split("-").map(Number),R=partRanges(n),r=R.find(([x])=>x===a)||[a,a];return {box,key,L:utFor(n,r[0],r[1])}};
 const utRedraw=(o,focus)=>{const inner=o.box.querySelector(".rd-ut-in");inner.innerHTML=utInner(o.key,o.L);const f=focus&&inner.querySelector(focus);if(f)f.focus()};
 ACT.utTok=b=>{const o=utBoxOf(b);if(!o)return;const s=utS(o.key),d=o.L[s.i%o.L.length],t=utToks(d.q)[+b.dataset.i],r=UT_R[s.step];if(!t||!r)return;

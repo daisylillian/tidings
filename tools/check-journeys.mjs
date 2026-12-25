@@ -358,7 +358,7 @@ const JOURNEYS = {
     for (const w of [1280, 390]) {
       const { ctx, page, errors } = await fresh(w);
       await goto(page, "classroom");
-      ok((await page.$$eval("#main .cls-tools button", b => b.map(x => x.textContent.trim()))).join(",") === "Board mode,Full screen,Copy text,Print", `${w}px: the four board controls, in order`);
+      ok((await page.$$eval("#main .cls-tools button", b => b.map(x => x.textContent.trim()))).join(",") === "Board mode,Full screen,Copy text,Print,Present", `${w}px: the five board controls, in order`);
       await page.click('#main [data-act="clsBoardMode"]');
       ok(await page.evaluate(() => document.documentElement.dataset.boardmode !== undefined && getComputedStyle(document.querySelector(".mast")).display === "none"), `${w}px: Board mode hides the bar`);
       await page.keyboard.press("Escape");
@@ -682,12 +682,37 @@ const JOURNEYS = {
     const words = (await page.$$eval("#main .cw-w li", l => l.map(x => x.textContent))).join(" "); const other = await fresh(390);
     const ask = async p => { await goto(p, "games.class"); await p.fill("#cw-in", words); await p.click("#main .cw-f .btn"); const seen = [];
       for (let i = 0; i < 10; i++) { await p.waitForSelector("#main .gcs-n"); seen.push(await p.$eval("#main .opts, #main .opt", e => e.closest("section").textContent.replace(/\s+/g, " "))); await p.click("#main .opt"); await p.click('#main [data-act="cwNext"]'); }
+      if (await p.$("#main .gcs-again")) await p.click('#main [data-act="gtSkip"]');
       return seen.map(x => x.slice(0, 260)); };
     const a = await ask(page), b = await ask(other.page);
     ok(a.length === 10 && new Set(a).size === 10 && a.every((x, i) => x === b[i]), `“${words}” gives two devices the same ten questions`);
     ok(await until(other.page, () => !!document.querySelector("#main .gend")), "and a score at the end");
     ok(await noOverflow(other.page), "390px: no sideways scroll");
     clean(errors.concat(other.errors)); await other.ctx.close(); await ctx.close();
+  },
+  async "round four: read with me, a moment on the board, first sentences, missed questions"() {
+    const { ctx, page, errors } = await fresh(1280);
+    /* the cards of one moment, joined, are the novella's own words in order */
+    await goto(page, "with.1.1"); const cards = [];
+    for (let i = 0; i < 60; i++) { cards.push(...await page.$$eval("#main .rw-x", p => p.map(x => x.textContent))); const n = await page.$("#main #rw-next"); if (!n) break; await n.click(); }
+    const flat = s => s.replace(/ \/ /g, " ").replace(/\s+/g, " ").trim(), joined = flat(cards.join(" "));
+    ok(joined.length > 3000 && flat(C.TEXT[0].p.join(" ")).includes(joined), "the cards leave nothing out and change nothing");
+    await page.fill("#main .rw textarea", "First we hear that Marley is dead."); await page.waitForTimeout(500);
+    await page.click("#main #rw-back"); await page.reload(); await page.waitForTimeout(400);
+    ok(await page.$$eval("#main .rw-x", p => p.length) > 0 && /First we hear that Marley/.test(await store(page, "td-u-notes")), "Read with me keeps the place and the sentence");
+    await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="moment"]');
+    ok(/To start/.test(await page.textContent("#main")), "a moment on the board has a way to start");
+    await goto(page, "write.open"); await page.click('#main [data-act="opPick"]');
+    await page.fill("#main .fd-n textarea", "Dickens suggests that kindness costs nothing."); await page.waitForTimeout(500); await page.reload(); await page.waitForTimeout(400);
+    ok(/kindness costs nothing/.test(await store(page, "td-u-notes")), "a first sentence is saved");
+    /* True or false with the keyboard, always answering True: what is missed comes round once more and the score stays */
+    await goto(page, "games.tf"); let again = 0;
+    for (let i = 0; i < 40 && !(await page.$("#main .gend")); i++) { if (await page.$("#main .gcs-again")) again++; await page.keyboard.press("1"); await page.waitForSelector("#main [data-next]"); await page.keyboard.press("Enter"); }
+    const score = parseInt(await page.textContent("#main .gend p.big"));
+    ok(score + again === 12, `number keys answer and Enter goes on: ${score} right and ${again} asked again`);
+    ok(new RegExp(`"best":${score}\\b`).test(await store(page, "td-u-notes")), "only first tries count");
+    ok(await noOverflow(page), "no sideways scroll");
+    clean(errors); await ctx.close();
   },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);

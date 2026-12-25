@@ -16,7 +16,7 @@ function gapQ(qid,ans,act,nextHTML,store,bare,typed){
   const line=esc(t.slice(0,i))+(ans!=null?`<span class="gap-fill ${ans===w?"right":"wrong"}">${esc(w)}</span>`:`<span class="gap-blank" aria-label="a missing word">_____</span>`)+esc(t.slice(i+w.length));
   return gtable(bare?"":gtSlide(partRef(qid),true,gtWhere(qid),true),`<figure class="quote game-q gap-q"><blockquote class="q-text"><p>${q.sd?"<i>":"“"}${line}${q.sd?"</i>":"”"}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>
   ${typed&&ans==null?`<form class="gap-t" data-gapt><label for="gap-in">The missing word</label><input class="inp" id="gap-in" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"><button type="submit" class="btn pri">Check</button><button type="button" class="btn" data-act="gapHint">First letter</button></form>`:typed?(ans===w?"":`<p class="note">You wrote: ${esc(ans)}</p>`):choices(gapOptions(g),ans,w,act)}
-  ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===w?"Yes.":"Not quite."}</b> The missing word is <b>${esc(w)}</b>. ${gapWhy(q,w,g)}</p><div class="row">${lensBtn(qid)}${keepBtn(qid)}</div></div>${nextHTML||""}`:""}`)}
+  ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ans===w,qid)} The missing word is <b>${esc(w)}</b>. ${gapWhy(q,w,g)}</p><div class="row">${lensBtn(qid)}${keepBtn(qid)}</div></div>${nextHTML||""}`:""}`)}
 /* the bank's own note on the word, where the missing word is the one it explains */
 const gapWhy=(q,w,g)=>{if(g&&g.why)return rich(g.why);const x=q.ex&&q.ex.w;return x&&String(x.word).toLowerCase()===w.toLowerCase()?rich(x.note):"What does that one word do?"};
 /* ---------- Review today: what is due first, then a few new things, ten at most ---------- */
@@ -40,27 +40,27 @@ VIEW_GAMES.review=()=>{
   const st=gstate("rev",()=>revBuild());
   if(!st.list.length)return `${gameHead("Review today","Questions you miss come back after a day, then three, then a week.")}<section class="panel flat">${empty("Nothing is due, and nothing new is open","Play Who said it? or Fill the gap, and anything you miss will wait here.")}</section>`;
   if(st.i>=st.list.length){
-    return `${gameHead("Review today","")}${gtEnd({k:"review",act:"revAgain",again:"Another round",log:st.log,miss:st.wrong.map(id=>{const x=ITEMS[id];return x.type==="tf"?`<li><b>${rich(tfOf(TF_L[x.i]).s)}</b><span>${rich(tfOf(TF_L[x.i]).why)}</span></li>`:missQ(x.q)}),say:st.wrong.length?`${st.wrong.length===1?"One question comes":st.wrong.length+" questions come"} back tomorrow.`:"Every one right. The harder ones will be back in a few days."})}`}
+    return `${gameHead("Review today","")}${gtEnd({k:"review",act:"revAgain",again:"Another round",st,miss:st.wrong.map(id=>{const x=ITEMS[id];return x.type==="tf"?`<li><b>${rich(tfOf(TF_L[x.i]).s)}</b><span>${rich(tfOf(TF_L[x.i]).why)}</span></li>`:missQ(x.q)}),say:st.wrong.length?`${st.wrong.length===1?"One question comes":st.wrong.length+" questions come"} back tomorrow.`:"Every one right. The harder ones will be back in a few days."})}`}
   const it=ITEMS[st.list[st.i]];
-  return `${gameHead("Review today",st.dueN>st.i?"This one is due today.":"This one is new.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${itemHTML(it,st,"revAns",`<div class="row"><button type="button" class="btn pri" data-act="revNext">${st.i+1>=st.list.length?"See how it went":"Next"}</button></div>`)}</section>`};
-ACT.revAns=b=>{const st=GS.rev;if(!st||st.ans!=null)return;const it=ITEMS[st.list[st.i]];const ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;else st.wrong.push(it.id);mark(it.id,ok);toastQ(ok?"right":"wrong");rerender()};
-ACT.revNext=()=>{const st=GS.rev;st.i++;st.ans=null;if(st.i>=st.list.length){bump("review");save();toastQ("review")}rerender()};
+  return `${gameHead("Review today",!gtFirst(st)?"":st.dueN>st.i?"This one is due today.":"This one is new.")}<section class="panel flat">${gtTop(st)}${itemHTML(it,st,"revAns",gtNextBtn(st,"revNext","See how it went"))}</section>`};
+ACT.revAns=b=>{const st=GS.rev;if(!st||st.ans!=null)return;const it=ITEMS[st.list[st.i]];const ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;st.log.push(ok);if(gtFirst(st)){if(ok)st.score++;else st.wrong.push(it.id);mark(it.id,ok)}rerender()};
+ACT.revNext=()=>{const st=GS.rev;gtStep(st);if(st.i>=st.list.length){bump("review");save();toastQ("review")}rerender()};
 ACT.revAgain=()=>{delete GS.rev;rerender()};
 
 /* ---------- Fill the gap ---------- */
 VIEW_GAMES.gap=()=>{
   const pool=gapPool();if(pool.length<4)return `${gameHead("Fill the gap","")}${empty("Not enough lines yet")}`;
   const st=gstate("gap",()=>({list:shuffle(pool).slice(0,8).map(g=>g.qid),i:0,score:0,ans:null,opts:{},log:[]}));
-  if(st.i>=st.list.length)return `${gameHead("Fill the gap","")}${gtEnd({k:"gap",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ)})}`;
+  if(st.i>=st.list.length)return `${gameHead("Fill the gap","")}${gtEnd({k:"gap",st,miss:gtMissed(st).map(missQ)})}`;
   const id=st.list[st.i];
   const ty=!!nb("play.gapType");
-  return `${gameHead("Fill the gap",ty?"One word has been taken out of each line. Type it from memory.":"One word has been taken out of each line. All four would make sense. Which did Dickens choose?")}<div class="row"><span class="seg" role="group" aria-label="How to answer"><button type="button" data-act="gapType" data-v="" aria-pressed="${!ty}">Choose the word</button><button type="button" data-act="gapType" data-v="1" aria-pressed="${ty}">Type it</button></span></div><section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts,false,ty)}</section>`};
+  return `${gameHead("Fill the gap",ty?"One word has been taken out of each line. Type it from memory.":"One word has been taken out of each line. All four would make sense. Which did Dickens choose?")}<div class="row"><span class="seg" role="group" aria-label="How to answer"><button type="button" data-act="gapType" data-v="" aria-pressed="${!ty}">Choose the word</button><button type="button" data-act="gapType" data-v="1" aria-pressed="${ty}">Type it</button></span></div><section class="panel flat">${gtTop(st)}${gapQ(id,st.ans,"gapAns",gtNextBtn(st,"gapNext"),st.opts,false,ty)}</section>`};
 ACT.gapType=b=>{nbSet("play.gapType",b.dataset.v?1:0);save();rerender()};
 ACT.gapHint=()=>{const g=gapOf(GS.gap.list[GS.gap.i]),i=$("#gap-in");if(!i)return;const w=gapWord(g);if(!i.value.toLowerCase().startsWith(w[0].toLowerCase()))i.value=w[0];i.focus()};
 document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closest("[data-gapt]");if(!f)return;e.preventDefault();const t=$("#gap-in").value.trim().replace(/'/g,"’");if(!t||!GS.gap)return;const w=gapWord(gapOf(GS.gap.list[GS.gap.i])),same=x=>x.toLowerCase().replace(/[^\p{L}]/gu,"");
   ACT.gapAns({dataset:{k:same(t)===same(w)?w:t}})});
-ACT.gapAns=b=>{const st=GS.gap;if(!st||st.ans!=null)return;const g=gapOf(st.list[st.i]),ok=b.dataset.k===gapWord(g);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;mark("gap."+g.qid,ok);bump("gap");toastQ(ok?"right":"wrong");rerender()};
-ACT.gapNext=()=>{const st=GS.gap;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.gap")||{};nbSet("play.gap",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
+ACT.gapAns=b=>{const st=GS.gap;if(!st||st.ans!=null)return;const g=gapOf(st.list[st.i]),ok=b.dataset.k===gapWord(g);st.ans=b.dataset.k;st.log.push(ok);if(gtFirst(st)){if(ok)st.score++;mark("gap."+g.qid,ok);bump("gap")}rerender()};
+ACT.gapNext=()=>{const st=GS.gap;gtStep(st);if(st.i>=st.list.length){const p=nb("play.gap")||{};nbSet("play.gap",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 
 /* ---------- Guess the grade: paragraphs from the models, grades 4, 6, 8 and 9 ---------- */
 const gradePool=()=>MOD.filter(m=>!isEssay(m)&&m.text&&GRADES.includes(+m.grade));
@@ -72,7 +72,7 @@ VIEW_GAMES.grade=()=>{
   return `${gameHead("Guess the grade","Be the examiner. Read the paragraph, then decide what it is worth.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}
   <article class="model guess"><p class="model-text">${st.ans!=null?A.html:esc(m.text)}</p></article>
   <div class="guess-row" role="group" aria-label="Which grade?">${GRADES.map(g=>`<button type="button" class="btn sm${st.ans!=null?(g===+m.grade?" right":+st.ans===g?" wrong":""):""}" data-act="gradeAns" data-g="${g}"${st.ans!=null?" disabled":""}>${g}</button>`).join("")}</div>
-  ${st.ans!=null?`<div class="gfb" role="status"><p><b>${+st.ans===+m.grade?"Yes":"Not quite"}: this is grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}</p>${A.notes}</div><div class="row"><button type="button" class="btn pri" data-act="gradeNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`:""}</section>`};
+  ${st.ans!=null?`<div class="gfb" role="status"><p><b>${+st.ans===+m.grade?"Yes":"Not quite"}: this is grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}</p>${A.notes}</div><div class="row"><button type="button" class="btn pri" data-act="gradeNext" data-next>${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`:""}</section>`};
 ACT.gradeAns=b=>{const st=GS.grade,m=gradePool()[st.list[st.i]];if(st.ans!=null)return;st.ans=+b.dataset.g;const ok=st.ans===+m.grade;st.log.push(ok);if(ok)st.score++;
   const s=nb("play.grade")||{right:0,total:0,best:0,run:0};s.total++;if(ok){s.right++;s.run=(s.run||0)+1;s.best=Math.max(s.best||0,s.run)}else s.run=0;nbSet("play.grade",s);bump("grade");toastQ("grade");rerender()};
 ACT.gradeNext=()=>{GS.grade.i++;GS.grade.ans=null;rerender()};
