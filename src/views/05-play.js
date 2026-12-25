@@ -25,7 +25,7 @@ VIEWS.act=a=>{
   ${panel("stagecraft","How Dickens tells it",plist(pl?pl.how:x.stage,"stage")+(VIEW_GAMES.elbow?`<p class="row">${goBtn("games.elbow","Find the narrator","sm")} ${goBtn("games.desk","How is it said?","sm")}</p>`:""))}
   ${panel("irony","Echoes across the book",plist(x.irony),{d:2})}
   ${panel("key","The lines to know",kq.length?qcards(kq):"")}
-  ${panel("stretch","A question to argue",x.stretch?`<p class="xb-q">${rich(x.stretch)}</p>`:"",{d:3})}
+  ${panel("stretch","A question to argue",argueQ("act."+x.n,x.stretch),{d:3})}
   ${nextStep([next?["Go on to "+actLabel(next.n),"The next stave.",`data-go="act.${next.n}"`]:["Plan an essay","Pick a past question and plan it in Step by step.",`data-go="steps"`],kq[0]?["Explode a line",`Take apart one of the lines to know.`,`data-act="explode" data-q="${kq[0]}"`]:null])}`};
 /* ---------- Read the novella (#read.<stave>[.p<part>|.<paragraph>]), after Hereafter's Play page (9 Dec 2026) ----------
    One moment at a time (the parts in parts.js), never the whole stave in one scroll. Across the top, every moment in the

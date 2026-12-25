@@ -24,6 +24,8 @@ const PANEL_NOTES={
 "person.readings":"Two is a start. Here are others to weigh.",
 "person.foil":"Who they are set against, and why.",
 "person.stretch":"One hard question, with no single right answer.",
+"person.wind":"The line about them that does not fit.",
+"idea.wind":"The line that does not fit.",
 "organiser.org-1":"The whole story, short enough to say aloud.",
 "organiser.org-2":"What the novella is about, with a line for each.",
 "organiser.org-3":"Each character in a sentence.",

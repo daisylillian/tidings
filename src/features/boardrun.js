@@ -22,7 +22,7 @@ ACT.brClear=()=>{nbSet("cls_run",[]);V.br=1;brDraw()};
 ACT.brGo=()=>{const k=brRun()[0];if(!k)return;V.cls=k;if(R.dataset.boardmode===undefined)ACT.clsBoardMode();brTo(k)};
 ACT.brMove=b=>{const q=brSeq(),i=q.indexOf(V.cls)+(+b.dataset.v);if(q[i])brTo(q[i])};
 function brStep(d){const q=brSeq(),i=q.indexOf(V.cls),C=$$("#board .cover");
-  if(d>0){const c=C.find(x=>!x.classList.contains("shown"));if(V.cls==="hinge"&&V.clsHo&&!V.clsHo.s)return ACT.bdHinge();if(c){c.classList.add("shown");c.scrollIntoView({block:"nearest"});return}if(q[i+1])return brTo(q[i+1]);toast("That is the last board")}
+  if(d>0){const w=$('#board [data-act="wdTurn"]');if(w)return ACT.wdTurn(w);const c=C.find(x=>!x.classList.contains("shown"));if(V.cls==="hinge"&&V.clsHo&&!V.clsHo.s)return ACT.bdHinge();if(c){c.classList.add("shown");c.scrollIntoView({block:"nearest"});return}if(q[i+1])return brTo(q[i+1]);toast("That is the last board")}
   else{const c=C.filter(x=>x.classList.contains("shown")).pop();if(c){c.classList.remove("shown");return}if(i>0)brTo(q[i-1])}}
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="classroom"||R.dataset.boardmode===undefined||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
   const d=e.key==="ArrowRight"||e.key==="PageDown"?1:e.key==="ArrowLeft"||e.key==="PageUp"?-1:0;if(d){e.preventDefault();brStep(d)}});

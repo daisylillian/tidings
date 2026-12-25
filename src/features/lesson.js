@@ -48,7 +48,7 @@ AFTER.lesson=()=>{lsBurn()};
 document.addEventListener("toggle",e=>{const d=e.target;if(d instanceof HTMLDetailsElement&&d.classList.contains("ls-t"))V.lsText=d.open},true);
 /* arrow keys, or a clicker, uncover the next answer and then move the lesson on */
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="lesson"||!ROUTE.b||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
-  const f=e.key==="ArrowRight"||e.key==="PageDown",c=f&&$("#board .cover:not(.shown)");if(c){e.preventDefault();c.classList.add("shown");c.scrollIntoView({block:"nearest"});return}
+  const f=e.key==="ArrowRight"||e.key==="PageDown",w=f&&$('#board [data-act="wdTurn"]'),c=f&&$("#board .cover:not(.shown)");if(w){e.preventDefault();ACT.wdTurn(w);return}if(c){e.preventDefault();c.classList.add("shown");c.scrollIntoView({block:"nearest"});return}
   const b=f?$("#ls-next"):e.key==="ArrowLeft"||e.key==="PageUp"?$("#ls-back"):null;if(b){e.preventDefault();b.click()}});
 /* the way in, at the top of Classroom */
 {const _c=VIEWS.classroom;VIEWS.classroom=(a,b)=>_c(a,b).replace('<div class="row cls-tools">',()=>`<div class="ls-way"><p><b>No time to plan?</b> A whole lesson, ready for the board:</p><div class="ls-ws">${LSN.map(x=>`<button type="button" class="btn sm" data-go="lesson.${x.n}">${x.n===6?"One answer":actLabel(x.n)}</button>`).join("")}</div></div><div class="row cls-tools">`)}

@@ -99,7 +99,7 @@ VIEWS.models=a=>{
   const withModels=[...new Set(MOD.map(m=>m.qid).concat(ESY&&ESY.qid?[ESY.qid]:[]))].map(PQ).filter(Boolean);
   const essay=essayHTML();
   /* one paragraph at a time: a grade to read and a step up to the next, or all of them together */
-  const mgAll=V.mGrade==="all",mSel=ms.find(m=>String(m.grade)===String(V.mGrade))||ms[0],mIx=ms.indexOf(mSel),mUp=ms[mIx+1];
+  const mgAll=V.mGrade==="all",mSel=ms.find(m=>String(m.grade)===String(V.mGrade))||ms[S.show===3?ms.length-1:0],mIx=ms.indexOf(mSel),mUp=ms[mIx+1];
   const graded=!ms.length?"":guess?ms.map(m=>modelCard(m,1)).join(""):`<div class="row mg-pick" role="group" aria-label="Which grade to read"><span class="lab">Grade</span><span class="seg">${segBtns("setGrade",mgAll?"all":String(mSel.grade),ms.map(m=>[String(m.grade),String(m.grade)]).concat([["all","All of them"]]))}</span></div>${mgAll?ms.map(m=>modelCard(m)).join(""):modelCard(mSel,0,ms[mIx-1])+(mUp?`<p class="row"><button type="button" class="btn" data-act="setGrade" data-v="${esc(mUp.grade)}">Now read the grade ${esc(mUp.grade)} paragraph</button></p>`:"")}`;
   return `${head(SITE.paper,"Model answers","Paragraphs at different grades, marked up by objective. They are models to learn from, not the only way to write.")}
   ${MODN?`<p class="advice-label"><span class="badge lab-note">Teaching illustrations</span> ${rich(MODN)}</p>`:""}

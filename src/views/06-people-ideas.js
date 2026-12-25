@@ -5,6 +5,8 @@ const ARC_NOTE={changes:"Changes over the novella. In an essay, say where the ch
 const pathHTML=(p,big)=>{const w=arr(p.path).map((x,i)=>[i+1,x]).filter(x=>x[1]);return w.length?`<span class="path${big?" big":""}" role="img" aria-label="${esc((w.length>1?"One word for each stave: ":"In one word: ")+w.map(x=>actLabel(x[0])+", "+x[1]).join("; "))}">${w.map(([n,x])=>`<span class="pw">${big?`<small>${esc(actLabel(n))}</small>`:""}${esc(x)}</span>`).join("")}</span>`:""};
 function personCard(p){
   return `<article class="card person-card" data-p="${p.id}" data-who="${p.id}"><button type="button" class="pc-main" data-go="person.${p.id}">${personArt(p.id)}<b>${esc(p.name)}</b>${p.nick?`<span class="nick">${esc(p.nick)}</span>`:""}<span class="tag">${rich(p.tag||"",{plain:true})}</span><span class="role">${rich(p.role||"",{plain:true})}</span>${pathHTML(p)}${p.arc?`<span class="chip arc arc-${pcls(p.arc)}">${esc(arcLabel[p.arc]||p.arc)}</span>`:""}</button></article>`}
+/* the question to argue, with somewhere to answer it; kept under U.notes.argue */
+const argueQ=(k,q)=>q?`<div class="aq"><p class="xb-q">${rich(q)}</p><p class="aq-way">Take a side in your first sentence. Then give the best line against yourself, and answer it.</p>${ta("notes.argue."+k.replace(/\W/g,"_"),"I would say …",3,"Your answer to the question")}</div>`:"";
 const foilPairs=()=>PPL.map(p=>({p,f:foilOf(p)})).filter(x=>x.f);
 VIEWS.people=()=>{
   const groups=["changes","between","unchanged"].map(k=>({k,list:PPL.filter(p=>p.arc===k)})).filter(g=>g.list.length);
@@ -35,7 +37,8 @@ VIEWS.person=a=>{
   ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id))+(themes.length?`<p class="note">These lines carry ${themes.length===1?"one theme":"several themes"}: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""))}
   ${panel("readings","More readings",arr(p.readings).length>2?readingsHTML(arr(p.readings).slice(2)):"",{d:2})}
   ${panel("foil","Set beside",foil?`<p>${esc(p.name)} is set against <b>${esc(foil.person.name)}</b>${foil.why?": "+rich(foil.why):""}</p>${goBtn("person."+foil.id,"See "+foil.person.name,"sm")}`:"",{d:2})}
-  ${panel("stretch","A question to argue",p.stretch?`<p class="xb-q">${rich(p.stretch)}</p>`:"",{d:3})}
+  ${panel("stretch","A question to argue",argueQ("person."+p.id,p.stretch),{d:3})}
+  ${panel("wind","Against the wind",windHTML("person."+p.id),{d:3})}
   ${nextStep([["Play Who said it?","Test yourself on "+p.name+" and the rest.",`data-go="games.who"`],p.key&&QUOTE(arr(p.key)[0])?["Explode a line","Take apart "+p.name+"’s key line.",`data-act="explode" data-q="${arr(p.key)[0]}"`]:null])}`};
 
 const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the evidence supports</dt><dd>${rich(d.known||"")}</dd><dt>What it does not settle, or what complicates it</dt><dd>${rich(d.unknown||"")}</dd><dt>A line you can defend</dt><dd>${cover(rich(d.best||""))}</dd></dl>${d.go?`<p class="row">${goBtn(d.go[0],d.go[1],"sm")}</p>`:""}`,{cls:"debate-fold"});
@@ -60,7 +63,8 @@ VIEWS.idea=a=>{
   ${panel("quotes","Every line that carries it",tagged.length?qcards(tagged):"",{d:2})}
   ${panel("readings","Readings",readingsHTML(i.readings),{d:2})}
   ${panel("pastq","Past questions on it",pqs.length?`<ul class="list pastq">${pqs.map(p=>`<li><span class="pq-yr">${esc(p.year||"")}</span> ${rich(p.q)} ${goBtn("steps.essay."+p.id,"Plan it","sm")}</li>`).join("")}</ul>`:"")}
-  ${panel("stretch","A question to argue",i.stretch?`<p class="xb-q">${rich(i.stretch)}</p>`:"",{d:3})}
+  ${panel("stretch","A question to argue",argueQ("idea."+i.id,i.stretch),{d:3})}
+  ${panel("wind","Against the wind",windHTML("idea."+i.id),{d:3})}
   ${nextStep([pqs[0]?["Plan a question on "+i.name.toLowerCase(),"Take it through Step by step.",`data-go="steps.essay.${pqs[0].id}"`]:null,["Look at the quotations","Filter by this theme.",`data-act="qfIdea" data-k="${i.id}"`]])}`};
 ACT.qfIdea=b=>{V.qf.th=b.dataset.k;go("quotes")};
 

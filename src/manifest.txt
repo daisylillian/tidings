@@ -62,6 +62,7 @@ src/features/icicles.js
 src/features/warm.js
 src/features/signpost.js
 src/features/dark.js
+src/features/wind.js
 src/features/boardrun.js
 src/features/lesson.js
 src/features/sheets.js

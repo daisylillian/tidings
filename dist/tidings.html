@@ -4886,6 +4886,28 @@ html[data-boardmode] .bd-opts.told button{font-size:var(--b1);padding-block:8px}
 .board .sd-wall{border:0;margin:14px 0}.board .sd-wall b{font-size:clamp(.9rem,1.5cqi,2rem)}@container (min-width:760px){.board .sd-wall{grid-template-columns:repeat(3,minmax(0,1fr));max-width:min(100%,114vh);margin-inline:auto;width:100%;box-sizing:border-box}.board .sd-wall[data-n="7"]{grid-template-columns:repeat(4,minmax(0,1fr))}}.board .sd-n{font-size:var(--b1)}.sd-bt{width:100%;box-sizing:border-box;font-size:var(--b1,1.1rem)}
 html[data-calm] .sd *,html[data-calm] .sd-wall *,html[data-calm] .sd-f svg{animation:none!important;transition:none!important}@media (prefers-reduced-motion:reduce){.sd *,.sd-wall *,.sd-f svg{animation:none!important;transition:none!important}}
 
+/* Against the wind (features/wind.js, art/59-wind.js). The wind blows from the left; with data-turn, everything it moves is swung round about its own post. */
+.wd{margin:26px 0 22px;padding-top:18px;border-top:1px solid var(--rule-2)}.panel .wd,.fold-body .wd{margin:0;padding:0;border:0}.wd-h{margin:0 0 12px}
+.wd-g{display:grid;gap:18px 34px;align-items:start}@media (min-width:900px){.wd-g{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.wd-g>div:first-child{position:sticky;top:96px}}
+.wd-pic svg{display:block;width:100%;height:auto;border:1px solid var(--rule-2)}.wd-b .row{margin-top:14px}.wd-l{font:600 13px var(--f-poster);fill:#f0d592}
+.wd-most{margin:0;color:var(--muted)}.wd-say{margin:0 0 8px;font-family:var(--f-poster);font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.25;text-wrap:balance}.wd-fit{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}
+.wd-new{border-block:1px solid var(--rule-2);padding:12px 0;margin-bottom:14px}.wd-new:focus{outline:0}.wd-new>p:last-child{margin-bottom:0}.wd-q{margin:2px 0 4px;padding:0;border:0;font-family:var(--f-poster);font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.25;color:var(--red-ink,var(--red))}
+.wd-use{font-size:1.08rem}.wd-did::before{content:"";display:inline-block;width:.8em;height:.45em;margin-right:.45em;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translate(.1em,-.15em)}.wd-all{margin:22px 0}
+/* the wind */
+.wd-t{transition:transform 1.1s cubic-bezier(.4,0,.2,1)}.wd-pic[data-turn] .wd-t{transform:scaleX(-1)}.wd-pic[data-turn="new"] .wd-cock{animation:wd-swing 2.6s ease-out}.wd-sm{transition-delay:.25s}
+@keyframes wd-swing{0%{transform:scaleX(1)}22%{transform:scaleX(-1)}34%{transform:scaleX(-.45)}48%{transform:scaleX(-1)}60%{transform:scaleX(-.72)}74%,100%{transform:scaleX(-1)}}
+.wd-snow{transition:none}.wd-fl{animation:wd-snow 7s linear infinite}.wd-snow{overflow:hidden}@keyframes wd-snow{from{translate:0 0}to{translate:640px 0}}
+.wd-puff{animation:wd-puff 5s ease-in-out infinite alternate;transform-origin:inherit}@keyframes wd-puff{to{transform:rotate(5deg) scaleX(1.12)}}.wd-flap{animation:wd-flap 1.1s ease-in-out infinite alternate}@keyframes wd-flap{to{transform:rotate(-9deg)}}
+/* the same fact, another line: on a context card at Stretch */
+.wd-f{display:grid;grid-template-columns:minmax(110px,24%) minmax(0,1fr);gap:18px;align-items:start;border-top:1px solid var(--rule-2);padding-top:14px;margin:16px 0}.wd-f p{margin:0 0 6px}.wd-fp{padding:0;border:4px solid #5b3418;background:none;cursor:pointer}.wd-fp svg{display:block;width:100%;height:auto}.wd-fq{font-family:var(--f-poster);font-size:1.25rem;line-height:1.3}
+@media (max-width:520px){.wd-f{grid-template-columns:1fr}.wd-fp{max-width:220px}}
+/* the question to argue has somewhere to answer it */
+.aq .xb-q{margin-bottom:6px}.aq-way{margin:0 0 10px;color:var(--muted)}
+/* on the board */
+.board .wd{border:0;margin:14px 0;padding:0}@container (min-width:760px){.board .wd-g{grid-template-columns:minmax(0,44%) minmax(0,1fr)}}.board .wd-g>div:first-child{position:static}.board .wd :is(p,summary){font-size:var(--b1)}.board .wd-say,.board .wd-q{font-size:var(--b2)!important;color:inherit;line-height:1.2}.board .wd-most,.board .wd .note{color:#e9c777;font-size:clamp(1rem,1.5cqi,1.8rem)}.board .wd-new{border-color:color-mix(in oklab,var(--board-ink),transparent 70%)}
+html[data-calm] .wd-pic *{animation:none!important;transition:none!important}@media (prefers-reduced-motion:reduce){.wd-pic *{animation:none!important;transition:none!important}}
+@media print{.wd-pic *{animation:none!important}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5143,6 +5165,7 @@ const ART={
   /* a ball of thread, one end pulled straight */
   knot:()=>C("qr",27,30,19)+L("qsp","M10 24C20 14 36 14 44 24M9 32C18 20 38 20 45 33M12 41C20 30 36 30 43 41M18 14C14 26 16 40 24 48M32 12C40 22 40 38 32 48",1.6)+L("qsr","M38 45C44 52 50 46 46 42C42 38 38 46 46 52C50 55 56 55 62 55",2.6),
   /* a robin on a twig (fifth pass): the bird of the Victorian Christmas card */
+  vane:()=>R("qk",30.6,34,2.8,24,1)+C("qg",32,60,3)+R("qg",10,38,42,3,1.5)+P("qg","M12 32L2 39.5L12 47Z")+P("qg","M50 33H61L56 39.5L61 46H50Z")+P("qk","M16 16C16 11 22 9 25 12C27 15 28 20 33 21C39 21 42 17 42 12C43 6 51 3 58 6C53 8 53 10 54 12C58 12 60 15 60 18C56 17 53 18 51 21C48 30 41 34 35 34V38H29V33C21 31 17 25 16 16Z")+P("qr","M17 10C15 6 18 4 20 6C21 3 24 4 24 7C26 6 28 8 26 11L22 9Z")+P("qg","M16 14L10 17L17 19Z")+C("qp",21,14,1.5),
   robin:()=>L("qs","M4 55C20 53 40 55 60 51",2.2)+L("qs","M48 53L54 47M52 50L58 49",1.2)+P("qk","M17 33L3 24L5 31L13 40Z")+E("qk",30,37,16,12)+C("qk",44,26,8.5)+P("qh","M18 40C24 47 36 49 44 44C38 50 26 50 18 40Z")+P("qr","M40 30C47 31 50 40 44 46C38 49 33 45 33 40C34 35 36 32 40 30Z")+P("qh","M19 32C25 27 33 29 36 37C30 42 22 40 19 32Z")+L("qs","M21 34C26 33 30 35 33 38M22 37C26 37 29 38 31 40",.8)+C("qp",46.6,24.2,1.7)+C("qk",47,24.2,.85)+P("qk","M52 25L58 26.4L52 28.4Z")+L("qs","M27 48L25 54M34 48L35 54",1.3),
   /* a character: a Victorian head in profile, in a top hat */
   bust:()=>E("qk qplat",32,56,22,10)+P("qk qplat","M22 44C22 38 26 35 32 35C38 35 42 38 42 44V50H22Z")+P("qk","M25 20H39C40.4 24 40.8 27.6 40 31C39 34 36 36.4 32 36.4C28 36.4 25 34 24 31C23.2 27.6 23.6 24 25 20Z").replace('class="qk"','class="qk qplat"')+P("qh","M35 21H39C40.4 24 40.8 27.6 40 31C39 34 37 35.6 35 36Z")+L("qs","M28.4 27.6H30.6M33.4 27.6H35.6M32 28.4L31 31.6H33M29.6 33.4Q32 34.6 34.4 33.4",.8)+P("qk","M24 4H40L39 18H25Z")+P("qk","M19 19C23 17 41 17 45 19V21.4H19Z")+R("qr",25,15,14,2.4)+P("qk qplat","M28 36.4L32 42L36 36.4L36 44L32 48L28 44Z")+P("qr","M30 37.6H34L32 41Z")+L("qs","M23 50L20 58M41 50L44 58",.6)
@@ -5159,7 +5182,7 @@ const ART={
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={review:"review",eight:"tree",elbow:"candle",desk:"book",dark:"lantern",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
+ const GM={review:"review",eight:"tree",elbow:"candle",desk:"book",wind:"vane",dark:"lantern",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */
@@ -6710,6 +6733,45 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
   +"</g>"+`<path d="M0 262H560V300H0Z" style="fill:#2a211a"/>`+row(272,1,.72)+row(292,1.3,1)+`</svg>`;
 })();
 
+/* AGAINST THE WIND: ART.rooftops, London roofs at night with a weathercock. Everything the wind moves is in its own group (smoke, snow, the scarf, the cat's tail, the cock),
+   drawn as the wind blows from the left; c45-wind.css swings the groups round when the wrapper has data-turn. A weathercock points into the wind. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit||!ART.kit.fig)return;
+ const {W,D,C,E,G,f,hatch,fig,glow,rnd,INK}=ART.kit,SN="#f4f1e6",bs="#d3a64a";
+ const box=(c,x,y,w,h)=>W(c,`M${x} ${y}h${w}v${h}h${-w}Z`);
+ /* a roof seen from the front: tiles, a cap of snow along the ridge and the gutter */
+ const roof=(x,y,w,h,c)=>W(c,`M${x} ${y+h}L${x+16} ${y}H${x+w-16}L${x+w} ${y+h}Z`)+[1,2,3].map(i=>D(`M${f(x+16-16*i/4)} ${f(y+h*i/4)}H${f(x+w-16+16*i/4)}`,.7)).join("")
+  +W(SN,`M${x+12} ${y+7}L${x+16} ${y-3}H${x+w-16}L${x+w-12} ${y+7}q-8 5 -16 0t-18 2t-20 -1t-16 1t-18 -1q-8 4 -${Math.max(4,f(w-116))} 0Z`);
+ const win=(x,y,lit)=>(lit?glow(x+9,y+12,24,.3):"")+box(lit?"#f7d98c":"#2c3946",x,y,18,24)+D(`M${x+9} ${y}v24M${x} ${y+12}h18`,1.1)+W(SN,`M${x-3} ${y+24}h24v3h-24Z`);
+ /* a stack of pots, with its smoke in a group that turns about the pot */
+ const smoke=(x,y,s)=>`<g class="wd-t wd-sm" style="transform-origin:${x}px ${y}px"><g class="wd-puff">`+[[10,-9,7],[24,-15,10],[43,-20,13],[66,-22,15]].map(([a,b,r],i)=>`<circle cx="${f(x+a*s)}" cy="${f(y+b*s)}" r="${f(r*s)}" style="fill:#d8dcd6;opacity:${.62-i*.13}"/>`).join("")+`</g></g>`;
+ const stack=(x,y,s)=>smoke(x+8,y-12,s)+box("#8a4f3d",x-6,y,28,38)+D(`M${x-6} ${y+12}h28M${x-6} ${y+25}h28M${x+4} ${y}v12M${x+12} ${y+12}v13`,.7)+box("#b5694c",x-2,y-12,8,12)+box("#b5694c",x+10,y-12,8,12)+W(SN,`M${x-8} ${y+3}V${y-2}H${x+24}V${y+3}q-8 3 -16 0t-16 0Z`);
+ const r=rnd(11),snow=[...Array(46)].map(()=>{const x=r()*640,y=r()*250,k=.6+r()*.8;return `M${f(x)} ${f(y)}l${f(9*k)} ${f(3.4*k)}`}).join("");
+ const cock=`<g class="wd-t wd-cock" style="transform-origin:320px 60px">`
+  +W(bs,"M262 62H372V66H262Z")+W(bs,"M262 54L244 64L262 74Z")+W(bs,"M372 52H392L384 64L392 76H372Z")
+  /* the bird faces the wind: comb, beak, breast, wing and a full tail */
+  +W("#2f3a36","M288 26C288 18 294 13 301 15C308 17 309 24 310 31C318 38 330 38 340 31C340 14 354 4 372 8C364 11 361 15 361 19C368 17 374 20 377 26C370 25 365 28 363 32C368 33 371 37 371 42C364 38 358 41 354 45C346 55 335 58 326 58L325 62H315L314 57C300 54 291 44 291 32Z")
+  +W("#c23b36","M290 17C287 11 291 8 294 11C295 6 300 6 301 10C304 7 308 9 306 14L302 16Z")+W("#c23b36","M290 29C286 31 286 37 290 38C293 36 293 32 292 29Z")+W(bs,"M288 22L278 26L289 29Z")+C("qp",296,22,2)
+  +`<path d="M312 40C322 44 332 43 342 37C340 48 330 52 320 50C315 48 313 45 312 40Z" style="fill:#53625b;stroke:${INK};stroke-width:1.2"/>`+D("M348 28C352 20 358 14 366 11M352 33C357 28 363 24 370 24",1.1,"#8fa096")+"</g>";
+ /* a chimney sweep on the next roof, with his brush; only his scarf minds which way the wind is */
+ const sweep=fig(548,133,.82,{coat:"#4a4640",hair:["short","#3a2c22"],top:W("#2f3331","M-11 -7H11L9 -18H-9Z")+W("#2f3331","M-15 -5H15V-8H-15Z"),mid:D("M19 -34L25 -106",2.4,"#9a6b3c")+W("#26241f","M12 -108L17 -122L25 -112L31 -124L35 -110L42 -114L36 -102H16Z"),ra:[9,20,-52,21,-60],f:{grin:1},still:1})
+  +W("#bb4540","M540 79Q548 84 556 79L557 85Q548 90 539 85Z")+`<g class="wd-t" style="transform-origin:548px 84px"><g class="wd-flap" style="transform-origin:553px 84px">`+W("#bb4540","M553 80C566 74 574 84 590 77L592 85C577 93 567 82 554 89Z")+"</g></g>";
+ const cat=`<g class="wd-t" style="transform-origin:210px 100px">`+D("M216 116C230 118 228 104 238 104",5,INK)+D("M216 116C230 118 228 104 238 104",3.4,"#2d2a26")+"</g>"+W("#2d2a26","M200 118C198 104 203 98 210 98S222 104 220 118Z")+W("#2d2a26","M202 97L201 85L206 89H214L219 85L218 97Q210 103 202 97Z")+C("qk",206.500,94,1.3)+C("qk",213.500,94,1.3)+`<circle cx="206.500" cy="94" r="1.300" style="fill:#f4d58a"/><circle cx="213.500" cy="94" r="1.300" style="fill:#f4d58a"/>`;
+ ART.rooftops=`<svg viewBox="0 0 640 250" class="st st-plate wd-svg" aria-hidden="true" focusable="false"><rect width="640" height="250" style="fill:#34495a"/><rect width="640" height="120" style="fill:#24384a;opacity:.55"/>`
+  +glow(92,44,40,.35)+`<circle cx="92" cy="44" r="19" style="fill:#f6ecc9"/>`
+  /* the City behind: a dome, spires and chimneys, without outlines */
+  +`<path style="fill:#22333f" d="M0 250V150H36V134H62V150H100V126L112 92L124 126V150H168V140H196V128H232V146H272V150H372V140H398V126C398 104 410 94 424 90V80H430V90C446 94 456 104 456 126V140H486V150H602V130L610 104L618 130V148H640V250Z"/>`
+  +stack(52,120,.9)+stack(430,132,.8)
+  +box("#5b4a42",0,176,170,74)+roof(-10,146,184,36,"#4d5a63")+win(34,196,1)+win(74,196,0)+win(114,196,1)
+  +stack(140,96,1)+box("#6d5647",150,152,130,98)+roof(142,118,146,38,"#58453e")+win(172,172,1)+win(232,172,1)+cat
+  +box("#7a5b48",372,164,120,86)+roof(364,134,136,34,"#4d5a63")+win(396,186,0)+win(444,186,1)
+  +box("#5d4b43",486,166,170,84)+roof(478,130,180,40,"#58453e")+win(516,188,1)+win(572,188,1)+stack(604,104,.9)+sweep
+  /* the cupola, and the vane on top */
+  +box("#8d8a7c",286,176,68,74)+W("#a5a293","M296 176V146H344V176Z")+[304,316,328].map(x=>W("#2c3946",`M${x} 176V158q4 -8 8 0V176Z`)).join("")+W("#5f7f78","M290 146C290 122 306 112 320 108C334 112 350 122 350 146Z")+hatch("M330 113C342 119 350 130 350 146H338C338 132 335 121 330 113Z",.4)+W(SN,"M292 138C296 122 308 113 320 109C332 113 344 122 348 138Q338 128 330 132T312 129T292 138Z")+W(SN,"M282 180V174H358V180q-10 5 -19 0t-19 0t-19 0t-19 0Z")+D("M320 108V64",4,INK)+D("M320 108V64",2.2,bs)+C("qg",320,100,5)
+  +D("M298 86H342",3.4,INK)+D("M298 86H342",1.8,bs)+`<text class="wd-l" x="291" y="91" text-anchor="middle">W</text><text class="wd-l" x="349" y="91" text-anchor="middle">E</text>`+cock
+  +`<g class="wd-t wd-snow" style="transform-origin:320px 125px"><path class="wd-fl" d="${snow}" style="fill:none;stroke:#fbfaf4;stroke-width:2;stroke-linecap:round;opacity:.85"/><path class="wd-fl b" d="${snow}" transform="translate(-640 0)" style="fill:none;stroke:#fbfaf4;stroke-width:2;stroke-linecap:round;opacity:.85"/></g></svg>`;
+})();
+
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
@@ -8140,6 +8202,8 @@ const HELP=[
 "The question asks about the extract and about the whole novella. Start from a line in an extract, choose the best place to go next, and see how one sentence joins the two."]},
 {id:"dark",g:"Revision and the exam",title:"Slides in the dark",go:"games.dark",body:[
 "Choose a stave and write anything you remember about it. Each moment you mention lights its slide. When you are stuck, ask for a nudge. At the end you see what you missed, and next time the page tells you how many you lit before. Trying to remember, before you look, is one of the best ways to make something stay."]},
+{id:"wind",g:"Revision and the exam",title:"Against the wind",go:"games.wind",body:[
+"For every character, theme and motif there is something that most of the lines say, and one line that says otherwise. Try to think of it, then turn the wind and see. The last step is the one that counts: a single sentence with room for both. At Stretch you will also find it under each thread on Trace, and on the pages for characters and themes."]},
 {id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
 "One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
 {id:"moment",g:"Teaching with it",title:"A moment on the board",go:"classroom",body:[
@@ -10068,6 +10132,8 @@ const PANEL_NOTES={
 "person.readings":"Two is a start. Here are others to weigh.",
 "person.foil":"Who they are set against, and why.",
 "person.stretch":"One hard question, with no single right answer.",
+"person.wind":"The line about them that does not fit.",
+"idea.wind":"The line that does not fit.",
 "organiser.org-1":"The whole story, short enough to say aloud.",
 "organiser.org-2":"What the novella is about, with a line for each.",
 "organiser.org-3":"Each character in a sentence.",
@@ -10116,9 +10182,9 @@ write:{ask:"Where do you get stuck?",arms:[
 {id:"extract",t:"I never leave the extract",go:[["write.leap","Out of the extract","Find the next moment, and the words that join the two."],["extract","Extract to essay","The Telescope shows where else each extract leads."]]},
 {id:"method",t:"I only name the method",go:[["glossary","A method at work","Watch what each method does before you name it."],["write.fade","Lose the frame","One line about a method, with less help each time."]]},
 {id:"context",t:"My context doesn’t fit",go:[["write.context","Fold in the context","One fact used three ways. Which one belongs?"],["context","The world of 1843","Each card shows the same line with the fact and without it."]]},
-{id:"sides",t:"I only see one side",go:[["write.ledger","Strike a balance","Six quotations, for or against. Then you decide."],["write.plan","Essay planner","Leaves a space for the other reading."]]},
+{id:"sides",t:"I only see one side",go:[["write.ledger","Strike a balance","Six quotations, for or against. Then you decide."],["games.wind","Against the wind","Most of the lines agree. Find the one that does not."],["write.plan","Essay planner","Leaves a space for the other reading."]]},
 {id:"time",t:"I run out of time",go:[["clock","Exam clock","When to move on, from your own start time."],["write.timed","50-minute practice","Plan, write and check against the clock."]]},
-{id:"good",t:"I can’t tell if it’s good",go:[["write.check","AO check","Paste a paragraph and see what it does so far."],["models","Model answers","The same question answered at five grades."]]}]}};
+{id:"good",t:"I can’t tell if it’s good",go:[["write.check","AO check","Paste a paragraph and see what it does so far."],["models","Model answers","The same question answered at four grades."]]}]}};
 
 /* The book this guide is about: names the engine reads instead of writing them in (src/core/02-data.js and the views).
    who: display names for speakers who are not in PEOPLE (minor voices in the bank). */
@@ -11429,6 +11495,105 @@ const WARM={
 5:["I’ll raise your salary, and endeavour to assist your struggling family","he was a second father","A great many back-payments are included in it","Will you let me in, Fred?"]
 };
 
+/* Against the wind (features/wind.js): for each thread on Trace, the line that does not fit. Key: person.<id>, idea.<id> or motif.<id>.
+   say: what most of the lines suggest, put strongly; fit: two bank lines that suggest it; m and q: a line from the novella that pulls the other way, word for word;
+   hint: where to look, without giving the line; why: how it complicates the claim (a reading); use: one sentence with room for both.
+   WIND_FACT: for each context card, the same fact at work on another line {m, q, t}. Quotations in “ ” must be in the novella. */
+const WIND={
+"person.scrooge":{say:"In Stave 1, Scrooge needs nobody.",fit:["q04","q12"],m:"1.5",q:"Speak comfort to me, Jacob!",hint:"He is talking to an old friend. What does he ask him for?",
+ why:"One frightening visitor is enough to make him beg for comfort. The need was there all along, under the cold.",
+ use:"Although the narrator calls Scrooge “solitary as an oyster”, he begs Marley to “speak comfort” before any Spirit arrives, so Dickens suggests that the need for other people was shut in, and never dead."},
+"person.marley":{say:"Marley comes to frighten Scrooge.",fit:["q15","q16"],m:"1.5",q:"A chance and hope of my procuring, Ebenezer.",hint:"What has Marley arranged for his old partner?",
+ why:"“Procuring” is a business word, and Marley uses it for the one good bargain he ever made. He frightens Scrooge as a friend would. We never learn what it cost him.",
+ use:"Marley’s chain is there to terrify, but he also brings “a chance and hope of my procuring”: the dead partner does for Scrooge what neither man did for anybody while he was alive."},
+"person.fred":{say:"Fred will not hear a word against Scrooge.",fit:["q08","q09"],m:"3.5",q:"his offences carry their own punishment",hint:"What does Fred say about his uncle when his uncle is not in the room?",
+ why:"“Offences” is a hard word. Fred knows exactly what his uncle is like, and he goes on inviting him. That is stronger than not noticing.",
+ use:"Fred is no innocent: he says that Scrooge’s “offences carry their own punishment”, so his yearly invitation is a decision, made by somebody who sees his uncle clearly."},
+"person.bob":{say:"Bob puts up with everything.",fit:["q07","q64"],m:"5.5",q:"a momentary idea of knocking Scrooge down with it",hint:"He is near a ruler, and his master has gone mad.",
+ why:"It is a joke, and it is also the only time that Bob thinks of hitting back. He thinks of it when Scrooge is being generous, because generosity is the last thing he expects.",
+ use:"Dickens lets Bob have “a momentary idea of knocking Scrooge down”, which is funny because it comes at the wrong moment, and which hints at what years of patience have been covering."},
+"person.past":{say:"The first Spirit is the gentle one.",fit:["q19","q18"],m:"2.5",q:"the relentless Ghost pinioned him in both his arms",hint:"What does it do when Scrooge says he cannot bear any more?",
+ why:"“Pinioned” is what you do to a prisoner. The Spirit speaks softly, and it will not let him look away.",
+ use:"The Ghost of Christmas Past gives off “a bright clear jet of light”, yet it becomes “the relentless Ghost” who “pinioned” Scrooge, so remembering is shown as something that can hold a man down."},
+"person.present":{say:"This Spirit is all plenty and good cheer.",fit:["q37","q35"],m:"3.5",q:"My life upon this globe, is very brief",hint:"Scrooge notices its hair, and asks a question.",
+ why:"The most alive figure in the book has a day to live. Its cheerfulness is a choice about how to spend a short time.",
+ use:"The Ghost bursts with life, but it tells Scrooge, “My life upon this globe, is very brief”: Dickens makes generosity urgent by giving it only until midnight."},
+"person.future":{say:"The last Spirit has no pity.",fit:["q53","q56"],m:"4.7",q:"The kind hand trembled.",hint:"Look at its hand, right at the end.",
+ why:"A single word, “kind”, changes the figure we have been afraid of for a whole stave. Perhaps it was on his side all along; or perhaps Scrooge now sees kindness where he used to see threat.",
+ use:"After a stave of silence and pointing, Dickens writes that “the kind hand trembled”, and the adjective lets us ask whether the Phantom has softened or Scrooge has learned to see it better."},
+"person.tim":{say:"Tiny Tim is good to everybody.",fit:["q42","q43"],m:"3.3",q:"he didn’t care twopence for it",hint:"Somebody proposes a toast. What does he think of it?",
+ why:"Even Tim will not drink heartily to Scrooge. Dickens gives a very good child one small, honest grudge, and it makes him more real.",
+ use:"Tim blesses “every one”, but he “didn’t care twopence” for the toast to Scrooge, so his forgiveness is not something that Scrooge can take for granted."},
+"person.belle":{say:"Belle leaves because she no longer loves him.",fit:["q31","q32"],m:"2.5",q:"With a full heart, for the love of him you once were.",hint:"Listen to the last thing she says before they part.",
+ why:"She does love somebody: the man he used to be. In her eyes that man has already gone, so she is grieving as well as leaving.",
+ use:"Belle releases him “with a full heart, for the love of him you once were”: the past tense does the work, because the man she loved is lost to her while he is standing in front of her."},
+"person.fezziwig":{say:"Stave 2 remembers a time when masters were kind.",fit:["q28","q29"],m:"2.4",q:"suspected of not having board enough from his master",hint:"Not every guest at the ball works for Fezziwig. Look at who slips in from over the way.",
+ why:"The boy is hungry, and the girl he hides behind has “had her ears pulled by her mistress”. Fezziwig is the exception in his own street.",
+ use:"Among the dancers is a boy “suspected of not having board enough from his master”, so Dickens does not pretend that the old days were better: Fezziwig’s warmth stands out because other employers lacked it."},
+"person.narrator":{say:"The narrator is there to teach us a lesson.",fit:["q12","q60"],m:"1.1",q:"I don’t mean to say that I know, of my own knowledge, what there is particularly dead about a door-nail",hint:"It is on the first page, and it is about ironmongery.",
+ why:"A preacher does not usually begin by admitting that he does not know. The joke makes us like him, and we listen harder when he turns serious.",
+ use:"The narrator opens by confessing that he does not know “what there is particularly dead about a door-nail”, and because he has made us laugh first, his judgements later sound like a friend’s."},
+"idea.R":{say:"If each of us is kind, the problem is solved.",fit:["q16","q77"],m:"3.6",q:"stretching out its hand towards the city",hint:"Where does the Spirit point when it warns about Doom?",
+ why:"It points at a whole city, not at one man. Scrooge can save Tim. He cannot save Ignorance and Want by himself.",
+ use:"The ending mends one household, but the Ghost of Christmas Present aims its warning “towards the city”, which suggests that private kindness is only the beginning of what Dickens is asking for."},
+"idea.P":{say:"In this book, the poor are poor but happy.",fit:["q42","q48"],m:"4.3",q:"the whole quarter reeked with crime, with filth, and misery",hint:"Scrooge follows the Phantom to a part of the city he has never been in.",
+ why:"Nobody blesses anybody here. The Cratchits show what poverty has not managed to destroy; old Joe’s street shows what it does destroy.",
+ use:"The Cratchits are “happy, grateful, pleased with one another”, but Dickens also takes us to a quarter that “reeked with crime, with filth, and misery”, so their happiness is a victory over poverty and no excuse for it."},
+"idea.G":{say:"Scrooge hoards because he loves money.",fit:["q03","q32"],m:"2.5",q:"You fear the world too much",hint:"Belle has a kinder explanation. What does she say is behind the greed?",
+ why:"Belle sees a frightened man. If she is right, money is a wall that he has built, and his greed is closer to panic than to pleasure.",
+ use:"The narrator’s list of greedy verbs makes Scrooge a monster, but Belle’s “You fear the world too much” makes him a frightened man, and a frightened man can be reached."},
+"idea.K":{say:"In this book, kindness always works.",fit:["q08","q29"],m:"1.2",q:"I am sorry, with all my heart, to find you so resolute.",hint:"Somebody is kind in Stave 1, and gets nowhere.",
+ why:"Fred is as warm as he will ever be, and the door stays shut. It takes four ghosts to open it. Kindness can only offer: somebody has to accept.",
+ use:"Fred’s invitation is refused in Stave 1, when he is “sorry, with all my heart, to find you so resolute”, and it still stands in Stave 5: Fred has not changed, and Scrooge has."},
+"idea.I":{say:"Scrooge chose to be alone.",fit:["q04","q06"],m:"2.2",q:"A solitary child, neglected by his friends, is left there still.",hint:"“Solitary” is used of him twice. When is the other time?",
+ why:"“Solitary” comes back, and this time it is something done to him. He was left alone before he ever learned to like it.",
+ use:"Dickens uses “solitary” for the old man in Stave 1 and for the child in Stave 2, so what looked like a choice begins to look like a habit he learned when he had none."},
+"idea.T":{say:"It is never too late to change.",fit:["q66","q69"],m:"1.6",q:"had lost the power for ever",hint:"Look out of Scrooge’s window at the end of Stave 1.",
+ why:"For the phantoms it is too late. They want to help the woman on the doorstep and they cannot. The hope in Stave 5 only counts because of them.",
+ use:"Scrooge is given time “to make amends in”, but the phantoms outside his window “had lost the power for ever”, so Dickens presents change as possible only while there is somebody alive to do it."},
+"idea.C":{say:"Christmas makes people kind.",fit:["q08","q79"],m:"3.2",q:"who do their deeds of passion, pride, ill-will, hatred, envy, bigotry, and selfishness in our name",hint:"Scrooge argues with the Spirit about bakers’ shops. What does it say about people who claim to know it?",
+ why:"The Spirit of Christmas itself warns that people use its name for cruelty. A date in the calendar does nothing on its own.",
+ use:"The Ghost complains of people who act with “selfishness in our name”, so for Dickens the test of Christmas is how people treat each other, however loudly they keep it."},
+"idea.F":{say:"In this book, home is where people are safe.",fit:["q42","q64"],m:"2.3",q:"I was not afraid to ask him once more if you might come home",hint:"Fan brings good news. What does it tell us about the years before?",
+ why:"She was “not afraid” on “one dear night”. On other nights, she was. Dickens lets a happy child tell us something she does not mean to.",
+ use:"Fan is overjoyed, but she remembers the one night when she “was not afraid” to ask her father a question, so Dickens hints at a home that had not been safe for either child."},
+"motif.cold":{say:"Cold always means a cold heart.",fit:["q05","q07"],m:"3.2",q:"yet was there an air of cheerfulness abroad",hint:"It is snowing on Christmas morning in Stave 3. How are the people in the street?",
+ why:"The weather is as bad as ever, and people are throwing snowballs in it. Cold does no harm to people who are warm to each other.",
+ use:"In Stave 3 there is “nothing very cheerful in the climate or the town”, and still “an air of cheerfulness abroad”: warmth in this book comes from people, whatever the weather."},
+"motif.light":{say:"Light stands for goodness.",fit:["q19","q47"],m:"1.4",q:"a dismal light about it, like a bad lobster in a dark cellar",hint:"Something is glowing on Scrooge’s front door.",
+ why:"This light comes from something rotten. It is comic and nasty together, and it is the first strange light that Scrooge sees.",
+ use:"Before the Spirits’ clear light, there is Marley’s: “a dismal light”, “like a bad lobster in a dark cellar”. Dickens makes even truth look unpleasant at first, to a man who prefers the dark."},
+"motif.chains":{say:"We each forge our own chain, alone.",fit:["q14","q15"],m:"1.6",q:"some few (they might be guilty governments) were linked together",hint:"Look at the crowd of phantoms. Not all of them are chained singly.",
+ why:"In a pair of brackets, Dickens moves from one mean man to the people who run a country. Some guilt is shared.",
+ use:"Marley forged his own chain “link by link”, but in the air outside are “guilty governments” who were “linked together”, and the aside turns a story about one miser into a point about those in power."},
+"motif.money":{say:"Money does nothing but harm.",fit:["q31","q61"],m:"5.2",q:"Come back with him in less than five minutes and I’ll give you half-a-crown!",hint:"What does Scrooge promise the boy in the street?",
+ why:"In Stave 1, Scrooge grudged Bob “half-a-crown” for a whole day’s holiday. Here he offers the same coin to a stranger for five minutes’ running.",
+ use:"The “half-a-crown” that Scrooge grudged his clerk in Stave 1 is promised to a boy in Stave 5, so the coin has not changed, and Dickens shows that money is as good or as bad as the hand that holds it."},
+"motif.food":{say:"Food means joy, and people eating together.",fit:["q35","q40"],m:"1.3",q:"Scrooge took his melancholy dinner in his usual melancholy tavern",hint:"The richest man in the book has a meal in Stave 1. Where?",
+ why:"“Melancholy” is said twice in one sentence. He can afford any dinner in London, and he reads his banker’s-book while he eats it.",
+ use:"Scrooge can buy any meal he likes and eats a “melancholy dinner” in a “melancholy tavern”, while the Cratchits share one small goose, so Dickens measures a feast by the company."},
+"motif.time":{say:"There is always time to put things right.",fit:["q66","q69"],m:"1.5",q:"no space of regret can make amends for one life’s opportunity misused",hint:"Marley uses the words “make amends” too. What does he say about them?",
+ why:"The same two words, “make amends”, are impossible for Marley and possible for Scrooge. What divides them is that one of them is alive.",
+ use:"Marley says that “no space of regret can make amends”, and Stave 5 begins with a man who has time “to make amends in”: Dickens repeats the words so that we feel how nearly Scrooge missed it."}
+};
+const WIND_FACT={
+"c-poorlaw":{m:"5.3",q:"A great many back-payments are included in it",t:"Scrooge pays what he owes, and the workhouse is still there. Dickens has changed one man. The law is left for the reader."},
+"c-malthus":{m:"3.1",q:"A tremendous family to provide for!",t:"The Spirit has more than eighteen hundred brothers, and Scrooge mutters about the cost. It is the argument about population again, turned into a joke at his expense."},
+"c-children":{m:"3.3",q:"We’d a deal of work to finish up last night",t:"Martha is an apprentice, and she says it cheerfully on her way in. Young people did not only work in mines: this one has been kept from her family until Christmas morning."},
+"c-ragged":{m:"2.2",q:"A solitary child, neglected by his friends, is left there still.",t:"This boy has a school and books, and he is neglected all the same. Dickens asks for more than lessons: somebody has to care whether the child is there."},
+"c-hungry":{m:"1.6",q:"they might be guilty governments",t:"One pair of brackets, and the blame reaches the people in charge. In years when Parliament would not hear a petition, some readers would have seen the point."},
+"c-work":{m:"4.5",q:"so merciless a creditor",t:"Scrooge’s work also reaches people who never enter his office. Caroline’s family owe him money, and his death is the best news they have had."},
+"c-childhood":{m:"3.3",q:"Peter might have known, and very likely did, the inside of a pawnbroker’s",t:"A family short of money sends a boy to pawn its things. The narrator says it lightly, “might have” and “very likely”, and leaves us to picture Peter at the counter."},
+"c-writer":{m:"3.2",q:"You would deprive them of their means of dining every seventh day",t:"Poor families had their dinners cooked in the bakers’ ovens. In 1836 Dickens had written a pamphlet against a plan to shut such places on Sundays. He lets Scrooge, of all people, make his case."},
+"c-festival":{m:"3.4",q:"every man among them hummed a Christmas tune",t:"No tree, no goose and no card: only men on a ship in the dark. Christmas in this book can be kept with nothing at all."},
+"c-charity":{m:"4.6",q:"And He took a child, and set him in the midst of them.",t:"Somebody in the Cratchits’ house is reading from the Gospel of Mark. Tim’s place is empty, and the words put a child in the middle of the room."},
+"c-novella":{m:"5.6",q:"it was always said of him, that he knew how to keep Christmas well",t:"One night fills five staves. The rest of his life takes a paragraph, and the word “always” does the work of all those years."},
+"c-ghost":{m:"1.5",q:"There’s more of gravy than of grave about you",t:"The scene is frightening and the pun is dreadful. The narrator says that Scrooge jokes to keep down his terror, so the comedy is a sign of fear."},
+"c-allegory":{m:"2.1",q:"would you so soon put out, with worldly hands, the light I give?",t:"Read as allegory, the cap is every way Scrooge has found of not remembering. The Spirit says that passions like his have made it."},
+"c-publish":{m:"3.3",q:"the Insect on the leaf pronouncing on the too much life among his hungry brothers in the dust",t:"The insect on the leaf is comfortable, and looks down. Anybody who could spend five shillings on a book might wonder whether the Spirit means them."},
+"c-piracy":{m:"2.1",q:"I am standing in the spirit at your elbow",t:"The book already sounds spoken. When Dickens stood on a stage and read it aloud, this line came true."}
+};
+
 /* Without the fact, with the fact (Context, one card at a time). For each CONTEXT id: m the moment whose picture stands beside it, line a line from it,
    without: a fair first reading by somebody who does not know the fact (never a silly one). The reading with the fact is the card's own why;
    now is a sentence to put first where why talks about something wider. 25 Dec 2026. */
@@ -12528,7 +12693,7 @@ VIEWS.act=a=>{
   ${panel("stagecraft","How Dickens tells it",plist(pl?pl.how:x.stage,"stage")+(VIEW_GAMES.elbow?`<p class="row">${goBtn("games.elbow","Find the narrator","sm")} ${goBtn("games.desk","How is it said?","sm")}</p>`:""))}
   ${panel("irony","Echoes across the book",plist(x.irony),{d:2})}
   ${panel("key","The lines to know",kq.length?qcards(kq):"")}
-  ${panel("stretch","A question to argue",x.stretch?`<p class="xb-q">${rich(x.stretch)}</p>`:"",{d:3})}
+  ${panel("stretch","A question to argue",argueQ("act."+x.n,x.stretch),{d:3})}
   ${nextStep([next?["Go on to "+actLabel(next.n),"The next stave.",`data-go="act.${next.n}"`]:["Plan an essay","Pick a past question and plan it in Step by step.",`data-go="steps"`],kq[0]?["Explode a line",`Take apart one of the lines to know.`,`data-act="explode" data-q="${kq[0]}"`]:null])}`};
 /* ---------- Read the novella (#read.<stave>[.p<part>|.<paragraph>]), after Hereafter's Play page (9 Dec 2026) ----------
    One moment at a time (the parts in parts.js), never the whole stave in one scroll. Across the top, every moment in the
@@ -12658,6 +12823,8 @@ const ARC_NOTE={changes:"Changes over the novella. In an essay, say where the ch
 const pathHTML=(p,big)=>{const w=arr(p.path).map((x,i)=>[i+1,x]).filter(x=>x[1]);return w.length?`<span class="path${big?" big":""}" role="img" aria-label="${esc((w.length>1?"One word for each stave: ":"In one word: ")+w.map(x=>actLabel(x[0])+", "+x[1]).join("; "))}">${w.map(([n,x])=>`<span class="pw">${big?`<small>${esc(actLabel(n))}</small>`:""}${esc(x)}</span>`).join("")}</span>`:""};
 function personCard(p){
   return `<article class="card person-card" data-p="${p.id}" data-who="${p.id}"><button type="button" class="pc-main" data-go="person.${p.id}">${personArt(p.id)}<b>${esc(p.name)}</b>${p.nick?`<span class="nick">${esc(p.nick)}</span>`:""}<span class="tag">${rich(p.tag||"",{plain:true})}</span><span class="role">${rich(p.role||"",{plain:true})}</span>${pathHTML(p)}${p.arc?`<span class="chip arc arc-${pcls(p.arc)}">${esc(arcLabel[p.arc]||p.arc)}</span>`:""}</button></article>`}
+/* the question to argue, with somewhere to answer it; kept under U.notes.argue */
+const argueQ=(k,q)=>q?`<div class="aq"><p class="xb-q">${rich(q)}</p><p class="aq-way">Take a side in your first sentence. Then give the best line against yourself, and answer it.</p>${ta("notes.argue."+k.replace(/\W/g,"_"),"I would say …",3,"Your answer to the question")}</div>`:"";
 const foilPairs=()=>PPL.map(p=>({p,f:foilOf(p)})).filter(x=>x.f);
 VIEWS.people=()=>{
   const groups=["changes","between","unchanged"].map(k=>({k,list:PPL.filter(p=>p.arc===k)})).filter(g=>g.list.length);
@@ -12688,7 +12855,8 @@ VIEWS.person=a=>{
   ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id))+(themes.length?`<p class="note">These lines carry ${themes.length===1?"one theme":"several themes"}: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""))}
   ${panel("readings","More readings",arr(p.readings).length>2?readingsHTML(arr(p.readings).slice(2)):"",{d:2})}
   ${panel("foil","Set beside",foil?`<p>${esc(p.name)} is set against <b>${esc(foil.person.name)}</b>${foil.why?": "+rich(foil.why):""}</p>${goBtn("person."+foil.id,"See "+foil.person.name,"sm")}`:"",{d:2})}
-  ${panel("stretch","A question to argue",p.stretch?`<p class="xb-q">${rich(p.stretch)}</p>`:"",{d:3})}
+  ${panel("stretch","A question to argue",argueQ("person."+p.id,p.stretch),{d:3})}
+  ${panel("wind","Against the wind",windHTML("person."+p.id),{d:3})}
   ${nextStep([["Play Who said it?","Test yourself on "+p.name+" and the rest.",`data-go="games.who"`],p.key&&QUOTE(arr(p.key)[0])?["Explode a line","Take apart "+p.name+"’s key line.",`data-act="explode" data-q="${arr(p.key)[0]}"`]:null])}`};
 
 const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the evidence supports</dt><dd>${rich(d.known||"")}</dd><dt>What it does not settle, or what complicates it</dt><dd>${rich(d.unknown||"")}</dd><dt>A line you can defend</dt><dd>${cover(rich(d.best||""))}</dd></dl>${d.go?`<p class="row">${goBtn(d.go[0],d.go[1],"sm")}</p>`:""}`,{cls:"debate-fold"});
@@ -12713,7 +12881,8 @@ VIEWS.idea=a=>{
   ${panel("quotes","Every line that carries it",tagged.length?qcards(tagged):"",{d:2})}
   ${panel("readings","Readings",readingsHTML(i.readings),{d:2})}
   ${panel("pastq","Past questions on it",pqs.length?`<ul class="list pastq">${pqs.map(p=>`<li><span class="pq-yr">${esc(p.year||"")}</span> ${rich(p.q)} ${goBtn("steps.essay."+p.id,"Plan it","sm")}</li>`).join("")}</ul>`:"")}
-  ${panel("stretch","A question to argue",i.stretch?`<p class="xb-q">${rich(i.stretch)}</p>`:"",{d:3})}
+  ${panel("stretch","A question to argue",argueQ("idea."+i.id,i.stretch),{d:3})}
+  ${panel("wind","Against the wind",windHTML("idea."+i.id),{d:3})}
   ${nextStep([pqs[0]?["Plan a question on "+i.name.toLowerCase(),"Take it through Step by step.",`data-go="steps.essay.${pqs[0].id}"`]:null,["Look at the quotations","Filter by this theme.",`data-act="qfIdea" data-k="${i.id}"`]])}`};
 ACT.qfIdea=b=>{V.qf.th=b.dataset.k;go("quotes")};
 
@@ -12779,6 +12948,7 @@ const cxCard=(c,i,n)=>{const m=cxMark(c.id),ls=cxLines(c),nx=cxList()[i+1];
    <div class="cx-top">${plateArt("ctx."+c.id,"cx-plate")}<div><p class="cx-kick">${esc(cxEraLab(c.era))} · ${i+1} of ${n} <span class="ao-tag">AO3</span></p><h3 class="cx-title" id="cx-t-${esc(c.id)}">${esc(c.title)}</h3></div></div>
    ${(()=>{const t=String(c.fact||""),i=t.search(/(?<=[.!?])\s+(?=[A-Z“‘])/);return i>0?`<p class="cx-sum">${rich(t.slice(0,i))}</p><details class="cx-facts" open><summary>The facts</summary><p>${rich(t.slice(i).trim())}</p></details>`:`<p class="cx-sum">${rich(t)}</p>`})()}
    ${cxWith(c)}
+   ${wdFact(c)}
    <details class="cx-weave"><summary><span class="cx-lab">Have a go</span> Weave it into a sentence about a line</summary>${ta("notes.ctxw."+c.id,"Name the line, say what it shows, then let this context explain why.",3,"Your sentence weaving in "+c.title)}</details>
    ${(()=>{const d=DYKS.find(x=>x&&x.ctx===c.id);if(!d)return "";const it=dykItem(d);return `<div class="cx-dyk">${dykSym(it)}<div><p class="cx-lab">Did you know?</p><p>${it.title?`<b>${esc(it.title)}.</b> `:""}${rich(it.text)}</p></div></div>`})()}
    ${ls.length?`<div class="cx-see"><p class="cx-lab">See it in the novella</p><div class="row">${ls.map(qchip).join("")}</div></div>`:""}
@@ -12967,7 +13137,7 @@ VIEWS.models=a=>{
   const withModels=[...new Set(MOD.map(m=>m.qid).concat(ESY&&ESY.qid?[ESY.qid]:[]))].map(PQ).filter(Boolean);
   const essay=essayHTML();
   /* one paragraph at a time: a grade to read and a step up to the next, or all of them together */
-  const mgAll=V.mGrade==="all",mSel=ms.find(m=>String(m.grade)===String(V.mGrade))||ms[0],mIx=ms.indexOf(mSel),mUp=ms[mIx+1];
+  const mgAll=V.mGrade==="all",mSel=ms.find(m=>String(m.grade)===String(V.mGrade))||ms[S.show===3?ms.length-1:0],mIx=ms.indexOf(mSel),mUp=ms[mIx+1];
   const graded=!ms.length?"":guess?ms.map(m=>modelCard(m,1)).join(""):`<div class="row mg-pick" role="group" aria-label="Which grade to read"><span class="lab">Grade</span><span class="seg">${segBtns("setGrade",mgAll?"all":String(mSel.grade),ms.map(m=>[String(m.grade),String(m.grade)]).concat([["all","All of them"]]))}</span></div>${mgAll?ms.map(m=>modelCard(m)).join(""):modelCard(mSel,0,ms[mIx-1])+(mUp?`<p class="row"><button type="button" class="btn" data-act="setGrade" data-v="${esc(mUp.grade)}">Now read the grade ${esc(mUp.grade)} paragraph</button></p>`:"")}`;
   return `${head(SITE.paper,"Model answers","Paragraphs at different grades, marked up by objective. They are models to learn from, not the only way to write.")}
   ${MODN?`<p class="advice-label"><span class="badge lab-note">Teaching illustrations</span> ${rich(MODN)}</p>`:""}
@@ -16099,6 +16269,58 @@ IN.sdBt=t=>{const D=V.clsSd;D.t=t.value;$("#sd-bn").innerHTML=sdSay(D.n,sdPaint(
 ACT.sdBdN=b=>{V.clsSd={n:+b.dataset.v,t:""};bdRedraw()};ACT.sdUp=()=>{V.clsSd.up=!V.clsSd.up;bdRedraw()};ACT.sdClr=()=>{V.clsSd={n:V.clsSd.n,t:""};bdRedraw("sd-bt")};
 BOARDS.splice(1,0,["dark","What can you remember?"]);CLS_GROUPS[0][1].splice(1,0,"dark");
 {const _b=boardBody;boardBody=k=>k==="dark"?sdBoard():_b(k)}
+/* ================= AGAINST THE WIND =================
+   For each thread on Trace, the one line that does not fit. The pupil reads what most of the lines suggest, thinks of a line that says otherwise, then turns the wind: the weathercock
+   swings round (ART.rooftops) and the line appears, with one way of getting both into a sentence. It stands on Trace, and on the pages of characters and themes, at Stretch;
+   games.wind has all of them; the class board is Against the wind. Content: WIND (src/content/wind.js). What is typed is kept in U.notes.wind.<key>, dots written as _. */
+const WN=typeof WIND!=="undefined"?WIND:{},WNF=typeof WIND_FACT!=="undefined"?WIND_FACT:{};
+const wdKey=k=>k.replace(/\W/g,"_"),wdOn=()=>V.wd||(V.wd={});
+const wdName=k=>{const [a,b]=k.split(".");return a==="person"?whoName(b):a==="idea"?themeName(b):(MOTIF(b)||{}).name||""};
+/* on a first reading, only when nothing in it looks ahead */
+const wdOk=k=>{const w=WN[k];return !!w&&frAllowed(+w.m[0])&&w.fit.every(f=>QUOTE(f)&&frAllowed(QUOTE(f).act))};
+const wdList=()=>Object.keys(WN).filter(wdOk);
+/* did they think of the same line? three words of it in a row are enough */
+const wdSame=(w,t)=>{const x=sdNorm(t),q=sdNorm(w.q).trim().split(" ");for(let i=0;i+3<=q.length;i++)if(x.includes(" "+q.slice(i,i+3).join(" ")+" "))return true;return false};
+const wdMine=(k,p)=>((nb("wind")||{})[wdKey(k)]||{})[p]||"";
+const wdRef=w=>{const [n,p]=w.m.split(".");return `${actLabel(n)}: ${PRT[n].parts[p-1].t}`};
+function wdBody(k,big){const w=WN[k],on=wdOn()[k],id="notes.wind."+wdKey(k),[n,p]=w.m.split(".");
+  const top=`<p class="wd-most">${on?"Most of the lines say":"Which way does the wind blow? Most of the lines say"}</p><p class="wd-say">${esc(w.say)}</p>${big&&on?"":`<p class="wd-fit">${w.fit.map(f=>big?`<span>“${esc(QUOTE(f).text)}”</span>`:qchip(f)).join(" ")}</p>`}`;
+  if(!on)return `${top}<h4 class="lh">Now find a line that blows the other way</h4>${big?"":`<p>A few words of it will do, or say what happens.</p>${ta(id+".a","One line that does not fit …",2,"A line that does not fit")}`}
+   ${fold("A hint",`<p>${rich(w.hint)}</p>`)}<p class="row"><button type="button" class="btn pri" data-act="wdTurn" data-k="${k}"${big?' data-big="1"':""}>Turn the wind</button></p>`;
+  const mine=wdMine(k,"a");
+  return `${top}<div class="wd-new" role="status" tabindex="-1"><p class="wd-most">And one blows the other way</p><blockquote class="wd-q">“${esc(w.q)}”</blockquote><p class="note">${esc(wdRef(w))}</p>
+    ${!big&&mine?`<p>${wdSame(w,mine)?"<b>That is the line you chose.</b>":"You may have found a different one. If yours pulls against the claim too, you have two."}</p>`:""}<p>${rich(w.why)}</p></div>
+   <h4 class="lh">Write one sentence with room for both</h4>${big?`<p>${hold(rich(w.use,{plain:true}))}</p>`:ta(id+".b","Although …, …",3,"One sentence with room for both")+fold("One way to write it",`<p class="wd-use">${rich(w.use)}</p>`)}
+   ${big?"":`<p class="row">${goBtn("read."+n+".p"+p,"Read this moment","sm")}</p>`}`}
+const wdPic=on=>`<div class="wd-pic"${on?" data-turn":""}>${ART.rooftops||""}</div>`;
+function windHTML(k,o){o=o||{};if(!wdOk(k))return "";
+  return `<section class="wd${o.big?" big":""}" data-wd="${k}"${o.d?` data-d="${o.d}"`:""}>${o.h?`<h3 class="h3 wd-h">${o.h}</h3>`:""}<div class="wd-g"><div>${wdPic(wdOn()[k])}</div><div class="wd-b">${wdBody(k,o.big)}</div></div></section>`}
+/* the picture stays where it is, so that the wind can turn; only the words are drawn again */
+ACT.wdTurn=b=>{const k=b.dataset.k,s=b.closest(".wd");wdOn()[k]=1;const seen=nb("windon")||{};if(!seen[wdKey(k)]){nbSet("windon."+wdKey(k),1);bump("wind");save()}
+  $(".wd-pic",s).setAttribute("data-turn","new");$(".wd-b",s).innerHTML=wdBody(k,!!b.dataset.big);const e=$(".wd-new",s);if(e)try{e.focus({preventScroll:true})}catch(x){}};
+/* the game: every thread, one at a time */
+VIEW_GAMES.wind=()=>{const L=wdList(),T="Against the wind";if(!L.length)return gameHead(T,"")+empty("Read a little further first");
+  const day=Math.floor(Date.now()/864e5),st=GS.wind||(GS.wind={k:L.find((k,i)=>!(nb("windon")||{})[wdKey(L[(i+day)%L.length])])?L.map((_,i)=>L[(i+day)%L.length]).find(k=>!(nb("windon")||{})[wdKey(k)]):L[day%L.length]});
+  if(!L.includes(st.k))st.k=L[0];const seen=nb("windon")||{},nx=L[(L.indexOf(st.k)+1)%L.length];
+  const grp=(lab,p)=>{const l=L.filter(k=>k.startsWith(p));return l.length?`<div class="tr-row"><p class="tr-lab"><span>${lab}</span></p><div class="tr-opts" role="group" aria-label="${lab}">${l.map(k=>`<button type="button" class="tog${seen[wdKey(k)]?" wd-did":""}" data-act="wdPick" data-k="${k}" aria-pressed="${k===st.k}">${esc(wdName(k))}${seen[wdKey(k)]?'<span class="sr">, turned</span>':""}</button>`).join("")}</div></div>`:""};
+  return `${gameHead(T,"Most readers would agree with the claim below. Find the line that does not fit it, then write one sentence with room for both.")}
+   <section class="panel flat">${windHTML(st.k,{h:esc(wdName(st.k))})}<p class="row"><button type="button" class="btn" data-act="wdPick" data-k="${nx}">Next: ${esc(wdName(nx))}</button></p></section>
+   <section class="wd-all"><h3 class="lh">Choose another</h3><p class="note">${Object.keys(seen).length?`You have turned the wind ${Object.keys(seen).length} time${Object.keys(seen).length===1?"":"s"}, out of ${Object.keys(WN).length}.`:`There are ${L.length}.`}</p>${grp("Characters","person.")}${grp("Themes","idea.")}${grp("Motifs","motif.")}</section>
+   ${nextStep([["Strike a balance","Weigh six lines for and against one claim.",`data-go="write.ledger"`],["Whole essays","See a doubt used inside an argument.",`data-go="essays"`]])}`};
+ACT.wdPick=b=>{GS.wind={k:b.dataset.k};rerender();const e=$("#main .wd");if(e){e.scrollIntoView({block:"nearest"});e.tabIndex=-1;try{e.focus({preventScroll:true})}catch(x){}}};
+gameCards.push(["wind","Against the wind","Find the line that does not fit, and make room for it.",()=>wdList().length>0,()=>{const n=Object.keys(nb("windon")||{}).length;return n?n+" of "+Object.keys(WN).length:""}]);
+{const g=GAME_GROUPS.find(g=>g[0]==="think");if(g)g[3].push("wind")}
+/* Trace: under the thread. Characters and themes: beside the question to argue */
+{const _t=VIEWS.trace;VIEWS.trace=(a,b)=>{const k=a?a+"."+b:"person.scrooge",h=_t(a,b),i=h.indexOf('<div class="row">',h.indexOf('<div class="tr-essay">'));return i<0||!h.includes('<div class="tr-essay">')||!WN[k]?h:h.slice(0,i)+windHTML(k,{d:3,h:"Against the wind"})+h.slice(i)}}
+/* a context card, at Stretch: the same fact at work on another line */
+function wdFact(c){const w=WNF[c.id];if(!w||!frAllowed(+w.m[0]))return "";const [n,p]=w.m.split(".");
+  return `<div class="wd-f" data-d="3"><button type="button" class="wd-fp" data-go="read.${n}.p${p}" aria-label="Read ${esc(wdRef(w))}">${slideArt(n,p)}</button><div><p class="cx-lab">The same fact, another line</p><p class="wd-fq">“${esc(w.q)}”</p><p>${rich(w.t)}</p></div></div>`}
+/* the class board: hands up for a line that does not fit, then turn the wind */
+function wdBoard(){const L=wdList();if(!L.length)return empty("Read a little further first");const k=L.includes(V.clsWd)?V.clsWd:(V.clsWd=L[Math.floor(Date.now()/864e5)%L.length]);
+  return `<div class="row"><label class="sr" for="wd-sel">About</label><select id="wd-sel" class="inp" data-ch="wdSel">${L.map(x=>`<option value="${x}"${x===k?" selected":""}>${esc(wdName(x))}</option>`).join("")}</select></div>${windHTML(k,{big:1})}`}
+CH.wdSel=t=>{V.clsWd=t.value;delete wdOn()[t.value];bdRedraw("wd-sel")};
+BOARDS.push(["wind","Against the wind"]);{const g=CLS_GROUPS[1][1];g.splice(g.indexOf("debate")+1,0,"wind")}
+{const _b=boardBody;boardBody=k=>k==="wind"?wdBoard():_b(k)}
 /* ================= A RUN OF BOARDS =================
    Classroom: line up the boards for a lesson, then run them in Board mode from the arrow keys or a clicker. Forward uncovers the next answer, or shows the answer to a hinge
    question, and then goes to the next board. Back covers an answer up again, or goes back a board. The order is kept in U.notes.cls_run, on this computer. */
@@ -16123,7 +16345,7 @@ ACT.brClear=()=>{nbSet("cls_run",[]);V.br=1;brDraw()};
 ACT.brGo=()=>{const k=brRun()[0];if(!k)return;V.cls=k;if(R.dataset.boardmode===undefined)ACT.clsBoardMode();brTo(k)};
 ACT.brMove=b=>{const q=brSeq(),i=q.indexOf(V.cls)+(+b.dataset.v);if(q[i])brTo(q[i])};
 function brStep(d){const q=brSeq(),i=q.indexOf(V.cls),C=$$("#board .cover");
-  if(d>0){const c=C.find(x=>!x.classList.contains("shown"));if(V.cls==="hinge"&&V.clsHo&&!V.clsHo.s)return ACT.bdHinge();if(c){c.classList.add("shown");c.scrollIntoView({block:"nearest"});return}if(q[i+1])return brTo(q[i+1]);toast("That is the last board")}
+  if(d>0){const w=$('#board [data-act="wdTurn"]');if(w)return ACT.wdTurn(w);const c=C.find(x=>!x.classList.contains("shown"));if(V.cls==="hinge"&&V.clsHo&&!V.clsHo.s)return ACT.bdHinge();if(c){c.classList.add("shown");c.scrollIntoView({block:"nearest"});return}if(q[i+1])return brTo(q[i+1]);toast("That is the last board")}
   else{const c=C.filter(x=>x.classList.contains("shown")).pop();if(c){c.classList.remove("shown");return}if(i>0)brTo(q[i-1])}}
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="classroom"||R.dataset.boardmode===undefined||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
   const d=e.key==="ArrowRight"||e.key==="PageDown"?1:e.key==="ArrowLeft"||e.key==="PageUp"?-1:0;if(d){e.preventDefault();brStep(d)}});
@@ -16177,7 +16399,7 @@ AFTER.lesson=()=>{lsBurn()};
 document.addEventListener("toggle",e=>{const d=e.target;if(d instanceof HTMLDetailsElement&&d.classList.contains("ls-t"))V.lsText=d.open},true);
 /* arrow keys, or a clicker, uncover the next answer and then move the lesson on */
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="lesson"||!ROUTE.b||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
-  const f=e.key==="ArrowRight"||e.key==="PageDown",c=f&&$("#board .cover:not(.shown)");if(c){e.preventDefault();c.classList.add("shown");c.scrollIntoView({block:"nearest"});return}
+  const f=e.key==="ArrowRight"||e.key==="PageDown",w=f&&$('#board [data-act="wdTurn"]'),c=f&&$("#board .cover:not(.shown)");if(w){e.preventDefault();ACT.wdTurn(w);return}if(c){e.preventDefault();c.classList.add("shown");c.scrollIntoView({block:"nearest"});return}
   const b=f?$("#ls-next"):e.key==="ArrowLeft"||e.key==="PageUp"?$("#ls-back"):null;if(b){e.preventDefault();b.click()}});
 /* the way in, at the top of Classroom */
 {const _c=VIEWS.classroom;VIEWS.classroom=(a,b)=>_c(a,b).replace('<div class="row cls-tools">',()=>`<div class="ls-way"><p><b>No time to plan?</b> A whole lesson, ready for the board:</p><div class="ls-ws">${LSN.map(x=>`<button type="button" class="btn sm" data-go="lesson.${x.n}">${x.n===6?"One answer":actLabel(x.n)}</button>`).join("")}</div></div><div class="row cls-tools">`)}
@@ -16280,7 +16502,7 @@ const nbPq=id=>PQ(id)?pqName(PQ(id)):"",nbQ=id=>QUOTE(id)?"“"+QUOTE(id).text.s
 /* [path in U.notes, the tool's name, its page, what one key stands for] */
 const NB_FROM=[["plan2","Essay planner","write.plan",nbPq],["openers_text","First sentences","write.open",nbPq],["leap_text","Out of the extract","write.leap",nbPq],["finish","Finish the sentence","people",k=>(PERSON(k)||{}).name||""],["ledger_text","Strike a balance","write.ledger",k=>(BLC.find(x=>x.id===k)||{}).say||""],["slips_text","A paragraph in slips","write.slips",k=>(SLP.find(x=>x.id===k)||{}).next||""],["fade_text","Lose the frame","write.fade",k=>(FDE.find(x=>x.id===String(k).slice(0,-1))||{}).t||""],["drc","Draft and revise","write.drc",nbPq],["worked","Worked examples","write.worked",nbPq],["up_text","Sentence upgrade","write.upgrade",()=>""],["foldin_text","Fold in the context","write.context",()=>""],["aocheck","AO check","write.check",()=>""],
  ["warm_why","How warm is Scrooge?","arcs",()=>""],["ext","Extract to essay","extract",id=>(EXTRACTS.find(x=>x.id===id)||{}).title||""],["pick","Pick the evidence","games.pick",nbPq],["eight.say","Eight for the tree","games.eight",nbPq],["cards","Postcards","games.cards",nbQ],["ladder","Climb the ladder","games.ladder",()=>""],["thennow_line","Then and now","games.thennow",()=>""],["fifteen_line","Fifteen shillings a week","games.fifteen",()=>""],["blackout_why","Blackout","games.blackout",()=>""],["carol_verse","A verse of your own","games.carol",()=>""],
- ["elbow_say","At your elbow","games.elbow",()=>""],["desk_say","The reading desk","games.desk",()=>""],["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["snr.ans","Test soon: one sentence","soon",nbPq],["snr.plan","Test soon: plan","soon",k=>{const [id,x]=String(k).split("_");return nbPq(id)+", "+({a:"my answer",b:"the extract",c:"another stave",d:"and another"}[x]||"")}],["snr.para","Test soon: paragraph","soon",nbPq],["letter_reply","Reply to Scrooge","letter",()=>""]];
+ ["wind","Against the wind","games.wind",k=>wdName(Object.keys(WN).find(x=>wdKey(x)===k)||"motif._")],["argue","A question to argue","people",k=>{const [a,b]=k.split("_");return a==="act"?actLabel(b):wdName(a+"."+b)}],["elbow_say","At your elbow","games.elbow",()=>""],["desk_say","The reading desk","games.desk",()=>""],["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["snr.ans","Test soon: one sentence","soon",nbPq],["snr.plan","Test soon: plan","soon",k=>{const [id,x]=String(k).split("_");return nbPq(id)+", "+({a:"my answer",b:"the extract",c:"another stave",d:"and another"}[x]||"")}],["snr.para","Test soon: paragraph","soon",nbPq],["letter_reply","Reply to Scrooge","letter",()=>""]];
 const nbText=o=>typeof o==="string"?(/\s/.test(o.trim())?[o.trim()]:[]):isObj(o)?Object.values(o).flatMap(nbText):[];
 function nbWritten(){return NB_FROM.flatMap(([path,name,go,key])=>{const o=nb(path);if(!o)return [];
   const rows=typeof o==="string"?[["",o]]:isObj(o)?Object.entries(o):[];return rows.map(([k,v])=>({name,go,what:key(k)||"",t:nbText(v)})).filter(r=>r.t.length)})}

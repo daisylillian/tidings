@@ -952,7 +952,7 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1366, height: 768 });
     const pick = k => page.selectOption("#bd-pick", k), size = s => page.$eval(s, e => parseFloat(getComputedStyle(e).fontSize));
     await goto(page, "classroom"); await page.click('#main [data-act="clsBoardMode"]');
-    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 18, "board mode lists every board");
+    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 19, "board mode lists every board");
     let bad = [];
     for (const k of all) { await pick(k); await page.waitForTimeout(60); const r = await page.evaluate(() => { const b = document.querySelector("#board"), t = [...b.querySelectorAll("p,h4,button,li,dd")].filter(e => e.offsetParent && e.textContent.trim().length > 14 && !e.closest("svg")); return { fits: b.getBoundingClientRect().height >= innerHeight - 60, side: document.documentElement.scrollWidth <= innerWidth, thin: t.filter(e => e.getBoundingClientRect().width < 70).length }; }); if (!r.fits || !r.side || r.thin) bad.push(k + JSON.stringify(r)); }
     ok(!bad.length, "every board fills the screen, and nothing on it is squashed" + (bad.length ? ": " + bad.join(" ") : ""));
@@ -1033,6 +1033,25 @@ const JOURNEYS = {
     await page.click('#main [data-act="sdNudge"]'); const a = await page.textContent("#sd-h"); await page.click('#main [data-act="sdNudge"]'); ok(a !== await page.textContent("#sd-h"), "a nudge, and a different one");
     await page.fill("#sd-t", "clerk. he says i wear the chain i forged"); await done();
     ok(/lit 2 of 6.*Last time it was 6/s.test(await page.textContent("#main .gfb")) && (await page.$$("#main .sd-m li")).length === 4 && /chain I forged/.test(await page.textContent("#main .sd-l")), "the end shows what was missed, a line that was remembered and the last count");
+    clean(errors); await ctx.close();
+  },
+  async "round seventeen: against the wind"() {
+    const { ctx, page, errors } = await fresh(1280); const wind = () => page.$eval("#main .wd-pic", e => e.hasAttribute("data-turn"));
+    await goto(page, "trace.person.tim"); ok(!await page.isVisible("#main .wd"), "at Must know, Trace does not ask it");
+    await page.evaluate(() => document.querySelector('[data-act="show"][data-v="3"],[data-act="setShow"][data-v="3"]').click()); await page.waitForTimeout(200);
+    ok(await page.isVisible("#main .wd") && !await wind(), "at Stretch it stands under the thread, and the wind has not turned");
+    await page.fill("#main .wd textarea", "tim did not care twopence for the toast, he didn't care twopence"); await page.click('#main [data-act="wdTurn"]');
+    ok(await wind() && await page.evaluate(() => document.activeElement.classList.contains("wd-new")), "the weathercock turns, and the new line has the focus");
+    ok(/didn’t care twopence/.test(await page.textContent("#main .wd-q")) && /line you chose/.test(await page.textContent("#main .wd-new")), "it knows when you thought of the same line");
+    await page.fill("#main .wd textarea", "Although Tim blesses everyone, he will not drink to Scrooge."); await page.waitForTimeout(500);
+    await goto(page, "games.wind"); ok(await page.$$eval("#main .wd-all .tog", l => l.length) === Object.keys(C.WIND).length && await page.$$eval("#main .wd-did", l => l.length) === 1, "the game lists every thread and ticks the one done");
+    for (const k of Object.keys(C.WIND)) { await page.click(`#main .wd-all [data-k="${k}"]`); if (await page.$('#main [data-act="wdTurn"]')) await page.click('#main [data-act="wdTurn"]'); if (await page.textContent("#main .wd-q") !== "“" + C.WIND[k].q + "”") ok(false, k + " shows its line"); }
+    ok(await page.$$eval("#main .wd-did", l => l.length) >= Object.keys(C.WIND).length - 1, "every one of them can be turned");
+    await goto(page, "book"); ok(/Although Tim blesses everyone/.test(await page.textContent("#main")), "the sentence is in My notebook");
+    await goto(page, "person.belle.stretch"); await page.fill("details:has(#pn-stretch) textarea", "Because she needs him to see it."); await page.waitForTimeout(500); await page.reload(); await page.waitForTimeout(400);
+    ok(await page.$eval("details:has(#pn-stretch) textarea", e => e.value) === "Because she needs him to see it.", "an answer to the question to argue is kept");
+    await goto(page, "context"); ok(await page.isVisible("#main .wd-f .wd-fq"), "a context card gives the same fact a second line");
+    await goto(page, "models"); ok(/Grade 9/.test(await page.textContent("#main .model .grade")), "at Stretch the models open on the highest grade");
     clean(errors); await ctx.close();
   },
   async "always in reach: Menu, Search and Top"() {
