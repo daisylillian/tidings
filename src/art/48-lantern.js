@@ -397,7 +397,7 @@
   b.push(flakes(6,8,288,320,34,11));
   return `<svg viewBox="0 0 300 380" class="st st-plate st-title st-pc" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H299V379H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
  /* the people and places of this file, handed on to 52-friezes.js */
- Object.assign(ART.kit,{fig,scrooge,night,bob,fred,mrsc,tim,past,present,torch,phantom,ghost,spire,glow,flakes,ragged,child,girl,collar,buttons,scarf,table,grate,sun});
+ Object.assign(ART.kit,{wall,stripes,opendoor,nightSky,shelf,chair,bed,snowy,hand,box,fig,scrooge,night,bob,fred,mrsc,tim,past,present,torch,phantom,ghost,spire,glow,flakes,ragged,child,girl,collar,buttons,scarf,table,grate,sun});
  /* Scrooge at his desk on Boxing Day, writing his letter (#letter). A part of the picture for each stave marked as read (.dk1 to .dk5,
     c28-recap.css): the knocker, Fezziwig's fiddle, the pudding, the bed-curtains put back up, and Bob beside a proper fire. */
  const dk=(n,b)=>`<g class="dk dk${n}">${b}</g>`;

@@ -42,6 +42,10 @@ VIEWS.ideas=()=>`${head(SITE.text,"Themes","Eight themes run through the novella
   ${panel("matrix","How the themes connect",IDL.length?`<p class="note">Most quotations carry more than one theme. Numbers show how many lines in the quotation bank carry each theme in each stave.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Theme</th>${ACTL.map(a=>a.n).map(n=>`<th scope="col">${esc(actLabel(n))}</th>`).join("")}</tr></thead><tbody>${IDL.map(i=>`<tr><th scope="row"><button type="button" class="link" data-go="idea.${i.id}">${esc(i.name)}</button></th>${ACTL.map(a=>a.n).map(n=>`<td>${QB.filter(q=>String(q.act)===String(n)&&arr(q.themes).includes(i.id)).length||""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"",{d:2})}
   ${panel("debates","Debates the novella leaves open",DBT.length?`<p class="note">Each one separates what the text supports from what it cannot settle, then gives a position you can argue.</p>${DBT.map(debateHTML).join("")}`:"")}
   ${nextStep([["Filter the quotations by theme","Every line, sorted by theme.",`data-go="quotes"`],["Past questions on these themes","Pick one and plan it.",`data-go="pastq"`]])}`;
+/* two rooms: a doll's house cut away, the theme in two staves, and the question that joins them (content/rooms.js, art/54-rooms.js) */
+function roomsHTML(i){const r=typeof ROOMS!=="undefined"&&ROOMS[i.id],art=artOf("rooms",i.id);if(!r||!art||(S.first&&![r.a,r.b].every(x=>frAllowed(+x.m[0]))))return "";
+  const cap=x=>`<button type="button" class="rm-c" data-go="read.${x.m.replace(".",".p")}"><span>${esc(actLabel(x.m[0]))}</span> ${esc(x.t)}</button>`;
+  return `<section class="rm"><div class="rm-pic">${art}</div><div class="rm-caps">${cap(r.a)}${cap(r.b)}</div><div class="rm-q"><p class="rm-ask">${rich(r.q)}</p><p class="note">Say it in one sentence first.</p><details class="fold"><summary>One possible answer</summary><div class="fold-body"><p>${rich(r.say)}</p></div></details></div><div class="rm-t">${para(i.summary)}</div></section>`}
 VIEWS.idea=a=>{
   const i=IDEA(a);if(!i)return `${head("Themes","Not found")}${empty("That theme is not in this guide yet","Try the list of themes.")}${goBtn("ideas","Themes")}`;
   const tagged=QB.filter(q=>arr(q.themes).includes(i.id)).map(q=>q.id);
@@ -49,7 +53,7 @@ VIEWS.idea=a=>{
   const pqs=arr(i.pastq).map(PQ).filter(Boolean);
   return `${head("Theme",i.name,i.line)}
   <div class="row act-bar">${IDL.map(x=>`<button type="button" class="btn sm${x.id===i.id?" pri":""}" data-go="idea.${x.id}">${esc(x.name)}</button>`).join("")}</div>
-  ${panel("about","What the theme is",plateArt("idea."+i.id,"side")+para(i.summary))}
+  ${roomsHTML(i)||panel("about","What the theme is",plateArt("idea."+i.id,"side")+para(i.summary))}
   ${panel("through","Through the novella",through.length?`<ol class="through">${through.map(t=>`<li class="through-item"><span class="act-no">${esc(actLabel(t.act))}</span><div><p>${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?qcard(t.qid,{themes:false}):""}</div></li>`).join("")}</ol>`:"")}
   ${panel("quotes","Every line that carries it",tagged.length?qcards(tagged):"",{d:2})}
   ${panel("readings","Readings",readingsHTML(i.readings),{d:2})}
