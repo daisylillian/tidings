@@ -316,4 +316,30 @@
   /* Tiny Tim, who did NOT die, on Scrooge's shoulder */
   +G("translate(203 125) scale(.62)",limb("M-4 -28L-6 -4",5.4,"#5d5a52")+limb("M5 -28L8 -4",5.4,"#5d5a52")+W("#8a6646","M-9 -61C-6 -68 6 -68 9 -61L11 -26H-11Z")+limb("M-8 -58L-20 -68L-25 -84",5.4,"#8a6646")+hand(-26,-87)+limb("M8 -58L20 -66L26 -82",5.4,"#8a6646")+hand(27,-85)+scarf("#bb4540")+G("translate(0 -80)",face(0,0,14,{grin:1})+HAIRS.flat(BLK)))
   +fred(268,178,1,{flip:1,ra:[9,20,-64,25,-80],f:{grin:1,look:2}})+girl(234,182,.62,"#a4433f","#d9b25c",{f:{grin:1,look:-3},la:[-8,-18,-60,-23,-76]})+child(302,182,.62,"#5c6f7a",HAIR,{f:{grin:1,look:-3}}));
+ /* ================= BOB'S FIRE, 480 by 220 =================
+    The one coal of Stave 1, and what becomes of it. ART.hearth(o): o.n coals alight out of o.tot; o.tree, the inside of the tree of
+    scraps; o.goose, o.pudding, o.loaves on the table; o.bob "cold" or "warm"; o.tim true to put him by the fire. Used on the title page
+    (a coal for each seal) and in Fifteen shillings a week (the coal that Bob can pay for). */
+ const lump=(x,y,k,lit)=>G(`translate(${f(x)} ${f(y)}) rotate(${(k*47)%60-30})`,W(lit?["#d9642c","#c94a26","#e2813a"][k%3]:"#3a3631","M-6.6 1L-4.4 -4.8L2 -5.6L6.4 -1.6L5 4L-2.4 5.2Z")+(lit?`<path d="M-3 -1L1 -3.4L3.6 0L0 2.4Z" style="fill:#f6cd6c;stroke:none"/>`:""));
+ ART.hearth=o=>{o=o||{};const tot=o.tot||16,n=Math.max(0,Math.min(tot,o.n||0)),r=n/tot,warm=r>.3,cx=172,by=172;
+  const SLOT=[];[[7,0],[5,1],[4,2]].forEach(([c,row])=>{for(let i=0;i<c;i++)SLOT.push([cx+((i%2?1:-1)*Math.ceil(i/2)+(c%2?0:.5))*12.4,by-9-row*8.4])});
+  const lit=n?Math.max(1,Math.round(SLOT.length*r)):0;
+  const fl=(x,h,w,c)=>`<path class="hf" d="M${x} ${by-14-h}C${x+w*.9} ${by-14-h*.5} ${x+w} ${by-14-h*.2} ${x+w*.7} ${by-12}H${x-w*.7}C${x-w} ${by-14-h*.2} ${x-w*.5} ${by-14-h*.45} ${x} ${by-14-h}Z" style="fill:${c}"/>`;
+  const F=lit>1?[[-26,.62,10],[-10,.95,13],[9,1.1,13],[26,.68,10]].map(([dx,k,w])=>fl(cx+dx,14+64*r*k,w*(.55+.5*r),"#e2813a")).join("")+[[-17,.6,7],[1,.8,9],[18,.6,7]].map(([dx,k,w])=>fl(cx+dx,10+52*r*k,w*(.6+.5*r),"#f6cd6c")).join(""):"";
+  const stone=st,mant=78,b=[];
+  b.push(`<rect width="480" height="220" style="fill:${mix(st,warm?64:58,warm?"#e8c98f":"#a9b6bb")}"/>`+hl(0,480,8,176,12,.2,.3)+W("#8d7752","M0 176H480V220H0Z")+hl(0,480,184,216,9,.6,.3)
+   +`<circle class="an-gl" cx="${cx}" cy="150" r="${f(36+150*r)}" style="fill:${LIT};opacity:${f(.16+.26*r)}"/>`);
+  /* the chimney-breast, the mantelpiece and what stands on it as the fire grows */
+  b.push(W(stone,`M${cx-84} 176V${mant}H${cx+84}V176Z`)+hl(cx-83,cx+83,mant+12,172,12,.2,.35)+W("#e2d6b7",`M${cx-96} ${mant-9}H${cx+96}V${mant+2}H${cx-96}Z`)+W("#2f2c28",`M${cx-52} 176V112Q${cx} 86 ${cx+52} 112V176Z`)
+   +W("#b9ad95",`M${cx-62} 182H${cx+62}V176H${cx-62}Z`)+D(`M${cx-46} ${by}H${cx+46}M${cx-46} ${by-9}V${by+3}M${cx+46} ${by-9}V${by+3}`,2.4,"#8a857b"));
+  b.push(`<defs><clipPath id="hf-c"><path d="M${cx-51} 176V113Q${cx} 88 ${cx+51} 113V176Z"/></clipPath></defs><g clip-path="url(#hf-c)">${F}</g>`+SLOT.slice(0,lit).map(([x,y],i)=>lump(x,y,i,true)).join("")+(lit===0?lump(cx,by-9,1,false):"")+D(`M${cx-46} ${by-8}H${cx+46}M${[-32,-16,0,16,32].map(d=>`${cx+d} ${by-12}V${by}`).join("M")}`,1.6,"#6d675c"));
+  b.push((r>=.2||o.swag?swag(cx-94,cx+94,mant-4,5,8):"")+(r>=.3?candle2(cx-70,mant-9,14)+candle2(cx+70,mant-9,14):W("#f3edda",`M${cx+66} ${mant-9}V${mant-15}H${cx+73}V${mant-9}Z`))+(r>=.5?at(cx-34,mant-22,.44,S.wreath()):"")+(r>=.7?at(cx+32,mant-22,.42,S.bells()):"")+W("#6d4a34",`M${cx-13} ${mant-9}V${mant-13}H${cx-10}V${mant-25}A10 10 0 0 1 ${cx+10} ${mant-25}V${mant-13}H${cx+13}V${mant-9}Z`)+C("qp",cx,mant-25,7)+`<circle cx="${cx}" cy="${mant-25}" r="7" style="fill:none;stroke:${INK};stroke-width:.8"/>`+D(`M${cx} ${mant-25}V${mant-30}M${cx} ${mant-25}H${cx+3.4}`,1));
+  /* the coal-scuttle: empty until the fire is well up */
+  b.push(G("translate(262 196)",W("#6d675c","M-13 -16H13L9 0H-9Z")+D("M-11 -16Q0 -32 11 -16",1.8)+(r>=.45?[0,1,2,3].map(i=>lump(-8+i*5.4,-17-(i%2)*3,i,false)).join(""):"")));
+  b.push(bob(56,205,1.16,warm?{ra:[9,24,-46,35,-52],f:{grin:1,look:3}}:{ra:[6,14,-42,3,-50],la:[-6,-14,-42,-3,-49],f:{sad:1,look:3}}));
+  if(o.tim!==false&&r>=.25)b.push(tim(100,208,1.12,{f:{grin:1,look:-2}}));
+  if(o.table||r>=.6){b.push(table(280,158,74,42));const g=o.table||{pudding:1,goose:r>=.85};if(g.goose)b.push(at(318,143,.56,S.turkey()));else if(g.pudding)b.push(at(318,143,.5,S.pudding()));
+   for(let i=0;i<Math.min(7,g.loaves||0);i++)b.push(W("#c08a4c",`M${286+(i%4)*17} ${158-(i>3?10:0)}v-6q0 -6 7 -6t7 6v6Z`)+D(`M${290+(i%4)*17} ${149-(i>3?10:0)}l2 3M${294+(i%4)*17} ${148-(i>3?10:0)}l2 3`,.7))}
+  if(o.tree)b.push(`<g transform="translate(352 46) scale(1.2)">${o.tree}</g>`);
+  return `<svg viewBox="0 0 480 220" class="st st-plate st-title st-pc hearth" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H479V219H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
 })();

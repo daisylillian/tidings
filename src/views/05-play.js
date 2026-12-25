@@ -95,6 +95,8 @@ VIEWS.read=(a,b)=>{
     <section><p class="lab">This moment</p><p class="rd-num"><b>${w.toLocaleString("en-GB")}</b> words · about ${Math.max(1,Math.round(w/180))} minutes aloud · ${pb-pa+1} paragraphs</p>${goBtn("act."+t.n,"About "+actLabel(t.n),"sm")}</section>
    </aside>
   </div>`};
+/* the moments opened in the reader, so the title page can offer the next one (U.notes.read.seen) */
+AFTER.read=(a,b)=>{const c=$('.rd-pick button[aria-current="true"]');const m=c&&/^read\.(\d)\.p(\d+)$/.exec(c.dataset.go);if(!m)return;const o=momentSeen(),k=m[1]+"."+m[2];if(!o[k]){o[k]=1;nbSet("read.seen",o)}};
 ACT.rdGloss=b=>{const m=b.nextElementSibling;if(!m)return;const on=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",on);m.hidden=!on};
 ACT.rdGl=b=>{nbSet("read.gl",b.dataset.v);save();rerender()};
 ACT.rdHl=b=>{nbSet("read.hl",b.dataset.v);save();rerender()};

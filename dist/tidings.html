@@ -3923,6 +3923,36 @@ html[data-calm] .ln-pic svg{animation:none}
 .ff-t{font-family:var(--f-body);font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.45;max-width:34ch;margin:14px auto}
 html[data-calm] .ff-slip{animation:none}@media (prefers-reduced-motion:reduce){.ff-slip{animation:none}}
 
+/* The title page below the book: Bob's fire and Three for today, then the contents */
+.today{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:28px;align-items:center;margin:6px 0 30px}
+.hth{margin:0}.hth svg{display:block;width:100%;height:auto}
+.hth figcaption{margin:10px 0 0;font-size:.98rem;line-height:1.45}.hth figcaption span{color:var(--muted)}
+.hf{transform-box:fill-box;transform-origin:50% 100%;animation:hf 1.9s ease-in-out infinite alternate}.hf:nth-child(2n){animation-duration:1.4s;animation-delay:-.6s}.hf:nth-child(3n){animation-duration:2.3s;animation-delay:-1.1s}
+@keyframes hf{0%{transform:scale(1,.93)}100%{transform:scale(.95,1.06)}}
+.td-l h2{font-family:var(--f-poster);font-weight:500;font-size:1.9rem;margin:0 0 8px}
+.td-l ol{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--rule-2)}.td-l li{border-bottom:1px solid var(--rule-2)}
+.td-b{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;align-items:center;width:100%;padding:12px 2px;background:none;border:0;text-align:left;color:var(--ink);cursor:pointer}
+.td-e{grid-row:1/span 2;width:40px}.td-e svg{display:block;width:100%;height:auto}
+.td-b b{font-family:var(--f-head);font-weight:500;font-size:1.16rem;line-height:1.25;align-self:end}.td-b>span:last-child{color:var(--muted);line-height:1.35;align-self:start}
+.td-b:hover b{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.toc{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:20px 34px;border-top:3px double var(--rule-2);border-bottom:3px double var(--rule-2);padding:16px 0 14px}
+.toc h3{font-family:var(--f-head);font-weight:500;font-size:1.05rem;color:var(--red);margin:0 0 6px}
+.toc ul{list-style:none;margin:0;padding:0}.toc section:first-child ul{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.toc .cat-e{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:38px;padding:4px 0;border:0;background:none;text-align:left}
+.toc .cat-em{width:26px}.toc .cat-em svg{display:block;width:100%;height:auto}
+.toc .cat-e b{font-family:var(--f-body);font-weight:400;font-size:1.04rem;line-height:1.2}
+.toc .cat-e:hover b{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+@media (max-width:900px){.today{grid-template-columns:1fr;gap:18px}.toc{grid-template-columns:1fr 1fr 1fr}.toc section:first-child{grid-column:1/-1}.toc section:first-child ul{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.toc{grid-template-columns:1fr 1fr;gap:14px 16px}.toc section:first-child ul{grid-template-columns:1fr 1fr;column-gap:16px}.toc .cat-e{min-height:40px}
+ .bk-stats{display:none}.bk-hero{max-width:200px}.bk-hero figcaption span{display:none}.bk-card .bk-emb,.bk-card .bk-sh{display:none}.today{margin-top:0}}
+html[data-calm] .hf{animation:none}@media (prefers-reduced-motion:reduce){.hf{animation:none}}
+@media print{.today{display:none}}
+.hearth .scr-fir{fill:#3a5a45;opacity:1}.hearth .scr-tree{display:inline}
+.bk-more{display:grid;justify-items:center;gap:2px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule-2)}
+@media (min-width:900px){.bk-hero{max-width:262px}.bk-card{justify-content:space-around}}
+@media (max-width:640px){#v-home .pg-cast{display:flex;overflow-x:auto;gap:6px;padding-bottom:8px;scroll-snap-type:x proximity}#v-home .pg-cast li{flex:0 0 112px;scroll-snap-align:start}
+ .td-b{padding:10px 2px}.cat-head .headpiece{display:none}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5177,6 +5207,32 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   /* Tiny Tim, who did NOT die, on Scrooge's shoulder */
   +G("translate(203 125) scale(.62)",limb("M-4 -28L-6 -4",5.4,"#5d5a52")+limb("M5 -28L8 -4",5.4,"#5d5a52")+W("#8a6646","M-9 -61C-6 -68 6 -68 9 -61L11 -26H-11Z")+limb("M-8 -58L-20 -68L-25 -84",5.4,"#8a6646")+hand(-26,-87)+limb("M8 -58L20 -66L26 -82",5.4,"#8a6646")+hand(27,-85)+scarf("#bb4540")+G("translate(0 -80)",face(0,0,14,{grin:1})+HAIRS.flat(BLK)))
   +fred(268,178,1,{flip:1,ra:[9,20,-64,25,-80],f:{grin:1,look:2}})+girl(234,182,.62,"#a4433f","#d9b25c",{f:{grin:1,look:-3},la:[-8,-18,-60,-23,-76]})+child(302,182,.62,"#5c6f7a",HAIR,{f:{grin:1,look:-3}}));
+ /* ================= BOB'S FIRE, 480 by 220 =================
+    The one coal of Stave 1, and what becomes of it. ART.hearth(o): o.n coals alight out of o.tot; o.tree, the inside of the tree of
+    scraps; o.goose, o.pudding, o.loaves on the table; o.bob "cold" or "warm"; o.tim true to put him by the fire. Used on the title page
+    (a coal for each seal) and in Fifteen shillings a week (the coal that Bob can pay for). */
+ const lump=(x,y,k,lit)=>G(`translate(${f(x)} ${f(y)}) rotate(${(k*47)%60-30})`,W(lit?["#d9642c","#c94a26","#e2813a"][k%3]:"#3a3631","M-6.6 1L-4.4 -4.8L2 -5.6L6.4 -1.6L5 4L-2.4 5.2Z")+(lit?`<path d="M-3 -1L1 -3.4L3.6 0L0 2.4Z" style="fill:#f6cd6c;stroke:none"/>`:""));
+ ART.hearth=o=>{o=o||{};const tot=o.tot||16,n=Math.max(0,Math.min(tot,o.n||0)),r=n/tot,warm=r>.3,cx=172,by=172;
+  const SLOT=[];[[7,0],[5,1],[4,2]].forEach(([c,row])=>{for(let i=0;i<c;i++)SLOT.push([cx+((i%2?1:-1)*Math.ceil(i/2)+(c%2?0:.5))*12.4,by-9-row*8.4])});
+  const lit=n?Math.max(1,Math.round(SLOT.length*r)):0;
+  const fl=(x,h,w,c)=>`<path class="hf" d="M${x} ${by-14-h}C${x+w*.9} ${by-14-h*.5} ${x+w} ${by-14-h*.2} ${x+w*.7} ${by-12}H${x-w*.7}C${x-w} ${by-14-h*.2} ${x-w*.5} ${by-14-h*.45} ${x} ${by-14-h}Z" style="fill:${c}"/>`;
+  const F=lit>1?[[-26,.62,10],[-10,.95,13],[9,1.1,13],[26,.68,10]].map(([dx,k,w])=>fl(cx+dx,14+64*r*k,w*(.55+.5*r),"#e2813a")).join("")+[[-17,.6,7],[1,.8,9],[18,.6,7]].map(([dx,k,w])=>fl(cx+dx,10+52*r*k,w*(.6+.5*r),"#f6cd6c")).join(""):"";
+  const stone=st,mant=78,b=[];
+  b.push(`<rect width="480" height="220" style="fill:${mix(st,warm?64:58,warm?"#e8c98f":"#a9b6bb")}"/>`+hl(0,480,8,176,12,.2,.3)+W("#8d7752","M0 176H480V220H0Z")+hl(0,480,184,216,9,.6,.3)
+   +`<circle class="an-gl" cx="${cx}" cy="150" r="${f(36+150*r)}" style="fill:${LIT};opacity:${f(.16+.26*r)}"/>`);
+  /* the chimney-breast, the mantelpiece and what stands on it as the fire grows */
+  b.push(W(stone,`M${cx-84} 176V${mant}H${cx+84}V176Z`)+hl(cx-83,cx+83,mant+12,172,12,.2,.35)+W("#e2d6b7",`M${cx-96} ${mant-9}H${cx+96}V${mant+2}H${cx-96}Z`)+W("#2f2c28",`M${cx-52} 176V112Q${cx} 86 ${cx+52} 112V176Z`)
+   +W("#b9ad95",`M${cx-62} 182H${cx+62}V176H${cx-62}Z`)+D(`M${cx-46} ${by}H${cx+46}M${cx-46} ${by-9}V${by+3}M${cx+46} ${by-9}V${by+3}`,2.4,"#8a857b"));
+  b.push(`<defs><clipPath id="hf-c"><path d="M${cx-51} 176V113Q${cx} 88 ${cx+51} 113V176Z"/></clipPath></defs><g clip-path="url(#hf-c)">${F}</g>`+SLOT.slice(0,lit).map(([x,y],i)=>lump(x,y,i,true)).join("")+(lit===0?lump(cx,by-9,1,false):"")+D(`M${cx-46} ${by-8}H${cx+46}M${[-32,-16,0,16,32].map(d=>`${cx+d} ${by-12}V${by}`).join("M")}`,1.6,"#6d675c"));
+  b.push((r>=.2||o.swag?swag(cx-94,cx+94,mant-4,5,8):"")+(r>=.3?candle2(cx-70,mant-9,14)+candle2(cx+70,mant-9,14):W("#f3edda",`M${cx+66} ${mant-9}V${mant-15}H${cx+73}V${mant-9}Z`))+(r>=.5?at(cx-34,mant-22,.44,S.wreath()):"")+(r>=.7?at(cx+32,mant-22,.42,S.bells()):"")+W("#6d4a34",`M${cx-13} ${mant-9}V${mant-13}H${cx-10}V${mant-25}A10 10 0 0 1 ${cx+10} ${mant-25}V${mant-13}H${cx+13}V${mant-9}Z`)+C("qp",cx,mant-25,7)+`<circle cx="${cx}" cy="${mant-25}" r="7" style="fill:none;stroke:${INK};stroke-width:.8"/>`+D(`M${cx} ${mant-25}V${mant-30}M${cx} ${mant-25}H${cx+3.4}`,1));
+  /* the coal-scuttle: empty until the fire is well up */
+  b.push(G("translate(262 196)",W("#6d675c","M-13 -16H13L9 0H-9Z")+D("M-11 -16Q0 -32 11 -16",1.8)+(r>=.45?[0,1,2,3].map(i=>lump(-8+i*5.4,-17-(i%2)*3,i,false)).join(""):"")));
+  b.push(bob(56,205,1.16,warm?{ra:[9,24,-46,35,-52],f:{grin:1,look:3}}:{ra:[6,14,-42,3,-50],la:[-6,-14,-42,-3,-49],f:{sad:1,look:3}}));
+  if(o.tim!==false&&r>=.25)b.push(tim(100,208,1.12,{f:{grin:1,look:-2}}));
+  if(o.table||r>=.6){b.push(table(280,158,74,42));const g=o.table||{pudding:1,goose:r>=.85};if(g.goose)b.push(at(318,143,.56,S.turkey()));else if(g.pudding)b.push(at(318,143,.5,S.pudding()));
+   for(let i=0;i<Math.min(7,g.loaves||0);i++)b.push(W("#c08a4c",`M${286+(i%4)*17} ${158-(i>3?10:0)}v-6q0 -6 7 -6t7 6v6Z`)+D(`M${290+(i%4)*17} ${149-(i>3?10:0)}l2 3M${294+(i%4)*17} ${148-(i>3?10:0)}l2 3`,.7))}
+  if(o.tree)b.push(`<g transform="translate(352 46) scale(1.2)">${o.tree}</g>`);
+  return `<svg viewBox="0 0 480 220" class="st st-plate st-title st-pc hearth" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H479V219H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
 })();
 
 /* ENGRAVED INITIALS, one ground for each stave (25 Dec 2026). A letter opens each stave, as a printer of 1843 would have set it:
@@ -9615,6 +9671,8 @@ VIEWS.read=(a,b)=>{
     <section><p class="lab">This moment</p><p class="rd-num"><b>${w.toLocaleString("en-GB")}</b> words · about ${Math.max(1,Math.round(w/180))} minutes aloud · ${pb-pa+1} paragraphs</p>${goBtn("act."+t.n,"About "+actLabel(t.n),"sm")}</section>
    </aside>
   </div>`};
+/* the moments opened in the reader, so the title page can offer the next one (U.notes.read.seen) */
+AFTER.read=(a,b)=>{const c=$('.rd-pick button[aria-current="true"]');const m=c&&/^read\.(\d)\.p(\d+)$/.exec(c.dataset.go);if(!m)return;const o=momentSeen(),k=m[1]+"."+m[2];if(!o[k]){o[k]=1;nbSet("read.seen",o)}};
 ACT.rdGloss=b=>{const m=b.nextElementSibling;if(!m)return;const on=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",on);m.hidden=!on};
 ACT.rdGl=b=>{nbSet("read.gl",b.dataset.v);save();rerender()};
 ACT.rdHl=b=>{nbSet("read.hl",b.dataset.v);save();rerender()};
@@ -10771,14 +10829,14 @@ document.addEventListener("click",e=>{const w=e.target.closest&&e.target.closest
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const o=document.querySelector('.scrap[aria-expanded="true"]');if(!o)return;const back=o.parentNode.contains(document.activeElement);scrapsClose();if(back)o.focus()});
 /* the tree on the title page: twelve hooks, a found scrap on each it has earned, in the order they were listed */
 const SCR_HOOK=[[60,30],[46,48],[74,46],[38,66],[60,62],[84,64],[30,86],[50,82],[72,84],[92,86],[40,104],[80,104]];
-function scrapTree(){if(!SCR.length)return "";const g=scrGot(),n=SCR.filter(s=>g[s.id]).length,all=n===SCR.length;
+/* the inside of the tree's drawing (120 by 130): it stands beside the fire on the title page (ART.hearth) */
+function scrapTreeArt(){if(!SCR.length)return "";const g=scrGot(),n=SCR.filter(s=>g[s.id]).length,all=n===SCR.length;
   const orn=SCR.map((s,i)=>{const [x,y]=SCR_HOOK[i%SCR_HOOK.length];return g[s.id]?`<g class="scr-orn" transform="translate(${x-9} ${y-6}) scale(.28)">${(scrSVG(s.sym).match(/<g class="sy[\s\S]*<\/g>(?=<\/svg>)/)||[""])[0]}</g><path class="scr-hook" d="M${x} ${y-9}V${y-5}"/>`:`<circle class="scr-ring" cx="${x}" cy="${y}" r="2.4"/>`}).join("");
-  return `<div class="scr-tree${all?" lit":""}"><svg class="st" viewBox="0 0 120 130" aria-hidden="true" focusable="false">
+  return `<g class="scr-tree${all?" lit":""}">
    <path class="scr-fir" d="M60 4L74 26H66L84 46H72L94 68H80L104 92H86L112 116H8L34 92H16L40 68H26L48 46H36L54 26H46Z"/>
    <path class="scr-fir-h" d="M60 4L74 26H66L84 46H72L94 68H80L104 92H86L112 116H60Z"/>
    <rect class="scr-pot" x="52" y="116" width="16" height="12" rx="1"/>
-   ${all?`<path class="scr-star" d="M60 0l2.4 5 5.4.6-4 3.7 1.1 5.4L60 12l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>`:""}${orn}</svg>
-   <p class="scr-cap"><b>${n} of ${SCR.length} scraps found.</b> ${n?"":"Twelve small pictures are tucked into the pages. "}Each one you tap hangs here.</p></div>`}
+   ${all?`<path class="scr-star" d="M60 0l2.4 5 5.4.6-4 3.7 1.1 5.4L60 12l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>`:""}${orn}</g>`}
 const MAP_FIRST=typeof SITE!=="undefined"&&SITE.first||{};
 /* the numbered parts of the text (staves), in order */
 const STV=()=>ACTL.map(a=>a.n).filter(n=>/^\d+$/.test(String(n))).map(Number);
@@ -11950,31 +12008,28 @@ CH.clsP=t=>{V.clsP=t.value;rerender()};
 
 /* ================= VIEWS: title page and How to use ================= */
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
-/* the three doors: Learn the novella, Practise, The exam */
-const DOORS3=()=>{const due={due:typeof dueToday==="function"?dueToday():0};
- return [
- ["learn","Learn the novella","The story, the characters, the themes and the context, stave by stave.",[["play","The novella"],["people","Characters"],["ideas","Themes"],["context","Context"],["quotes","Quotations"],["trace","Trace"]]],
- ["practise","Practise","Games, review questions and writing practice, a little each day.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
- ["exam","The exam","What the marks are for, past questions and model answers.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
-/* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
-const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
- return [["play","play","Begin the novella","Stave by stave: what happens, how Dickens tells it, and the whole text to read"],["people","people","Meet the characters","Scrooge, the spirits, and everyone they show him"],
- ["ideas","ideas","The themes","Responsibility, poverty, greed, kindness, change and Christmas"],["context","context","Context","1843, the Poor Law, Dickens and Christmas"],
- ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to explode"],["trace","trace","Follow a thread","One character or theme, all the way through"],
- ["glossary","glossary","Glossary","The words for the method"],["steps","steps","Step by step","Five short steps, from the story to a paragraph"],
- ["games.review","review","Review today",due.due?due.due+" due today, then something new":"A few questions on what you learnt earlier"],["games","games","Games",ng?ng+" ways to practise, from Who said it? to Postcards":"Ways to practise"],
- ["write","write","Write","A thesis, a plan, a paragraph, then make it better"],["soon","soon","I have a test soon","Ten minutes, thirty, or the night before"],
- ["exam","exam","Exam room",SITE.paper+": what each mark is for"],["pastq","pastq","Past questions","Every question since 2017, and practice ones"],
- ["decode","decode","Question decoder","Take a question apart before you answer it"],["models","models","Model answers","Paragraphs at different grades, explained"],
- ["organiser","organiser","Organiser","The whole novella on one page"],["planner","planner","Planner","Your weeks between now and the exam"],
- ["book","book","My notebook","Kept lines, notes, seals and your trail"],["classroom","classroom","Classroom","Boards for the front of the room"],
- ["edna","edna","Topper’s list",(EGGS.length||0)+" small secrets hidden in the guide"],["help","help","How to use","Every tool, in a few lines"]]};
+/* Three for today: one thing that is slipping, one that is new, one quick game. Worked out from the saved work, so nothing is asked of the pupil */
+const momentSeen=()=>{const o=nb("read.seen");return isObj(o)?o:{}};
+function nextMoment(){const seen=momentSeen();for(const g of TL_GROUPS())if(frAllowed(g.n))for(const m of g.ms)if(!seen[m.n+"."+m.i])return m;return null}
+function threeToday(){const due=dueToday(),lot=lineOfDay(),nx=nextMoment(),out=[];
+  out.push(due?["Go over what is slipping",due+(due===1?" line is":" lines are")+" due for review.",`data-go="games.review"`,"review"]
+    :lot?["Look hard at one line","“"+lot.text+"”",`data-act="explode" data-q="${lot.id}"`,"pick"]:null);
+  out.push(nx?["Read something new",nx.n+"."+nx.i+", "+nx.t+". About "+Math.max(1,Math.round(partWords(TXT.find(t=>+t.n===+nx.n),nx.i-1)/180))+" minutes aloud.",`data-go="read.${nx.n}.p${nx.i}"`,"prompt"]
+    :["Follow a thread","You have opened every moment. Trace one character through them all.",`data-go="trace"`,"link"]);
+  const yn=nb("yesno_day"),found=isObj(yn)&&yn.d===dayIndex()&&yn.done,G=[["buff","Blind man’s buff"],["chain","Break the chain"],["how","How, When and Where"],["thennow","Then and now"],["gap","Fill the gap"],["prompt","First letters"]],g=G[dayIndex()%G.length];
+  out.push(!S.first&&!found&&ynIds.length?["Play today’s Yes and No","Fred is thinking of something. Ask, and name it.",`data-go="games.yesno"`,"yesno"]:["Play a quick game",g[1]+", about three minutes.",`data-go="games.${g[0]}"`,g[0]]);
+  return out.filter(Boolean)}
+const lineOfDay=()=>{const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));return pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null};
+/* Bob's fire: a coal for each seal earned, and the scraps on the tree beside it (ART.hearth) */
+function hearthHTML(){const n=sealsEarned().length,tot=SEALS.length,g=scrGot(),k=SCR.filter(s=>g[s.id]).length,next=SEALS.find(s=>!sealsEarned().includes(s[0]));
+  if(typeof ART.hearth!=="function")return "";
+  const say=!n?"Bob’s fire is out. Every seal you earn puts a coal on it.":n===1?"One coal, as in Stave 1.":n<tot/2?n+" coals. It is starting to warm the room.":n<tot?n+" coals, and Bob has taken his hands out of his coat.":"Every coal. “Make up the fires”, says Scrooge at last.";
+  return `<figure class="hth">${ART.hearth({n,tot,tree:scrapTreeArt()})}<figcaption><b>${say}</b> ${next&&n<tot?`Next: ${esc(next[2].replace(/^./,c=>c.toLowerCase()))}. `:""}<span>${n} of ${tot} coals, ${k} of ${SCR.length} scraps on the tree.${k?"":" The scraps are small pictures tucked into the pages: tap one and it hangs here."}</span></figcaption></figure>`}
+/* the contents: every page under its group, as the Menu has them, on a few lines */
+const contentsHTML=()=>`<nav class="toc" aria-label="Contents">${TABS.map((g,i)=>`<section><h3>${GROUP_NAMES[i]}</h3><ul>${(i===3?g.concat(ABOUT_LINKS):i===2?g.concat([["pastq","Past questions","Every question since 2017"],["models","Model answers","Paragraphs at different grades"]]):i===1?[["steps","Step by step","Five short steps, from the story to a paragraph"]].concat(g):g.concat([["lantern","Magic lantern","The story in 31 slides"]])).map(([v,l,t])=>`<li><button type="button" class="cat-e" data-go="${v}" title="${esc(t)}">${artOf("emblem",v)||artOf("symbol","lantern")?`<span class="cat-em" aria-hidden="true">${artOf("emblem",v)||artOf("symbol","lantern")}</span>`:""}<b>${esc(l)}</b></button></li>`).join("")}</ul></section>`).join("")}</nav>`;
 VIEWS.home=()=>{
-  const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));const lot=pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null;
-  const res=resumeTarget();
-  const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length;
-  const P=typeof progressStats==="function"?progressStats():null;
+  const lot=lineOfDay(),res=resumeTarget();
   const due={due:typeof dueToday==="function"?dueToday():0};
   const CAST=["scrooge","marley","bob","fred","collectors","past","fan","fezziwig","belle","present","mrsc","tim","children","future","joe"].map(PERSON).filter(Boolean);
   const cast=(CAST.length?CAST:PPL).map(p=>`<li><button type="button" class="pg-c" data-go="person.${p.id}">${personArt(p.id,"pg-mount")}<span class="pg-cn">${esc(p.name)}</span>${p.nick?`<span class="pg-cr">${esc(p.nick)}</span>`:""}</button></li>`).join("");
@@ -11994,9 +12049,7 @@ VIEWS.home=()=>{
    <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
-   ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} staves and looked closer at ${P.looked} of ${QB.filter(q=>q.ex).length} lines</p>`:""}
-   ${typeof scrapTree==="function"?scrapTree():""}
-   <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
+   <p class="bk-more"><button type="button" class="link" data-go="help">How to use this guide</button> <button type="button" class="link" data-sw-open>Save or move my work</button></p>
   </div>
  </div>
  <div class="bk-title prog-leaf">
@@ -12012,9 +12065,10 @@ VIEWS.home=()=>{
   <button type="button" class="lamp" data-egg="lamp" aria-label="A candle on the desk" tabindex="-1">${art("lamp")}</button>
  </div>
 </section>
+<section class="today" aria-labelledby="td-h">${hearthHTML()}<div class="td-l"><h2 id="td-h">Three for today</h2><ol>${threeToday().map(([t,d,at,g])=>`<li><button type="button" class="td-b" ${at}><span class="td-e" aria-hidden="true">${artOf("game",g)}</span><b>${esc(t)}</b><span>${esc(d)}</span></button></li>`).join("")}</ol>${typeof seasonHTML==="function"?seasonHTML():""}</div></section>
 <section class="cat-sec" aria-labelledby="cat-h">
- <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Everything in this guide, in one list.</p></div>
- <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
+ <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">Contents</h2></div>
+ ${contentsHTML()}
 </section>
   ${lot?panel("lot","Line of the day",`<div class="tp-lot" data-who="${esc(lot.who)}"><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The characters, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};

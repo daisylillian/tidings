@@ -1,30 +1,27 @@
 /* ================= VIEWS: title page and How to use ================= */
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
-/* the three doors: Learn the novella, Practise, The exam */
-const DOORS3=()=>{const due={due:typeof dueToday==="function"?dueToday():0};
- return [
- ["learn","Learn the novella","The story, the characters, the themes and the context, stave by stave.",[["play","The novella"],["people","Characters"],["ideas","Themes"],["context","Context"],["quotes","Quotations"],["trace","Trace"]]],
- ["practise","Practise","Games, review questions and writing practice, a little each day.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
- ["exam","The exam","What the marks are for, past questions and model answers.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
-/* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
-const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
- return [["play","play","Begin the novella","Stave by stave: what happens, how Dickens tells it, and the whole text to read"],["people","people","Meet the characters","Scrooge, the spirits, and everyone they show him"],
- ["ideas","ideas","The themes","Responsibility, poverty, greed, kindness, change and Christmas"],["context","context","Context","1843, the Poor Law, Dickens and Christmas"],
- ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to explode"],["trace","trace","Follow a thread","One character or theme, all the way through"],
- ["glossary","glossary","Glossary","The words for the method"],["steps","steps","Step by step","Five short steps, from the story to a paragraph"],
- ["games.review","review","Review today",due.due?due.due+" due today, then something new":"A few questions on what you learnt earlier"],["games","games","Games",ng?ng+" ways to practise, from Who said it? to Postcards":"Ways to practise"],
- ["write","write","Write","A thesis, a plan, a paragraph, then make it better"],["soon","soon","I have a test soon","Ten minutes, thirty, or the night before"],
- ["exam","exam","Exam room",SITE.paper+": what each mark is for"],["pastq","pastq","Past questions","Every question since 2017, and practice ones"],
- ["decode","decode","Question decoder","Take a question apart before you answer it"],["models","models","Model answers","Paragraphs at different grades, explained"],
- ["organiser","organiser","Organiser","The whole novella on one page"],["planner","planner","Planner","Your weeks between now and the exam"],
- ["book","book","My notebook","Kept lines, notes, seals and your trail"],["classroom","classroom","Classroom","Boards for the front of the room"],
- ["edna","edna","Topper’s list",(EGGS.length||0)+" small secrets hidden in the guide"],["help","help","How to use","Every tool, in a few lines"]]};
+/* Three for today: one thing that is slipping, one that is new, one quick game. Worked out from the saved work, so nothing is asked of the pupil */
+const momentSeen=()=>{const o=nb("read.seen");return isObj(o)?o:{}};
+function nextMoment(){const seen=momentSeen();for(const g of TL_GROUPS())if(frAllowed(g.n))for(const m of g.ms)if(!seen[m.n+"."+m.i])return m;return null}
+function threeToday(){const due=dueToday(),lot=lineOfDay(),nx=nextMoment(),out=[];
+  out.push(due?["Go over what is slipping",due+(due===1?" line is":" lines are")+" due for review.",`data-go="games.review"`,"review"]
+    :lot?["Look hard at one line","“"+lot.text+"”",`data-act="explode" data-q="${lot.id}"`,"pick"]:null);
+  out.push(nx?["Read something new",nx.n+"."+nx.i+", "+nx.t+". About "+Math.max(1,Math.round(partWords(TXT.find(t=>+t.n===+nx.n),nx.i-1)/180))+" minutes aloud.",`data-go="read.${nx.n}.p${nx.i}"`,"prompt"]
+    :["Follow a thread","You have opened every moment. Trace one character through them all.",`data-go="trace"`,"link"]);
+  const yn=nb("yesno_day"),found=isObj(yn)&&yn.d===dayIndex()&&yn.done,G=[["buff","Blind man’s buff"],["chain","Break the chain"],["how","How, When and Where"],["thennow","Then and now"],["gap","Fill the gap"],["prompt","First letters"]],g=G[dayIndex()%G.length];
+  out.push(!S.first&&!found&&ynIds.length?["Play today’s Yes and No","Fred is thinking of something. Ask, and name it.",`data-go="games.yesno"`,"yesno"]:["Play a quick game",g[1]+", about three minutes.",`data-go="games.${g[0]}"`,g[0]]);
+  return out.filter(Boolean)}
+const lineOfDay=()=>{const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));return pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null};
+/* Bob's fire: a coal for each seal earned, and the scraps on the tree beside it (ART.hearth) */
+function hearthHTML(){const n=sealsEarned().length,tot=SEALS.length,g=scrGot(),k=SCR.filter(s=>g[s.id]).length,next=SEALS.find(s=>!sealsEarned().includes(s[0]));
+  if(typeof ART.hearth!=="function")return "";
+  const say=!n?"Bob’s fire is out. Every seal you earn puts a coal on it.":n===1?"One coal, as in Stave 1.":n<tot/2?n+" coals. It is starting to warm the room.":n<tot?n+" coals, and Bob has taken his hands out of his coat.":"Every coal. “Make up the fires”, says Scrooge at last.";
+  return `<figure class="hth">${ART.hearth({n,tot,tree:scrapTreeArt()})}<figcaption><b>${say}</b> ${next&&n<tot?`Next: ${esc(next[2].replace(/^./,c=>c.toLowerCase()))}. `:""}<span>${n} of ${tot} coals, ${k} of ${SCR.length} scraps on the tree.${k?"":" The scraps are small pictures tucked into the pages: tap one and it hangs here."}</span></figcaption></figure>`}
+/* the contents: every page under its group, as the Menu has them, on a few lines */
+const contentsHTML=()=>`<nav class="toc" aria-label="Contents">${TABS.map((g,i)=>`<section><h3>${GROUP_NAMES[i]}</h3><ul>${(i===3?g.concat(ABOUT_LINKS):i===2?g.concat([["pastq","Past questions","Every question since 2017"],["models","Model answers","Paragraphs at different grades"]]):i===1?[["steps","Step by step","Five short steps, from the story to a paragraph"]].concat(g):g.concat([["lantern","Magic lantern","The story in 31 slides"]])).map(([v,l,t])=>`<li><button type="button" class="cat-e" data-go="${v}" title="${esc(t)}">${artOf("emblem",v)||artOf("symbol","lantern")?`<span class="cat-em" aria-hidden="true">${artOf("emblem",v)||artOf("symbol","lantern")}</span>`:""}<b>${esc(l)}</b></button></li>`).join("")}</ul></section>`).join("")}</nav>`;
 VIEWS.home=()=>{
-  const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));const lot=pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null;
-  const res=resumeTarget();
-  const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length;
-  const P=typeof progressStats==="function"?progressStats():null;
+  const lot=lineOfDay(),res=resumeTarget();
   const due={due:typeof dueToday==="function"?dueToday():0};
   const CAST=["scrooge","marley","bob","fred","collectors","past","fan","fezziwig","belle","present","mrsc","tim","children","future","joe"].map(PERSON).filter(Boolean);
   const cast=(CAST.length?CAST:PPL).map(p=>`<li><button type="button" class="pg-c" data-go="person.${p.id}">${personArt(p.id,"pg-mount")}<span class="pg-cn">${esc(p.name)}</span>${p.nick?`<span class="pg-cr">${esc(p.nick)}</span>`:""}</button></li>`).join("");
@@ -44,9 +41,7 @@ VIEWS.home=()=>{
    <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
-   ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} staves and looked closer at ${P.looked} of ${QB.filter(q=>q.ex).length} lines</p>`:""}
-   ${typeof scrapTree==="function"?scrapTree():""}
-   <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
+   <p class="bk-more"><button type="button" class="link" data-go="help">How to use this guide</button> <button type="button" class="link" data-sw-open>Save or move my work</button></p>
   </div>
  </div>
  <div class="bk-title prog-leaf">
@@ -62,9 +57,10 @@ VIEWS.home=()=>{
   <button type="button" class="lamp" data-egg="lamp" aria-label="A candle on the desk" tabindex="-1">${art("lamp")}</button>
  </div>
 </section>
+<section class="today" aria-labelledby="td-h">${hearthHTML()}<div class="td-l"><h2 id="td-h">Three for today</h2><ol>${threeToday().map(([t,d,at,g])=>`<li><button type="button" class="td-b" ${at}><span class="td-e" aria-hidden="true">${artOf("game",g)}</span><b>${esc(t)}</b><span>${esc(d)}</span></button></li>`).join("")}</ol>${typeof seasonHTML==="function"?seasonHTML():""}</div></section>
 <section class="cat-sec" aria-labelledby="cat-h">
- <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Everything in this guide, in one list.</p></div>
- <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
+ <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">Contents</h2></div>
+ ${contentsHTML()}
 </section>
   ${lot?panel("lot","Line of the day",`<div class="tp-lot" data-who="${esc(lot.who)}"><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The characters, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};

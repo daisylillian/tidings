@@ -1,0 +1,29 @@
+/* The title page below the book: Bob's fire and Three for today, then the contents */
+.today{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:28px;align-items:center;margin:6px 0 30px}
+.hth{margin:0}.hth svg{display:block;width:100%;height:auto}
+.hth figcaption{margin:10px 0 0;font-size:.98rem;line-height:1.45}.hth figcaption span{color:var(--muted)}
+.hf{transform-box:fill-box;transform-origin:50% 100%;animation:hf 1.9s ease-in-out infinite alternate}.hf:nth-child(2n){animation-duration:1.4s;animation-delay:-.6s}.hf:nth-child(3n){animation-duration:2.3s;animation-delay:-1.1s}
+@keyframes hf{0%{transform:scale(1,.93)}100%{transform:scale(.95,1.06)}}
+.td-l h2{font-family:var(--f-poster);font-weight:500;font-size:1.9rem;margin:0 0 8px}
+.td-l ol{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--rule-2)}.td-l li{border-bottom:1px solid var(--rule-2)}
+.td-b{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;align-items:center;width:100%;padding:12px 2px;background:none;border:0;text-align:left;color:var(--ink);cursor:pointer}
+.td-e{grid-row:1/span 2;width:40px}.td-e svg{display:block;width:100%;height:auto}
+.td-b b{font-family:var(--f-head);font-weight:500;font-size:1.16rem;line-height:1.25;align-self:end}.td-b>span:last-child{color:var(--muted);line-height:1.35;align-self:start}
+.td-b:hover b{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.toc{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:20px 34px;border-top:3px double var(--rule-2);border-bottom:3px double var(--rule-2);padding:16px 0 14px}
+.toc h3{font-family:var(--f-head);font-weight:500;font-size:1.05rem;color:var(--red);margin:0 0 6px}
+.toc ul{list-style:none;margin:0;padding:0}.toc section:first-child ul{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.toc .cat-e{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:38px;padding:4px 0;border:0;background:none;text-align:left}
+.toc .cat-em{width:26px}.toc .cat-em svg{display:block;width:100%;height:auto}
+.toc .cat-e b{font-family:var(--f-body);font-weight:400;font-size:1.04rem;line-height:1.2}
+.toc .cat-e:hover b{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+@media (max-width:900px){.today{grid-template-columns:1fr;gap:18px}.toc{grid-template-columns:1fr 1fr 1fr}.toc section:first-child{grid-column:1/-1}.toc section:first-child ul{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.toc{grid-template-columns:1fr 1fr;gap:14px 16px}.toc section:first-child ul{grid-template-columns:1fr 1fr;column-gap:16px}.toc .cat-e{min-height:40px}
+ .bk-stats{display:none}.bk-hero{max-width:200px}.bk-hero figcaption span{display:none}.bk-card .bk-emb,.bk-card .bk-sh{display:none}.today{margin-top:0}}
+html[data-calm] .hf{animation:none}@media (prefers-reduced-motion:reduce){.hf{animation:none}}
+@media print{.today{display:none}}
+.hearth .scr-fir{fill:#3a5a45;opacity:1}.hearth .scr-tree{display:inline}
+.bk-more{display:grid;justify-items:center;gap:2px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule-2)}
+@media (min-width:900px){.bk-hero{max-width:262px}.bk-card{justify-content:space-around}}
+@media (max-width:640px){#v-home .pg-cast{display:flex;overflow-x:auto;gap:6px;padding-bottom:8px;scroll-snap-type:x proximity}#v-home .pg-cast li{flex:0 0 112px;scroll-snap-align:start}
+ .td-b{padding:10px 2px}.cat-head .headpiece{display:none}}
