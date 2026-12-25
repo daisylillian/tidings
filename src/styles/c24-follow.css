@@ -75,12 +75,12 @@ html[data-calm] .ht-w::before{animation:none}
  .subnav{gap:0 2px!important}.subnav button{padding:4px 7px!important;letter-spacing:.05em!important}
 }
 /* ---------- the exam room's pictures ---------- */
-.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:12px 44px;align-items:center}.xp-c{margin:0}.xp-c svg{display:block;width:100%;height:auto;color:var(--ink)}.xp-c figcaption{font-size:max(var(--fs-min,0px),.86rem);color:var(--muted);text-align:center;margin-top:2px}
+.pap{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:12px 44px;align-items:center}.pap-c{margin:0}.pap-c svg{display:block;width:100%;height:auto;color:var(--ink)}.pap-c figcaption{font-size:max(var(--fs-min,0px),.86rem);color:var(--muted);text-align:center;margin-top:2px}
 .xclock .flick{transform-origin:84px 40px;animation:xcl 3.6s ease-in-out infinite}@keyframes xcl{0%,100%{transform:none}30%{transform:scale(.96,1.05)}55%{transform:scale(1.03,.95)}78%{transform:scale(.98,1.03)}}
 html[data-calm] .xclock .flick{animation:none}@media (prefers-reduced-motion:reduce){.xclock .flick{animation:none}}
 .aos td:nth-child(2){white-space:nowrap}.ao-n{display:inline-block;min-width:1.6em;font-family:var(--f-poster);font-weight:500;font-size:1.3rem;vertical-align:middle}.aos .coins{display:inline-block;width:92px;height:auto;vertical-align:middle}
 .lv-c{display:flex;gap:1px;margin-top:3px}.lv-c svg{width:11px;height:auto}
-@media (max-width:760px){.xp{grid-template-columns:minmax(0,1fr)}.xp-c{max-width:300px;margin-inline:auto}.aos .coins{display:block;width:62px;margin-top:2px}}
+@media (max-width:760px){.pap{grid-template-columns:minmax(0,1fr)}.pap-c{max-width:300px;margin-inline:auto}.aos .coins{display:block;width:62px;margin-top:2px}}
 .thesis-out{font-family:var(--f-poster);font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:1.35;max-width:60ch;margin:14px 0 10px;padding:12px 0;border-block:1px solid var(--rule-2)}
 .gap-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.gap-t label{flex:1 1 100%;font-size:.95rem;color:var(--muted)}.gap-t .inp{flex:1 1 200px;max-width:320px}
 .gt-b .choices:not(.faces):has(>:nth-child(4):last-child),.gtable .choices:not(.faces):has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}

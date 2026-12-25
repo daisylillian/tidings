@@ -62,7 +62,7 @@ function clockHTML(id,mins,label){
   const run=T&&T.id===id;const left=run?T.left:mins*60;
   return `<div class="row clockrow"><span class="clock${left<60&&run?" low":""}" data-clock="${id}">${fmt(left)}</span><button type="button" class="btn sm" data-act="tStart" data-id="${id}" data-m="${mins}">${run&&T.running?"Pause":(run?"Resume":"Start")} timer</button><button type="button" class="btn sm" data-act="tReset" data-id="${id}" data-m="${mins}">Reset</button>${label?`<span class="note">${esc(label)}</span>`:""}</div>`;
 }
-setInterval(()=>{if(!T||!T.running)return;T.left--;$$(`[data-clock="${T.id}"]`).forEach(c=>{c.textContent=fmt(T.left);c.classList.toggle("low",T.left<60)});if(T.left<=0){T.running=false;try{clockStrike();toast(quip("strike","Time"));if(T.id==="timed45")bump("timed")}catch(e){toast("Time")}$$(`[data-act="tStart"][data-id="${T.id}"]`).forEach(b=>b.textContent="Start timer")}},1000);
+setInterval(()=>{if(!T||!T.running)return;T.left--;$$(`[data-clock="${T.id}"]`).forEach(c=>{c.textContent=fmt(T.left);c.classList.toggle("low",T.left<60)});$$(`[data-wax="${T.id}"]`).forEach(c=>c.style.setProperty("--p",(T.left/T.tot).toFixed(4)));if(T.left<=0){T.running=false;try{clockStrike();toast(quip("strike","Time"));if(T.id==="timed45")bump("timed")}catch(e){toast("Time")}$$(`[data-act="tStart"][data-id="${T.id}"]`).forEach(b=>b.textContent="Start timer")}},1000);
 
 /* ---------- recall (the cover) ----------
    Recall hides answers and key words until tapped. cover(html) wraps an answer; kw(word) a key word. Both do nothing when Recall is off. */
@@ -333,8 +333,8 @@ ACT.setYear=b=>{S.year=b.dataset.v;S.timed="auto";S.chosen=true;applySettings();
 ACT.stepsBtn=()=>{if(ROUTE.v==="steps")go(V.fullKey&&V.fullKey!=="steps"?V.fullKey:"home");else go("steps")};
 ACT.setRecall=()=>{S.recall=!S.recall;applySettings();rerender();if($("#dlg").open)exRedraw()};
 ACT.uncover=b=>{b.classList.toggle("shown")};
-ACT.tStart=b=>{const id=b.dataset.id,m=+b.dataset.m;if(T&&T.id===id){T.running=!T.running}else{T={id,left:m*60,running:true}}$$(`[data-act="tStart"][data-id="${id}"]`).forEach(x=>x.textContent=(T.running?"Pause":"Resume")+" timer")};
-ACT.tReset=b=>{const id=b.dataset.id,m=+b.dataset.m;T={id,left:m*60,running:false};$$(`[data-clock="${id}"]`).forEach(c=>{c.textContent=fmt(T.left);c.classList.remove("low")});$$(`[data-act="tStart"][data-id="${id}"]`).forEach(x=>x.textContent="Start timer")};
+ACT.tStart=b=>{const id=b.dataset.id,m=+b.dataset.m;if(T&&T.id===id){T.running=!T.running}else{T={id,left:m*60,tot:m*60,running:true}}$$(`[data-act="tStart"][data-id="${id}"]`).forEach(x=>x.textContent=(T.running?"Pause":"Resume")+" timer")};
+ACT.tReset=b=>{const id=b.dataset.id,m=+b.dataset.m;T={id,left:m*60,tot:m*60,running:false};$$(`[data-wax="${id}"]`).forEach(c=>c.style.setProperty("--p",1));$$(`[data-clock="${id}"]`).forEach(c=>{c.textContent=fmt(T.left);c.classList.remove("low")});$$(`[data-act="tStart"][data-id="${id}"]`).forEach(x=>x.textContent="Start timer")};
 ACT.closeDlg=()=>{$("#dlg").close()};
 ACT.copy=b=>{copyText(b.dataset.t||b.textContent.trim())};
 ACT.markStudied=b=>{const id=b.dataset.p;U.studied[id]=!U.studied[id];save();if(U.studied[id])toastQ("read");rerender()};
