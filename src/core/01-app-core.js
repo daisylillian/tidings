@@ -197,7 +197,7 @@ const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","Timeline"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)]),[["lantern","Magic lantern"]]),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
- write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.context","Fold in context"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise"],["write.timed","50 minutes"]],
+ write:()=>[["write","Write"],["write.thesis","Thesis builder","Thesis"],["write.plan","Essay planner","Plan"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.context","Fold in the context","Fold in context"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise"],["write.timed","50 minutes"]],
  exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["essays","Whole essays"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
@@ -259,7 +259,7 @@ function subnav(r){
   if(!SUB[sec]){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
   const cur=r.v+(r.a&&SUBROUTES.concat(["act"]).includes(r.v)?"."+r.a:"");
-  n.innerHTML=`<span class="sr">${esc(SUB_LABEL[sec]||"Views")}: views</span>`+SUB[sec]().map(([v,l])=>`<button type="button" data-go="${v}" aria-current="${v===cur||(v===r.v&&(v==="play"||v==="lantern"))}">${l}</button>`).join("");
+  n.innerHTML=`<span class="sr">${esc(SUB_LABEL[sec]||"Views")}: views</span>`+SUB[sec]().map(([v,l,short])=>`<button type="button" data-go="${v}" aria-current="${v===cur||(v===r.v&&(v==="play"||v==="lantern"))}">${short||l}</button>`).join("");
   subStrip(n,true);
 }
 /* on a phone five or more views run on one line that slides sideways (look: .subnav in the shared styles); the current one

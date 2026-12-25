@@ -23,7 +23,7 @@ const cwCard=w=>`<ol class="cw-w">${w.map(x=>`<li>${esc(x)}</li>`).join("")}</ol
 /* pupils: three words in, ten questions */
 VIEW_GAMES.class=(a,b)=>{const st=GS.class;
   if(!st)return `${gameHead("Class words","Your teacher has three words on the board. Type them here, and you will get the same ten questions as everybody else.")}
-   <section class="panel flat"><form class="cw-f" data-cw><label for="cw-in">The three words</label><input class="inp" id="cw-in" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="holly goose lantern" value="${esc(V.cwT||"")}"><button type="submit" class="btn pri">Start</button></form>
+   <section class="panel flat"><form class="cw-f" data-cw><label for="cw-in">The three words</label><input class="inp" id="cw-in" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="with a space between them" value="${esc(V.cwT||"")}"><button type="submit" class="btn pri">Start</button></form>
    ${V.cwErr?`<p class="cw-e" role="alert">${esc(V.cwErr)}</p>`:""}<p class="note">The first three letters of each word are enough. Nothing you do here is sent to anybody.</p></section>`;
   if(st.i>=st.list.length)return `${gameHead("Class words","")}${gtEnd({k:"class",act:"cwAgain",again:"Different words",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(x=>x.type==="tf"?`<li><b>${rich(cwAns(x)[0])}</b><span>${rich(cwAns(x)[1])}</span></li>`:missQ(x.q))})}`;
   return `${gameHead("Class words",st.words.join(", ")+".")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${itemHTML(st.list[st.i],st,"cwAns",`<div class="row"><button type="button" class="btn pri" data-act="cwNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};

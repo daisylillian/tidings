@@ -91,6 +91,8 @@
   drc:G("rotate(-9 24 34)",W("#ddcb9d","M7 10H39V54H7Z")+D("M12 18H34M12 25H34M12 32H34M12 39H28",1.6)+D("M10.6 21L35 15.6M10.6 35L35 29",2,"#a3242c"))+G("rotate(5 42 36)",W("#f6eed8","M26 14H58V59H26Z")+D("M31 23H53M31 30H53M31 37H53M31 44H46",1.8)+D("M46 51l2.6 3L54 47.6",2.2,"#4f7a5c")),
   context:S.pudding(),check:S.scales(),fix:S.lens(),timed:S.watch()};
  ART.write={};for(const k in WR)ART.write[k]=emb(WR[k],"em-w-"+k);
+ /* and beside the tool’s own heading */
+ if(ART.page)for(const k in WR)ART.page["write."+k]=ART.write[k];
 
  /* ================= THE POSTCARDS: 360 by 190, one for the preface and one for each stave ================= */
  /* a small round face: hair and hats are laid over it */

@@ -37,7 +37,7 @@ function thSentence(){
   const role=s.kind==="person"?((THS.personRoles&&p&&THS.personRoles[p.id])||THS.roles[p&&p.arc]||THS.roles.between):(THS.ideaRoles[i&&i.id]||"something the novella puts on trial");
   const purp=arr(THS.purposes[i&&i.id]);const pu=purp[Math.min(s.pi,purp.length-1)]||"that the novella asks us to look at how we treat each other";
   const m=(TERM(s.method)||{}).term||s.method;
-  return F.t.replace("{focus}",focus).replace("{role}",role).replace("{method}",m.toLowerCase()).replace("{purpose}",pu)}
+  return F.t.replace("{focus}",focus).replace("{role}",role).replace("{method}",(THS.how&&THS.how[s.method])||m.toLowerCase()).replace("{purpose}",pu)}
 WRITE_VIEWS.thesis=()=>{
   if(!THS)return `${head("Write","Thesis builder","")}${empty("The thesis builder is not written yet")}`;
   const s=thState(),sent=thSentence(),qid=wqid(),path="notes.thesis_text."+qid;
@@ -95,12 +95,12 @@ WRITE_VIEWS.upgrade=()=>{
   if(!UPG.length)return `${head("Write","Sentence upgrade","")}${empty("No sentences yet")}`;
   const st=gstate("upg",()=>({i:0}));st.i=Math.max(0,Math.min(st.i,UPG.length-1));const u=UPG[st.i],shown=nb("up."+u.id),stage=+shown||0;
   return `${head("Write","Sentence upgrade","Take a weak sentence and make it better in two steps: first add a quotation, then say what it does.")}
-  <section class="panel flat upgrade"><p class="count">Sentence ${st.i+1} of ${UPG.length}</p><p class="up-weak"><span class="badge lab-note">The sentence</span> ${esc(u.weak)}</p>
+  <section class="panel flat upgrade">${gtable(u.m?gtSlide(u.m,true,"",true):"",`<p class="count">Sentence ${st.i+1} of ${UPG.length}</p><p class="up-weak"><span class="badge lab-note">The sentence</span> ${esc(u.weak)}</p>
    <label class="lab" for="${fid("notes.up_text."+u.id)}">Your upgrade</label>${ta("notes.up_text."+u.id,"Add a short quotation, then say what it does.",3,"Your upgrade")}
    <div class="row"><button type="button" class="btn${stage<1?" pri":""}" data-act="upShow" data-s="1" aria-pressed="${stage>=1}">${stage>=1?"Hide":"Show"} step one: a quotation</button><button type="button" class="btn${stage===1?" pri":""}" data-act="upShow" data-s="2" aria-pressed="${stage>=2}"${stage<1?" disabled":""}>${stage>=2?"Hide":"Show"} step two: what it does</button></div>
    ${stage>=1?`<div class="gfb"><p class="lab">Better</p><p>${rich(u.better.t)}</p><p class="note">${arr(u.better.moves).map(esc).join(" · ")}</p></div>`:""}
    ${stage>=2?`<div class="gfb"><p class="lab">Best: one possible version, not the only one</p><p>${rich(u.best.t)}</p><p class="note">${arr(u.best.moves).map(esc).join(" · ")}${arr(u.best.ao).length?" · "+arr(u.best.ao).map(a=>`<span class="ao-tag">${esc(a)}</span>`).join(" "):""}</p></div>`:""}
-   <div class="row">${st.i>0?`<button type="button" class="btn" data-act="upGo" data-d="-1">← Previous</button>`:""}${st.i<UPG.length-1?`<button type="button" class="btn" data-act="upGo" data-d="1">Next →</button>`:""}</div></section>${stage>=2&&st.i===UPG.length-1?nowUse("upgrade"):""}`};
+   <div class="row">${st.i>0?`<button type="button" class="btn" data-act="upGo" data-d="-1">← Previous</button>`:""}${st.i<UPG.length-1?`<button type="button" class="btn" data-act="upGo" data-d="1">Next →</button>`:""}</div>`)}</section>${stage>=2&&st.i===UPG.length-1?nowUse("upgrade"):""}`};
 ACT.upShow=b=>{const u=UPG[GS.upg.i],cur=+nb("up."+u.id)||0,s=+b.dataset.s;nbSet("up."+u.id,cur>=s?s-1:s);save();rerender()};
 ACT.upGo=b=>{GS.upg.i+=+b.dataset.d;rerender()};
 
@@ -227,10 +227,10 @@ const fdS=()=>V.fd||(V.fd={i:Math.max(0,FDL.findIndex(x=>!(nb("foldin")||{})[x.i
 WRITE_VIEWS.context=()=>{if(!FDL.length)return `${head("Write","Fold in the context","")}${empty("Not written yet")}`;
   const T=fdS(),x=FDL[T.i],done=nb("foldin")||{},c=CTX.find(y=>y.id===x.ctx),pic=gtSlide(x.m,true,"",true);
   return `${head("Write","Fold in the context","Context earns marks (AO3) when it helps to explain something in the text. One fact, three sentences: choose the one that uses it.")}
-  <div class="row" role="group" aria-label="Choose a point">${FDL.map((y,k)=>`<button type="button" class="tog" data-act="fdGo" data-i="${k}" aria-pressed="${k===T.i}">${esc(y.focus)}${done[y.id]?" ✓":""}</button>`).join("")}</div>
+  <div class="qfc">${qfcRow("Point",FDL.map((y,k)=>[String(k),y.focus+(done[y.id]?" ✓":"")]),String(T.i),"fdGo")}</div>
   <section class="panel flat">${gtable(pic,`<div class="fd-f"><h3 class="lh">The fact</h3><p>${rich(x.fact)}</p></div>
    <div class="fd-w" role="group" aria-label="Three ways to use it">${x.ways.map((w,k)=>`<button type="button" class="opt fd-o${T.pick!==""?(w.k==="fold"?" right":+T.pick===k?" wrong":""):""}" data-act="fdPick" data-k="${k}"${T.pick!==""?" disabled":""}>${T.pick!==""?`<b>${FD_K[w.k]}</b>`:""}<span>${rich(w.t,{plain:true})}</span>${T.pick!==""?`<small>${rich(w.why,{plain:true})}</small>`:""}</button>`).join("")}</div>`)}
-   ${T.pick!==""?`<div class="fd-n"><h3 class="lh">Now you</h3><p>${rich(x.now)}</p>${ta("notes.foldin_text."+x.id,"Dickens … because …",3,"Your sentence with the context folded in")}<p class="note">Read it back without the fact. If the point is weaker, the fact is doing its job.</p><div class="row">${T.i<FDL.length-1?`<button type="button" class="btn pri" data-act="fdGo" data-i="${T.i+1}">Next point</button>`:""}${c?goBtn("context","Find another fact","sm"):""}</div></div>`:""}</section>
+   ${T.pick!==""?`<div class="fd-n"><h3 class="lh">Now you</h3><p>${rich(x.now)}</p>${ta("notes.foldin_text."+x.id,"Dickens … because …",3,"Your sentence with the context folded in")}<p class="note">Read it back without the fact. If the point is weaker, the fact is doing its job.</p><div class="row">${T.i<FDL.length-1?`<button type="button" class="btn pri" data-act="fdGo" data-k="${T.i+1}">Next point</button>`:""}${c?goBtn("context","Find another fact","sm"):""}</div></div>`:""}</section>
   ${nextStep([["Sentence upgrade","Make a weak sentence stronger, two steps at a time.",`data-go="write.upgrade"`],["Past questions","Try it on a real question.",`data-go="pastq"`]])}`};
-ACT.fdGo=b=>{V.fd={i:+b.dataset.i,pick:""};rerender();window.scrollTo(0,0)};
+ACT.fdGo=b=>{V.fd={i:+b.dataset.k,pick:""};rerender();window.scrollTo(0,0)};
 ACT.fdPick=b=>{const T=fdS(),x=FDL[T.i],ok=x.ways[+b.dataset.k].k==="fold";T.pick=b.dataset.k;if(ok){nbSet("foldin."+x.id,1);save()}toastQ(ok?"right":"wrong");const y=scrollY;rerender();scrollTo(0,y)};

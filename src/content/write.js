@@ -5,6 +5,8 @@ const THESIS={
   {k:"a",label:"Dickens presents … as …",t:"Dickens presents {focus} as {role}, using {method} to suggest {purpose}."},
   {k:"b",label:"Through …",t:"Through {focus}, Dickens uses {method} to argue {purpose}."},
   {k:"c",label:"How far …",t:"To a large extent, {focus} shows {purpose}, because Dickens uses {method} to make the reader see it."}],
+ /* how each method reads inside the sentence */
+ how:{motif:"a repeated image",symbol:"a symbol",contrast:"contrast",foil:"a contrast between two people",repetition:"repetition",allegory:"allegory","cyclical-structure":"a story that comes back to where it began","narrative-voice":"the narrator’s voice"},
  methods:["motif","symbol","contrast","foil","repetition","allegory","cyclical-structure","narrative-voice"],
  roles:{changes:"someone who learns, slowly and then completely",unchanged:"a fixed point that shows up Scrooge",between:"someone whose fate depends on another’s choices"},
  personRoles:{scrooge:"a man who learns, slowly and then completely",marley:"a warning of what Scrooge will become",fred:"the warmth Scrooge has shut out",bob:"the cost of Scrooge’s meanness, borne cheerfully",mrsc:"a mother who will not pretend to forgive",tim:"the child whose life depends on Scrooge’s choices",fan:"the love Scrooge once had and lost",fezziwig:"the employer Scrooge could have been",belle:"the life Scrooge gave up for money",past:"memory, gentle and unsparing",present:"plenty that must be shared",future:"the silence at the end of a wasted life",children:"society’s neglected children, made visible"},
@@ -20,19 +22,19 @@ const THESIS={
   F:["that neglected children become a whole society’s problem","that love in a family matters more than wealth"]}
 };
 const UPGRADES=[
-{id:"u01",weak:"Scrooge is mean.",
+{id:"u01",m:"1.1",weak:"Scrooge is mean.",
  better:{t:"Scrooge is presented as mean: Bob’s fire is so small “it looked like one coal”.",moves:["Add a quotation"]},
  best:{t:"Dickens turns Scrooge’s meanness into a condition of Bob’s work: the hyperbole of a fire that “looked like one coal” is comic and cruel at once, and it sets up the new coal-scuttle of Stave 5.",moves:["Zoom in on a word","Say what it does","Link to a later moment"],ao:["AO1","AO2"]}},
-{id:"u02",weak:"Scrooge changes at the end.",
+{id:"u02",m:"4.7",weak:"Scrooge changes at the end.",
  better:{t:"By the end Scrooge says “I am not the man I was.”",moves:["Add a quotation"]},
  best:{t:"Dickens proves Scrooge’s change in action as well as words: the vow “I will honour Christmas in my heart” becomes a raise for Bob and care for Tim, so we can judge the change over years.",moves:["Set two moments side by side","Say what the contrast shows"],ao:["AO1","AO2"]}},
-{id:"u03",weak:"The Cratchits are poor but happy.",
+{id:"u03",m:"3.3",weak:"The Cratchits are poor but happy.",
  better:{t:"The Cratchits are happy even though the goose is “Eked out by apple-sauce and mashed potatoes”.",moves:["Add a quotation"]},
  best:{t:"The verb “Eked” lets the reader feel the work of making food enough, so the Cratchits’ happiness is real but never makes their poverty smaller.",moves:["Zoom in on a word","Hold two ideas together"],ao:["AO1","AO2"]}},
-{id:"u04",weak:"Dickens wanted to help the poor.",
+{id:"u04",m:"3.6",weak:"Dickens wanted to help the poor.",
  better:{t:"Dickens wanted readers to help the poor, which is why the Spirit shows Ignorance and Want.",moves:["Tie context to a moment"]},
  best:{t:"Written after reports on child labour exposed conditions in mines and workshops, the allegory of Ignorance and Want makes the reader look at neglected children, and the Spirit’s “Doom, unless the writing be erased” leaves the choice with society.",moves:["Context that changes the reading","Say who must act"],ao:["AO1","AO3"]}},
-{id:"u05",weak:"Fred is nice.",
+{id:"u05",m:"1.2",weak:"Fred is nice.",
  better:{t:"Fred is kind and calls Christmas “a kind, forgiving, charitable, pleasant time”.",moves:["Add a quotation"]},
  best:{t:"Dickens makes Fred a foil to his uncle: the easy list “kind, forgiving, charitable, pleasant” offers everything Scrooge refuses, and Fred’s refusal to quarrel puts that forgiveness into practice.",moves:["Name the method","Say what it does"],ao:["AO1","AO2"]}}];
 const REVISE_TASKS=[

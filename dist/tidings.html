@@ -4277,6 +4277,16 @@ html[data-calm] .ht-w::before{animation:none}
  .edna-peek{right:128px;width:48px;height:39px}
  .subnav{gap:0 2px!important}.subnav button{padding:4px 7px!important;letter-spacing:.05em!important}
 }
+/* ---------- the exam room's pictures ---------- */
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:12px 44px;align-items:center}.xp-c{margin:0}.xp-c svg{display:block;width:100%;height:auto;color:var(--ink)}.xp-c figcaption{font-size:max(var(--fs-min,0px),.86rem);color:var(--muted);text-align:center;margin-top:2px}
+.xclock .flick{transform-origin:84px 40px;animation:xcl 3.6s ease-in-out infinite}@keyframes xcl{0%,100%{transform:none}30%{transform:scale(.96,1.05)}55%{transform:scale(1.03,.95)}78%{transform:scale(.98,1.03)}}
+html[data-calm] .xclock .flick{animation:none}@media (prefers-reduced-motion:reduce){.xclock .flick{animation:none}}
+.aos td:nth-child(2){white-space:nowrap}.ao-n{display:inline-block;min-width:1.6em;font-family:var(--f-poster);font-weight:500;font-size:1.3rem;vertical-align:middle}.aos .coins{display:inline-block;width:92px;height:auto;vertical-align:middle}
+.lv-c{display:flex;gap:1px;margin-top:3px}.lv-c svg{width:11px;height:auto}
+@media (max-width:760px){.xp{grid-template-columns:minmax(0,1fr)}.xp-c{max-width:300px;margin-inline:auto}.aos .coins{display:block;width:62px;margin-top:2px}}
+.thesis-out{font-family:var(--f-poster);font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:1.35;max-width:60ch;margin:14px 0 10px;padding:12px 0;border-block:1px solid var(--rule-2)}
+.gap-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.gap-t label{flex:1 1 100%;font-size:.95rem;color:var(--muted)}.gap-t .inp{flex:1 1 200px;max-width:320px}
+.gt-b .choices:not(.faces):has(>:nth-child(4):last-child),.gtable .choices:not(.faces):has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -5118,6 +5128,8 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   drc:G("rotate(-9 24 34)",W("#ddcb9d","M7 10H39V54H7Z")+D("M12 18H34M12 25H34M12 32H34M12 39H28",1.6)+D("M10.6 21L35 15.6M10.6 35L35 29",2,"#a3242c"))+G("rotate(5 42 36)",W("#f6eed8","M26 14H58V59H26Z")+D("M31 23H53M31 30H53M31 37H53M31 44H46",1.8)+D("M46 51l2.6 3L54 47.6",2.2,"#4f7a5c")),
   context:S.pudding(),check:S.scales(),fix:S.lens(),timed:S.watch()};
  ART.write={};for(const k in WR)ART.write[k]=emb(WR[k],"em-w-"+k);
+ /* and beside the tool’s own heading */
+ if(ART.page)for(const k in WR)ART.page["write."+k]=ART.write[k];
 
  /* ================= THE POSTCARDS: 360 by 190, one for the preface and one for each stave ================= */
  /* a small round face: hair and hats are laid over it */
@@ -5639,6 +5651,31 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
 <circle class="mf-pup" cx="145" cy="246" r="1"/><circle class="mf-pup" cx="155" cy="246" r="1"/>
 <path class="mf-line" d="M141.5 242.5Q145 241 148 242.5M152 242.5Q155 241 158.5 242.5M150 247V253.5Q148.6 254.6 147.2 253.8M145.4 259Q150 260.2 154.6 259M140 252Q141 258 145 262M160 252Q159 258 155 262"/>
 </svg>`;
+
+/* EXAM ROOM PICTURES
+   · ART.examclock  a candle clock: one hour and forty-five minutes of candle, marked off for the two halves of Paper 1
+   · ART.coins(n)   n marks as a short pile of coins, in rows of six */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit)return;
+ const {C,E,R,D,W,hatch}=ART.kit,INK=ART.kit.INK;
+ const T=(x,y,t,s,a)=>`<text x="${x}" y="${y}" style="font:${s||"500 13px"} var(--f-body);fill:${INK};text-anchor:${a||"start"}">${t}</text>`;
+ /* 2.2 units a minute: 105 minutes of wax from y 48 to y 279 */
+ const Y=m=>48+m*2.2,BX=62,BW=44;
+ const band=(a,b,c)=>`<rect x="${BX}" y="${Y(a)}" width="${BW}" height="${(b-a)*2.2}" style="fill:${c}"/>`;
+ const tick=(m,l)=>D(`M${BX-7} ${Y(m)}H${BX}`,1.1)+(l?T(BX-11,Y(m)+4.4,l,"400 12px","end"):"");
+ ART.examclock=`<svg class="st xclock" viewBox="0 0 300 320" role="img" aria-label="A candle marked in minutes: 50 for Shakespeare, then 7 to plan, 40 to write and 3 to check on A Christmas Carol, with 5 to spare">`
+  +`<g class="flick"><path d="M84 6C93 18 97 26 94 35C92 42 76 42 74 35C71 26 78 18 84 6Z" style="fill:#f0b545;stroke:${INK};stroke-width:1.2"/><path d="M84 20C88 27 89 31 87 35C86 38 82 38 81 35C79 31 80 27 84 20Z" style="fill:#fbf1c8"/></g>`+D("M84 47V36",1.6)
+  +band(0,50,"#f3edda")+band(50,57,"#d9b45a")+band(57,97,"var(--wa-red)")+band(97,100,"#d9b45a")+band(100,105,"#f3edda")
+  +`<rect x="${BX}" y="48" width="${BW}" height="231" style="fill:none;stroke:${INK};stroke-width:1.5"/>`+hatch(`M${BX+BW-11} 48H${BX+BW}V279H${BX+BW-11}Z`,.5)
+  +W("#fbf6e6","M60 50C62 43 106 43 108 50C108 60 103 58 103 66C103 72 98 72 98 65C98 58 92 60 92 55C90 52 72 53 70 57C70 68 63 68 63 60Z")
+  +[50,57,97,100].map(m=>D(`M${BX} ${Y(m)}H${BX+BW}`,1.1)).join("")
+  +tick(0,"0")+tick(25)+tick(50,"50")+tick(75)+tick(100,"100")
+  +W("var(--wa-brass,#d9b45a)","M34 288Q36 279 54 279H114Q132 279 134 288Q130 300 84 300Q38 300 34 288Z")+D("M44 289Q84 296 124 289",.9)+D("M134 287C146 281 150 292 141 296C136 298 131 296 130 293",3)
+  +D("M112 50H120V156H112",1)+T(128,100,"Shakespeare","500 15px")+T(128,118,"about 50 minutes","400 12.5px")
+  +D("M112 160H120V266H112",1)+T(128,170,"A Christmas Carol","500 15px")+T(128,188,"7 to read and plan","400 12.5px")+T(128,218,"40 to write","400 12.5px")+T(128,257,"3 to check","400 12.5px")+T(134,277,"5 to spare","400 12.5px")
+  +"</svg>";
+ ART.coins=n=>`<svg class="st coins" viewBox="0 0 ${6*15+2} ${Math.ceil(n/6)*15+2}" aria-hidden="true" focusable="false">${Array.from({length:n},(_,i)=>{const x=8.5+(i%6)*15,y=8.5+Math.floor(i/6)*15;return `<circle cx="${x}" cy="${y}" r="6.4" style="fill:#e0b850;stroke:${INK};stroke-width:1.1"/><path d="M${x-3.4} ${y-1.6}A3.8 3.8 0 0 1 ${x+2} ${y-3.4}" style="fill:none;stroke:#fbf1c8;stroke-width:1.3"/>`}).join("")}</svg>`;
+})();
 
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
@@ -6254,9 +6291,9 @@ facts:[
 "The question is worded ‘Starting with this extract, explore how Dickens presents…’, with two bullets: write about the extract, and about the novel as a whole. The paper heads the extract ‘Chapter 3’ and so on: its chapters are Dickens’s staves.",
 "Section B carries 30 marks. There are no AO4 marks for this answer: the four AO4 marks on Paper 1 belong to Shakespeare. Clear writing still helps the examiner follow your argument."]},
 aos:[
-{ao:"AO1",marks:12,means:"Argue: a reasoned personal interpretation that answers the task, supported by well-chosen references to the extract and the whole novella."},
-{ao:"AO2",marks:12,means:"Analyse: explain how Dickens’s language, form and structure create meanings and effects. Use terms where they help."},
-{ao:"AO3",marks:6,means:"Context: relate the novella’s ideas to relevant contexts and perspectives (social, moral, religious and literary, not only dates), so the context changes how we read."}],
+{ao:"AO1",marks:12,means:"Your argument. Answer the question with an idea of your own, and support it with well-chosen moments and quotations from the extract and the whole novella."},
+{ao:"AO2",marks:12,means:"Dickens’s methods. Explain how his words, the order he tells things in and the kind of story he chose create meaning. Use a term where it helps."},
+{ao:"AO3",marks:6,means:"The world around the book. Connect its ideas to the beliefs and conditions of the time (social, moral, religious or literary), so that the context changes how we read the line."}],
 note:"These are the marks for this question. Examiners judge the whole answer by best fit; they do not award a mark for each technique or contextual fact, so a good paragraph usually does all three at once.",
 advice:[
 {label:"Advice, not an AQA rule",text:"Allow roughly 50 minutes for this section and protect time for Shakespeare. One split: 7 minutes to read and plan, 40 to write, 3 to check."},
@@ -6300,8 +6337,8 @@ const PASTQ=[
 const DECODE=[
 {n:1,part:"Starting with this extract…",means:"Use the printed extract for close analysis, then range across the novella. Both are required; AQA sets no order or ratio.",ask:"Who speaks in the extract, what happens, and where does it fall in Scrooge’s change?",slip:"Writing only about the extract, or ignoring it after the first paragraph."},
 {n:2,part:"explore how Dickens presents…",means:"The question is about Dickens’s choices and purposes. Keep him in your sentences: Dickens shows, contrasts, repeats, withholds.",ask:"What does Dickens want the reader to think or feel about this, and by what means?",slip:"Retelling the plot, or writing about Scrooge as if he were a real man."},
-{n:3,part:"…the importance of kindness / the effects of greed / Scrooge’s isolation",means:"The focus is your argument’s ground. Define it precisely for this question, then choose the moments that argue it.",ask:"What is my one-sentence answer, and which two or three moments across the staves prove it?",slip:"Turning every question into ‘How does Scrooge change?’"},
-{n:4,part:"…in A Christmas Carol",means:"The whole novella: an earlier cause, a later consequence, a foil or a returning image.",ask:"Which moment before the extract sets this up, and which after it pays it off?",slip:"Listing every stave instead of selecting."}];
+{n:3,part:"…the importance of kindness / the effects of greed / Scrooge’s isolation",means:"This is the idea you have to argue about. Decide what it means in this book, then choose the moments that prove your view of it.",ask:"What is my one-sentence answer, and which two or three moments across the staves prove it?",slip:"Turning every question into ‘How does Scrooge change?’"},
+{n:4,part:"…in A Christmas Carol",means:"Go beyond the extract. Look for what causes this moment, what follows from it, a character who is the opposite, or an image that comes back.",ask:"Which moment before the extract sets this up, and which after it pays it off?",slip:"Listing every stave instead of selecting."}];
 
 const EXAMINER=[
 {year:"2025",says:"On kindness, examiners credited arguments about emotional wealth, recognition that Scrooge himself had been treated unkindly, and moral or religious readings anchored in the question. Some compared Fred and Fezziwig or used the contrast between cold and warmth. Unqualified labels such as ‘Dickens is a socialist’ and vague kindness messages lacked precision.",use:"Define kindness for this question, then follow it from neglect to practical choices about welcome, attention and wages."},
@@ -6713,6 +6750,8 @@ const HELP=[
 "Read the novella gives the whole text one moment at a time. Tap an underlined word or phrase for its meaning (or set Glosses to Margin), tap a marked line to explode it, and tap a paragraph number to make an extract of it.",
 "Untangle a sentence, above the text, takes one of Dickens’s long sentences from the moment: find who does what, and see it in plain order and in everyday words.",
 "First reading (in Settings) keeps later staves under wraps until you mark each one as read."]},
+{id:"word",g:"The novella and its people",title:"Follow a word",go:"word",body:[
+"Type any word and see every place Dickens uses it, stave by stave: each berry is one use. Set a second word beside it to compare the two, such as cold and warm. Fifteen words have a note about the pattern they make."]},
 {id:"trace",g:"The novella and its people",title:"Trace",body:[
 "Trace lays out the whole book as one line of dots, one dot for each quotation in the bank. Choose a character or a theme and their dots light up, with arcs between linked lines. Then follow the thread step by step."]},
 {id:"lantern",g:"The novella and its people",title:"Magic lantern",go:"lantern",body:[
@@ -6724,8 +6763,14 @@ const HELP=[
 {id:"games",g:"Revision and the exam",title:"Games",body:[
 "Review today brings back what you got wrong, spaced out over days, which helps you remember it. Who said it?, Fill the gap, Order the story and True or false each take a few minutes. After each game there is one short writing task.",
 "Fred’s party has games for two or more people: Yes and No, How, When and Where, Blind man’s buff and Topper’s forfeits. In Fifteen shillings a week you do Bob’s shopping for three weeks. The story as a carol and The Twelfth-cake are there for the season, and all year."]},
+{id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
+"One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
+{id:"classwords",g:"Teaching with it",title:"Class words",go:"games.class",body:[
+"In Classroom, choose Class words and show three words on the board. Pupils type them in Games, and everybody gets the same ten questions on their own device. Nothing is sent: the words themselves hold the quiz."]},
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
 "Test soon has plans for ten minutes, thirty minutes, the night before and the morning of the exam, and Planner builds a day-by-day plan to a date."]},
+{id:"foldin",g:"Revision and the exam",title:"Fold in the context",go:"write.context",body:[
+"One fact about Dickens’s time and three sentences that try to use it. Choose the sentence where the fact explains something in the text, then write one of your own."]},
 {id:"write",g:"Revision and the exam",title:"Write the essay",body:[
 "The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Extract to essay prints a real extract as the paper does, with a glossary. You pick three quotations, connect them to the rest of the novella and write your argument, then write the essay against the clock. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice. Find and fix gives you answers with the mistakes examiners see every year, and Two questions, one extract shows how the same extract needs different lines for different questions.",
 "Paragraph shapes and timings are advice. AQA marks the whole answer by best fit."]},
@@ -7369,13 +7414,54 @@ const PHRASES={
   "Step by step":"Five steps through the novella."
 };
 
-/* Fill the gap: a word to take out of a bank line (the word must be in the quotation). */
+/* Fill the gap: a word to take out of a bank line (the word must be in the quotation), three words that would also make sense there
+   (near), and what Dickens's own word does that they would not (why). */
 const GAPLINES=[
-{qid:"q04",word:"oyster"},{qid:"q07",word:"coal"},{qid:"q11",word:"surplus"},{qid:"q12",word:"cheap"},{qid:"q15",word:"forged"},
-{qid:"q16",word:"business"},{qid:"q22",word:"solitary"},{qid:"q31",word:"golden"},{qid:"q32",word:"Gain"},{qid:"q35",word:"Plenty’s"},
-{qid:"q38",word:"ribbons"},{qid:"q40",word:"Eked"},{qid:"q44",word:"crutch"},{qid:"q47",word:"brightness"},{qid:"q50",word:"Want"},
-{qid:"q54",word:"shrouded"},{qid:"q59",word:"unwept"},{qid:"q61",word:"merciless"},{qid:"q66",word:"courses"},{qid:"q68",word:"honour"},
-{qid:"q70",word:"feather"},{qid:"q74",word:"let"},{qid:"q76",word:"coal-scuttle"},{qid:"q77",word:"second"}];
+{qid:"q03",word:"covetous",near:["jealous", "careful", "grumpy"],why:"Covetous means greedy for what belongs to other people. After five words about gripping, it says what the hands are gripping for."},
+{qid:"q04",word:"oyster",near:["island", "owl", "icicle"],why:"An oyster shuts itself in. The word suggests that Scrooge has closed himself, and that something might still be inside."},
+{qid:"q05",word:"cold",near:["anger", "winter", "darkness"],why:"The cold is within him. Dickens puts the weather inside Scrooge, so no fire can warm him."},
+{qid:"q06",word:"stopped",near:["greeted", "robbed", "noticed"],why:"To stop someone in the street is the smallest kind of friendliness, and nobody offers Scrooge even that."},
+{qid:"q07",word:"coal",near:["candle", "match", "ember"],why:"One coal can be counted. The word makes Bob’s cold something that Scrooge measures out."},
+{qid:"q08",word:"forgiving",near:["cheerful", "festive", "peaceful"],why:"Forgiving matters later. Fred has a good deal to forgive Scrooge, and he does it in Stave 5."},
+{qid:"q09",word:"fellow-passengers",near:["strangers", "neighbours", "travellers"],why:"Passengers share one journey and one end. The word makes rich and poor equal."},
+{qid:"q11",word:"surplus",near:["poorest", "idle", "hungry"],why:"Surplus is a word for goods left over. It turns people into stock in a warehouse."},
+{qid:"q12",word:"cheap",near:["pleasant", "restful", "safe"],why:"Scrooge likes the dark because it costs nothing. One word shows how he values everything."},
+{qid:"q14",word:"heavy",near:["empty", "golden", "broken"],why:"The purses that once made Marley powerful now weigh him down."},
+{qid:"q15",word:"forged",near:["bought", "carried", "earned"],why:"To forge is to make with hammer and fire. Marley made the chain himself, link by link."},
+{qid:"q16",word:"business",near:["burden", "duty", "family"],why:"Marley takes Scrooge’s favourite word and gives it a new meaning: people were the work he should have done."},
+{qid:"q17",word:"poor",near:["holy", "distant", "simple"],why:"The star led to a poor home. Marley could have been led to one too."},
+{qid:"q19",word:"clear",near:["cold", "golden", "sudden"],why:"Clear light lets you see. This Spirit makes Scrooge look at his past as it was."},
+{qid:"q20",word:"worldly",near:["greedy", "careless", "foolish"],why:"Worldly hands care about money and position. The Spirit suggests that this is what puts the light of memory out."},
+{qid:"q22",word:"solitary",near:["sickly", "clever", "sleeping"],why:"Solitary was the word for Scrooge in Stave 1 too: “solitary as an oyster”. The boy helps to explain the man."},
+{qid:"q26",word:"kinder",near:["richer", "happier", "quieter"],why:"Fan’s news is that a hard father has changed. If he can, perhaps his son can."},
+{qid:"q27",word:"heart",near:["family", "smile", "fortune"],why:"Scrooge’s sister had what he has lost. The Spirit says it to the man who has just turned her son away."},
+{qid:"q29",word:"power",near:["money", "duty", "chance"],why:"Scrooge sees that an employer has power over people’s happiness, and he is an employer himself."},
+{qid:"q31",word:"golden",near:["false", "wooden", "heathen"],why:"A golden idol is worshipped for its price. Belle says that money has taken her place."},
+{qid:"q32",word:"Gain",near:["Greed", "Pride", "Fear"],why:"With its capital letter, Gain sounds like a person or a god. It has taken hold of him."},
+{qid:"q35",word:"Plenty’s",near:["Triton’s", "Winter’s", "Mercy’s"],why:"The horn of Plenty is always full. The Spirit’s light comes with enough for everybody."},
+{qid:"q36",word:"rust",near:["time", "age", "moss"],why:"The empty sheath is rusty. There has been peace for so long that nobody has needed a sword."},
+{qid:"q38",word:"brave",near:["bright", "smart", "pretty"],why:"Brave could mean showy when Dickens was writing. A reader now hears courage in it as well, and both suit Mrs Cratchit."},
+{qid:"q40",word:"Eked",near:["Set", "Filled", "Spread"],why:"To eke out is to make a little go a long way. The verb shows the care behind the feast."},
+{qid:"q41",word:"golden",near:["silver", "crystal", "royal"],why:"The Cratchits share two tumblers and a cup without a handle. Gold is what Scrooge loves, and they are happy without it."},
+{qid:"q44",word:"crutch",near:["cradle", "chair", "coat"],why:"The small object stands for the child. We see the crutch without him, and we understand."},
+{qid:"q47",word:"brightness",near:["darkness", "lightning", "moonlight"],why:"Even two men in a lighthouse make a little light for others. Light and kindness go together all through the book."},
+{qid:"q49",word:"wolfish",near:["wicked", "wild", "ghostly"],why:"Hunger has made the children like animals. The word is frightening, and the blame is not theirs."},
+{qid:"q50",word:"Want",near:["Greed", "Crime", "Hunger"],why:"Want means going without what you need. Dickens makes it a girl who can look back at us."},
+{qid:"q51",word:"erased",near:["believed", "copied", "finished"],why:"What is written can still be rubbed out. The warning leaves room for change."},
+{qid:"q53",word:"gravely",near:["swiftly", "kindly", "proudly"],why:"Gravely means seriously, and it has a grave inside it. The visit will end at one."},
+{qid:"q54",word:"shrouded",near:["dressed", "hidden", "folded"],why:"A shroud is the cloth a body is buried in. The word hints at what this Spirit has come to show."},
+{qid:"q57",word:"cheap",near:["quiet", "early", "grand"],why:"Scrooge liked darkness because it was cheap. Now the word is used about his own funeral."},
+{qid:"q59",word:"unwept",near:["unburied", "unknown", "unpaid"],why:"Three words beginning with ‘un’ count what is missing. Nobody cries for this man."},
+{qid:"q61",word:"merciless",near:["careful", "wealthy", "patient"],why:"The word is used about a man who has just died. The couple had asked him for a week more to pay."},
+{qid:"q66",word:"courses",near:["staves", "roads", "habits"],why:"A course is the path a life is following. Leave the path, and the end changes."},
+{qid:"q68",word:"honour",near:["remember", "celebrate", "enjoy"],why:"To honour something is to act by it. Scrooge promises more than a happy day."},
+{qid:"q70",word:"feather",near:["snowflake", "child", "bird"],why:"Marley warned him of a chain as heavy and as long as his own. Now he weighs nothing."},
+{qid:"q74",word:"let",near:["ask", "bring", "invite"],why:"He asks permission. The man who shut everyone out now stands at a door and waits."},
+{qid:"q75",word:"struggling",near:["charming", "hungry", "growing"],why:"Struggling shows that he has noticed how hard the family works to get by. In Stave 1 he spoke of idle people."},
+{qid:"q76",word:"coal-scuttle",near:["inkwell", "candle", "overcoat"],why:"In Stave 1 Scrooge kept the coal-box in his own room. Now he sends Bob to buy a scuttle of his own."},
+{qid:"q77",word:"second",near:["better", "richer", "kinder"],why:"Tiny Tim has a father already. Second says that Scrooge joins the family and does not take Bob’s place."},
+{qid:"q78",word:"laughed",near:["ached", "melted", "sang"],why:"People laughed at the change in him, and he let them. The laughter that matters is inside."}
+];
 
 /* Which character are you? (games.quiz): for fun, not a test. people are the possible results; w weights an answer
    towards them; never is someone who is never a result, with joke shown when a pupil leans that way. */
@@ -9214,6 +9300,8 @@ const THESIS={
   {k:"a",label:"Dickens presents … as …",t:"Dickens presents {focus} as {role}, using {method} to suggest {purpose}."},
   {k:"b",label:"Through …",t:"Through {focus}, Dickens uses {method} to argue {purpose}."},
   {k:"c",label:"How far …",t:"To a large extent, {focus} shows {purpose}, because Dickens uses {method} to make the reader see it."}],
+ /* how each method reads inside the sentence */
+ how:{motif:"a repeated image",symbol:"a symbol",contrast:"contrast",foil:"a contrast between two people",repetition:"repetition",allegory:"allegory","cyclical-structure":"a story that comes back to where it began","narrative-voice":"the narrator’s voice"},
  methods:["motif","symbol","contrast","foil","repetition","allegory","cyclical-structure","narrative-voice"],
  roles:{changes:"someone who learns, slowly and then completely",unchanged:"a fixed point that shows up Scrooge",between:"someone whose fate depends on another’s choices"},
  personRoles:{scrooge:"a man who learns, slowly and then completely",marley:"a warning of what Scrooge will become",fred:"the warmth Scrooge has shut out",bob:"the cost of Scrooge’s meanness, borne cheerfully",mrsc:"a mother who will not pretend to forgive",tim:"the child whose life depends on Scrooge’s choices",fan:"the love Scrooge once had and lost",fezziwig:"the employer Scrooge could have been",belle:"the life Scrooge gave up for money",past:"memory, gentle and unsparing",present:"plenty that must be shared",future:"the silence at the end of a wasted life",children:"society’s neglected children, made visible"},
@@ -9229,19 +9317,19 @@ const THESIS={
   F:["that neglected children become a whole society’s problem","that love in a family matters more than wealth"]}
 };
 const UPGRADES=[
-{id:"u01",weak:"Scrooge is mean.",
+{id:"u01",m:"1.1",weak:"Scrooge is mean.",
  better:{t:"Scrooge is presented as mean: Bob’s fire is so small “it looked like one coal”.",moves:["Add a quotation"]},
  best:{t:"Dickens turns Scrooge’s meanness into a condition of Bob’s work: the hyperbole of a fire that “looked like one coal” is comic and cruel at once, and it sets up the new coal-scuttle of Stave 5.",moves:["Zoom in on a word","Say what it does","Link to a later moment"],ao:["AO1","AO2"]}},
-{id:"u02",weak:"Scrooge changes at the end.",
+{id:"u02",m:"4.7",weak:"Scrooge changes at the end.",
  better:{t:"By the end Scrooge says “I am not the man I was.”",moves:["Add a quotation"]},
  best:{t:"Dickens proves Scrooge’s change in action as well as words: the vow “I will honour Christmas in my heart” becomes a raise for Bob and care for Tim, so we can judge the change over years.",moves:["Set two moments side by side","Say what the contrast shows"],ao:["AO1","AO2"]}},
-{id:"u03",weak:"The Cratchits are poor but happy.",
+{id:"u03",m:"3.3",weak:"The Cratchits are poor but happy.",
  better:{t:"The Cratchits are happy even though the goose is “Eked out by apple-sauce and mashed potatoes”.",moves:["Add a quotation"]},
  best:{t:"The verb “Eked” lets the reader feel the work of making food enough, so the Cratchits’ happiness is real but never makes their poverty smaller.",moves:["Zoom in on a word","Hold two ideas together"],ao:["AO1","AO2"]}},
-{id:"u04",weak:"Dickens wanted to help the poor.",
+{id:"u04",m:"3.6",weak:"Dickens wanted to help the poor.",
  better:{t:"Dickens wanted readers to help the poor, which is why the Spirit shows Ignorance and Want.",moves:["Tie context to a moment"]},
  best:{t:"Written after reports on child labour exposed conditions in mines and workshops, the allegory of Ignorance and Want makes the reader look at neglected children, and the Spirit’s “Doom, unless the writing be erased” leaves the choice with society.",moves:["Context that changes the reading","Say who must act"],ao:["AO1","AO3"]}},
-{id:"u05",weak:"Fred is nice.",
+{id:"u05",m:"1.2",weak:"Fred is nice.",
  better:{t:"Fred is kind and calls Christmas “a kind, forgiving, charitable, pleasant time”.",moves:["Add a quotation"]},
  best:{t:"Dickens makes Fred a foil to his uncle: the easy list “kind, forgiving, charitable, pleasant” offers everything Scrooge refuses, and Fred’s refusal to quarrel puts that forgiveness into practice.",moves:["Name the method","Say what it does"],ao:["AO1","AO2"]}}];
 const REVISE_TASKS=[
@@ -9471,7 +9559,7 @@ const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","Timeline"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)]),[["lantern","Magic lantern"]]),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
- write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.context","Fold in context"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise"],["write.timed","50 minutes"]],
+ write:()=>[["write","Write"],["write.thesis","Thesis builder","Thesis"],["write.plan","Essay planner","Plan"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.context","Fold in the context","Fold in context"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise"],["write.timed","50 minutes"]],
  exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["essays","Whole essays"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
@@ -9533,7 +9621,7 @@ function subnav(r){
   if(!SUB[sec]){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
   const cur=r.v+(r.a&&SUBROUTES.concat(["act"]).includes(r.v)?"."+r.a:"");
-  n.innerHTML=`<span class="sr">${esc(SUB_LABEL[sec]||"Views")}: views</span>`+SUB[sec]().map(([v,l])=>`<button type="button" data-go="${v}" aria-current="${v===cur||(v===r.v&&(v==="play"||v==="lantern"))}">${l}</button>`).join("");
+  n.innerHTML=`<span class="sr">${esc(SUB_LABEL[sec]||"Views")}: views</span>`+SUB[sec]().map(([v,l,short])=>`<button type="button" data-go="${v}" aria-current="${v===cur||(v===r.v&&(v==="play"||v==="lantern"))}">${short||l}</button>`).join("");
   subStrip(n,true);
 }
 /* on a phone five or more views run on one line that slides sideways (look: .subnav in the shared styles); the current one
@@ -10576,12 +10664,12 @@ VIEWS.exam=()=>{
   const paper=EXM.paper,pf=isObj(paper)?arr(paper.facts):[];
   const lv=LVS.slice().sort((a,b)=>a.lvl-b.lvl);
   return `${head(SITE.paper,"Exam room","One question on "+SITE.text+", starting with an extract and moving out to the whole novella. Know what each mark is for before you decide what to write.")}
-  ${panel("paper","The paper",isObj(paper)?`${paper.name?`<p><b>${esc(paper.name)}</b></p>`:""}${plist(pf)}`:loose(paper)||empty("The paper details are not written yet"))}
-  ${panel("aos","What the marks are for",rows.length?`<div class="matrix-wrap"><table class="aos"><thead><tr><th scope="col">Objective</th><th scope="col">Marks</th><th scope="col">What it asks for</th></tr></thead><tbody>${rows.map(r=>`<tr class="${aoClass(r.ao)}"><th scope="row"><span class="ao-tag">${esc(r.ao)}</span></th><td>${esc(r.marks)}</td><td>${rich(r.means||"")}</td></tr>`).join("")}</tbody></table></div>${total&&rows.some(r=>String(r.ao).toUpperCase()==="AO4")?`<p class="note">AO1 to AO3 add up to ${total} marks. AO4, spelling, punctuation and grammar, is marked in addition.</p>`:""}${EXM.note?`<p>${rich(EXM.note)}</p>`:""}`:"")}
-  ${panel("levels","Levels of response",lv.length||EXM.levels?`${EXM.levels?`<p>${rich(EXM.levels)}</p>`:""}${lv.length?`<div class="matrix-wrap"><table class="levels"><thead><tr><th scope="col">Level</th><th scope="col">Marks</th><th scope="col">In plain English</th></tr></thead><tbody>${lv.map(l=>`<tr class="lvl-${esc(l.lvl)}"><th scope="row">Level ${esc(l.lvl)}</th><td>${esc(l.marks)}</td><td>${rich(l.desc||"")}${l.key?` <span class="lvl-key">Key word: ${kw(l.key)}</span>`:""}</td></tr>`).join("")}</tbody></table></div><p class="note">These descriptions summarise the levels in plain English. The exam board’s mark scheme has its own wording.</p>`:""}`:"")}
+  ${panel("paper","The paper",isObj(paper)?`${paper.name?`<p><b>${esc(paper.name)}</b></p>`:""}${ART.examclock?`<div class="xp"><div>${plist(pf)}</div><figure class="xp-c">${ART.examclock}<figcaption>One way to spend the time. Advice, not an AQA rule.</figcaption></figure></div>`:plist(pf)}`:loose(paper)||empty("The paper details are not written yet"))}
+  ${panel("aos","What the marks are for",rows.length?`<div class="matrix-wrap"><table class="aos"><thead><tr><th scope="col">Objective</th><th scope="col">Marks</th><th scope="col">What it asks for</th></tr></thead><tbody>${rows.map(r=>`<tr class="${aoClass(r.ao)}"><th scope="row"><span class="ao-tag">${esc(r.ao)}</span></th><td><b class="ao-n">${esc(r.marks)}</b>${ART.coins?ART.coins(+r.marks):""}</td><td>${rich(r.means||"")}</td></tr>`).join("")}</tbody></table></div>${total&&rows.some(r=>String(r.ao).toUpperCase()==="AO4")?`<p class="note">AO1 to AO3 add up to ${total} marks. AO4, spelling, punctuation and grammar, is marked in addition.</p>`:""}${EXM.note?`<p>${rich(EXM.note)}</p>`:""}`:"")}
+  ${panel("levels","Levels of response",lv.length||EXM.levels?`${EXM.levels?`<p>${rich(EXM.levels)}</p>`:""}${lv.length?`<div class="matrix-wrap"><table class="levels"><thead><tr><th scope="col">Level</th><th scope="col">Marks</th><th scope="col">In plain English</th></tr></thead><tbody>${lv.map(l=>`<tr class="lvl-${esc(l.lvl)}"><th scope="row">Level ${esc(l.lvl)}<span class="lv-c" aria-hidden="true">${Array.from({length:6},(_,i)=>CANDLE(i<l.lvl?"on":"no")).join("")}</span></th><td>${esc(l.marks)}</td><td>${rich(l.desc||"")}${l.key?` <span class="lvl-key">Key word: ${kw(l.key)}</span>`:""}</td></tr>`).join("")}</tbody></table></div><p class="note">These descriptions summarise the levels in plain English. The exam board’s mark scheme has its own wording.</p>`:""}`:"")}
   ${panel("advice","Advice (not an exam rule)",adv.length?`<p class="advice-label">${advLabels.length===1?badge(advLabels[0])+" ":`<span class="badge lab-note">Advice</span> `}These are teaching suggestions. The exam board does not require any of them.</p>${advLabels.length===1?plist(adv.map(a=>isObj(a)?pick(a,"text","t")||"":a),"advice"):plist(adv,"advice")}`:"")}
-  ${arr(EXM.check).length?panel("check","Before you finish",`<p class="note">Six questions to ask in the last few minutes, from what examiners reward. Tick them in your head, then fix the one that fails.</p><ol class="list">${arr(EXM.check).map(c=>`<li>${rich(c)}</li>`).join("")}</ol>`):""}
-  ${panel("lenses","Five lenses for any line",`<p class="note">The quote explosion: five questions, each with an icon. The same five drive Step 4 and every explosion, where the prompts fade as you get better at asking them yourself.</p>${lensStrip()}<p class="row">${goBtn("quotes","Try one on a quotation","sm")}</p>`)}
+  ${arr(EXM.check).length?panel("check","Before you finish",`<p class="note">Six questions to ask in the last few minutes, from what examiners reward. Fix the first one you cannot say yes to.</p><ol class="list">${arr(EXM.check).map(c=>`<li>${rich(c)}</li>`).join("")}</ol>`):""}
+  ${panel("lenses","Five lenses for any line",`<p class="note">Five questions to ask about any line. Explode a quotation uses the same five, and so does Step 4. As you get better at asking them yourself, you can switch the prompts off.</p>${lensStrip()}<p class="row">${goBtn("quotes","Try one on a quotation","sm")}</p>`)}
   ${panel("frames","Sentence frames",FRM.length?`<p class="advice-label"><span class="badge lab-note">Support, not a formula</span> Frames to start from. Replace every [slot] with something about this question, and drop any part that does not help.</p>${FRM.map(f=>fold(esc(f.label||"A frame"),`<p class="frame">${frameHTML(f.text||"")}</p>`)).join("")}`:"")}
   ${panel("examiner","What examiners have said",EXR.length?`<p class="advice-label"><span class="badge lab-note">Summary, not a quotation</span> Summarised in our own words from AQA examiners’ reports. Read the full reports for their exact wording.</p>${EXR.map((x,i)=>fold(`<b>${esc(x.year)}</b>: examiners’ report`,`<p><b>What they said:</b> ${rich(x.says||"")}</p>${x.use?`<p><b>How to use it:</b> ${cover(rich(x.use))}</p>`:""}`,{open:i===0})).join("")}`:"")}
   ${panel("practice","Practice questions",PRL.length?`<p class="advice-label"><span class="badge pend">Practice, not AQA past questions</span> ${esc((PRC&&PRC.note)||"Written for this guide to practise on.")}</p>${pracGroups().map(g=>fold(`<b>${esc(g.g)}</b> (${g.list.length})`,`<ul class="pastqs">${g.list.map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm"))).join("")}</ul>`)).join("")}`:"")}
@@ -10992,7 +11080,7 @@ const gtWhere=id=>{const p=partOf(id),q=QUOTE(id);return p?`${esc(actLabel(q.act
 const CANDLE=k=>`<svg viewBox="0 0 14 34" class="gc gc-${k}" aria-hidden="true" focusable="false">${k==="on"?'<path class="gc-f" d="M7 1C10 6 11 8 10 11C9 14 5 14 4 11C3 8 4 6 7 1Z"/>':k==="off"?'<path class="gc-s" d="M7 12C4 9 10 7 7 3"/>':""}<path class="gc-w" d="M7 12V16"/><path class="gc-b" d="M4 16H10V31H4Z"/><path class="gc-d" d="M1.500 31H12.500V33H1.500Z"/></svg>`;
 const gtCandles=(log,n,big,at)=>`<div class="gcs-p${big?" big":""}"><span class="gcs" role="img" aria-label="${log.filter(Boolean).length} right so far, out of ${log.length}">${Array.from({length:n},(_,i)=>CANDLE(i<log.length?(log[i]?"on":"off"):i===log.length&&at>i?"now":"no")).join("")}</span>${big?"":`<span class="gcs-n">Question ${at} of ${n}</span>`}</div>`;
 /* what to play next: the first game nobody has scored in yet, from a short list that suits this one */
-const GT_NEXT={who:["gap","link","order"],gap:["prompt","who","link"],prompt:["gap","who","cards"],tf:["order","who","yesno"],order:["thennow","tf","link"],link:["pick","ladder","who"],grade:["ladder","pick","gap"],chain:["who","prompt","gap"],review:["yesno","link","order"]};
+const GT_NEXT={who:["gap","link","order"],gap:["prompt","who","link"],prompt:["gap","who","cards"],tf:["order","who","yesno"],order:["thennow","tf","link"],link:["pick","ladder","who"],grade:["ladder","pick","gap"],chain:["who","prompt","gap"],class:["review","heart","who"],review:["yesno","link","order"]};
 const gtNext=k=>{const l=(GT_NEXT[k]||["who"]).map(x=>gameCards.find(c=>c[0]===x)).filter(c=>c&&c[3]());return l.find(c=>!c[4]())||l[0]};
 function gtEnd(o){const n=o.log.length,s=o.log.filter(Boolean).length,nx=gtNext(o.k),miss=arr(o.miss);
   return `<section class="panel flat gend">${gtCandles(o.log,n,true)}<p class="big">${s} of ${n}</p><p>${o.say||(s===n?"Every one right.":s>=n*.7?"Nearly all of them.":s>=n/2?"More than half. The ones you missed are below.":"A hard round. Read the ones below, then try again.")}</p>
@@ -11078,18 +11166,18 @@ const qOK=id=>{const q=QUOTE(id);return !!q&&frAllowed(q.act)};
 const gapPool=()=>GAPS.filter(g=>qOK(g.qid)&&QUOTE(g.qid).text.toLowerCase().includes(String(g.word).toLowerCase()));
 const gapWord=g=>{const t=QUOTE(g.qid).text,i=t.toLowerCase().indexOf(String(g.word).toLowerCase());return t.slice(i,i+g.word.length)};
 const gapOf=qid=>gapPool().find(g=>g.qid===qid)||GAPS.find(g=>g.qid===qid);
-function gapOptions(g,store){const k=g.qid;if(store&&store[k])return store[k];
-  const w=gapWord(g),others=shuffle(GAPS.filter(x=>x.qid!==k&&QUOTE(x.qid)&&x.word.toLowerCase()!==w.toLowerCase()&&QUOTE(x.qid).text.toLowerCase().includes(x.word.toLowerCase())).map(gapWord));
-  const seen=new Set([w.toLowerCase()]),d=[];others.forEach(x=>{const l=x.toLowerCase();if(d.length<3&&!seen.has(l)){seen.add(l);d.push(x)}});
-  const o=shuffle([w].concat(d)).map(x=>[x,x]);if(store)store[k]=o;return o}
-function gapQ(qid,ans,act,nextHTML,store,bare){
+/* the word and three others that would make sense in its place, in the same order for everybody on the same day */
+const gapSeed=id=>[...id].reduce((n,c)=>n*31+c.charCodeAt(0),dayIndex())%9973;
+function gapOptions(g){const w=gapWord(g),cap=/^[A-Z]/.test(w);
+  return shuffleStable([w].concat(arr(g.near).map(x=>cap?x[0].toUpperCase()+x.slice(1):x)),gapSeed(g.qid)).map(x=>[x,x])}
+function gapQ(qid,ans,act,nextHTML,store,bare,typed){
   const g=gapOf(qid),q=QUOTE(qid),w=gapWord(g),t=q.text,i=t.toLowerCase().indexOf(w.toLowerCase());
   const line=esc(t.slice(0,i))+(ans!=null?`<span class="gap-fill ${ans===w?"right":"wrong"}">${esc(w)}</span>`:`<span class="gap-blank" aria-label="a missing word">_____</span>`)+esc(t.slice(i+w.length));
   return gtable(bare?"":gtSlide(partRef(qid),true,gtWhere(qid),true),`<figure class="quote game-q gap-q"><blockquote class="q-text"><p>${q.sd?"<i>":"“"}${line}${q.sd?"</i>":"”"}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>
-  ${choices(gapOptions(g,store),ans,w,act)}
-  ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===w?"Yes.":"Not quite."}</b> The missing word is <b>${esc(w)}</b>. ${gapWhy(q,w)}</p><div class="row">${lensBtn(qid)}${keepBtn(qid)}</div></div>${nextHTML||""}`:""}`)}
+  ${typed&&ans==null?`<form class="gap-t" data-gapt><label for="gap-in">The missing word</label><input class="inp" id="gap-in" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"><button type="submit" class="btn pri">Check</button><button type="button" class="btn" data-act="gapHint">First letter</button></form>`:typed?(ans===w?"":`<p class="note">You wrote: ${esc(ans)}</p>`):choices(gapOptions(g),ans,w,act)}
+  ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===w?"Yes.":"Not quite."}</b> The missing word is <b>${esc(w)}</b>. ${gapWhy(q,w,g)}</p><div class="row">${lensBtn(qid)}${keepBtn(qid)}</div></div>${nextHTML||""}`:""}`)}
 /* the bank's own note on the word, where the missing word is the one it explains */
-const gapWhy=(q,w)=>{const x=q.ex&&q.ex.w;return x&&String(x.word).toLowerCase()===w.toLowerCase()?rich(x.note):"What does that one word do?"};
+const gapWhy=(q,w,g)=>{if(g&&g.why)return rich(g.why);const x=q.ex&&q.ex.w;return x&&String(x.word).toLowerCase()===w.toLowerCase()?rich(x.note):"What does that one word do?"};
 /* ---------- Review today: what is due first, then a few new things, ten at most ---------- */
 const REVIEW_MAX=10,REVIEW_NEW=5;
 function newItemPool(){return Object.keys(ITEMS).filter(id=>!U.rc[id]&&ITEMS[id]&&itemOK(ITEMS[id]))}
@@ -11124,7 +11212,12 @@ VIEW_GAMES.gap=()=>{
   const st=gstate("gap",()=>({list:shuffle(pool).slice(0,8).map(g=>g.qid),i:0,score:0,ans:null,opts:{},log:[]}));
   if(st.i>=st.list.length)return `${gameHead("Fill the gap","")}${gtEnd({k:"gap",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ)})}`;
   const id=st.list[st.i];
-  return `${gameHead("Fill the gap","One word has been taken out of each line. Put it back.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts)}</section>`};
+  const ty=!!nb("play.gapType");
+  return `${gameHead("Fill the gap",ty?"One word has been taken out of each line. Type it from memory.":"One word has been taken out of each line. All four would make sense. Which did Dickens choose?")}<div class="row"><span class="seg" role="group" aria-label="How to answer"><button type="button" data-act="gapType" data-v="" aria-pressed="${!ty}">Choose the word</button><button type="button" data-act="gapType" data-v="1" aria-pressed="${ty}">Type it</button></span></div><section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts,false,ty)}</section>`};
+ACT.gapType=b=>{nbSet("play.gapType",b.dataset.v?1:0);save();rerender()};
+ACT.gapHint=()=>{const g=gapOf(GS.gap.list[GS.gap.i]),i=$("#gap-in");if(!i)return;const w=gapWord(g);if(!i.value.toLowerCase().startsWith(w[0].toLowerCase()))i.value=w[0];i.focus()};
+document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closest("[data-gapt]");if(!f)return;e.preventDefault();const t=$("#gap-in").value.trim().replace(/'/g,"’");if(!t||!GS.gap)return;const w=gapWord(gapOf(GS.gap.list[GS.gap.i])),same=x=>x.toLowerCase().replace(/[^\p{L}]/gu,"");
+  ACT.gapAns({dataset:{k:same(t)===same(w)?w:t}})});
 ACT.gapAns=b=>{const st=GS.gap;if(!st||st.ans!=null)return;const g=gapOf(st.list[st.i]),ok=b.dataset.k===gapWord(g);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;mark("gap."+g.qid,ok);bump("gap");toastQ(ok?"right":"wrong");rerender()};
 ACT.gapNext=()=>{const st=GS.gap;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.gap")||{};nbSet("play.gap",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 
@@ -11710,7 +11803,7 @@ function thSentence(){
   const role=s.kind==="person"?((THS.personRoles&&p&&THS.personRoles[p.id])||THS.roles[p&&p.arc]||THS.roles.between):(THS.ideaRoles[i&&i.id]||"something the novella puts on trial");
   const purp=arr(THS.purposes[i&&i.id]);const pu=purp[Math.min(s.pi,purp.length-1)]||"that the novella asks us to look at how we treat each other";
   const m=(TERM(s.method)||{}).term||s.method;
-  return F.t.replace("{focus}",focus).replace("{role}",role).replace("{method}",m.toLowerCase()).replace("{purpose}",pu)}
+  return F.t.replace("{focus}",focus).replace("{role}",role).replace("{method}",(THS.how&&THS.how[s.method])||m.toLowerCase()).replace("{purpose}",pu)}
 WRITE_VIEWS.thesis=()=>{
   if(!THS)return `${head("Write","Thesis builder","")}${empty("The thesis builder is not written yet")}`;
   const s=thState(),sent=thSentence(),qid=wqid(),path="notes.thesis_text."+qid;
@@ -11768,12 +11861,12 @@ WRITE_VIEWS.upgrade=()=>{
   if(!UPG.length)return `${head("Write","Sentence upgrade","")}${empty("No sentences yet")}`;
   const st=gstate("upg",()=>({i:0}));st.i=Math.max(0,Math.min(st.i,UPG.length-1));const u=UPG[st.i],shown=nb("up."+u.id),stage=+shown||0;
   return `${head("Write","Sentence upgrade","Take a weak sentence and make it better in two steps: first add a quotation, then say what it does.")}
-  <section class="panel flat upgrade"><p class="count">Sentence ${st.i+1} of ${UPG.length}</p><p class="up-weak"><span class="badge lab-note">The sentence</span> ${esc(u.weak)}</p>
+  <section class="panel flat upgrade">${gtable(u.m?gtSlide(u.m,true,"",true):"",`<p class="count">Sentence ${st.i+1} of ${UPG.length}</p><p class="up-weak"><span class="badge lab-note">The sentence</span> ${esc(u.weak)}</p>
    <label class="lab" for="${fid("notes.up_text."+u.id)}">Your upgrade</label>${ta("notes.up_text."+u.id,"Add a short quotation, then say what it does.",3,"Your upgrade")}
    <div class="row"><button type="button" class="btn${stage<1?" pri":""}" data-act="upShow" data-s="1" aria-pressed="${stage>=1}">${stage>=1?"Hide":"Show"} step one: a quotation</button><button type="button" class="btn${stage===1?" pri":""}" data-act="upShow" data-s="2" aria-pressed="${stage>=2}"${stage<1?" disabled":""}>${stage>=2?"Hide":"Show"} step two: what it does</button></div>
    ${stage>=1?`<div class="gfb"><p class="lab">Better</p><p>${rich(u.better.t)}</p><p class="note">${arr(u.better.moves).map(esc).join(" · ")}</p></div>`:""}
    ${stage>=2?`<div class="gfb"><p class="lab">Best: one possible version, not the only one</p><p>${rich(u.best.t)}</p><p class="note">${arr(u.best.moves).map(esc).join(" · ")}${arr(u.best.ao).length?" · "+arr(u.best.ao).map(a=>`<span class="ao-tag">${esc(a)}</span>`).join(" "):""}</p></div>`:""}
-   <div class="row">${st.i>0?`<button type="button" class="btn" data-act="upGo" data-d="-1">← Previous</button>`:""}${st.i<UPG.length-1?`<button type="button" class="btn" data-act="upGo" data-d="1">Next →</button>`:""}</div></section>${stage>=2&&st.i===UPG.length-1?nowUse("upgrade"):""}`};
+   <div class="row">${st.i>0?`<button type="button" class="btn" data-act="upGo" data-d="-1">← Previous</button>`:""}${st.i<UPG.length-1?`<button type="button" class="btn" data-act="upGo" data-d="1">Next →</button>`:""}</div>`)}</section>${stage>=2&&st.i===UPG.length-1?nowUse("upgrade"):""}`};
 ACT.upShow=b=>{const u=UPG[GS.upg.i],cur=+nb("up."+u.id)||0,s=+b.dataset.s;nbSet("up."+u.id,cur>=s?s-1:s);save();rerender()};
 ACT.upGo=b=>{GS.upg.i+=+b.dataset.d;rerender()};
 
@@ -11900,12 +11993,12 @@ const fdS=()=>V.fd||(V.fd={i:Math.max(0,FDL.findIndex(x=>!(nb("foldin")||{})[x.i
 WRITE_VIEWS.context=()=>{if(!FDL.length)return `${head("Write","Fold in the context","")}${empty("Not written yet")}`;
   const T=fdS(),x=FDL[T.i],done=nb("foldin")||{},c=CTX.find(y=>y.id===x.ctx),pic=gtSlide(x.m,true,"",true);
   return `${head("Write","Fold in the context","Context earns marks (AO3) when it helps to explain something in the text. One fact, three sentences: choose the one that uses it.")}
-  <div class="row" role="group" aria-label="Choose a point">${FDL.map((y,k)=>`<button type="button" class="tog" data-act="fdGo" data-i="${k}" aria-pressed="${k===T.i}">${esc(y.focus)}${done[y.id]?" ✓":""}</button>`).join("")}</div>
+  <div class="qfc">${qfcRow("Point",FDL.map((y,k)=>[String(k),y.focus+(done[y.id]?" ✓":"")]),String(T.i),"fdGo")}</div>
   <section class="panel flat">${gtable(pic,`<div class="fd-f"><h3 class="lh">The fact</h3><p>${rich(x.fact)}</p></div>
    <div class="fd-w" role="group" aria-label="Three ways to use it">${x.ways.map((w,k)=>`<button type="button" class="opt fd-o${T.pick!==""?(w.k==="fold"?" right":+T.pick===k?" wrong":""):""}" data-act="fdPick" data-k="${k}"${T.pick!==""?" disabled":""}>${T.pick!==""?`<b>${FD_K[w.k]}</b>`:""}<span>${rich(w.t,{plain:true})}</span>${T.pick!==""?`<small>${rich(w.why,{plain:true})}</small>`:""}</button>`).join("")}</div>`)}
-   ${T.pick!==""?`<div class="fd-n"><h3 class="lh">Now you</h3><p>${rich(x.now)}</p>${ta("notes.foldin_text."+x.id,"Dickens … because …",3,"Your sentence with the context folded in")}<p class="note">Read it back without the fact. If the point is weaker, the fact is doing its job.</p><div class="row">${T.i<FDL.length-1?`<button type="button" class="btn pri" data-act="fdGo" data-i="${T.i+1}">Next point</button>`:""}${c?goBtn("context","Find another fact","sm"):""}</div></div>`:""}</section>
+   ${T.pick!==""?`<div class="fd-n"><h3 class="lh">Now you</h3><p>${rich(x.now)}</p>${ta("notes.foldin_text."+x.id,"Dickens … because …",3,"Your sentence with the context folded in")}<p class="note">Read it back without the fact. If the point is weaker, the fact is doing its job.</p><div class="row">${T.i<FDL.length-1?`<button type="button" class="btn pri" data-act="fdGo" data-k="${T.i+1}">Next point</button>`:""}${c?goBtn("context","Find another fact","sm"):""}</div></div>`:""}</section>
   ${nextStep([["Sentence upgrade","Make a weak sentence stronger, two steps at a time.",`data-go="write.upgrade"`],["Past questions","Try it on a real question.",`data-go="pastq"`]])}`};
-ACT.fdGo=b=>{V.fd={i:+b.dataset.i,pick:""};rerender();window.scrollTo(0,0)};
+ACT.fdGo=b=>{V.fd={i:+b.dataset.k,pick:""};rerender();window.scrollTo(0,0)};
 ACT.fdPick=b=>{const T=fdS(),x=FDL[T.i],ok=x.ways[+b.dataset.k].k==="fold";T.pick=b.dataset.k;if(ok){nbSet("foldin."+x.id,1);save()}toastQ(ok?"right":"wrong");const y=scrollY;rerender();scrollTo(0,y)};
 /* ================= VIEW: Extract to essay (#extract[.<xid>[.<focus>]]) =================
    After Hereafter's page of the same name (9 Dec 2026). A real extract from the novella (EXTRACTS: a stave and a run of
@@ -12983,7 +13076,7 @@ const cwCard=w=>`<ol class="cw-w">${w.map(x=>`<li>${esc(x)}</li>`).join("")}</ol
 /* pupils: three words in, ten questions */
 VIEW_GAMES.class=(a,b)=>{const st=GS.class;
   if(!st)return `${gameHead("Class words","Your teacher has three words on the board. Type them here, and you will get the same ten questions as everybody else.")}
-   <section class="panel flat"><form class="cw-f" data-cw><label for="cw-in">The three words</label><input class="inp" id="cw-in" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="holly goose lantern" value="${esc(V.cwT||"")}"><button type="submit" class="btn pri">Start</button></form>
+   <section class="panel flat"><form class="cw-f" data-cw><label for="cw-in">The three words</label><input class="inp" id="cw-in" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="with a space between them" value="${esc(V.cwT||"")}"><button type="submit" class="btn pri">Start</button></form>
    ${V.cwErr?`<p class="cw-e" role="alert">${esc(V.cwErr)}</p>`:""}<p class="note">The first three letters of each word are enough. Nothing you do here is sent to anybody.</p></section>`;
   if(st.i>=st.list.length)return `${gameHead("Class words","")}${gtEnd({k:"class",act:"cwAgain",again:"Different words",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(x=>x.type==="tf"?`<li><b>${rich(cwAns(x)[0])}</b><span>${rich(cwAns(x)[1])}</span></li>`:missQ(x.q))})}`;
   return `${gameHead("Class words",st.words.join(", ")+".")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${itemHTML(st.list[st.i],st,"cwAns",`<div class="row"><button type="button" class="btn pri" data-act="cwNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};

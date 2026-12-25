@@ -657,6 +657,38 @@ const JOURNEYS = {
       clean(errors); await ctx.close();
     }
   },
+  async "round three: follow a word, by heart, class words, fold in"() {
+    const { ctx, page, errors } = await fresh(1280);
+    await goto(page, "word.cold.warm");
+    const shown = await page.$$eval("#main .fw-c b:not(.wh)", b => b.map(x => +x.textContent));
+    const real = C.TEXT.map(t => (t.p.join("\n").match(/(?<![\p{L}’])cold(?:s|er|est|ly|ness)?(?![\p{L}])/giu) || []).length);
+    ok(shown.length === 5 && shown.every((x, i) => x === real[i]), "the berries for cold match the text: " + shown.join(" ") + " / " + real.join(" "));
+    await page.click("#main .fw-mo li button");
+    ok(await until(page, () => /^#read\./.test(location.hash)), "a sentence opens the novella at its place");
+    await goto(page, "games.heart.q01"); await page.waitForSelector("#main .ht-l");
+    const line = await page.$eval("#main .ht-l", e => e.textContent);
+    for (let i = 0; i < 4; i++) await page.click('#main [data-act="htLv"].pri');
+    ok(await page.$$eval("#main .ht-l .ht-o", w => w.length) === 0, "by the fifth time every word is under snow");
+    await page.click("#main .ht-w"); ok(await page.$$eval("#main .ht-w.up", w => w.length) === 1, "a tap brushes one word clear");
+    await page.click('#main [data-act="htEnd"][data-k="yes"]');
+    ok(await page.$eval("#main .ht-l", e => e.textContent) === line, "the whole line comes back at the end");
+    ok(/"heart":\{"[^"]+":\{"n":1/.test(await store(page, "td-u-notes")), "and the line is kept as known");
+    await goto(page, "write.context"); await page.click('#main [data-act="fdPick"][data-k="1"]');
+    ok(await page.$$eval("#main .fd-o.right", x => x.length) === 1, "choosing shows which sentence folds the fact in");
+    await page.fill("#main .fd-n textarea", "My own sentence."); await page.waitForTimeout(500); await page.reload(); await page.waitForTimeout(400);
+    ok(/My own sentence/.test(await store(page, "td-u-notes")), "a sentence of their own is saved");
+    /* one set of words, two devices */
+    await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="class"]');
+    const words = (await page.$$eval("#main .cw-w li", l => l.map(x => x.textContent))).join(" "); const other = await fresh(390);
+    const ask = async p => { await goto(p, "games.class"); await p.fill("#cw-in", words); await p.click("#main .cw-f .btn"); const seen = [];
+      for (let i = 0; i < 10; i++) { await p.waitForSelector("#main .gcs-n"); seen.push(await p.$eval("#main .opts, #main .opt", e => e.closest("section").textContent.replace(/\s+/g, " "))); await p.click("#main .opt"); await p.click('#main [data-act="cwNext"]'); }
+      return seen.map(x => x.slice(0, 260)); };
+    const a = await ask(page), b = await ask(other.page);
+    ok(a.length === 10 && new Set(a).size === 10 && a.every((x, i) => x === b[i]), `“${words}” gives two devices the same ten questions`);
+    ok(await until(other.page, () => !!document.querySelector("#main .gend")), "and a score at the end");
+    ok(await noOverflow(other.page), "390px: no sideways scroll");
+    clean(errors.concat(other.errors)); await other.ctx.close(); await ctx.close();
+  },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);

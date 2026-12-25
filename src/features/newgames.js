@@ -7,18 +7,18 @@ const qOK=id=>{const q=QUOTE(id);return !!q&&frAllowed(q.act)};
 const gapPool=()=>GAPS.filter(g=>qOK(g.qid)&&QUOTE(g.qid).text.toLowerCase().includes(String(g.word).toLowerCase()));
 const gapWord=g=>{const t=QUOTE(g.qid).text,i=t.toLowerCase().indexOf(String(g.word).toLowerCase());return t.slice(i,i+g.word.length)};
 const gapOf=qid=>gapPool().find(g=>g.qid===qid)||GAPS.find(g=>g.qid===qid);
-function gapOptions(g,store){const k=g.qid;if(store&&store[k])return store[k];
-  const w=gapWord(g),others=shuffle(GAPS.filter(x=>x.qid!==k&&QUOTE(x.qid)&&x.word.toLowerCase()!==w.toLowerCase()&&QUOTE(x.qid).text.toLowerCase().includes(x.word.toLowerCase())).map(gapWord));
-  const seen=new Set([w.toLowerCase()]),d=[];others.forEach(x=>{const l=x.toLowerCase();if(d.length<3&&!seen.has(l)){seen.add(l);d.push(x)}});
-  const o=shuffle([w].concat(d)).map(x=>[x,x]);if(store)store[k]=o;return o}
-function gapQ(qid,ans,act,nextHTML,store,bare){
+/* the word and three others that would make sense in its place, in the same order for everybody on the same day */
+const gapSeed=id=>[...id].reduce((n,c)=>n*31+c.charCodeAt(0),dayIndex())%9973;
+function gapOptions(g){const w=gapWord(g),cap=/^[A-Z]/.test(w);
+  return shuffleStable([w].concat(arr(g.near).map(x=>cap?x[0].toUpperCase()+x.slice(1):x)),gapSeed(g.qid)).map(x=>[x,x])}
+function gapQ(qid,ans,act,nextHTML,store,bare,typed){
   const g=gapOf(qid),q=QUOTE(qid),w=gapWord(g),t=q.text,i=t.toLowerCase().indexOf(w.toLowerCase());
   const line=esc(t.slice(0,i))+(ans!=null?`<span class="gap-fill ${ans===w?"right":"wrong"}">${esc(w)}</span>`:`<span class="gap-blank" aria-label="a missing word">_____</span>`)+esc(t.slice(i+w.length));
   return gtable(bare?"":gtSlide(partRef(qid),true,gtWhere(qid),true),`<figure class="quote game-q gap-q"><blockquote class="q-text"><p>${q.sd?"<i>":"“"}${line}${q.sd?"</i>":"”"}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>
-  ${choices(gapOptions(g,store),ans,w,act)}
-  ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===w?"Yes.":"Not quite."}</b> The missing word is <b>${esc(w)}</b>. ${gapWhy(q,w)}</p><div class="row">${lensBtn(qid)}${keepBtn(qid)}</div></div>${nextHTML||""}`:""}`)}
+  ${typed&&ans==null?`<form class="gap-t" data-gapt><label for="gap-in">The missing word</label><input class="inp" id="gap-in" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"><button type="submit" class="btn pri">Check</button><button type="button" class="btn" data-act="gapHint">First letter</button></form>`:typed?(ans===w?"":`<p class="note">You wrote: ${esc(ans)}</p>`):choices(gapOptions(g),ans,w,act)}
+  ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===w?"Yes.":"Not quite."}</b> The missing word is <b>${esc(w)}</b>. ${gapWhy(q,w,g)}</p><div class="row">${lensBtn(qid)}${keepBtn(qid)}</div></div>${nextHTML||""}`:""}`)}
 /* the bank's own note on the word, where the missing word is the one it explains */
-const gapWhy=(q,w)=>{const x=q.ex&&q.ex.w;return x&&String(x.word).toLowerCase()===w.toLowerCase()?rich(x.note):"What does that one word do?"};
+const gapWhy=(q,w,g)=>{if(g&&g.why)return rich(g.why);const x=q.ex&&q.ex.w;return x&&String(x.word).toLowerCase()===w.toLowerCase()?rich(x.note):"What does that one word do?"};
 /* ---------- Review today: what is due first, then a few new things, ten at most ---------- */
 const REVIEW_MAX=10,REVIEW_NEW=5;
 function newItemPool(){return Object.keys(ITEMS).filter(id=>!U.rc[id]&&ITEMS[id]&&itemOK(ITEMS[id]))}
@@ -53,7 +53,12 @@ VIEW_GAMES.gap=()=>{
   const st=gstate("gap",()=>({list:shuffle(pool).slice(0,8).map(g=>g.qid),i:0,score:0,ans:null,opts:{},log:[]}));
   if(st.i>=st.list.length)return `${gameHead("Fill the gap","")}${gtEnd({k:"gap",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ)})}`;
   const id=st.list[st.i];
-  return `${gameHead("Fill the gap","One word has been taken out of each line. Put it back.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts)}</section>`};
+  const ty=!!nb("play.gapType");
+  return `${gameHead("Fill the gap",ty?"One word has been taken out of each line. Type it from memory.":"One word has been taken out of each line. All four would make sense. Which did Dickens choose?")}<div class="row"><span class="seg" role="group" aria-label="How to answer"><button type="button" data-act="gapType" data-v="" aria-pressed="${!ty}">Choose the word</button><button type="button" data-act="gapType" data-v="1" aria-pressed="${ty}">Type it</button></span></div><section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts,false,ty)}</section>`};
+ACT.gapType=b=>{nbSet("play.gapType",b.dataset.v?1:0);save();rerender()};
+ACT.gapHint=()=>{const g=gapOf(GS.gap.list[GS.gap.i]),i=$("#gap-in");if(!i)return;const w=gapWord(g);if(!i.value.toLowerCase().startsWith(w[0].toLowerCase()))i.value=w[0];i.focus()};
+document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closest("[data-gapt]");if(!f)return;e.preventDefault();const t=$("#gap-in").value.trim().replace(/'/g,"’");if(!t||!GS.gap)return;const w=gapWord(gapOf(GS.gap.list[GS.gap.i])),same=x=>x.toLowerCase().replace(/[^\p{L}]/gu,"");
+  ACT.gapAns({dataset:{k:same(t)===same(w)?w:t}})});
 ACT.gapAns=b=>{const st=GS.gap;if(!st||st.ans!=null)return;const g=gapOf(st.list[st.i]),ok=b.dataset.k===gapWord(g);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;mark("gap."+g.qid,ok);bump("gap");toastQ(ok?"right":"wrong");rerender()};
 ACT.gapNext=()=>{const st=GS.gap;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.gap")||{};nbSet("play.gap",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 

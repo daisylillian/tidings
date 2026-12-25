@@ -10,9 +10,9 @@ facts:[
 "The question is worded ‘Starting with this extract, explore how Dickens presents…’, with two bullets: write about the extract, and about the novel as a whole. The paper heads the extract ‘Chapter 3’ and so on: its chapters are Dickens’s staves.",
 "Section B carries 30 marks. There are no AO4 marks for this answer: the four AO4 marks on Paper 1 belong to Shakespeare. Clear writing still helps the examiner follow your argument."]},
 aos:[
-{ao:"AO1",marks:12,means:"Argue: a reasoned personal interpretation that answers the task, supported by well-chosen references to the extract and the whole novella."},
-{ao:"AO2",marks:12,means:"Analyse: explain how Dickens’s language, form and structure create meanings and effects. Use terms where they help."},
-{ao:"AO3",marks:6,means:"Context: relate the novella’s ideas to relevant contexts and perspectives (social, moral, religious and literary, not only dates), so the context changes how we read."}],
+{ao:"AO1",marks:12,means:"Your argument. Answer the question with an idea of your own, and support it with well-chosen moments and quotations from the extract and the whole novella."},
+{ao:"AO2",marks:12,means:"Dickens’s methods. Explain how his words, the order he tells things in and the kind of story he chose create meaning. Use a term where it helps."},
+{ao:"AO3",marks:6,means:"The world around the book. Connect its ideas to the beliefs and conditions of the time (social, moral, religious or literary), so that the context changes how we read the line."}],
 note:"These are the marks for this question. Examiners judge the whole answer by best fit; they do not award a mark for each technique or contextual fact, so a good paragraph usually does all three at once.",
 advice:[
 {label:"Advice, not an AQA rule",text:"Allow roughly 50 minutes for this section and protect time for Shakespeare. One split: 7 minutes to read and plan, 40 to write, 3 to check."},
@@ -56,8 +56,8 @@ const PASTQ=[
 const DECODE=[
 {n:1,part:"Starting with this extract…",means:"Use the printed extract for close analysis, then range across the novella. Both are required; AQA sets no order or ratio.",ask:"Who speaks in the extract, what happens, and where does it fall in Scrooge’s change?",slip:"Writing only about the extract, or ignoring it after the first paragraph."},
 {n:2,part:"explore how Dickens presents…",means:"The question is about Dickens’s choices and purposes. Keep him in your sentences: Dickens shows, contrasts, repeats, withholds.",ask:"What does Dickens want the reader to think or feel about this, and by what means?",slip:"Retelling the plot, or writing about Scrooge as if he were a real man."},
-{n:3,part:"…the importance of kindness / the effects of greed / Scrooge’s isolation",means:"The focus is your argument’s ground. Define it precisely for this question, then choose the moments that argue it.",ask:"What is my one-sentence answer, and which two or three moments across the staves prove it?",slip:"Turning every question into ‘How does Scrooge change?’"},
-{n:4,part:"…in A Christmas Carol",means:"The whole novella: an earlier cause, a later consequence, a foil or a returning image.",ask:"Which moment before the extract sets this up, and which after it pays it off?",slip:"Listing every stave instead of selecting."}];
+{n:3,part:"…the importance of kindness / the effects of greed / Scrooge’s isolation",means:"This is the idea you have to argue about. Decide what it means in this book, then choose the moments that prove your view of it.",ask:"What is my one-sentence answer, and which two or three moments across the staves prove it?",slip:"Turning every question into ‘How does Scrooge change?’"},
+{n:4,part:"…in A Christmas Carol",means:"Go beyond the extract. Look for what causes this moment, what follows from it, a character who is the opposite, or an image that comes back.",ask:"Which moment before the extract sets this up, and which after it pays it off?",slip:"Listing every stave instead of selecting."}];
 
 const EXAMINER=[
 {year:"2025",says:"On kindness, examiners credited arguments about emotional wealth, recognition that Scrooge himself had been treated unkindly, and moral or religious readings anchored in the question. Some compared Fred and Fezziwig or used the contrast between cold and warmth. Unqualified labels such as ‘Dickens is a socialist’ and vague kindness messages lacked precision.",use:"Define kindness for this question, then follow it from neglect to practical choices about welcome, attention and wages."},

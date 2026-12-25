@@ -8,32 +8,33 @@
 - ✓ Fifteen shillings, the carol, the Twelfth-cake, whole essays, Two teams, cards to print, six secrets
 - ✓ A critical read-through of the whole content, with corrections; aims, context and theme notes in plainer words
 
-**Round two: the games, and pictures that move** ✱
+**Round two: the games, and pictures that move** (version 41)
 - ✓ Play every existing game and improve it: something to look at in each, a reason after every answer, an ending that says what to do next (Daisy, 01:03)
 - ✓ Who said it?: the blind goes up on the speaker; Order the story with slides
-- ○ Fill the gap: easier and harder settings
+- ✓ Fill the gap: four words that would all make sense, or type it from memory; 44 lines, each with the reason for Dickens’s word (version 42)
 - ✓ Slides with one small movement each (a flame, a door, snow, a pointing hand), still under calmer motion
 - ○ Stave openings: the stave's slide as a scene across the page
 
 **Learning and revising**
-- ○ Learn it by heart: a line fades a few words at a time, with its picture, then comes back tomorrow
+- ✓ Learn it by heart: snow covers a line a few words at a time, with its picture; it comes back the next day (version 42)
 - ○ Which eight: the smallest set of quotations that reaches the most past questions, then a test on a question picked at random
-- ○ One word, five staves: cold, light, chain, bell, door followed through the book
+- ✓ Follow a word: any word through the five staves, or two side by side (version 42)
 - ○ Ghost's-eye view: the same moment told by someone else in the room
 - ○ Two-minute recap for a stave: slides, three lines, three questions
 - ○ Mistakes shown first, the better version on opening
 
 **Exam**
-- ○ Mark it yourself: an answer beside the six levels, choose one, then see why
+- ○ (low: overlaps Guess the grade) Mark it yourself: an answer beside the six levels, choose one, then see why
 - ○ From extract to whole book: a ladder for getting out of the extract
 - ○ Opening sentences: a weak one, a sound one, a strong one, for each past question
-- ○ Context in half a sentence: drag a fact into a point until it earns AO3
+- ✓ Fold in the context: one fact, three sentences, then your own (version 42)
+- ✓ Exam room: the paper as a candle clock, the 30 marks as coins, plainer wording (version 42)
 - ○ An argument ledger: claims on one side, evidence on the other, and the balance struck
 
 **Teaching**
 - ○ Five-minute starters by stave, ready for the board
 - ○ A folded teacher's note for each moment: the usual muddle, a good question, a complication
-- ○ Class words: three words on the board give the class a set of tasks
+- ✓ Class words: three words on the board give the class the same ten questions (version 42)
 - ○ A cover lesson for each stave that needs no preparation
 
 **Support and stretch**
@@ -44,7 +45,7 @@
 
 **Look and movement**
 - ○ The remaining weak plates redrawn; theme pages with their own scene
-- ○ The menu button on the wordmark's line on phones
+- ✓ The menu button on the wordmark's line on phones (version 42)
 - ○ Text and task switch on phones for Extract to essay
 - ○ Fog that thins as Stave 1's page is read; the bell-pull swings once on arrival at Stave 1
 

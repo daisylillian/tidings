@@ -28,6 +28,8 @@ const HELP=[
 "Read the novella gives the whole text one moment at a time. Tap an underlined word or phrase for its meaning (or set Glosses to Margin), tap a marked line to explode it, and tap a paragraph number to make an extract of it.",
 "Untangle a sentence, above the text, takes one of Dickens’s long sentences from the moment: find who does what, and see it in plain order and in everyday words.",
 "First reading (in Settings) keeps later staves under wraps until you mark each one as read."]},
+{id:"word",g:"The novella and its people",title:"Follow a word",go:"word",body:[
+"Type any word and see every place Dickens uses it, stave by stave: each berry is one use. Set a second word beside it to compare the two, such as cold and warm. Fifteen words have a note about the pattern they make."]},
 {id:"trace",g:"The novella and its people",title:"Trace",body:[
 "Trace lays out the whole book as one line of dots, one dot for each quotation in the bank. Choose a character or a theme and their dots light up, with arcs between linked lines. Then follow the thread step by step."]},
 {id:"lantern",g:"The novella and its people",title:"Magic lantern",go:"lantern",body:[
@@ -39,8 +41,14 @@ const HELP=[
 {id:"games",g:"Revision and the exam",title:"Games",body:[
 "Review today brings back what you got wrong, spaced out over days, which helps you remember it. Who said it?, Fill the gap, Order the story and True or false each take a few minutes. After each game there is one short writing task.",
 "Fred’s party has games for two or more people: Yes and No, How, When and Where, Blind man’s buff and Topper’s forfeits. In Fifteen shillings a week you do Bob’s shopping for three weeks. The story as a carol and The Twelfth-cake are there for the season, and all year."]},
+{id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
+"One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
+{id:"classwords",g:"Teaching with it",title:"Class words",go:"games.class",body:[
+"In Classroom, choose Class words and show three words on the board. Pupils type them in Games, and everybody gets the same ten questions on their own device. Nothing is sent: the words themselves hold the quiz."]},
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
 "Test soon has plans for ten minutes, thirty minutes, the night before and the morning of the exam, and Planner builds a day-by-day plan to a date."]},
+{id:"foldin",g:"Revision and the exam",title:"Fold in the context",go:"write.context",body:[
+"One fact about Dickens’s time and three sentences that try to use it. Choose the sentence where the fact explains something in the text, then write one of your own."]},
 {id:"write",g:"Revision and the exam",title:"Write the essay",body:[
 "The Exam room has the paper, the marks, past questions, a question decoder and model paragraphs. Extract to essay prints a real extract as the paper does, with a glossary. You pick three quotations, connect them to the rest of the novella and write your argument, then write the essay against the clock. Write has a thesis builder, an essay planner, sentence upgrades and a timed practice. Find and fix gives you answers with the mistakes examiners see every year, and Two questions, one extract shows how the same extract needs different lines for different questions.",
 "Paragraph shapes and timings are advice. AQA marks the whole answer by best fit."]},
