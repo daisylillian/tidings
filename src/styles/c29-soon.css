@@ -52,3 +52,5 @@ html[data-calm] .sn-bell.ring{animation:none}@media (prefers-reduced-motion:redu
 @media (max-width:999px){.xs2-b{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;margin:0 0 12px;border:1px solid var(--ink);background:var(--card)}.xs2-b button{border:0;background:none;color:var(--ink);font:inherit;min-height:42px;padding:6px 8px;cursor:pointer}.xs2-b button[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink)}
 .xs2[data-side="t"]>.xs2-w,.xs2[data-side="w"]>.xs2-t{display:none}}
 @media print{.xs2-t{position:static;max-height:none}.xs2>.xs2-w,.xs2>.xs2-t{display:block!important}}
+/* a printed extract that needs both sides */
+.sh-lg{grid-template-columns:minmax(0,1fr) 112px}.sh-lg .sh-tx{font-size:13.6px;line-height:1.5}.sh-side2{border-top:2px dashed #999;margin-top:26px;padding-top:4px;break-before:page}@media print{.sh-side2{border:0;margin:0;padding:0}}
