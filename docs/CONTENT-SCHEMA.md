@@ -196,6 +196,8 @@ Twelve pairs: `a` a line from Stave 1, `b` the line in Stave 5 that answers it, 
 
 ## The Christmas round's files (25 Dec 2026)
 - `lantern.js`: `LANTERN["n.k"]={start, use:[three words]}`, the help for telling a slide. `LEVERS["n.k"]={q, see, more}` for a slide with a lever: q word for word from the novella, see what to notice, more for Stretch. A new one also needs its moving parts named in the drawing.
+- `plain.js`: `PLAINLY.person.<id>={who, use, acts}`, `PLAINLY.idea.<id>` (a paragraph), `PLAINLY.act[n]={what, change, turn, how}`: short sentences and everyday words, never a different claim from the fuller text. A change to people.js, ideas.js or acts.js needs a look here too. `FINISH.<id>={a, b}`: a sentence to finish and one way to finish it.
+- `elbow.js`: `ELBOW=[{m, q, at, or, why, fx:[fair, goes too far], no, more}]`; `at` is far, head or near, `or` a second place that is fair.
 - `slips.js`: `SLIP_JOBS` and `SLIPS`, a paragraph cut into sentences: `{id, m, lvl, q, s:[{t, job, ao, or, clue, why}], next}`. `or` is a second objective that is fair. Words quoted from a slip go in single quotation marks.
 - `party.js`: `YESNO` {`ask`: [key, question, [ids it is true of]], `think`: {id: {n, p or sym, st, why, q}}}; `ALPHA` {letter: {w, d, p, q, s?}}; `FORFEITS` [task].
 - `budget.js`: `BUDGET` {wage, rent, raise (in pence), rows:[{id, l, p, u, need, max, none, short, full}], events, weeks, think, frames, model}. Prices are rounded and the needs are a guess; the page says so.

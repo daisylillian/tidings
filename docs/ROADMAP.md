@@ -65,9 +65,11 @@
 - ✓ Older pages looked at afresh: Trace by stave, the open moment, the decoder, the map of ties, plainer labels (version 47)
 - ✓ Word help: press a hard word for its meaning (version 47)
 - ✓ Link it, Pick the evidence, Guess the grade, Blackout and Break the chain side by side, so no answer is below a laptop screen (version 48)
-- ○ “Visit the past questions” (Topper's list) is won merely by arriving
+- ✓ Plain versions of every character, theme and stave at Must know, and a sentence to finish for each character (version 49)
+- ✓ At your elbow, `#games.elbow`: where the narrator stands, line by line (version 49)
+- ✓ The secret won merely by arriving is now the narrator himself, to be tapped (version 49)
 - ○ Old style files merged where a later one overrides them; dead rules out
-- ○ A pass with a screen reader's order in mind over the new games
+- ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
 ## Next up
 
