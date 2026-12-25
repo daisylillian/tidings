@@ -751,9 +751,9 @@ const JOURNEYS = {
     const { ctx, page, errors } = await fresh(1280);
     /* A whole lesson, by the arrow keys, from the plan to the end */
     await goto(page, "classroom"); await page.click('.ls-way [data-go="lesson.3"]'); await page.waitForTimeout(250); await page.click('#main [data-go="lesson.3.1"]'); await page.waitForTimeout(250);
-    const burnt = [];
-    for (let s = 1; s <= 6; s++) { burnt.push(parseFloat(await page.evaluate(() => document.getElementById("ls-c").style.getPropertyValue("--p")))); if (s < 6) { await page.keyboard.press("ArrowRight"); await page.waitForTimeout(200); } }
-    ok(burnt.every((x, i) => !i || x > burnt[i - 1]) && /lesson\.3\.6/.test(page.url()), "six steps, and the candle is shorter at each");
+    const burnt = []; let early = 0;
+    for (let s = 1; s <= 6; s++) { burnt.push(parseFloat(await page.evaluate(() => document.getElementById("ls-c").style.getPropertyValue("--p")))); for (let n = 0; s < 6 && n < 20 && page.url().endsWith("lesson.3." + s); n++) { const left = await page.$$eval("#board .cover:not(.shown)", l => l.length); await page.keyboard.press("ArrowRight"); await page.waitForTimeout(120); if (left && !page.url().endsWith("lesson.3." + s)) early++; } }
+    ok(burnt.every((x, i) => !i || x > burnt[i - 1]) && /lesson\.3\.6/.test(page.url()), "six steps, and the candle is shorter at each"); ok(!early, "the arrow uncovers every answer before it moves on");
     ok(await noOverflow(page), "no sideways scroll on the board");
     /* every sheet draws, for the choices in its list, and the quiz can be changed */
     const thin = await page.evaluate(async () => {
@@ -952,7 +952,7 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1366, height: 768 });
     const pick = k => page.selectOption("#bd-pick", k), size = s => page.$eval(s, e => parseFloat(getComputedStyle(e).fontSize));
     await goto(page, "classroom"); await page.click('#main [data-act="clsBoardMode"]');
-    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 17, "board mode lists every board");
+    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 18, "board mode lists every board");
     let bad = [];
     for (const k of all) { await pick(k); await page.waitForTimeout(60); const r = await page.evaluate(() => { const b = document.querySelector("#board"), t = [...b.querySelectorAll("p,h4,button,li,dd")].filter(e => e.offsetParent && e.textContent.trim().length > 14 && !e.closest("svg")); return { fits: b.getBoundingClientRect().height >= innerHeight - 60, side: document.documentElement.scrollWidth <= innerWidth, thin: t.filter(e => e.getBoundingClientRect().width < 70).length }; }); if (!r.fits || !r.side || r.thin) bad.push(k + JSON.stringify(r)); }
     ok(!bad.length, "every board fills the screen, and nothing on it is squashed" + (bad.length ? ": " + bad.join(" ") : ""));
@@ -1002,6 +1002,37 @@ const JOURNEYS = {
     ok(new RegExp("on " + L.filter((x, i) => x.at && i % 2).length + " of " + L.filter(x => x.at).length + " at").test(await page.textContent("#main .gfb")), "only first tries count, and the open line is left out");
     ok((await page.$$("#main .dk-arc svg")).length === L.filter(x => x.who === "Scrooge").length, "Scrooge's voice from first to last");
     await page.fill("#main textarea", "He growls."); await page.waitForTimeout(500); await goto(page, "book"); ok((await page.textContent("#main")).includes("He growls."), "the sentence is in My notebook");
+    clean(errors); await ctx.close();
+  },
+  async "round sixteen: a lesson run from the clicker"() {
+    const { ctx, page, errors } = await fresh(1366); await page.setViewportSize({ width: 1366, height: 768 });
+    const at = () => page.$eval("#board", e => e.dataset.board), key = k => page.keyboard.press(k);
+    await goto(page, "classroom"); await page.click("#main .br summary"); await page.click('#main [data-act="brSet"][data-i="3"]'); ok((await page.$$("#main .br-rail li")).length === 4, "a ready-made set hangs four slates");
+    await page.click('#main [data-act="clsPick"][data-k="timer"]'); await page.click("#br-add"); await page.click('#main [data-act="brDrop"][data-i="2"]'); ok(/Do Now.*Hinge.*Exit.*Timer/s.test(await page.textContent("#main .br-rail")), "a board can be added, and one taken off");
+    await page.click('#main [data-act="brGo"]'); const covers = await page.$$eval("#board .cover", l => l.length); let n = 0; while (await at() === "donow" && n < 20) { await key("PageDown"); n++; }
+    ok(await at() === "hinge" && n === covers + 1, "the clicker uncovers each answer, then moves on (" + n + " presses)");
+    await key("ArrowRight"); ok(await page.isVisible("#board .bd-go"), "on a hinge question it shows the answer, with the moment to go back to"); await key("ArrowRight"); await key("ArrowRight"); ok(await at() === "exit", "then the next board");
+    await key("ArrowLeft"); ok(await at() === "hinge", "Back goes back"); let tall = 0;
+    for (let i = 0; i < 12; i++) { await page.click('#board [data-act="clsNew"]'); await page.click('#board [data-act="bdHinge"]'); tall = Math.max(tall, await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)); }
+    ok(tall < 40, "a hinge question and its answers fit a 1366 by 768 screen (" + tall + "px over)");
+    await page.reload(); await page.waitForTimeout(300); ok((await page.$$("#main .br-rail li")).length === 4, "the order is remembered");
+    clean(errors); await ctx.close();
+  },
+  async "round sixteen: slides in the dark"() {
+    const { ctx, page, errors } = await fresh(1280); const lit = () => page.$$eval("#main .sd-wall li.lit", l => l.map(e => e.dataset.ref).join(" "));
+    const pick = n => page.click(`#main [data-act="sdPick"][data-n="${n}"]`), done = () => page.click('#main [data-act="sdDone"]');
+    /* the first word listed for each moment is enough to light every slide */
+    await goto(page, "games.dark");
+    for (const [n, p] of Object.entries(C.PARTS)) {
+      const words = p.parts.map((x, i) => C.DARK[n + "." + (i + 1)].w[0].split("+").join(" ")).join(", ");
+      await pick(n); if (n === "1") ok(await lit() === "", "every slide starts dark"); await page.fill("#sd-t", words);
+      ok((await lit()).split(" ").length === p.parts.length, "Stave " + n + ": every slide can be lit"); await done(); await pick(0);
+    }
+    ok(/6 of 6/.test(await page.textContent('#main [data-act="sdPick"][data-n="1"]')), "the last count is remembered"); await pick(1);
+    await page.type("#sd-t", "the Clerk was cold"); ok(await lit() === "1.1" && await page.evaluate(() => document.activeElement.id === "sd-t"), "a slide lights while you type, and the box keeps the cursor");
+    await page.click('#main [data-act="sdNudge"]'); const a = await page.textContent("#sd-h"); await page.click('#main [data-act="sdNudge"]'); ok(a !== await page.textContent("#sd-h"), "a nudge, and a different one");
+    await page.fill("#sd-t", "clerk. he says i wear the chain i forged"); await done();
+    ok(/lit 2 of 6.*Last time it was 6/s.test(await page.textContent("#main .gfb")) && (await page.$$("#main .sd-m li")).length === 4 && /chain I forged/.test(await page.textContent("#main .sd-l")), "the end shows what was missed, a line that was remembered and the last count");
     clean(errors); await ctx.close();
   },
   async "always in reach: Menu, Search and Top"() {

@@ -60,6 +60,8 @@ const HELP=[
 "You cannot learn every quotation, so choose eight that work hard. Each past question is a candle on the tree. It half lights when one of your lines answers it, and burns when you have two from different staves. Then test your eight on a question."]},
 {id:"leap",g:"Revision and the exam",title:"Out of the extract",go:"write.leap",body:[
 "The question asks about the extract and about the whole novella. Start from a line in an extract, choose the best place to go next, and see how one sentence joins the two."]},
+{id:"dark",g:"Revision and the exam",title:"Slides in the dark",go:"games.dark",body:[
+"Choose a stave and write anything you remember about it. Each moment you mention lights its slide. When you are stuck, ask for a nudge. At the end you see what you missed, and next time the page tells you how many you lit before. Trying to remember, before you look, is one of the best ways to make something stay."]},
 {id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
 "One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
 {id:"moment",g:"Teaching with it",title:"A moment on the board",go:"classroom",body:[
@@ -108,6 +110,7 @@ const HELP=[
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
 "Classroom puts one board on the screen at a time, sized for the back row. Board mode fills the screen with it, and a list at the top changes the board without leaving. Full screen, Copy text and Print sit beside it.",
 "Cold call asks about a character in five ways, from a plain fact to the writer’s reasons, and draws a seat number out of a hat. On the Debate line and the Hinge question, tap once for each hand; vote again after the discussion to see who has moved. Bingo prints thirty different cards.",
+"Line up a lesson puts boards in the order you want. In Board mode the arrow keys, or a clicker, uncover each answer and then move to the next board. After a Hinge question, each wrong answer has a line to say to whoever chose it, a moment to go back to and a second question.",
 "Two teams is a quiz for the whole class, Holly against Ivy. Set how far the class has read, and the questions follow."]},
 {id:"present",g:"Teaching with it",title:"Present",body:[
 "Present, in the bar on a computer and in Settings on a phone, makes the text larger for a board."]},

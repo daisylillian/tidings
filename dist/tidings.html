@@ -4861,6 +4861,31 @@ html[data-calm] .ghub-g>summary::after{transition:none}@media (prefers-reduced-m
 html[data-calm] :is(.dk-pic,.dk-q) *{animation:none!important}@media (prefers-reduced-motion:reduce){:is(.dk-pic,.dk-q) *{animation:none!important}}
 @media (max-width:760px){.gt-pic:has(.dk-pic){width:100%;max-width:none}}
 
+/* A run of boards: slates hung on a string, in the order they will come (features/boardrun.js) */
+.br{margin:0 0 16px;border-block:1px solid var(--rule-2)}.br>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-family:var(--f-poster);font-size:1.12rem}.br>summary::before{content:"\25B8"}.br[open]>summary::before{content:"\25BE"}.br[open]{padding-bottom:14px}.br .row .lab{margin-right:6px}
+.br-rail{list-style:none;margin:20px 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:20px 0}.br-rail li{position:relative;padding:20px 9px 0;width:136px;box-sizing:border-box}.br-rail li::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;border:solid var(--muted);border-width:0 0 2px;border-radius:0 0 50% 50%/0 0 100% 100%}
+.br-rail button{display:grid;justify-items:center;gap:6px;width:100%;min-height:112px;padding:12px 6px 9px;font:inherit;color:#f3edda;background:#24382f;border:6px solid #7a4b24;border-radius:3px;cursor:pointer;position:relative;transform-origin:50% -14px}.br-rail li:nth-child(odd) button{transform:rotate(-1.2deg)}.br-rail li:nth-child(even) button{transform:rotate(1deg)}.br-rail button::before,.br-rail button::after{content:"";position:absolute;top:-19px;width:2px;height:14px;background:var(--muted)}.br-rail button::before{left:26px}.br-rail button::after{right:26px}
+.br-rail button:hover{border-color:var(--red)}.br-rail b{font-weight:500;line-height:1.2;text-align:center}.br-p{width:46px;padding:4px;background:#f3edda;border-radius:50%}.br-p svg{display:block;width:100%;height:auto}
+.br-rail li.new button{animation:br-sw 1.1s ease-out}@keyframes br-sw{0%{transform:rotate(-13deg)}30%{transform:rotate(9deg)}55%{transform:rotate(-5deg)}80%{transform:rotate(2deg)}}
+html[data-calm] .br-rail li button{animation:none}@media (prefers-reduced-motion:reduce){.br-rail li button{animation:none}}
+html[data-boardmode] .br{display:none}
+.br-nav{display:flex;align-items:center;gap:12px}.br-dots{display:flex;gap:7px}.br-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}.br-dots i.was{background:currentColor;opacity:.45}.br-dots i.on{background:var(--red);border-color:var(--red);transform:scale(1.35)}@media (max-width:900px){.br-dots{display:none}}
+.bd-go{display:grid;gap:12px 28px;align-items:center;margin:10px 0;padding-top:14px;border-top:1px solid currentColor}@container (min-width:760px){.bd-go{grid-template-columns:minmax(0,17%) minmax(0,1fr)}}.bd-go p{margin:0 0 6px;font-size:var(--b1,1.05rem)}.bd-go .bd-ag{font-family:var(--f-poster);font-size:calc(var(--b1,1.05rem)*1.2);line-height:1.25}
+html[data-boardmode] .bd-opts.told button{font-size:var(--b1);padding-block:8px}html[data-boardmode] .bd-opts.told b{font-size:1.3em}html[data-boardmode] .bd-opts.told p{font-size:clamp(1rem,1.5cqi,2rem);margin:3px 0 0;line-height:1.3}html[data-boardmode] .board:has(.told) .board-big{font-size:var(--b1);margin:0 0 8px}html[data-boardmode] .bd-go .goto,html[data-boardmode] .bd-go .btn{display:none}
+
+/* Slides in the dark (features/dark.js): a wall of lantern slides that light as they are remembered */
+.sd-wall{list-style:none;margin:0 0 12px;padding:18px;display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));background:#15120f;border:1px solid var(--rule-2)}@media (min-width:900px){.sd-wall{grid-template-columns:repeat(6,minmax(0,1fr))}.sd-wall[data-n="7"]{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.sd-wall li{min-width:0}.sd-s{display:block;border:4px solid #3a2616;transition:border-color .5s,box-shadow .5s}.sd-s svg{display:block;width:100%;height:auto;filter:brightness(.2) saturate(.25);transition:filter .7s}.sd-wall b{display:block;margin-top:6px;font-weight:500;line-height:1.2;color:#8d857a;text-align:center;font-size:max(var(--fs-min,0px),.86rem)}
+.sd-wall li.lit .sd-s{border-color:#b98534;box-shadow:0 0 0 1px #f4d58a,0 0 26px rgba(250,214,130,.5)}.sd-wall li.lit .sd-s svg{filter:none}.sd-wall li.lit b{color:#fbe9bd}.sd-wall li.shown .sd-s svg{filter:grayscale(.85) brightness(.8)}.sd-wall li.shown b{color:#d9d0bf}
+.sd-wall li.new .sd-s{animation:sd-on .9s ease-out}@keyframes sd-on{0%{box-shadow:0 0 0 1px #fff7dd,0 0 70px 26px rgba(255,236,180,.9)}25%{box-shadow:0 0 0 0 transparent}40%{box-shadow:0 0 0 1px #fff7dd,0 0 50px 14px rgba(255,236,180,.7)}}
+.sd-n{margin:0 0 8px;font-family:var(--f-poster);font-size:1.15rem}.sd-t{width:100%;box-sizing:border-box;font-size:1.1rem;line-height:1.5;margin-bottom:12px}.sd-hint{border-block:1px solid var(--rule-2);padding:12px 0;margin-bottom:10px}.sd-hint p{margin:0 0 10px;font-size:1.1rem}
+.sd-m{list-style:none;margin:0 0 16px;padding:0}.sd-m li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;border-top:1px solid var(--rule);padding:9px 0}.sd-m p{margin:0}.sd-l{display:flex;flex-wrap:wrap;gap:8px}
+.sd-p{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-bottom:22px}.sd-c{font:inherit;color:inherit;text-align:left;padding:0 0 12px;background:var(--card);border:1px solid var(--rule-2);cursor:pointer}.sd-c:hover{border-color:var(--ink)}.sd-c b,.sd-c>span:last-child{display:block;padding:0 14px}.sd-c b{font-family:var(--f-poster);font-weight:500;font-size:1.25rem;margin-top:10px}.sd-c>span:last-child{color:var(--muted)}
+.sd-f{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#15120f;padding:12px}.sd-f svg{display:block;width:100%;height:auto;filter:brightness(.2) saturate(.3);transition:filter .5s}.sd-c:is(:hover,:focus-visible) .sd-f svg{filter:none}.sd-c:is(:hover,:focus-visible) .sd-f svg:nth-child(2){transition-delay:.12s}.sd-c:is(:hover,:focus-visible) .sd-f svg:nth-child(3){transition-delay:.24s}
+@media (max-width:560px){.sd-wall{padding:10px;gap:10px}.sd-c{display:grid;grid-template-columns:45% 1fr;align-items:center;padding:0}.sd-c b{grid-column:2;margin:0;align-self:end}.sd-c>span:last-child{grid-column:2;align-self:start}.sd-f{grid-row:1/span 2;height:100%;box-sizing:border-box;align-content:center;padding:8px;gap:4px}}
+.board .sd-wall{border:0;margin:14px 0}.board .sd-wall b{font-size:clamp(.9rem,1.5cqi,2rem)}@container (min-width:760px){.board .sd-wall{grid-template-columns:repeat(3,minmax(0,1fr));max-width:min(100%,114vh);margin-inline:auto;width:100%;box-sizing:border-box}.board .sd-wall[data-n="7"]{grid-template-columns:repeat(4,minmax(0,1fr))}}.board .sd-n{font-size:var(--b1)}.sd-bt{width:100%;box-sizing:border-box;font-size:var(--b1,1.1rem)}
+html[data-calm] .sd *,html[data-calm] .sd-wall *,html[data-calm] .sd-f svg{animation:none!important;transition:none!important}@media (prefers-reduced-motion:reduce){.sd *,.sd-wall *,.sd-f svg{animation:none!important;transition:none!important}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5134,7 +5159,7 @@ const ART={
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={review:"review",eight:"tree",elbow:"candle",desk:"book",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
+ const GM={review:"review",eight:"tree",elbow:"candle",desk:"book",dark:"lantern",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */
@@ -7049,56 +7074,79 @@ const CAKE={
  cards:"At a Twelfth Night party each guest drew a character from a hat and had to be that person until midnight. Draw one, and answer as them for a minute without saying who you are.",
  ask:["What did you want from Scrooge, and did you get it?","What does the word “Christmas” mean to you?","Tell us about one evening in the story, as you saw it.","Whose fault is it that people are poor?","What do you own, and what does it say about you?","What would you say to Scrooge at the end?"]};
 
-/* Classroom boards. HINGES: one right answer and three misconceptions (shown shuffled, so a why never names an option by letter or place).
+/* Classroom boards. HINGES: one right answer and three misconceptions (shown shuffled, so a why never names an option by letter or place). whys: what to say to somebody who chose
+   each one. m: the moment to go back to. again: [a second question, its answer], to see if it has gone in.
    CLS_DEBATES: statements for the debate line, with lines for and against. who / act tag a board to a character or a stave. */
 const HINGES=[
 {id:"h1",who:"present",act:"3",q:"Why does the Spirit repeat “surplus population”?",
  opts:["It uses Scrooge’s words to make him face what his attitude means now that he cares about Tim.","It agrees with Scrooge that Tim’s death would help the country.","It shows that the future cannot change.","It helps Scrooge work out how much Bob should earn."],right:0,
- why:"The Spirit asks who should decide whether others live. If you chose the future cannot change, look again at the “If” in its answer about Tim."},
+ whys:["", "The Spirit is angry. It says the words back so that Scrooge hears how they sound.", "The Spirit says “If these shadows remain unaltered by the Future”. The ‘If’ leaves room for change.", "Nobody mentions money here. The question is whose life counts."],
+ m:"3.3",again:["What has happened to Scrooge since he first said it?","He has met Tim, and now the ‘surplus’ has a face."],
+ why:"The Spirit asks who should decide whether others live. Scrooge “hung his head to hear his own words quoted by the Spirit”."},
 {id:"h2",who:"scrooge",act:"2",q:"When does Scrooge first show signs of changing?",
  opts:["Only at his gravestone in Stave 4.","In Stave 2, when he pities his younger self and wishes he had given the carol singer something.","On Christmas morning, when he wakes.","When Marley first appears."],right:1,
+ whys:["The grave is where he promises to change. He has been sorry for other people since Stave 2.", "", "By then he has already changed. Christmas morning is when he starts to act on it.", "He is frightened, and he jokes about gravy. Being afraid is not the same as changing."],
+ m:"2.2",again:["What does he say he would like to have given the carol singer?","“something”. It is a small wish, and the first time he wants to give anything away."],
  why:"His regret for the carol singer and his wish to speak to Bob come long before the grave. Fear speeds the change; it does not start it."},
 {id:"h3",who:"tim",act:"3",q:"What does “a crutch without an owner, carefully preserved” suggest?",
  opts:["That Tim has recovered and no longer needs it.","That Tim may die, and the family would treasure what he left.","That the Cratchits are too poor to buy a new crutch.","That Scrooge has taken it."],right:1,
+ whys:["Tim has not recovered: beside the crutch the Spirit sees “a vacant seat”.", "", "Nobody is asking for a new one. This crutch is kept because of whose it was.", "Scrooge wants Tim to live. He asks “with an interest he had never felt before”."],
+ m:"3.3",again:["Which two words tell you that the family loved him?","“carefully preserved”"],
  why:"The crutch has no owner because its owner has gone. “Carefully preserved” shows how much he would be missed."},
 {id:"h4",who:"children",act:"3",q:"Why does Dickens make Ignorance and Want into children?",
  opts:["To show that the Spirit has a family.","To make social problems visible and disturbing, and to show they are caused by society.","Because Scrooge is fond of children.","To lighten the end of the stave."],right:1,
+ whys:["The Spirit says “They are Man’s”. It does not claim them as its own.", "", "He “started back, appalled”. Dickens wants a shock here, not affection.", "The stave grows darker here. The party is over, and the Spirit has almost no time left."],
+ m:"3.6",again:["Which child does the Spirit fear more?","The boy, Ignorance: “most of all beware this boy”."],
  why:"They are allegory: problems made visible. They belong to “Man”, so the whole society is responsible."},
 {id:"h5",who:"fezziwig",act:"2",q:"Why does Dickens include Fezziwig’s Christmas party?",
  opts:["To show an employer using his power to make his workers happy, as a contrast to Scrooge.","To show that Scrooge was always mean, even as an apprentice.","To explain how Scrooge became rich.","To show that parties waste money."],right:0,
+ whys:["", "As a young man he is happy at Fezziwig’s. Something changed him later.", "How he made his money is never explained. This stave shows what he lost.", "The Spirit does say that Fezziwig “spent but a few pounds”, and Scrooge argues against it."],
+ m:"2.4",again:["What does Scrooge want to do at the end of this scene?","Say a word or two to his clerk."],
  why:"Fezziwig is a foil. Scrooge himself says Fezziwig had “the power to render us happy or unhappy”, and at once thinks of his own clerk."},
 {id:"h6",who:"belle",act:"2",q:"What does Belle mean by “A golden one.”?",
  opts:["Scrooge has found a richer woman to marry.","Scrooge loves money more than he loves her, as if it were an idol.","Scrooge has bought her a golden ring.","Belle wants to be richer than she is."],right:1,
+ whys:["There is no other woman. ‘Idol’ is Belle’s word for something he worships.", "", "There is no ring in the scene. Belle is setting him free from his promise.", "She is walking away from his money, because she does not want it."],
+ m:"2.5",again:["Which word tells you that he worships money?","“Idol”: something people pray to in the place of God."],
  why:"The idol is money. Belle says “the master-passion, Gain” has taken her place, so she blames his greed."},
 {id:"h7",who:"future",act:"4",q:"Why does the last Spirit never speak?",
  opts:["Because Dickens ran out of time to write its lines.","Because it is frightened of Scrooge.","Because Scrooge must work out the truth for himself, and the silence makes the future feel like death.","Because it does not know the future."],right:2,
+ whys:["The other Spirits talk a great deal, so this silence is a choice.", "It is Scrooge who is frightened: “his legs trembled beneath him”.", "", "It points to exactly where he must look."],
+ m:"4.1",again:["How does this Spirit answer questions?","It points: “The finger still was there.”"],
  why:"It “answered not, but pointed onward with its hand”. Scrooge has to read the signs himself, which is how he finally recognises his own name on the stone."},
 {id:"h8",who:"scrooge",act:"5",q:"What does the anonymous turkey for the Cratchits show?",
  opts:["Scrooge wants Bob to thank him in public.","Scrooge is giving without wanting credit, which shows a real change of heart.","Scrooge is getting rid of something he does not want.","Scrooge is still mean, because a turkey is cheap."],right:1,
+ whys:["He says “He sha’n’t know who sends it.” Nobody is meant to thank him.", "", "He buys it that same morning, and pays for the cab to carry it.", "It is the big prize turkey from the shop, “twice the size of Tiny Tim”."],
+ m:"5.2",again:["How do we know that he enjoys sending it?","He whispers and laughs, and pays with a “chuckle”."],
  why:"He sends it secretly and laughs as he does it. A man who once measured everything by gain now gives for the joy of giving."},
 {id:"h9",who:"narrator",act:"1",q:"Why does the narrator insist so hard that Marley is dead?",
  opts:["So that when Marley appears, we know he is a real ghost, not a dream or a trick.","Because Scrooge is grieving for his partner.","To warn us that the story will be a tragedy.","Because Marley is the hero of the story."],right:0,
  whys:["","Scrooge was his partner’s only mourner, but he “solemnised it with an undoubted bargain” on the day of the funeral. There is no grief.","The narrator jokes about door-nails and coffin-nails. This is a ghost story told by the fire, and it ends happily.","Marley appears once, to warn Scrooge. The story is Scrooge’s."],
+ m:"1.1",again:["What did Scrooge do on the day of Marley’s funeral?","Business. He “solemnised it with an undoubted bargain”."],
  why:"The narrator says it must be “distinctly understood, or nothing wonderful can come of the story”. A ghost only frightens if the man is truly dead."},
 {id:"h10",who:"scrooge",act:"1",q:"What does Scrooge mean when he asks “Are there no prisons?”",
  opts:["That the prisons and workhouses his taxes pay for are enough, so charity is not his business.","That poor people are criminals.","That he has never heard of prisons.","That he wants to visit the prisons himself."],right:0,
  whys:["","He does not call the poor criminals. He means the places already provided for them are enough, so he need not give.","He knows exactly what they are: he asks whether they are “still in operation”.","He wants nothing to do with the poor. He says he helps to support the establishments and that is all."],
+ m:"1.3",again:["Who says these words again later, and to whom?","The second Spirit says them to Scrooge, in Stave 3."],
  why:"Scrooge hides behind institutions. The Spirit throws the same question back at him at the end of Stave 3."},
 {id:"h11",who:"narrator",act:"1",q:"How many ghosts are there in the novella?",
  opts:["More than three: Marley, the three Spirits, and the phantoms Scrooge sees in the air at the end of Stave 1.","Three.","Four: Marley and three Spirits, and no others.","Two: Marley and Death."],right:0,
  whys:["","There are three Christmas Spirits, but Marley comes first, and the air outside is full of wailing phantoms.","Close, but you have missed the phantoms in the air, chained like Marley, who can no longer help the living.","The Ghost of Christmas Yet to Come is never named as Death, and there are many more spirits than two."],
+ m:"1.6",again:["What do the phantoms in the air wish they could do?","Help people. They have “lost the power for ever”."],
  why:"Marley promises three Spirits. Dickens adds the crowd of phantoms so that Scrooge sees Marley’s fate is not unique."},
 {id:"h12",who:"cratchits",act:"3",q:"The Cratchits are happy at Christmas. Does that mean they have enough?",
  opts:["No: the twice-turned gown, the dinner eked out and Tim’s illness show they are making do. Their happiness is in spite of being poor.","Yes: Dickens shows that the poor do not need more money.","Yes: Bob earns a good wage.","No: they are secretly miserable and only pretend."],right:0,
  whys:["","Dickens shows happiness and hardship together. Tim may die, and that is the point.","Bob earns fifteen shillings a week, and Scrooge pays it.","Their joy is real. Dickens wants us to admire it and to see what it costs them."],
+ m:"3.3",again:["How do we know that the goose was only just enough?","It had to be “Eked out by apple-sauce and mashed potatoes”."],
  why:"Happiness and scarcity are both there. The reader is meant to feel that a family this good deserves more."},
 {id:"h13",who:"tim",act:"4",q:"Does the novella show that Tiny Tim dies?",
  opts:["No: Stave 4 shows a future that may happen, and Stave 5 tells us Tim did not die.","Yes: he dies in Stave 4.","Yes, but Scrooge brings him back to life.","We never find out."],right:0,
  whys:["","Stave 4 shows the shadows of what “May be”. Scrooge asks the question himself, and Stave 5 answers it.","Scrooge cannot raise the dead. He changes the future by changing how he lives, which is why Tim lives.","The narrator tells us plainly in Stave 5 that Tim did not die, and that Scrooge became a second father to him."],
+ m:"4.6",again:["What does Scrooge call the things that the Spirit has shown him?","“shadows”. A shadow can change."],
  why:"The future scenes are a warning. That is why Scrooge’s change matters: it saves a life."},
 {id:"h14",who:"scrooge",act:"5",q:"Which detail best shows that Scrooge’s change will last?",
  opts:["He raises Bob’s salary and becomes a second father to Tim.","He sends the prize turkey to the Cratchits.","He laughs on Christmas morning.","He goes to church."],right:0,
  whys:["","The turkey starts the change, but it is one gift on one day. A wage and years of care show it lasts.","His laughter shows joy, not whether he will keep it up.","Going to church takes one morning. The wage and his care for Tim go on for years."],
+ m:"5.6",again:["What does the narrator say about Scrooge’s promise?","“Scrooge was better than his word.”"],
  why:"Dickens shows the change in money and in time: more coal, a higher wage, and care for Tim for years."}];
 const CLS_DEBATES=[
 {id:"d1",s:"Scrooge only changes because he is frightened.",who:"scrooge",act:"4",for:["q55","q65"],against:["q25","q30"],push:"Ask: which comes first in the book, the fear or the pity?"},
@@ -7191,6 +7239,41 @@ const FIXES=[
 {wrong:"Dickens tells us what illness Tim has.",right:"The book shows he is disabled and ill but names no diagnosis. Medical guesses are only guesses."},
 {wrong:"The turkey is the main proof that Scrooge has changed.",right:"It is the first sign. The raise, the coal and becoming a second father to Tim show the change lasts."},
 {wrong:"All Victorians thought the poor deserved the workhouse.",right:"The Poor Law had opponents at the time. Dickens was one of many critics."}];
+
+/* Slides in the dark (games.dark): what a pupil might write when remembering a moment. w: words that light its slide, matched at the start of a word, in any case,
+   without apostrophes; "a+b" needs both. ask: a nudge for a slide still dark, which must not give the answer away. Keys are the moments in PARTS. */
+const DARK={
+"1.1":{w:["counting","clerk","coal","office","doornail","door nail","oyster","covetous","miser","marley+dead","marley+died","bob+cold","bob+fire"],ask:"Where does Scrooge work, and who is cold there?"},
+"1.2":{w:["fred","nephew","humbug","invit"],ask:"Who comes in cheerfully and asks him to dinner?"},
+"1.3":{w:["collect","charit","prison","workhouse","surplus","donat","gentlem","portly","money+poor"],ask:"Two visitors want something from Scrooge. What do they ask, and what does he say?"},
+"1.4":{w:["knocker","face+door","gruel","stair","bell","dark+cheap","hearse"],ask:"Scrooge gets home. What does he see on his own front door?"},
+"1.5":{w:["marley+ghost","marley+spirit","marley+warn","marley+visit","marleys","chain","padlock","cash","gravy","indigest","bandage","mankind","three spirits","three ghosts"],ask:"Who comes through the door, and what is he dragging?"},
+"1.6":{w:["phantom","window","wail","air+ghost","air+spirit","floating","ankle"],ask:"What does Scrooge see in the air outside?"},
+"2.1":{w:["christmas past","ghost of the past","first spirit","first ghost","candle","light","jet","cap","old man","tunic","one oclock","curtain"],ask:"The bell strikes one. Who draws the bed curtains back, and what comes from its head?"},
+"2.2":{w:["school","alone","lonely","ali baba","crusoe","reading","book","carol sing","neglected"],ask:"Where is the boy that everybody has left behind?"},
+"2.3":{w:["fan","sister","carriage","father+kind","home for good"],ask:"Somebody comes to fetch him home. Who?"},
+"2.4":{w:["fezz","ball","fiddl","danc","apprentic","dick","warehouse","party"],ask:"Which employer clears the warehouse, and why?"},
+"2.5":{w:["belle","idol","engag","fianc","golden","release","girlfriend","broke up","break up"],ask:"Who sits beside the young Scrooge in a mourning dress, and what does she tell him?"},
+"2.6":{w:["husband","belle+famil","belle+child","belle+daughter","toy","extinguish","put out","married+belle"],ask:"What might his life have been? Whose house do we see?"},
+"3.1":{w:["christmas present","ghost of the present","second spirit","second ghost","torch","robe","throne","giant","jolly","scabbard","feast","plenty"],ask:"Scrooge’s own room has changed. What fills it, and who is sitting there?"},
+"3.2":{w:["street","shop","grocer","fruit","snowball","shovel","baker","market","chestnut"],ask:"It is Christmas morning outside. What are people doing, buying and carrying?"},
+"3.3":{w:["cratchit","tim","goose","pudding","crutch","bob","bless us","martha","founder","vacant"],ask:"Which family sits down to a small dinner and calls it a wonderful one?"},
+"3.4":{w:["miner","lighthouse","ship","sailor","sea"],ask:"The Spirit takes Scrooge far from London, over the moor and the water. Who is keeping Christmas there?"},
+"3.5":{w:["fred","nephew","party","game","topper","yes and no","blind","niece","bear"],ask:"Where do people laugh at Scrooge, and then drink his health?"},
+"3.6":{w:["ignorance","want","doom","two children","children+robe","children+hid","boy+girl","prison","workhouse"],ask:"What is hidden under the Spirit’s robe?"},
+"4.1":{w:["phantom","yet to come","ghost of the future","last spirit","third spirit","third ghost","hood","shroud","silent","silence","never speak","doesnt speak","black","point"],ask:"What is the last Spirit like, and what does it never do?"},
+"4.2":{w:["business","funeral","lunch","merchant","exchange","snuff"],ask:"Some men are talking about somebody who has died. What do they joke about?"},
+"4.3":{w:["joe","charwoman","curtain","laundress","undertaker","stole","steal","sell","sold","selling","blanket","shirt","pawn","thie"],ask:"What happens to the dead man’s things?"},
+"4.4":{w:["corpse","body","sheet","bare","unwept","dead man","rat"],ask:"Scrooge is shown a dark room with something in it that he will not uncover. What?"},
+"4.5":{w:["caroline","debt","couple","owe","creditor","relie"],ask:"Who is glad that the man is dead, and why?"},
+"4.6":{w:["tim","cratchit","bob","peter","mourn","quiet"],ask:"Whose house is very quiet, and who is missing?"},
+"4.7":{w:["grave","stone","churchyard","his name","own name","knees","kneel","bedpost"],ask:"What does the Spirit point to at the very end of the stave?"},
+"5.1":{w:["wakes","woke","waking","feather","laugh","schoolboy","christmas day","christmas morning","drunken","in time","bed post","bedpost"],ask:"How does Scrooge feel when he finds himself in his own bed?"},
+"5.2":{w:["turkey","boy","poulter","cab"],ask:"What does he shout to a boy in the street, and what does he buy?"},
+"5.3":{w:["collect","church","donat","charit","back payment","backpayment","portly","gentlem","street"],ask:"He meets a man he was rude to in Stave 1. What does he whisper?"},
+"5.4":{w:["fred","nephew","dinner","niece"],ask:"Whose door does he walk past a dozen times before he dares to knock?"},
+"5.5":{w:["late","salary","wage","raise","coal","bishop","growl","pretend","joke"],ask:"What trick does he play at the office on Boxing Day?"},
+"5.6":{w:["second father","tim+live","tim+surviv","tim+die","tim+not","good man","good friend","bless us","better than his word","kept christmas","keep christmas"],ask:"What does the narrator tell us about the rest of Scrooge’s life?"}};
 
 /* The reading desk (games.desk): how a line is said, and how we know. DESK_WAYS: the ways to say it {k: name}, each acted out by the reader in ART.readdesk.
    DESK: a line, word for word from the novella, {m (the moment), who, to, q, ways:[three], at (the way Dickens marks), cue (his words, word for word), say (how to try it
@@ -8055,6 +8138,8 @@ const HELP=[
 "You cannot learn every quotation, so choose eight that work hard. Each past question is a candle on the tree. It half lights when one of your lines answers it, and burns when you have two from different staves. Then test your eight on a question."]},
 {id:"leap",g:"Revision and the exam",title:"Out of the extract",go:"write.leap",body:[
 "The question asks about the extract and about the whole novella. Start from a line in an extract, choose the best place to go next, and see how one sentence joins the two."]},
+{id:"dark",g:"Revision and the exam",title:"Slides in the dark",go:"games.dark",body:[
+"Choose a stave and write anything you remember about it. Each moment you mention lights its slide. When you are stuck, ask for a nudge. At the end you see what you missed, and next time the page tells you how many you lit before. Trying to remember, before you look, is one of the best ways to make something stay."]},
 {id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
 "One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
 {id:"moment",g:"Teaching with it",title:"A moment on the board",go:"classroom",body:[
@@ -8103,6 +8188,7 @@ const HELP=[
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
 "Classroom puts one board on the screen at a time, sized for the back row. Board mode fills the screen with it, and a list at the top changes the board without leaving. Full screen, Copy text and Print sit beside it.",
 "Cold call asks about a character in five ways, from a plain fact to the writer’s reasons, and draws a seat number out of a hat. On the Debate line and the Hinge question, tap once for each hand; vote again after the discussion to see who has moved. Bingo prints thirty different cards.",
+"Line up a lesson puts boards in the order you want. In Board mode the arrow keys, or a clicker, uncover each answer and then move to the next board. After a Hinge question, each wrong answer has a line to say to whoever chose it, a moment to go back to and a second question.",
 "Two teams is a quiz for the whole class, Holly against Ivy. Set how far the class has read, and the questions follow."]},
 {id:"present",g:"Teaching with it",title:"Present",body:[
 "Present, in the bar on a computer and in Settings on a phone, makes the text larger for a board."]},
@@ -10019,7 +10105,7 @@ const SIGNPOST={
 games:{ask:"What do you want to get better at?",arms:[
 {id:"who",t:"Who says what",go:[["games.who","Who said it?","Eight lines, four faces for each."],["games.buff","Blind man’s buff","The line comes back one word at a time."],["games.alphabet","I love my love with an A","Words for characters, each with its proof."]]},
 {id:"lines",t:"Remembering lines",go:[["games.heart","Learn it by heart","Snow covers the words, a few at a time."],["games.gap","Fill the gap","Easier, if whole lines feel too long."],["games.prompt","First letters","Try this when you nearly know them."]]},
-{id:"order",t:"The order of the story",go:[["games.order","Order the story","Nine pictures of Scrooge’s life to put in line."],["games.how","How, When and Where","Place one line in its stave and its moment."],["games.thennow","Then and now","See how Stave 5 answers Stave 1."]]},
+{id:"order",t:"The order of the story",go:[["games.order","Order the story","Nine pictures of Scrooge’s life to put in line."],["games.how","How, When and Where","Place one line in its stave and its moment."],["games.dark","Slides in the dark","Write what you remember, and each moment lights up."]]},
 {id:"long",t:"Dickens’s long sentences",go:[["games.untangle","Untangle a sentence","Find who does what, one piece at a time."],["games.elbow","At your elbow","Hear where the narrator is standing."]]},
 {id:"explain",t:"Explaining a line",go:[["games.ladder","Climb the ladder","See what a deeper sentence does that a plain one does not."],["games.pick","Pick the evidence","Choose the lines that answer a question."],["games.grade","Guess the grade","Be the examiner for a few minutes."]]},
 {id:"world",t:"Life in 1843",go:[["games.fifteen","Fifteen shillings a week","Feed the Cratchits on Bob’s wage."],["context","The world of 1843","Fifteen short cards, each beside a line it explains."]]},
@@ -15411,6 +15497,9 @@ const bdHat=()=>{const d=V.dip||(V.dip={n:30,left:[],at:0});return `<div class="
 const bgCard=()=>shuffle(termList().filter(t=>QB.some(q=>q.ex&&frAllowed(q.act)&&arr(q.ex.method).includes(t.id)))).slice(0,9).map(t=>t.id),BG_ROWS=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 /* thirty cards, six to a sheet, drawn only for the printer */
 const bgSet=()=>`<div class="bg-set" data-print="bingoset">${Array.from({length:30},()=>`<div class="bg-c"><b>A Christmas Carol: methods bingo</b><div>${bgCard().map(id=>`<span>${esc((TERM(id)||{}).term||id)}</span>`).join("")}</div></div>`).join("")}</div>`;
+/* after a hinge question: where most hands went wrong, the picture to go back to, and a second question to see if it has gone in */
+function hingeBack(h,H,v){if(!h.m||!h.again)return "";const [n,k]=h.m.split("."),R0=H.o.indexOf(h.right),w=v.n.map((c,i)=>i===R0?0:c),top=Math.max(...w),at=w.indexOf(top);
+  return `<div class="bd-go">${slideArt(n,k,"bd-pic")}<div><p>${top>0&&top>=v.n[R0]?`<b>The answer is ${"ABCD"[R0]}, and many of you chose ${"ABCD"[at]}.</b> Go back to this moment together, then ask:`:`<b>The answer is ${"ABCD"[R0]}.</b> To see if it has gone in, ask:`}</p><p class="bd-ag">${rich(h.again[0],{plain:true})}</p><p>${hold(rich(h.again[1],{plain:true}))}</p>${goBtn("read."+n+".p"+k,actLabel(n)+": "+PRT[n].parts[k-1].t,"sm")}</div></div>`}
 function boardBody(k){
   if(k==="donow"){const dn=V.clsDn||(V.clsDn=clsDoNow());return `<ol class="board-q bd-do">${dn.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<p>${hold(rich(x.a))}</p>`:""}</li>`).join("")}</ol><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="donow">New Do Now</button><button type="button" class="btn" data-act="bdShow">Show every answer</button></p>`}
   if(k==="quote"){const pool=focusQ(true);const id=V.clsQ&&QUOTE(V.clsQ)?V.clsQ:bdFirst(pool);if(!id)return empty("No quotations yet");
@@ -15431,8 +15520,8 @@ function boardBody(k){
   if(k==="pastq"){const p=PQ(V.clsP)||PQL[0];if(!p)return empty("No past questions yet");
     return `<label class="qf-f" for="cls-p"><span class="lab">Question</span><select id="cls-p" data-ch="clsP">${PQL.map(x=>`<option value="${esc(x.id)}"${x.id===p.id?" selected":""}>${esc((x.year||"")+" "+(x.n?"Q"+x.n:"")+": "+x.q.slice(0,60))}</option>`).join("")}</select></label><blockquote class="pq-focus board-big"><p class="pq-q">${rich(p.q)}</p></blockquote><ol class="board-q bd-two">${DEC.map((d,i)=>`<li><p>${rich(decItem(d,i).h)}</p><p class="note">${rich(decItem(d,i).t)}</p></li>`).join("")}</ol>`}
   if(k==="hinge"){const pool=HNG.filter(tagFocus);const l=pool.length?pool:HNG;if(!l.length)return empty("No hinge questions yet");const h=l.find(x=>x.id===V.clsH)||l[0];if(!V.clsHo||V.clsHo.k!==h.id)V.clsHo={k:h.id,o:shuffle(h.opts.map((_,i)=>i)),s:false};const H=V.clsHo,v=bdVotes(h.id,4);
-    return `<p class="board-big">${rich(h.q)}</p><ol class="bd-opts">${H.o.map((i,n)=>`<li class="${H.s?(i===h.right?"right":"wrong"):""}"><button type="button" id="bdv-${n}" data-act="bdVote" data-k="${h.id}" data-i="${n}" aria-label="${"ABCD"[n]}. ${esc(h.opts[i])} ${v.n[n]} hands. Add one"><b>${"ABCD"[n]}</b><span>${esc(h.opts[i])}</span><em>${v.n[n]||""}</em></button>${H.s?`<p>${i===h.right?rich(h.why,{plain:true}):h.whys&&h.whys[i]?rich(h.whys[i],{plain:true}):""}</p>`:""}</li>`).join("")}</ol>
-    <p class="note">${H.s?"The right answer is "+"ABCD"[H.o.indexOf(h.right)]+". Ask somebody who chose it to explain it to somebody who did not.":"Everyone answers at once, with a card, a finger or a mini whiteboard. Tap an answer once for each hand if you want to keep count."}</p><p class="row"><button type="button" class="btn${H.s?"":" pri"}" data-act="bdHinge">${H.s?"Hide":"Show"} the answer</button><button type="button" class="btn" data-act="clsNew" data-k="hinge">Another question</button>${bdUndo(h.id,v)}</p>`}
+    return `<p class="board-big">${rich(h.q)}</p><ol class="bd-opts${H.s?" told":""}">${H.o.map((i,n)=>`<li class="${H.s?(i===h.right?"right":"wrong"):""}"><button type="button" id="bdv-${n}" data-act="bdVote" data-k="${h.id}" data-i="${n}" aria-label="${"ABCD"[n]}. ${esc(h.opts[i])} ${v.n[n]} hands. Add one"><b>${"ABCD"[n]}</b><span>${esc(h.opts[i])}</span><em>${v.n[n]||""}</em></button>${H.s?`<p>${i===h.right?rich(h.why,{plain:true}):h.whys&&h.whys[i]?rich(h.whys[i],{plain:true}):""}</p>`:""}</li>`).join("")}</ol>${H.s?hingeBack(h,H,v):""}
+    ${H.s?"":`<p class="note">Everyone answers at once, with a card, a finger or a mini whiteboard. Tap an answer once for each hand if you want to keep count.</p>`}<p class="row"><button type="button" class="btn${H.s?"":" pri"}" data-act="bdHinge">${H.s?"Hide":"Show"} the answer</button><button type="button" class="btn" data-act="clsNew" data-k="hinge">Another question</button>${bdUndo(h.id,v)}</p>`}
   if(k==="debate"){const pool=CDB.filter(tagFocus);const l=pool.length?pool:CDB;if(!l.length)return empty("No statements yet");const d=l.find(x=>x.id===V.clsD)||l[0],v=bdVotes(d.id,5),tot=v.n.reduce((a,b)=>a+b,0);
     return `<p class="board-big">${rich(d.s)}</p><div class="bd-deb" role="group" aria-label="Where the class stands">${["Strongly agree","Agree","Not sure","Disagree","Strongly disagree"].map((t,i)=>`<button type="button" id="bdv-${i}" data-act="bdVote" data-k="${d.id}" data-i="${i}" aria-label="${t}: ${v.n[i]}. Add one"><span class="bd-crowd" aria-hidden="true">${Array.from({length:v.n[i]},(_,j)=>bdMan(i*7+j)).join("")}</span><b>${t}</b><small>${tot||v.was?v.n[i]:""}${v.was?`, was ${v.was[i]}`:""}</small></button>`).join("")}</div>
     <p class="note">${v.was?"Who moved, and which line moved them?":tot?"Now hear two reasons from each end, with a line for each. Then vote again, and see who has moved.":"Tap a place once for each person who stands there. Everybody gives one reason, with a line from the novella."}</p><div class="xb-rv"><div><h3 class="lh">Lines that support it</h3>${arr(d.for).filter(i=>QUOTE(i)).map(i=>hold(qchip(i))).join(" ")}</div><div><h3 class="lh">Lines that push back</h3>${arr(d.against).filter(i=>QUOTE(i)).map(i=>hold(qchip(i))).join(" ")}</div></div><p class="bd-push">${rich(d.push||"")}</p><p class="row">${tot?`<button type="button" class="btn pri" data-act="bdAgain" data-k="${d.id}">Vote again</button>`:""}<button type="button" class="btn" data-act="clsNew" data-k="debate">Another statement</button>${bdUndo(d.id,v)}</p>`}
@@ -15959,6 +16048,85 @@ ACT.sgArm=b=>{const k=b.dataset.k,v=b.dataset.v;V.sg=V.sg||{};V.sg[k]=V.sg[k]===
   const t=$("#sg-to-"+k);if(t&&V.sg[k]&&t.getBoundingClientRect().bottom>innerHeight)t.scrollIntoView({block:"nearest",behavior:"smooth"})};
 {const _g=VIEWS.games;VIEWS.games=(a,b)=>{const h=_g(a,b);return a&&VIEW_GAMES[a]?h:h.replace('<div class="ghub">',()=>signpost("games")+'<div class="ghub">')}}
 {const _w=VIEWS.write;VIEWS.write=(a,b)=>{const h=_w(a,b);return a?h:h.replace('<section class="wgroup"',()=>signpost("write")+'<section class="wgroup"')}}
+/* ================= SLIDES IN THE DARK =================
+   games.dark: free recall. Choose a stave, write anything you remember, and each moment you mention lights its slide as you type. Then a nudge for the ones still dark,
+   and at the end every slide with its sentence. A line from the bank that is nearly right is noticed too. Words are matched against DARK (src/content/dark.js); the page
+   says that it looks for words and cannot read. Only the count is kept, in U.notes.dark {stave: [lit, of, day]}. The class board is What can you remember? */
+const SD=typeof DARK!=="undefined"?DARK:{};
+const sdNorm=t=>" "+String(t||"").toLowerCase().replace(/[’‘']/g,"").replace(/[^a-z0-9]+/g," ").trim()+" ";
+const sdHas=(txt,w)=>w.split("+").every(x=>txt.includes(" "+x));
+const sdParts=n=>arr((PRT[n]||{}).parts).map((p,i)=>({ref:n+"."+(i+1),t:p.t,d:SD[n+"."+(i+1)]})).filter(x=>x.d);
+const sdLit=(n,t)=>{const x=sdNorm(t);return sdParts(n).filter(p=>p.d.w.some(w=>sdHas(x,w))).map(p=>p.ref)};
+/* lines of the stave that turn up in what was written: four words or more, in order, and most of the line */
+const sdLines=(n,t)=>{const x=sdNorm(t);return QB.filter(q=>{if(actNo(q.act)!==n)return false;const w=sdNorm(q.text).trim().split(" ");if(w.length<3)return x.includes(" "+w.join(" ")+" ");const need=Math.max(3,Math.ceil(w.length*.6));for(let i=0;i+need<=w.length;i++)if(x.includes(" "+w.slice(i,i+need).join(" ")+" "))return true;return false})};
+const sdStaves=()=>[1,2,3,4,5].filter(n=>frAllowed(n)&&sdParts(n).length);
+const sdS=()=>GS.dark||(GS.dark={n:0,t:"",stage:0,at:null,seen:[]});
+const sdWall=(n,on,done,cls)=>`<ol class="sd-wall ${cls||""}" data-n="${sdParts(n).length}">${sdParts(n).map(p=>{const l=on.includes(p.ref),[a,b]=p.ref.split(".");return `<li data-ref="${p.ref}" class="${l?"lit":""}${done&&!l?" shown":""}"><span class="sd-s" aria-hidden="true">${slideArt(a,b)}</span><b>${l||done?esc(p.t):"?"}</b></li>`}).join("")}</ol>`;
+const sdSay=(n,on)=>{const N=sdParts(n).length;return on.length===N?`<b>All ${N} slides are lit.</b>`:`<b>${on.length} of ${N}</b> slides lit.`};
+function sdEnd(st){const P=sdParts(st.n),on=sdLit(st.n,st.t),L=sdLines(st.n,st.t),miss=P.filter(p=>!on.includes(p.ref)),old=st.was;
+  return `<section class="panel flat"><p class="gfb" role="status"><b>You lit ${on.length} of ${P.length}.</b> ${old?(on.length>old[0]?`Last time it was ${old[0]}.`:on.length<old[0]?`Last time it was ${old[0]}. Try again in a few days.`:"The same as last time."):"Try the same stave again in a few days, without looking, and see if more of them light."}</p>
+   ${sdWall(st.n,on,true,"end")}
+   ${L.length?`<h3 class="lh">Lines you remembered</h3><p class="sd-l">${L.map(q=>qchip(q.id)).join(" ")}</p>`:""}
+   ${miss.length?`<h3 class="lh">Still dark</h3><ul class="sd-m">${miss.map(p=>{const [a,b]=p.ref.split(".");return `<li><p><b>${esc(p.t)}.</b> ${rich(((typeof READING!=="undefined"&&READING[p.ref])||{}).sum||"")}</p>${goBtn("read."+a+".p"+b,"Read it","sm")}</li>`}).join("")}</ul>`:""}
+   <div class="fd-n" data-d="2"><h3 class="lh">Now join two of them</h3><p>Choose two slides, from this stave or another. Say how one leads to the other, or how they are opposites. That is the beginning of a paragraph.</p></div>
+   <div class="row"><button type="button" class="btn pri" data-act="sdPick" data-n="0">Another stave</button><button type="button" class="btn" data-act="sdPick" data-n="${st.n}">This stave again</button></div></section>`}
+VIEW_GAMES.dark=()=>{const st=sdS(),T="Slides in the dark",S5=sdStaves();if(!S5.length)return gameHead(T,"")+empty("Read a stave first");
+  const past=n=>{const r=(nb("dark")||{})[n];return r?`Last time: ${r[0]} of ${r[1]}`:`${sdParts(n).length} slides`};
+  if(!st.n)return `${gameHead(T,"The room is dark and the slides are waiting. Write what you remember, and each moment lights up.")}<div class="sd-p" role="group" aria-label="Choose a stave">${S5.map(n=>`<button type="button" class="sd-c" data-act="sdPick" data-n="${n}"><span class="sd-f" aria-hidden="true">${sdParts(n).slice(0,3).map(p=>slideArt(...p.ref.split("."))).join("")}</span><b>${esc(actLabel(n))}</b><span>${past(n)}</span></button>`).join("")}</div>`;
+  if(st.stage===2)return gameHead(T+": "+actLabel(st.n),"")+sdEnd(st)+nextStep([["The story in two minutes","The whole stave again, a sentence to each slide.",`data-go="recap.${st.n}"`],["Review today","Questions due, then something new.",`data-go="games.review"`]]);
+  const on=sdLit(st.n,st.t),dark=sdParts(st.n).filter(p=>!on.includes(p.ref)),nud=st.stage===1&&dark.length?dark.find(p=>p.ref===st.at)||dark[0]:null;
+  return `${gameHead(T+": "+actLabel(st.n),"Names, events, objects, lines: anything you can remember. Spelling does not matter much, and nobody marks it.")}
+  <section class="panel flat sd">${sdWall(st.n,on)}<p class="sd-n" id="sd-n" role="status">${sdSay(st.n,on)}</p>
+   <label class="sr" for="sd-t">What you remember about ${esc(actLabel(st.n))}</label><textarea id="sd-t" class="inp sd-t" rows="5" data-in="sdT" autocomplete="off" placeholder="Start anywhere. One word is enough to begin.">${esc(st.t)}</textarea>
+   <div id="sd-h">${sdHint(st,nud)}</div>
+   <p class="note">The slides look for words and cannot read a sentence, so a slide can light by accident, or miss something good.</p></section>`};
+function sdHint(st,p){if(st.stage===1&&p){const more=sdParts(st.n).filter(q=>!sdLit(st.n,st.t).includes(q.ref)).length>1;return `<div class="sd-hint"><p><b>A nudge.</b> ${esc(p.d.ask)}</p><div class="row">${more?`<button type="button" class="btn" data-act="sdNudge" data-r="${p.ref}">A different one</button>`:""}<button type="button" class="btn pri" data-act="sdDone">Turn the lamps up</button></div></div>`}
+  return `<div class="row">${sdLit(st.n,st.t).length<sdParts(st.n).length?`<button type="button" class="btn" data-act="sdNudge">I am stuck: nudge me</button>`:""}<button type="button" class="btn pri" data-act="sdDone">Turn the lamps up</button></div>`}
+/* light the slides in place, so that the box keeps its cursor */
+function sdPaint(root,n,t){const on=sdLit(n,t),$w=$(root);if(!$w)return on;$$("li",$w).forEach(li=>{const l=on.includes(li.dataset.ref);if(l===li.classList.contains("lit"))return;li.classList.toggle("lit",l);if(l)li.classList.add("new");$("b",li).textContent=l?(sdParts(n).find(p=>p.ref===li.dataset.ref)||{}).t:"?"});return on}
+IN.sdT=t=>{const st=sdS(),a=sdLit(st.n,st.t).length;st.t=t.value;const on=sdPaint("#main .sd-wall",st.n,st.t);if(on.length===a)return;$("#sd-n").innerHTML=sdSay(st.n,on);
+  const dark=sdParts(st.n).filter(p=>!on.includes(p.ref));if(st.stage===1&&(!dark.length||on.includes(st.at)))st.stage=0;$("#sd-h").innerHTML=sdHint(st,st.stage===1?dark.find(p=>p.ref===st.at):null)};
+ACT.sdPick=b=>{GS.dark=null;const st=sdS();st.n=+b.dataset.n;st.was=(nb("dark")||{})[st.n];rerender();scrollTo(0,0);const e=$("#sd-t");if(e)e.focus({preventScroll:true})};
+ACT.sdNudge=b=>{const st=sdS(),dark=sdParts(st.n).filter(p=>!sdLit(st.n,st.t).includes(p.ref));if(!dark.length)return;const i=dark.findIndex(p=>p.ref===b.dataset.r);st.stage=1;const p=dark[(i+1)%dark.length];st.at=p.ref;$("#sd-h").innerHTML=sdHint(st,p);const e=$("#sd-t");if(e)e.focus({preventScroll:true})};
+ACT.sdDone=()=>{const st=sdS();st.stage=2;const on=sdLit(st.n,st.t);nbSet("dark",Object.assign({},nb("dark")||{},{[st.n]:[on.length,sdParts(st.n).length,new Date().toISOString().slice(0,10)]}));bump("dark");save();rerender();scrollTo(0,0)};
+gameCards.push(["dark","Slides in the dark","Write what you remember about a stave. Each moment lights its slide.",()=>sdStaves().length>0,()=>{const d=nb("dark")||{},k=Object.keys(d);return k.length?k.length+" tried":""}]);
+{const g=GAME_GROUPS.find(g=>g[0]==="remember");if(g)g[3].splice(1,0,"dark")}
+/* the class board: they call out, the teacher types a word, and the slides light on the wall */
+function sdBoard(){const S5=sdStaves();if(!S5.length)return empty("No staves yet");const D=V.clsSd&&S5.includes(V.clsSd.n)?V.clsSd:(V.clsSd={n:S5[0],t:""}),on=sdLit(D.n,D.t);
+  return `<div class="row"><span class="seg" role="group" aria-label="Stave">${segBtns("sdBdN",String(D.n),S5.map(n=>[String(n),actLabel(n)]))}</span></div>${sdWall(D.n,on,D.up,"big")}<p class="sd-n" id="sd-bn" role="status">${sdSay(D.n,on)}</p>
+   <label class="sr" for="sd-bt">What the class remembers</label><input id="sd-bt" class="inp sd-bt" data-in="sdBt" autocomplete="off" placeholder="Books shut. Call something out, and type it here." value="${esc(D.t)}"><p class="row"><button type="button" class="btn" data-act="sdUp">${D.up?"Turn the lamps down":"Turn the lamps up"}</button><button type="button" class="btn" data-act="sdClr">Start again</button></p>`}
+IN.sdBt=t=>{const D=V.clsSd;D.t=t.value;$("#sd-bn").innerHTML=sdSay(D.n,sdPaint("#board .sd-wall",D.n,D.t))};
+ACT.sdBdN=b=>{V.clsSd={n:+b.dataset.v,t:""};bdRedraw()};ACT.sdUp=()=>{V.clsSd.up=!V.clsSd.up;bdRedraw()};ACT.sdClr=()=>{V.clsSd={n:V.clsSd.n,t:""};bdRedraw("sd-bt")};
+BOARDS.splice(1,0,["dark","What can you remember?"]);CLS_GROUPS[0][1].splice(1,0,"dark");
+{const _b=boardBody;boardBody=k=>k==="dark"?sdBoard():_b(k)}
+/* ================= A RUN OF BOARDS =================
+   Classroom: line up the boards for a lesson, then run them in Board mode from the arrow keys or a clicker. Forward uncovers the next answer, or shows the answer to a hinge
+   question, and then goes to the next board. Back covers an answer up again, or goes back a board. The order is kept in U.notes.cls_run, on this computer. */
+const BR_PIC={donow:"candle",dark:"lantern",moment:"window",cold:"hat",timer:"watch",quote:"quill",explode:"lens",voice:"book",hinge:"key",argue:"scales",debate:"stairs",pastq:"paper",model:"ledger",exit:"envelope",teams:"holly",class:"journal",grade:"wreath",bingo:"card"};
+const BR_SETS=[["A first look",["donow","moment","quote","voice","exit"]],["Talk about it",["cold","argue","debate","exit"]],["Exam practice",["donow","pastq","model","grade","timer"]],["Has it gone in?",["donow","hinge","teams","exit"]]];
+const brName=k=>(BOARDS.find(b=>b[0]===k)||[])[1]||"";
+const brRun=()=>arr(nb("cls_run")).filter(brName);
+const brSeq=()=>{const r=brRun();return r.length?r:CLS_GROUPS.flatMap(([,ks])=>BOARDS.filter(([k])=>ks?ks.includes(k):!CLS_GROUPS.some(g=>g[1]&&g[1].includes(k))).map(b=>b[0]))};
+function brPanel(){const r=brRun();return `<details class="br"${V.br||r.length?" open":""}><summary>Line up a lesson</summary><p>Choose a set, or pick any board above and add it. In Board mode the arrow keys, or a clicker, uncover each answer and then move on.</p>
+  <div class="row" role="group" aria-label="Ready-made orders"><span class="lab">Ready made</span>${BR_SETS.map(([t],i)=>`<button type="button" class="btn sm" data-act="brSet" data-i="${i}">${t}</button>`).join("")}<button type="button" class="btn sm" id="br-add" data-act="brAdd" data-k="${V.cls}">Add ${esc(brName(V.cls))} to the lesson</button></div>
+  ${r.length?`<ol class="br-rail">${r.map((k,i)=>`<li${V.brNew===i?' class="new"':""}><button type="button" data-act="brDrop" data-i="${i}" aria-label="Take ${esc(brName(k))} out of the lesson, number ${i+1}"><span class="br-p" aria-hidden="true">${artOf("symbol",BR_PIC[k]||"board")}</span><b>${i+1}. ${esc(brName(k))}</b></button></li>`).join("")}</ol>
+  <p class="row"><button type="button" class="btn pri" data-act="brGo">Start the lesson</button><button type="button" class="btn" data-act="brClear">Clear</button><span class="note">Tap a slate to take it off the string.</span></p>`:""}</details>`}
+{const _c=VIEWS.classroom;VIEWS.classroom=(a,b)=>{const q=brSeq(),i=q.indexOf(V.cls);
+  return _c(a,b).replace('<section class="board" id="board"',()=>brPanel()+'<section class="board" id="board"')
+  .replace('<button type="button" class="btn sm board-exit"',()=>`<nav class="br-nav" aria-label="Boards in order"><button type="button" class="btn sm" data-act="brMove" data-v="-1"${i<=0?" disabled":""}>Back</button><span class="br-dots" aria-hidden="true">${q.map((k,j)=>`<i${j===i?' class="on"':j<i&&i>=0?' class="was"':""}></i>`).join("")}</span><span class="sr">Board ${i+1} of ${q.length}</span><button type="button" class="btn sm" data-act="brMove" data-v="1"${i>=q.length-1?" disabled":""}>Next board</button></nav><button type="button" class="btn sm board-exit"`)}}
+const brTo=k=>{V.cls=k;rerender();scrollTo(0,0)};
+const brDraw=id=>{const y=scrollY;rerender();V.brNew=null;scrollTo(0,y);const e=id&&$("#"+id);if(e)e.focus({preventScroll:true})};
+ACT.brAdd=b=>{const r=brRun();r.push(b.dataset.k);nbSet("cls_run",r);V.br=1;V.brNew=r.length-1;brDraw(b.id)};
+ACT.brDrop=b=>{const r=brRun();r.splice(+b.dataset.i,1);nbSet("cls_run",r);V.br=1;brDraw()};
+ACT.brSet=b=>{nbSet("cls_run",BR_SETS[+b.dataset.i][1].slice());V.br=1;brDraw()};
+ACT.brClear=()=>{nbSet("cls_run",[]);V.br=1;brDraw()};
+ACT.brGo=()=>{const k=brRun()[0];if(!k)return;V.cls=k;if(R.dataset.boardmode===undefined)ACT.clsBoardMode();brTo(k)};
+ACT.brMove=b=>{const q=brSeq(),i=q.indexOf(V.cls)+(+b.dataset.v);if(q[i])brTo(q[i])};
+function brStep(d){const q=brSeq(),i=q.indexOf(V.cls),C=$$("#board .cover");
+  if(d>0){const c=C.find(x=>!x.classList.contains("shown"));if(V.cls==="hinge"&&V.clsHo&&!V.clsHo.s)return ACT.bdHinge();if(c){c.classList.add("shown");c.scrollIntoView({block:"nearest"});return}if(q[i+1])return brTo(q[i+1]);toast("That is the last board")}
+  else{const c=C.filter(x=>x.classList.contains("shown")).pop();if(c){c.classList.remove("shown");return}if(i>0)brTo(q[i-1])}}
+document.addEventListener("keydown",e=>{if(ROUTE.v!=="classroom"||R.dataset.boardmode===undefined||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
+  const d=e.key==="ArrowRight"||e.key==="PageDown"?1:e.key==="ArrowLeft"||e.key==="PageUp"?-1:0;if(d){e.preventDefault();brStep(d)}});
 /* ================= A WHOLE LESSON =================
    #lesson            six lessons of fifty minutes, one for each stave and one on answering a question (LESSONS, src/content/lessons.js)
    #lesson.<n>        the plan: what an adult who has never read the novella needs, the six steps, and a page to print
@@ -16007,9 +16175,10 @@ VIEWS.lesson=(a,b)=>{const L=LSN.find(x=>String(x.n)===String(a));
   <button type="button" class="btn sm board-exit" data-act="clsBoardMode">Leave board mode</button>`};
 AFTER.lesson=()=>{lsBurn()};
 document.addEventListener("toggle",e=>{const d=e.target;if(d instanceof HTMLDetailsElement&&d.classList.contains("ls-t"))V.lsText=d.open},true);
-/* arrow keys, or a clicker, move the lesson on */
+/* arrow keys, or a clicker, uncover the next answer and then move the lesson on */
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="lesson"||!ROUTE.b||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
-  const b=e.key==="ArrowRight"||e.key==="PageDown"?$("#ls-next"):e.key==="ArrowLeft"||e.key==="PageUp"?$("#ls-back"):null;if(b){e.preventDefault();b.click()}});
+  const f=e.key==="ArrowRight"||e.key==="PageDown",c=f&&$("#board .cover:not(.shown)");if(c){e.preventDefault();c.classList.add("shown");c.scrollIntoView({block:"nearest"});return}
+  const b=f?$("#ls-next"):e.key==="ArrowLeft"||e.key==="PageUp"?$("#ls-back"):null;if(b){e.preventDefault();b.click()}});
 /* the way in, at the top of Classroom */
 {const _c=VIEWS.classroom;VIEWS.classroom=(a,b)=>_c(a,b).replace('<div class="row cls-tools">',()=>`<div class="ls-way"><p><b>No time to plan?</b> A whole lesson, ready for the board:</p><div class="ls-ws">${LSN.map(x=>`<button type="button" class="btn sm" data-go="lesson.${x.n}">${x.n===6?"One answer":actLabel(x.n)}</button>`).join("")}</div></div><div class="row cls-tools">`)}
 /* ================= SHEETS TO PRINT =================
