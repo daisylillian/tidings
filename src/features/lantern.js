@@ -30,6 +30,9 @@ VIEWS.lantern=(a,b)=>{
     <button type="button" class="btn pri" data-act="lnGo" data-k="${last?0:k+1}">${last?"From the start":"Next slide"}</button></nav>
   </section>
   <p class="row ln-go">${goBtn("read."+m.n+".p"+m.i,"Read this moment","sm")}${goBtn("play."+m.n+"."+m.i,"On the Timeline","sm")}${last?goBtn("games.order","Now put it in order","sm pri"):""}</p>`};
+/* a secret: every slide seen in one visit. Counted in memory only */
+const LN_SEEN=new Set();
+AFTER.lantern=()=>{const L=lnAll(),m=L.find(x=>String(x.n)===String(ROUTE.a||1)&&String(x.i)===String(ROUTE.b||1))||L[0];if(!m)return;LN_SEEN.add(m.n+"."+m.i);if(LN_SEEN.size>=31)eggTap("slides",$(".ln-pic"))};
 /* moving on keeps the page still and puts the reader's place back on the button they pressed */
 const lnShowSlide=(m,sel)=>{const y=window.scrollY;V.lnShow="";go("lantern."+m.n+"."+m.i);setTimeout(()=>{window.scrollTo(0,y);const e=sel&&$(sel);if(e&&!e.disabled)e.focus({preventScroll:true})},30)};
 ACT.lnGo=b=>{const m=lnAll()[+b.dataset.k];if(!m)return;lnStop();lnShowSlide(m,b.classList.contains("pri")?".ln-nav .pri":b.classList.contains("ln-d")?'.ln-d[aria-current="step"]':".ln-nav .btn")};

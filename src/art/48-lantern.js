@@ -337,7 +337,7 @@
   /* the coal-scuttle: empty until the fire is well up */
   b.push(G("translate(262 196)",W("#6d675c","M-13 -16H13L9 0H-9Z")+D("M-11 -16Q0 -32 11 -16",1.8)+(r>=.45?[0,1,2,3].map(i=>lump(-8+i*5.4,-17-(i%2)*3,i,false)).join(""):"")));
   b.push(bob(56,205,1.16,warm?{ra:[9,24,-46,35,-52],f:{grin:1,look:3}}:{ra:[6,14,-42,3,-50],la:[-6,-14,-42,-3,-49],f:{sad:1,look:3}}));
-  if(o.tim!==false&&r>=.25)b.push(tim(100,208,1.12,{f:{grin:1,look:-2}}));
+  if(o.tim!==false&&r>=.25)b.push(`<g data-egg="tim">${tim(100,208,1.12,{f:{grin:1,look:-2}})}</g>`);
   if(o.table||r>=.6){b.push(table(280,158,74,42));const g=o.table||{pudding:1,goose:r>=.85};if(g.goose)b.push(at(318,143,.56,S.turkey()));else if(g.pudding)b.push(at(318,143,.5,S.pudding()));
    for(let i=0;i<Math.min(7,g.loaves||0);i++)b.push(W("#c08a4c",`M${286+(i%4)*17} ${158-(i>3?10:0)}v-6q0 -6 7 -6t7 6v6Z`)+D(`M${290+(i%4)*17} ${149-(i>3?10:0)}l2 3M${294+(i%4)*17} ${148-(i>3?10:0)}l2 3`,.7))}
   if(o.tree)b.push(`<g transform="translate(352 46) scale(1.2)">${o.tree}</g>`);

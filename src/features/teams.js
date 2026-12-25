@@ -7,7 +7,9 @@ function tqWall(){const pool=focusQ(true).filter(q=>!q.sd),core=shuffle(pool.fil
   const take=(hard,ok)=>{const l=(hard?rest.concat(core):core.concat(rest)).filter(ok),q=l.find(x=>!used.has(x.id))||l[0]||pool[0];if(q)used.add(q.id);return q&&q.id};
   const long=q=>q.text.split(" ").length>5,said=q=>q.who&&q.who!=="narrator";
   return TQ_CAT.map(([k])=>[1,2,3,4].map(n=>({k,n,q:take(n>2,k==="next"?long:k==="who"?(n>2?()=>true:said):()=>true)})))}
-const tqState=()=>V.tq||(V.tq={wall:tqWall(),done:{},s:{holly:0,ivy:0},turn:"holly",open:""});
+/* a new focus, or a different stave read up to, makes a new wall */
+const tqKey=()=>focusQ(true).map(q=>q.id).join(" ");
+const tqState=()=>V.tq&&V.tq.key===tqKey()?V.tq:(V.tq={key:tqKey(),wall:tqWall(),done:{},s:{holly:0,ivy:0},turn:"holly",open:""});
 function tqAsk(c){const q=QUOTE(c.q);if(!q)return ["",""];const w=q.text.split(" "),cut=Math.ceil(w.length/2);
   return c.k==="who"?[`Who says “${q.text}”?`,whoName(q.who,q)+", "+actLabel(q.act)]:c.k==="stave"?[`Which stave is this from, and what is happening? “${q.text}”`,actLabel(q.act)+(q.moment?": "+q.moment:"")]
    :c.k==="next"?[`Finish the line: “${w.slice(0,cut).join(" ")} …”`,"“"+q.text+"” "+whoName(q.who,q)+"."]:[`What does this line show? “${q.text}” Say it in one sentence, with a reason.`,(q.ex&&q.ex.says)||""]}
@@ -27,7 +29,7 @@ BOARDS.splice(Math.max(0,BOARDS.findIndex(b=>b[0]==="bingo")),0,["teams","Two te
 {const _b=boardBody;boardBody=k=>k==="teams"?tqBoard():_b(k)}
 
 /* ---------- cards to print: the line on the left, who, when and why it matters on the right, to fold down the middle ---------- */
-const PC_SET=()=>[["core","The core lines",QB.filter(q=>q.core)],["kept","The lines I have kept",QB.filter(q=>arr(U.kept).includes(q.id))]].concat(ACTL.filter(a=>actNo(a.n)>0).map(a=>["s"+actNo(a.n),actLabel(a.n),QB.filter(q=>actNo(q.act)===actNo(a.n))]));
+const PC_SET=()=>[["core","The core lines",QB.filter(q=>q.core)],["kept","The lines I have kept",QB.filter(q=>isKept(q.id))]].concat(ACTL.filter(a=>actNo(a.n)>0).map(a=>["s"+actNo(a.n),actLabel(a.n),QB.filter(q=>actNo(q.act)===actNo(a.n))]));
 function printCards(){const S_=PC_SET(),k=S_.some(s=>s[0]===V.pcSet)?V.pcSet:"core",l=S_.find(s=>s[0]===k)[2].filter(q=>frAllowed(q.act)&&!q.sd);
   return `${head("Revise from cards","Cards to print","Print on one side, cut along the solid lines and fold down the middle. The line is on the front, and who, when and why is on the back.")}
   <div class="row no-print" role="group" aria-label="Which lines">${S_.map(([v,n,x])=>`<button type="button" class="tog" data-act="pcSet" data-v="${v}" aria-pressed="${v===k}">${esc(n)} (${x.length})</button>`).join("")}</div>

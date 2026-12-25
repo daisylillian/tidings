@@ -4048,6 +4048,7 @@ html[data-calm] .hf{animation:none}@media (prefers-reduced-motion:reduce){.hf{an
 }
 
 /* Whole essays, the two-team wall and the cards to print */
+.es-ph{display:none}
 .es-pick{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule-2);margin:0 0 16px;background:var(--card)}
 .es-b{padding:12px 14px;border:0;border-left:1px solid var(--rule-2);background:none;color:var(--ink);text-align:left;cursor:pointer}.es-b:first-child{border-left:0}
 .es-b b{display:block;font-family:var(--f-head);font-weight:500;font-size:1.08rem;line-height:1.25}.es-b span{color:var(--muted);line-height:1.3}
@@ -4070,7 +4071,7 @@ html[data-calm] .hf{animation:none}@media (prefers-reduced-motion:reduce){.hf{an
 /* the cards */
 .qc-s{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:14px}
 .qc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);background:var(--card);min-height:150px;break-inside:avoid}.qc>*{padding:14px}.qc-f{margin:0;display:grid;place-items:center;text-align:center;font-family:var(--f-poster);font-size:1.14rem;line-height:1.35;border-right:1px dashed var(--rule-2)}.qc-b p{margin:0 0 6px;line-height:1.35}.pc-w{display:inline-flex;gap:8px;align-items:center;min-height:36px}
-@media print{html[data-printing="cards"] .qc-s{display:grid!important;grid-template-columns:1fr;gap:0}html[data-printing="cards"] .qc{min-height:52mm;border:1px solid #000}html[data-printing="essay"] .es-p{grid-template-columns:1fr;padding:3mm 0}}
+@media print{html[data-printing="cards"] .qc-s{display:grid!important;grid-template-columns:1fr;gap:0}html[data-printing="cards"] .qc{min-height:45mm;border:1px solid #000;break-inside:avoid}html[data-printing="essay"] .es-p{grid-template-columns:1fr;padding:2mm 0;gap:1mm}html[data-printing="essay"] .es-t{font-size:10pt;line-height:1.42}html[data-printing="essay"] .es-n{columns:2;font-size:8pt;line-height:1.3}html[data-printing="essay"] .es-both,html[data-printing="essay"] .es-job{break-after:avoid}html[data-printing="essay"] .es-t{orphans:4;widows:4}html[data-printing="essay"] .es-side{gap:1.5mm 7mm}html[data-printing="essay"] .es-ph{display:block!important;font-size:11pt;margin:0 0 2mm}html[data-printing="essay"] .es-end p{font-size:9pt}html[data-printing="essay"] .xb-q,html[data-printing="essay"] .es textarea{break-before:avoid}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -5347,7 +5348,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   /* the coal-scuttle: empty until the fire is well up */
   b.push(G("translate(262 196)",W("#6d675c","M-13 -16H13L9 0H-9Z")+D("M-11 -16Q0 -32 11 -16",1.8)+(r>=.45?[0,1,2,3].map(i=>lump(-8+i*5.4,-17-(i%2)*3,i,false)).join(""):"")));
   b.push(bob(56,205,1.16,warm?{ra:[9,24,-46,35,-52],f:{grin:1,look:3}}:{ra:[6,14,-42,3,-50],la:[-6,-14,-42,-3,-49],f:{sad:1,look:3}}));
-  if(o.tim!==false&&r>=.25)b.push(tim(100,208,1.12,{f:{grin:1,look:-2}}));
+  if(o.tim!==false&&r>=.25)b.push(`<g data-egg="tim">${tim(100,208,1.12,{f:{grin:1,look:-2}})}</g>`);
   if(o.table||r>=.6){b.push(table(280,158,74,42));const g=o.table||{pudding:1,goose:r>=.85};if(g.goose)b.push(at(318,143,.56,S.turkey()));else if(g.pudding)b.push(at(318,143,.5,S.pudding()));
    for(let i=0;i<Math.min(7,g.loaves||0);i++)b.push(W("#c08a4c",`M${286+(i%4)*17} ${158-(i>3?10:0)}v-6q0 -6 7 -6t7 6v6Z`)+D(`M${290+(i%4)*17} ${149-(i>3?10:0)}l2 3M${294+(i%4)*17} ${148-(i>3?10:0)}l2 3`,.7))}
   if(o.tree)b.push(`<g transform="translate(352 46) scale(1.2)">${o.tree}</g>`);
@@ -5799,7 +5800,7 @@ const DEBATES=[
 {id:"b2",q:"Is the book an attack on capitalism?",known:"Scrooge’s profits, Bob’s wage and the merciless creditor show the cost of business without conscience.",unknown:"Fezziwig and the changed Scrooge are still businessmen. The book argues for how wealth is used, not for a new system.",best:"Dickens attacks a way of doing business that forgets people, not business itself."},
 {id:"b3",q:"Is private charity enough?",known:"Stave 5 shows one rich man fixing the problems within his reach.",unknown:"Ignorance and Want are “Man’s” children, a whole society’s. No turkey answers them.",best:"The book praises private kindness and also leaves a bigger problem with its readers."},
 {id:"b4",q:"Does Tim live because Scrooge changes?",known:"The Spirit says the shadows of the future may be altered, and the narrator tells us Tim did not die.",unknown:"The book never says exactly what saved him.",best:"Dickens links them closely enough that Scrooge’s care for Tim becomes the proof of his change."},
-{id:"b5",q:"Is the Cratchits’ poverty shown honestly?",known:"The details are real: one coal, fifteen shillings, a goose “Eked out by apple-sauce and mashed potatoes”, a child who may die.",unknown:"The family are always cheerful, grateful and clean. Some readers feel Dickens makes poverty too sweet to trouble the middle classes.",best:"Dickens softens the Cratchits to win sympathy, and keeps the hard edge for Ignorance and Want, who are anything but sweet."},
+{id:"b5",go:["games.fifteen","Try living on fifteen shillings"],q:"Is the Cratchits’ poverty shown honestly?",known:"The details are real: one coal, fifteen shillings, a goose “Eked out by apple-sauce and mashed potatoes”, a child who may die.",unknown:"The family are always cheerful, grateful and clean. Some readers feel Dickens makes poverty too sweet to trouble the middle classes.",best:"Dickens softens the Cratchits to win sympathy, and keeps the hard edge for Ignorance and Want, who are anything but sweet."},
 {id:"b6",q:"Is Scrooge a believable person or a symbol?",known:"He is drawn larger than life, “a squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!”, and changes in one night.",unknown:"Stave 2 gives him a lonely childhood, a sister and a lost love, which explain how he became hard.",best:"He is a type with a history: Dickens makes him a symbol of a social attitude, then gives that attitude a human cause."}];
 
 const FIXES=[
@@ -6329,8 +6330,15 @@ const HELP=[
 "First reading (in Settings) keeps later staves under wraps until you mark each one as read."]},
 {id:"trace",g:"The novella and its people",title:"Trace",body:[
 "Trace lays out the whole book as one line of dots, one dot for each quotation in the bank. Choose a character or a theme and their dots light up, with arcs between linked lines. Then follow the thread step by step."]},
+{id:"lantern",g:"The novella and its people",title:"Magic lantern",go:"lantern",body:[
+"The whole story in thirty-one drawn slides. Watch them with their captions, or choose Tell it yourself: you get the first words of a sentence and a few words to use, and the caption appears when you have had a go."]},
+{id:"essays",g:"Revision and the exam",title:"Whole essays",go:"essays",body:[
+"Three complete answers with notes on what each paragraph does and why it earns its marks. Two of them answer the same question, and Side by side sets them next to each other so you can see what the stronger one adds. The notes and suggested levels are this guide’s own, not AQA’s."]},
+{id:"cards",g:"Revision and the exam",title:"Cards to print",go:"organiser.print",body:[
+"In the Organiser. Choose the core lines, one stave or the lines you have kept, then print, cut and fold. You can leave the backs blank and write them yourself."]},
 {id:"games",g:"Revision and the exam",title:"Games",body:[
-"Review today brings back what you got wrong, spaced out over days, which helps you remember it. Who said it?, Fill the gap, Order the story and True or false each take a few minutes. After each game there is one short writing task."]},
+"Review today brings back what you got wrong, spaced out over days, which helps you remember it. Who said it?, Fill the gap, Order the story and True or false each take a few minutes. After each game there is one short writing task.",
+"Fred’s party has games for two or more people: Yes and No, How, When and Where, Blind man’s buff and Topper’s forfeits. In Fifteen shillings a week you do Bob’s shopping for three weeks. The story as a carol and The Twelfth-cake are there for the season, and all year."]},
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
 "Test soon has plans for ten minutes, thirty minutes, the night before and the morning of the exam, and Planner builds a day-by-day plan to a date."]},
 {id:"write",g:"Revision and the exam",title:"Write the essay",body:[
@@ -6349,7 +6357,8 @@ const HELP=[
 {id:"settings",g:"Finding your way, and comfort",title:"Make it comfortable",go:"@settings",body:[
 "Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler and Calmer motion. Your choices are remembered on this device."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
-"Classroom puts one board on the screen at a time, sized for the back row. Board mode hides everything else; Full screen, Copy text and Print sit beside it."]},
+"Classroom puts one board on the screen at a time, sized for the back row. Board mode hides everything else; Full screen, Copy text and Print sit beside it.",
+"Two teams is a quiz for the whole class, Holly against Ivy. Set how far the class has read, and the questions follow."]},
 {id:"present",g:"Teaching with it",title:"Present",body:[
 "Present, in the bar on a computer and in Settings on a phone, makes the text larger for a board."]},
 {id:"teachers",g:"Teaching with it",title:"Teacher notes",go:"steps.teachers",body:[
@@ -7653,7 +7662,19 @@ reveal:"Dickens read A Christmas Carol aloud to an audience for the first time i
 {id:"s23",riddle:"Tap the knocker on Scrooge’s door, on the title page, and see what Scrooge saw.",how:"tap",arg:"knocker",hint:"The door under the title. Look at it closely.",
 reveal:"Stave I: “not a knocker, but Marley’s face.” It “had a dismal light about it, like a bad lobster in a dark cellar”, with “ghostly spectacles turned up on its ghostly forehead”. Dickens makes the first ghost a face on an ordinary door, so the uncanny starts at home."},
 {id:"s24",riddle:"Scrooge’s first laugh in years was the father of a long, long line of something. Type what.",how:"type",arg:"laughs|brilliantlaughs",hint:"Stave V, just after “Ha ha ha!”",
-reveal:"“The father of a long, long line of brilliant laughs!” A man out of practice for so many years laughs, and the narrator gives the laugh a family tree. Even his joy is described as something that will keep growing."}];
+reveal:"“The father of a long, long line of brilliant laughs!” A man out of practice for so many years laughs, and the narrator gives the laugh a family tree. Even his joy is described as something that will keep growing."},
+{id:"s25",riddle:"Light enough coals on the title page for Tiny Tim to come and sit by the fire. Then tap him.",how:"tap",arg:"tim",hint:"Each seal in your notebook lights a coal. He comes in when a quarter of them are lit.",qid:"q80",
+reveal:"Stave III: he sits “very close to his father’s side upon his little stool”, and Bob holds his hand “as if he loved the child, and wished to keep him by his side”. Dickens lets one hand held tightly do the work of a speech."},
+{id:"s26",riddle:"Somebody has baked a bean into the Twelfth-cake. Find the slice.",how:"tap",arg:"bean",hint:"Games, The Twelfth-cake. Tap the slices of the cake itself.",
+reveal:"In the old Twelfth Night game, whoever found the bean in their slice was king for the evening. Dickens heaps “immense twelfth-cakes” around the second Spirit, who sits on a throne of food that he has come to share."},
+{id:"s27",riddle:"See every slide in the magic lantern in one sitting.",how:"tap",arg:"slides",hint:"Thirty-one slides. It can turn them for you while you watch.",
+reveal:"You have just sat where Scrooge sits. The Spirits show him pictures of his own life, and he can only watch: “These are but shadows of the things that have been,” says the first. The last stave is the moment he gets up out of the audience."},
+{id:"s28",riddle:"A boy in the street is told to buy the prize turkey. Type his answer.",how:"type",arg:"walker",hint:"Stave V. It was Victorian slang for ‘You must be joking’.",
+reveal:"“Walk-er!” It means roughly ‘Pull the other one’. Scrooge being generous is so unlikely that the first person to hear of it thinks it is a joke."},
+{id:"s29",riddle:"Scrooge makes a pun to a ghost’s face. Type the food in it.",how:"type",arg:"gravy",hint:"Stave I. There is more of it than of grave about Marley.",
+reveal:"“There’s more of gravy than of grave about you, whatever you are!” The narrator says that Scrooge is joking to keep down his terror, so the pun is a sign of fear."},
+{id:"s30",riddle:"Type the drink Scrooge offers Bob on the morning after Christmas.",how:"type",arg:"bishop|smokingbishop",hint:"Stave V. It shares its name with a churchman.",
+reveal:"“A Christmas bowl of smoking bishop” is hot port with roasted oranges and spice. In Stave I Bob had one coal and a candle to warm himself at. Now his employer sits down to drink with him."}];
 
 /* One line under each folding section's title, saying what is inside (as Hereafter's numbered sections do).
    Keyed "view.panel" (or "panel" for any page). Plain words: what the section holds, not a slogan. */
@@ -9740,6 +9761,9 @@ VIEWS.lantern=(a,b)=>{
     <button type="button" class="btn pri" data-act="lnGo" data-k="${last?0:k+1}">${last?"From the start":"Next slide"}</button></nav>
   </section>
   <p class="row ln-go">${goBtn("read."+m.n+".p"+m.i,"Read this moment","sm")}${goBtn("play."+m.n+"."+m.i,"On the Timeline","sm")}${last?goBtn("games.order","Now put it in order","sm pri"):""}</p>`};
+/* a secret: every slide seen in one visit. Counted in memory only */
+const LN_SEEN=new Set();
+AFTER.lantern=()=>{const L=lnAll(),m=L.find(x=>String(x.n)===String(ROUTE.a||1)&&String(x.i)===String(ROUTE.b||1))||L[0];if(!m)return;LN_SEEN.add(m.n+"."+m.i);if(LN_SEEN.size>=31)eggTap("slides",$(".ln-pic"))};
 /* moving on keeps the page still and puts the reader's place back on the button they pressed */
 const lnShowSlide=(m,sel)=>{const y=window.scrollY;V.lnShow="";go("lantern."+m.n+"."+m.i);setTimeout(()=>{window.scrollTo(0,y);const e=sel&&$(sel);if(e&&!e.disabled)e.focus({preventScroll:true})},30)};
 ACT.lnGo=b=>{const m=lnAll()[+b.dataset.k];if(!m)return;lnStop();lnShowSlide(m,b.classList.contains("pri")?".ln-nav .pri":b.classList.contains("ln-d")?'.ln-d[aria-current="step"]':".ln-nav .btn")};
@@ -9992,7 +10016,7 @@ VIEWS.person=a=>{
   ${panel("stretch","Stretch",p.stretch?`<p class="xb-q">${rich(p.stretch)}</p>`:"",{d:3})}
   ${nextStep([["Play Who said it?","Test yourself on "+p.name+" and the rest.",`data-go="games.who"`],p.key&&QUOTE(arr(p.key)[0])?["Explode a line","Take apart "+p.name+"’s key line.",`data-act="explode" data-q="${arr(p.key)[0]}"`]:null])}`};
 
-const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the evidence supports</dt><dd>${rich(d.known||"")}</dd><dt>What it does not settle, or what complicates it</dt><dd>${rich(d.unknown||"")}</dd><dt>A line you can defend</dt><dd>${cover(rich(d.best||""))}</dd></dl>`,{cls:"debate-fold"});
+const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the evidence supports</dt><dd>${rich(d.known||"")}</dd><dt>What it does not settle, or what complicates it</dt><dd>${rich(d.unknown||"")}</dd><dt>A line you can defend</dt><dd>${cover(rich(d.best||""))}</dd></dl>${d.go?`<p class="row">${goBtn(d.go[0],d.go[1],"sm")}</p>`:""}`,{cls:"debate-fold"});
 VIEWS.ideas=()=>`${head(SITE.text,"Themes","Eight themes run through the novella. Whatever the question, your essay will be arguing about at least one of them.")}
   ${panel("five","The themes",`<div class="cards ideas">${IDL.map(i=>`<button type="button" class="card idea-card th-${pcls(i.id)}" data-go="idea.${i.id}"><span class="idea-k">${esc(i.id)}</span>${artOf("idea",i.id)?`<span class="idea-sym" aria-hidden="true">${artOf("idea",i.id)}</span>`:""}${artOf("plate","idea."+i.id)?`<span class="idea-pl" aria-hidden="true">${artOf("plate","idea."+i.id)}</span>`:""}<b>${esc(i.name)}</b><span>${rich(i.line||"",{plain:true})}</span></button>`).join("")||empty("No themes written yet")}</div>`)}
   ${panel("matrix","How the themes connect",IDL.length?`<p class="note">Most quotations carry more than one theme. Numbers show how many lines in the quotation bank carry each theme in each stave.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Theme</th>${ACTL.map(a=>a.n).map(n=>`<th scope="col">${esc(actLabel(n))}</th>`).join("")}</tr></thead><tbody>${IDL.map(i=>`<tr><th scope="row"><button type="button" class="link" data-go="idea.${i.id}">${esc(i.name)}</button></th>${ACTL.map(a=>a.n).map(n=>`<td>${QB.filter(q=>String(q.act)===String(n)&&arr(q.themes).includes(i.id)).length||""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"",{d:2})}
@@ -11631,19 +11655,19 @@ const ESL=typeof ESSAYS!=="undefined"?ESSAYS:[];
 const esLevel=e=>(LEVELS||[]).find(l=>l.lvl===e.lvl)||{};
 const esWords=e=>e.paras.reduce((n,p)=>n+p.text.split(/\s+/).length,0);
 const esJob=(x,i)=>`<h4 class="es-job"><span>${i+1}</span> ${V.esHide?`<button type="button" class="cv" data-act="esShow">What is this paragraph for?</button><b hidden>${esc(x.job)}</b>`:`<b>${esc(x.job)}</b>`}</h4>`;
-VIEWS.essays=(id,mode)=>{if(!ESL.length)return `${head(SITE.paper,"Whole essays","")}${empty("No essays yet")}`;
+VIEWS.essays=(id,mode)=>{if(!ESL.length)return `${head(SITE.paper,"Whole essays.","")}${empty("No essays yet")}`;
   const e=ESL.find(x=>x.id===id)||ESL[0],pair=e.pair&&ESL.find(x=>x.id===e.pair),side=mode==="side"&&pair,p=PQ(e.qid),L=esLevel(e);
   const a=side&&pair.lvl<e.lvl?pair:e,b=side?(a===e?pair:e):null;
   const body=side?`<div class="es-side"><p class="es-lv"><b>Level ${a.lvl}</b> ${esc((esLevel(a).key||"").toLowerCase())}</p><p class="es-lv"><b>Level ${b.lvl}</b> ${esc((esLevel(b).key||"").toLowerCase())}</p>${a.paras.map((x,i)=>{const y=b.paras[i];return `<div class="es-both">${esJob(x,i)}</div><p class="es-t">${esc(x.text)}</p><p class="es-t">${esc(y?y.text:"")}</p>`}).join("")}</div>
     <p class="xb-q">Choose one pair of paragraphs. What does the second one do that the first does not? Name one thing you could borrow.</p>${ta("notes.essay_borrow","From the second essay I could borrow …",2,"What you could borrow")}`
    :`<div class="es-body">${e.paras.map((x,i)=>{const A=annotate(x.text,x.ao);return `<section class="es-p">${esJob(x,i)}<p class="es-t">${A.html}</p><div class="es-n">${A.notes}</div></section>`}).join("")}</div>
     <div class="es-end"><div><h4 class="lh">Why it works</h4><p>${cover(rich(e.why))}</p></div><div><h4 class="lh">What would make it better</h4><p>${cover(rich(e.lift))}</p></div></div>`;
-  return `${head(SITE.paper,"Whole essays","Complete answers to past questions, with notes on what each part is doing. Read one before you write your own.")}
+  return `${head(SITE.paper,"Whole essays.","Complete answers to past questions, with notes on what each part is doing. Read one before you write your own.")}
   <div class="es-pick" role="group" aria-label="Which essay">${ESL.map(x=>`<button type="button" class="es-b" data-go="essays.${x.id}" aria-pressed="${x===e&&!side}"><b>${esc(x.label.split(":")[0])}</b><span>Level ${x.lvl}, ${esc((esLevel(x).key||"").toLowerCase())}. ${esWords(x)} words</span></button>`).join("")}${ESL.filter(x=>x.pair&&x.lvl<(ESL.find(y=>y.id===x.pair)||{}).lvl).map(x=>`<button type="button" class="es-b" data-go="essays.${x.id}.side" aria-pressed="${!!side}"><b>Two answers side by side</b><span>The same question at Level ${x.lvl} and Level ${ESL.find(y=>y.id===x.pair).lvl}</span></button>`).join("")}</div>
   ${p?pqBlock(p):""}
   ${side?"":fold("The plan behind it",`<ol class="list plan-list">${e.plan.map(x=>`<li>${rich(x)}</li>`).join("")}</ol>`)}
   <div class="row es-tools"><button type="button" class="tog" data-act="esHide" aria-pressed="${!!V.esHide}">Hide what each paragraph is for</button><button type="button" class="btn sm" data-act="printPage" data-what="essay">Print it</button></div>
-  <div class="es" data-print="essay">${body}</div>
+  <div class="es" data-print="essay">${p?`<p class="es-ph"><b>${esc(p.q)}</b> ${side?"Two answers side by side.":`Level ${e.lvl} answer.`}</p>`:""}${body}</div>
   <p class="note">${side?"":`Level ${e.lvl} (${esc(L.marks||"")} marks): ${esc((L.desc||"").replace(/^./,c=>c.toLowerCase()))} `}${esc(ESSAYS_NOTE)}</p>
   ${nextStep([["Plan this question yourself","Take it through Step by step.",`data-go="steps.essay.${e.qid}"`],["Paragraphs at different grades","One paragraph at a time.",`data-go="models"`]])}`};
 ACT.esHide=()=>{V.esHide=!V.esHide;const y=scrollY;rerender();scrollTo(0,y)};
@@ -12144,7 +12168,7 @@ const ckDone=()=>{const p=nb("play.cake");return isObj(p)&&isObj(p.d)?p.d:{}};
 const ckIsSeason=()=>{const t=new Date(),n=(t.getMonth()+1)*100+t.getDate();return n>=1225||n<=106};
 function cakeArt(d){const cx=150,cy=128,f=n=>n.toFixed(1),K=.86,pt=(r,a)=>[cx+r*Math.cos(a),cy+r*K*Math.sin(a)];let o="";
   for(let i=0;i<12;i++){const a=(i/12)*2*Math.PI-Math.PI/2,b=a+Math.PI/6,p=pt(116,a),q=pt(116,b),m=pt(82,a+Math.PI/12),on=d[i+1];
-    o+=`<path class="ck-s${on?" on":""}" d="M${cx} ${cy}L${f(p[0])} ${f(p[1])}A116 ${f(116*K)} 0 0 1 ${f(q[0])} ${f(q[1])}Z"/>`;
+    o+=`<path class="ck-s${on?" on":""}"${i===6?' data-egg="bean"':""} d="M${cx} ${cy}L${f(p[0])} ${f(p[1])}A116 ${f(116*K)} 0 0 1 ${f(q[0])} ${f(q[1])}Z"/>`;
     if(on&&ART.symbol&&ART.symbol[CKE.jobs[i].s])o+=ART.symbol[CKE.jobs[i].s].replace("<svg",`<svg x="${f(m[0]-18)}" y="${f(m[1]-18)}" width="36" height="36"`);else o+=`<text class="ck-n" x="${f(m[0])}" y="${f(m[1]+6)}">${i+1}</text>`}
   let rim="",dr="";for(let i=0;i<48;i++){const a=i/48*2*Math.PI,p=pt(116,a);rim+=`<circle class="ck-p" cx="${f(p[0])}" cy="${f(p[1])}" r="4.4"/>`}
   for(let i=0;i<=24;i++){const a=i/24*Math.PI,p=pt(118,a),n=pt(118,Math.min(Math.PI,a+Math.PI/24));if(i<24)dr+=`<path class="ck-d" d="M${f(p[0])} ${f(p[1]+26)}Q${f((p[0]+n[0])/2)} ${f((p[1]+n[1])/2+40)} ${f(n[0])} ${f(n[1]+26)}"/>`}
@@ -12396,7 +12420,9 @@ function tqWall(){const pool=focusQ(true).filter(q=>!q.sd),core=shuffle(pool.fil
   const take=(hard,ok)=>{const l=(hard?rest.concat(core):core.concat(rest)).filter(ok),q=l.find(x=>!used.has(x.id))||l[0]||pool[0];if(q)used.add(q.id);return q&&q.id};
   const long=q=>q.text.split(" ").length>5,said=q=>q.who&&q.who!=="narrator";
   return TQ_CAT.map(([k])=>[1,2,3,4].map(n=>({k,n,q:take(n>2,k==="next"?long:k==="who"?(n>2?()=>true:said):()=>true)})))}
-const tqState=()=>V.tq||(V.tq={wall:tqWall(),done:{},s:{holly:0,ivy:0},turn:"holly",open:""});
+/* a new focus, or a different stave read up to, makes a new wall */
+const tqKey=()=>focusQ(true).map(q=>q.id).join(" ");
+const tqState=()=>V.tq&&V.tq.key===tqKey()?V.tq:(V.tq={key:tqKey(),wall:tqWall(),done:{},s:{holly:0,ivy:0},turn:"holly",open:""});
 function tqAsk(c){const q=QUOTE(c.q);if(!q)return ["",""];const w=q.text.split(" "),cut=Math.ceil(w.length/2);
   return c.k==="who"?[`Who says “${q.text}”?`,whoName(q.who,q)+", "+actLabel(q.act)]:c.k==="stave"?[`Which stave is this from, and what is happening? “${q.text}”`,actLabel(q.act)+(q.moment?": "+q.moment:"")]
    :c.k==="next"?[`Finish the line: “${w.slice(0,cut).join(" ")} …”`,"“"+q.text+"” "+whoName(q.who,q)+"."]:[`What does this line show? “${q.text}” Say it in one sentence, with a reason.`,(q.ex&&q.ex.says)||""]}
@@ -12416,7 +12442,7 @@ BOARDS.splice(Math.max(0,BOARDS.findIndex(b=>b[0]==="bingo")),0,["teams","Two te
 {const _b=boardBody;boardBody=k=>k==="teams"?tqBoard():_b(k)}
 
 /* ---------- cards to print: the line on the left, who, when and why it matters on the right, to fold down the middle ---------- */
-const PC_SET=()=>[["core","The core lines",QB.filter(q=>q.core)],["kept","The lines I have kept",QB.filter(q=>arr(U.kept).includes(q.id))]].concat(ACTL.filter(a=>actNo(a.n)>0).map(a=>["s"+actNo(a.n),actLabel(a.n),QB.filter(q=>actNo(q.act)===actNo(a.n))]));
+const PC_SET=()=>[["core","The core lines",QB.filter(q=>q.core)],["kept","The lines I have kept",QB.filter(q=>isKept(q.id))]].concat(ACTL.filter(a=>actNo(a.n)>0).map(a=>["s"+actNo(a.n),actLabel(a.n),QB.filter(q=>actNo(q.act)===actNo(a.n))]));
 function printCards(){const S_=PC_SET(),k=S_.some(s=>s[0]===V.pcSet)?V.pcSet:"core",l=S_.find(s=>s[0]===k)[2].filter(q=>frAllowed(q.act)&&!q.sd);
   return `${head("Revise from cards","Cards to print","Print on one side, cut along the solid lines and fold down the middle. The line is on the front, and who, when and why is on the back.")}
   <div class="row no-print" role="group" aria-label="Which lines">${S_.map(([v,n,x])=>`<button type="button" class="tog" data-act="pcSet" data-v="${v}" aria-pressed="${v===k}">${esc(n)} (${x.length})</button>`).join("")}</div>

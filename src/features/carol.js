@@ -46,7 +46,7 @@ const ckDone=()=>{const p=nb("play.cake");return isObj(p)&&isObj(p.d)?p.d:{}};
 const ckIsSeason=()=>{const t=new Date(),n=(t.getMonth()+1)*100+t.getDate();return n>=1225||n<=106};
 function cakeArt(d){const cx=150,cy=128,f=n=>n.toFixed(1),K=.86,pt=(r,a)=>[cx+r*Math.cos(a),cy+r*K*Math.sin(a)];let o="";
   for(let i=0;i<12;i++){const a=(i/12)*2*Math.PI-Math.PI/2,b=a+Math.PI/6,p=pt(116,a),q=pt(116,b),m=pt(82,a+Math.PI/12),on=d[i+1];
-    o+=`<path class="ck-s${on?" on":""}" d="M${cx} ${cy}L${f(p[0])} ${f(p[1])}A116 ${f(116*K)} 0 0 1 ${f(q[0])} ${f(q[1])}Z"/>`;
+    o+=`<path class="ck-s${on?" on":""}"${i===6?' data-egg="bean"':""} d="M${cx} ${cy}L${f(p[0])} ${f(p[1])}A116 ${f(116*K)} 0 0 1 ${f(q[0])} ${f(q[1])}Z"/>`;
     if(on&&ART.symbol&&ART.symbol[CKE.jobs[i].s])o+=ART.symbol[CKE.jobs[i].s].replace("<svg",`<svg x="${f(m[0]-18)}" y="${f(m[1]-18)}" width="36" height="36"`);else o+=`<text class="ck-n" x="${f(m[0])}" y="${f(m[1]+6)}">${i+1}</text>`}
   let rim="",dr="";for(let i=0;i<48;i++){const a=i/48*2*Math.PI,p=pt(116,a);rim+=`<circle class="ck-p" cx="${f(p[0])}" cy="${f(p[1])}" r="4.4"/>`}
   for(let i=0;i<=24;i++){const a=i/24*Math.PI,p=pt(118,a),n=pt(118,Math.min(Math.PI,a+Math.PI/24));if(i<24)dr+=`<path class="ck-d" d="M${f(p[0])} ${f(p[1]+26)}Q${f((p[0]+n[0])/2)} ${f((p[1]+n[1])/2+40)} ${f(n[0])} ${f(n[1]+26)}"/>`}

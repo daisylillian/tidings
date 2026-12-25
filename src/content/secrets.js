@@ -50,4 +50,16 @@ reveal:"Dickens read A Christmas Carol aloud to an audience for the first time i
 {id:"s23",riddle:"Tap the knocker on Scrooge’s door, on the title page, and see what Scrooge saw.",how:"tap",arg:"knocker",hint:"The door under the title. Look at it closely.",
 reveal:"Stave I: “not a knocker, but Marley’s face.” It “had a dismal light about it, like a bad lobster in a dark cellar”, with “ghostly spectacles turned up on its ghostly forehead”. Dickens makes the first ghost a face on an ordinary door, so the uncanny starts at home."},
 {id:"s24",riddle:"Scrooge’s first laugh in years was the father of a long, long line of something. Type what.",how:"type",arg:"laughs|brilliantlaughs",hint:"Stave V, just after “Ha ha ha!”",
-reveal:"“The father of a long, long line of brilliant laughs!” A man out of practice for so many years laughs, and the narrator gives the laugh a family tree. Even his joy is described as something that will keep growing."}];
+reveal:"“The father of a long, long line of brilliant laughs!” A man out of practice for so many years laughs, and the narrator gives the laugh a family tree. Even his joy is described as something that will keep growing."},
+{id:"s25",riddle:"Light enough coals on the title page for Tiny Tim to come and sit by the fire. Then tap him.",how:"tap",arg:"tim",hint:"Each seal in your notebook lights a coal. He comes in when a quarter of them are lit.",qid:"q80",
+reveal:"Stave III: he sits “very close to his father’s side upon his little stool”, and Bob holds his hand “as if he loved the child, and wished to keep him by his side”. Dickens lets one hand held tightly do the work of a speech."},
+{id:"s26",riddle:"Somebody has baked a bean into the Twelfth-cake. Find the slice.",how:"tap",arg:"bean",hint:"Games, The Twelfth-cake. Tap the slices of the cake itself.",
+reveal:"In the old Twelfth Night game, whoever found the bean in their slice was king for the evening. Dickens heaps “immense twelfth-cakes” around the second Spirit, who sits on a throne of food that he has come to share."},
+{id:"s27",riddle:"See every slide in the magic lantern in one sitting.",how:"tap",arg:"slides",hint:"Thirty-one slides. It can turn them for you while you watch.",
+reveal:"You have just sat where Scrooge sits. The Spirits show him pictures of his own life, and he can only watch: “These are but shadows of the things that have been,” says the first. The last stave is the moment he gets up out of the audience."},
+{id:"s28",riddle:"A boy in the street is told to buy the prize turkey. Type his answer.",how:"type",arg:"walker",hint:"Stave V. It was Victorian slang for ‘You must be joking’.",
+reveal:"“Walk-er!” It means roughly ‘Pull the other one’. Scrooge being generous is so unlikely that the first person to hear of it thinks it is a joke."},
+{id:"s29",riddle:"Scrooge makes a pun to a ghost’s face. Type the food in it.",how:"type",arg:"gravy",hint:"Stave I. There is more of it than of grave about Marley.",
+reveal:"“There’s more of gravy than of grave about you, whatever you are!” The narrator says that Scrooge is joking to keep down his terror, so the pun is a sign of fear."},
+{id:"s30",riddle:"Type the drink Scrooge offers Bob on the morning after Christmas.",how:"type",arg:"bishop|smokingbishop",hint:"Stave V. It shares its name with a churchman.",
+reveal:"“A Christmas bowl of smoking bishop” is hot port with roasted oranges and spice. In Stave I Bob had one coal and a candle to warm himself at. Now his employer sits down to drink with him."}];

@@ -565,6 +565,52 @@ const JOURNEYS = {
     ok(await noOverflow(page), "no sideways scroll");
     clean(errors); await ctx.close();
   },
+  async "round one: the lantern, the budget, the carol, the cake, whole essays"() {
+    for (const w of [1280, 390]) {
+      const { ctx, page, errors } = await fresh(w);
+      await goto(page, "lantern.1.1");
+      await page.click('#main [data-act="lnWay"][data-v="tell"]');
+      ok(await until(page, () => /What is happening here/.test(document.querySelector("#main .ln-t").textContent)), "the lantern hides its caption for a telling");
+      await page.click('#main [data-act="lnShow"]');
+      await page.click('#main [data-act="lnTold"]');
+      ok(await until(page, () => /1 of 31 told/.test(document.querySelector("#main .ln-bar").textContent)), "a slide told is counted");
+      await page.click("#main .ln-nav .pri");
+      ok(await until(page, () => location.hash === "#lantern.1.2"), "Next slide moves on");
+      await goto(page, "games.fifteen");
+      ok(/Left to spend/.test(await page.textContent("#main .bg-purse")), "Bob’s purse is shown");
+      const before = await page.textContent("#main .bg-purse b");
+      await page.locator("#main .bg-t button:not([disabled])").last().click();
+      ok(await until(page, b => document.querySelector("#main .bg-purse b").textContent !== b, before), "buying something spends money");
+      await goto(page, "games.carol");
+      await page.click('#main [data-act="crMode"][data-v="first"]');
+      ok(await page.$$eval("#main .cr-gap", g => g.length) > 3, "words are cut to their first letters");
+      await page.click("#main .cr-words .cr-gap");
+      ok(await until(page, () => !!document.querySelector("#main .cr-words .cr-gap.open")), "a missing word can be shown");
+      await goto(page, "games.cake");
+      await page.click('#main [data-act="ckTick"][data-n="1"]');
+      ok(await until(page, () => /1 of 12 slices/.test(document.querySelector("#main .ck-fig").textContent)), "a job done ices a slice");
+      await page.waitForTimeout(900); await page.reload(); await page.waitForTimeout(400);
+      ok(/1 of 12 slices/.test(await page.textContent("#main .ck-fig")), "the slice is kept");
+      await goto(page, "essays.poor-4.side");
+      ok(/Whole essays/.test(await page.textContent("#main h2")) && await page.$$eval("#main .es-c, #main .es-side > *", x => x.length) > 1, "two essays stand side by side");
+      await goto(page, "organiser.print");
+      ok(await page.$$eval("#main .qc", q => q.length) > 10, "there are cards to print");
+      ok(await noOverflow(page), "no sideways scroll");
+      clean(errors); await ctx.close();
+    }
+  },
+  async "classroom: two teams"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "classroom");
+    await page.click('[data-act="clsPick"][data-k="teams"]');
+    ok(await page.$$eval("#board .tq-w button", b => b.length) === 16, "the wall has sixteen questions");
+    await page.click('#board [data-act="tqOpen"][data-v="03"]');
+    ok(/Holly answer first/.test(await page.textContent("#board")), "a tile opens its question");
+    await page.click('#board [data-act="tqWin"][data-v="ivy"]');
+    ok(await until(page, () => document.querySelector("#board .tq-ivy span").textContent === "4"), "the winning team scores the berries");
+    ok(await page.$eval('#board [data-act="tqOpen"][data-v="03"]', b => b.disabled), "a used tile is closed");
+    clean(errors); await ctx.close();
+  },
   async "extract to essay: pick, connect, write, kept"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "extract.x2");
