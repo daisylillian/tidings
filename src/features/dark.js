@@ -4,7 +4,10 @@
    says that it looks for words and cannot read. Only the count is kept, in U.notes.dark {stave: [lit, of, day]}. The class board is What can you remember? */
 const SD=typeof DARK!=="undefined"?DARK:{};
 const sdNorm=t=>" "+String(t||"").toLowerCase().replace(/[’‘']/g,"").replace(/[^a-z0-9]+/g," ").trim()+" ";
-const sdHas=(txt,w)=>w.split("+").every(x=>txt.includes(" "+x));
+/* one slip of the pen is forgiven in a word of six letters or more: marly, cratchets, buisness */
+const sdNear=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const p=a.slice(i),q=b.slice(i);return p.slice(1)===q.slice(1)||p.slice(1)===q||p===q.slice(1)||(p[0]===q[1]&&p[1]===q[0]&&p.slice(2)===q.slice(2))};
+const sdOne=(txt,x)=>txt.includes(" "+x)||(x.length>5&&!x.includes(" ")&&txt.split(" ").some(t=>t[0]===x[0]&&[x.length-1,x.length,x.length+1].some(n=>n<=t.length&&sdNear(t.slice(0,n),x))));
+const sdHas=(txt,w)=>w.split("+").every(x=>sdOne(txt,x));
 const sdParts=n=>arr((PRT[n]||{}).parts).map((p,i)=>({ref:n+"."+(i+1),t:p.t,d:SD[n+"."+(i+1)]})).filter(x=>x.d);
 const sdLit=(n,t)=>{const x=sdNorm(t);return sdParts(n).filter(p=>p.d.w.some(w=>sdHas(x,w))).map(p=>p.ref)};
 /* lines of the stave that turn up in what was written: four words or more, in order, and most of the line */
@@ -14,7 +17,7 @@ const sdS=()=>GS.dark||(GS.dark={n:0,t:"",stage:0,at:null,seen:[]});
 const sdWall=(n,on,done,cls)=>`<ol class="sd-wall ${cls||""}" data-n="${sdParts(n).length}">${sdParts(n).map(p=>{const l=on.includes(p.ref),[a,b]=p.ref.split(".");return `<li data-ref="${p.ref}" class="${l?"lit":""}${done&&!l?" shown":""}"><span class="sd-s" aria-hidden="true">${slideArt(a,b)}</span><b>${l||done?esc(p.t):"?"}</b></li>`}).join("")}</ol>`;
 const sdSay=(n,on)=>{const N=sdParts(n).length;return on.length===N?`<b>All ${N} slides are lit.</b>`:`<b>${on.length} of ${N}</b> slides lit.`};
 function sdEnd(st){const P=sdParts(st.n),on=sdLit(st.n,st.t),L=sdLines(st.n,st.t),miss=P.filter(p=>!on.includes(p.ref)),old=st.was;
-  return `<section class="panel flat"><p class="gfb" role="status"><b>You lit ${on.length} of ${P.length}.</b> ${old?(on.length>old[0]?`Last time it was ${old[0]}.`:on.length<old[0]?`Last time it was ${old[0]}. Try again in a few days.`:"The same as last time."):"Try the same stave again in a few days, without looking, and see if more of them light."}</p>
+  return `<section class="panel flat"><p class="gfb" role="status"><b>You lit ${on.length} of ${P.length}.</b> ${st.own!=null&&st.own<on.length?`${st.own||"None"} of them came before you asked for a nudge. `:""}${old?(on.length>old[0]?`Last time it was ${old[0]}.`:on.length<old[0]?`Last time it was ${old[0]}. Try again in a few days.`:"The same as last time."):"Try the same stave again in a few days, without looking, and see if more of them light."}</p>
    ${sdWall(st.n,on,true,"end")}
    ${L.length?`<h3 class="lh">Lines you remembered</h3><p class="sd-l">${L.map(q=>qchip(q.id)).join(" ")}</p>`:""}
    ${miss.length?`<h3 class="lh">Still dark</h3><ul class="sd-m">${miss.map(p=>{const [a,b]=p.ref.split(".");return `<li><p><b>${esc(p.t)}.</b> ${rich(((typeof READING!=="undefined"&&READING[p.ref])||{}).sum||"")}</p>${goBtn("read."+a+".p"+b,"Read it","sm")}</li>`}).join("")}</ul>`:""}
@@ -37,7 +40,7 @@ function sdPaint(root,n,t){const on=sdLit(n,t),$w=$(root);if(!$w)return on;$$("l
 IN.sdT=t=>{const st=sdS(),a=sdLit(st.n,st.t).length;st.t=t.value;const on=sdPaint("#main .sd-wall",st.n,st.t);if(on.length===a)return;$("#sd-n").innerHTML=sdSay(st.n,on);
   const dark=sdParts(st.n).filter(p=>!on.includes(p.ref));if(st.stage===1&&(!dark.length||on.includes(st.at)))st.stage=0;$("#sd-h").innerHTML=sdHint(st,st.stage===1?dark.find(p=>p.ref===st.at):null)};
 ACT.sdPick=b=>{GS.dark=null;const st=sdS();st.n=+b.dataset.n;st.was=(nb("dark")||{})[st.n];rerender();scrollTo(0,0);const e=$("#sd-t");if(e)e.focus({preventScroll:true})};
-ACT.sdNudge=b=>{const st=sdS(),dark=sdParts(st.n).filter(p=>!sdLit(st.n,st.t).includes(p.ref));if(!dark.length)return;const i=dark.findIndex(p=>p.ref===b.dataset.r);st.stage=1;const p=dark[(i+1)%dark.length];st.at=p.ref;$("#sd-h").innerHTML=sdHint(st,p);const e=$("#sd-t");if(e)e.focus({preventScroll:true})};
+ACT.sdNudge=b=>{const st=sdS(),dark=sdParts(st.n).filter(p=>!sdLit(st.n,st.t).includes(p.ref));if(!dark.length)return;if(st.own==null)st.own=sdLit(st.n,st.t).length;const i=dark.findIndex(p=>p.ref===b.dataset.r);st.stage=1;const p=dark[(i+1)%dark.length];st.at=p.ref;$("#sd-h").innerHTML=sdHint(st,p);const e=$("#sd-t");if(e)e.focus({preventScroll:true})};
 ACT.sdDone=()=>{const st=sdS();st.stage=2;const on=sdLit(st.n,st.t);nbSet("dark",Object.assign({},nb("dark")||{},{[st.n]:[on.length,sdParts(st.n).length,new Date().toISOString().slice(0,10)]}));bump("dark");save();rerender();scrollTo(0,0)};
 gameCards.push(["dark","Slides in the dark","Write what you remember about a stave. Each moment lights its slide.",()=>sdStaves().length>0,()=>{const d=nb("dark")||{},k=Object.keys(d);return k.length?k.length+" tried":""}]);
 {const g=GAME_GROUPS.find(g=>g[0]==="remember");if(g)g[3].splice(1,0,"dark")}

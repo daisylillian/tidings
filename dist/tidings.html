@@ -4908,6 +4908,12 @@ html[data-calm] .sd *,html[data-calm] .sd-wall *,html[data-calm] .sd-f svg{anima
 html[data-calm] .wd-pic *{animation:none!important;transition:none!important}@media (prefers-reduced-motion:reduce){.wd-pic *{animation:none!important;transition:none!important}}
 @media print{.wd-pic *{animation:none!important}}
 
+/* Coming back (features/return.js): what each stave leaves at the door, and one picture from last time */
+.ds-w{position:absolute;inset:0;pointer-events:none}.ds-w svg{display:block;width:100%;height:100%}.ds-w.new svg{animation:ds-in 1.8s ease-out}@keyframes ds-in{from{opacity:0}}
+.bk-door[data-ds="4"] .knock-btn{z-index:3}
+.rt{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);gap:16px;align-items:start;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--rule-2)}.rt-p{border:4px solid #5b3418}.rt-p svg{display:block;width:100%;height:auto}.rt-h{margin:0 0 4px;font-family:var(--f-poster);font-weight:500;font-size:1.25rem}.rt p{margin:0 0 8px}.rt-a:focus{outline:0}.rt .row{margin:0}
+html[data-calm] .ds-w svg{animation:none!important}@media (prefers-reduced-motion:reduce){.ds-w svg{animation:none!important}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -6772,6 +6778,41 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
   +`<g class="wd-t wd-snow" style="transform-origin:320px 125px"><path class="wd-fl" d="${snow}" style="fill:none;stroke:#fbfaf4;stroke-width:2;stroke-linecap:round;opacity:.85"/><path class="wd-fl b" d="${snow}" transform="translate(-640 0)" style="fill:none;stroke:#fbfaf4;stroke-width:2;stroke-linecap:round;opacity:.85"/></g></svg>`;
 })();
 
+/* THE DOORSTEP: what each stave leaves at the door on the title page (features/return.js). ART.doorstep[n] is laid over ART.cover.home, in the same 300 by 420 box, once n staves
+   are marked as read: a chain, the light from under the cap, a feast, a shadow, and Christmas morning. The hero keeps the engraving underneath as it was drawn. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit||!ART.kit.fig)return;
+ const {W,D,C,E,G,at,f,S,sprig,glow,fig,rnd,INK}=ART.kit,SN="#fbf9f2",bs="var(--wa-brass)";
+ const box=b=>`<svg viewBox="0 0 300 420" class="st st-plate ds" aria-hidden="true" focusable="false">${b}</svg>`;
+ const id="ds-lit",halo=(x,y,r,o)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:url(#${id});opacity:${o}"/>`;
+ const defs=`<defs><radialGradient id="${id}"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".45" stop-color="#ffe08a" stop-opacity=".55"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient></defs>`;
+ /* a wreath, hung where the knocker is, so that the ring shows through it */
+ const wreath=(x,y,r,big)=>[...Array(18)].map((_,i)=>{const a=i/18*Math.PI*2;return `<g transform="translate(${f(x+r*Math.cos(a))} ${f(y+r*Math.sin(a))}) rotate(${f(a*180/Math.PI+(i%2?60:120))})"><path d="M0 -7Q4 -4 3 0Q4 4 0 7Q-4 4 -3 0Q-4 -4 0 -7Z" style="fill:${i%3?"#3f6b52":"#55825f"};stroke:${INK};stroke-width:.7"/></g>`}).join("")
+  +[0,1,2,3,4,5].map(i=>{const a=i/6*Math.PI*2+.3;return `<circle cx="${f(x+r*Math.cos(a))}" cy="${f(y+r*Math.sin(a))}" r="2" style="fill:#b3262d;stroke:${INK};stroke-width:.4"/>`}).join("")
+  +(big?W("#b3262d",`M${x} ${y+r}L${x-13} ${y+r-6}Q${x-16} ${y+r+2} ${x-13} ${y+r+7}ZM${x} ${y+r}L${x+13} ${y+r-6}Q${x+16} ${y+r+2} ${x+13} ${y+r+7}ZM${x-1} ${y+r+2}L${x-8} ${y+r+19}L${x-3} ${y+r+17}L${x+1} ${y+r+4}ZM${x+1} ${y+r+2}L${x+8} ${y+r+19}L${x+3} ${y+r+17}L${x-1} ${y+r+4}Z`):"");
+ /* a chain laid along a path, link by link */
+ const chain=pts=>pts.map(([x,y,r],i)=>`<g transform="translate(${x} ${y}) rotate(${r})">${i%2?`<path d="M-6 0H6" style="stroke:${INK};stroke-width:4.4;stroke-linecap:round"/><path d="M-6 0H6" style="stroke:#8d948f;stroke-width:2.4;stroke-linecap:round"/>`:`<ellipse rx="8.600" ry="4.400" style="fill:none;stroke:${INK};stroke-width:3.4"/><ellipse rx="8.600" ry="4.400" style="fill:none;stroke:#8d948f;stroke-width:1.7"/>`}</g>`).join("");
+ const steps=(list)=>list.map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="5" transform="rotate(${r} ${x} ${y})" style="fill:#b9c3c4;opacity:.9"/>`).join("");
+ const garland=()=>{let o="";for(let i=0;i<=26;i++){const x=48+i*7.850,y=100+Math.sin((i%9)/9*Math.PI)*9;o+=`<g transform="translate(${f(x)} ${f(y)}) rotate(${i%2?70:110})"><path d="M0 -6Q3.600 -3 3 0Q3.600 3 0 6Q-3.600 3 -3 0Q-3.600 -3 0 -6Z" style="fill:${i%2?"#3f6b52":"#55825f"};stroke:${INK};stroke-width:.6"/></g>`+(i%3===1?`<circle cx="${f(x)}" cy="${f(y+3)}" r="1.900" style="fill:#b3262d"/>`:"")}return o};
+ ART.doorstep={
+  /* 1: Marley has been. His chain lies down the steps, with a padlock, a key and a cash-box, and the cold comes off it */
+  1:box(chain([[172,316,80],[173,327,95],[170,338,110],[164,347,140],[153,352,170],[141,353,185],[129,356,160],[120,363,120],[117,373,95],[121,382,40],[132,387,12],[144,390,8],[156,393,14],[168,397,20],[180,401,14],[192,404,6],[204,405,-4]])
+   +W("#6f7a74","M206 397H228V413H206Z")+D("M206 402H228",.8)+D("M211 397v-4q6 -4 12 0v4",2,"#6f7a74")+W(bs,"M214.500 403h5v5h-5Z")+W("#8d948f","M84 380H98V392H84Z")+D("M87 380v-4a4 4 0 0 1 8 0v4",2.2,INK)+`<circle cx="91" cy="385" r="1.600" style="fill:${INK}"/>`),
+  /* 2: the first Spirit's light: it will not stay under the cap */
+  2:box(defs+halo(150,150,104,.95)+halo(150,378,80,.95)+D("M150 372L96 330M150 372L118 306M150 372L150 298M150 372L182 306M150 372L204 330",1.6,"#fff3c4")
+   +W("#fdf3cf","M88 354H212V360H88Z")+W("#9c9a90","M150 352L172 394H128Z")+D("M150 352V394M139 373q11 4 22 0",.9)+W("#b3262d","M128 394H172V400H128Z")+C("qk",150,349,3)+sprig(228,392,.62,-20)),
+  /* 3: plenty: a garland, a wreath, the lamp and fanlight blazing, and a feast on the step */
+  3:box(defs+halo(150,160,92,.8)+halo(270,170,52,.9)+garland()+wreath(150,250,24,1)
+   +W("#a9744a","M96 366H146L140 392H102Z")+D("M99 374H143M101 383H141M110 366l3 26M122 366v26M134 366l-3 26",.8)+D("M100 366Q121 340 142 366",2.4,"#8a5a36")+at(121,356,.6,S.pudding())+at(184,380,.68,S.turkey())+W(bs,"M222 380q10 -14 14 -24l10 6q-10 18 -20 24Z")+halo(243,350,22,1)+W("#f3b23e","M236 358q-2 -12 7 -18q8 8 3 22Z")),
+  /* 4: the last Spirit: no light, no snow, and a shadow on the door with its hand held out */
+  4:box(`<rect width="300" height="420" style="fill:#0d1512;opacity:.62"/>`+`<path d="M108 420C104 372 108 330 118 296C112 262 122 226 150 220C178 226 188 262 182 296C188 312 192 330 194 352C197 380 197 402 196 420Z" style="fill:#050807;opacity:.78"/><path d="M176 292C200 288 222 288 246 296L262 294L250 300L262 303L248 304L256 309L242 307C220 308 200 312 184 318Z" style="fill:#050807;opacity:.78"/>`
+   +`<path d="M132 262Q150 238 168 262Q166 288 150 294Q134 288 132 262Z" style="fill:#000;opacity:.5"/>`+D("M126 330Q122 370 124 418M150 320V418M176 330Q180 370 178 418",1,"#2b3532")),
+  /* 5: Christmas morning: the sun, a wreath, footprints going out, and a boy with a very large turkey */
+  5:box(defs+`<path d="M14 14H286V96H14Z" style="fill:#cfe3ea;opacity:.75"/>`+halo(226,46,74,1)+`<circle cx="226" cy="46" r="17" style="fill:#f6cf62;stroke:${INK};stroke-width:.9"/>`+[...Array(12)].map((_,i)=>{const a=i/12*Math.PI*2;return D(`M${f(226+22*Math.cos(a))} ${f(46+22*Math.sin(a))}L${f(226+(i%2?29:34)*Math.cos(a))} ${f(46+(i%2?29:34)*Math.sin(a))}`,1.7,"#e2ad35")}).join("")
+   +garland()+wreath(150,250,24,1)+steps([[160,398,20],[172,404,24],[186,401,30],[200,408,34],[216,406,40],[230,413,44]])
+   +fig(104,392,.86,{coat:"#6d4a34",hair:["flat","#2d3a33"],mid:W("#b3262d","M-9.400 -67Q0 -61 9.400 -67L10 -61.400Q0 -55 -10 -61.400Z"),la:[-9,-18,-46,-8,-38],ra:[9,20,-44,12,-34],f:{grin:1},still:1})+at(108,352,1.02,S.turkey())+at(27,287,.52,S.robin()))};
+})();
+
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
@@ -7305,36 +7346,36 @@ const FIXES=[
 /* Slides in the dark (games.dark): what a pupil might write when remembering a moment. w: words that light its slide, matched at the start of a word, in any case,
    without apostrophes; "a+b" needs both. ask: a nudge for a slide still dark, which must not give the answer away. Keys are the moments in PARTS. */
 const DARK={
-"1.1":{w:["counting","clerk","coal","office","doornail","door nail","oyster","covetous","miser","marley+dead","marley+died","bob+cold","bob+fire"],ask:"Where does Scrooge work, and who is cold there?"},
+"1.1":{w:["counting","clerk","coal","office","doornail","door nail","oyster","covetous","miser","marley+dead","marley+died","mean+bob","bob+cold","bob+fire"],ask:"Where does Scrooge work, and who is cold there?"},
 "1.2":{w:["fred","nephew","humbug","invit"],ask:"Who comes in cheerfully and asks him to dinner?"},
-"1.3":{w:["collect","charit","prison","workhouse","surplus","donat","gentlem","portly","money+poor"],ask:"Two visitors want something from Scrooge. What do they ask, and what does he say?"},
+"1.3":{w:["collect","charit","prison","workhouse","surplus","donat","gentlem","portly","money+poor","two men"],ask:"Two visitors want something from Scrooge. What do they ask, and what does he say?"},
 "1.4":{w:["knocker","face+door","gruel","stair","bell","dark+cheap","hearse"],ask:"Scrooge gets home. What does he see on his own front door?"},
-"1.5":{w:["marley+ghost","marley+spirit","marley+warn","marley+visit","marleys","chain","padlock","cash","gravy","indigest","bandage","mankind","three spirits","three ghosts"],ask:"Who comes through the door, and what is he dragging?"},
+"1.5":{w:["marley+ghost","ghosts will","partner+ghost","marley+spirit","marley+warn","marley+visit","marleys","chain","padlock","cash","gravy","indigest","bandage","mankind","three spirits","three ghosts"],ask:"Who comes through the door, and what is he dragging?"},
 "1.6":{w:["phantom","window","wail","air+ghost","air+spirit","floating","ankle"],ask:"What does Scrooge see in the air outside?"},
 "2.1":{w:["christmas past","ghost of the past","first spirit","first ghost","candle","light","jet","cap","old man","tunic","one oclock","curtain"],ask:"The bell strikes one. Who draws the bed curtains back, and what comes from its head?"},
 "2.2":{w:["school","alone","lonely","ali baba","crusoe","reading","book","carol sing","neglected"],ask:"Where is the boy that everybody has left behind?"},
 "2.3":{w:["fan","sister","carriage","father+kind","home for good"],ask:"Somebody comes to fetch him home. Who?"},
 "2.4":{w:["fezz","ball","fiddl","danc","apprentic","dick","warehouse","party"],ask:"Which employer clears the warehouse, and why?"},
-"2.5":{w:["belle","idol","engag","fianc","golden","release","girlfriend","broke up","break up"],ask:"Who sits beside the young Scrooge in a mourning dress, and what does she tell him?"},
+"2.5":{w:["belle","idol","engag","fianc","golden","release","girlfriend","broke up","break up","breaks up","bell left","bell leaves","leaves him"],ask:"Who sits beside the young Scrooge in a mourning dress, and what does she tell him?"},
 "2.6":{w:["husband","belle+famil","belle+child","belle+daughter","toy","extinguish","put out","married+belle"],ask:"What might his life have been? Whose house do we see?"},
-"3.1":{w:["christmas present","ghost of the present","second spirit","second ghost","torch","robe","throne","giant","jolly","scabbard","feast","plenty"],ask:"Scrooge’s own room has changed. What fills it, and who is sitting there?"},
+"3.1":{w:["christmas present","ghost of the present","second spirit","second ghost","torch","robe","throne","giant","jolly","big and green","green+ghost","scabbard","feast","plenty"],ask:"Scrooge’s own room has changed. What fills it, and who is sitting there?"},
 "3.2":{w:["street","shop","grocer","fruit","snowball","shovel","baker","market","chestnut"],ask:"It is Christmas morning outside. What are people doing, buying and carrying?"},
 "3.3":{w:["cratchit","tim","goose","pudding","crutch","bob","bless us","martha","founder","vacant"],ask:"Which family sits down to a small dinner and calls it a wonderful one?"},
 "3.4":{w:["miner","lighthouse","ship","sailor","sea"],ask:"The Spirit takes Scrooge far from London, over the moor and the water. Who is keeping Christmas there?"},
 "3.5":{w:["fred","nephew","party","game","topper","yes and no","blind","niece","bear"],ask:"Where do people laugh at Scrooge, and then drink his health?"},
 "3.6":{w:["ignorance","want","doom","two children","children+robe","children+hid","boy+girl","prison","workhouse"],ask:"What is hidden under the Spirit’s robe?"},
-"4.1":{w:["phantom","yet to come","ghost of the future","last spirit","third spirit","third ghost","hood","shroud","silent","silence","never speak","doesnt speak","black","point"],ask:"What is the last Spirit like, and what does it never do?"},
+"4.1":{w:["phantom","yet to come","ghost of the future","last spirit","last ghost","third spirit","third ghost","4th ghost","future","grim reaper","hood","shroud","silent","silence","never speak","doesnt speak","black","point"],ask:"What is the last Spirit like, and what does it never do?"},
 "4.2":{w:["business","funeral","lunch","merchant","exchange","snuff"],ask:"Some men are talking about somebody who has died. What do they joke about?"},
 "4.3":{w:["joe","charwoman","curtain","laundress","undertaker","stole","steal","sell","sold","selling","blanket","shirt","pawn","thie"],ask:"What happens to the dead man’s things?"},
 "4.4":{w:["corpse","body","sheet","bare","unwept","dead man","rat"],ask:"Scrooge is shown a dark room with something in it that he will not uncover. What?"},
 "4.5":{w:["caroline","debt","couple","owe","creditor","relie"],ask:"Who is glad that the man is dead, and why?"},
 "4.6":{w:["tim","cratchit","bob","peter","mourn","quiet"],ask:"Whose house is very quiet, and who is missing?"},
-"4.7":{w:["grave","stone","churchyard","his name","own name","knees","kneel","bedpost"],ask:"What does the Spirit point to at the very end of the stave?"},
+"4.7":{w:["grave","graveyard","stone","churchyard","his name","own name","knees","kneel","bedpost"],ask:"What does the Spirit point to at the very end of the stave?"},
 "5.1":{w:["wakes","woke","waking","feather","laugh","schoolboy","christmas day","christmas morning","drunken","in time","bed post","bedpost"],ask:"How does Scrooge feel when he finds himself in his own bed?"},
 "5.2":{w:["turkey","boy","poulter","cab"],ask:"What does he shout to a boy in the street, and what does he buy?"},
 "5.3":{w:["collect","church","donat","charit","back payment","backpayment","portly","gentlem","street"],ask:"He meets a man he was rude to in Stave 1. What does he whisper?"},
 "5.4":{w:["fred","nephew","dinner","niece"],ask:"Whose door does he walk past a dozen times before he dares to knock?"},
-"5.5":{w:["late","salary","wage","raise","coal","bishop","growl","pretend","joke"],ask:"What trick does he play at the office on Boxing Day?"},
+"5.5":{w:["late","salary","wage","raise","rise","payrise","more money+bob","bob+money","coal","bishop","growl","pretend","joke"],ask:"What trick does he play at the office on Boxing Day?"},
 "5.6":{w:["second father","tim+live","tim+surviv","tim+die","tim+not","good man","good friend","bless us","better than his word","kept christmas","keep christmas"],ask:"What does the narrator tell us about the rest of Scrooge’s life?"}};
 
 /* The reading desk (games.desk): how a line is said, and how we know. DESK_WAYS: the ways to say it {k: name}, each acted out by the reader in ART.readdesk.
@@ -7403,6 +7444,16 @@ const DESK=[
  say:"Growl it, and let the smile show at the edges.",
  why:"To feign is to pretend. The growl of Stave 1 is now something he has to put on, like a costume, and he cannot get it quite right.",
  more:"Is the joke kind to Bob, who is frightened for his job?"}];
+
+/* DOORSTEP: the caption under the door on the title page, by the number of staves marked as read (features/return.js, art/60-doorstep.js). [heading, line]. 0 is the picture as first
+   drawn. Quotations in “ ” must be in the novella. */
+const DOORSTEP=[
+["Christmas Eve, 1843.",""],
+["Marley has been.","He left some of his chain on the step. Read on, and see who calls next."],
+["The light got out.","Scrooge pressed the cap down hard, and light still ran out from under it."],
+["Somebody has brought a feast.","Turkey, pudding and a torch, and a wreath round the knocker."],
+["Nobody knocks tonight.","There is no light and no snow, only a shadow with its hand held out."],
+["Christmas morning.","The turkey is “twice the size of Tiny Tim”, and somebody has gone out for a walk."]];
 
 /* Eight for the tree (games.eight): twenty-five lines, and what each one proves for each past question it reaches.
    qid a line in the bank; on {past-question id: one short sentence, starting with what the line shows}.
@@ -8202,6 +8253,8 @@ const HELP=[
 "The question asks about the extract and about the whole novella. Start from a line in an extract, choose the best place to go next, and see how one sentence joins the two."]},
 {id:"dark",g:"Revision and the exam",title:"Slides in the dark",go:"games.dark",body:[
 "Choose a stave and write anything you remember about it. Each moment you mention lights its slide. When you are stuck, ask for a nudge. At the end you see what you missed, and next time the page tells you how many you lit before. Trying to remember, before you look, is one of the best ways to make something stay."]},
+{id:"return",g:"Revision and the exam",title:"Coming back",go:"home",body:[
+"Little and often works better than one long evening. When you come back on another day, the title page shows you a picture from something you have read and asks what was happening. Try to answer before you press Check: the trying is what makes it stay. Mark each stave as you finish it, and look at the front door."]},
 {id:"wind",g:"Revision and the exam",title:"Against the wind",go:"games.wind",body:[
 "For every character, theme and motif there is something that most of the lines say, and one line that says otherwise. Try to think of it, then turn the wind and see. The last step is the one that counts: a single sentence with room for both. At Stretch you will also find it under each thread on Trace, and on the pages for characters and themes."]},
 {id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
@@ -16224,7 +16277,10 @@ ACT.sgArm=b=>{const k=b.dataset.k,v=b.dataset.v;V.sg=V.sg||{};V.sg[k]=V.sg[k]===
    says that it looks for words and cannot read. Only the count is kept, in U.notes.dark {stave: [lit, of, day]}. The class board is What can you remember? */
 const SD=typeof DARK!=="undefined"?DARK:{};
 const sdNorm=t=>" "+String(t||"").toLowerCase().replace(/[’‘']/g,"").replace(/[^a-z0-9]+/g," ").trim()+" ";
-const sdHas=(txt,w)=>w.split("+").every(x=>txt.includes(" "+x));
+/* one slip of the pen is forgiven in a word of six letters or more: marly, cratchets, buisness */
+const sdNear=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const p=a.slice(i),q=b.slice(i);return p.slice(1)===q.slice(1)||p.slice(1)===q||p===q.slice(1)||(p[0]===q[1]&&p[1]===q[0]&&p.slice(2)===q.slice(2))};
+const sdOne=(txt,x)=>txt.includes(" "+x)||(x.length>5&&!x.includes(" ")&&txt.split(" ").some(t=>t[0]===x[0]&&[x.length-1,x.length,x.length+1].some(n=>n<=t.length&&sdNear(t.slice(0,n),x))));
+const sdHas=(txt,w)=>w.split("+").every(x=>sdOne(txt,x));
 const sdParts=n=>arr((PRT[n]||{}).parts).map((p,i)=>({ref:n+"."+(i+1),t:p.t,d:SD[n+"."+(i+1)]})).filter(x=>x.d);
 const sdLit=(n,t)=>{const x=sdNorm(t);return sdParts(n).filter(p=>p.d.w.some(w=>sdHas(x,w))).map(p=>p.ref)};
 /* lines of the stave that turn up in what was written: four words or more, in order, and most of the line */
@@ -16234,7 +16290,7 @@ const sdS=()=>GS.dark||(GS.dark={n:0,t:"",stage:0,at:null,seen:[]});
 const sdWall=(n,on,done,cls)=>`<ol class="sd-wall ${cls||""}" data-n="${sdParts(n).length}">${sdParts(n).map(p=>{const l=on.includes(p.ref),[a,b]=p.ref.split(".");return `<li data-ref="${p.ref}" class="${l?"lit":""}${done&&!l?" shown":""}"><span class="sd-s" aria-hidden="true">${slideArt(a,b)}</span><b>${l||done?esc(p.t):"?"}</b></li>`}).join("")}</ol>`;
 const sdSay=(n,on)=>{const N=sdParts(n).length;return on.length===N?`<b>All ${N} slides are lit.</b>`:`<b>${on.length} of ${N}</b> slides lit.`};
 function sdEnd(st){const P=sdParts(st.n),on=sdLit(st.n,st.t),L=sdLines(st.n,st.t),miss=P.filter(p=>!on.includes(p.ref)),old=st.was;
-  return `<section class="panel flat"><p class="gfb" role="status"><b>You lit ${on.length} of ${P.length}.</b> ${old?(on.length>old[0]?`Last time it was ${old[0]}.`:on.length<old[0]?`Last time it was ${old[0]}. Try again in a few days.`:"The same as last time."):"Try the same stave again in a few days, without looking, and see if more of them light."}</p>
+  return `<section class="panel flat"><p class="gfb" role="status"><b>You lit ${on.length} of ${P.length}.</b> ${st.own!=null&&st.own<on.length?`${st.own||"None"} of them came before you asked for a nudge. `:""}${old?(on.length>old[0]?`Last time it was ${old[0]}.`:on.length<old[0]?`Last time it was ${old[0]}. Try again in a few days.`:"The same as last time."):"Try the same stave again in a few days, without looking, and see if more of them light."}</p>
    ${sdWall(st.n,on,true,"end")}
    ${L.length?`<h3 class="lh">Lines you remembered</h3><p class="sd-l">${L.map(q=>qchip(q.id)).join(" ")}</p>`:""}
    ${miss.length?`<h3 class="lh">Still dark</h3><ul class="sd-m">${miss.map(p=>{const [a,b]=p.ref.split(".");return `<li><p><b>${esc(p.t)}.</b> ${rich(((typeof READING!=="undefined"&&READING[p.ref])||{}).sum||"")}</p>${goBtn("read."+a+".p"+b,"Read it","sm")}</li>`}).join("")}</ul>`:""}
@@ -16257,7 +16313,7 @@ function sdPaint(root,n,t){const on=sdLit(n,t),$w=$(root);if(!$w)return on;$$("l
 IN.sdT=t=>{const st=sdS(),a=sdLit(st.n,st.t).length;st.t=t.value;const on=sdPaint("#main .sd-wall",st.n,st.t);if(on.length===a)return;$("#sd-n").innerHTML=sdSay(st.n,on);
   const dark=sdParts(st.n).filter(p=>!on.includes(p.ref));if(st.stage===1&&(!dark.length||on.includes(st.at)))st.stage=0;$("#sd-h").innerHTML=sdHint(st,st.stage===1?dark.find(p=>p.ref===st.at):null)};
 ACT.sdPick=b=>{GS.dark=null;const st=sdS();st.n=+b.dataset.n;st.was=(nb("dark")||{})[st.n];rerender();scrollTo(0,0);const e=$("#sd-t");if(e)e.focus({preventScroll:true})};
-ACT.sdNudge=b=>{const st=sdS(),dark=sdParts(st.n).filter(p=>!sdLit(st.n,st.t).includes(p.ref));if(!dark.length)return;const i=dark.findIndex(p=>p.ref===b.dataset.r);st.stage=1;const p=dark[(i+1)%dark.length];st.at=p.ref;$("#sd-h").innerHTML=sdHint(st,p);const e=$("#sd-t");if(e)e.focus({preventScroll:true})};
+ACT.sdNudge=b=>{const st=sdS(),dark=sdParts(st.n).filter(p=>!sdLit(st.n,st.t).includes(p.ref));if(!dark.length)return;if(st.own==null)st.own=sdLit(st.n,st.t).length;const i=dark.findIndex(p=>p.ref===b.dataset.r);st.stage=1;const p=dark[(i+1)%dark.length];st.at=p.ref;$("#sd-h").innerHTML=sdHint(st,p);const e=$("#sd-t");if(e)e.focus({preventScroll:true})};
 ACT.sdDone=()=>{const st=sdS();st.stage=2;const on=sdLit(st.n,st.t);nbSet("dark",Object.assign({},nb("dark")||{},{[st.n]:[on.length,sdParts(st.n).length,new Date().toISOString().slice(0,10)]}));bump("dark");save();rerender();scrollTo(0,0)};
 gameCards.push(["dark","Slides in the dark","Write what you remember about a stave. Each moment lights its slide.",()=>sdStaves().length>0,()=>{const d=nb("dark")||{},k=Object.keys(d);return k.length?k.length+" tried":""}]);
 {const g=GAME_GROUPS.find(g=>g[0]==="remember");if(g)g[3].splice(1,0,"dark")}
@@ -16535,12 +16591,12 @@ const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DA
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* Three for today: one thing that is slipping, one that is new, one quick game. Worked out from the saved work, so nothing is asked of the pupil */
 const momentSeen=()=>{const o=nb("read.seen");return isObj(o)?o:{}};
-function nextMoment(){const seen=momentSeen();for(const g of TL_GROUPS())if(frAllowed(g.n))for(const m of g.ms)if(!seen[m.n+"."+m.i])return m;return null}
+function nextMoment(){const seen=momentSeen();for(const g of TL_GROUPS())if(frAllowed(g.n)&&!U.studied["act."+g.n])for(const m of g.ms)if(!seen[m.n+"."+m.i])return m;return null}
 function threeToday(){const due=dueToday(),lot=lineOfDay(),nx=nextMoment(),out=[];
-  out.push(due?["Go over what is slipping",due+(due===1?" line is":" lines are")+" due for review.",`data-go="games.review"`,"review"]
+  out.push(due?["Go over what is slipping",dueSay(due),`data-go="games.review"`,"review"]
     :lot?["Look hard at one line","“"+lot.text+"”",`data-act="explode" data-q="${lot.id}"`,"pick"]:null);
   out.push(nx?["Read something new",nx.n+"."+nx.i+", "+nx.t+". About "+Math.max(1,Math.round(partWords(TXT.find(t=>+t.n===+nx.n),nx.i-1)/180))+" minutes aloud.",`data-go="read.${nx.n}.p${nx.i}"`,"prompt"]
-    :["Follow a thread","You have opened every moment. Trace one character through them all.",`data-go="trace"`,"link"]);
+    :["Follow a thread","You have been through every moment. Trace one character through them all.",`data-go="trace"`,"link"]);
   const yn=nb("yesno_day"),found=isObj(yn)&&yn.d===dayIndex()&&yn.done,G=[["buff","Blind man’s buff"],["chain","Break the chain"],["how","How, When and Where"],["thennow","Then and now"],["gap","Fill the gap"],["prompt","First letters"]],g=G[dayIndex()%G.length];
   out.push(!S.first&&!found&&ynIds.length?["Play today’s Yes and No","Fred is thinking of something. Ask, and name it.",`data-go="games.yesno"`,"yesno"]:["Play a quick game",g[1]+", about three minutes.",`data-go="games.${g[0]}"`,g[0]]);
   return out.filter(Boolean)}
@@ -16558,7 +16614,7 @@ VIEWS.home=()=>{
   const due={due:typeof dueToday==="function"?dueToday():0};
   const CAST=["scrooge","marley","bob","fred","collectors","past","fan","fezziwig","belle","present","mrsc","tim","children","future","joe"].map(PERSON).filter(Boolean);
   const cast=(CAST.length?CAST:PPL).map(p=>`<li><button type="button" class="pg-c" data-go="person.${p.id}">${personArt(p.id,"pg-mount")}<span class="pg-cn">${esc(p.name)}</span>${p.nick?`<span class="pg-cr">${esc(p.nick)}</span>`:""}</button></li>`).join("");
-  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,["Begin the novella","play","Five staves, and the whole text to read",!res],
+  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,wayIn(!res),
    due.due?["Review today","games.review",due.due+" due today, then something new"]:null,
    ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","Five short steps, from the story to a paragraph"]].filter(Boolean);
   const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||5;
@@ -16590,7 +16646,7 @@ VIEWS.home=()=>{
   <button type="button" class="lamp" data-egg="lamp" aria-label="A candle on the desk" tabindex="-1">${art("lamp")}</button>
  </div>
 </section>
-<section class="today" aria-labelledby="td-h">${hearthHTML()}<div class="td-l"><h2 id="td-h">Three for today</h2><ol>${threeToday().map(([t,d,at,g])=>`<li><button type="button" class="td-b" ${at}><span class="td-e" aria-hidden="true">${artOf("game",g)}</span><b>${esc(t)}</b><span>${esc(d)}</span></button></li>`).join("")}</ol>${typeof seasonHTML==="function"?seasonHTML():""}</div></section>
+<section class="today" aria-labelledby="td-h">${hearthHTML()}<div class="td-l">${returnHTML()}<h2 id="td-h">Three for today</h2><ol>${threeToday().map(([t,d,at,g])=>`<li><button type="button" class="td-b" ${at}><span class="td-e" aria-hidden="true">${artOf("game",g)}</span><b>${esc(t)}</b><span>${esc(d)}</span></button></li>`).join("")}</ol>${typeof seasonHTML==="function"?seasonHTML():""}</div></section>
 <section class="cat-sec" aria-labelledby="cat-h">
  <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">Contents</h2></div>
  ${contentsHTML()}
@@ -16645,6 +16701,36 @@ IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();let any=false;
 AFTER.home=()=>{setTimeout(()=>{V.progSeen=true},1600)};
 /* the knocker on the title page: Marley’s face for a moment (secret s23, tap:knocker) */
 ACT.knockTap=b=>{const d=b.closest(".bk-door");if(!d)return;d.classList.add("marley");clearTimeout(ACT.knockTap.t);ACT.knockTap.t=setTimeout(()=>d.classList.remove("marley"),2600)};
+/* ================= COMING BACK =================
+   For a pupil who has been here before. (1) The door on the title page changes with each stave marked as read (ART.doorstep, DOORSTEP). (2) Before anything new, one picture from
+   what they have already read: what was happening here? They say it, then check. (3) Two small courtesies: after a gap, what is due is offered as ten and no more, and the way in is
+   the next stave they have not read. The days are kept in U.notes.visit {l: last day here, p: the day before that one}, written only once there is something to come back to. */
+const DSTEP=typeof DOORSTEP!=="undefined"?DOORSTEP:[];
+const rtStep=()=>Math.min(5,actsRead());
+const rtVisit=()=>{const v=nb("visit");return isObj(v)?v:{}};
+function rtTouch(){const v=rtVisit(),d=dayIndex();if(v.l===d||(!trailRows().length&&!actsRead()))return;nbSet("visit",v.l==null?{l:d}:{l:d,p:v.l});save()}
+window.addEventListener("hashchange",()=>setTimeout(rtTouch,80));setTimeout(rtTouch,1200);
+/* the moments they have met: opened in the reader, or in a stave marked as read; the newest last */
+function rtMoments(){const seen=Object.keys(momentSeen()).filter(k=>PRT[k[0]]&&PRT[k[0]].parts[k.slice(2)-1]),all=[1,2,3,4,5].filter(n=>U.studied["act."+n]&&PRT[n]).flatMap(n=>PRT[n].parts.map((_,i)=>n+"."+(i+1)));
+  return [...new Set(all.filter(k=>!seen.includes(k)).concat(seen))].filter(k=>frAllowed(+k[0])&&(READING[k]||{}).sum)}
+const rtGap=()=>{const v=rtVisit(),d=dayIndex();return v.l===d?(v.p==null?0:d-v.p):v.l==null?0:d-v.l};
+const rtWhen=g=>g===1?"yesterday":g<7?"on "+new Date(Date.now()-g*DAY).toLocaleDateString("en-GB",{weekday:"long"}):g<14?"about a week ago":Math.floor(g/7)+" weeks ago";
+function returnHTML(){const g=rtGap(),L=rtMoments();if(g<1||!L.length)return "";
+  /* the day after, the last thing they read; later on, a different one each day */
+  const d=dayIndex(),k=g===1?L[L.length-1]:L[d%L.length],[n,p]=k.split("."),on=V.rtOn===d;
+  return `<section class="rt" aria-labelledby="rt-h"><div class="rt-p">${slideArt(n,p)}</div><div><h3 id="rt-h" class="rt-h">Before anything new</h3><p>You were last here ${rtWhen(g)}. What was happening in this picture? Say it aloud, or in your head.</p>
+   ${on?`<p class="rt-a" id="rt-a" tabindex="-1"><b>${esc(PRT[n].parts[p-1].t)}.</b> ${rich(READING[k].sum)}</p><p class="row"><button type="button" class="btn sm" data-go="read.${n}.p${p}">Read it again</button></p>`:`<p class="row"><button type="button" class="btn sm" data-act="rtShow">Check</button></p>`}</div></section>`}
+ACT.rtShow=()=>{V.rtOn=dayIndex();const e=$(".rt");if(!e)return;const t=document.createElement("div");t.innerHTML=returnHTML();e.lastElementChild.replaceWith($(".rt",t).lastElementChild);const a=$("#rt-a");if(a)try{a.focus({preventScroll:true})}catch(x){}};
+/* what is due, said kindly */
+const dueSay=n=>n>REVIEW_MAX?n+" lines have come round again. Ten is plenty for one day.":n+(n===1?" line has":" lines have")+" come round again.";
+/* the way in: the first stave not yet marked as read */
+function wayIn(first){const x=ACTL.find(a=>!U.studied["act."+a.n]&&frAllowed(a.n)),n=actsRead();
+  return !n?["Begin the novella","play","Five staves, and the whole text to read",first]:x?["Go on to "+actLabel(x.n),"act."+x.n,esc(x.title||"The next stave")]:["The whole novella","play","You have read it all. Go back to any moment"]}
+/* the door */
+{const _h=VIEWS.home;VIEWS.home=()=>{const n=rtStep(),d=DSTEP[n],fresh=nb("visit.s")!==n&&n>0;let h=_h();if(!n||!d||!ART.doorstep)return h;
+  return h.replace('<div class="bk-door">',`<div class="bk-door" data-ds="${n}">`).replace('<button type="button" class="knock-btn"',`<div class="ds-w${fresh?" new":""}">${ART.doorstep[n]}</div>$&`)
+   .replace(/<figcaption>Christmas Eve, 1843\.[\s\S]*?<\/figcaption>/,`<figcaption>${esc(d[0])} <span>${esc(d[1])}</span></figcaption>`)}}
+{const _a=AFTER.home;AFTER.home=(a,b)=>{_a(a,b);const n=rtStep();if(n&&nb("visit.s")!==n)setTimeout(()=>{nbSet("visit.s",n);save()},1500)}}
 /* ================= WORD HELP =================
    The first time a hard word comes up on a page it has a fine dotted line under it. Press it for a gift tag with a plain meaning, to hear
    it, or to keep it in My notebook. Words: PLAIN (src/content/plainwords.js) and the one-word names in the glossary. Settings turns it

@@ -1054,6 +1054,20 @@ const JOURNEYS = {
     await goto(page, "models"); ok(/Grade 9/.test(await page.textContent("#main .model .grade")), "at Stretch the models open on the highest grade");
     clean(errors); await ctx.close();
   },
+  async "round eighteen: coming back"() {
+    const { ctx, page, errors } = await fresh(1280); const at = async d => { await page.clock.setFixedTime(new Date(d)); await page.reload(); await page.waitForTimeout(500); };
+    await at("2026-11-10T16:00:00"); await goto(page, "home"); ok(!await page.$("#main .rt") && !await page.$("#main .ds-w"), "a first visit: no question about last time, and the door as it was");
+    for (const n of [1, 2, 3, 4, 5]) { await goto(page, "act." + n); await page.click('#main [data-act="markStudied"]'); await goto(page, "home");
+      ok(await page.$(`#main .bk-door[data-ds="${n}"] .ds-w svg`) && (await page.textContent("#main .bk-hero figcaption")).includes(C.DOORSTEP[n][0]), "Stave " + n + " marked as read: " + C.DOORSTEP[n][0]);
+      if (n === 2) ok(/Go on to Stave 3/i.test(await page.textContent("#main .bk-run")) && /3\.1/.test(await page.textContent("#main .td-l")), "the way in, and something new, are the next stave"); }
+    ok(!await page.$("#main .rt"), "nothing is asked on the same day"); await page.waitForTimeout(500);
+    await at("2026-11-13T16:00:00"); await goto(page, "home"); ok(/last here on Tuesday/.test(await page.textContent("#main .rt")), "three days later it says when, and shows a picture");
+    await page.click('#main [data-act="rtShow"]'); ok(await page.evaluate(() => document.activeElement.id === "rt-a" && document.activeElement.textContent.length > 20), "Check shows what was happening, and has the focus");
+    await goto(page, "people"); await goto(page, "home"); ok(await page.$("#rt-a"), "it stays answered for the day");
+    await page.waitForTimeout(500); await at("2026-11-30T16:00:00"); await goto(page, "home"); ok(/2 weeks ago/.test(await page.textContent("#main .rt")), "after a long gap");
+    await goto(page, "games.dark"); await page.click('#main [data-act="sdPick"][data-n="4"]'); await page.fill("#sd-t", "the last ghost dosnt talk. buisness men dont care. cratchets are sad"); ok(await page.$$eval("#main .sd-wall li.lit", l => l.map(e => e.dataset.ref).join(" ")) === "4.1 4.2 4.6", "Slides in the dark forgives a slip in spelling");
+    clean(errors); await ctx.close();
+  },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);

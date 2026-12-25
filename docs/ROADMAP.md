@@ -83,6 +83,8 @@
 - ✓ Line up a lesson: boards in order, run from the arrow keys or a clicker; hinge questions with what to do next (version 55)
 - ✓ Against the wind, `#games.wind`, under each thread on Trace and on character and theme pages at Stretch, and a class board (version 56)
 - ✓ Stretch looked at page by page: the same fact on another line (Context), a place to answer every question to argue, models open on grade 9 (version 56)
+- ✓ Coming back: the door on the title page changes as you read; one picture from last time before anything new; what is due is offered as ten (version 57)
+- ✓ Slides in the dark tried on answers written as pupils write, and taught to forgive a slip in spelling (version 57)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 

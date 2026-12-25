@@ -3,12 +3,12 @@ const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DA
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* Three for today: one thing that is slipping, one that is new, one quick game. Worked out from the saved work, so nothing is asked of the pupil */
 const momentSeen=()=>{const o=nb("read.seen");return isObj(o)?o:{}};
-function nextMoment(){const seen=momentSeen();for(const g of TL_GROUPS())if(frAllowed(g.n))for(const m of g.ms)if(!seen[m.n+"."+m.i])return m;return null}
+function nextMoment(){const seen=momentSeen();for(const g of TL_GROUPS())if(frAllowed(g.n)&&!U.studied["act."+g.n])for(const m of g.ms)if(!seen[m.n+"."+m.i])return m;return null}
 function threeToday(){const due=dueToday(),lot=lineOfDay(),nx=nextMoment(),out=[];
-  out.push(due?["Go over what is slipping",due+(due===1?" line is":" lines are")+" due for review.",`data-go="games.review"`,"review"]
+  out.push(due?["Go over what is slipping",dueSay(due),`data-go="games.review"`,"review"]
     :lot?["Look hard at one line","“"+lot.text+"”",`data-act="explode" data-q="${lot.id}"`,"pick"]:null);
   out.push(nx?["Read something new",nx.n+"."+nx.i+", "+nx.t+". About "+Math.max(1,Math.round(partWords(TXT.find(t=>+t.n===+nx.n),nx.i-1)/180))+" minutes aloud.",`data-go="read.${nx.n}.p${nx.i}"`,"prompt"]
-    :["Follow a thread","You have opened every moment. Trace one character through them all.",`data-go="trace"`,"link"]);
+    :["Follow a thread","You have been through every moment. Trace one character through them all.",`data-go="trace"`,"link"]);
   const yn=nb("yesno_day"),found=isObj(yn)&&yn.d===dayIndex()&&yn.done,G=[["buff","Blind man’s buff"],["chain","Break the chain"],["how","How, When and Where"],["thennow","Then and now"],["gap","Fill the gap"],["prompt","First letters"]],g=G[dayIndex()%G.length];
   out.push(!S.first&&!found&&ynIds.length?["Play today’s Yes and No","Fred is thinking of something. Ask, and name it.",`data-go="games.yesno"`,"yesno"]:["Play a quick game",g[1]+", about three minutes.",`data-go="games.${g[0]}"`,g[0]]);
   return out.filter(Boolean)}
@@ -26,7 +26,7 @@ VIEWS.home=()=>{
   const due={due:typeof dueToday==="function"?dueToday():0};
   const CAST=["scrooge","marley","bob","fred","collectors","past","fan","fezziwig","belle","present","mrsc","tim","children","future","joe"].map(PERSON).filter(Boolean);
   const cast=(CAST.length?CAST:PPL).map(p=>`<li><button type="button" class="pg-c" data-go="person.${p.id}">${personArt(p.id,"pg-mount")}<span class="pg-cn">${esc(p.name)}</span>${p.nick?`<span class="pg-cr">${esc(p.nick)}</span>`:""}</button></li>`).join("");
-  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,["Begin the novella","play","Five staves, and the whole text to read",!res],
+  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,wayIn(!res),
    due.due?["Review today","games.review",due.due+" due today, then something new"]:null,
    ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","Five short steps, from the story to a paragraph"]].filter(Boolean);
   const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||5;
@@ -58,7 +58,7 @@ VIEWS.home=()=>{
   <button type="button" class="lamp" data-egg="lamp" aria-label="A candle on the desk" tabindex="-1">${art("lamp")}</button>
  </div>
 </section>
-<section class="today" aria-labelledby="td-h">${hearthHTML()}<div class="td-l"><h2 id="td-h">Three for today</h2><ol>${threeToday().map(([t,d,at,g])=>`<li><button type="button" class="td-b" ${at}><span class="td-e" aria-hidden="true">${artOf("game",g)}</span><b>${esc(t)}</b><span>${esc(d)}</span></button></li>`).join("")}</ol>${typeof seasonHTML==="function"?seasonHTML():""}</div></section>
+<section class="today" aria-labelledby="td-h">${hearthHTML()}<div class="td-l">${returnHTML()}<h2 id="td-h">Three for today</h2><ol>${threeToday().map(([t,d,at,g])=>`<li><button type="button" class="td-b" ${at}><span class="td-e" aria-hidden="true">${artOf("game",g)}</span><b>${esc(t)}</b><span>${esc(d)}</span></button></li>`).join("")}</ol>${typeof seasonHTML==="function"?seasonHTML():""}</div></section>
 <section class="cat-sec" aria-labelledby="cat-h">
  <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">Contents</h2></div>
  ${contentsHTML()}

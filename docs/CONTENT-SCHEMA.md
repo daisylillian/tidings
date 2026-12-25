@@ -209,6 +209,7 @@ Twelve pairs: `a` a line from Stave 1, `b` the line in Stave 5 that answers it, 
 - `desk.js`: `DESK_WAYS` {way: name} and `DESK=[{m, who, to, q, ways:[three], at, cue, say, why, more}]`; `cue` is the novella’s own words for how it is said (checked against `TEXT`). With no `at`, `fair` {way: what it brings out}.
 - `dark.js`: `DARK["stave.moment"]={w:[lower-case words, no apostrophes; "a+b" needs both], ask}`; `ask` nudges without giving the answer. Every moment in `PARTS` needs one.
 - `wind.js`: `WIND["person.id | idea.id | motif.id"]={say, fit:[two bank ids], m, q, hint, why, use}`, one for every thread on Trace; `q` must stand in moment `m`. `WIND_FACT[context id]={m,q,t}`, one for every card. `npm run check:views` checks all of it.
+- `doorstep.js`: `DOORSTEP[n]=[heading, line]`, the caption under the door when `n` staves are marked as read.
 - `signpost.js`: `SIGNPOST.games` and `.write` {ask, arms:[{id, t (what a pupil would say), go:[[route, name, why]]}]}: two or three places, the best first.
 - A debate in `context.js` may have `go:[route, label]`, a button under it.
 
