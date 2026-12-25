@@ -221,6 +221,15 @@ function routeTitle(r){
 function trailAdd(r){if(r.v==="home"||r.v==="book")return;const t=U.notes.trail=Array.isArray(U.notes.trail)?U.notes.trail:[];const key=r.key;if(t[0]&&t[0].split("\t")[0]===key)return;
   U.notes.trail=[key+"\t"+routeTitle(r)+"\t"+new Date().toISOString()].concat(t.filter(x=>x.split("\t")[0]!==key)).slice(0,30);saveSoon()}
 let RENDERS=0;
+/* a redraw replaces the page's HTML, which would drop the keyboard back to the top: remember the control that was in use, and return to it
+   (or to its neighbour of the same kind, or to the page's heading) unless the action has already moved the focus somewhere better */
+const fAttrs=el=>[...el.attributes].filter(a=>/^data-/.test(a.name)).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join("");
+function focusWas(){const e=document.activeElement,m=$("#main");if(!e||e===document.body||!m||!m.contains(e))return null;const t=e.tagName.toLowerCase(),d=fAttrs(e),act=e.dataset.act?`${t}[data-act="${CSS.escape(e.dataset.act)}"]`:"",of=s=>[...m.querySelectorAll(s)].indexOf(e);
+  let c=null;try{c=/^(textarea|input)$/.test(t)?[e.selectionStart,e.selectionEnd]:null}catch(x){}
+  return {id:e.id,sel:d?t+d:"",at:d?of(t+d):0,act,actAt:act?of(act):0,c}}
+function focusBack(k){if(!k||document.activeElement&&document.activeElement!==document.body)return;const m=$("#main"),ok=x=>x&&x.isConnected&&!x.disabled&&x.getClientRects().length?x:null,nth=(s,i)=>{if(!s)return null;const L=[...m.querySelectorAll(s)];return ok(L[i])||ok(L[0])};
+  const e=ok(k.id&&document.getElementById(k.id))||nth(k.sel,k.at)||nth(k.act,k.actAt);if(e){e.focus({preventScroll:true});if(k.c&&k.c[0]!==null)try{e.setSelectionRange(k.c[0],k.c[1])}catch(x){}return}
+  const h=ok($("#main [data-next]"))||ok($("#main .h2"))||m;if(h){if(!h.hasAttribute("tabindex")&&!/^(BUTTON|INPUT|TEXTAREA|A)$/.test(h.tagName))h.tabIndex=-1;h.focus({preventScroll:true})}}
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY,within=!same&&ROUTE&&ROUTE.v===r.v;const y=window.scrollY;
@@ -231,6 +240,7 @@ function render(keep){
   try{html=cnoteInto(r,html)}catch(e){console.error(e)}
   if(S.recall&&!["classroom","help"].includes(r.v))html=RECALL_BAN+html;
   let rib="";try{rib=ribbonHTML(r)}catch(e){console.error(e)}
+  const fw=keep||same?focusWas():null;
   $("#main").innerHTML=`<div class="view${keep||same?" still":within?" within":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
   if(r.v==="act"&&r.a&&S.lastAct!==String(r.a)){S.lastAct=String(r.a);saveSoon()}
   R.dataset.act=r.v==="act"&&r.a?String(r.a):(S.lastAct||"1");
@@ -251,6 +261,7 @@ function render(keep){
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);
   if(TRAIL_Y!==null&&!keep&&!same){const ty=TRAIL_Y;requestAnimationFrame(()=>window.scrollTo(0,ty))}TRAIL_Y=null;
+  focusBack(fw);
   if(!keep&&!same){try{arrive(r)}catch(e){console.error(e)}}
 }
 const rerender=()=>render(true);

@@ -32,7 +32,7 @@ const OPENERS=[
 {k:"argue",t:"The ghosts do not change Scrooge: they show him things and ask him questions, and Dickens leaves the changing to him.",why:"It turns the question round a little and still answers it. The last thing Scrooge asks for is the chance to act."}]},
 {pq:"2018-ss",m:"4.1",ways:[
 {k:"off",t:"The Ghost of Christmas Yet to Come is dressed in black and does not speak, which is a bit like the Grim Reaper.",why:"This is a good observation about the Ghost. The question is about Scrooge’s fears."},
-{k:"argue",t:"Scrooge has always been afraid: Dickens shows a man who feared being poor, then being pitied, and who learns at last to fear dying without having mattered.",why:"It gives the fear a history, from Belle’s “You fear the world too much” to the grave."},
+{k:"argue",t:"Scrooge has always been afraid: Dickens shows a man who feared being poor and looked down on, and who learns at last to fear dying without having mattered.",why:"It gives the fear a history, from Belle’s “You fear the world too much” to the grave."},
 {k:"answer",t:"Dickens presents Scrooge as frightened of the Ghost and of his own death in Stave 4.",why:"It answers for the extract. The question also asks about the novella as a whole."}]},
 {pq:"2017-ss",m:"3.3",ways:[
 {k:"answer",t:"Dickens uses the Cratchit family to show that poor people had a hard life but could still be happy.",why:"This is the usual answer. It is true, and it is worth asking whether Dickens wants us to feel comfortable about it."},

@@ -1,27 +1,30 @@
 /* Test soon. Quotations in “ ” must be in the novella. five: quote ids to keep. */
 const SOON={
-intro:"With a test coming up, you do not need to read everything. You need the shape of the book, a handful of lines you can explain, and a way to turn an extract into an argument. Pick the length that matches your time.",
+intro:"You do not need to read everything. Choose how long you have, and do one job at a time. Each job rings a bell.",
+/* the four routes (#soon.<id>.<job>). k: what the page puts in front of the pupil (soon-planner.js, SN); m: minutes, as advice; n: how many */
 plans:[
-{id:"ten",title:"Ten minutes",tag:"Bus stop revision",steps:[
-"Read the book in six sentences below, out loud. If one stave has gone, go through it in two minutes.",
-"Cover the answers and do five of the Do now questions.",
-"Look at the five lines in ‘Keep these five’ and say what each one shows about Scrooge.",
-"Choose one past question and say your answer to it in one sentence."]},
+{id:"ten",title:"Ten minutes",tag:"At the bus stop",steps:[
+{k:"six",m:2,t:"Tell the story",say:"Six sentences, one for each part. Read the start, say the rest yourself, then look."},
+{k:"ask",m:3,n:5,t:"Five quick questions",say:"Say the answer before you look. Be honest about the ones you missed."},
+{k:"five",m:3,n:3,t:"Three lines worth knowing",say:"Say what each line shows about Scrooge or the poor. Then compare."},
+{k:"pq",m:2,t:"One question, one sentence",say:"This is a real past question. Answer it in one sentence, out loud or in the box."}]},
 {id:"thirty",title:"Thirty minutes",tag:"A proper session",steps:[
-"Do the six sentences, then name one moment from each stave.",
-"Do eight Do now questions and mark them.",
-"Explode two lines: meaning, imagery, feeling, writer’s aims and link.",
-"Plan one past question in five minutes: your answer, the extract, two moments from elsewhere.",
-"Write one paragraph from your plan in ten minutes. Then add one link to another stave."]},
-{id:"night",title:"The night before",tag:"Keep it calm",steps:[
-"Read the six sentences and say what Scrooge is like at the end of each stave.",
-"Do one retrieval round on quotations: read a line, say who, which stave, what it shows.",
-"Plan two different questions in five minutes each, using different moments.",
-"Then stop and go to bed: sleep helps your memory hold on to what you did."]},
-{id:"morning",title:"The morning of",tag:"One warm-up",steps:[
-"Say the six sentences once, quietly.",
-"Look at your three favourite lines and name the word you would zoom in on.",
-"In the exam: read the extract’s introduction, circle the focus, and plan before you write."]}],
+{k:"six",m:3,t:"Tell the story",say:"Six sentences. Read the start, say the rest yourself, then look."},
+{k:"ask",m:4,n:8,t:"Eight quick questions",say:"Say the answer before you look. Be honest about the ones you missed."},
+{k:"look",m:6,n:2,t:"Two lines, looked at closely",say:"Three questions about each line. Answer all three before you compare."},
+{k:"plan",m:5,t:"Plan one question",say:"Your answer first. Then the extract, and two moments from other staves."},
+{k:"write",m:10,t:"Write one paragraph",say:"Use one part of your plan. Do not stop to tidy it."},
+{k:"model",m:2,t:"Compare it with a model",say:"Find one thing the model does that yours does not. Add it to yours."}]},
+{id:"night",title:"The night before",tag:"Twenty minutes, then bed",steps:[
+{k:"six",m:3,t:"Tell the story",say:"Say each part from its first words. Add what Scrooge is like at the end of it."},
+{k:"who",m:5,n:6,t:"Six lines",say:"Who says it, and in which stave? Then say what it shows."},
+{k:"plan",m:5,t:"Plan one question",say:"In five minutes: your answer, the extract, and two moments from elsewhere."},
+{k:"plan",m:5,t:"Plan a different one",say:"Use different moments this time, so that you have more than one to call on."},
+{k:"check",m:2,t:"What you can already do",say:"Tick what is true. Leave the rest alone tonight."}]},
+{id:"morning",title:"The morning of",tag:"Seven calm minutes",steps:[
+{k:"six",m:2,t:"Tell the story once",say:"Quietly, from the first words. If a part has gone, look at it and move on."},
+{k:"five",m:3,n:3,t:"Three lines",say:"Choose the word you would write about in each."},
+{k:"calm",m:2,t:"What you will do first",say:"This is the order for the first two minutes of Section B."}]}],
 /* the big question the organiser opens on (12 Dec 2026) */
 bigQ:"Will Scrooge stay “solitary as an oyster”, or learn to “honour Christmas in my heart”?",
 sixSentences:[

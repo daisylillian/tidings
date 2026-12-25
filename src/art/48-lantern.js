@@ -382,6 +382,20 @@
   b.push(`<g class="ld-man" style="--dx:${f(q[0]-p[0])}px;--dy:${f(q[1]-p[1])}px">`+fig(f(p[0]),f(p[1]),.98,{coat:"#5b6f86",hair:["hat","#4a4a45","#bb4540"],mid:scarf("#bb4540")+tails("#bb4540"),la:[-9,-15,-62,-4,-74],ra:n>=4||lit?[9,20,-74,24,-94]:[9,16,-62,14,-78],f:{grin:lit?1:0,look:2}})+"</g>");
   b.push(flakes(0,0,300,280,26,13));
   return `<svg viewBox="0 0 300 330" class="st st-plate st-title st-pc gt-lad" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H299V329H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
+ /* The belfry of #soon: a bell for each job, gold once it has rung, over a church clock whose hand is turned by the timer (--turn).
+    n bells, k of them rung; o.at the job in hand (its bell is outlined in red), o.now the bell that has just rung and swings. */
+ ART.belfry=(n,k,o)=>{o=o||{};const b=[],w=Math.min(40,176/n),x0=150-w*n/2,all=k>=n;
+  b.push(`<rect width="300" height="380" style="fill:${all?"#5f7683":"#4d5f6c"}"/>`+hl(0,300,6,300,4,.7,.12)+`<circle cx="48" cy="52" r="17" style="fill:#e9e2cd;stroke:${INK};stroke-width:.7"/>`);
+  b.push([[-10,96,70],[232,104,80]].map(([X,H,wd2],i)=>W(["#74665c","#6a6f72"][i],`M${X} 346V${346-H}L${X+wd2/2} ${346-H-24}L${X+wd2} ${346-H}V346Z`)+snowCap(X+4,X+wd2-4,346-H-3,4,i+2)+[0,1].map(c=>`<rect x="${X+16+c*26}" y="${346-H+22}" width="13" height="19" style="fill:${all||c?LIT:"#3c4850"};stroke:${INK};stroke-width:1"/>`).join("")).join(""));
+  b.push(W("#8b8776","M46 346V116H254V346Z")+brickOn(48,252,120,342)+W("#6d6a5d","M36 120L150 22L264 120Z")+snowCap(40,150,118,2,5)+D("M150 24V4M143 10H157",3)+W("#a7a28e","M38 116H262V126H38ZM42 206H258V214H42Z")+snowCap(40,260,116.500,3,7));
+  for(let i=0;i<n;i++){const X=x0+w*i+w/2,r=w*.4,rung=i<k&&(!o.set||o.set.includes(i)),h=r*.95;
+   b.push(`<path d="M${f(X-r)} 200V${f(152)}A${f(r)} ${f(r)} 0 0 1 ${f(X+r)} 152V200Z" style="fill:${rung?"#e8c877":"#2d3438"};stroke:${i===o.at?"#c9403f":INK};stroke-width:${i===o.at?3.4:1.4}"/>`);
+   b.push(`<g class="sn-bell${i===o.now?" ring":""}" style="transform-origin:${f(X)}px 148px">`+D(`M${f(X)} 146V${f(157)}`,1.6)+W(rung?"#d9a63a":"#8a7a52",`M${f(X-h*.42)} 160C${f(X-h*.42)} 153 ${f(X+h*.42)} 153 ${f(X+h*.42)} 160L${f(X+h*.62)} 180L${f(X+h*.86)} 187H${f(X-h*.86)}L${f(X-h*.62)} 180Z`)+C("qk",f(X),190,2.6)+`</g>`)}
+  b.push(`<circle cx="150" cy="268" r="42" style="fill:${all?"#fbe9b0":"#f1e8cc"};stroke:${INK};stroke-width:3"/><circle cx="150" cy="268" r="34" style="fill:none;stroke:${INK};stroke-width:.7"/>`+Array.from({length:12},(_,i)=>`<path d="M150 230V${i%3?235:239}" transform="rotate(${i*30} 150 268)" style="stroke:${INK};stroke-width:${i%3?1.4:2.6}"/>`).join("")+D("M150 268V244",3.4)+`<path class="sn-hand" d="M150 274V235" style="stroke:#a3242c;stroke-width:2.600;transform-origin:150px 268px"/>`+C("qk",150,268,3.4));
+  b.push(W("#4e3d30","M136 346V326A14 14 0 0 1 164 326V346Z")+`<path d="M0 346Q80 336 160 344T300 341V380H0Z" style="fill:${SNOW};stroke:${INK};stroke-width:1"/>`);
+  b.push(scrooge(218,372,.78,{hair:["hat",BLK,"#7d2f2f"],over:collar+buttons,la:all?[-9,-20,-60,-30,-76]:k?[-9,-15,-46,-11,-34]:[-9,-17,-62,-12,-82],ra:all?[9,20,-60,30,-76]:k?[9,15,-46,11,-34]:[9,17,-62,12,-82],f:all?{grin:1,look:-2}:k?{look:-2}:{sad:1,look:-2}}));
+  b.push(flakes(6,8,288,320,34,11));
+  return `<svg viewBox="0 0 300 380" class="st st-plate st-title st-pc" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H299V379H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
  /* the people and places of this file, handed on to 52-friezes.js */
  Object.assign(ART.kit,{fig,scrooge,night,bob,fred,mrsc,tim,past,present,torch,phantom,ghost,spire,glow,flakes,ragged,child,girl,collar,buttons,scarf,table,grate,sun});
  /* Scrooge at his desk on Boxing Day, writing his letter (#letter). A part of the picture for each stave marked as read (.dk1 to .dk5,

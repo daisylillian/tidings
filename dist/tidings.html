@@ -4467,6 +4467,46 @@ html[data-calm] .xk-p.now *{animation:none}@media (prefers-reduced-motion:reduce
 .xk-q{font-family:var(--f-poster);font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.3}.xk-a{font-size:1.15rem}.xk-d{margin-top:8px}.xk-d summary{min-height:24px;cursor:pointer}.xk-d dt{font-weight:600;margin-top:8px}.xk-d dd{margin:0}
 @media (min-width:760px){.xk{grid-template-columns:minmax(0,360px) minmax(0,1fr)}}@media (max-width:759px){.xk-p svg{max-width:270px;margin:0 auto}}
 
+/* Test soon as a guided run: four routes, then one job at a time under the belfry; and the planner as a calendar */
+.sn-g{display:grid;gap:14px;margin:14px 0 20px}@media (min-width:760px){.sn-g{grid-template-columns:1fr 1fr}}
+.sn-go{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding:14px 18px 14px 14px;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.sn-go:hover{border-color:var(--ink)}.sn-go svg{display:block;width:100%}
+.sn-go b{display:block;font-family:var(--f-poster);font-weight:500;font-size:1.4rem;line-height:1.2}.sn-go i{display:block;color:var(--red);margin:0 0 3px}.sn-go span span{color:var(--muted);line-height:1.4}
+.sn-c1{fill:#f6eed8;stroke:#2b2419;stroke-width:2.4}.sn-c2{fill:#a3242c;opacity:.85}.sn-c3{stroke:#2b2419;stroke-width:1.4}.sn-c4{stroke:#2b2419;stroke-width:2;fill:none}.sn-c5{fill:#2b2419}
+.sn{display:grid;gap:18px 40px;margin:14px 0 24px;align-items:start}
+.sn-pic svg{display:block;width:100%;height:auto}.sn-hand{transform:rotate(var(--turn,0deg))}
+.sn-bell.ring{animation:snbell 1.6s ease-out}@keyframes snbell{0%{transform:rotate(0)}12%{transform:rotate(26deg)}30%{transform:rotate(-22deg)}48%{transform:rotate(15deg)}66%{transform:rotate(-9deg)}84%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+html[data-calm] .sn-bell.ring{animation:none}@media (prefers-reduced-motion:reduce){.sn-bell.ring{animation:none}}
+.sn-side .clockrow{margin:10px 0 6px}.sn-steps{margin:0;padding-left:1.4em}.sn-steps li{margin:0 0 5px}.sn-steps li.done::marker{content:"\2713  ";color:var(--good)}.sn-steps [aria-current]{font-weight:600;color:var(--red)}.sn-steps .link{min-height:24px}
+.sn-w{border-top:1px solid var(--rule-2);padding-top:10px}.sn-w>.h3{font-size:clamp(1.5rem,2.3vw,2rem);margin:0 0 4px}.sn-say{color:var(--muted);margin:0 0 14px;max-width:44em}
+.sn-card{border:1px solid var(--rule-2);background:var(--card);padding:16px 22px 18px;min-height:210px;display:flex;flex-direction:column}.sn-card .row{margin-top:auto;padding-top:14px}.sn-card .note{margin:0}
+.sn-line{font-family:var(--f-poster);font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.35;margin:6px 0 4px}.sn-a{border-top:1px solid var(--rule);margin-top:10px;padding-top:10px}.sn-a p{margin:0 0 6px}
+.sn-big{font-family:var(--f-poster);font-size:1.4rem;margin:0 0 10px}.sn-no{list-style:none;padding:0;margin:0}.sn-no li{border-top:1px solid var(--rule);padding:8px 0}.sn-no .sn-line{font-size:1.1rem;margin:0}.sn-no p{margin:0 0 4px}
+.sn-l{padding-left:1.3em}.sn-l li{margin:0 0 6px}.sn-calm{font-family:var(--f-poster);font-size:1.2rem;line-height:1.45}.sn-calm li{margin-bottom:12px}
+.sn-plan{display:grid;gap:10px 22px}.sn-plan .lh{margin:0 0 3px}@media (min-width:700px){.sn-plan{grid-template-columns:1fr 1fr}}.sn-n{margin:18px 0 0}
+@media (min-width:860px){.sn{grid-template-columns:minmax(230px,290px) minmax(0,1fr)}.sn-side{position:sticky;top:130px}}
+@media (max-width:859px){.sn-side{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px}.sn-pic{grid-row:1/3}.sn-side .clockrow{margin:0}.sn-steps{font-size:.95rem;align-self:start}.sn-steps li:not(:has([aria-current])){display:none}}
+/* planner */
+.rp{display:grid;gap:14px 40px;margin:12px 0 18px}.rp-now .h3{font-size:clamp(1.5rem,2.3vw,2rem);margin:0 0 6px}.rp-now .lh{margin:8px 0 2px}.rp-set{border-top:1px solid var(--rule-2);padding-top:10px}
+.rp-off{border:0;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}.rp-off legend{padding:0;margin:0 0 4px}.rp-off label{display:inline-flex;align-items:center;gap:6px;min-height:28px}
+.rp-today{list-style:none;padding:0}.rp-today li{border-top:1px solid var(--rule);padding:7px 0;display:flex;gap:10px;justify-content:space-between}
+@media (min-width:860px){.rp{grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr)}.rp-set{border-top:0;border-left:1px solid var(--rule-2);padding:0 0 0 28px}}
+.rp-cal{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:0;border-top:1px solid var(--rule-2)}.rp-c{padding:8px 0 10px;border-bottom:1px solid var(--rule)}.rp-d{margin:0 0 3px;font-family:var(--f-poster);font-size:1.15rem}.rp-d span{color:var(--muted);font-size:.95rem}.rp-c.now .rp-d{color:var(--red)}
+.rp-j{display:block;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:4px 0;min-height:26px;line-height:1.3;cursor:pointer}.rp-j:hover{color:var(--red);text-decoration:underline}.rp-j.done{text-decoration:line-through;color:var(--muted)}.rp-c .note{margin:0}
+.rp-c.pad{display:none}.rp-e{margin:0;display:flex;gap:8px;align-items:center;font-family:var(--f-poster);font-size:1.15rem;color:var(--red)}.rp-e svg{width:34px;height:34px;display:block}
+@media (min-width:860px){.rp-cal{grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--rule)}.rp-c{border-right:1px solid var(--rule);padding:7px 9px 9px;min-height:92px}.rp-c.pad{display:block}.rp-c.now{outline:2px solid var(--red);outline-offset:-2px;background:var(--card)}.rp-c.off{background:color-mix(in oklab,var(--paper),var(--ink) 4%)}.rp-c.exam{background:var(--card)}.rp-e{display:block}}
+
+/* Right and wrong are marked as well as coloured */
+.opt.right::after,.opt.wrong::after{content:"\2713";margin-left:auto;padding-left:.5em;color:var(--good);font-weight:700}.opt.wrong::after{content:"\2717";color:var(--bad)}
+/* Windows high contrast: the system replaces our colours, so what is chosen, right or wrong is drawn another way */
+@media (forced-colors:active){
+ [aria-pressed="true"],[aria-current]:not([aria-current="false"]),[aria-selected="true"]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
+ [aria-pressed="true"] *,[aria-current]:not([aria-current="false"]) :not(path,g,svg,circle){color:HighlightText!important}
+ .opt.right{outline:3px solid Highlight;outline-offset:2px}.opt.wrong{outline:2px dashed CanvasText;outline-offset:2px}
+ .rc-bar i,.meter-bar i{forced-color-adjust:none}.cover.force .cover-in{visibility:hidden}.cover.force:not(.shown):not(.open){outline:1px solid CanvasText}
+}
+/* any page printed from the browser: the work, without the controls */
+@media print{#main :is(.btn,.seg,.link[data-act]){display:none!important}#reach{display:none!important}h2,h3,h4{break-after:avoid}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5798,6 +5838,20 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   b.push(`<g class="ld-man" style="--dx:${f(q[0]-p[0])}px;--dy:${f(q[1]-p[1])}px">`+fig(f(p[0]),f(p[1]),.98,{coat:"#5b6f86",hair:["hat","#4a4a45","#bb4540"],mid:scarf("#bb4540")+tails("#bb4540"),la:[-9,-15,-62,-4,-74],ra:n>=4||lit?[9,20,-74,24,-94]:[9,16,-62,14,-78],f:{grin:lit?1:0,look:2}})+"</g>");
   b.push(flakes(0,0,300,280,26,13));
   return `<svg viewBox="0 0 300 330" class="st st-plate st-title st-pc gt-lad" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H299V329H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
+ /* The belfry of #soon: a bell for each job, gold once it has rung, over a church clock whose hand is turned by the timer (--turn).
+    n bells, k of them rung; o.at the job in hand (its bell is outlined in red), o.now the bell that has just rung and swings. */
+ ART.belfry=(n,k,o)=>{o=o||{};const b=[],w=Math.min(40,176/n),x0=150-w*n/2,all=k>=n;
+  b.push(`<rect width="300" height="380" style="fill:${all?"#5f7683":"#4d5f6c"}"/>`+hl(0,300,6,300,4,.7,.12)+`<circle cx="48" cy="52" r="17" style="fill:#e9e2cd;stroke:${INK};stroke-width:.7"/>`);
+  b.push([[-10,96,70],[232,104,80]].map(([X,H,wd2],i)=>W(["#74665c","#6a6f72"][i],`M${X} 346V${346-H}L${X+wd2/2} ${346-H-24}L${X+wd2} ${346-H}V346Z`)+snowCap(X+4,X+wd2-4,346-H-3,4,i+2)+[0,1].map(c=>`<rect x="${X+16+c*26}" y="${346-H+22}" width="13" height="19" style="fill:${all||c?LIT:"#3c4850"};stroke:${INK};stroke-width:1"/>`).join("")).join(""));
+  b.push(W("#8b8776","M46 346V116H254V346Z")+brickOn(48,252,120,342)+W("#6d6a5d","M36 120L150 22L264 120Z")+snowCap(40,150,118,2,5)+D("M150 24V4M143 10H157",3)+W("#a7a28e","M38 116H262V126H38ZM42 206H258V214H42Z")+snowCap(40,260,116.500,3,7));
+  for(let i=0;i<n;i++){const X=x0+w*i+w/2,r=w*.4,rung=i<k&&(!o.set||o.set.includes(i)),h=r*.95;
+   b.push(`<path d="M${f(X-r)} 200V${f(152)}A${f(r)} ${f(r)} 0 0 1 ${f(X+r)} 152V200Z" style="fill:${rung?"#e8c877":"#2d3438"};stroke:${i===o.at?"#c9403f":INK};stroke-width:${i===o.at?3.4:1.4}"/>`);
+   b.push(`<g class="sn-bell${i===o.now?" ring":""}" style="transform-origin:${f(X)}px 148px">`+D(`M${f(X)} 146V${f(157)}`,1.6)+W(rung?"#d9a63a":"#8a7a52",`M${f(X-h*.42)} 160C${f(X-h*.42)} 153 ${f(X+h*.42)} 153 ${f(X+h*.42)} 160L${f(X+h*.62)} 180L${f(X+h*.86)} 187H${f(X-h*.86)}L${f(X-h*.62)} 180Z`)+C("qk",f(X),190,2.6)+`</g>`)}
+  b.push(`<circle cx="150" cy="268" r="42" style="fill:${all?"#fbe9b0":"#f1e8cc"};stroke:${INK};stroke-width:3"/><circle cx="150" cy="268" r="34" style="fill:none;stroke:${INK};stroke-width:.7"/>`+Array.from({length:12},(_,i)=>`<path d="M150 230V${i%3?235:239}" transform="rotate(${i*30} 150 268)" style="stroke:${INK};stroke-width:${i%3?1.4:2.6}"/>`).join("")+D("M150 268V244",3.4)+`<path class="sn-hand" d="M150 274V235" style="stroke:#a3242c;stroke-width:2.600;transform-origin:150px 268px"/>`+C("qk",150,268,3.4));
+  b.push(W("#4e3d30","M136 346V326A14 14 0 0 1 164 326V346Z")+`<path d="M0 346Q80 336 160 344T300 341V380H0Z" style="fill:${SNOW};stroke:${INK};stroke-width:1"/>`);
+  b.push(scrooge(218,372,.78,{hair:["hat",BLK,"#7d2f2f"],over:collar+buttons,la:all?[-9,-20,-60,-30,-76]:k?[-9,-15,-46,-11,-34]:[-9,-17,-62,-12,-82],ra:all?[9,20,-60,30,-76]:k?[9,15,-46,11,-34]:[9,17,-62,12,-82],f:all?{grin:1,look:-2}:k?{look:-2}:{sad:1,look:-2}}));
+  b.push(flakes(6,8,288,320,34,11));
+  return `<svg viewBox="0 0 300 380" class="st st-plate st-title st-pc" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H299V379H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
  /* the people and places of this file, handed on to 52-friezes.js */
  Object.assign(ART.kit,{fig,scrooge,night,bob,fred,mrsc,tim,past,present,torch,phantom,ghost,spire,glow,flakes,ragged,child,girl,collar,buttons,scarf,table,grate,sun});
  /* Scrooge at his desk on Boxing Day, writing his letter (#letter). A part of the picture for each stave marked as read (.dk1 to .dk5,
@@ -6455,7 +6509,7 @@ const EIGHT=[
 {qid:"q46",on:{"2025-ss":"Bob’s toast is kind to a man who has not earned it. Mrs Cratchit says so.","2017-ss":"She puts the family’s anger into words, and then drinks for Bob’s sake.","2020-ss":"“Indeed!” is what the poor think and do not usually say to an employer.","2023-ss":"The feast is small because of the man they are toasting."}},
 {qid:"q50",on:{"2020-ss":"Two children stand for all the poor whom society has failed to teach or feed.","2024-ss":"The lesson widens from one family to everybody.","2019-ss":"The Spirit shows him, last of all, what his words in Stave 1 add up to."}},
 {qid:"q55",on:{"2018-ss":"He says it himself. The last Spirit frightens him most because it will not explain.","2019-ss":"He is afraid, and he still asks it to lead on, because he hopes “to live to be another man”."}},
-{qid:"q57",on:{"2023-ss":"The men he traded with work out what his funeral will cost. That is how he taught them to think.","2022-ss":"They will go “if a lunch is provided”, and not for him.","spec-ss":"He belonged to their world, and it hardly notices that he has left."}},
+{qid:"q57",on:{"2023-ss":"The men he traded with joke that his funeral will be cheap. That is how he taught them to think.","2022-ss":"One man will go “if a lunch is provided”, and not for him.","spec-ss":"He belonged to their world, and it hardly notices that he has left."}},
 {qid:"q59",on:{"2022-ss":"Three words in a row for what nobody was there to do.","2018-ss":"What frightens him is dying with nobody there.","2023-ss":"All his money cannot make one person sit beside him.","spec-ss":"Society treats him in death as he treated it in life.","2024-ss":"He sees where his choices lead, before he will admit whose body it is."}},
 {qid:"q65",on:{"2018-ss":"Under the fear is a hope: “May” would mean there is still time.","2019-ss":"The Spirit does not answer, so he has to work out the lesson alone.","2024-ss":"He has understood that the future depends on what he does."}},
 {qid:"q68",on:{"2024-ss":"The lesson becomes a promise, and it covers the whole year.","2019-ss":"He says next that all three Spirits “shall strive within” him.","2018-ss":"He makes the vow at his own grave, so fear is part of it.","2025-ss":"Kindness is to be a habit, not a day."}},
@@ -7365,7 +7419,7 @@ const LEAPS=[
  to:[{m:"4.3",k:"best",q:"to profit us when he was dead",t:"The end of the same story. He gave up Belle for profit, and in the end he is only a profit to somebody else."},
   {m:"1.1",k:"also",q:"Even the blind men’s dogs appeared to know him",t:"What greed has made of him by the time the book opens: something to be pulled away from."},
   {m:"3.1",k:"hard",q:"a glowing torch, in shape not unlike Plenty’s horn",t:"Generosity is the opposite of greed, but the question asks what greed does. You would need another step to get there."}],
- bridge:["Belle leaves because “another idol” has taken her place.","Dickens shows what that idol pays him in Stave 4, when","thieves laugh that he drove everyone away “to profit us when he was dead”."]},
+ bridge:["Belle leaves because “another idol” has taken her place.","Dickens shows what that idol pays him in Stave 4, when","a thief laughs that he frightened everyone away “to profit us when he was dead”."]},
 {pq:"2022-ss",m:"2.2",from:"a lonely boy was reading near a feeble fire",see:"The young Scrooge has been left behind by everybody.",
  to:[{m:"1.1",k:"best",q:"secret, and self-contained, and solitary as an oyster",t:"The boy was left alone and the man chooses to be. That change is an argument, and it needs both moments."},
   {m:"5.4",k:"also",q:"Will you let me in, Fred?",t:"The end of his loneliness. He has to ask, which shows that being alone was never all other people’s doing."},
@@ -7373,7 +7427,7 @@ const LEAPS=[
  bridge:["The boy by the “feeble fire” has not chosen to be alone.","The man we met in Stave 1 has:","“solitary as an oyster” suggests that he has made a shell out of what was done to him."]},
 {pq:"2021-ss",m:"2.4",from:"In came Mrs. Fezziwig, one vast substantial smile.",see:"Joy here is big, shared and slightly ridiculous.",
  to:[{m:"3.3",k:"best",q:"as well as golden goblets would have done",t:"The Cratchits have almost nothing and the joy is the same. Now you can argue about where happiness comes from."},
-  {m:"5.1",k:"also",q:"I am as light as a feather",t:"Scrooge’s own joy at last. It shows that the ball gave him something to remember."},
+  {m:"5.1",k:"also",q:"I am as light as a feather",t:"Scrooge’s own joy at last. One reading: he feels for himself what he could only watch at the ball."},
   {m:"4.5",k:"hard",q:"The only emotion that the Ghost could show him, caused by the event, was one of pleasure.",t:"A happy moment caused by a death. It is a clever choice if you can handle it, because it shows joy in the wrong place."}],
  bridge:["At Fezziwig’s the joy comes with a ballroom and a feast.","The Cratchits show that it can do without them:","two tumblers and a cup with no handle serve “as well as golden goblets would have done”."]},
 {pq:"2020-ss",m:"3.6",from:"This boy is Ignorance. This girl is Want.",see:"The children are signs as well as people: they stand for all the poor.",
@@ -7395,7 +7449,7 @@ const LEAPS=[
  to:[{m:"1.1",k:"best",q:"Scrooge kept the coal-box in his own room",t:"The cause. It shows that the family’s struggle starts at Bob’s desk, with a choice that somebody makes."},
   {m:"4.6",k:"also",q:"My little, little child!",t:"What the struggle could cost them. It moves the paragraph from a small pudding to a lost son."},
   {m:"2.4",k:"hard",q:"He has the power to render us happy or unhappy",t:"It is about a good employer, and no Cratchit is there. Use it to say what Bob deserves, and come straight back to him."}],
- bridge:["Nobody will say that it is “a small pudding for a large family”.","Dickens has already shown us why it is small:","in Stave 1 “Scrooge kept the coal-box in his own room”, and Bob’s wages with it."]},
+ bridge:["Nobody will say that it is “a small pudding for a large family”.","Dickens has already shown us why it is small:","in Stave 1 “Scrooge kept the coal-box in his own room”, and he is just as careful with Bob’s wages."]},
 {pq:"spec-ss",m:"1.1",from:"Nobody ever stopped him in the street",see:"The whole City keeps away from him, and he likes it.",
  to:[{m:"5.3",k:"best",q:"regarded every one with a delighted smile",t:"The same streets, one night later. Dickens gives you a before and an after, so the comparison is ready made."},
   {m:"4.2",k:"also",q:"It’s likely to be a very cheap funeral",t:"What being an outsider comes to. Even the men he did business with will hardly go."},
@@ -7484,9 +7538,9 @@ const LESSONS=[
 const LETTER=[
 {n:1,t:["You will have made up your mind about me already. Most people did, and I gave them every help.","I should like to defend the business of the coal. I have tried several times. The coal was there, Bob was cold, and I had the box. There is no more to it than that.","Beware of door knockers."]},
 {n:2,t:["You have now seen me at school. I had rather you had not. I sat in that room so long that I learned to call it peace and quiet.","If you ever have the charge of anybody, remember Fezziwig. It was three or four pounds, and I have forgotten every sum I ever made except that one.","I will not write about Belle. She was right."]},
-{n:3,t:["I am told that I was good at the guessing games. Nobody heard me, so you will have to take my word for it.","I have thought about that pudding more than about any dinner I ever paid for. There was not enough of it, and not one of them said so. I had always believed that poor people did nothing but complain.","The two children under the robe were real enough. I looked for them the next day, and they were not hard to find."]},
-{n:4,t:["This is the part where people ask when I knew. I knew at the bed. I asked to see something else, as one does.","I had always been careful to be respected by men of business. You heard what they said. One of them wanted his lunch.","If you have to visit a churchyard, go with somebody who talks."]},
-{n:5,t:["The boy brought the turkey in under five minutes. I have never spent half a crown better, and I have been over the figures.","People ask if it lasted. I can only tell you that one morning does not do it. You have to get up the next day and be early at the office, and be kind to somebody who is late.","Bob has the larger coal-box now. I keep the smaller one, and I ask him for coal."]}
+{n:3,t:["I am told that I was good at the guessing games. Nobody heard me, so you will have to take my word for it.","I have thought about that pudding more than about any dinner I ever paid for. There was not enough of it, and not one of them said so. I had always believed that poor people did nothing but complain.","The two children under the robe were real enough. I had walked past them for years."]},
+{n:4,t:["This is the part where people ask when I knew. Not at the bed. I asked to be shown something else, as one does.","I had always been careful to be respected by men of business. You heard what they said. One of them wanted his lunch.","If you have to visit a churchyard, go with somebody who talks."]},
+{n:5,t:["The boy was back in no time, with the poulterer’s man and the turkey. I have never spent money better, and I have been over the figures.","People ask if it lasted. I can only tell you that one morning does not do it. You have to get up the next day and be early at the office, and be kind to somebody who is late.","Bob has the larger coal-box now. I keep the smaller one, and I ask him for coal."]}
 ];
 
 /* The big question for each stave on the Timeline, as Hereafter asks one of each act. The moments themselves come from
@@ -7557,7 +7611,7 @@ const OPENERS=[
 {k:"argue",t:"The ghosts do not change Scrooge: they show him things and ask him questions, and Dickens leaves the changing to him.",why:"It turns the question round a little and still answers it. The last thing Scrooge asks for is the chance to act."}]},
 {pq:"2018-ss",m:"4.1",ways:[
 {k:"off",t:"The Ghost of Christmas Yet to Come is dressed in black and does not speak, which is a bit like the Grim Reaper.",why:"This is a good observation about the Ghost. The question is about Scrooge’s fears."},
-{k:"argue",t:"Scrooge has always been afraid: Dickens shows a man who feared being poor, then being pitied, and who learns at last to fear dying without having mattered.",why:"It gives the fear a history, from Belle’s “You fear the world too much” to the grave."},
+{k:"argue",t:"Scrooge has always been afraid: Dickens shows a man who feared being poor and looked down on, and who learns at last to fear dying without having mattered.",why:"It gives the fear a history, from Belle’s “You fear the world too much” to the grave."},
 {k:"answer",t:"Dickens presents Scrooge as frightened of the Ghost and of his own death in Stave 4.",why:"It answers for the extract. The question also asks about the novella as a whole."}]},
 {pq:"2017-ss",m:"3.3",ways:[
 {k:"answer",t:"Dickens uses the Cratchit family to show that poor people had a hard life but could still be happy.",why:"This is the usual answer. It is true, and it is worth asking whether Dickens wants us to feel comfortable about it."},
@@ -8832,28 +8886,31 @@ const SITE={
 
 /* Test soon. Quotations in “ ” must be in the novella. five: quote ids to keep. */
 const SOON={
-intro:"With a test coming up, you do not need to read everything. You need the shape of the book, a handful of lines you can explain, and a way to turn an extract into an argument. Pick the length that matches your time.",
+intro:"You do not need to read everything. Choose how long you have, and do one job at a time. Each job rings a bell.",
+/* the four routes (#soon.<id>.<job>). k: what the page puts in front of the pupil (soon-planner.js, SN); m: minutes, as advice; n: how many */
 plans:[
-{id:"ten",title:"Ten minutes",tag:"Bus stop revision",steps:[
-"Read the book in six sentences below, out loud. If one stave has gone, go through it in two minutes.",
-"Cover the answers and do five of the Do now questions.",
-"Look at the five lines in ‘Keep these five’ and say what each one shows about Scrooge.",
-"Choose one past question and say your answer to it in one sentence."]},
+{id:"ten",title:"Ten minutes",tag:"At the bus stop",steps:[
+{k:"six",m:2,t:"Tell the story",say:"Six sentences, one for each part. Read the start, say the rest yourself, then look."},
+{k:"ask",m:3,n:5,t:"Five quick questions",say:"Say the answer before you look. Be honest about the ones you missed."},
+{k:"five",m:3,n:3,t:"Three lines worth knowing",say:"Say what each line shows about Scrooge or the poor. Then compare."},
+{k:"pq",m:2,t:"One question, one sentence",say:"This is a real past question. Answer it in one sentence, out loud or in the box."}]},
 {id:"thirty",title:"Thirty minutes",tag:"A proper session",steps:[
-"Do the six sentences, then name one moment from each stave.",
-"Do eight Do now questions and mark them.",
-"Explode two lines: meaning, imagery, feeling, writer’s aims and link.",
-"Plan one past question in five minutes: your answer, the extract, two moments from elsewhere.",
-"Write one paragraph from your plan in ten minutes. Then add one link to another stave."]},
-{id:"night",title:"The night before",tag:"Keep it calm",steps:[
-"Read the six sentences and say what Scrooge is like at the end of each stave.",
-"Do one retrieval round on quotations: read a line, say who, which stave, what it shows.",
-"Plan two different questions in five minutes each, using different moments.",
-"Then stop and go to bed: sleep helps your memory hold on to what you did."]},
-{id:"morning",title:"The morning of",tag:"One warm-up",steps:[
-"Say the six sentences once, quietly.",
-"Look at your three favourite lines and name the word you would zoom in on.",
-"In the exam: read the extract’s introduction, circle the focus, and plan before you write."]}],
+{k:"six",m:3,t:"Tell the story",say:"Six sentences. Read the start, say the rest yourself, then look."},
+{k:"ask",m:4,n:8,t:"Eight quick questions",say:"Say the answer before you look. Be honest about the ones you missed."},
+{k:"look",m:6,n:2,t:"Two lines, looked at closely",say:"Three questions about each line. Answer all three before you compare."},
+{k:"plan",m:5,t:"Plan one question",say:"Your answer first. Then the extract, and two moments from other staves."},
+{k:"write",m:10,t:"Write one paragraph",say:"Use one part of your plan. Do not stop to tidy it."},
+{k:"model",m:2,t:"Compare it with a model",say:"Find one thing the model does that yours does not. Add it to yours."}]},
+{id:"night",title:"The night before",tag:"Twenty minutes, then bed",steps:[
+{k:"six",m:3,t:"Tell the story",say:"Say each part from its first words. Add what Scrooge is like at the end of it."},
+{k:"who",m:5,n:6,t:"Six lines",say:"Who says it, and in which stave? Then say what it shows."},
+{k:"plan",m:5,t:"Plan one question",say:"In five minutes: your answer, the extract, and two moments from elsewhere."},
+{k:"plan",m:5,t:"Plan a different one",say:"Use different moments this time, so that you have more than one to call on."},
+{k:"check",m:2,t:"What you can already do",say:"Tick what is true. Leave the rest alone tonight."}]},
+{id:"morning",title:"The morning of",tag:"Seven calm minutes",steps:[
+{k:"six",m:2,t:"Tell the story once",say:"Quietly, from the first words. If a part has gone, look at it and move on."},
+{k:"five",m:3,n:3,t:"Three lines",say:"Choose the word you would write about in each."},
+{k:"calm",m:2,t:"What you will do first",say:"This is the order for the first two minutes of Section B."}]}],
 /* the big question the organiser opens on (12 Dec 2026) */
 bigQ:"Will Scrooge stay “solitary as an oyster”, or learn to “honour Christmas in my heart”?",
 sixSentences:[
@@ -9982,7 +10039,7 @@ const EYES=[
 {m:"1.2",who:"bob",name:"Bob Cratchit",at:"in the little cell next door, with the door open",
  s:[{t:"My fire is down to one coal, and he keeps the coal-box in his room.",p:"Scrooge kept the coal-box in his own room"},
   {t:"When the nephew finished his speech about Christmas, I clapped. I could not help it.",p:"involuntarily applauded"},
-  {t:"I have asked him for more coal twice this week.",made:"Dickens never shows Bob asking. We are told what would happen if he did: Scrooge “predicted that it would be necessary for them to part”."},
+  {t:"I have asked him for more coal twice this week.",made:"Dickens never says how often Bob tried. We are told only what happens when he does: Scrooge “predicted that it would be necessary for them to part”."},
   {t:"I poked the fire to look busy, and put it out altogether.",p:"extinguished the last frail spark for ever"},
   {t:"He said that one more sound from me would cost me my place.",p:"you’ll keep your Christmas by losing your situation!"},
   {t:"I thought of giving notice that night, but there was Tim to think of.",made:"We are never told what Bob thinks here. Later he smiles “faintly”, and Dickens leaves the rest to us."}],
@@ -10347,6 +10404,15 @@ function routeTitle(r){
 function trailAdd(r){if(r.v==="home"||r.v==="book")return;const t=U.notes.trail=Array.isArray(U.notes.trail)?U.notes.trail:[];const key=r.key;if(t[0]&&t[0].split("\t")[0]===key)return;
   U.notes.trail=[key+"\t"+routeTitle(r)+"\t"+new Date().toISOString()].concat(t.filter(x=>x.split("\t")[0]!==key)).slice(0,30);saveSoon()}
 let RENDERS=0;
+/* a redraw replaces the page's HTML, which would drop the keyboard back to the top: remember the control that was in use, and return to it
+   (or to its neighbour of the same kind, or to the page's heading) unless the action has already moved the focus somewhere better */
+const fAttrs=el=>[...el.attributes].filter(a=>/^data-/.test(a.name)).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join("");
+function focusWas(){const e=document.activeElement,m=$("#main");if(!e||e===document.body||!m||!m.contains(e))return null;const t=e.tagName.toLowerCase(),d=fAttrs(e),act=e.dataset.act?`${t}[data-act="${CSS.escape(e.dataset.act)}"]`:"",of=s=>[...m.querySelectorAll(s)].indexOf(e);
+  let c=null;try{c=/^(textarea|input)$/.test(t)?[e.selectionStart,e.selectionEnd]:null}catch(x){}
+  return {id:e.id,sel:d?t+d:"",at:d?of(t+d):0,act,actAt:act?of(act):0,c}}
+function focusBack(k){if(!k||document.activeElement&&document.activeElement!==document.body)return;const m=$("#main"),ok=x=>x&&x.isConnected&&!x.disabled&&x.getClientRects().length?x:null,nth=(s,i)=>{if(!s)return null;const L=[...m.querySelectorAll(s)];return ok(L[i])||ok(L[0])};
+  const e=ok(k.id&&document.getElementById(k.id))||nth(k.sel,k.at)||nth(k.act,k.actAt);if(e){e.focus({preventScroll:true});if(k.c&&k.c[0]!==null)try{e.setSelectionRange(k.c[0],k.c[1])}catch(x){}return}
+  const h=ok($("#main [data-next]"))||ok($("#main .h2"))||m;if(h){if(!h.hasAttribute("tabindex")&&!/^(BUTTON|INPUT|TEXTAREA|A)$/.test(h.tagName))h.tabIndex=-1;h.focus({preventScroll:true})}}
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY,within=!same&&ROUTE&&ROUTE.v===r.v;const y=window.scrollY;
@@ -10357,6 +10423,7 @@ function render(keep){
   try{html=cnoteInto(r,html)}catch(e){console.error(e)}
   if(S.recall&&!["classroom","help"].includes(r.v))html=RECALL_BAN+html;
   let rib="";try{rib=ribbonHTML(r)}catch(e){console.error(e)}
+  const fw=keep||same?focusWas():null;
   $("#main").innerHTML=`<div class="view${keep||same?" still":within?" within":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
   if(r.v==="act"&&r.a&&S.lastAct!==String(r.a)){S.lastAct=String(r.a);saveSoon()}
   R.dataset.act=r.v==="act"&&r.a?String(r.a):(S.lastAct||"1");
@@ -10377,6 +10444,7 @@ function render(keep){
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);
   if(TRAIL_Y!==null&&!keep&&!same){const ty=TRAIL_Y;requestAnimationFrame(()=>window.scrollTo(0,ty))}TRAIL_Y=null;
+  focusBack(fw);
   if(!keep&&!same){try{arrive(r)}catch(e){console.error(e)}}
 }
 const rerender=()=>render(true);
@@ -10939,7 +11007,7 @@ function cameoPlay(){
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["-"],act:["moments","key"],person:["about"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"],extract:["micro","tele"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["moments","key"],person:["about"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"],extract:["micro","tele"]};
 const PNOTES=typeof PANEL_NOTES!=="undefined"?PANEL_NOTES:{};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
@@ -13648,79 +13716,109 @@ ACT.htGo=b=>{GS.heart=null;const k="games.heart."+b.dataset.k;if(ROUTE.key===k)r
 gameCards.push(["heart","Learn it by heart","Say a line while the snow slowly covers it.",()=>htAll().length>0,()=>{const l=Object.keys(nb("heart")||{}),d=l.filter(htDue).length;return d?d+" to say again":l.length?l.length+" known":""}]);
 {const g=GAME_GROUPS.find(x=>x[0]==="remember");if(g)g[3].splice(1,0,"heart")}
 /* ================= I HAVE A TEST SOON · REVISION PLANNER =================
-   soon: SOON {intro, plans[{id,title,tag,steps[]}], sixSentences[], doNow[{q,a}], recall[{id,prompt,answer}], five[quote ids], checklist[], panic[]}.
-   Every part is optional; the page makes its own Do Now and recall from the quotation bank and the people if they are missing.
+   soon: SOON {intro, plans[{id,title,tag,steps[{k,m,n,t,say}]}], sixSentences[], doNow[{q,a}], five[quote ids], checklist[], panic[]}.
    Ticks and the done-today mark live in U.notes.soon; the planner's ticks in U.notes.rp. */
 const hold=html=>`<span class="cover force" role="button" tabindex="0" data-act="uncover" aria-label="Tap to show the answer"><span class="cover-in">${html}</span></span>`;
 const qa=(x,qk,ak)=>typeof x==="string"?{q:x,a:""}:{q:pick(x,qk,"q","prompt","p","ask")||"",a:pick(x,ak,"a","answer","model")||""};
-function soonDoNow(){
-  const given=SOONC&&arr(SOONC.doNow||SOONC.donow).map(x=>qa(x,"q","a")).filter(x=>x.q);
-  if(given&&given.length)return shuffle(given).slice(0,5);
-  return shuffle(QB.filter(q=>!q.sd&&q.who!=="sd")).slice(0,3).map(q=>({q:`Who says “${q.text}”, and in which stave?`,a:`${whoName(q.who,q)}, ${actLabel(q.act)}.`}))}
-function soonRecall(){
-  const given=SOONC&&arr(SOONC.recall).map(x=>qa(x,"prompt","answer")).filter(x=>x.q);
-  if(given&&given.length)return given;
-  return shuffle(PPL).slice(0,4).map(p=>({q:`What is the one thing to say about ${p.name}?`,a:p.tag||p.role||""}))}
-const SOON_MINS={ten:10,thirty:30};
 const soonWk=()=>{const w=nb("soon");return isObj(w)?w:{}};
-VIEWS.soon=()=>{
-  if(!V.soon)V.soon={dn:soonDoNow(),rc:soonRecall(),m:null};
-  const dn=V.soon.dn,rc=V.soon.rc;
-  const ms=MOD.filter(m=>!isEssay(m)&&m.text);
-  if(!V.soon.m&&ms.length)V.soon.m=ms[Math.floor(Math.random()*ms.length)];
-  const m=V.soon.m,A=m&&annotate(m.text,m.ao),pq=m&&PQ(m.qid);
-  const wk=soonWk(),ck=isObj(wk.ck)?wk.ck:{};
-  const S_=SOONC||{},plans=arr(S_.plans),six=arr(S_.sixSentences),five=arr(S_.five).filter(q=>QUOTE(q)),checklist=arr(S_.checklist),panic=arr(S_.panic);
-  const hasPlans=plans.length>0;
-  return `${head("When time is short","I have a test soon",S_.intro||"You do not need to read the whole novella again. Do these things in order, and start the timer if it helps.")}
-  ${panel("plans","Choose how long you have",hasPlans?`<p class="advice-label"><span class="badge lab-note">Suggested routes, not rules</span> Pick the one that matches your time.</p>${plans.map((x,i)=>fold(`<b>${esc(x.title||"")}</b>${x.tag?` <i>${esc(x.tag)}</i>`:""}`,`<ol class="list plan-steps">${arr(x.steps).map(t=>`<li>${rich(t)}</li>`).join("")}</ol>${SOON_MINS[x.id]?clockHTML("soon-"+x.id,SOON_MINS[x.id],SOON_MINS[x.id]+" minutes"):""}`,{open:i===0})).join("")}`:`<div class="row">${clockHTML("soon",15,"Four jobs: 3, 5, 4 and 3 minutes.")}</div>`)}
-  ${panel("six","The novella in six sentences",six.length?spoilGate(`<p class="note">Read them aloud, then say them again without looking.</p><ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`,"This gives away the whole story. Open it when you have read it.")+(VIEWS.recap?`<p class="row">${goBtn("recap","One stave in two minutes","sm")}</p>`:""):"")}
-  ${panel("donow","Do Now",`<p class="note">Say each answer aloud first, then tap to check.</p><ol class="soon-q">${dn.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<p class="note">${hold(rich(x.a))}</p>`:""}</li>`).join("")}</ol><p class="row"><button type="button" class="btn sm" data-act="soonNew">Different questions</button></p>`)}
-  ${panel("recall","Cover and recall",`<p class="note">Say each answer aloud first, then tap to check.</p><ol class="soon-q">${rc.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<p class="note">${hold(rich(x.a))}</p>`:""}</li>`).join("")}</ol>`)}
-  ${panel("five","Keep these five",five.length?`<p class="note">Five lines that do the most work. For each: who says it, what it does to the reader, and one word to zoom in on.</p>${qcards(five)}`:"")}
-  ${panel("model","One model",m?`${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}<article class="model"><span class="chip grade">Grade ${esc(m.grade)}</span><p class="model-text">${A.html}</p>${A.notes}${m.lift?`<p class="lift"><b>What would lift it:</b> ${rich(m.lift)}</p>`:""}</article><p class="note">A teaching illustration, not an AQA-marked script.</p><p class="row"><button type="button" class="btn sm" data-act="soonModel">Another model</button></p>`:`<p class="note">Models are not written yet.</p>`)}
-  ${panel("checklist","Before you go in",checklist.length?`<p class="advice-label"><span class="badge lab-note">Checklist, not an exam rule</span> Tick what is true.</p><ul class="tasks soon-ck">${checklist.map((t,i)=>`<li><label><input type="checkbox" data-ch="soonTick" data-i="${i}"${ck[i]?" checked":""}> <span>${rich(t)}</span></label></li>`).join("")}</ul>`:"")}
-  ${panel("panic","If you panic",panic.length?`<p class="advice-label"><span class="badge lab-note">Advice, not an exam rule</span></p>${plist(panic)}`:"")}
-  ${panel("next","One next step",`<p>Choose one and do it now.</p><div class="cards tools"><button type="button" class="card" data-go="games.who"><b>Who said it?</b><span>Eight quick lines.</span></button><button type="button" class="card" data-go="steps"><b>Plan a question</b><span>Take one through Step by step.</span></button><button type="button" class="card" data-go="quotes"><b>Learn three lines</b><span>Explode each, keep them.</span></button></div><p class="row"><button type="button" class="btn sm" data-act="soonDone">${wk.last===new Date().toDateString()?"Done today":"I have done it"}</button> <button type="button" class="btn sm" data-go="planner">More than a week to go? Make a plan.</button></p>`)}`};
-ACT.soonModel=()=>{V.soon.m=null;rerender()};
-ACT.soonNew=()=>{V.soon.dn=soonDoNow();rerender()};
-ACT.soonDone=()=>{const w=soonWk();w.last=new Date().toDateString();w.n=(w.n||0)+1;nbSet("soon",w);save();toast("Ticked. Tomorrow’s job is waiting.");rerender()};
+/* one job on each page (#soon.<route>.<job>), with the work inside it, so that nothing has to be found. What the pupil answers inside a job (which
+   ones they knew) is kept in V.sn until the page is closed; what they write is kept in U.notes.snr, by question. */
+const SN_PLANS=arr((SOONC||{}).plans);
+const snSt=id=>V.sn&&V.sn.id===id?V.sn:(V.sn={id,seed:Math.floor(Date.now()/6e4),d:{},done:{}});
+/* a pile of cards: the front, the back, then Knew it or Not yet; the ones not known are shown again at the end of the job */
+function snPile(st,key,items,front,back,one){const D=st.d[key]||(st.d[key]={i:0,open:false,no:[]}),n=items.length;
+  if(D.i>=n)return `<p class="sn-big">${n-D.no.length} of ${n}.${D.no.length?"":" All of them."}</p>${D.no.length?`<h4 class="lh">Say these once more</h4><ul class="sn-no">${D.no.map(i=>`<li>${front(items[i])}${back(items[i])}</li>`).join("")}</ul>`:""}`;
+  return `<div class="sn-card"><p class="note">${one} ${D.i+1} of ${n}</p><div class="sn-f">${front(items[D.i])}</div>${D.open?`<div class="sn-a" role="status">${back(items[D.i])}</div><div class="row"><button type="button" class="btn pri" id="sn-y" data-act="snMark" data-key="${key}" data-ok="1" data-next>I knew it</button><button type="button" class="btn" data-act="snMark" data-key="${key}">Not yet</button></div>`:`<div class="row"><button type="button" class="btn pri" id="sn-s" data-act="snShow" data-key="${key}" data-next>Show me</button></div>`}</div>`}
+const snPart=t=>{const w=String(t).split(" ");return [w.slice(0,5).join(" "),w.slice(5).join(" ")]};
+const snPQ=(st,key)=>{const used=Object.entries(st.d).filter(([k])=>k!=="q"+key&&k[0]==="q").map(([,v])=>v),L=PQL.filter(q=>!used.includes(q.id));return PQ(st.d["q"+key]||(st.d["q"+key]=(shuffleStable(L,st.seed+(+key||0))[0]||PQL[0]).id))};
+const snLines=(n,st,at)=>shuffleStable(QB.filter(q=>q.ex&&!q.sd),st.seed+at).slice(0,n);
+const snQ=p=>`<blockquote class="pq-focus"><p class="pq-q">${rich(p.q)}</p></blockquote>`;
+const SN={
+ six:(j,st,i)=>snPile(st,"j"+i,arr(SOONC.sixSentences),t=>`<p class="sn-line">${esc(snPart(t)[0])} …</p>`,t=>`<p>${rich(t)}</p>`,"Part"),
+ ask:(j,st,i)=>snPile(st,"j"+i,shuffleStable(arr(SOONC.doNow),st.seed).slice(0,j.n||5),x=>`<p class="sn-line">${rich(x.q)}</p>`,x=>`<p>${rich(x.a)}</p>`,"Question"),
+ who:(j,st,i)=>snPile(st,"j"+i,snLines(j.n||6,st,i),q=>`<p class="sn-line">“${esc(q.text)}”</p>`,q=>`<p><b>${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}.</b> ${rich(q.ex.says||"")}</p>`,"Line"),
+ five:(j,st,i)=>snPile(st,"j"+i,shuffleStable(arr(SOONC.five).filter(q=>QUOTE(q)),st.seed+i).slice(0,j.n||3).map(QUOTE),q=>`<p class="sn-line">“${esc(q.text)}”</p><p class="note">${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}</p>`,q=>`<p>${rich(q.ex.says||"")}</p>`,"Line"),
+ look:(j,st,i)=>snPile(st,"j"+i,snLines(j.n||2,st,i),q=>`<p class="sn-line">“${esc(q.text)}”</p><p class="note">${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}</p><ol class="sn-l">${LENSES.slice(0,3).map(l=>`<li><b>${esc(l[1])}.</b> ${esc(lensAsk(q,l[0]))}</li>`).join("")}</ol>`,q=>`<p>${rich(q.ex.says||"")}</p><p>${rich(q.ex.does||q.ex.how||"")}</p>`,"Line"),
+ pq:(j,st,i)=>{const p=snPQ(st,i),o=(typeof OPENERS!=="undefined"?OPENERS:[]).find(x=>x.pq===p.id),w=o&&o.ways.find(x=>x.k==="argue");return `${snQ(p)}${ta("notes.snr.ans."+p.id,"Dickens …",3,"Your answer in one sentence")}<p class="row"><button type="button" class="btn sm" data-act="snOther" data-key="${i}">A different question</button></p>${w?`<details class="fold"><summary>One way to say it</summary><div class="fold-body"><p>${rich(w.t)}</p><p class="note">${rich(w.why)}</p></div></details>`:""}`},
+ plan:(j,st,i)=>{const p=snPQ(st,i);return `${snQ(p)}<div class="sn-plan">${[["a","My answer","Dickens suggests that …"],["b","In the extract","A few words, and what they show"],["c","Another stave","A moment before the extract, or after it"],["d","And another","Choose one that changes your answer a little"]].map(([k,h,ph])=>`<div><h4 class="lh">${h}</h4>${ta("notes.snr.plan."+p.id+"_"+k,ph,2,h)}</div>`).join("")}</div><p class="row"><button type="button" class="btn sm" data-act="snOther" data-key="${i}">A different question</button></p>`},
+ write:(j,st,i)=>{const p=PQ(st.d["q"+(i-1)])||snPQ(st,i),pl=k=>nb("snr.plan."+p.id+"_"+k);return `${snQ(p)}${["a","b","c","d"].some(pl)?`<details class="fold" open><summary>Your plan</summary><div class="fold-body"><ul class="list">${["a","b","c","d"].map(pl).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></details>`:""}${ta("notes.snr.para."+p.id,"Start with the point. Then a few words from the novella.",9,"Your paragraph")}`},
+ model:(j,st)=>{const ms=MOD.filter(m=>!isEssay(m)&&m.text),m=ms[st.seed%Math.max(1,ms.length)];if(!m)return "";const A=annotate(m.text,m.ao),pq=PQ(m.qid);return `${pq?snQ(pq):""}<article class="model"><p class="model-text">${A.html}</p>${A.notes}${m.lift?`<p class="lift"><b>What would lift it:</b> ${rich(m.lift)}</p>`:""}</article><p class="note">Written for this guide, not marked by AQA.</p>`},
+ check:()=>snTicks(),
+ calm:()=>`<ol class="sn-l sn-calm">${arr(SOONC.panic).map(x=>`<li>${rich(x)}</li>`).join("")}</ol>`};
+const snTicks=()=>{const wk=soonWk(),ck=isObj(wk.ck)?wk.ck:{};return `<ul class="tasks soon-ck">${arr(SOONC.checklist).map((t,i)=>`<li><label><input type="checkbox" data-ch="soonTick" data-i="${i}"${ck[i]?" checked":""}> <span>${rich(t)}</span></label></li>`).join("")}</ul>`};
+const snMins=p=>p.steps.reduce((a,x)=>a+x.m,0);
+const snPic=(n,done,o)=>typeof ART!=="undefined"&&ART.belfry?ART.belfry(n,done,o):"";
+VIEWS.soon=(a,b)=>{const P=SN_PLANS.find(p=>p.id===a),S_=SOONC||{};
+  if(!P){const six=arr(S_.sixSentences),five=arr(S_.five).filter(q=>QUOTE(q)),wk=soonWk();
+   return `${head("When time is short","I have a test soon",S_.intro||"")}
+   <div class="sn-g">${SN_PLANS.map(p=>`<button type="button" class="sn-go" data-go="soon.${p.id}.1"><span class="sn-m" aria-hidden="true">${snFace(snMins(p))}</span><span><b>${esc(p.title)}</b><i>${esc(p.tag)}</i><span>${p.steps.map(x=>esc(x.t)).join(". ")}.</span></span></button>`).join("")}</div>
+   ${wk.n?`<p class="note">You have finished ${wk.n} ${wk.n===1?"session":"sessions"} here.</p>`:""}
+   ${panel("six","The novella in six sentences",six.length?spoilGate(`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol><p class="row">${goBtn("recap","One stave in two minutes","sm")}</p>`,"This gives away the whole story. Open it when you have read it."):"")}
+   ${panel("five","Five lines to keep",five.length?qcards(five):"")}
+   ${panel("checklist","Before you go in",arr(S_.checklist).length?`<p class="note">Tick what is true.</p>${snTicks()}`:"")}
+   ${panel("panic","If you panic",arr(S_.panic).length?plist(S_.panic):"")}
+   ${nextStep([["Make a plan","More than a week to go? Share the jobs out.",`data-go="planner"`],["Review today","The questions you are due to see again.",`data-go="games.review"`]])}`}
+  const st=snSt(P.id),n=P.steps.length,total=snMins(P),at=b==="done"?n:Math.max(0,Math.min(n-1,(+b||1)-1)),nd=Object.keys(st.done).length,j=P.steps[at];
+  const pic=`<aside class="sn-side"><div class="sn-pic" id="sn-pic" data-m="${total}" data-id="soon-${P.id}">${snPic(n,b==="done"?n:nd,{at:b==="done"?-1:at,now:V.snRing})}</div>${b==="done"?"":clockHTML("soon-"+P.id,total)}<ol class="sn-steps">${P.steps.map((x,i)=>`<li class="${st.done[i]?"done":""}"><button type="button" class="link" data-go="soon.${P.id}.${i+1}"${i===at?' aria-current="step"':""}>${esc(x.t)}</button> <span class="note">${x.m} min</span></li>`).join("")}</ol></aside>`;
+  if(b==="done"){const no=[];Object.entries(st.d).forEach(([k,v])=>{if(isObj(v)&&arr(v.no).length)no.push(v.no.length)});const m=no.reduce((x,y)=>x+y,0);
+   return `${head("Test soon",P.title+": done.",P.id==="night"?"Now stop, and go to bed. Sleep helps you to keep what you have just learned.":P.id==="morning"?"You are ready. Read the question twice before you write.":"Every bell has rung.")}
+   <div class="sn">${pic}<section class="sn-w"><p class="sn-big">${m?`You said not yet to ${m} ${m===1?"thing":"things"}. Look at ${m===1?"it":"those"} first next time.`:"You knew everything you were asked."}</p><p>${P.id==="ten"?"Another ten minutes tomorrow will do more for you than an hour today.":P.id==="thirty"?"What you wrote is in My notebook, ready to copy.":P.id==="night"?"Your two plans are in My notebook if you want them in the morning.":"You know this story. You have told it again this morning."}</p>
+    <div class="row">${P.id==="morning"||P.id==="night"?goBtn("home","Title page","pri"):goBtn("games.review","Review today","pri")}${goBtn("soon","Test soon")}${goBtn("book","My notebook")}</div></section></div>`}
+  return `${head("Test soon",P.title+".",P.tag+". About "+total+" minutes in all.")}
+  <div class="sn">${pic}<section class="sn-w" aria-labelledby="sn-h"><p class="note">Job ${at+1} of ${n}, about ${j.m} minutes</p><h3 class="h3" id="sn-h">${esc(j.t)}</h3><p class="sn-say">${rich(j.say)}</p>${spoilGate((SN[j.k]||(()=>""))(j,st,at),"This session goes through the whole story. Open it when you have read to the end.")}
+   <div class="row sn-n">${at?`<button type="button" class="btn" data-go="soon.${P.id}.${at}">Back</button>`:""}<button type="button" class="btn pri" id="sn-next" data-act="snDone" data-i="${at}">${at===n-1?"Done. Ring the last bell":"Done. Next: "+esc(P.steps[at+1].t.replace(/^./,c=>c.toLowerCase()))}</button></div></section></div>`};
+/* a small clock face with its minutes shaded, for the four routes */
+const snFace=m=>{const a=Math.min(m,59.9)/60*2*Math.PI,x=30+22*Math.sin(a),y=30-22*Math.cos(a);return `<svg viewBox="0 0 60 60" focusable="false"><circle cx="30" cy="30" r="27" class="sn-c1"/><path d="M30 30V8A22 22 0 ${m>30?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)}Z" class="sn-c2"/>${Array.from({length:12},(_,i)=>`<path d="M30 5.500V9" transform="rotate(${i*30} 30 30)" class="sn-c3"/>`).join("")}<path d="M30 30L${x.toFixed(1)} ${y.toFixed(1)}M30 30V13" class="sn-c4"/><circle cx="30" cy="30" r="2.400" class="sn-c5"/></svg>`};
+/* the hand of the church clock goes round once in the time the route takes */
+const snHand=()=>{const e=document.getElementById("sn-pic");if(!e)return;const run=T&&T.id===e.dataset.id?1-T.left/(+e.dataset.m*60):0;e.style.setProperty("--turn",(run*360).toFixed(1)+"deg")};
+AFTER.soon=()=>{snHand();V.snRing=null};setInterval(()=>{if(ROUTE.v==="soon"&&T&&T.running)snHand()},1000);
+const snRe=id=>{const y=scrollY;rerender();scrollTo(0,y);const e=id&&document.getElementById(id);if(e)e.focus({preventScroll:true})};
+ACT.snShow=b=>{V.sn.d[b.dataset.key].open=true;snRe("sn-y")};
+ACT.snMark=b=>{const D=V.sn.d[b.dataset.key];if(!b.dataset.ok)D.no.push(D.i);D.i++;D.open=false;snRe(document.getElementById("sn-s")?"sn-s":"");const e=document.getElementById("sn-s")||document.getElementById("sn-next");if(e)e.focus({preventScroll:true})};
+ACT.snOther=b=>{const k="q"+b.dataset.key,now=V.sn.d[k],i=PQL.findIndex(q=>q.id===now);V.sn.d[k]=PQL[(i+1)%PQL.length].id;snRe()};
+ACT.snDone=b=>{const st=V.sn,P=SN_PLANS.find(p=>p.id===st.id),i=+b.dataset.i;st.done[i]=1;V.snRing=i;
+  if(i===P.steps.length-1){const w=soonWk();w.last=new Date().toDateString();w.n=(w.n||0)+1;nbSet("soon",w);save();if(T&&T.id==="soon-"+P.id)T=null;go("soon."+P.id+".done")}else go("soon."+P.id+"."+(i+2))};
 CH.soonTick=t=>{const w=soonWk();w.ck=isObj(w.ck)?w.ck:{};if(t.checked)w.ck[t.dataset.i]=true;else delete w.ck[t.dataset.i];nbSet("soon",w);save()};
 /* ---------- planner ---------- */
-function rpTasks(){const T=[];
-  ACTL.forEach(a=>T.push({id:"act."+a.n,t:"Read "+actLabel(a.n)+" and keep two lines",go:"act."+a.n}));
-  PPL.forEach(p=>T.push({id:"p."+p.id,t:"Know "+p.name+": one line, one reading",go:"person."+p.id}));
-  IDL.forEach(i=>T.push({id:"i."+i.id,t:"The theme of "+i.name.toLowerCase()+": three moments",go:"idea."+i.id}));
-  if(CTX.length)T.push({id:"ctx",t:"Context: one fact per card, and why it matters",go:"context"});
-  T.push({id:"g.who",t:"Play Who said it?",go:"games.who"});
-  if(CHN.length||(ORD&&arr(ORD.items).length))T.push({id:"g.order",t:"Order the story, both ways",go:"games.order"});
-  if(PQL.length)T.push({id:"decode",t:"Decode two past questions",go:"decode"});
-  if(TXT.length)T.push({id:"read",t:"Read one stave straight through, marking the lines you know",go:"read"});
-  if(MOD.length)T.push({id:"models",t:"Read two models and guess the grade",go:"models"});
-  if(PQL.length)T.push({id:"plan1",t:"Plan a full question in Step by step",go:"steps"});
-  if(INT_L.length)T.push({id:"g.int",t:"Interrogation: answer, then compare with the model",go:"games.interrogate"});
-  T.push({id:"review",t:"Review queue and your notebook",go:"games.review"});
-  return T}
+/* t what to do, s the short name for the calendar. Mixed, so that no week is all characters: a stave, a person, a theme, the exam, a game */
+function rpTasks(){const J=(id,t,s,go)=>({id,t,s,go}),G=[
+  ACTL.map(a=>J("act."+a.n,"Read "+actLabel(a.n)+" and keep two lines",actLabel(a.n),"act."+a.n)).concat(CTX.length?[J("ctx","Context: one fact from each card, and why it matters","Context","context")]:[],TXT.length?[J("read","Read one stave straight through, and notice the lines you know","Read a stave","read")]:[]),
+  PPL.map(p=>J("p."+p.id,"Know "+p.name+": one line, one reading",p.name,"person."+p.id)),
+  IDL.map(i=>J("i."+i.id,"The theme of "+i.name.toLowerCase()+": three moments",i.name,"idea."+i.id)),
+  (PQL.length?[J("decode","Decode two past questions","Decode questions","decode"),J("plan1","Plan a full question in Step by step","Plan a question","steps")]:[]).concat(MOD.length?[J("models","Read two models and guess the grade","Two models","models")]:[]),
+  [J("g.who","Play Who said it?","Who said it?","games.who"),J("g.order","Order the story, both ways","Order the story","games.order"),J("review","Review today, and your notebook","Review today","games.review")].concat(INT_L.length?[J("g.int","Interrogation: answer, then compare with the model","Interrogation","games.interrogate")]:[])];
+  const T=[],max=Math.max(...G.map(g=>g.length));for(let i=0;i<max;i++)G.forEach(g=>{const at=Math.floor(i*g.length/max),was=i?Math.floor((i-1)*g.length/max):-1;if(at!==was&&g[at])T.push(g[at])});return T}
 const rpState=()=>{const r=nb("rp");return r&&typeof r==="object"?r:{}};
 const isoDay=d=>{const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
+/* The plan is worked out again each time from what is left, so a missed day needs no catching up: its jobs are shared among the days still to come.
+   Today's list is settled once (r.day), so that ticking a job does not bring another. r.off: days of the week with no revision. */
+function rpShare(st,today,left){const done=st.done||{},off=arr(st.off),all=rpTasks(),by=id=>all.find(t=>t.id===id),days=[];
+  for(let d=0;d<left;d++){const dt=new Date(today.getFullYear(),today.getMonth(),today.getDate()+d);days.push({dt,iso:isoDay(dt),off:off.includes(dt.getDay()),jobs:[]})}
+  let undone=all.filter(t=>!done[t.id]);const open=days.filter(x=>!x.off),t0=days[0];
+  if(t0&&!t0.off){const key=t0.iso+"|"+st.date+"|"+off.join("");if(!isObj(st.day)||st.day.k!==key){st.day={k:key,ids:undone.slice(0,Math.ceil(undone.length/Math.max(1,open.length))).map(t=>t.id)};nbSet("rp",st);saveSoon()}
+   t0.jobs=arr(st.day.ids).map(by).filter(Boolean);undone=undone.filter(t=>!st.day.ids.includes(t.id))}
+  const rest=open.filter(x=>x!==t0),per=undone.length/Math.max(1,rest.length);rest.forEach((x,i)=>x.jobs=undone.slice(Math.round(i*per),Math.round((i+1)*per)));
+  return {days,all,done}}
+const RP_DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 VIEWS.planner=()=>{
-  const st=rpState(),done=st.done||{};
-  const today=new Date();today.setHours(0,0,0,0);
-  const to=st.date?new Date(st.date+"T00:00:00"):null;const left=to&&!isNaN(to)?Math.round((to-today)/DAY):null;
-  let body="";
-  if(left==null)body=`<p class="note">Pick the date of your test or exam to see a plan.</p>`;
-  else if(left<0)body=`<p class="note">That date has passed. Pick another.</p>`;
-  else{
-    const T=rpTasks(),D=Math.max(1,Math.min(left+1,42)),per=T.length/D;const days=[];
-    for(let d=0;d<D;d++){days.push(T.slice(Math.round(d*per),Math.round((d+1)*per)))}
-    const n=T.filter(t=>done[t.id]).length;
-    body=`<p role="status"><b>${left===0?"Today is the day.":left===1?"One day to go.":left+" days to go."}</b> ${n} of ${T.length} jobs ticked.</p><div class="meter"><span class="meter-bar"><i style="width:${Math.round(n/T.length*100)}%"></i></span></div>
-    <ol class="plan">${days.map((ts,d)=>{const dt=new Date(today.getTime()+d*DAY);return `<li class="plan-day${d===0?" today":""}"><h4 class="lh">Day ${d+1} <span class="note">${dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</span></h4>${ts.length?`<ul class="tasks">${ts.map(t=>`<li><label><input type="checkbox" data-ch="rpTick" data-id="${esc(t.id)}"${done[t.id]?" checked":""}> <span>${esc(t.t)}</span></label> <button type="button" class="link" data-go="${t.go}">Open</button></li>`).join("")}</ul>`:`<p class="note">Rest, or play a game.</p>`}</li>`}).join("")}</ol>
-    <p class="note">The plan is a suggestion built from this guide, not an exam rule. If you miss a day, carry on from the next unticked job.</p>`}
-  return `${head("Before the test","Revision planner","Choose a date and get a day-by-day plan of short jobs.")}
-  ${panel("date","When is it?",`<label class="qf-f" for="rp-date"><span class="lab">Test or exam date</span><input class="inp" type="date" id="rp-date" data-ch="rpDate" value="${esc(st.date||"")}" min="${isoDay(today)}"></label>`)}
-  ${panel("plan","Your plan",body)}
+  const st=rpState(),today=new Date();today.setHours(0,0,0,0);
+  const to=st.date?new Date(st.date+"T00:00:00"):null,left=to&&!isNaN(to)?Math.round((to-today)/DAY):null,ok=left!=null&&left>0;
+  const job=(t,d)=>`<li><label><input type="checkbox" data-ch="rpTick" data-id="${esc(t.id)}"${d[t.id]?" checked":""}> <span>${esc(t.t)}</span></label> <button type="button" class="link" data-go="${t.go}">Open</button></li>`;
+  let main="",cal="";
+  if(left===0)main=`<h3 class="h3">Today is the day.</h3><p>Leave the plan. Have seven calm minutes instead.</p><p class="row">${goBtn("soon.morning.1","The morning of","pri")}</p>`;
+  else if(left!=null&&left<0)main=`<h3 class="h3">That date has passed.</h3><p>How did it go? Choose another when you have one.</p>`;
+  else if(!ok)main=`<h3 class="h3">When is it?</h3><p>Choose the date of your test or exam. The jobs in this guide are shared out among the days you have, about ten minutes each.</p>`;
+  else{const N=Math.min(left,42),R_=rpShare(st,today,N),{days,all,done}=R_,n=all.filter(t=>done[t.id]).length,t0=days[0],shown=t0.jobs.filter(t=>!done[t.id]).length;
+   main=`<h3 class="h3">${left===1?"One day to go.":left+" days to go."}</h3>${t0.off?`<p>Nothing today. You asked for ${RP_DAYS[today.getDay()]==="Sat"||RP_DAYS[today.getDay()]==="Sun"?"the weekend":"this day"} off.</p>`:t0.jobs.length?`<h4 class="lh">Today${shown?`, about ${shown*10} minutes`:": all done"}</h4><ul class="tasks rp-today">${t0.jobs.map(t=>job(t,done)).join("")}</ul>`:`<p>${n===all.length?"Every job is done. Play a game, or have an evening off.":"Nothing today. Rest, or play a game."}</p>`}
+    <p class="note" role="status">${n} of ${all.length} jobs done. If you miss a day, its jobs are shared out again.</p>`;
+   const lead=(days[0].dt.getDay()+6)%7,cell=(x,i)=>`<li class="rp-c${i===0?" now":""}${x.off?" off":""}"><p class="rp-d"><span class="rp-w">${RP_DAYS[x.dt.getDay()]} </span>${x.dt.getDate()}${i===0||x.dt.getDate()===1?` <span>${x.dt.toLocaleDateString("en-GB",{month:"short"})}</span>`:""}</p>${x.off?`<p class="note">Off</p>`:x.jobs.map(t=>`<button type="button" class="rp-j${done[t.id]?" done":""}" data-go="${t.go}">${esc(t.s||t.t)}</button>`).join("")}</li>`;
+   cal=`<ol class="rp-cal" aria-label="Your plan, day by day">${`<li class="rp-c pad" aria-hidden="true"></li>`.repeat(lead)}${days.map(cell).join("")}${left<=42?`<li class="rp-c exam"><p class="rp-d"><span class="rp-w">${RP_DAYS[to.getDay()]} </span>${to.getDate()} <span>${to.toLocaleDateString("en-GB",{month:"short"})}</span></p><p class="rp-e"><span aria-hidden="true">${artOf("symbol","bells")}</span>The day</p></li>`:""}</ol>${left>42?`<p class="note">These are the next six weeks. There is time to go round twice.</p>`:""}`}
+  return `${head("Before the test","Revision planner","Choose a date, and the jobs are shared out among the days you have.")}
+  <div class="rp"><section class="rp-now">${main}</section><section class="rp-set"><label class="qf-f" for="rp-date"><span class="lab">Test or exam date</span><input class="inp" type="date" id="rp-date" data-ch="rpDate" value="${esc(st.date||"")}" min="${isoDay(today)}"></label>
+   <fieldset class="rp-off"><legend class="lab">Days off</legend>${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" data-ch="rpOff" data-d="${d}"${arr(st.off).includes(d)?" checked":""}> ${RP_DAYS[d]}</label>`).join("")}</fieldset></section></div>
+  ${cal}
   ${nextStep([["I have a test soon","Ten minutes, thirty, or the night before.",`data-go="soon"`],["Past questions","Plan one.",`data-go="pastq"`]])}`};
+CH.rpOff=t=>{const r=rpState(),d=+t.dataset.d,o=arr(r.off).filter(x=>x!==d);if(t.checked&&o.length<6)o.push(d);r.off=o.sort();nbSet("rp",r);save();rerender()};
 CH.rpDate=t=>{const r=rpState();r.date=t.value;nbSet("rp",r);save();rerender()};
 CH.rpTick=t=>{const r=rpState();r.done=r.done||{};if(t.checked)r.done[t.dataset.id]=true;else delete r.done[t.dataset.id];nbSet("rp",r);save();const m=$(".plan-day");rerender()};
 /* ================= VIEWS: My notebook, classroom ================= */
@@ -14238,7 +14336,7 @@ const nbPq=id=>PQ(id)?pqName(PQ(id)):"",nbQ=id=>QUOTE(id)?"“"+QUOTE(id).text.s
 /* [path in U.notes, the tool's name, its page, what one key stands for] */
 const NB_FROM=[["plan2","Essay planner","write.plan",nbPq],["openers_text","First sentences","write.open",nbPq],["leap_text","Out of the extract","write.leap",nbPq],["drc","Draft and revise","write.drc",nbPq],["worked","Worked examples","write.worked",nbPq],["up_text","Sentence upgrade","write.upgrade",()=>""],["foldin_text","Fold in the context","write.context",()=>""],["aocheck","AO check","write.check",()=>""],
  ["ext","Extract to essay","extract",id=>(EXTRACTS.find(x=>x.id===id)||{}).title||""],["pick","Pick the evidence","games.pick",nbPq],["eight.say","Eight for the tree","games.eight",nbPq],["cards","Postcards","games.cards",nbQ],["ladder","Climb the ladder","games.ladder",()=>""],["thennow_line","Then and now","games.thennow",()=>""],["fifteen_line","Fifteen shillings a week","games.fifteen",()=>""],["blackout_why","Blackout","games.blackout",()=>""],["carol_verse","A verse of your own","games.carol",()=>""],
- ["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["letter_reply","Reply to Scrooge","letter",()=>""]];
+ ["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["snr.ans","Test soon: one sentence","soon",nbPq],["snr.plan","Test soon: plan","soon",k=>{const [id,x]=String(k).split("_");return nbPq(id)+", "+({a:"my answer",b:"the extract",c:"another stave",d:"and another"}[x]||"")}],["snr.para","Test soon: paragraph","soon",nbPq],["letter_reply","Reply to Scrooge","letter",()=>""]];
 const nbText=o=>typeof o==="string"?(/\s/.test(o.trim())?[o.trim()]:[]):isObj(o)?Object.values(o).flatMap(nbText):[];
 function nbWritten(){return NB_FROM.flatMap(([path,name,go,key])=>{const o=nb(path);if(!o)return [];
   const rows=typeof o==="string"?[["",o]]:isObj(o)?Object.entries(o):[];return rows.map(([k,v])=>({name,go,what:key(k)||"",t:nbText(v)})).filter(r=>r.t.length)})}

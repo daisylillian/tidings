@@ -8,7 +8,7 @@ const EYES=[
 {m:"1.2",who:"bob",name:"Bob Cratchit",at:"in the little cell next door, with the door open",
  s:[{t:"My fire is down to one coal, and he keeps the coal-box in his room.",p:"Scrooge kept the coal-box in his own room"},
   {t:"When the nephew finished his speech about Christmas, I clapped. I could not help it.",p:"involuntarily applauded"},
-  {t:"I have asked him for more coal twice this week.",made:"Dickens never shows Bob asking. We are told what would happen if he did: Scrooge “predicted that it would be necessary for them to part”."},
+  {t:"I have asked him for more coal twice this week.",made:"Dickens never says how often Bob tried. We are told only what happens when he does: Scrooge “predicted that it would be necessary for them to part”."},
   {t:"I poked the fire to look busy, and put it out altogether.",p:"extinguished the last frail spark for ever"},
   {t:"He said that one more sound from me would cost me my place.",p:"you’ll keep your Christmas by losing your situation!"},
   {t:"I thought of giving notice that night, but there was Tim to think of.",made:"We are never told what Bob thinks here. Later he smiles “faintly”, and Dickens leaves the rest to us."}],
