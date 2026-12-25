@@ -20,9 +20,12 @@ function xFocusKind(f){return /^p-/.test(f)?["person",f.slice(2)]:/^m-/.test(f)?
 function xPhrase(f){const [k,id]=xFocusKind(f);if(k==="person")return whoName(id);if(k==="motif"){const m=MOTIF(id);return m?m.name.toLowerCase():id}const n=themeName(id);return n.charAt(0).toLowerCase()+n.slice(1)}
 /* the extract's sentences, paragraph by paragraph: a sentence ends at . ! or ? (with any closing quotation mark) before a space and a capital or an opening mark */
 function xParas(x){const T=TXT.find(t=>+t.n===+x.n);if(!T)return [];let k=0;
-  return T.p.slice(x.from,x.to+1).map(p=>p.split(/(?<=[.!?][”’]?)\s+(?=[“‘A-Z])/).map(s=>({k:k++,s})))}
+  /* “Mr.” and the like do not end a sentence. The numbers are saved with a pupil's picks, so a joined sentence keeps its first number and lists the others (also) */
+  return T.p.slice(x.from,x.to+1).map(p=>p.split(/(?<=[.!?][”’]?)\s+(?=[“‘A-Z])/).map(s=>({k:k++,s})).reduce((L,o)=>{const l=L[L.length-1];if(l&&/\b(Mr|Mrs|Dr|St)\.$/.test(l.s)){l.s+=" "+o.s;(l.also||(l.also=[])).push(o.k)}else L.push(o);return L},[]))}
 const xSent=x=>xParas(x).flat();
-function xPicks(id){const p=nb("ext."+id+".picks");return Array.isArray(p)?p:[]}
+function xPicks(id){const p=nb("ext."+id+".picks");if(!Array.isArray(p)||!p.length)return [];
+  const S_=xSent(XT(id)||{}),N="ext."+id+".m";   /* a pick saved on the second half of a sentence, before the halves were joined, moves to the whole one with its note */
+  return [...new Set(p.map(k=>{const o=S_.find(s=>s.also&&s.also.includes(k));if(!o)return k;if(!nb(N+o.k)&&nb(N+k))nbSet(N+o.k,nb(N+k));return o.k}))]}
 const xGloss=x=>arr(x.gloss);
 /* the paper: header, the line about where we are, the extract (each sentence a button), the glossary, the question */
 function xPaper(x,f){const picks=xPicks(x.id),ph=xPhrase(f);
@@ -39,6 +42,10 @@ function xTele(x,f){const [k,id]=xFocusKind(f),steps=traceSteps(k,id).filter(st=
   const li=st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says;return `<li><p class="xt-ref"><b>${esc(st.ref)}</b> ${esc(st.moment)}</p><p class="xt-q">${qchip(st.q)}</p>${says?`<p class="xt-s">${rich(says)}</p>`:""}</li>`};
   const col=(t,l)=>`<div class="xt-col"><p class="lab">${t}</p>${l.length?`<ol class="xt-list">${l.map(li).join("")}</ol>`:`<p class="note">Nothing on this thread ${t==="Before the extract"?"comes before":"comes after"} it. Use the other side, or try another focus.</p>`}</div>`;
   return `<p class="note">These moments come before and after this extract on the ${esc(xPhrase(f))} thread. Use at least two: one that sets the extract up, one it leads to.</p><div class="xt-cols">${col("Before the extract",before)}${col("After the extract",after)}</div><p class="row">${goBtn("trace."+k+"."+id,"Follow the whole thread in Trace","sm")}</p>`}
+/* the text and the task: side by side on a wide screen, and one at a time on a narrow one, each keeping its own place */
+const xSideBtn=(k,t)=>`<button type="button" data-act="xSide" data-k="${k}" aria-pressed="${(V.xside==="w"?"w":"t")===k}">${esc(t)}</button>`;
+ACT.xSide=b=>{const w=b.closest(".xs2"),k=b.dataset.k,was=w.dataset.side;if(k===was)return;const Y=V.xy||(V.xy={});Y[was]=scrollY;V.xside=k;w.dataset.side=k;
+  w.querySelectorAll(".xs2-b button").forEach(x=>x.setAttribute("aria-pressed",x===b));const top=w.getBoundingClientRect().top+scrollY-4;scrollTo({top:Y[was]<top?Y[was]:Math.max(top,Y[k]||0),behavior:"instant"})};
 VIEWS.extract=(a,b)=>{
   if(!XTR.length)return `${head(SITE.paper,"Extract to essay","")}${empty("No extracts yet")}`;
   const x=XT(a)||XT(nb("ext.last"))||XTR[0],f=b||nb("ext."+x.id+".focus")||x.focus,picks=xPicks(x.id),S_=xSent(x);
@@ -49,13 +56,14 @@ VIEWS.extract=(a,b)=>{
   <div class="x-controls"><label class="qf-f" for="x-sel"><span class="lab">Extract</span><select id="x-sel" data-ch="xSel">${(x.own?[x]:[]).concat(XTR).map(e=>`<option value="${e.id}"${e.id===x.id?" selected":""}>Stave ${romanN(+e.n)} · ${esc(e.title)}</option>`).join("")}</select></label>
    <label class="qf-f" for="x-focus"><span class="lab">Question focus</span><select id="x-focus" data-ch="xFocus">${opts}</select></label>
    <button type="button" class="btn pri" data-act="xRand">Another extract</button></div>
-  ${frAllowed(x.n)?`<div class="x-wrap">${coverArt(String(x.n))}${xPaper(x,f)}</div>
-  ${panel("micro","Step 1 · Microscope: pick up to three quotations",`<p class="note">Tap sentences in the extract above. Look for a word that carries the idea, a list, an image, a question or a change of mood. Then say what each one shows.</p>${pickedHTML}`)}
-  ${panel("tele","Step 2 · Telescope: connect it to the whole novella",xTele(x,f))}
-  ${panel("arg","Step 3 · Argument: answer the question in a sentence or two",`<ul class="xa-frames"><li>Dickens presents ${esc(xPhrase(f))} as ___, but ___.</li><li>In this extract ___; across the novella this becomes ___.</li><li>The obvious reading is ___; it is complicated by ___.</li></ul>${ta("notes.ext."+x.id+".arg","My argument…",3,"Your argument")}`)}
-  ${panel("write","Step 4 · Write: about 50 minutes in the exam",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Section B has one question; allow about 50 minutes for it, planning first, and protect the same for Shakespeare.</p>${clockHTML("x45",50,"")}${ta("notes.ext."+x.id+".essay","Write your answer here. Start with your argument, not a stock opening.",14,"Your answer")}<p class="note"><span id="x-wc">${wcount(nb("ext."+x.id+".essay"))}</span> words. Kept in this browser only.</p>
+  ${frAllowed(x.n)?`<div class="xs2" data-side="${V.xside==="w"?"w":"t"}"><div class="xs2-b" role="group" aria-label="Show the extract or your work">${xSideBtn("t","The extract")}${xSideBtn("w",picks.length?`Your work (${picks.length})`:"Your work")}</div>
+  <div class="xs2-t" role="region" aria-label="The extract and the question" tabindex="0">${xPaper(x,f)}</div><div class="xs2-w">
+  ${panel("micro","Microscope: pick up to three quotations",`<p class="note">Tap sentences in the extract to pick them. Look for a word that carries the idea, a list, an image, a question or a change of mood. Then say what each one shows.</p>${pickedHTML}`)}
+  ${panel("tele","Telescope: connect it to the whole novella",xTele(x,f))}
+  ${panel("arg","Argument: answer the question in a sentence or two",`<ul class="xa-frames"><li>Dickens presents ${esc(xPhrase(f))} as ___, but ___.</li><li>In this extract ___; across the novella this becomes ___.</li><li>The obvious reading is ___; it is complicated by ___.</li></ul>${ta("notes.ext."+x.id+".arg","My argument…",3,"Your argument")}`)}
+  ${panel("write","Write: about 50 minutes in the exam",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Section B has one question; allow about 50 minutes for it, planning first, and protect the same for Shakespeare.</p>${clockHTML("x45",50,"")}${ta("notes.ext."+x.id+".essay","Write your answer here. Start with your argument, not a stock opening.",14,"Your answer")}<p class="note"><span id="x-wc">${wcount(nb("ext."+x.id+".essay"))}</span> words. Kept in this browser only.</p>
    <ul class="x-ticks">${["The extract, closely","The novella as a whole","The question answered in every paragraph","Short, exact quotations","Context that changes a reading"].map((t,i)=>`<li><label><input type="checkbox" data-ch="xTick" data-i="${i}"${arr(nb("ext."+x.id+".ticks")).includes(i)?" checked":""}> ${esc(t)}</label></li>`).join("")}</ul>
-   <p class="x-aos"><span class="lab">How it is marked</span> <span class="chip">AO1 · Argue (12)</span><span class="chip">AO2 · Analyse (12)</span><span class="chip">AO3 · Context (6)</span></p>`)}`:frLocked(x.n)}
+   <p class="x-aos"><span class="lab">How it is marked</span> <span class="chip">AO1 · Argue (12)</span><span class="chip">AO2 · Analyse (12)</span><span class="chip">AO3 · Context (6)</span></p>`)}</div></div>`:frLocked(x.n)}
   ${nextStep([["A model answer","Paragraphs at different grades, marked up.",`data-go="models"`],["Trace the thread","Every moment on it, in order.",`data-go="trace"`]])}`};
 CH.xSel=t=>{nbSet("ext.last",t.value);go("extract."+t.value)};
 CH.xFocus=t=>{const x=XT(ROUTE.a)||XT(nb("ext.last"))||XTR[0];nbSet("ext."+x.id+".focus",t.value);go("extract."+x.id+"."+t.value)};

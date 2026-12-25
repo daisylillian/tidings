@@ -67,7 +67,12 @@ const HELP=[
 {id:"classwords",g:"Teaching with it",title:"Class words",go:"games.class",body:[
 "In Classroom, choose Class words and show three words on the board. Pupils type them in Games, and everybody gets the same ten questions on their own device. Nothing is sent: the words themselves hold the quiz."]},
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
-"Test soon has plans for ten minutes, thirty minutes, the night before and the morning of the exam, and Planner builds a day-by-day plan to a date."]},
+"Choose how long you have: ten minutes, thirty, the night before or the morning of the exam. The guide gives you one job at a time with the work inside it, and a bell rings for each job done.",
+"The Planner shares the jobs out over a calendar up to your exam. Mark the days you cannot revise. If you miss a job, it is shared out again."]},
+{id:"ledger",g:"Revision and the exam",title:"Strike a balance",go:"write.ledger",body:[
+"A claim that somebody could argue with, and six quotations. Enter each one for or against in the ledger, then write one sentence that says which side is stronger."]},
+{id:"fade",g:"Revision and the exam",title:"Lose the frame",go:"write.fade",body:[
+"Four things a good paragraph does, such as zooming in on a word. Each has three goes: a whole sentence frame, then only the first words, then no frame at all."]},
 {id:"foldin",g:"Revision and the exam",title:"Fold in the context",go:"write.context",body:[
 "One fact about Dickens’s time and three sentences that try to use it. Choose the sentence where the fact explains something in the text, then write one of your own."]},
 {id:"write",g:"Revision and the exam",title:"Write the essay",body:[

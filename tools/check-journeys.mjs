@@ -338,7 +338,7 @@ const JOURNEYS = {
     await page.fill("#gl-q", "irony");
     ok(await page.$$eval("#main .gl-item:not([hidden])", l => l.length) > 0 && await page.$$eval("#main .gl-item:not([hidden])", l => l.length) < Object.keys(C.TERMS).length, "the glossary filter narrows the list");
     await goto(page, "soon");
-    ok(await page.$eval("#pn-plans", h => h.closest(".panel").querySelectorAll("details.fold").length) === C.SOON.plans.length, "Test soon folds each plan");
+    ok(await count("#main .sn-go") === C.SOON.plans.length, "Test soon offers each route");
     ok(await count("#main .six li") === C.SOON.sixSentences.length, "Test soon shows the six sentences");
     await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));
     await page.locator('#main .soon-ck input').first().check(); await page.waitForTimeout(450);
@@ -792,6 +792,50 @@ const JOURNEYS = {
     ok(/did it last/.test(kept.letter_reply) && kept.recap["1"] >= 0 && kept.motto.got.length === 1, "the reply, the score and the joke are saved");
     await goto(page, "book"); ok(/did it last/.test(await page.evaluate(() => document.getElementById("main").textContent)), "My notebook gathers the reply");
     clean(errors); await ctx.close();
+  },
+  async "round seven: test soon as a guided run, the planner's calendar, two rooms, the ledger, losing the frame"() {
+    const { ctx, page, errors } = await fresh(390);
+    /* ten minutes: each job in turn, with the cards marked, then the last bell */
+    await goto(page, "soon"); await page.click("#main .sn-go"); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => location.hash) === "#soon.ten.1", "a route opens at its first job");
+    await page.focus('#main [data-act="snShow"]'); await page.keyboard.press("Enter"); await page.waitForTimeout(150);
+    ok(await page.evaluate(() => document.activeElement.id) === "sn-y", "Show me from the keyboard moves on to I knew it");
+    await page.keyboard.press("Enter"); await page.waitForTimeout(150);
+    ok(await page.evaluate(() => !!document.activeElement.closest("#main")), "and the next card keeps the keyboard's place");
+    for (let i = 0; i < 40 && !/done$/.test(await page.evaluate(() => location.hash)); i++) {
+      const b = await page.$('#main [data-act="snShow"], #main [data-act="snMark"]');
+      if (b) await b.click();
+      else { if (await page.$("#main textarea")) { await page.fill("#main textarea", "Dickens shows a man learning to need people."); await page.waitForTimeout(500); } await page.click("#sn-next"); }
+      await page.waitForTimeout(80); }
+    ok(/done$/.test(await page.evaluate(() => location.hash)), "every job done, one after another");
+    /* the planner: a date, a day off */
+    await goto(page, "planner"); const d = new Date(Date.now() + 9 * 864e5), iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    await page.fill('#main input[type="date"]', iso); await page.dispatchEvent('#main input[type="date"]', "change"); await page.waitForTimeout(300);
+    const jobs = await page.$$eval("#main .rp-cal .rp-j", l => l.length); ok(jobs >= 5, "the calendar shares out the jobs (" + jobs + ")");
+    await page.locator("#main .rp-off input").first().check(); await page.waitForTimeout(200);
+    ok(await page.$$eval("#main .rp-cal .rp-j", l => l.length) === jobs, "a day off moves the jobs and loses none");
+    /* two rooms for every theme */
+    let rooms = 0; for (const i of C.IDEAS) { await goto(page, "idea." + i.id); if (await page.$("#main .rm-pic svg") && (await page.$$("#main .rm-c")).length === 2) rooms++; }
+    ok(rooms === C.IDEAS.length, "every theme opens on its two rooms");
+    /* the ledger: each line entered on the wrong page and moved across, then a judgement */
+    await goto(page, "write.ledger"); const L = C.BALANCE[0];
+    for (const e of L.e) { await page.click(`#main [data-act="bcPut"][data-s="${e.side === "a" ? "f" : e.side === "f" ? "a" : "f"}"]`); await page.waitForTimeout(60); const m = await page.$('#main [data-act="bcMove"]'); if (m) await m.click(); }
+    ok(await page.$$eval("#main .bc-p:first-child tbody td:first-child", l => l.filter(x => x.textContent).length) === L.e.filter(e => e.side !== "a").length, "each line moved across lands on the right page");
+    await page.fill("#main textarea", "Although fear pushes him, kindness lasts."); await page.waitForTimeout(500);
+    /* the frame: write, compare, then less help */
+    await goto(page, "write.fade"); await page.click('#main [data-act="faSee"]'); ok(!(await page.$("#main .fa .sn-a")), "no example until something is written");
+    await page.fill("#main .fa textarea", "The word one suggests that warmth is being counted out for Bob by a mean master."); await page.waitForTimeout(500);
+    await page.click('#main [data-act="faSee"]'); ok(!!(await page.$("#main .fa .sn-a")), "then the example shows");
+    await page.click('#main .btn[data-act="faGo"]'); ok((await page.$$("#main ul.fa-f li")).length === C.FADE[0].goes[1].start.length && await page.$$eval("#main .fa-g i.on", l => l.length) === 1, "the second go gives first words only, and the first is marked as written");
+    /* the text and the task: one at a time on a phone; Mr. does not end a sentence; an old pick on half a sentence moves to the whole */
+    await goto(page, "extract.x2"); const s0 = await page.$$eval("#main .xs", l => l.map(x => x.textContent)); ok(!s0.some(s => s.endsWith("Mr.")), "no sentence stops at Mr.");
+    ok(await page.isHidden("#main .xs2-w"), "on a phone the extract comes first"); await page.click('#main [data-act="xSide"][data-k="w"]');
+    ok(await page.isVisible("#main .xs2-w") && await page.isHidden("#main .xs2-t"), "and Your work takes its place");
+    await page.evaluate(() => { const n = JSON.parse(localStorage.getItem("td-u-notes")); n.ext = { x2: { picks: [1], m1: "An old note" } }; localStorage.setItem("td-u-notes", JSON.stringify(n)); });
+    await page.reload(); await page.waitForTimeout(500); await goto(page, "extract.x2");
+    ok(await page.$$eval("#main .xs.on", l => l.length) === 1 && await page.$eval("#main .xm-list textarea", t => t.value) === "An old note", "an older pick and its note are kept");
+    const kept = JSON.parse(await store(page, "td-u-notes")); ok(/kindness lasts/.test(JSON.stringify(kept.ledger_text)) && /counted out/.test(JSON.stringify(kept.fade_text)) && kept.soon.n === 1, "the judgement, the sentence and the session are saved");
+    ok(await noOverflow(page), "no sideways scroll"); clean(errors); await ctx.close();
   },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);

@@ -42,7 +42,7 @@ function clsDoNow(){
   const extra=[];
   if(p)extra.push({q:`Say one thing about ${p.name} in a sentence, with a quotation.`,a:p.tag||p.role||""});
   if(a&&arr(a.onstage)[0])extra.push({q:`What happens in ${actLabel(a.n)}, in two sentences?`,a:String(a.reveals||a.turning||"")});
-  if(!p&&!a){const d=soonDoNow();return d.slice(0,2).concat(qs).slice(0,5)}
+  if(!p&&!a){const d=shuffle(arr(SOONC&&SOONC.doNow));return d.slice(0,2).concat(qs).slice(0,5)}
   return qs.concat(extra).slice(0,5)}
 function boardBody(k){
   if(k==="donow"){const dn=V.clsDn||(V.clsDn=clsDoNow());return `<ol class="board-q">${dn.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<p>${hold(rich(x.a))}</p>`:""}</li>`).join("")}</ol><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="donow">New Do Now</button></p>`}
