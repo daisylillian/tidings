@@ -9,15 +9,15 @@ fairer:"Fear in Stave 4 speeds Scrooge’s change, but the change begins earlier
 {id:"w02",claim:"Fred is too soft to matter in the novella.",lines:["q08","q74","q09"],against:2,
 why:"Fred’s «fellow-passengers to the grave» is one of the strongest arguments in the book, and he makes it to Scrooge’s face.",
 fairer:"Fred is gentle, but he states the novella’s values plainly and never stops offering them to his uncle."},
-{id:"w03",claim:"The Cratchits are simply happy, so poverty does not hurt them.",lines:["q48","q41","q44"],against:2,
+{id:"w03",claim:"The Cratchits are simply happy, so poverty does not hurt them.",lines:["q42","q41","q44"],against:2,
 why:"The vision of «a crutch without an owner, carefully preserved» shows what poverty can cost them, however cheerful the dinner.",
 fairer:"The Cratchits’ joy is real, and Dickens uses it to make the threat to Tim harder to bear."},
 {id:"w04",claim:"Marley is only a frightening ghost.",lines:["q14","q15","q16"],against:2,
-why:"His cry «Mankind was my business.» is a lesson, not a threat. He comes to save Scrooge as well as to scare him.",
+why:"His cry «Mankind was my business.» is a lesson about what he should have done. He comes to help Scrooge as well as to scare him.",
 fairer:"Marley frightens Scrooge in order to warn him: his horror is the price of a message he wants Scrooge to hear."},
-{id:"w05",claim:"Belle leaves Scrooge because she is selfish.",lines:["q32","q31","q29"],against:2,
-why:"Belle never asks for money. She leaves because «the master-passion, Gain» has taken her place.",
-fairer:"Belle releases Scrooge because greed has already ended their engagement in all but name."}];
+{id:"w05",claim:"Scrooge has always been greedy.",lines:["q03","q32","q22"],against:2,
+why:"Stave 2 shows «A solitary child, neglected by his friends». He was lonely before he was greedy, and Belle says that he has changed.",
+fairer:"Scrooge’s greed grew over time. Dickens links it to a lonely childhood and to a fear of being poor."}];
 
 /* CLINIC: a weak sentence, a repair with an exact quotation, and why the repair is better */
 const CLINIC=[

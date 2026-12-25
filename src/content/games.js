@@ -6,7 +6,7 @@ const WHOSAID_HINTS={
 q13:"A joke about digestion from a frightened man.",
 q16:"A businessman, too late, on what his business was.",
 q26:"A child bringing good news about a parent.",
-q31:"Two words that end an engagement.",
+q31:"Three words naming what has taken her place.",
 q46:"An angry echo of a toast.",
 q58:"A thief quoting her victim’s philosophy.",
 q71:"A rich old man who would like to start again."
@@ -32,7 +32,7 @@ const TRUEFALSE=[
 {s:"Scrooge’s clerk earns fifteen shillings a week.",a:true,why:"The narrator says he “pocketed on Saturdays but fifteen copies of his Christian name”: a shilling was a ‘bob’."},
 {s:"Marley died ten years before the story begins.",a:false,why:"Marley has been dead seven years, to the night."},
 {s:"The Ghost of Christmas Past shows Scrooge the Cratchits’ dinner.",a:false,why:"That is the Ghost of Christmas Present, in Stave 3."},
-{s:"Fred is the son of Scrooge’s sister Fan.",a:true,why:"The Spirit reminds Scrooge that Fan died a woman and had one child: his nephew."},
+{s:"Fred is the son of Scrooge’s sister Fan.",a:true,why:"The Spirit says Fan had children. Scrooge corrects it: one child, his nephew."},
 {s:"Scrooge gives the turkey to the Cratchits in person.",a:false,why:"He sends it in a cab anonymously, and laughs that Bob will not know who sent it."},
 {s:"The Ghost of Christmas Yet to Come never speaks.",a:true,why:"It answers only by pointing: “The Spirit answered not, but pointed onward with its hand.”"},
 {s:"Ignorance and Want belong to the Ghost of Christmas Present.",a:false,why:"The Spirit says they are Man’s children, clinging to it for refuge."},

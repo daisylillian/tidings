@@ -12,7 +12,7 @@ onstage:[
 {t:"Marley’s face appears in the door-knocker. Later his ghost comes through the locked door, wearing the chain he forged in life.",q:"q15"},
 {t:"Marley says “Mankind was my business”, shows Scrooge the wandering spirits outside, and promises three more visitors.",q:"q16"}],
 reveals:"Scrooge’s isolation is a choice he makes again and again: with Fred, the collectors, Bob and the carol singer. Marley shows him where those choices lead and gives him a chance of escape.",
-turning:"Marley’s entrance: the door Scrooge keeps shut against the world opens of its own accord.",
+turning:"Marley’s entrance: Scrooge has double-locked his door against the world, and the Ghost walks straight through it.",
 stage:[
 "A chatty narrator jokes with the reader (“dead as a door-nail”) and builds suspense out of ordinary things: a knocker, a bell, a cellar door.",
 "Cold and fog are inside Scrooge as well as outside him: “The cold within him froze his old features.”",
@@ -32,7 +32,7 @@ onstage:[
 {t:"Fezziwig’s Christmas ball. Scrooge defends his old master: he has “the power to render us happy or unhappy”, and wants a word with his own clerk.",q:"q29"},
 {t:"Belle releases him from their engagement: another idol has replaced her, “A golden one.”",q:"q31"},
 "Years later Belle is a happy mother. Her husband says he saw Scrooge alone in his office while Marley lay dying. Scrooge cannot bear it and forces the extinguisher-cap over the Spirit’s light."],
-reveals:"The adult becomes understandable as a neglected boy, a happy apprentice and a young man who chose Gain. His pity for his younger self starts to spread to the carol singer and to Bob.",
+reveals:"We learn how he became this man: he was a neglected boy, a happy apprentice, and then a young man who chose Gain. His pity for his younger self starts to spread to the carol singer and to Bob.",
 turning:"Belle’s release: Scrooge is shown the moment he chose money over love, and then the family he might have had.",
 stage:[
 "Scrooge becomes a spectator of his own life. The people in the visions cannot see him, so he can only watch.",
@@ -54,7 +54,7 @@ onstage:[
 {t:"The Spirit throws back Scrooge’s words about decreasing “the surplus population.” Mrs Cratchit refuses, then agrees, to toast “The Founder of the Feast”.",q:"q45"},
 {t:"Christmas in a miners’ hut, a lighthouse that throws “a ray of brightness on the awful sea”, and a ship. Then Fred’s party, where Scrooge is the answer to a game.",q:"q47"},
 {t:"Under its robe the ageing Spirit shows two wretched children: “This boy is Ignorance. This girl is Want.” Scrooge asks if they have no refuge, and is answered “Are there no workhouses?”",q:"q50"}],
-reveals:"People Scrooge has never bothered to see become real, and his own policy language sounds different when it is applied to a child he cares about.",
+reveals:"People Scrooge has never bothered to see become real, and his own words sound different when they are about a child he cares about.",
 turning:"“Tell me if Tiny Tim will live.” Scrooge asks a question about someone else’s welfare for the first time.",
 stage:[
 "Dickens widens the view in steps: one room, one household, a city, distant workers, then two children who stand for a whole society.",

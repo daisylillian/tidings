@@ -9,7 +9,7 @@
 const FIX_TYPES={
  retell:["Retelling the story","Says what happens, in order, with no point about it. Examiners in 2024 saw answers that recounted the plot instead of naming the lessons."],
  bolt:["Context bolted on","A true fact about Dickens or the 1840s that does nothing for the argument. Examiners in 2023 saw biography and book prices crowd out the answer."],
- label:["A label with nothing behind it","A big claim, such as Dickens is a socialist, with no line or moment to back it up. Examiners in 2025 marked these down."],
+ label:["A label with nothing behind it","A big claim, such as Dickens is a socialist, with no line or moment to back it up. Examiners in 2025 said labels like this lacked precision."],
  vague:["Too vague","This shows… or be kind to everyone, with nothing precise after it. Which kindness, to whom, and how does Dickens show it?"],
  spot:["Method spotted, not explained","Names a technique and stops. What does it do, here, to this idea?"],
  misquote:["Misused quotation","The wrong words, or the wrong speaker."],
@@ -32,7 +32,7 @@ const FIXIT=[
    {t:"When Scrooge sees his younger self alone at school and cries «Poor boy!», he learns pity by feeling it for himself first.",why:"Names a lesson and shows how Dickens presents it."},
    {t:"Then the Ghost of Christmas Present takes him to the Cratchits’ house, where they have a small goose and a pudding, and Tiny Tim says God bless us.",k:"retell",why:"What happens, in order. Which lesson does the visit teach?",fix:"At the Cratchits’ table Scrooge learns that a family can be rich in love on a clerk’s wage, which overturns his idea that worth is counted in money."}],
   [{t:"The Ghost of Christmas Yet to Come warns Scrooge that «Mankind was my business».",k:"misquote",why:"Wrong speaker. Marley says it in Stave 1, and the last Spirit never speaks.",fix:"Marley’s cry that «Mankind was my business» is the lesson the whole novella teaches, and the silent Phantom later shows what happens to a man who ignores it."},
-   {t:"In Stave 4 Scrooge watches Tiny Tim’s funeral.",k:"fact",why:"There is no funeral scene. He sees the family grieving at home, and hears that Bob has been to the grave.",fix:"In Stave 4 Scrooge sees the Cratchits grieving for Tim, and Bob’s visit to the room upstairs makes the loss quiet and close."},
+   {t:"In Stave 4 Scrooge watches Tiny Tim’s funeral.",k:"fact",why:"There is no funeral scene. He sees the family grieving at home, and hears that Bob has been to see the place where Tim will be buried.",fix:"In Stave 4 Scrooge sees the Cratchits grieving for Tim, and Bob’s visit to the room upstairs makes the loss quiet and close."},
    {t:"The last lesson becomes a promise: Scrooge vows «I will live in the Past, the Present, and the Future».",why:"An exact quotation that ties the lessons together."},
    {t:"This shows he has learned his lesson.",k:"vague",why:"Which lesson? Learned how?",fix:"His vow names all three Spirits, which suggests that he has learned to hold memory, pity and consequence together, and not simply to fear his own grave."}]]},
  {id:"kindness",n:"Kindness",pq:"2025-ss",p:[
@@ -43,7 +43,7 @@ const FIXIT=[
   [{t:"Prince Albert made Christmas trees fashionable in England in the 1840s.",k:"bolt",why:"Christmas trees appear nowhere in the novella, and the fact is not linked to kindness.",fix:"Fred calls Christmas «a kind, forgiving, charitable, pleasant time», so Dickens makes kindness the meaning of the season while its customs were still being settled."},
    {t:"In Stave 5, «I’ll raise your salary» makes Scrooge’s kindness practical: it is help that changes a family’s life.",why:"A precise point about what kind of kindness it is."},
    {t:"Scrooge sends the turkey to the Cratchits and signs the card so that they know it is from him.",k:"fact",why:"He sends it secretly: he says Bob “sha’n’t know who sends it”.",fix:"Scrooge sends the turkey secretly, laughing that Bob «sha’n’t know who sends it», so this kindness asks for nothing back."},
-   {t:"For Dickens, kindness is shown in what a person does, which is why the novella ends on deeds rather than feelings.",why:"A conclusion that answers the question."}]]}
+   {t:"For Dickens, kindness is shown in what a person does, which is why the novella ends with a list of the good things Scrooge did.",why:"A conclusion that answers the question."}]]}
 ];
 const TWOQ=[
  {x:"x5",qs:["2023-ss","2022-ss"],hint:"Ask of each line: is it about money and wanting more, about being cut off from others, or both?",lines:[

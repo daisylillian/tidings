@@ -108,10 +108,10 @@ ao:[
 {span:"thinks of the poor as numbers he does not have to pay for",ao:"AO2",note:"Begins to explain what the phrase does."}],
 lift:"Zoom on one word, “surplus”, and say what Dickens exposes by giving Scrooge this vocabulary."},
 {qid:"2023-ss",grade:7,
-text:"Dickens shows that greed numbs compassion. When Scrooge says the poor had better die and “decrease the surplus population”, the noun “surplus” makes people sound like unwanted excess stock. The detached, almost official register lets a violent idea sound tidy, and in a decade of arguments about population and the deterrent workhouse it echoes a way of calculating human value that removes any need to feel. Dickens makes the reader hear how comfortable that language is for the man who uses it.",
+text:"Dickens shows that greed numbs compassion. When Scrooge says the poor had better die and “decrease the surplus population”, the word “surplus” makes people sound like unwanted excess stock. The detached, almost official register lets a violent idea sound tidy, and in a decade of arguments about population and the deterrent workhouse it echoes a way of calculating human value that removes any need to feel. Dickens makes the reader hear how comfortable that language is for the man who uses it.",
 ao:[
 {span:"greed numbs compassion",ao:"AO1",note:"A conceptual claim about an effect of greed."},
-{span:"the noun “surplus” makes people sound like unwanted excess stock",ao:"AO2",note:"Precise analysis of one word."},
+{span:"the word “surplus” makes people sound like unwanted excess stock",ao:"AO2",note:"Precise analysis of one word."},
 {span:"in a decade of arguments about population and the deterrent workhouse",ao:"AO3",note:"Context that explains why the language carries force."}],
 lift:"Test the argument against the later stave: how does Dickens challenge the defence the phrase provides?"},
 {qid:"2023-ss",grade:9,
@@ -126,5 +126,5 @@ text:"Dickens makes responsibility personal when the Ghost of Christmas Present 
 ao:[
 {span:"Dickens makes responsibility personal",ao:"AO1",note:"A clear argument about how responsibility is presented."},
 {span:"a small object the family has “carefully preserved”",ao:"AO2",note:"Close reading of the detail and its effect."},
-{span:"In Stave 5 Dickens shows him acting on the lesson",ao:"AO1",note:"Links the extract to the whole novella."}],
-lift:"Put the empty place beside Ignorance and Want: which problem can Scrooge change directly, and which does Dickens leave with the readers?"}];
+{span:"In Stave 5 Dickens shows him acting on the lesson",ao:"AO1",note:"Follows the idea through to Stave 5."}],
+lift:"This paragraph never uses the extract. Link the crutch back to Marley’s chain: whose choices made each of them?"}];

@@ -18,7 +18,7 @@ const HINGES=[
  why:"Fezziwig is a foil. Scrooge himself says Fezziwig had “the power to render us happy or unhappy”, and at once thinks of his own clerk."},
 {id:"h6",who:"belle",act:"2",q:"What does Belle mean by “A golden one.”?",
  opts:["Scrooge has found a richer woman to marry.","Scrooge loves money more than he loves her, as if it were an idol.","Scrooge has bought her a golden ring.","Belle wants to be richer than she is."],right:1,
- why:"The idol is money. Belle says “the master-passion, Gain” has taken her place, so the loss is caused by greed, not by another person."},
+ why:"The idol is money. Belle says “the master-passion, Gain” has taken her place, so she blames his greed."},
 {id:"h7",who:"future",act:"4",q:"Why does the last Spirit never speak?",
  opts:["Because Dickens ran out of time to write its lines.","Because it is frightened of Scrooge.","Because Scrooge must work out the truth for himself, and the silence makes the future feel like death.","Because it does not know the future."],right:2,
  why:"It “answered not, but pointed onward with its hand”. Scrooge has to read the signs himself, which is how he finally recognises his own name on the stone."},
@@ -47,7 +47,7 @@ const HINGES=[
  why:"The future scenes are a warning. That is why Scrooge’s change matters: it saves a life."},
 {id:"h14",who:"scrooge",act:"5",q:"Which detail best shows that Scrooge’s change will last?",
  opts:["He raises Bob’s salary and becomes a second father to Tim.","He sends the prize turkey to the Cratchits.","He laughs on Christmas morning.","He goes to church."],right:0,
- whys:["","The turkey starts the change, but it is one gift on one day. A wage and years of care show it lasts.","His laughter shows joy, not whether he will keep it up.","Church is part of his day, but it is not where Dickens proves the change. The wage and Tim are."],
+ whys:["","The turkey starts the change, but it is one gift on one day. A wage and years of care show it lasts.","His laughter shows joy, not whether he will keep it up.","Going to church takes one morning. The wage and his care for Tim go on for years."],
  why:"Dickens shows the change in money and in time: more coal, a higher wage, and care for Tim for years."}];
 const CLS_DEBATES=[
 {id:"d1",s:"Scrooge only changes because he is frightened.",who:"scrooge",act:"4",for:["q55","q65"],against:["q25","q30"],push:"Ask: which comes first in the book, the fear or the pity?"},

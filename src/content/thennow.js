@@ -21,8 +21,8 @@ const THENNOW=[
  why:"It is still cold, but the fog has gone. One reading: Scrooge can see clearly for the first time.",w:"The clear weather in Stave 5 may suggest …"},
 {id:"knocker",a:"there was nothing at all particular about the knocker on the door",b:"It’s a wonderful knocker!",h:"The knocker",
  why:"The door has not changed. He has. Ordinary things look wonderful to him now, because he is looking.",w:"The knocker is the same in both staves, which shows …"},
-{id:"christmas",a:"Christmas a humbug",b:"A merry Christmas to everybody!",h:"Christmas",
- why:"In Stave 1 he will not share a word with his own nephew. In Stave 5 he shouts the greeting to the whole world.",w:"Scrooge’s own words about Christmas turn from … to …"},
+{id:"christmas",a:"every idiot who goes about with ‘Merry Christmas’ on his lips",b:"A merry Christmas to everybody!",h:"Christmas",
+ why:"In Stave 1 he wants people who say ‘Merry Christmas’ boiled with their own pudding. In Stave 5 he shouts the greeting to the whole world.",w:"Scrooge’s own words about Christmas turn from … to …"},
 {id:"alone",a:"solitary as an oyster",b:"He became as good a friend, as good a master, and as good a man",h:"Other people",
  why:"An oyster is shut up on its own. A friend and a master are things you can only be with other people.",w:"The simile of the oyster is answered in Stave 5 by …"}
 ];

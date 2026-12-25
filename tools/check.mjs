@@ -211,6 +211,12 @@ const modelsN = (C.MODELS || []).length, qs = new Set((C.MODELS || []).map(m => 
 });
 console.log(`  ${QUOTES.length} quotations in the bank (${QUOTES.filter(q => q.ex).length} with Look closer), ${nq} references and quotations checked, ${modelsN} models across ${qs.size} question${qs.size === 1 ? "" : "s"}`);
 
+/* Yes and No: every question names real answers, and no two answers may be alike in every question, or the game could not be won */
+if (C.YESNO) { const ids = Object.keys(C.YESNO.think), sig = {};
+  C.YESNO.ask.forEach(([k, , l]) => l.forEach(x => { if (!C.YESNO.think[x]) bad(`YESNO.${k}: ${x} is not in think`); }));
+  ids.forEach(x => { const s = C.YESNO.ask.map(a => +a[2].includes(x)).join(""); if (sig[s]) bad(`YESNO: ${x} and ${sig[s]} have the same answers`); sig[s] = x;
+    const n = C.YESNO.think[x].st; [["s1", 1], ["s3", 3]].forEach(([k, v]) => { const a = C.YESNO.ask.find(q => q[0] === k); if (a && a[2].includes(x) !== (n === v)) bad(`YESNO: ${x} is first met in Stave ${n}, but ${k} says otherwise`); }); }); }
+
 /* ---------- 2. views ---------- */
 if (process.env.QUOTES_ONLY) { console.log(failures ? `\n${failures} problem${failures === 1 ? "" : "s"}` : "\nQuotations OK"); process.exit(failures ? 1 : 0); }
 let pw; try { pw = require("playwright"); } catch { try { pw = require("/opt/npm-tools/node_modules/playwright"); } catch { pw = null; } }

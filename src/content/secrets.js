@@ -52,7 +52,7 @@ reveal:"Stave I: “not a knocker, but Marley’s face.” It “had a dismal li
 {id:"s24",riddle:"Scrooge’s first laugh in years was the father of a long, long line of something. Type what.",how:"type",arg:"laughs|brilliantlaughs",hint:"Stave V, just after “Ha ha ha!”",
 reveal:"“The father of a long, long line of brilliant laughs!” A man out of practice for so many years laughs, and the narrator gives the laugh a family tree. Even his joy is described as something that will keep growing."},
 {id:"s25",riddle:"Light enough coals on the title page for Tiny Tim to come and sit by the fire. Then tap him.",how:"tap",arg:"tim",hint:"Each seal in your notebook lights a coal. He comes in when a quarter of them are lit.",qid:"q80",
-reveal:"Stave III: he sits “very close to his father’s side upon his little stool”, and Bob holds his hand “as if he loved the child, and wished to keep him by his side”. Dickens lets one hand held tightly do the work of a speech."},
+reveal:"Stave III: he sits “very close to his father’s side upon his little stool”, and Bob holds his hand “as if he loved the child, and wished to keep him by his side”. Bob is afraid of losing him, and Dickens shows it without Bob saying so."},
 {id:"s26",riddle:"Somebody has baked a bean into the Twelfth-cake. Find the slice.",how:"tap",arg:"bean",hint:"Games, The Twelfth-cake. Tap the slices of the cake itself.",
 reveal:"In the old Twelfth Night game, whoever found the bean in their slice was king for the evening. Dickens heaps “immense twelfth-cakes” around the second Spirit, who sits on a throne of food that he has come to share."},
 {id:"s27",riddle:"See every slide in the magic lantern in one sitting.",how:"tap",arg:"slides",hint:"Thirty-one slides. It can turn them for you while you watch.",

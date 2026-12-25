@@ -22,7 +22,7 @@ const SBS_STEPS=[
  {id:"quotes",n:4,t:"Quotations",h:"Learn the key quotations",goal:"You know a few quotations well and can explain each one.",
   short:["Learn a few quotations well, not lots badly.","Short is fine.","Explain each one with five questions."],
   chk:["I can say one quotation from memory.","I can say what it means in plain English.","I can use it in a sentence about the book."],
-  chk5:"I can explain one word in a quotation, not just the whole line.",
+  chk5:"I can explain one word in a quotation.",
   words:[["quotation","the exact words of the book, in speech marks"],["evidence","something that shows your point is right"],["suggests","gives a hint of an idea"],["presents","shows something in a certain way"]]},
  {id:"essay",n:5,t:"Essay",h:"Build your essay",goal:"You can read a question and an extract, pick three quotations and write a clear paragraph.",
   short:["Read the question and the extract first.","Pick three quotations: one from the extract, two from elsewhere.","Write one paragraph, with four small jobs."],
@@ -82,7 +82,7 @@ const SBS_PEOPLE=[
   how:"It is kind, but it tells Scrooge off with his own words."}];
 
 const SBS_IDEAS=[
- {id:"R",one:"Responsibility means caring about other people, not only yourself.",
+ {id:"R",one:"Responsibility means looking after other people as well as yourself.",
   more:"Scrooge thinks the poor are not his problem. Marley says “Mankind was my business.” By the end, Scrooge helps the people around him.",
   ask:"Who helps others, and who does not?",
   see:["collectors","marley","children","morning"],who:["scrooge","marley","present"],qids:["q16","q10"],
@@ -153,7 +153,7 @@ const SBS_Q=[
  {qid:"q42",tier:"m",quote:"God bless us every one!",learn:"God bless us every one!",
   say:"Tiny Tim asks God to bless everyone.",
   k:[["bless","ask God to protect and help"]],
-  L:{m:["What does Tim want?","For everyone to be blessed, not just himself."],
+  L:{m:["What does Tim want?","He wants everyone to be blessed."],
    i:["What do you picture?","A small, ill boy at a poor table, wishing good things for everyone."],
    f:["How does it make you feel?","Moved. He is kind even though he has so little."],
    a:["Why does Dickens give this line to Tim?","The poorest, weakest person is the most generous. It shames Scrooge."],
@@ -177,7 +177,7 @@ const SBS_Q=[
  {qid:"q68",tier:"m",quote:"I will honour Christmas in my heart, and try to keep it all the year.",learn:"I will honour Christmas in my heart",
   say:"Scrooge promises to keep the spirit of Christmas all year round.",
   k:[["honour","respect and keep"],["keep","celebrate and live by"]],
-  L:{m:["What does Scrooge promise?","To be kind and generous every day, not just at Christmas."],
+  L:{m:["What does Scrooge promise?","To be kind and generous every day of the year."],
    i:["What do you picture?","Christmas kept inside him, in his heart."],
    f:["How does he sound?","Desperate, but also sincere."],
    a:["Why does Dickens end Stave 4 with this vow?","It is the turning point. Stave 5 shows whether he keeps it."],
@@ -206,7 +206,7 @@ const SBS_Q=[
    f:["How does it make you feel?","Sorry for him. Scrooge cries too."],
    a:["Why does Dickens show this?","To help us understand why Scrooge is cold."],
    l:["Where does this link?","Stave 1 calls him “solitary as an oyster”."]},
-  w:"Dickens makes us feel sorry for Scrooge. The Spirit shows him as “A solitary child”, which explains why he is alone as an adult.",
+  w:"Dickens makes us feel sorry for Scrooge. The Spirit shows him as “A solitary child”, which helps us understand why he is alone as an adult.",
   gap:"Dickens makes us feel [[sorry]] for Scrooge. The Spirit shows him as “A solitary child”, which explains why he is [[alone]] as an adult.",
   use:[["I","Loneliness started in childhood."],["F","A neglected child."]],
   up:"The word “still” makes the loneliness last. The boy is still inside the old man."},
@@ -228,7 +228,7 @@ const SBS_Q=[
   L:{m:["What does Scrooge do?","He gives Bob a pay rise and promises to help."],
    i:["What do you picture?","Bob, expecting to be sacked, getting good news instead."],
    f:["How does it feel?","Joyful and a little funny, because Scrooge pretends to be cross first."],
-   a:["Why does Dickens end with this?","It proves the change with action, not just words."],
+   a:["Why does Dickens end with this?","Scrooge does something kind, so we believe that he has changed."],
    l:["Where does this link?","Stave 1, when Bob had one coal and Scrooge grudged him Christmas Day."]},
   w:"Dickens proves Scrooge has changed. He tells Bob “I’ll raise your salary”, which shows he now uses his money to help.",
   gap:"Dickens proves Scrooge has [[changed]]. He tells Bob “I’ll raise your salary”, which shows he now uses his [[money]] to help.",
@@ -241,7 +241,7 @@ const SBS_Q=[
    i:["What do you picture?","An empty corner with a small crutch."],
    f:["How does it make Scrooge feel?","Upset. He begs the Spirit to say Tim will live."],
    a:["Why does Dickens use the crutch?","An object makes the loss easy to picture."],
-   l:["Where does this link?","In Stave 4 we see it. In Stave 5 Tim lives."]},
+   l:["Where does this link?","In Stave 4 his family grieve for him. In Stave 5 Tim lives."]},
   w:"Dickens makes Scrooge care about Tim. The Spirit describes “a crutch without an owner”, which suggests Tim will die if nothing changes.",
   gap:"Dickens makes Scrooge [[care]] about Tim. The Spirit describes “a crutch without an owner”, which suggests Tim will [[die]] if nothing changes.",
   use:[["P","Poverty can kill."],["F","A family’s love."]],
@@ -261,7 +261,7 @@ const SBS_Q=[
 
 const SBS_ESSAY={
  read:{
-  do:["Read the question twice.","Find the question word: how, or how far.","Find the focus: a character or a theme.","Read the extract’s introduction: where are we in the book?"],
+  do:["Read the question twice.","Find the words ‘explore how’: you need to say what Dickens does, and why.","Find the focus: a character or a theme.","Read the extract’s introduction: where are we in the book?"],
   words:[["How does…","say the ways Dickens does something"],["Starting with this extract","begin with the printed passage, then go to the rest of the book"],["present","show something in a certain way"],["in the novella as a whole","in other staves too"]],
   answer:"In A Christmas Carol, Dickens presents ___ as ___."},
  pick:{
@@ -274,10 +274,10 @@ const SBS_ESSAY={
   {k:"l",n:"Link",d:"Connect it to another stave or a theme.",st:"This links to Stave ___, when ___."}],
  open:"In A Christmas Carol, Dickens presents ___ as ___.",
  end:"Overall, Dickens shows that ___.",
- check:["I answered the question I was asked.","I used the extract and the rest of the book.","I explained one word, not just the whole line.","I linked to another stave.","I wrote about Victorian society or Dickens’s purpose, and said how it changes the meaning.","I checked my spelling: Dickens, Scrooge, Marley, Cratchit."],
+ check:["I answered the question I was asked.","I used the extract and the rest of the book.","I explained one word closely.","I linked to another stave.","I wrote about Victorian society or Dickens’s purpose, and said how it changes the meaning.","I checked my spelling: Dickens, Scrooge, Marley, Cratchit."],
  stuck:[["I cannot remember the quotation.","Describe the moment instead: ‘In Stave 3, Tiny Tim blesses everyone at dinner.’ Then explain it."],
   ["I do not know what to say.","Ask the five questions: meaning, picture, feeling, aim, link. Pick the one with most to say."],
-  ["I have gone off the question.","Write the question word and the focus again, then carry on from there."],
+  ["I have gone off the question.","Write the focus of the question again, then carry on from there."],
   ["I have too many ideas.","Pick the one with the best evidence. Leave the rest."]],
  context:"Dickens wrote in 1843, when many poor people were sent to harsh workhouses. He wanted his readers to help the poor."
 };

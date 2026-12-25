@@ -3,11 +3,11 @@
 const PEOPLE=[
 {id:"scrooge",name:"Ebenezer Scrooge",also:"Scrooge; the old sinner",nick:"The miser who learns to keep Christmas",
 tag:"Hard and sharp as flint.",
-role:"A rich, solitary moneylender and the survivor of Scrooge and Marley, who is visited by four spirits in one night and wakes on Christmas morning a changed man.",
+role:"A rich, solitary man of business, the survivor of Scrooge and Marley, who is visited by four spirits in one night and wakes on Christmas morning a changed man.",
 arc:"changes",path:["refuses","remembers","watches","fears","acts"],
 prop:"The bed-curtains he hugs in Stave 5: “not torn down, rings and all.”",
 first:"q03",
-summary:"Dickens begins with the finished adult: cold, solitary and sure that the poor are someone else’s business. Then he takes him to pieces. Stave 2 shows how the man was made (a neglected boy, a happy apprentice, a young man who chose Gain over Belle). Stave 3 shows whom his choices affect, and Stave 4 what they will add up to. Stave 5 tests the change in the places where he did harm: the street, the collector, Fred’s door and Bob’s wages. His change is fast, but it is not sudden: pity for his younger self, regret for the carol singer and a wish to speak to his clerk come long before the gravestone.",
+summary:"When we meet Scrooge he is cold, alone and sure that the poor are somebody else’s business. Stave 2 shows how he got that way: a neglected boy, a happy apprentice, a young man who chose Gain over Belle. Stave 3 shows the people his choices affect, and Stave 4 shows how it will all end. In Stave 5 he goes back to the places where he did harm: the street, the collector, Fred’s door and Bob’s office. The change takes one night, but it has steps. He pities himself as a boy, then the carol singer, then his clerk, long before he sees the gravestone.",
 byAct:{
 1:"Turns away Fred and the charity collectors, rations Bob’s coal and grudges him Christmas Day. At home he jokes that Marley is indigestion, then begs him to speak comfort. He is already afraid.",
 2:"Cries over his schooldays, wishes he had given the carol singer something, defends Fezziwig’s power to make work happy and wants a word with his own clerk. After Belle’s household he tries to put out the Spirit’s light.",
@@ -27,12 +27,12 @@ role:"Scrooge’s business partner, dead seven years, who returns wearing the ch
 arc:"unchanged",path:["warns","","","",""],
 prop:"The chain of cash-boxes, keys, padlocks, ledgers, deeds and purses",
 first:"q02",
-summary:"Marley is Scrooge’s double: what Scrooge will become if nothing changes. His chain turns a lifetime of ordinary business into a weight he must drag, made “link by link” by his own choices. His cry “Mankind was my business” redefines what work is for. His warning is also a last act of friendship, which makes him the first character in the book to try to help Scrooge.",
+summary:"Marley shows Scrooge what he will become if nothing changes. The chain is made of his working life, “link by link”, and he has to drag it for ever. “Mankind was my business,” he cries, seven years too late. His warning is also a last act of friendship: he has come to give Scrooge the chance he never had.",
 byAct:{1:"His face appears in the knocker, then he walks through the locked door. He explains the chain, laments the help he never gave, shows Scrooge the wandering spirits and promises three more visitors."},
 key:["q02","q14","q15","q16","q17"],
 readings:[
 {label:"One reading: a warning from the future",text:"Marley is Scrooge seven years on. The chain makes the cost of a selfish life visible and heavy."},
-{label:"Another reading: a friend",text:"He has nothing to gain from the visit. His concern for Scrooge is the first kindness in the book, and it comes from a man who learnt too late."}],
+{label:"Another reading: a friend",text:"He says he has come to give Scrooge “a chance and hope of escaping my fate”. That is a friend’s concern, and it comes from a man who learnt too late."}],
 stretch:"Is Marley punished, or is he simply living with what he made?",
 foil:{id:"fezziwig",why:"Two employers from the same world of business: one forged a chain, the other gave a ball."}},
 
@@ -40,9 +40,9 @@ foil:{id:"fezziwig",why:"Two employers from the same world of business: one forg
 tag:"A merry Christmas, uncle! God save you!",
 role:"Scrooge’s nephew, the son of his late sister Fan, who invites his uncle to Christmas dinner every year and is refused every year.",
 arc:"unchanged",path:["invites","","laughs","helps","welcomes"],
-prop:"The empty chair at his Christmas table",
+prop:"His hearty laugh",
 first:"q08",
-summary:"Fred is the book’s first spokesman for Christmas. He defends it as a “kind, forgiving, charitable, pleasant time” when people treat each other as “fellow-passengers to the grave”, and he says this to a man who has just called it humbug. He is not rich, he is not bitter and he does not stop asking. His persistence is forgiveness in practice, and in Stave 5 it is rewarded when Scrooge stands at his door and asks to be let in.",
+summary:"Fred is the book’s first spokesman for Christmas. He defends it as a “kind, forgiving, charitable, pleasant time” when people treat each other as “fellow-passengers to the grave”, and he says this to a man who has just called it humbug. He is not rich, he is not bitter and he does not stop asking. He forgives Scrooge every year by asking him again, and in Stave 5 Scrooge at last stands at his door and asks to be let in.",
 byAct:{
 1:"Bursts into the counting-house to wish his uncle a merry Christmas, defends the season, refuses to quarrel and invites him to dinner.",
 3:"Hosts a party with games, music and laughter. Scrooge is the joke in “Yes and No”, but Fred toasts him and says he will keep inviting him.",
@@ -61,11 +61,11 @@ role:"Scrooge’s clerk, who works in a cold cell for fifteen shillings a week a
 arc:"unchanged",path:["shivers","","toasts","grieves","is raised"],
 prop:"His white comforter",
 first:"q07",
-summary:"Dickens gives Bob a home life, not just a job. At work he is cold, underpaid and nervous; at home he carries Tiny Tim on his shoulder, insists on toasting Scrooge as “the Founder of the Feast” and grieves openly for his child in the vision of the future. His deference can be read as generosity, or as a habit kept up by unequal power. Either way, his family turns Scrooge’s talk of the poor into people Scrooge can see.",
+summary:"We see Bob at work and at home. At work he is cold, underpaid and nervous; at home he carries Tiny Tim on his shoulder, insists on toasting Scrooge as “the Founder of the Feast” and grieves openly for his child in the vision of the future. You could say he is polite to Scrooge because he is generous, or because he cannot afford to be anything else. When Scrooge meets the family, “the poor” turn into people with names.",
 byAct:{
 1:"Works by a fire so small “it looked like one coal” and nervously asks for Christmas Day.",
 3:"Comes home from church with Tim, makes the punch and proposes a toast to Scrooge despite his wife’s anger.",
-4:"Returns from visiting the grave and breaks down: “My little, little child!”",
+4:"Comes home from seeing where Tim will be buried, and breaks down: “My little, little child!”",
 5:"Arrives late, expects to be sacked, and is given a raise and a warmer office."},
 key:["q07","q39","q43","q63","q64"],
 readings:[
@@ -80,7 +80,7 @@ role:"Bob’s wife, who runs the household on very little, makes the Christmas d
 arc:"unchanged",path:["","","cooks","comforts",""],
 prop:"The pudding, smelling like a washing-day",
 first:"q38",
-summary:"Mrs Cratchit’s skill and labour keep the family’s Christmas going: the “twice-turned gown”, the goose “eked out” with apple-sauce and potatoes, the pudding. When Bob toasts Scrooge she calls him an “odious, stingy, hard, unfeeling man”, so the family does not speak with one voice about poverty and its causes. In the future she hides her grief so Bob will not see it.",
+summary:"Mrs Cratchit works hard to make the family’s Christmas: the “twice-turned gown”, the goose “eked out” with apple-sauce and potatoes, the pudding. When Bob toasts Scrooge she calls him an “odious, stingy, hard, unfeeling man”, so the family does not agree about him. In the future she hides her grief so Bob will not see it.",
 byAct:{3:"Prepares the dinner, worries over the pudding and objects angrily to the toast, then drinks to Scrooge for Bob’s sake and the day’s.",4:"Sews by the fire and hides her tears for Tim so Bob will not see them."},
 key:["q38","q40","q46"],
 readings:[
@@ -95,11 +95,11 @@ role:"Bob’s youngest son, who is disabled and ill. The Ghost of Christmas Pres
 arc:"between",path:["","","blesses","is mourned","lives"],
 prop:"The little crutch",
 first:"q42",
-summary:"Tim makes the cost of neglect personal. Scrooge has talked about the poor as numbers; Tim is one particular child Scrooge comes to care about. Dickens gives him the book’s blessing, “God bless us every one!”, and a wish that people in church will remember who made “lame beggars walk, and blind men see”. In Stave 4 only his “crutch without an owner” remains. In Stave 5 the narrator tells us he did not die.",
-byAct:{3:"Rides home on Bob’s shoulder, sits on his little stool by the fire and blesses the family. Scrooge asks whether he will live.",4:"Absent. The family grieves, and his crutch is “carefully preserved”.",5:"He “did not die”: Scrooge becomes a second father to him."},
+summary:"In Stave 1 Scrooge talks about the poor as numbers. Tim is one child, and Scrooge comes to care about him. Dickens gives him the book’s blessing, “God bless us every one!”, and a wish that people in church will remember who made “lame beggars walk, and blind men see”. The Spirit warns of “a crutch without an owner”, and in Stave 4 his family are grieving for him. In Stave 5 the narrator tells us he did not die.",
+byAct:{3:"Rides home on Bob’s shoulder, sits on his little stool by the fire and blesses the family. Scrooge asks whether he will live.",4:"Absent. The family grieves, and Bob sits beside his body upstairs.",5:"He “did not die”: Scrooge becomes a second father to him."},
 key:["q42","q43","q44","q72","q77","q80"],
 readings:[
-{label:"One reading: the book’s heart",text:"Tim’s goodness and vulnerability make readers feel the stakes of Scrooge’s change."},
+{label:"One reading: the book’s heart",text:"We care about Tim, so we care whether Scrooge changes in time to save him."},
 {label:"Another reading: a symbol more than a boy",text:"Some critics argue that Tim is used to stand for the deserving poor. He has few lines and no diagnosis, and the text leaves his illness open."}],
 stretch:"Does Tim need to be so good for his life to matter?",
 foil:{id:"scrooge",why:"The poorest, weakest character blesses everyone; the richest blesses no one."}},
@@ -125,7 +125,7 @@ role:"The merchant young Scrooge was apprenticed to, who closes the warehouse on
 arc:"unchanged",path:["","dances","","",""],
 prop:"The fiddler’s music and the cold roast",
 first:"q28",
-summary:"Fezziwig is a foil drawn from the same world of commerce as Scrooge. His party costs “a few pounds of your mortal money”, but Scrooge himself explains why that misses the point: an employer “has the power to render us happy or unhappy”. Fezziwig’s generosity lies in attention, time and welcome as well as money, and the memory makes Scrooge want to say a word to his own clerk.",
+summary:"Fezziwig is a foil to Scrooge: another businessman, who treats his workers quite differently. His party costs “a few pounds of your mortal money”, but Scrooge himself explains why that misses the point: an employer “has the power to render us happy or unhappy”. He gives his workers time, attention and a welcome as well as money, and the memory makes Scrooge want to say a word to his own clerk.",
 byAct:{2:"Calls the apprentices to clear the warehouse, dances with Mrs Fezziwig and shakes hands with every guest at the door."},
 key:["q28","q29","q30"],
 readings:[
@@ -140,12 +140,12 @@ role:"The young woman Scrooge was engaged to, who releases him because love of m
 arc:"unchanged",path:["","releases","","",""],
 prop:"Her mourning-dress",
 first:"q31",
-summary:"Belle diagnoses Scrooge more clearly than anyone. She says a “golden” idol has replaced her and that “the master-passion, Gain” has absorbed his other hopes, and she traces it to fear of the world. Then Dickens shows her years later, a happy mother in a noisy, loving home: the life Scrooge gave up. This is the moment he cannot bear, and he tries to put out the Spirit’s light.",
+summary:"Belle understands Scrooge better than anyone. She says a “golden” idol has replaced her and that “the master-passion, Gain” has pushed out all his other hopes, and she thinks it began with fear of being poor. Then Dickens shows her years later, a happy mother in a noisy, loving home: the life Scrooge gave up. This is the moment he cannot bear, and he tries to put out the Spirit’s light.",
 byAct:{2:"Breaks the engagement in a sad, calm speech. Years later her husband tells her he saw Scrooge alone in his office while Marley lay dying."},
 key:["q31","q32","q33"],
 readings:[
 {label:"One reading: the cost of greed",text:"Belle shows what Scrooge lost: love, a family and a home full of children."},
-{label:"Another reading: greed grows from fear",text:"She says he fears the world too much. Dickens makes greed a defence before it becomes a vice."}],
+{label:"Another reading: greed grows from fear",text:"She says he fears the world too much. Perhaps he began saving money to feel safe."}],
 stretch:"Why does Dickens show Belle’s happy home, and not only the break-up?",
 foil:{id:"fred",why:"Both offer Scrooge love and family; he refuses both."}},
 
@@ -155,7 +155,7 @@ role:"The first Spirit, which takes Scrooge back to scenes from his own childhoo
 arc:"unchanged",path:["","shows","","",""],
 prop:"The extinguisher-cap Scrooge presses down on its light",
 first:"q18",
-summary:"The Spirit looks “like a child: yet not so like a child as like an old man”, a body that holds different ages at once, as memory does. A “bright clear jet of light” springs from its head. It says it has come for Scrooge’s “welfare” and his “reclamation”, and it shows without judging: the scenes do the work. When Scrooge cannot bear the light any longer he forces the cap down, but the light still streams out from under it.",
+summary:"The Spirit looks “like a child: yet not so like a child as like an old man”, a body that holds different ages at once, as memory does. A “bright clear jet of light” springs from its head. It says it has come for Scrooge’s “welfare” and his “reclamation”, and it shows him scenes and mostly lets him judge himself. When Scrooge cannot bear the light any longer he forces the cap down, but the light still streams out from under it.",
 byAct:{2:"Takes Scrooge to his school, to Fan, to Fezziwig’s ball and to Belle, then to Belle’s family years later."},
 key:["q18","q19","q20","q21","q22","q27"],
 readings:[
@@ -174,7 +174,7 @@ summary:"The Spirit fills Scrooge’s room with food and fire and greets him lik
 byAct:{3:"Turns Scrooge’s room into a feast, takes him through the Christmas streets to the Cratchits, Fred and far-off places, and ages through the night before showing the two children."},
 key:["q34","q35","q36","q37","q44","q45","q50","q51","q52"],
 readings:[
-{label:"One reading: generosity made visible",text:"The Spirit is what Christmas could be: abundance shared freely."},
+{label:"One reading: generosity made visible",text:"The Spirit is Christmas as it could be, with plenty for everyone and nobody counting."},
 {label:"Another reading: a judge in a green robe",text:"Its gentleness hides sharp teeth. Its rebukes are the angriest lines in the book."}],
 stretch:"Why does such a cheerful Spirit end the stave with its harshest words?",
 foil:{id:"scrooge",why:"The Spirit gives everything away; Scrooge has kept everything."}},
@@ -200,7 +200,7 @@ role:"Two wretched children the Ghost of Christmas Present reveals beneath its r
 arc:"unchanged",path:["","","appear","",""],
 prop:"The folds of the Spirit’s robe",
 first:"q49",
-summary:"Ignorance and Want are allegory: social problems made into children Scrooge has to look at. They are “Yellow, meagre, ragged, scowling, wolfish”, and they belong to “Man”, not to the Spirit. The Spirit warns most of all against the boy, “for on his brow I see that written which is Doom, unless the writing be erased.” Scrooge asks if they have nowhere to go and gets his own words back: “Are there no workhouses?”",
+summary:"Ignorance and Want are allegory: Dickens turns two social problems into children, so that Scrooge has to look at them. They are “Yellow, meagre, ragged, scowling, wolfish”, and they belong to “Man”, not to the Spirit. The Spirit warns most of all against the boy, “for on his brow I see that written which is Doom, unless the writing be erased.” Scrooge asks if they have nowhere to go and gets his own words back: “Are there no workhouses?”",
 byAct:{3:"Emerge from the Spirit’s robe as midnight approaches, clinging to it."},
 key:["q49","q50","q51","q52"],
 readings:[
@@ -215,7 +215,7 @@ role:"Two gentlemen collecting money to buy the poor food and fuel at Christmas.
 arc:"unchanged",path:["ask","","","","are paid"],
 prop:"Their books and papers",
 first:"q10",
-summary:"The collectors set the test that Scrooge fails and later passes. They ask for help with “common necessaries”; he answers with prisons, workhouses and the “surplus population”. In Stave 5 he whispers a sum to one of them that includes “back-payments”, and the gentleman is astonished. Giving happens quietly, without the spectacle of the visions.",
+summary:"The collectors set the test that Scrooge fails and later passes. They ask for help with “common necessaries”; he answers with prisons, workhouses and the “surplus population”. In Stave 5 he whispers a sum to one of them that includes “back-payments”, and the gentleman is astonished. He gives quietly, with nobody else listening.",
 byAct:{1:"Ask Scrooge for a Christmas donation and are told to try the prisons and the Union workhouses.",5:"One is met in the street and promised a large gift."},
 key:["q10","q11","q73"],
 readings:[
@@ -230,12 +230,12 @@ role:"A receiver of stolen goods and three people who bring him things taken fro
 arc:"unchanged",path:["","","","sell",""],
 prop:"The bed-curtains, rings and all",
 first:"q58",
-summary:"In a filthy shop in a foul part of town, the charwoman, the laundress Mrs Dilber and the undertaker’s man sell the dead man’s things to Old Joe, down to his bed-curtains and the shirt he was to be buried in. They laugh about it. The charwoman even repeats the dead man’s own principle: “Every person has a right to take care of themselves.” Death becomes nothing but trade, which is what Scrooge’s life made it.",
+summary:"In a filthy shop in a foul part of town, the charwoman, the laundress Mrs Dilber and the undertaker’s man sell the dead man’s things to Old Joe, down to his bed-curtains and the shirt he was to be buried in. They laugh about it. The charwoman even repeats the dead man’s own principle: “Every person has a right to take care of themselves.” They treat a death as a chance to make money, which is how Scrooge treated everything.",
 byAct:{4:"Meet in Old Joe’s shop, unpack their bundles and haggle over the dead man’s belongings."},
-key:["q57","q58"],
+key:["q58","q59"],
 readings:[
-{label:"One reading: Scrooge’s values come home",text:"They treat him as he treated everyone: as a source of profit."},
-{label:"Another reading: poverty, not wickedness",text:"They are poor and hungry. Dickens makes the scene disgusting, but he does not let readers simply despise them."}],
+{label:"One reading: Scrooge’s values come home",text:"They treat him as he treated everyone, and make what money they can out of him."},
+{label:"Another reading: they are poor",text:"They are poor and hungry. Dickens makes the scene disgusting, but he does not let readers simply despise them."}],
 stretch:"Who is more to blame for this scene: the thieves, or the man they rob?",
 foil:{id:"bob",why:"After a death, one household grieves and one shop counts its takings."}}
 ];
