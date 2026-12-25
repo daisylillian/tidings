@@ -90,6 +90,7 @@
   /* draft, revise, compare: the struck-out page and the fair copy */
   drc:G("rotate(-9 24 34)",W("#ddcb9d","M7 10H39V54H7Z")+D("M12 18H34M12 25H34M12 32H34M12 39H28",1.6)+D("M10.6 21L35 15.6M10.6 35L35 29",2,"#a3242c"))+G("rotate(5 42 36)",W("#f6eed8","M26 14H58V59H26Z")+D("M31 23H53M31 30H53M31 37H53M31 44H46",1.8)+D("M46 51l2.6 3L54 47.6",2.2,"#4f7a5c")),
   /* first sentences: an open door with the light coming out */
+  leap:W(SNOW,"M4 50Q14 44 24 50V60H4ZM40 44Q50 38 60 44V60H40Z")+W("#fbf6e6","M8 24H22V46H8Z")+D("M11 29H19M11 33H19M11 37H17",1.2)+D("M20 24C26 6 40 6 48 26",1.8)+D("M42.500 21.500L48.300 27L51 19.500",1.8)+W("#7b4c3a","M42 30H57V44H42Z")+D("M49.500 30V44M45 33.500H47M52 33.500H54.500",1),
   open:W("#7b4c3a","M14 6H50V58H14Z")+W("#f6d98a","M18 10H46V58H18Z")+W("#4f7a5c","M18 10L33 15V62L18 58Z")+C("qr",29.4,37,1.7)+D("M36 26H43M36 33H43M36 40H41",2)+W(SNOW,"M7 58Q20 54 32 58T57 58V61H7Z"),
   context:S.pudding(),check:S.scales(),fix:S.lens(),timed:S.watch()};
  ART.write={};for(const k in WR)ART.write[k]=emb(WR[k],"em-w-"+k);

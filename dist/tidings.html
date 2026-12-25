@@ -4328,6 +4328,44 @@ html[data-calm] .fz *{animation:none!important}@media (prefers-reduced-motion:re
 }
 @media (min-width:1100px){#v-games .gt .choices.faces:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+/* Eight for the tree: the tree, the lines and the questions side by side on a wide page; the tree above them on a phone */
+.e8{display:grid;gap:18px 30px;margin-top:14px}
+.e8-tree{text-align:center}.e8-tree .xtree{display:block;width:100%;max-width:250px;height:auto;margin:0 auto}
+.e8-tree .row{justify-content:center}.e8-say{margin:8px 0 10px}
+.e8-lines h3,.e8-qs h3{margin:0 0 4px}.e8-lines ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:5px 10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.e8-l{display:flex;gap:10px;align-items:center;width:100%;height:100%;min-height:44px;text-align:left;padding:6px 11px 6px 8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;line-height:1.3}
+.e8-l:hover:not([disabled]){border-color:var(--ink)}.e8-l[disabled]{cursor:default}.e8-l[disabled]:not(.on){color:var(--muted)}
+.e8-l.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.e8-n{flex:0 0 24px;height:24px;border-radius:50%;border:1.3px solid var(--rule-2);display:grid;place-items:center;font-size:max(var(--fs-min,0px),.82rem);font-weight:600;line-height:1}
+.on>.e8-n{background:var(--red);border-color:var(--red);color:var(--card)}
+.e8-t{min-width:0}.e8-q{display:block}.e8-l small{display:block;color:var(--muted);font-size:max(var(--fs-min,0px),.82rem)}
+.e8-qs ul{list-style:none;margin:0;padding:0}.e8-qs li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:0 9px;padding:6px 0;border-top:1px solid var(--rule);line-height:1.3;color:var(--muted)}
+.e8-qs li::before{content:"";grid-row:1/3;width:9px;height:14px;margin-top:3px;border-radius:50% 50% 50% 50%/65% 65% 38% 38%;border:1.3px solid var(--rule-2)}
+.e8-qs li.half::before{border-color:var(--gilt);background:linear-gradient(to top,var(--gilt) 42%,transparent 42%)}.e8-qs li.lit::before{border-color:var(--gilt);background:var(--gilt)}
+.e8-qs b{font-weight:500;color:var(--ink)}.e8-qs span{font-size:max(var(--fs-min,0px),.82rem)}
+.e8-opts{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.e8-opts .e8-l{height:auto}.e8-opts .right .e8-l{border-color:var(--good);box-shadow:none;background:color-mix(in oklab,var(--good) 12%,var(--card));color:var(--ink)}.e8-opts .right .on>.e8-n{background:var(--good);border-color:var(--good)}
+.e8-opts .out .on.e8-l{border-color:var(--gilt);box-shadow:none}.e8-opts .out .on>.e8-n{background:var(--gilt);border-color:var(--gilt)}.e8-w{margin:4px 0 0 34px;font-size:.96rem;line-height:1.4}
+.e8-bar{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin:0 0 8px;padding:7px 10px;background:var(--card);border:1px solid var(--rule)}
+.e8-bar span{display:flex;gap:6px;margin-left:auto}.e8-bar i{width:9px;height:14px;border-radius:50% 50% 50% 50%/65% 65% 38% 38%;border:1.3px solid var(--rule-2)}.e8-bar i.half{border-color:var(--gilt);background:linear-gradient(to top,var(--gilt) 42%,transparent 42%)}.e8-bar i.lit{border-color:var(--gilt);background:var(--gilt)}
+@media (min-width:700px){.e8-bar{display:none}}
+@media (min-width:700px) and (max-width:1100px){.e8{grid-template-columns:240px minmax(0,1fr)}.e8-lines{grid-row:1/3;grid-column:2}}
+@media (min-width:1101px){.e8{grid-template-columns:270px minmax(0,1fr) 220px;align-items:start}.e8-tree{position:sticky;top:10px}.e8-qs{position:sticky;top:10px}}
+.xt-c.lit .xt-f{transform-box:fill-box;transform-origin:50% 100%;animation:e8-fl 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
+@keyframes e8-fl{0%,100%{transform:scale(1)}30%{transform:scale(.93,1.07)}62%{transform:scale(1.05,.94)}}
+html[data-calm] .xt-f{animation:none!important}@media (prefers-reduced-motion:reduce){.xt-f{animation:none!important}}
+@media print{.e8-tree{display:none}}
+
+/* Out of the extract: the line you are given, three places to go, and the sentence that joins them */
+.lp-from{display:grid;gap:12px 24px}.lp-from .gt-sl{margin:0;max-width:300px}.lp-pq{margin:0 0 10px;color:var(--muted)}.lp-q{margin:0 0 4px;font-family:var(--f-poster);font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.25;border:0;padding:0}
+.lp-ask{margin-top:18px}.lp-to{display:grid!important;gap:12px;grid-template-columns:minmax(0,1fr)!important}
+.lp-o{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:10px;font-weight:400;line-height:1.4}.lp-o[disabled]{opacity:1!important}
+.lp-pic .slide{display:block;border-width:3px}.lp-pic svg{display:block;width:100%;height:auto}.lp-t{display:grid;gap:3px}.lp-t small{color:var(--muted);font-size:max(var(--fs-min,0px),.86rem)}.lp-l{font-family:var(--f-poster);font-size:1.1rem;line-height:1.3}.lp-t b{font-weight:600;margin-top:4px}.lp-o.right b{color:var(--good)}.lp-o.mine{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.lp-br{margin-top:18px;padding:14px 0 2px;border-top:2px solid var(--red)}.lp-br>p:not(.note){font-family:var(--f-poster);font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.5;max-width:60em;margin:0 0 8px}
+.lp-j{background:linear-gradient(var(--red),var(--red)) 0 100%/100% 2px no-repeat;padding-bottom:1px;animation:lp-join 1.1s ease-out .25s both}@keyframes lp-join{from{background-size:0 2px}to{background-size:100% 2px}}
+html[data-calm] .lp-j{animation:none!important}@media (prefers-reduced-motion:reduce){.lp-j{animation:none!important}}
+@media (min-width:760px){.lp-from{grid-template-columns:minmax(200px,280px) minmax(0,1fr);align-items:start}.lp-to{grid-template-columns:repeat(3,minmax(0,1fr))!important}.lp-o{grid-template-columns:minmax(0,1fr);align-content:start}.lp-pic{max-width:190px}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -4597,7 +4635,7 @@ const ART={
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={review:"review",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
+ const GM={review:"review",eight:"tree",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */
@@ -5167,6 +5205,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   /* draft, revise, compare: the struck-out page and the fair copy */
   drc:G("rotate(-9 24 34)",W("#ddcb9d","M7 10H39V54H7Z")+D("M12 18H34M12 25H34M12 32H34M12 39H28",1.6)+D("M10.6 21L35 15.6M10.6 35L35 29",2,"#a3242c"))+G("rotate(5 42 36)",W("#f6eed8","M26 14H58V59H26Z")+D("M31 23H53M31 30H53M31 37H53M31 44H46",1.8)+D("M46 51l2.6 3L54 47.6",2.2,"#4f7a5c")),
   /* first sentences: an open door with the light coming out */
+  leap:W(SNOW,"M4 50Q14 44 24 50V60H4ZM40 44Q50 38 60 44V60H40Z")+W("#fbf6e6","M8 24H22V46H8Z")+D("M11 29H19M11 33H19M11 37H17",1.2)+D("M20 24C26 6 40 6 48 26",1.8)+D("M42.500 21.500L48.300 27L51 19.500",1.8)+W("#7b4c3a","M42 30H57V44H42Z")+D("M49.500 30V44M45 33.500H47M52 33.500H54.500",1),
   open:W("#7b4c3a","M14 6H50V58H14Z")+W("#f6d98a","M18 10H46V58H18Z")+W("#4f7a5c","M18 10L33 15V62L18 58Z")+C("qr",29.4,37,1.7)+D("M36 26H43M36 33H43M36 40H41",2)+W(SNOW,"M7 58Q20 54 32 58T57 58V61H7Z"),
   context:S.pudding(),check:S.scales(),fix:S.lens(),timed:S.watch()};
  ART.write={};for(const k in WR)ART.write[k]=emb(WR[k],"em-w-"+k);
@@ -5834,6 +5873,30 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
   "Stave 5 in one drawing: Scrooge at his window, the boy with the prize turkey, the charity collector, Fred’s open door, Bob running late, and Scrooge with Tiny Tim.");
 })();
 
+/* EIGHT FOR THE TREE
+   · ART.xtree(on, lit, star)  a candlelit tree: on = eight booleans (a bauble hung or an empty hook), lit = ten numbers (0 unlit, 1 half,
+     2 burning), star = every candle burning. Baubles take their numbers from the list beside the tree. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit)return;
+ const {D,W,hatch}=ART.kit,INK=ART.kit.INK;
+ /* four skirts of branches, widest at the foot; each ends in points that carry the candles */
+ const TIERS=[[62,150,52,5],[112,212,82,6],[170,280,112,7],[232,350,142,8]];
+ const skirt=([y0,y1,r,n])=>{let d=`M150 ${y0}C${150+r*.32} ${y0+(y1-y0)*.5} ${150+r*.7} ${y1-20} ${150+r} ${y1-4}`;const s=2*r/n;for(let i=0;i<n;i++){const x=150+r-s*i;d+=`Q${x-s*.5} ${y1+15} ${x-s} ${y1-4}`}return d+`C${150-r*.7} ${y1-20} ${150-r*.32} ${y0+(y1-y0)*.5} 150 ${y0}Z`};
+ const BAUBLES=[[150,122],[112,178],[186,182],[84,246],[150,250],[216,248],[106,318],[196,320]];
+ const CANDLES=[[104,146],[196,146],[76,208],[150,206],[224,208],[50,274],[118,276],[182,276],[250,274],[150,344]];
+ const PAINT=["var(--wa-red)","#d9b45a","#5f7f9b","var(--wa-red)","#d9b45a","var(--wa-red)","#5f7f9b","#d9b45a"];
+ const candle=([x,y],l,i)=>`<g class="xt-c${l>1?" lit":l?" half":""}">${l>1?`<circle cx="${x}" cy="${y-24}" r="17" style="fill:#f7d778;opacity:.34"/>`:""}<path d="M${x-8} ${y}Q${x} ${y+5} ${x+8} ${y}" style="fill:none;stroke:${INK};stroke-width:1.6"/><rect x="${x-3.2}" y="${y-17}" width="6.4" height="18" style="fill:#fbf6e6;stroke:${INK};stroke-width:1"/>${l?`<path class="xt-f" style="fill:#f0b545;stroke:${INK};stroke-width:.8;--i:${i}" d="${l>1?`M${x} ${y-35}C${x+5} ${y-28} ${x+5} ${y-20} ${x} ${y-19}C${x-5} ${y-20} ${x-5} ${y-28} ${x} ${y-35}Z`:`M${x} ${y-26}C${x+2.6} ${y-23} ${x+2.4} ${y-19} ${x} ${y-18.500}C${x-2.4} ${y-19} ${x-2.6} ${y-23} ${x} ${y-26}Z`}"/>`:`<path d="M${x} ${y-17}V${y-20}" style="stroke:${INK};stroke-width:1.2"/>`}</g>`;
+ const bauble=([x,y],on,i)=>on?`<g class="xt-b"><path d="M${x} ${y-18}V${y-12}" style="stroke:${INK};stroke-width:1.2"/><circle cx="${x}" cy="${y}" r="12.500" style="fill:${PAINT[i]};stroke:${INK};stroke-width:1.4"/><path d="M${x-7} ${y-4}Q${x-5} ${y-8} ${x-1} ${y-9}" style="fill:none;stroke:#fff;stroke-width:1.6;opacity:.75"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font:600 13px var(--f-body);fill:${PAINT[i]==="#d9b45a"?INK:"#fffaf0"}">${i+1}</text></g>`
+  :`<path d="M${x} ${y-18}V${y-9}C${x} ${y-3} ${x+6} ${y-3} ${x+6} ${y-8}" style="fill:none;stroke:#f3e7c4;stroke-width:1.6;opacity:.8"/>`;
+ ART.xtree=(on,lit,star)=>`<svg class="st xtree" viewBox="0 0 300 424" role="img" aria-label="A tree with ${on.filter(Boolean).length} of 8 lines hung on it, and ${lit.filter(x=>x>1).length} of 10 candles burning">`
+  +W("#8a6a48","M138 340H162V384H138Z")
+  +[...TIERS].reverse().map((t,i)=>W(["#2f5f45","#346a4c","#3a7453","#40805b"][i],skirt(t))+hatch(`M150 ${t[0]}C${150+t[2]*.32} ${t[0]+(t[1]-t[0])*.5} ${150+t[2]*.7} ${t[1]-20} ${150+t[2]} ${t[1]-4}L150 ${t[1]-4}Z`,.35)).join("")
+  +`<g class="xt-s${star?" lit":""}">${star?'<circle cx="150" cy="46" r="34" style="fill:#f7d778;opacity:.35"/>':""}<path d="M150 20L157 39L177 40L161 52L167 72L150 60L133 72L139 52L123 40L143 39Z" style="fill:${star?"#f0b545":"#efe4c6"};stroke:${INK};stroke-width:1.5;stroke-linejoin:round"/></g>`
+  +CANDLES.map((c,i)=>candle(c,lit[i],i)).join("")+BAUBLES.map((b,i)=>bauble(b,on[i],i)).join("")
+  +W("var(--wa-red)","M112 376H188L180 414H120Z")+D("M110 376H190",3)+D("M116 392H184",1.1)
+  +"</svg>";
+})();
+
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
@@ -6252,6 +6315,37 @@ const FIXES=[
 {wrong:"Dickens tells us what illness Tim has.",right:"The book shows he is disabled and ill but names no diagnosis. Medical guesses are only guesses."},
 {wrong:"The turkey is the main proof that Scrooge has changed.",right:"It is the first sign. The raise, the coal and becoming a second father to Tim show the change lasts."},
 {wrong:"All Victorians thought the poor deserved the workhouse.",right:"The Poor Law had opponents at the time. Dickens was one of many critics."}];
+
+/* Eight for the tree (games.eight): twenty-five lines, and what each one proves for each past question it reaches.
+   qid a line in the bank; on {past-question id: one short sentence, starting with what the line shows}.
+   A line is listed under a question only when it would earn its place in that answer. Readings, not facts, are worded as readings. */
+const EIGHT=[
+{qid:"q04",on:{"2022-ss":"He is shut in, and he did the shutting. An oyster may also have something worth finding inside.","spec-ss":"The shell is his own. Nobody has put him outside society; he has closed the door on it."}},
+{qid:"q07",on:{"2023-ss":"Scrooge can afford the coal. He would rather see his clerk shiver than spend it.","2020-ss":"The poor suffer in small, daily ways, a few feet from money.","2017-ss":"We meet Bob’s cold before we meet his family, so we know what he goes home from."}},
+{qid:"q08",on:{"2025-ss":"Fred lists what kindness is made of, and money is not on the list.","2021-ss":"He thinks happiness is something people make together at one time of year.","spec-ss":"This is the company Scrooge is refusing to keep."}},
+{qid:"q09",on:{"2025-ss":"Everybody is on the same journey, so kindness is only fair.","2024-ss":"Scrooge hears the lesson from Fred on the first evening, and needs a night of Spirits to learn it.","2020-ss":"Fred says that people below you are not “another race of creatures”.","spec-ss":"Scrooge behaves as if he were travelling alone."}},
+{qid:"q11",on:{"2020-ss":"People who are poor become a number that is too large.","2024-ss":"He says it in Stave 1 and hangs his head when he hears it again in Stave 3.","2019-ss":"The Ghost of Christmas Present teaches him by giving him his own words back.","2017-ss":"Once he has seen Tiny Tim, he knows whose name is in the “surplus”."}},
+{qid:"q15",on:{"2023-ss":"Marley’s greed did not end with his life. It became the thing he has to drag.","2019-ss":"The first ghost teaches by showing Scrooge his own future.","2018-ss":"The fear is of a punishment that he is already making for himself.","2024-ss":"The first lesson is that a man is responsible for what he forges, “link by link”."}},
+{qid:"q16",on:{"2025-ss":"Marley changes what “business” means: it is other people.","2024-ss":"This is the lesson in four words. The rest of the book makes Scrooge feel it.","2019-ss":"Marley says plainly what the three Spirits will go on to show.","2023-ss":"Greed made him mistake his trade for his work."}},
+{qid:"q22",on:{"2022-ss":"Loneliness began as something done to him. The word “neglected” puts the blame on others.","2025-ss":"He was treated unkindly first, which may explain why he has none to give.","2024-ss":"He learns to be sorry for a child before he learns to be sorry for Tim.","2019-ss":"The first Spirit softens him with a memory, not a threat.","spec-ss":"He was outside the party long before he chose to be."}},
+{qid:"q25",on:{"2025-ss":"His first kind wish is a small one, for the boy who sang at his door.","2024-ss":"He regrets something he did only hours ago, so the lesson has begun to work.","2019-ss":"One scene from his childhood has done what the collectors could not."}},
+{qid:"q29",on:{"2021-ss":"Happiness at work is in one man’s gift, and it need cost very little.","2025-ss":"Fezziwig’s kindness is in “words and looks”, not in what he spends.","2024-ss":"Scrooge says this aloud, then thinks of his own clerk.","2020-ss":"An employer can make a poor man’s day light or heavy."}},
+{qid:"q32",on:{"2023-ss":"“Engrosses” means that greed has taken all of him, and left no room for Belle.","2022-ss":"He loses the one person who chose him, and he lets her go.","2021-ss":"One passion has pushed out the happiness that he might have had."}},
+{qid:"q39",on:{"2020-ss":"The joke is that a shilling was called a “bob”, and fifteen of them is all that a week’s work brings home.","2017-ss":"A large family lives on what he “pocketed”, so every meal is a sum.","2023-ss":"We are told exactly what Scrooge pays, and left to judge it."}},
+{qid:"q41",on:{"2021-ss":"The cups are cheap and the pleasure is not.","2017-ss":"They have two tumblers and a cup with no handle, and nobody complains.","2020-ss":"Dickens shows how little they own without letting us look down on them."}},
+{qid:"q44",on:{"2017-ss":"The family will keep the crutch, because it is what they have left of him.","2020-ss":"Poverty can kill a child, and the line says it without using the word.","2019-ss":"The Spirit answers his question with a picture of an empty chimney-corner.","2018-ss":"His fear here is for somebody else, which is new.","2024-ss":"He asks because he has begun to care about the answer."}},
+{qid:"q46",on:{"2025-ss":"Bob’s toast is kind to a man who has not earned it. Mrs Cratchit says so.","2017-ss":"She puts the family’s anger into words, and then drinks for Bob’s sake.","2020-ss":"“Indeed!” is what the poor think and do not usually say to an employer.","2023-ss":"The feast is small because of the man they are toasting."}},
+{qid:"q50",on:{"2020-ss":"Two children stand for all the poor whom society has failed to teach or feed.","2024-ss":"The lesson widens from one family to everybody.","2019-ss":"The Spirit shows him, last of all, what his words in Stave 1 add up to."}},
+{qid:"q55",on:{"2018-ss":"He says it himself. The last Spirit frightens him most because it will not explain.","2019-ss":"He is afraid, and he still asks it to lead on, because he hopes “to live to be another man”."}},
+{qid:"q57",on:{"2023-ss":"The men he traded with work out what his funeral will cost. That is how he taught them to think.","2022-ss":"They will go “if a lunch is provided”, and not for him.","spec-ss":"He belonged to their world, and it hardly notices that he has left."}},
+{qid:"q59",on:{"2022-ss":"Three words in a row for what nobody was there to do.","2018-ss":"What frightens him is dying with nobody there.","2023-ss":"All his money cannot make one person sit beside him.","spec-ss":"Society treats him in death as he treated it in life.","2024-ss":"He sees where his choices lead, before he will admit whose body it is."}},
+{qid:"q65",on:{"2018-ss":"Under the fear is a hope: “May” would mean there is still time.","2019-ss":"The Spirit does not answer, so he has to work out the lesson alone.","2024-ss":"He has understood that the future depends on what he does."}},
+{qid:"q68",on:{"2024-ss":"The lesson becomes a promise, and it covers the whole year.","2019-ss":"He says next that all three Spirits “shall strive within” him.","2018-ss":"He makes the vow at his own grave, so fear is part of it.","2025-ss":"Kindness is to be a habit, not a day."}},
+{qid:"q70",on:{"2021-ss":"The first of a run of comparisons. He is so happy that one will not do.","2018-ss":"Marley’s chain was heavy, and so was the fear. Both have gone."}},
+{qid:"q74",on:{"2022-ss":"The man who shut everybody out has to ask to come in.","spec-ss":"He is the outsider at the door now, and one question ends it.","2021-ss":"His happiness is complete when he has somebody to share it with.","2025-ss":"Fred’s answer is a welcome, with no word of blame."}},
+{qid:"q75",on:{"2017-ss":"The family’s struggle was made by a wage, and a wage is what eases it.","2020-ss":"Dickens gives a practical answer, which is better pay.","2025-ss":"His kindness has turned into something Bob can count on.","2024-ss":"He has learned to use the power that he saw in Fezziwig.","2023-ss":"The money has not gone. It has started to move."}},
+{qid:"q77",on:{"2025-ss":"His kindness lasts for years, and Tim lives to receive it.","2017-ss":"The struggle ends when somebody with power decides that it should.","2022-ss":"The man who would not dine with his nephew is now part of a family.","spec-ss":"The outsider has a place at the Cratchits’ side."}}
+];
 
 /* ESSAYS: whole answers, written for this guide. Every quotation is word for word in the novella. Two of them answer the same question,
    paragraph for paragraph, so they can be read side by side (pair). lvl is the level the essay is written to show (LEVELS), never a grade.
@@ -7113,6 +7207,62 @@ const LANTERN={
 "5.5":{start:"When Bob arrives late for work,",use:["pretends","salary","friend"]},
 "5.6":{start:"By the end of the novella, Scrooge has become",use:["second father","kept his word","community"]}
 };
+
+/* Out of the extract (write.leap): one for each past question. pq the question, m the moment the extract comes from, from a line in it, see what
+   that line shows. to: three moments from elsewhere, each with m, q (a line there), k best, also or hard, and t why. bridge: a model
+   sentence or two in three parts; the middle part is the join, which the page underlines. Readings, not rules. */
+const LEAPS=[
+{pq:"2025-ss",m:"3.3",from:"A Merry Christmas to us all, my dears. God bless us!",see:"Bob’s family have very little, and they wish everybody well.",
+ to:[{m:"5.5",k:"best",q:"I’ll raise your salary",t:"The same family, two staves later. The man they toasted has learned to be kind to them, so you can show kindness spreading."},
+  {m:"2.4",k:"also",q:"The happiness he gives, is quite as great as if it cost a fortune.",t:"An employer who was kind. It lets you say that kindness was always possible for a man of business."},
+  {m:"4.3",k:"hard",q:"He frightened every one away from him when he was alive",t:"A life with no kindness in it. It works as a contrast, but it can turn into a paragraph about Scrooge’s death."}],
+ bridge:["In the extract the Cratchits wish well to a world that has given them very little.","By Stave 5 their kindness has reached the man who kept them poor:","“I’ll raise your salary” turns a Christmas toast into something Bob can live on."]},
+{pq:"2024-ss",m:"4.3",from:"The case of this unhappy man might be my own.",see:"Scrooge is close to the lesson, but he still says “might”.",
+ to:[{m:"1.5",k:"best",q:"I wear the chain I forged in life",t:"Marley told him the same thing on the first night. Put them together and you can measure how much has sunk in."},
+  {m:"3.6",k:"also",q:"Are there no workhouses?",t:"The lesson before this one, taught with his own words. Good for showing that each Spirit teaches in a different way."},
+  {m:"5.2",k:"hard",q:"It’s twice the size of Tiny Tim.",t:"He is enjoying what he has learned. You would have to explain what the lesson was before the joke could prove it."}],
+ bridge:["Watching the thieves, Scrooge admits that this man’s case “might be my own”.","Marley gave him the same warning in Stave 1, when he would not hear it:","“I wear the chain I forged in life” is a lesson that takes three more visits to learn."]},
+{pq:"2023-ss",m:"2.5",from:"Another idol has displaced me",see:"Belle says that money has become the thing he worships.",
+ to:[{m:"4.3",k:"best",q:"to profit us when he was dead",t:"The end of the same story. He gave up Belle for profit, and in the end he is only a profit to somebody else."},
+  {m:"1.1",k:"also",q:"Even the blind men’s dogs appeared to know him",t:"What greed has made of him by the time the book opens: something to be pulled away from."},
+  {m:"3.1",k:"hard",q:"a glowing torch, in shape not unlike Plenty’s horn",t:"Generosity is the opposite of greed, but the question asks what greed does. You would need another step to get there."}],
+ bridge:["Belle leaves because “another idol” has taken her place.","Dickens shows what that idol pays him in Stave 4, when","thieves laugh that he drove everyone away “to profit us when he was dead”."]},
+{pq:"2022-ss",m:"2.2",from:"a lonely boy was reading near a feeble fire",see:"The young Scrooge has been left behind by everybody.",
+ to:[{m:"1.1",k:"best",q:"secret, and self-contained, and solitary as an oyster",t:"The boy was left alone and the man chooses to be. That change is an argument, and it needs both moments."},
+  {m:"5.4",k:"also",q:"Will you let me in, Fred?",t:"The end of his loneliness. He has to ask, which shows that being alone was never all other people’s doing."},
+  {m:"2.4",k:"hard",q:"In they all came, one after another",t:"A room full of company. It is a contrast, but you would have to say what the crowd tells us about the lonely boy."}],
+ bridge:["The boy by the “feeble fire” has not chosen to be alone.","The man we met in Stave 1 has:","“solitary as an oyster” suggests that he has made a shell out of what was done to him."]},
+{pq:"2021-ss",m:"2.4",from:"In came Mrs. Fezziwig, one vast substantial smile.",see:"Joy here is big, shared and slightly ridiculous.",
+ to:[{m:"3.3",k:"best",q:"as well as golden goblets would have done",t:"The Cratchits have almost nothing and the joy is the same. Now you can argue about where happiness comes from."},
+  {m:"5.1",k:"also",q:"I am as light as a feather",t:"Scrooge’s own joy at last. It shows that the ball gave him something to remember."},
+  {m:"4.5",k:"hard",q:"The only emotion that the Ghost could show him, caused by the event, was one of pleasure.",t:"A happy moment caused by a death. It is a clever choice if you can handle it, because it shows joy in the wrong place."}],
+ bridge:["At Fezziwig’s the joy comes with a ballroom and a feast.","The Cratchits show that it can do without them:","two tumblers and a cup with no handle serve “as well as golden goblets would have done”."]},
+{pq:"2020-ss",m:"3.6",from:"This boy is Ignorance. This girl is Want.",see:"The children are signs as well as people: they stand for all the poor.",
+ to:[{m:"1.3",k:"best",q:"decrease the surplus population",t:"Scrooge’s answer to the poor before he had seen any of them. The children are what that sentence looks like."},
+  {m:"3.3",k:"also",q:"a crutch without an owner, carefully preserved",t:"One poor child with a name and a family. It turns a big idea into somebody you would miss."},
+  {m:"5.2",k:"hard",q:"I’ll send it to Bob Cratchit’s!",t:"One family is fed. You would have to admit that a turkey does not answer Ignorance and Want, which could be a good point."}],
+ bridge:["Ignorance and Want have no family and no home, only labels.","In Stave 1 Scrooge talked about the poor in the same way,","as a “surplus population”, and now Dickens makes him look at it."]},
+{pq:"2019-ss",m:"1.5",from:"I wear the chain I forged in life",see:"The first ghost teaches by showing him a consequence.",
+ to:[{m:"4.7",k:"best",q:"I am not the man I was.",t:"The result. If the first ghost is the warning, this is Scrooge telling the last one that it has worked."},
+  {m:"3.3",k:"also",q:"tell me if Tiny Tim will live",t:"A change of feeling in the middle of the book. It proves that he was changing before he was frightened by the grave."},
+  {m:"2.1",k:"hard",q:"a bright clear jet of light",t:"It describes a ghost and not what the ghost does to Scrooge. Go on to the cap that he tries to press down over it."}],
+ bridge:["Marley shows Scrooge a chain that he “forged in life”.","Three Spirits later, Scrooge answers him:","“I am not the man I was” claims that a chain can be put down."]},
+{pq:"2018-ss",m:"4.1",from:"I fear you more than any spectre I have seen.",see:"Scrooge says that he is afraid, and does not hide it.",
+ to:[{m:"1.5",k:"best",q:"There’s more of gravy than of grave about you",t:"He was afraid then too, and covered it with a joke. The two together show that he has become honest about fear."},
+  {m:"4.7",k:"also",q:"Am I that man who lay upon the bed?",t:"The fear gets a name. It comes from the same stave, so add something from an earlier one as well."},
+  {m:"5.1",k:"hard",q:"I am as merry as a schoolboy",t:"His fear has gone. You would have to explain what it has left behind, or this becomes a paragraph about joy."}],
+ bridge:["In Stave 4 Scrooge tells the Phantom that he fears it.","This is new, because in Stave 1 he hid the same feeling behind a pun:","“more of gravy than of grave” is the joke of a frightened man."]},
+{pq:"2017-ss",m:"3.3",from:"a small pudding for a large family",see:"Everybody notices how little there is, and nobody says so.",
+ to:[{m:"1.1",k:"best",q:"Scrooge kept the coal-box in his own room",t:"The cause. It shows that the family’s struggle starts at Bob’s desk, with a choice that somebody makes."},
+  {m:"4.6",k:"also",q:"My little, little child!",t:"What the struggle could cost them. It moves the paragraph from a small pudding to a lost son."},
+  {m:"2.4",k:"hard",q:"He has the power to render us happy or unhappy",t:"It is about a good employer, and no Cratchit is there. Use it to say what Bob deserves, and come straight back to him."}],
+ bridge:["Nobody will say that it is “a small pudding for a large family”.","Dickens has already shown us why it is small:","in Stave 1 “Scrooge kept the coal-box in his own room”, and Bob’s wages with it."]},
+{pq:"spec-ss",m:"1.1",from:"Nobody ever stopped him in the street",see:"The whole City keeps away from him, and he likes it.",
+ to:[{m:"5.3",k:"best",q:"regarded every one with a delighted smile",t:"The same streets, one night later. Dickens gives you a before and an after, so the comparison is ready made."},
+  {m:"4.2",k:"also",q:"It’s likely to be a very cheap funeral",t:"What being an outsider comes to. Even the men he did business with will hardly go."},
+  {m:"2.5",k:"hard",q:"Another idol has displaced me",t:"It explains why he ended up alone, but it is about one person and not about society. Say which you mean."}],
+ bridge:["In Stave 1 “Nobody ever stopped him in the street”.","Dickens sends him back to those streets on Christmas morning, where","he “regarded every one with a delighted smile” and finds that they will talk to him."]}
+];
 
 /* The big question for each stave on the Timeline, as Hereafter asks one of each act. The moments themselves come from
    PARTS (parts.js) and READING (reading.js), and each bank line is placed in its moment by where it falls in the text. */
@@ -9802,7 +9952,7 @@ const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","Timeline"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)]),[["lantern","Magic lantern"]]),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
- write:()=>[["write","Write"],["write.thesis","Thesis builder","Thesis"],["write.plan","Essay planner","Plan"],["write.worked","Worked examples","Examples"],["write.open","First sentences"],["write.upgrade","Sentence upgrade","Upgrade"],["write.context","Fold in the context","Fold in context"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise"],["write.timed","50 minutes"]],
+ write:()=>[["write","Write"],["write.thesis","Thesis builder","Thesis"],["write.plan","Essay planner","Plan"],["write.worked","Worked examples","Examples"],["write.open","First sentences"],["write.leap","Out of the extract"],["write.upgrade","Sentence upgrade","Upgrade"],["write.context","Fold in the context","Fold in context"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise"],["write.timed","50 minutes"]],
  exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["essays","Whole essays"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
@@ -12037,12 +12187,12 @@ CH.wqSet=t=>{V.wq=t.value;nbSet("wq",t.value);keepFocus(t.id)};
 const qBlock=()=>{const p=PQ(wqid());return p?`<blockquote class="pq-focus"><p class="pq-q">${rich(p.q)}</p></blockquote>`:""};
 const wcount=s=>{s=String(s||"").trim();return s?s.split(/\s+/).length:0};
 const WRITE_CARDS=[["thesis","Thesis builder","Build one sentence that answers the question.",()=>!!THS],["plan","Essay planner","A stance, three paragraphs and a rival reading, for one question.",()=>true],
- ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["open","First sentences","Three ways to begin an answer. Choose the one with somewhere to go.",()=>typeof OPENERS!=="undefined"&&OPENERS.length>0],["context","Fold in the context","One fact, three sentences. Which one uses it?",()=>typeof FOLDIN!=="undefined"&&FOLDIN.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
+ ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["open","First sentences","Three ways to begin an answer. Choose the one with somewhere to go.",()=>typeof OPENERS!=="undefined"&&OPENERS.length>0],["leap","Out of the extract","Where to go next in the novella, and how to join the two.",()=>typeof LEAPS!=="undefined"&&LEAPS.length>0],["context","Fold in the context","One fact, three sentences. Which one uses it?",()=>typeof FOLDIN!=="undefined"&&FOLDIN.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
  ["fix","Find and fix","An answer with mistakes that examiners often report. Find each one, say what is wrong and fix it.",()=>typeof FIXIT!=="undefined"&&FIXIT.length>0],["twoq","Two questions, one extract","The same lines, chosen for two different questions.",()=>typeof TWOQ!=="undefined"&&TWOQ.length>0],
  ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","50-minute practice","Plan, write and check against the clock.",()=>true]];
-const WRITE_GROUPS=[["Plan it","Decide what you think, then choose the moments that prove it.",["thesis","plan","twoq"]],["Write it","See how a paragraph is made, then make your own better.",["worked","open","upgrade","context","drc"]],["Check it","Find what is missing while there is still time to fix it.",["check","fix","timed"]]];
+const WRITE_GROUPS=[["Plan it","Decide what you think, then choose the moments that prove it.",["thesis","plan","twoq"]],["Write it","See how a paragraph is made, then make your own better.",["worked","open","leap","context","upgrade","drc"]],["Check it","Find what is missing while there is still time to fix it.",["check","fix","timed"]]];
 /* has this tool anything saved in it? */
-const wrBegun=k=>{const v=nb({thesis:"thesis_text",plan:"plan2",worked:"worked",upgrade:"up_text",drc:"drc",check:"aocheck",fix:"fix",timed:"timed",context:"foldin_text",open:"openers_text"}[k]||"none"),some=x=>x&&typeof x==="object"?Object.values(x).some(some):typeof x==="string"?x.trim()!=="":false;return some(v)};
+const wrBegun=k=>{const v=nb({thesis:"thesis_text",plan:"plan2",worked:"worked",upgrade:"up_text",drc:"drc",check:"aocheck",fix:"fix",timed:"timed",context:"foldin_text",open:"openers_text",leap:"leap_text"}[k]||"none"),some=x=>x&&typeof x==="object"?Object.values(x).some(some):typeof x==="string"?x.trim()!=="":false;return some(v)};
 VIEWS.write=(a)=>{
   const f=WRITE_VIEWS[a];if(f)return f();
   const card=([k,t,d,ok])=>`<button type="button" class="wcard" data-go="write.${k}"${ok()?"":" disabled"}>${artOf("write",k)?`<span class="wc-pic" aria-hidden="true">${artOf("write",k)}</span>`:""}<span class="wc-t"><b>${esc(t)}</b><span>${esc(d)}</span>${k==="timed"&&!timedOn()?`<small>Off for now</small>`:wrBegun(k)?`<small>Begun. Carry on.</small>`:""}</span></button>`;
@@ -12275,6 +12425,23 @@ WRITE_VIEWS.open=()=>{if(!OPN.length)return `${head("Write","First sentences",""
   ${nextStep([["Thesis builder","Put a one-sentence answer together from its parts.",`data-go="write.thesis"`],["Whole essays","See where a strong first sentence can go.",`data-go="essays"`]])}`};
 ACT.opPick=b=>{V.op.pick=b.dataset.k;const y=scrollY;rerender();scrollTo(0,y)};
 ACT.opGo=b=>{V.op={i:+b.dataset.k,pick:""};rerender();scrollTo(0,0)};CH.opQ=t=>{V.op={i:+t.value,pick:""};keepFocus("op-q")};
+
+/* ---------- Out of the extract: from the printed passage to the rest of the novella ---------- */
+const LPS=typeof LEAPS!=="undefined"?LEAPS.filter(x=>PQ(x.pq)):[];
+const LP_K={best:"The strongest join",also:"This works too",hard:"Possible, but harder"};
+const lpAt=ref=>{const [n,k]=ref.split("."),P=PRT[n]&&PRT[n].parts[k-1];return actLabel(n)+(P?": "+P.t:"")};
+WRITE_VIEWS.leap=()=>{if(!LPS.length)return `${head("Write","Out of the extract","")}${empty("Not written yet")}`;
+  const T=V.lp||(V.lp={i:Math.max(0,LPS.findIndex(x=>x.pq===wqid())),pick:""}),x=LPS[T.i],p=PQ(x.pq),on=T.pick!=="",order=shuffleStable([0,1,2],pkSeed(x.pq)+5);
+  return `${head("Write","Out of the extract","The question asks about the extract and the whole novella. Start from a line you have been given, choose where to go next, and say what joins the two.")}
+  <div class="row"><label class="qf-f" for="lp-q"><span class="lab">Question</span><select id="lp-q" data-ch="lpQ">${LPS.map((y,k)=>`<option value="${k}"${k===T.i?" selected":""}>${esc(pqName(PQ(y.pq))+": "+pqText(PQ(y.pq),84))}</option>`).join("")}</select></label></div>
+  <section class="panel flat lp"><div class="lp-from">${gtSlide(x.m,true,esc(lpAt(x.m)),true)}<div><p class="lp-pq">${rich(p.q)}</p><h3 class="lh">In the extract</h3><blockquote class="lp-q">“${esc(x.from)}”</blockquote><p>${rich(x.see)}</p></div></div>
+   <h3 class="lh lp-ask">Where would you go next?</h3>
+   <div class="choices lp-to" role="group" aria-label="Three places to go next">${order.map(k=>{const o=x.to[k];return `<button type="button" class="opt lp-o${on?(o.k==="best"?" right":""):""}${+T.pick===k&&on?" mine":""}" data-act="lpPick" data-k="${k}"${on?" disabled":""}><span class="lp-pic" aria-hidden="true">${slideArt(...o.m.split("."))}</span><span class="lp-t"><small>${esc(lpAt(o.m))}</small><span class="lp-l">“${esc(o.q)}”</span>${on?`<b>${LP_K[o.k]}${+T.pick===k?" (your choice)":""}</b><span>${rich(o.t,{plain:true})}</span>`:""}</span></button>`}).join("")}</div>
+   ${on?`<div class="lp-br" role="status"><h3 class="lh">How the two join</h3><p>${rich(x.bridge[0])} <span class="lp-j">${rich(x.bridge[1])}</span> ${rich(x.bridge[2])}</p><p class="note">The underlined words are the join. They say what has changed, or what has stayed the same, between the two moments.</p></div>
+   <div class="fd-n"><h3 class="lh">Now you</h3><p>Join the extract to the place you chose, or to one of your own.</p>${ta("notes.leap_text."+x.pq,"In the extract … By Stave … this has …",3,"Your sentence that joins the extract to the rest of the novella")}<p class="note">Advice: AQA sets no ratio of extract to whole text. Going out and coming back several times often reads better than doing one and then the other.</p><div class="row">${T.i<LPS.length-1?`<button type="button" class="btn pri" data-act="lpGo" data-k="${T.i+1}">Next question</button>`:""}<button type="button" class="btn" data-go="read.${x.m.split(".")[0]}.p${x.m.split(".")[1]}">Read this moment</button></div></div>`:""}</section>
+  ${nextStep([["Link it","Match lines from different staves.",`data-go="games.link"`],["Extract to essay","Take one extract all the way to an answer.",`data-go="extract"`]])}`};
+ACT.lpPick=b=>{V.lp.pick=b.dataset.k;const y=scrollY;rerender();scrollTo(0,y)};
+ACT.lpGo=b=>{V.lp={i:+b.dataset.k,pick:""};rerender();scrollTo(0,0)};CH.lpQ=t=>{V.lp={i:+t.value,pick:""};keepFocus("lp-q")};
 /* ================= VIEW: Extract to essay (#extract[.<xid>[.<focus>]]) =================
    After Hereafter's page of the same name (9 Dec 2026). A real extract from the novella (EXTRACTS: a stave and a run of
    paragraphs from TEXT) printed as the paper prints it, with a glossary beside it, and an exam-style question on a chosen
@@ -13434,6 +13601,57 @@ ACT.rwGo=b=>{try{speechSynthesis.cancel()}catch(e){}
 ACT.rwSay=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($$("#main .rw-x").map(e=>e.textContent).join(" "));u.lang="en-GB";u.rate=+S.rate||.95;speechSynthesis.speak(u)}catch(e){}};
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="with"||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
   const b=e.key==="ArrowRight"?$("#rw-next"):e.key==="ArrowLeft"?$("#rw-back"):null;if(b&&!b.disabled){e.preventDefault();b.click()}});
+/* ================= EIGHT FOR THE TREE =================
+   games.eight: choose eight lines to know by heart. Each past question is a candle: one line lights it low, and two lines from different
+   staves make it burn. Then a question is picked, and the pupil taps every line of theirs that would earn its place in the answer.
+   Content: EIGHT (src/content/eight.js). Kept in U.notes.eight = {ids, say:{question id: a sentence}}, which saved work covers. */
+const E8=typeof EIGHT!=="undefined"?EIGHT.filter(e=>QUOTE(e.qid)):[];
+const E8_MAX=8,E8_READY=["q09","q15","q22","q29","q44","q59","q74","q75"];
+const e8Ids=()=>arr((nb("eight")||{}).ids).filter(id=>E8.some(e=>e.qid===id));
+const e8Pool=()=>E8.filter(e=>frAllowed(QUOTE(e.qid).act));
+const e8Qs=()=>PQL.filter(p=>E8.some(e=>e.on[p.id]));
+const e8For=(ids,pid)=>ids.filter(id=>E8.find(e=>e.qid===id).on[pid]);
+/* 0 no line, 1 a line or two from the same stave, 2 at least two lines from different staves */
+const e8Lit=(ids,pid)=>{const h=e8For(ids,pid);return !h.length?0:new Set(h.map(id=>QUOTE(id).act)).size>1?2:1};
+const e8Name=p=>String(p.focus||"").replace(/^./,c=>c.toUpperCase());
+const e8Save=ids=>{const o=nb("eight")||{};nbSet("eight",Object.assign({},o,{ids}));save()};
+VIEW_GAMES.eight=()=>{
+  if(!E8.length||!ART.xtree)return `${gameHead("Eight for the tree","")}${empty("Nothing here yet")}`;
+  const st=GS.eight;return st&&st.pid?e8Test(st):e8Pick()};
+function e8Pick(){
+  const ids=e8Ids(),qs=e8Qs(),lit=qs.map(p=>e8Lit(ids,p.id)),burn=lit.filter(x=>x>1).length,all=burn===qs.length,full=ids.length>=E8_MAX;
+  const near=ids.length&&!all?qs.filter((p,i)=>lit[i]<2):[];
+  const line=e=>{const q=QUOTE(e.qid),n=ids.indexOf(e.qid),k=qs.filter(p=>e.on[p.id]).length;
+    return `<li><button type="button" class="e8-l${n>=0?" on":""}" id="e8-${e.qid}" data-act="e8Tog" data-k="${e.qid}" aria-pressed="${n>=0}"${full&&n<0?" disabled":""}><span class="e8-n" aria-hidden="true">${n>=0?n+1:""}</span><span class="e8-t"><span class="e8-q">“${esc(q.text)}”</span><small>${esc(whoName(q.who,q))}. Helps with ${k} question${k===1?"":"s"}</small></span></button></li>`};
+  const staves=[...new Set(e8Pool().map(e=>String(QUOTE(e.qid).act)))];
+  return `${gameHead("Eight for the tree","The exam is closed book, so choose what to carry in. Hang eight lines. Each candle is a past question, and it burns when you have two lines for it from different staves.")}
+  <section class="e8"><div class="e8-tree">${ART.xtree(Array.from({length:E8_MAX},(_,i)=>i<ids.length),lit,all)}
+    <p class="e8-say" role="status">${!ids.length?"Start with a line you already know.":all?(ids.length<E8_MAX?`<b>Every candle is burning, with only ${ids.length} lines.</b> The rest of the tree is yours.`:"<b>Every candle is burning.</b> These eight reach every past question."):full?`<b>${burn} of ${qs.length} are burning.</b> Swap a line to reach the others.`:`<b>${ids.length} of 8 hung.</b> ${burn} of ${qs.length} candles are burning.`}</p>
+    <div class="row">${ids.length>=4?`<button type="button" class="btn pri" data-act="e8Go">Test my lines on a question</button>`:""}${ids.length?`<button type="button" class="btn sm" data-act="e8Clear">Take them all down</button>`:`<button type="button" class="btn" data-act="e8Ready">Show me a good eight</button>`}</div>
+    <p class="note" data-d="3">Harder: it can be done with six. It cannot be done with five.</p></div>
+   <div class="e8-lines"><p class="e8-bar" aria-hidden="true"><b>${ids.length}</b> of 8 hung <span>${qs.map((p,i)=>`<i class="${["","half","lit"][lit[i]]}"></i>`).join("")}</span></p>${staves.map(n=>`<h3 class="lh">${esc(actLabel(n))}</h3><ul>${e8Pool().filter(e=>String(QUOTE(e.qid).act)===n).map(line).join("")}</ul>`).join("")}</div>
+   <div class="e8-qs"><h3 class="lh">The questions</h3><ul>${qs.map((p,i)=>`<li class="${["","half","lit"][lit[i]]}"><b>${esc(e8Name(p))}</b><span>${lit[i]>1?`${e8For(ids,p.id).length} lines`:lit[i]?(e8For(ids,p.id).length>1?"all from one stave":"one line"):"none yet"}</span></li>`).join("")}</ul>${near.length?`<p class="note">A line that would help most: ${(()=>{const c=e8Pool().filter(e=>!ids.includes(e.qid)).map(e=>[e,near.filter(p=>e8Lit(ids.concat(e.qid),p.id)>e8Lit(ids,p.id)).length]).sort((a,b)=>b[1]-a[1])[0];return c&&c[1]?`“${esc(QUOTE(c[0].qid).text)}”`:"none of these: swap one"})()}.</p>`:""}</div></section>`}
+function e8Test(st){const p=PQ(st.pid),ids=e8Ids(),ok=id=>!!E8.find(e=>e.qid===id).on[p.id],done=st.done,right=ids.filter(ok),hit=right.filter(id=>st.pick.includes(id)).length;
+  const opt=id=>{const q=QUOTE(id),on=st.pick.includes(id),w=E8.find(e=>e.qid===id).on[p.id];
+    return `<li class="${done?(w?"right":"out"):""}"><button type="button" class="e8-l${on?" on":""}" id="e8t-${id}" data-act="e8Pick" data-k="${id}" aria-pressed="${on}"${done?" disabled":""}><span class="e8-n" aria-hidden="true">${on?"✓":""}</span><span class="e8-t"><span class="e8-q">“${esc(q.text)}”</span><small>${esc(actLabel(q.act))}</small></span></button>${done&&(w||on)?`<p class="e8-w">${w?rich(w):"Further from the question than the green ones. If you can say why it fits, it still might."}</p>`:""}</li>`};
+  return `${gameHead("Eight for the tree","A question has been picked. Tap every line of yours that would earn its place in the answer.")}
+  <section class="panel flat e8-test">${pqBlock(p)}
+   <ul class="e8-opts">${ids.map(opt).join("")}</ul>
+   ${done?`<div class="gfb" role="status"><p><b>${right.length?`You found ${hit} of the ${right.length} that work.`:"None of your lines was chosen for this one."}</b> ${right.length<2?"Your tree has a gap here. Go back and swap a line.":new Set(right.map(id=>QUOTE(id).act)).size>1?"Two of these from different staves would carry you through the whole novella.":"They all come from one stave, so add one from somewhere else."}</p></div>
+    ${right.length?`<h3 class="lh">Now you</h3>${ta("notes.eight.say."+p.id,"Dickens …",2,"One sentence for this question, with one of these lines in it")}`:""}
+    <div class="row"><button type="button" class="btn pri" data-act="e8Go" data-next>Another question</button><button type="button" class="btn" data-act="e8Back">Back to the tree</button>${goBtn("steps.essay."+p.id,"Plan this question")}</div>`
+   :`<div class="row"><button type="button" class="btn pri" data-act="e8Check"${st.pick.length?"":" disabled"}>Check</button><button type="button" class="btn" data-act="e8Back">Back to the tree</button></div>`}</section>`}
+const e8Re=b=>{rerender();const x=b&&b.dataset.k&&(document.getElementById("e8-"+b.dataset.k)||document.getElementById("e8t-"+b.dataset.k));if(x)x.focus({preventScroll:true})};
+ACT.e8Tog=b=>{const k=b.dataset.k,ids=e8Ids();if(ids.includes(k))e8Save(ids.filter(x=>x!==k));else if(ids.length<E8_MAX)e8Save(ids.concat(k));e8Re(b)};
+ACT.e8Ready=()=>{e8Save(E8_READY.filter(k=>e8Pool().some(e=>e.qid===k)));rerender()};
+ACT.e8Clear=()=>{V.e8was=e8Ids();e8Save([]);rerender();toastUndo("The tree is bare.","e8Undo")};
+ACT.e8Undo=()=>{e8Save(arr(V.e8was));rerender()};
+ACT.e8Go=()=>{const seen=arr(GS.eight&&GS.eight.seen),qs=e8Qs(),left=qs.filter(p=>!seen.includes(p.id)),p=shuffle(left.length?left:qs)[0];GS.eight={pid:p.id,pick:[],done:false,seen:(left.length?seen:[]).concat(p.id)};rerender();scrollTo(0,0)};
+ACT.e8Pick=b=>{const st=GS.eight,k=b.dataset.k;if(!st||st.done)return;st.pick=st.pick.includes(k)?st.pick.filter(x=>x!==k):st.pick.concat(k);e8Re(b)};
+ACT.e8Check=()=>{GS.eight.done=true;bump("eight");rerender()};
+ACT.e8Back=()=>{GS.eight={seen:arr(GS.eight&&GS.eight.seen)};rerender();scrollTo(0,0)};
+gameCards.push(["eight","Eight for the tree","Which eight lines reach the most past questions? Choose, then test them.",()=>E8.length>0,()=>{const n=e8Ids().length;return n?`${n} of 8 hung`:""}]);
+{const g=GAME_GROUPS.find(x=>x[0]==="think");if(g)g[3].unshift("eight")}
 /* ================= VIEWS: title page and How to use ================= */
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
