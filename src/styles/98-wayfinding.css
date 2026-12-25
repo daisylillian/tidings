@@ -41,7 +41,7 @@ html[data-tap="large"] .subnav button{min-height:44px}
 @media (max-width:640px){.otp{padding:0;border-bottom:0;margin-bottom:8px}}
 
 /* ---------- the games hub: every game on one screen, as ticket stubs in three groups ---------- */
-.ghub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 26px;margin:4px 0 22px}
+.ghub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:18px 22px;margin:4px 0 22px}
 .ghub-h{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.8rem;font-weight:500;letter-spacing:.02em;color:var(--muted);margin:0;padding:0 0 6px;border-bottom:1px solid var(--rule-2)}
 .ghub-d{font-size:.92rem;color:var(--muted);margin:6px 0 8px;line-height:1.4}
 .ghub-l{display:flex;flex-direction:column;gap:6px}

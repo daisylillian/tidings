@@ -73,3 +73,4 @@ html[data-calm] .ln-pic svg{animation:none}
 }
 /* a string of lights on a phone: twelve with room to glow, not twenty-four in a blur */
 @media (max-width:640px){.yr .yr-b.ev{display:none}}
+.yr .yr-tap{min-width:44px;min-height:26px}

@@ -14,6 +14,10 @@ grade:["A sharp marker.","The examiner makes a small tick."],
 seal:["A new seal for your notebook.","You have earned a seal."]
 };
 const NOWUSE={
+yesno:"Finish this about the answer: Dickens uses it to show … because … Then add a short quotation.",
+buff:"Take the line you were slowest to place. Say what has just happened when it comes, and what it changes.",
+how:"Choose one line. Write: In Stave …, when …, Dickens uses … to suggest …",
+alphabet:"Choose three of your words that could describe the same character at different times. Put them in one sentence.",
 who:"Pick one line you got wrong. Write one sentence that uses it as evidence for a theme: responsibility, poverty, greed, kindness, isolation, change, Christmas or family.",
 tf:"Take one of the false claims and write the true version as a sentence an examiner would like, with a short quotation.",
 order:"In one sentence, say why Dickens shows the old Scrooge before the young one. Begin with the reader.",
