@@ -7,7 +7,7 @@
    Shown on the Timeline, on the stave pages, in the reader and in the lantern show (src/features/lantern.js). */
 (()=>{
  if(typeof ART==="undefined"||!ART.kit||!ART.kit.pc)return;
- const {P,C,E,at,f,S,sprig,plate,hl,vl,W,brickOn,snowCap,snow,INK,SKIN,SNOW,LIT,G,mix,D,hatch,limb,win,door,house,shop,face,swag,floor,candle2,tree,stone}=ART.kit;
+ const {P,C,E,at,f,S,sprig,plate,hl,vl,W,brickOn,snowCap,snow,INK,SKIN,SNOW,LIT,G,mix,D,hatch,limb,win,door,house,shop,face,swag,floor,candle2,tree,stone,lv,lvo}=ART.kit;
  const st="var(--wa-stone)",br="var(--wa-brown)",wd="var(--wa-wood)",cr="var(--wa-cream)",rd="var(--wa-red)",gn="var(--wa-green)",bs="var(--wa-brass)",bk="var(--wa-brick)";
  const BLK="#4a4a45",PLUM="#7a5568",GRN="#4f7a5c",WHT="#f3edda",HAIR="#6f4a33",GREY="#cfccc0";
  const pc=(k,b)=>ART.kit.pc("s"+k.replace(".","-"),b);
@@ -71,8 +71,8 @@
   +(nohand?"":W("#54564d","M10 -90C26 -92 46 -90 62 -84L68 -60C62 -64 58 -60 54 -64C50 -58 46 -66 42 -60C32 -60 18 -58 12 -54Z")+D("M18 -82C32 -84 46 -82 58 -77M18 -68C30 -72 40 -72 50 -70",.9,"#7d7f74")+W("#e4e0d2","M62 -80C68 -81 72 -80 76 -79L89 -76.4C91 -75.6 90.6 -73.2 88.6 -73.2L77 -74C78 -72 77 -70 75 -69.4C76 -67.4 74 -65.6 72 -66C70 -64.4 66 -66 64 -68Z")+D("M77 -74L71 -74.6M75 -69.4L69.6 -71",.7)));
  /* Marley: see-through, his kerchief, his chain of cash-boxes */
  const GH="#dfeaec",ghost=(x,y,s,o)=>{o=o||{};return G(`translate(${x} ${y}) scale(${o.flip?-s:s} ${s})`,`<g style="opacity:.92">`+W(GH,"M-9 -61C-6 -68 6 -68 9 -61C14 -44 14 -24 18 -4C14 2 10 -4 6 1C2 6 -2 -3 -6 2C-10 5 -13 -3 -18 -2C-14 -22 -14 -44 -9 -61Z")+hatch("M3 -65Q7 -65 9 -61C14 -44 14 -24 18 -4C15 0 12 -3 9 -1C10 -26 8 -46 3 -65Z",.3)+limb("M-8 -58L-17 -47L-24 -56",5,GH)+limb("M8 -58L20 -54L30 -62",5,GH)+D("M30 -62l5 -4M30 -62l6 -1M30 -62l6 2M-24 -56l-3 -5M-24 -56l-5 -3",1.3)
-   +`<circle cx="0" cy="-79" r="11.4" style="fill:${GH};stroke:${INK};stroke-width:1.1"/>`+E("qi",-4,-79,1.7,2.2)+E("qi",4,-79,1.7,2.2)+`<ellipse cx="0" cy="-71.6" rx="2.6" ry="3.4" style="fill:#54636b;stroke:${INK};stroke-width:.7"/>`+D("M-7 -84l5 1.6M7 -84l-5 1.6",1.2)
-   +W("#faf6ea","M-12 -84C-13 -74 -9 -67 0 -66C9 -67 13 -74 12 -84L9.4 -84C9.4 -76 6 -70 0 -70S-9.4 -76 -9.4 -84Z")+W("#faf6ea","M-12 -83Q0 -96 12 -83L10 -81Q0 -90 -10 -81Z")+W("#faf6ea","M-1 -91L-8 -97L-7 -90ZM1 -91L8 -97L7 -90Z")+"</g>"
+   +`<circle cx="0" cy="-79" r="11.4" style="fill:${GH};stroke:${INK};stroke-width:1.1"/>`+E("qi",-4,-79,1.7,2.2)+E("qi",4,-79,1.7,2.2)+(o.jaw?lv("jaw",W(GH,"M-8 -74C-8 -62 8 -62 8 -74Z"))+lv("mouth",`<ellipse cx="0" cy="-73" rx="3.4" ry="3.4" style="fill:#54636b;stroke:${INK};stroke-width:.7"/>`):`<ellipse cx="0" cy="-71.6" rx="2.6" ry="3.4" style="fill:#54636b;stroke:${INK};stroke-width:.7"/>`)+D("M-7 -84l5 1.6M7 -84l-5 1.6",1.2)
+   +(b=>o.jaw?lv("ker",b):b)(W("#faf6ea","M-12 -84C-13 -74 -9 -67 0 -66C9 -67 13 -74 12 -84L9.4 -84C9.4 -76 6 -70 0 -70S-9.4 -76 -9.4 -84Z")+W("#faf6ea","M-12 -83Q0 -96 12 -83L10 -81Q0 -90 -10 -81Z")+W("#faf6ea","M-1 -91L-8 -97L-7 -90ZM1 -91L8 -97L7 -90Z"))+"</g>"
    +chain(-16,-32,17,-30,8,8)+chain(17,-30,34,-3,6,3)+box(37,-1,1)+box(-22,-22,.7)+G("translate(6 -16)",W("#9c9a90","M-4 -3H4V5H-4Z")+D("M-2.4 -3V-5.4a2.4 2.4 0 0 1 4.8 0V-3",1.3)))};
  const chain=(x0,y0,x1,y1,n,sag)=>{let o="";for(let i=0;i<n;i++){const t=(i+.5)/n,X=x0+(x1-x0)*t,Y=y0+(y1-y0)*t+(sag||0)*4*t*(1-t),a=Math.atan2((y1-y0)/n+(sag||0)*4*(1-2*t)/n,(x1-x0)/n)*180/Math.PI;o+=`<ellipse cx="${f(X)}" cy="${f(Y)}" rx="3.4" ry="${i%2?1:2.1}" transform="rotate(${f(a)} ${f(X)} ${f(Y)})" style="fill:none;stroke:${INK};stroke-width:1.5"/>`}return o};
  const box=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,W("#8c8a80","M-8 -5H8V6H-8Z")+D("M-8 -1.6H8",.8)+C("qg",0,1.6,1.4));
@@ -112,7 +112,7 @@
  Z["1.4"]=pc("1.4",nightSky(176,"#6f818b")+W(mix(st,60,"#7e919b"),"M0 0H360V170H0Z")+brickOn(0,360,2,168)+glow(178,78,62,.5)
   +W("#e2d6b7","M112 170V16H244V170H232V28H124V170Z")+snowCap(110,246,16,3,8)+W("var(--td-door)","M124 28H232V170H124Z")+vl(127,230,30,168,3,.3)+W("var(--td-door2)","M134 38H170V94H134ZM186 38H222V94H186ZM134 118H170V160H134ZM186 118H222V160H186Z")+hatch("M222 28H232V170H222Z",.6)
   /* the knocker is Marley's face, with a dismal light about it */
-  +glow(178,86,30,.6,"#e9f3c4")+G("translate(178 84) scale(1.35)",`<circle r="12" style="fill:#dfe9cf;stroke:${INK};stroke-width:1"/>`+E("qi",-4.4,-1,1.8,2.4)+E("qi",4.4,-1,1.8,2.4)+D("M-7.4 -5.6l5 1.4M7.4 -5.6l-5 1.4",1.1)+`<ellipse cx="0" cy="6.4" rx="2.4" ry="2.8" style="fill:#54636b;stroke:${INK};stroke-width:.6"/>`+W("#faf6ea","M-12.4 -4C-13 6 -9 13 0 14C9 13 13 6 12.4 -4L10 -4C10 5 6 11 0 11S-10 5 -10 -4Z")+D("M-6 -10q-4 -6 -2 -10M0 -11q1 -6 -2 -11M6 -10q5 -5 3 -10",1.2)+D("M-6 15a7 7 0 1 0 12 0",2.6))
+  +G("translate(178 84) scale(1.35)",W("#8c7a4c","M-9 -3A9 9 0 1 1 9 -3C9 6 5 9 0 11C-5 9 -9 6 -9 -3Z")+D("M-4 -5l3 1.4M4 -5l-3 1.4M-3 3Q0 1.6 3 3M0 -3V1",1)+D("M-6 9a7 9 0 1 0 12 0",2.6))+lv("face",glow(178,86,30,.6,"#e9f3c4")+G("translate(178 84) scale(1.35)",`<circle r="12" style="fill:#dfe9cf;stroke:${INK};stroke-width:1"/>`+E("qi",-4.4,-1,1.8,2.4)+E("qi",4.4,-1,1.8,2.4)+D("M-7.4 -5.6l5 1.4M7.4 -5.6l-5 1.4",1.1)+`<ellipse cx="0" cy="6.4" rx="2.4" ry="2.8" style="fill:#54636b;stroke:${INK};stroke-width:.6"/>`+W("#faf6ea","M-12.4 -4C-13 6 -9 13 0 14C9 13 13 6 12.4 -4L10 -4C10 5 6 11 0 11S-10 5 -10 -4Z")+D("M-6 -10q-4 -6 -2 -10M0 -11q1 -6 -2 -11M6 -10q5 -5 3 -10",1.2)+D("M-6 15a7 7 0 1 0 12 0",2.6)))
   +W(st,"M100 170H256V178H100Z")+snowCap(98,258,170,2.4,4)+snowy(178)
   +scrooge(286,178,1.12,{hair:["hat",BLK,"#7d2f2f"],flip:1,over:collar+buttons,mid:"",la:[-9,-15,-46,-11,-34],ra:[9,19,-54,30,-56],f:{look:3,sad:1}})+at(247,113,.26,S.key(),180)
   +D("M54 178V62M46 62H62",3)+W("#54584f","M42 60H66L62 34H46Z")+`<path d="M45 58H63L60 37H48Z" style="fill:${LIT};opacity:.75"/>`+glow(54,48,26,.3)+W("#54584f","M40 34L54 24L68 34Z")+snowCap(41,67,33,1.8,3)+flakes(10,12,340,160,46,3));
@@ -120,10 +120,10 @@
   +W(br,"M262 26H322V150H262Z")+W(mix(br,80,"#fff"),"M268 32H316V146H268Z")+D("M274 40H310V84H274ZM274 94H310V138H274Z",1)+C("qg",273,92,2)
   +grate(16,70,84,82,1)+[24,36,48,60,72,84].map((x,i)=>W(i%2?"#cfe0e4":"#e9e2cd",`M${x} 72h11v11h-11Z`)+D(`M${x+3} 80q3 -6 6 0`,.7,"#5a7d92")).join("")+candle2(28,61,16)
   +chair(136,166,"#7d4a55")+G("translate(130 134)",limb("M4 4L24 6L25 28",6,WHT)+limb("M25 30h7",4.4,"#a4433f"))+night(130,166,.98,{feet:0,la:[-9,-15,-46,-6,-38],ra:[9,20,-60,31,-64],f:{sad:1,look:3},hem:-20})+W("#7d4a55","M112 122H160C164 122 164 132 160 132H156V152H114V132H112Z")+limb("M140 136L160 140L161 162",6,WHT)+limb("M161 164h7",4.4,"#a4433f")+D("M116 152V166M152 152V166",3.4)
-  +glow(236,90,52,.34,"#dfeef2")+ghost(236,170,1.16,{flip:1}));
+  +glow(236,90,52,.34,"#dfeef2")+ghost(236,170,1.16,{flip:1,jaw:1}));
  Z["1.6"]=pc("1.6",nightSky(190,"#5f7683")+`<circle cx="60" cy="42" r="26" style="fill:#f6efd8;opacity:.22"/><circle cx="60" cy="42" r="13" style="fill:#e9e2cd;stroke:${INK};stroke-width:.7"/>`
   +[[0,44,140],[40,54,126],[90,40,146],[126,60,130],[182,46,142]].map(([x,w,t],i)=>W(mix("#54636b",80-i%2*14,"#7e919b"),`M${x} 190V${t}L${x+w/2} ${t-14}L${x+w} ${t}V190Z`)+W(SNOW,`M${x-3} ${t+2}L${x+w/2} ${t-18}L${x+w+3} ${t+2}L${x+w/2} ${t-11}Z`)+win(x+w/2-5,t+10,10,12,i===1)).join("")
-  +ghost(66,122,.86)+G("translate(152 76) rotate(-14)",ghost(0,42,.72,{flip:1}))+G("translate(206 118) rotate(9)",ghost(0,30,.62))+G("translate(116 58) rotate(8)",ghost(0,14,.5))+box(196,150,1.5)+chain(200,142,206,128,3,0)
+  +lv("g1",ghost(66,122,.86))+lv("g2",G("translate(152 76) rotate(-14)",ghost(0,42,.72,{flip:1})))+lv("g3",G("translate(206 118) rotate(9)",ghost(0,30,.62))+box(196,150,1.5)+chain(200,142,206,128,3,0))+lv("g4",G("translate(116 58) rotate(8)",ghost(0,14,.5)))
   /* the wretched woman with an infant, on a door-step below */
   +W(st,"M66 178H132V190H66Z")+snowCap(64,134,178,2.2,4)+G("translate(98 181) scale(.56)",W("#6d675c","M-22 0C-20 -30 -12 -50 0 -54C12 -50 20 -30 22 0Z")+face(0,-54,11,{sad:1,look:2})+W("#5d5a52","M-14 -44C-17 -66 -8 -70 0 -70S17 -66 14 -44C12 -52 10 -60 0 -62C-10 -60 -12 -52 -14 -44Z")+W(WHT,"M-2 -14C-6 -24 6 -32 14 -26C20 -20 14 -10 8 -8Z")+face(11,-26,6,{shut:1}))
   /* the window, and Scrooge at it */
@@ -137,6 +137,7 @@
   +bed(24,22,168,140,"#9b3b3a")+`<path d="M24 34H192V130H24Z" style="fill:${LIT};opacity:.3"/>`
   +night(92,156,1.06,{feet:0,la:[-9,-19,-56,-26,-66],ra:[9,20,-54,28,-64],f:{sad:1,look:3}})+W("#faf6ea","M26 128C40 116 52 120 62 128Z")+W("#c9b48a","M24 126H192V160H24Z")+D("M24 134Q60 128 110 134T192 133M48 134V160M84 132V160M120 134V160M156 133V160",.6)+[[36,146],[66,148],[102,146],[138,148],[174,146]].map(([x,y],i)=>W(["#a4433f","#5c7f6b","#6f8fa0"][i%3],`M${x-7} ${y}L${x} ${y-7}L${x+7} ${y}L${x} ${y+7}Z`)).join("")
   +W("#9b3b3a","M14 22H40C44 60 40 100 34 162H14Z")+vl(18,34,24,160,5,.5)+W("#9b3b3a","M194 22H176C182 50 196 66 214 74L216 82C208 90 204 130 204 162H190C196 130 198 100 194 80C188 64 180 44 176 22Z")+D("M184 26C190 50 200 64 212 74M192 162C200 130 202 100 206 84",.7)
+  +lvo("cur1",W("#9b3b3a","M14 22H110V162Q98 157 86 162T62 162T38 162T14 162Z")+vl(20,106,26,157,8,.45))+lvo("cur2",W("#9b3b3a","M108 22H204V162Q192 157 180 162T156 162T132 162T108 162Z")+vl(114,200,26,157,8,.45))
   +past(248,170,1.18,{flip:1,ra:[9,20,-62,33,-74],la:[-9,-18,-46,-12,-36]})+sprig(268,126,.6,200)+cap(276,136,14,1)
   +W("#ddcb9d","M302 60H342V104H302Z")+C("qp",322,82,15)+`<circle cx="322" cy="82" r="15" style="fill:none;stroke:${INK};stroke-width:1.4"/>`+D("M322 82V70M322 82L328 73",2)+at(322,54,.3,S.bells()));
  Z["2.2"]=pc("2.2",wall(st,146,76)+hl(0,360,8,140,22,.25,.25)+floor(146,"#a89169")
@@ -212,8 +213,9 @@
   +W(cr,"M90 122L96 66H118L124 122Z")+W(rd,"M92.4 100L94 86H120L121.6 100Z")+hatch("M112 66H118L124 122H114Z",.5)+W("#54584f","M91 62H123V67H91Z")+W(LIT,"M97 46H117V62H97Z")+D("M107 46V62M97 54H117",1)+W("#54584f","M94 46L107 34L120 46Z")+C("qk",107,33,2)+glow(107,54,18,.7)+W(LIT,"M101 104H113V118H101Z")
   +`<path d="M0 142Q20 130 40 142T80 142T120 144T160 142T200 142T240 142T280 142T320 142T360 142V190H0Z" style="fill:#7398a3;stroke:${INK};stroke-width:1"/>`+D("M58 144q6 -14 -2 -20M160 146q-4 -16 8 -20M52 134q-6 -4 -4 -10",2,SNOW)
   /* the ship */
-  +G("translate(268 146) rotate(-5)",D("M-24 -8V-66M4 -8V-78M30 -8V-60",2.6)+[[-24,-62,18,24],[4,-72,22,30],[30,-56,16,22]].map(([x,y,w,h])=>W(WHT,`M${x-w/2} ${y}H${x+w/2}Q${x+w/2+5} ${y+h/2} ${x+w/2} ${y+h}H${x-w/2}Q${x-w/2+5} ${y+h/2} ${x-w/2} ${y}Z`)+D(`M${x-w/2+3} ${y+h/2}H${x+w/2+4}`,.6)).join("")+W("#7f5e41","M-46 -10H50L40 8H-34Z")+D("M-42 -4H46",1.4,"#e4d6ae")+[-26,-12,2,16,30].map(x=>`<circle cx="${x}" cy="1.4" r="2.2" style="fill:${LIT};stroke:${INK};stroke-width:.7"/>`).join("")+D("M50 -10L66 -20",2.2)+D("M-24 -66L4 -78L30 -60L64 -19",.7)+D("M-24 -66l-8 2l8 3",1.4,"#a4433f"))
+  +lv("ship",G("translate(268 146) rotate(-5)",D("M-24 -8V-66M4 -8V-78M30 -8V-60",2.6)+[[-24,-62,18,24],[4,-72,22,30],[30,-56,16,22]].map(([x,y,w,h])=>W(WHT,`M${x-w/2} ${y}H${x+w/2}Q${x+w/2+5} ${y+h/2} ${x+w/2} ${y+h}H${x-w/2}Q${x-w/2+5} ${y+h/2} ${x-w/2} ${y}Z`)+D(`M${x-w/2+3} ${y+h/2}H${x+w/2+4}`,.6)).join("")+W("#7f5e41","M-46 -10H50L40 8H-34Z")+D("M-42 -4H46",1.4,"#e4d6ae")+[-26,-12,2,16,30].map(x=>`<circle cx="${x}" cy="1.4" r="2.2" style="fill:${LIT};stroke:${INK};stroke-width:.7"/>`).join("")+D("M50 -10L66 -20",2.2)+D("M-24 -66L4 -78L30 -60L64 -19",.7)+D("M-24 -66l-8 2l8 3",1.4,"#a4433f")))
   +`<path d="M0 160Q24 150 48 160T96 160T144 160T192 160T240 160T288 160T360 158V190H0Z" style="fill:#8fb0b8;stroke:${INK};stroke-width:1"/>`+D("M20 170q10 -5 20 0M90 174q12 -5 24 0M180 170q10 -5 20 0M250 176q12 -5 24 0M316 170q10 -5 20 0",1.1,SNOW)
+  +lvo("ray",`<path d="M113 107L296 172L236 190L113 116Z" style="fill:#ffd98a;opacity:.55"/>`+D("M176 146q8 -4 16 0M206 160q10 -5 20 0M232 174q12 -5 24 0",1.6,"#fff6da")+glow(107,111,13,.8,"#f0a04a"))
   /* the Spirit and Scrooge, passing on above the sea */
   +seen(G("translate(196 74) rotate(26) scale(.62)",present(0,0,1.2,{ra:[14,28,-60,38,-70],feet:0})+night(-46,2,.9,{feet:0,ra:[9,20,-52,30,-50]}))));
  Z["3.5"]=pc("3.5",wall(rd,148,40)+stripes(148,9)+swag(0,120,14,14,7)+swag(120,240,14,14,7)+swag(240,360,14,14,7)+floor(148)
@@ -233,12 +235,12 @@
   /* the robe held open, and the two children under it */
   +G("translate(176 178) scale(1.72)",W("#4f7a5c","M-14 -61C-9 -68 9 -68 14 -61C22 -46 34 -24 44 -2Q0 6 -44 -2C-34 -24 -22 -46 -14 -61Z")+W("#2f4a3a","M-3 -50C-14 -34 -24 -18 -30 0Q0 4 30 0C24 -18 14 -34 3 -50Z")+D("M-3 -50C-14 -34 -24 -18 -30 0M3 -50C14 -34 24 -18 30 0",4.4)+D("M-3 -50C-14 -34 -24 -18 -30 0M3 -50C14 -34 24 -18 30 0",3,WHT)+D("M-24 -40L-34 -8M24 -40L34 -8",.7))
   +G("translate(176 178) scale(1.72)",limb("M-13 -58L-27 -42L-24 -24",6,"#4f7a5c")+limb("M13 -58L27 -42L24 -24",6,"#4f7a5c")+hand(-23,-21)+hand(23,-21)+G("translate(0 -78)",W("#8d887a","M-11 -8C-20 -6 -20 4 -16 8C-20 14 -14 20 -8 18H8C14 20 20 14 16 8C20 4 20 -6 11 -8Z")+face(0,0,12.6,{sad:1})+W("#a39d8c","M-10 3C-9 16 -4 20 0 20S9 16 10 3C8 8 5 8.6 3 7.4Q0 6 -3 7.4C-5 8.6 -8 8 -10 3Z")+W("#8d887a","M-12 -1C-14 -14 14 -14 12 -1C8 -6 4 -7 0 -7S-8 -6 -12 -1Z")+[-9,-3,4,10].map((X,i)=>sprig(X,-10-(i%3?2:0),.22,X*4)).join("")))
-  +ragged(158,180,.72,0)+ragged(196,180,.72,1)
+  +lv("kids",ragged(158,180,.72,0)+ragged(196,180,.72,1))+lvo("fl1",G("translate(176 178) scale(1.72)",W("#4f7a5c","M0 -51V3Q-16 3 -31 0C-24 -18 -14 -34 -3 -50Z")+D("M-8 -36C-12 -24 -16 -12 -18 0",.7)))+lvo("fl2",G("translate(176 178) scale(1.72)",W("#4f7a5c","M0 -51V3Q16 3 31 0C24 -18 14 -34 3 -50Z")+D("M8 -36C12 -24 16 -12 18 0M0 -51V3",.7)))
   +night(292,180,1.04,{flip:1,la:[-9,-19,-52,-22,-64],ra:[9,20,-60,22,-74],f:{sad:1,look:3}})+flakes(10,10,340,140,30,7));
  /* ================= STAVE 4 ================= */
  const mist=(y,o)=>`<path d="M0 ${y}Q40 ${y-12} 84 ${y}T170 ${y-2}T262 ${y}T360 ${y-4}V${y+30}Q300 ${y+18} 250 ${y+28}T130 ${y+26}T0 ${y+30}Z" style="fill:#e3e8e6;opacity:${o||.6}"/>`;
  Z["4.1"]=pc("4.1",nightSky(190,"#5b6c74")+[[0,60,92],[56,50,108],[262,54,100],[312,48,88]].map(([x,w,t],i)=>W(mix("#54636b",76,"#7e919b"),`M${x} 170V${t}L${x+w/2} ${t-16}L${x+w} ${t}V170Z`)+W(SNOW,`M${x-3} ${t+2}L${x+w/2} ${t-20}L${x+w+3} ${t+2}L${x+w/2} ${t-13}Z`)).join("")+snowy(162)+mist(104,.5)
-  +phantom(160,180,1.14)+mist(150,.72)
+  +lv("ph",phantom(160,180,1.14))+mist(150,.72)
   +G("translate(280 176)",W(WHT,"M-20 6C-22 -6 -16 -22 -6 -28C2 -31 12 -28 14 -18C16 -8 16 0 20 6Q0 10 -20 6Z")+W(PLUM,"M-20 6C-22 -6 -16 -22 -6 -28C-8 -16 -8 -4 -6 8ZM14 -18C16 -8 16 0 20 6L8 8C9 -4 9 -14 8 -26Z")+limb("M-6 -20L-16 -22L-22 -32",5,PLUM)+hand(-23,-34)+limb("M6 -18L-4 -14L-14 -24",5,PLUM)+hand(-16,-26)+G("translate(0 -38)",face(0,0,11.4,{sad:1,look:-3})+HAIRS.cap())));
  Z["4.2"]=pc("4.2",wall(st,150,64)+hl(0,360,8,146,14,.3,.3)+[20,104,256,340].map(x=>W("#e2d6b7",`M${x-9} 150V34H${x+9}V150Z`)+vl(x-5,x+6,38,146,4,.5)+W("#e2d6b7",`M${x-14} 34H${x+14}V26H${x-14}ZM${x-13} 150H${x+13}V158H${x-13}Z`)).join("")+W("#e2d6b7","M0 4H360V26H0Z")+`<text x="180" y="21" text-anchor="middle" style="font:700 7.4px Georgia,serif;letter-spacing:2.4px;fill:${INK}">THE EXCHANGE</text>`
   +C("qp",150,50,15)+`<circle cx="150" cy="50" r="15" style="fill:none;stroke:${INK};stroke-width:1.6"/>`+D("M150 50V40M150 50L157 54",1.8)+[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>C("qk",f(150+12.4*Math.sin(i*Math.PI/6)),f(50-12.4*Math.cos(i*Math.PI/6)),.9)).join("")
@@ -311,8 +313,8 @@
   /* the fires made up, and another coal-scuttle */
   +grate(254,66,86,86,2)+at(232,160,.62,S.coal())+D("M292 58c-6 -8 6 -12 0 -20",1.4,"rgba(251,249,242,.9)")
   +W(br,"M16 112H78V120H16Z")+W(br,"M22 120H72V166H22Z")+D("M22 140H72",1)+candle2(30,111,14)+D("M92 166L96 130H112L116 166M94 148H114",2.8)+W(wd,"M90 124H118V130H90Z")
-  +scrooge(140,170,1.08,{step:7,la:[-9,-22,-64,-28,-80],ra:[9,22,-54,36,-52],f:{grin:1,look:3},mid:""})
-  +bob(208,172,1.06,{flip:1,step:5,la:[-9,-21,-60,-27,-74],ra:[9,18,-46,24,-38],f:{look:3},top:E("qi",1,5.8,2,2.6)})+D("M234 98L246 74",3.4)+D("M234 98L246 74",1.8,"#d9b25c")+D("M186 108l5 -4M186 114l6 0M187 120l5 3",1.3,"#a3242c"));
+  +lv("dig",scrooge(140,170,1.08,{step:7,la:[-9,-22,-64,-28,-80],ra:[9,22,-54,36,-52],f:{grin:1,look:3},mid:""}))
+  +lv("bob",bob(208,172,1.06,{flip:1,step:5,la:[-9,-21,-60,-27,-74],ra:[9,18,-46,24,-38],f:{look:3},top:E("qi",1,5.8,2,2.6)})+D("M234 98L246 74",3.4)+D("M234 98L246 74",1.8,"#d9b25c"))+lv("poke",D("M186 108l5 -4M186 114l6 0M187 120l5 3",1.3,"#a3242c")));
  Z["5.6"]=pc("5.6",DAYC+sun(306,34)+[[0,62,96,bk,72],[62,52,108,st,86],[246,54,106,cr,90],[300,62,92,bk,78]].map(([x,w,t,c,m],i)=>W(mix(c,m),`M${x} 156V${t}L${x+w/2} ${t-18}L${x+w} ${t}V156Z`)+(c===bk?brickOn(x,x+w,t+3,155):"")+W(SNOW,`M${x-4} ${t+3}L${x+w/2} ${t-23}L${x+w+4} ${t+3}L${x+w/2} ${t-12}Z`)+win(x+w/2-17,t+12,12,16,1)+win(x+w/2+5,t+12,12,16,i%2)).join("")+door(20,124,17,32,"#4e6f58",1)+door(328,124,17,32,"#7d4a55",1)+snowy(154)
   +D("M10 60Q90 86 180 74T350 60",1)+[34,70,106,142,218,254,290,326].map((x,i)=>sprig(x,[67,73,77,78,75,73,69,65][i],.4,(i%2?14:-14))).join("")
   +bob(108,178,1,{hair:["hat","#5c4637"],ra:[9,20,-62,26,-76],f:{grin:1,look:3}})+mrsc(72,178,.94,{coat:"#6f8fa0",f:{grin:1,look:3}})
