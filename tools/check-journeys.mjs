@@ -860,6 +860,36 @@ const JOURNEYS = {
     ok(await page.$eval("#main .fog", e => +e.style.getPropertyValue("--fog")) < f0, "the fog is thinner after two moments");
     ok(await noOverflow(page), "no sideways scroll"); clean(errors); await ctx.close();
   },
+  async "round nine: the lever slides, a paragraph in slips, the exam clock, sections side by side"() {
+    const { ctx, page, errors } = await fresh(1280);
+    /* the lever: the picture changes in place, the line it acts out appears, and the next slide starts unpulled */
+    await goto(page, "lantern.1.5"); ok((await page.$$("#main .ln-d.lev")).length === Object.keys(C.LEVERS).length && !(await page.isVisible("#ln-lv")), "the slides with a lever are marked, and no line shows yet");
+    await page.click("#main .ln-lever"); ok(await page.isVisible("#ln-lv") && (await page.textContent("#ln-lv .ln-q")).includes(C.LEVERS["1.5"].q) && !!(await page.$("#main .ln-pic.on")), "pulling the lever shows the line");
+    await page.click("#main .ln-lever"); ok(!(await page.isVisible("#ln-lv")) && !(await page.$("#main .ln-pic.on")), "and puts it back");
+    await page.click("#main .ln-lever"); await page.click("#main .ln-nav .pri"); await page.waitForTimeout(120); ok(!!(await page.$('#main .ln-lever[aria-pressed="false"]')), "the next slide starts with its lever up");
+    /* the slips: a wrong order pins what is right, then the jobs, then the colours */
+    const P = C.SLIPS[0], put = async i => page.locator("#main .sl-loose .sl-s", { hasText: P.s[i].t }).click();
+    await goto(page, "write.slips"); for (const i of [0, 1, 3, 2, 4]) await put(i); await page.click('#main [data-act="slCheck"]');
+    ok((await page.$$("#main .sl-page .pin")).length === 3 && (await page.textContent("#main .sl-say")).includes(P.s[2].clue), "three slips are pinned, with a clue for the next");
+    await put(2); await put(3); await page.click('#main [data-act="slCheck"]'); ok((await page.$$("#main .won")).length === 1, "the paragraph comes together");
+    await page.click('#main .btn[data-act="slSt"]'); await page.click('#main [data-act="slJob"][data-k="world"]'); ok(!!(await page.$("#main .sl-say")) && (await page.$$("#main .sl-j")).length === 0, "a wrong job is explained and nothing is given away");
+    for (const s of P.s) await page.click(`#main [data-act="slJob"][data-k="${s.job}"]`); ok((await page.$$("#main .sl-j")).length === P.s.length, "every sentence is named");
+    await page.click('#main .btn[data-act="slSt"]'); for (const [i, s] of P.s.entries()) { await page.click(`#main .sl-pen[data-k="${s.ao}"]`); await page.click(`#main [data-act="slInk"][data-k="${i}"]`); }
+    await page.click('#main [data-act="slInkCheck"]'); ok((await page.$$("#main .sl-ink .yes")).length === P.s.length, "the colours match the objectives");
+    /* the pupil's own paragraph is kept */
+    await page.click('#main .btn[data-act="slSt"]'); await page.fill("#main textarea", "Dickens presents Bob as patient. Mr. Scrooge keeps him cold, but he still wishes him well. This makes us like him."); await page.waitForTimeout(500);
+    await page.click('#main [data-act="slCut"]'); ok((await page.$$("#main .sl-ink li")).length === 3, "it is cut into three sentences, and Mr. does not end one");
+    await page.click('#main [data-act="slMine"][data-k="0"]'); await page.waitForTimeout(700); await page.reload(); await page.waitForTimeout(500);
+    const N = JSON.parse(await store(page, "td-u-notes")); ok(N.slips_text[P.id].startsWith("Dickens presents Bob") && N.slips[P.id].mine[0] === "1" && N.slips[P.id].aos === 1, "the paragraph, its colours and the finished tasks are saved");
+    /* the clock */
+    await goto(page, "clock"); await page.click('#main [data-act="ckExtra"][data-v="25"]'); const times = (await page.$$eval("#main .tk-r time", l => l.map(x => x.textContent))).join(" "); ok(times === "9:00 9:09 9:59 10:03 10:11 11:01 11:05 11:11", "a quarter more time, from nine o’clock (" + times + ")");
+    await page.fill("#ck-at", "13:30"); await page.waitForTimeout(150); ok((await page.textContent("#main .tk-r time")) === "13:30", "the start time moves everything");
+    await page.click('#main [data-act="ckRun"]'); await page.waitForTimeout(1300); ok(/^0[78]:\d\d$/.test(await page.textContent("#ck-big")) && !!(await page.$("#main .tk-r.now")), "a mock counts down the first part");
+    await page.click('#main [data-act="ckStop"]'); ok(!(await page.$("#main .tk.run")), "and stops");
+    /* sections two to a row while closed; an open one takes the width */
+    await page.setViewportSize({ width: 1520, height: 650 }); await goto(page, "exam"); const w = await page.$$eval("#main .folds>details", l => l.map(d => [d.open, d.getBoundingClientRect().width])), full = w.find(x => x[0])[1], half = w.find(x => !x[0])[1];
+    ok(half < full * .55, "closed sections share a row"); ok(await noOverflow(page), "no sideways scroll"); clean(errors); await ctx.close();
+  },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);

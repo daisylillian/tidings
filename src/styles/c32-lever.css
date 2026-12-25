@@ -98,3 +98,21 @@ html[data-calm] .ln-pic g,html[data-calm] .ln-lh{animation:none!important;transi
 @media (min-width:1000px){html:not([data-present]) .folds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;align-items:start}
  html:not([data-present]) .folds>details[open]{grid-column:1/-1}}
 @media print{.folds{display:block}}
+
+/* OLDER GAMES, SIDE BY SIDE: on a laptop the thing to look at and the thing to do stand next to each other, so no answer is below the screen */
+.gg-look{margin:0 0 12px;padding-left:1.1em}.gg-look li{margin:0 0 5px;line-height:1.4;max-width:none}
+.gg-side .guess-row{display:flex;gap:8px;margin:0 0 12px}.gg-side .guess-row .btn{flex:1 1 0;min-height:54px;font-family:var(--f-poster);font-size:1.45rem;justify-content:center;padding:4px}
+.gg-side>.lh{margin-top:0}
+.bo-poem{margin:10px 0 0;padding:20px 22px;background:#1b1a16;color:#fbf4e2;font-family:var(--f-poster);font-size:clamp(1.2rem,1.9vw,1.55rem);line-height:1.4;max-width:none}
+.bo-poem span{display:block}
+.bo-side .bo-left{margin-top:0}.bo-side .bo-left p{max-width:none}
+.lk-g .gt-pic .lk-two{max-width:none;grid-template-columns:minmax(0,1fr) clamp(26px,3vw,46px) minmax(0,1fr);margin:0}
+.lk-g .lk-ask{margin-top:6px}
+@media (min-width:900px){.gg-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:0 36px;align-items:start}.gg-g .model-text{max-width:none}
+ .bo-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:0 32px;align-items:start}.bo-page .bo-line{max-width:none}.bo-side{position:sticky;top:150px}
+ .pk-g{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.9fr);gap:0 34px;align-items:start}.pk-ask{position:sticky;top:150px}.pk-g .pk-lines{margin-top:0}
+ .lk-g .gt{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}}
+@media print{.bo-g{display:block}.bo-poem{background:none;color:#000;border:1px solid #000}}
+.bo-who{width:fit-content;max-width:100%}
+@media (max-width:899px){.pk-g{display:flex;flex-direction:column}.pk-ask{display:contents}.pk-g>div:last-child{order:1}.pk-do{order:2}}
+@media (max-width:560px){.lk .gt-pic{max-width:none}.lk .choices.faces{grid-template-columns:1fr 1fr!important}}

@@ -195,7 +195,8 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 Twelve pairs: `a` a line from Stave 1, `b` the line in Stave 5 that answers it, `h` what changes, `why`, and `w` one step further (Useful). Both lines are checked word for word against their staves.
 
 ## The Christmas round's files (25 Dec 2026)
-- `lantern.js`: `LANTERN["n.k"]={start, use:[three words]}`, the help for telling a slide.
+- `lantern.js`: `LANTERN["n.k"]={start, use:[three words]}`, the help for telling a slide. `LEVERS["n.k"]={q, see, more}` for a slide with a lever: q word for word from the novella, see what to notice, more for Stretch. A new one also needs its moving parts named in the drawing.
+- `slips.js`: `SLIP_JOBS` and `SLIPS`, a paragraph cut into sentences: `{id, m, lvl, q, s:[{t, job, ao, or, clue, why}], next}`. `or` is a second objective that is fair. Words quoted from a slip go in single quotation marks.
 - `party.js`: `YESNO` {`ask`: [key, question, [ids it is true of]], `think`: {id: {n, p or sym, st, why, q}}}; `ALPHA` {letter: {w, d, p, q, s?}}; `FORFEITS` [task].
 - `budget.js`: `BUDGET` {wage, rent, raise (in pence), rows:[{id, l, p, u, need, max, none, short, full}], events, weeks, think, frames, model}. Prices are rounded and the needs are a guess; the page says so.
 - `carol.js`: `CAROL.v[i]={l:[three lines], r:[refrain], why}`; a hyphen splits syllables, `*` marks a word that can be hidden; each line must have the tune's number of syllables. `CAKE` {intro, jobs:[{s, t, d, go}], cards, ask}.

@@ -33,14 +33,14 @@ VIEW_GAMES.pick=(a,b)=>{
   const sel=`<label class="qf-f" for="pk-q"><span class="lab">Question</span><select id="pk-q" data-ch="pk-q">${list.map(x=>pqOpt(PQ(x.pq),cur.pq)).join("")}</select></label>`;
   return `${gameHead("Pick the evidence","Eight lines from the novella. Choose the three that would carry an answer to this question, then compare with ours.")}
   <section class="panel flat pk">
-   <div class="row">${sel}</div>
+   <div class="pk-g"><div class="pk-ask"><div class="row">${sel}</div>
    ${pqBlock(p)}
    ${done?`<p class="pk-sum" role="status"><b>${good===3?"All three are strong choices.":good?good+" of your three are among the strongest.":"None of your three are among the strongest this time."}</b> ${good<3?"Read why the marked lines work, then try another question.":"Now say how they fit together."}</p>`
          :`<p class="pk-count" aria-live="polite">${chosen.length} of 3 chosen</p>
    <details class="hint"><summary>A hint</summary><p>Look for one line from the extract’s stave, one from earlier in the novella and one from later. A line that names the focus is not always the line that proves it.</p></details>`}
-   <ul class="pk-lines">${shown.map(line).join("")}</ul>
-   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} hidden while First reading is on.</p>`:""}
-   <div class="row">${done?`<button type="button" class="btn" data-act="pkAgain">Choose again</button>`:`<button type="button" class="btn pri" data-act="pkCheck"${chosen.length===3?"":" disabled"}>Compare with ours</button>`}</div>
+   <div class="row pk-do">${done?`<button type="button" class="btn" data-act="pkAgain">Choose again</button>`:`<button type="button" class="btn pri" data-act="pkCheck"${chosen.length===3?"":" disabled"}>Compare with ours</button>`}</div></div>
+   <div><ul class="pk-lines">${shown.map(line).join("")}</ul>
+   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} hidden while First reading is on.</p>`:""}</div></div>
    ${done?`<h4 class="lh">One sentence that links your three lines to the question</h4>${ta("notes.pick."+cur.pq+".line","Dickens presents … from … to …, so that …",2,"Your sentence")}`:""}
   </section>
   ${done?nextStep([["Plan this question","Take your three lines into Step by step.",`data-go="steps.essay.${cur.pq}"`],["Another question","Eight new lines to choose from.",`data-act="pkNext"`]]):""}`};
@@ -72,13 +72,11 @@ VIEW_GAMES.link=()=>{
   if(st.i>=st.list.length)return `${gameHead("Link it","")}${gtEnd({k:"link",st,say:"Any of these pairs could carry a paragraph, because it takes you from one stave to another.",more:goBtn("trace","Trace a thread"),miss:gtMissed(st).map(x=>`<li>${qchip(x.L.a)}${qchip(x.L.b)}<span>${rich(x.L.how||"")}</span></li>`)})}`;
   const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans;
   const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${evWho(q)}</span></button>`};
-  return `${gameHead("Link it","Two lines from different staves belong together. Find the second one, and the thread joins them.")}<section class="panel flat lk">${gtTop(st)}
-   <div class="lk-two${ans!=null?" on":""}${r.dir==="later"?"":" back"}">${gtSlide(partRef(r.shown),true,gtWhere(r.shown),true)}<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 30C25 4 45 58 62 30S88 14 100 30"/></svg>${gtSlide(partRef(r.want),ans!=null,gtWhere(r.want))}</div>
-   <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(s)}</p></blockquote><figcaption class="pk-who">${evWho(s)}</figcaption></figure>
+  return `${gameHead("Link it","Two lines from different staves belong together. Find the second one, and the thread joins them.")}<section class="panel flat lk lk-g">${gtTop(st)}${gtable(`<div class="lk-two${ans!=null?" on":""}${r.dir==="later"?"":" back"}">${gtSlide(partRef(r.shown),true,gtWhere(r.shown),true)}<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 30C25 4 45 58 62 30S88 14 100 30"/></svg>${gtSlide(partRef(r.want),ans!=null,gtWhere(r.want))}</div>`,`<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(s)}</p></blockquote><figcaption class="pk-who">${evWho(s)}</figcaption></figure>
    <p class="lh lk-ask">${r.dir==="later"?"Which later line does this one set up?":"Which earlier line does this one answer?"}</p>
    <div class="choices lk-ch" role="group">${r.opts.map(opt).join("")}</div>
    ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ans===r.want,r.shown)} <span class="pk-tag pk-best">${esc(r.L.kind||"A link")}</span> ${rich(r.L.how||"")}</p><div class="row">${lensBtn(r.shown)}${lensBtn(r.want)}</div></div>
-   ${gtNextBtn(st,"lkNext")}`:""}
+   ${gtNextBtn(st,"lkNext")}`:""}`)}
   </section>`};
 ACT.lkAns=b=>{const st=GS.link;if(!st||st.ans!=null)return;const r=st.list[st.i];st.ans=b.dataset.k;const ok=st.ans===r.want;st.log.push(ok);if(ok&&gtFirst(st))st.score++;rerender()};
 ACT.lkNext=()=>{const st=GS.link;gtStep(st);if(st.i>=st.list.length){const p=nb("play.link")||{};nbSet("play.link",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};

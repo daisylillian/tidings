@@ -46,13 +46,13 @@ const boCur=()=>{const id=V.boId||(BO_L[0]&&BO_L[0].id);const b=BO_L.find(x=>x.i
 VIEW_GAMES.blackout=()=>{
   const B=boCur();if(!B)return `${gameHead("Blackout","")}${empty("Nothing here yet","Mark a stave as read to open a passage.")}`;
   const off=new Set(arr(nb("blackout."+B.id))),W=nqWords(boPara(B));
-  const left=W.filter((x,j)=>!off.has(j)).map(x=>x.w);
+  const left=W.filter((x,j)=>!off.has(j)).map(x=>x.w),runs=[];W.forEach((x,j)=>{if(off.has(j))return;if(j&&!off.has(j-1)&&runs.length)runs[runs.length-1].push(x.w);else runs.push([x.w])});
   return `${gameHead("Blackout","Every word here is Dickens’s own. Tap words to black them out. What is left should say something new.")}
   <div class="seg bo-who" role="group" aria-label="Which passage">${BO_L.filter(b=>frAllowed(b.stave)).map(b=>`<button type="button" data-act="boPick" data-id="${esc(b.id)}" aria-pressed="${b.id===B.id}">${esc(b.label)}</button>`).join("")}</div>
   <section class="panel flat bo" data-print="blackout"><p class="bo-ask">${rich(B.ask)}</p><p class="note">${esc(actLabel(B.stave))}</p>
-   <div class="bo-page"><p class="bo-line">${W.map((x,j)=>{const o=off.has(j);return `<button type="button" class="bo-w${o?" off":""}" data-act="boTap" data-k="${j}" aria-pressed="${o}" aria-label="${esc(x.w)}${o?", blacked out":""}">${esc(x.w)}</button>`}).join(" ")}</p></div>
-   <p class="bo-left"><span class="lab">What is left (${left.length} of ${W.length} words)</span> ${off.size?esc(left.join(" ")):"<i>Nothing blacked out yet.</i>"}</p>
-   <div class="row no-print"><button type="button" class="btn" data-act="boAll">Black out everything</button><button type="button" class="btn" data-act="boClear"${off.size?"":" disabled"}>Clear</button><button type="button" class="btn" data-act="printPage" data-what="blackout">Print</button></div></section>
+   <div class="bo-g"><div class="bo-page"><p class="bo-line">${W.map((x,j)=>{const o=off.has(j);return `<button type="button" class="bo-w${o?" off":""}" data-act="boTap" data-k="${j}" aria-pressed="${o}" aria-label="${esc(x.w)}${o?", blacked out":""}">${esc(x.w)}</button>`}).join(" ")}</p></div>
+   <div class="bo-side"><div class="bo-left"><span class="lab">What is left: ${left.length} of ${W.length} words</span> ${!off.size?"<p><i>Nothing blacked out yet.</i></p>":left.length>40?`<p class="note">Keep going. Your words will be set out here when there are forty or fewer.</p>`:left.length?`<p class="bo-poem">${runs.map(r=>`<span>${esc(r.join(" "))}</span>`).join(" ")}</p>`:`<p class="note">Everything is blacked out. Tap a word to bring it back.</p>`}</div>
+   <div class="row no-print"><button type="button" class="btn" data-act="boAll">Black out everything</button><button type="button" class="btn" data-act="boClear"${off.size?"":" disabled"}>Clear</button><button type="button" class="btn" data-act="printPage" data-what="blackout">Print</button></div></div></div></section>
    ${off.size>=Math.max(4,W.length-16)?`<div class="panel flat"><p class="lh">Why these words?</p>${ta("notes.blackout_why."+B.id,"One sentence: what does your message reveal about the passage?",2,"Why these words")}</div>`:""}`};
 ACT.boPick=b=>{V.boId=b.dataset.id;rerender()};
 ACT.boTap=b=>{const B=boCur();if(!B)return;const k="blackout."+B.id,j=+b.dataset.k,m=arr(nb(k)).slice(),at=m.indexOf(j);if(at<0)m.push(j);else m.splice(at,1);nbSet(k,m);save();rerender()};

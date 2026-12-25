@@ -30,6 +30,8 @@
 - ✓ Fold in the context: one fact, three sentences, then your own (version 42)
 - ✓ Exam room: the paper as a candle clock, the 30 marks as coins, plainer wording (version 42)
 - ✓ An argument ledger: Strike a balance, `#write.ledger` (version 46)
+- ✓ A paragraph in slips, `#write.slips`: order it, name the jobs, colour it by objective, then your own (version 48). A proofreading exercise was dropped: this question has no AO4 marks
+- ✓ Exam clock, `#clock`: when to move on, with extra time, a mock to run and a sheet to print (version 48)
 
 **Teaching**
 - ✓ A way to start for each moment, ready for the board (version 43)
@@ -49,6 +51,7 @@
 - ✓ The menu button on the wordmark's line on phones (version 42)
 - ✓ Extract to essay: the text beside the work on a wide screen, one tap apart on a phone (version 46)
 - ✓ Test soon as a guided run, and the planner as a calendar (version 46)
+- ✓ Twelve lantern slides with a lever, each acting out one line; closed sections two to a row on a laptop (version 48)
 - ✓ Fog over Stave 1's street that lifts with each moment read; the masthead bell swings once at 1.5 (version 47)
 
 **Fun and seasons**
@@ -61,6 +64,8 @@
 - ✓ Every past question checked against AQA's papers, and the ten real extracts in Extract to essay (version 47)
 - ✓ Older pages looked at afresh: Trace by stave, the open moment, the decoder, the map of ties, plainer labels (version 47)
 - ✓ Word help: press a hard word for its meaning (version 47)
+- ✓ Link it, Pick the evidence, Guess the grade, Blackout and Break the chain side by side, so no answer is below a laptop screen (version 48)
+- ○ “Visit the past questions” (Topper's list) is won merely by arriving
 - ○ Old style files merged where a later one overrides them; dead rules out
 - ○ A pass with a screen reader's order in mind over the new games
 

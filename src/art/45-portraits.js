@@ -3,7 +3,7 @@
    dots for eyes, one stroke for a nose, and everything else said by the hat, the hair, the clothes and what is in the hand.
    The details are the novella's own: Scrooge's thin blue lips and frosty eyebrows, Marley's kerchief, pigtail and turned-up
    spectacles, Bob's white comforter, Fezziwig's Welsh wig, the jet of light from the Ghost of Christmas Past.
-   They fill the ovals (ART.person) everywhere a character is shown; the narrator keeps the quill in 40-engravings.js.
+   They fill the ovals (ART.person) everywhere a character is shown; the narrator, who is never seen, is a quill in its ink (last lines).
    Classes, inked in src/styles/c11-portraits.css: pf skin, pc cheek, pk line, ph hatching, pz the heavy edge on the
    side away from the light, and washes pw-*. {{u}} becomes a number, so that two copies of a portrait never share a clip. */
 (()=>{
@@ -240,6 +240,12 @@
  const LOW="M-10-14H132V75H113.6A53.6 68.6 0 0 1 6.4 75H-10V-14Z",ALL="M6.4 75A53.6 68.6 0 0 1 113.6 75A53.6 68.6 0 0 1 6.4 75Z";
  /* the same head and shoulders with no oval round it, for a scene to frame (the window in Who said it?) */
  ART.bust=k=>B[k]?`<g class="pt cut cprop">${B[k]()}</g>`:"";
- for(const k in B){const id="pt-"+k+"{{u}}";
-  ART.person[k]=`<svg ${NS} viewBox="0 0 120 150" class="sil sil-${k} st pt" role="img" aria-label="{{name}}: ${label[k]}"><defs><clipPath id="${id}"><path d="${k==="children"?ALL:LOW}"/></clipPath></defs><ellipse class="m-fr" cx="60" cy="75" rx="57.6" ry="72.6"/><ellipse class="m-bg" cx="60" cy="75" rx="53.6" ry="68.6"/><ellipse class="m-ln" cx="60" cy="75" rx="55.4" ry="70.4"/><g class="cut cprop" clip-path="url(#${id})">${B[k]()}</g><path class="m-ln" d="M4.6 75A55.4 70.4 0 0 0 115.4 75"/></svg>`}
+ const oval=(k,lab,body)=>{const id="pt-"+k+"{{u}}";
+  return `<svg ${NS} viewBox="0 0 120 150" class="sil sil-${k} st pt" role="img" aria-label="{{name}}: ${lab}"><defs><clipPath id="${id}"><path d="${k==="children"?ALL:LOW}"/></clipPath></defs><ellipse class="m-fr" cx="60" cy="75" rx="57.6" ry="72.6"/><ellipse class="m-bg" cx="60" cy="75" rx="53.6" ry="68.6"/><ellipse class="m-ln" cx="60" cy="75" rx="55.4" ry="70.4"/><g class="cut cprop" clip-path="url(#${id})">${body}</g><path class="m-ln" d="M4.6 75A55.4 70.4 0 0 0 115.4 75"/></svg>`};
+ for(const k in B)ART.person[k]=oval(k,label[k],B[k]());
+ /* the narrator is never seen, so the oval holds a white quill standing in its ink */
+ const fill=(c,d,w)=>`<path d="${d}" style="fill:${c};stroke:#1f2622;stroke-width:${w||1.5};stroke-linejoin:round"/>`,ink=(d,w)=>`<path d="${d}" style="fill:none;stroke:#1f2622;stroke-width:${w||1.3};stroke-linecap:round"/>`;
+ ART.person.narrator=oval("narrator","a quill standing in its ink",
+  fill("#fffaf0","M56 98C48 74 58 40 88 18C96 34 94 58 80 76C74 84 66 92 61 99Z")+ink("M57 102C60 78 70 48 86 24",1.8)+ink("M61 84L50 76M64 74L52 62M68 62L57 50M73 50L64 40M66 80L78 74M70 68L87 58M75 56L92 44M80 44L92 32",.8)+fill("#a3242c","M54 96L62 98L60 106L55 105Z",1)
+  +fill("#3b4a4f","M36 104H82L88 134Q60 142 30 134Z")+fill("#4e6168","M44 98H74V106H44Z")+ink("M38 112Q58 117 80 112",.8)+`<path d="M40 116Q38 124 38 130" style="fill:none;stroke:#cfe0e4;stroke-width:2;stroke-linecap:round;opacity:.8"/>`);
 })();
