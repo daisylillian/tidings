@@ -561,7 +561,7 @@ const JOURNEYS = {
     await page.click("#main .scrap");
     ok(await until(page, () => !document.querySelector("#main .scrap-note").hidden), "a scrap tells its story in place");
     await goto(page, "home");
-    ok(await page.$eval("#main .scr-cap", c => /^1 of 12/.test(c.textContent)), "the scrap hangs on the tree");
+    ok(await page.$eval("#main .hth figcaption", c => /1 of 12 scraps/.test(c.textContent)), "the scrap hangs on the tree");
     ok(await noOverflow(page), "no sideways scroll");
     clean(errors); await ctx.close();
   },

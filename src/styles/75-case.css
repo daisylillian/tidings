@@ -17,7 +17,7 @@
 .pc-addr p{margin:0;padding:12px 0 3px;border-bottom:1px solid #ad986c;font-family:var(--f-hand);font-style:italic;font-size:1.12rem}
 .pc-stamp{align-self:flex-end;position:static;display:grid;justify-items:center;gap:3px;width:78px;margin:0 0 14px;padding:5px 5px 6px;border:0;border-radius:0;opacity:1;color:#fff4e4;
  background:#a3242c repeating-linear-gradient(45deg,rgba(255,250,240,.16) 0 1px,transparent 1px 3.5px);box-shadow:inset 0 0 0 1.5px #fff4e4,0 0 0 3px #fbf4e2,0 0 0 4px #ad986c}
-.pc-stamp i{font-family:var(--f-type);font-style:normal;font-size:.62rem;line-height:1.1;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pc-stamp i{font-family:var(--f-type);font-style:normal;font-size:max(var(--fs-min,0px),.62rem);line-height:1.1;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .pc-stamp .mount{width:52px;filter:none}.pc-face{--lp-ink:#1b2620;--lp-paper:#f3ead3;--lp-red:#a3242c;--lp-gold:#c99a3c;--st-ink:#1b2620}
 .pc-back .ta::placeholder{color:#666c5c;opacity:1}
 .pc-dear,.pc-sig{font-family:var(--f-hand);font-style:italic;font-size:1.1rem;margin:0 0 8px}
@@ -33,7 +33,7 @@
 
 .org-box{counter-increment:orgbox;border:1px solid var(--ink);padding:10px 12px 8px;break-inside:avoid}
 .org-box>h4{display:flex;gap:8px;align-items:baseline;font-family:var(--f-head);font-stretch:85%;font-weight:750;font-size:1rem;margin:-10px -12px 8px;padding:6px 12px;border-bottom:1px solid var(--ink);background:color-mix(in oklab,var(--card),var(--ink) 6%)}
-.org-box>h4::before{content:counter(orgbox);display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;background:var(--ink);color:var(--card);font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.85rem}
+.org-box>h4::before{content:counter(orgbox);display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;background:var(--ink);color:var(--card);font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.85rem)}
 .org-box .list li,.org-box .six li{font-size:.95rem;line-height:1.5}
 
 /* folds: one chevron (the engine's working default draws a second one after the label) */

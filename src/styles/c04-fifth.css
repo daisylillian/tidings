@@ -13,7 +13,7 @@
 .rd-ut>summary b{display:block;font-family:var(--f-head);font-weight:600;font-size:1.02rem}
 .rd-ut>summary small{display:block;color:var(--muted);font-style:italic;font-size:.9rem}
 .rd-ut-in{padding:2px 2px 14px}
-.ut-count{margin:0 0 4px;font-size:.82rem;color:var(--muted);font-variant-caps:small-caps;letter-spacing:.05em}
+.ut-count{margin:0 0 4px;font-size:max(var(--fs-min,0px),.82rem);color:var(--muted);font-variant-caps:small-caps;letter-spacing:.05em}
 .ut-ask{margin:0 0 8px}
 .ut-ask b{font-family:var(--f-head);font-weight:600}
 .ut-line{font:1.12rem/2.05 var(--f-read,var(--f-body));margin:6px 0 4px}
@@ -24,7 +24,7 @@
 .ut-v{color:var(--ut-v);text-decoration:underline wavy 1.5px var(--ut-v);text-underline-offset:4px}
 .ut-o{color:var(--ut-o);text-decoration:underline double 2px var(--ut-o);text-underline-offset:4px}
 .ut-line .ut-t.ut-w,.ut-line .ut-t.ut-v,.ut-line .ut-t.ut-o{font-weight:600}
-.ut-key{display:flex;gap:18px;margin:0 0 6px;font-size:.85rem}
+.ut-key{display:flex;gap:18px;margin:0 0 6px;font-size:max(var(--fs-min,0px),.85rem)}
 .ut-miss{min-height:1.3em;margin:0 0 6px;font-style:italic;color:var(--muted);font-size:.92rem}
 .ut-plain{font:1.08rem/1.6 var(--f-head);margin:2px 0 10px}
 .ut-plain span[class^="ut-"]{font-weight:600}
@@ -33,11 +33,11 @@
 .rd-ut-in .lab{margin:10px 0 2px}
 .rd-ut-in textarea{width:100%;min-height:3.2em}
 .rd-ut-in .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.ut-note{font-size:.82rem;color:var(--muted);font-style:italic}
+.ut-note{font-size:max(var(--fs-min,0px),.82rem);color:var(--muted);font-style:italic}
 
 /* ---------- Find and fix (#write.fix) ---------- */
 .fx-pick,.tq-qs{margin:6px 0 12px}
-.fx-best{font-size:.78rem;color:var(--gilt-ink);margin-left:4px}
+.fx-best{font-size:max(var(--fs-min,0px),.78rem);color:var(--gilt-ink);margin-left:4px}
 .fx-do{margin:8px 0}
 .fx-types{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 0}
 .fx-types>summary{cursor:pointer;font-family:var(--f-head);font-weight:600}
@@ -86,7 +86,7 @@ button.fx-s:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 /* ---------- Leftover props: nothing tilts (a Reckoning habit), advice reads as a plain ruled note ---------- */
 :root{--tilt:0}
 .advice-label{display:block;transform:none;background:none;padding:0;margin:8px 0 10px;font-family:var(--f-body);font-style:italic;font-size:.98rem;color:var(--muted)}
-.badge.lab-note{background:none;border:0;padding:0 6px 0 0;margin-right:4px;border-right:1px solid var(--rule);border-radius:0;font-family:var(--f-ui);font-style:normal;font-variant-caps:small-caps;letter-spacing:.05em;font-size:.85rem;color:var(--red)}
+.badge.lab-note{background:none;border:0;padding:0 6px 0 0;margin-right:4px;border-right:1px solid var(--rule);border-radius:0;font-family:var(--f-ui);font-style:normal;font-variant-caps:small-caps;letter-spacing:.05em;font-size:max(var(--fs-min,0px),.85rem);color:var(--red)}
 .fx-essay .fx-s{display:inline}
 .fx-s.wrong{text-decoration:none;background:none;border-bottom:2px dotted var(--muted)}
 .fx-s.wrong .fx-tag{color:var(--muted)}

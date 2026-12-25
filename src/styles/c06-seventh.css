@@ -14,7 +14,7 @@
 .pk-li{display:flex;flex-direction:column;gap:6px;margin:0}
 .pk-line,.lk-opt{display:flex;flex-direction:column;gap:4px;height:100%;text-align:left}
 .pk-q{font-family:var(--f-body);font-size:1.04rem;line-height:1.4}
-.pk-who{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.8rem;color:var(--muted)}
+.pk-who{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.8rem);color:var(--muted)}
 .pk-line.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);outline:none}
 .pk-line[disabled]{opacity:1}
 .pk-li.ours .pk-line{border-color:var(--gilt)}
@@ -22,7 +22,7 @@
 .pk-li.wrong .pk-line{border-color:var(--bad);background:color-mix(in oklab,var(--bad) 10%,var(--card))}
 .pk-li.dim .pk-line{opacity:.55}
 .pk-v{font-size:.95rem;line-height:1.45;padding:0 4px 0 10px;border-left:1px solid var(--rule-2)}
-.pk-tag{display:inline-block;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.8rem;padding:0 6px;border:1px solid currentColor;border-radius:2px;margin-right:4px;vertical-align:1px}
+.pk-tag{display:inline-block;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.8rem);padding:0 6px;border:1px solid currentColor;border-radius:2px;margin-right:4px;vertical-align:1px}
 .pk-tag.pk-best{color:var(--gilt-ink)}
 .pk-tag.pk-alt{color:var(--sage-ink)}
 .pk-tag.pk-trap{color:var(--bad)}
@@ -45,7 +45,7 @@
 .ld-step:last-child{border-bottom:0}
 .ld-step::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--gilt)}
 .ld-step:first-child::before{background:var(--red);border-color:var(--red)}
-.ld-lab{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.85rem;color:var(--red)}
+.ld-lab{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.85rem);color:var(--red)}
 .ld-step p{margin:4px 0 0}
 .ld-step .note{margin-top:2px}
 

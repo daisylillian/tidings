@@ -30,7 +30,7 @@ function xPaper(x,f){const picks=xPicks(x.id),ph=xPhrase(f);
   return `<div class="xp-paper"><div class="xp-top"><span>Section B · The 19th-century novel</span><span>Practice extract</span></div>
    <p class="xp-lead"><b>Read the following extract from Stave ${romanN(+x.n)} of <i>A Christmas Carol</i> and then answer the question that follows.</b></p>
    <p class="xp-ctx"><span class="lab">At this point in the novella</span> ${esc(x.ctx)}</p>
-   <div class="xp-cols"><div class="xp-text">${body}</div>${xGloss(x).length?`<aside class="xp-gl" aria-label="Glossary"><p class="lab">Glossary</p><dl>${xGloss(x).map(([w,m])=>`<div><dt>${esc(w)}</dt><dd>${esc(m)}</dd></div>`).join("")}</dl></aside>`:""}</div>
+   <div class="xp-cols"><div class="xp-text">${body}</div>${xGloss(x).length?`<details class="xp-gl"${innerWidth>760?" open":""}><summary class="lab">Glossary (${xGloss(x).length})</summary><dl>${xGloss(x).map(([w,m])=>`<div><dt>${esc(w)}</dt><dd>${esc(m)}</dd></div>`).join("")}</dl></details>`:""}</div>
    <div class="xpq-q"><p><b>Starting with this extract, explore how Dickens presents ${esc(ph)} in <i>A Christmas Carol</i>.</b></p><p>Write about:</p><ul><li>how Dickens presents ${esc(ph)} in this extract</li><li>how Dickens presents ${esc(ph)} in the novella as a whole.</li></ul><p class="xp-m">[30 marks]</p></div></div>`}
 /* the telescope: the thread's moments before and after the extract */
 function xTele(x,f){const [k,id]=xFocusKind(f),steps=traceSteps(k,id).filter(st=>st.part&&st.act!=="p");

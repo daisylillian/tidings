@@ -40,7 +40,7 @@
 .mast-div,.bar-div{flex:none;width:1px;align-self:stretch;min-height:34px;background:color-mix(in oklab,var(--band-ink),transparent 78%);margin:0 2px}
 .brand{background:none;border:0;padding:0;text-align:left;color:inherit;display:flex;align-items:center;gap:10px;min-height:44px}
 .brand .wm{display:block;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:2rem;line-height:.95;color:var(--band-ink);letter-spacing:.01em}
-.brand small{display:block;color:var(--band-muted);font-family:var(--f-head);font-style:italic;font-size:.88rem;margin-top:4px;letter-spacing:.01em}
+.brand small{display:block;color:var(--band-muted);font-family:var(--f-head);font-style:italic;font-size:max(var(--fs-min,0px),.88rem);margin-top:4px;letter-spacing:.01em}
 /* the bell: a brass hand bell on the wrapper */
 .bell{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;border:0;color:var(--band-2);
  background:#e2b75a;box-shadow:inset 0 0 0 2px #e2b75a,inset 0 0 0 3px #7a5418,0 0 0 2px var(--band),0 0 0 3px color-mix(in oklab,var(--fringe),transparent 30%)}
@@ -74,7 +74,7 @@
 .menu[hidden]{display:none}
 .menu .ntab.m-top{display:flex;align-items:center;width:100%;min-height:48px;padding:6px 14px;border:1px solid var(--port);border-radius:2px;background:none;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem;color:var(--port);text-align:left}
 .menu .mg{margin-top:6px}
-.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--rule-2);border-radius:2px;background:none;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.75rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--port);cursor:pointer;text-align:left}
+.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--rule-2);border-radius:2px;background:none;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.75rem);font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--port);cursor:pointer;text-align:left}
 .menu .mg-h::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
 .menu .mg-h[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
 .menu .mg-h:hover{border-color:var(--port)}
@@ -82,7 +82,7 @@
 .menu .mg-l[hidden]{display:none}
 .menu .ntab{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:1px solid var(--rule);border-radius:2px;background:none;padding:8px 10px;min-height:44px;color:var(--ink);font-family:var(--f-ui);font-weight:500;font-size:1rem;opacity:1}
 .menu .ntab .nt-e{width:28px;height:28px;flex:none}
-.menu .ntab small{display:block;font-family:var(--f-body);font-style:italic;font-weight:400;font-size:.8rem;color:var(--muted);line-height:1.3}
+.menu .ntab small{display:block;font-family:var(--f-body);font-style:italic;font-weight:400;font-size:max(var(--fs-min,0px),.8rem);color:var(--muted);line-height:1.3}
 .menu .ntab:hover{background:var(--hl);border-color:var(--rule-2)}
 .menu .ntab[aria-current="true"]{border-color:var(--port);box-shadow:inset 0 0 0 1px var(--port);color:var(--port)}
 @media (min-width:360px) and (max-width:640px){.menu .mg-l{grid-template-columns:1fr 1fr}}
@@ -113,11 +113,11 @@
 @media (max-width:640px){
  .tools{display:flex;flex-wrap:wrap;gap:8px;padding:8px var(--gutter)}
  .tools .ph-hide,.tools #t-present,.tools #t-recall,.tools .showhint,.tools .sp{display:none}
- .tools .grp-show{flex:1 1 100%;display:flex;gap:10px}.tools .grp-show .seg{flex:1}.tools .grp-show .seg button{flex:1;padding:4px 6px;font-size:.88rem}
+ .tools .grp-show{flex:1 1 100%;display:flex;gap:10px}.tools .grp-show .seg{flex:1}.tools .grp-show .seg button{flex:1;padding:4px 6px;font-size:max(var(--fs-min,0px),.88rem)}
  .tools>.tog,.tools>.disp{flex:1 1 0}.tools>.disp>.tog{width:100%}
- .tools>.tog,.tools>.disp>.tog{justify-content:center;min-height:42px;font-size:.88rem;white-space:nowrap}
+ .tools>.tog,.tools>.disp>.tog{justify-content:center;min-height:42px;font-size:max(var(--fs-min,0px),.88rem);white-space:nowrap}
  .tools .tog kbd{display:none}
- .brand .wm{font-size:1.55rem}.brand small{font-size:.78rem}.crest{width:30px;height:36px}.bell{width:36px;height:36px}
+ .brand .wm{font-size:1.55rem}.brand small{font-size:max(var(--fs-min,0px),.78rem)}.crest{width:30px;height:36px}.bell{width:36px;height:36px}
  .bar-in{gap:8px 10px;padding:8px var(--gutter)}
  .menu-btn{order:9;flex:1 1 100%;justify-content:flex-start;padding:6px 14px;min-height:42px}
 }

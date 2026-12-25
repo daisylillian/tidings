@@ -52,7 +52,7 @@ html[data-calm] :is(.ll-man,.ll-prints,.ll-th,.ll-sh,.ll-body,.ll-scarf,.ll-fl){
 .pqy{display:grid;grid-template-columns:124px minmax(0,1fr);gap:0 30px;border-top:1px solid var(--rule-2);padding:18px 0 16px}
 .pqyl .pqy:last-child{border-bottom:1px solid var(--rule-2)}
 .pqy-h h3{font-family:var(--f-poster);font-weight:500;font-size:2.15rem;line-height:.95;margin:0;color:var(--ink);font-variant-numeric:lining-nums}
-.pqy-h p{margin:8px 0 0;font-family:var(--f-mono);font-size:.74rem;line-height:1.5;color:var(--muted)}.pqy-h span{display:block}
+.pqy-h p{margin:8px 0 0;font-family:var(--f-mono);font-size:max(var(--fs-min,0px),.74rem);line-height:1.5;color:var(--muted)}.pqy-h span{display:block}
 .pqy-l{list-style:none;margin:0;padding:0}
 .pqr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:start}
 .pqr+.pqr{border-top:1px dotted var(--rule-2);margin-top:14px;padding-top:14px}
@@ -63,7 +63,7 @@ html[data-calm] :is(.ll-man,.ll-prints,.ll-th,.ll-sh,.ll-body,.ll-scarf,.ll-fl){
 .pqr .row .btn{white-space:nowrap}
 .btn.sm.pq-lk{border-color:transparent;background:none;box-shadow:none;text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:.24em;padding-inline:7px}
 .btn.sm.pq-lk:hover{text-decoration-color:currentColor;background:var(--hl)}
-.pqy-n{margin:12px 0 0;max-width:66ch;font-size:.88rem;font-style:italic;line-height:1.5;color:var(--muted)}
+.pqy-n{margin:12px 0 0;max-width:66ch;font-size:max(var(--fs-min,0px),.88rem);font-style:italic;line-height:1.5;color:var(--muted)}
 @media (max-width:1100px){.pqr{grid-template-columns:minmax(0,1fr)}.pqr .row{display:flex;flex-wrap:wrap}}
 @media (max-width:640px){.pqy{grid-template-columns:minmax(0,1fr);gap:10px}.pqy-h{display:flex;align-items:baseline;gap:14px}.pqy-h p{margin:0}.pqy-h span{display:inline}.pqy-h span+span::before{content:"· "}}
 .pq-both{max-width:66ch;margin:0 0 14px;font-size:1.08rem;line-height:1.5}
@@ -81,7 +81,6 @@ html[data-calm] :is(.ll-man,.ll-prints,.ll-th,.ll-sh,.ll-body,.ll-scarf,.ll-fl){
 /* Two questions, one extract: the line on the left, its three answers level with it on the right */
 @media (min-width:760px){.tq-lines{padding-left:1.8em}.tq-lines>li{display:list-item}.tq-lines>li .tq-l{display:inline-block;width:calc(100% - 340px);margin:0;vertical-align:middle}.tq-lines>li .seg{vertical-align:middle}}
 /* a definition starts under its term */
-.gl-item dd{margin:0}
 /* only a quotation that opens when tapped is underlined */
 .iq:not([role="button"]){border-bottom:0}
 /* a fold is one ruled box, the same line all round */

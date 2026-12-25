@@ -1,5 +1,5 @@
 /* Cross-site set B (Dec 2026). Start here buttons: spaced capitals in Tidings' own label face, as on Hereafter. */
-.bk-btn b{font-family:var(--f-mono);font-weight:500;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+.bk-btn b{font-family:var(--f-mono);font-weight:500;font-size:max(var(--fs-min,0px),.86rem);letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
 /* 40px touch targets on phones for the quotation filter chips (cross-site set B). */
 @media (max-width:640px){.qchipf{min-height:40px}}
 /* Comfort settings shared by all four sites (cross-site set C): line and letter spacing, high contrast. */

@@ -39,6 +39,8 @@ src/features/hub.js
 src/features/evidence.js
 src/features/carolgames.js
 src/features/party.js
+src/features/budget.js
+src/features/carol.js
 src/features/recall.js
 src/features/soon-planner.js
 src/views/10-book-classroom.js

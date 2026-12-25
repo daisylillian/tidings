@@ -18,12 +18,12 @@ html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif;--
 .rd-h{font-family:var(--f-poster);font-weight:500;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;margin:0 0 6px;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 1}
 .rd-sum{margin:0;font-style:italic;color:var(--muted);max-width:60ch;line-height:1.5}
 .rd-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);margin-bottom:16px}
-.rd-tools .seg button{min-height:34px;font-size:.88rem;padding:4px 10px}
+.rd-tools .seg button{min-height:34px;font-size:max(var(--fs-min,0px),.88rem);padding:4px 10px}
 .rd-tools .tog{min-height:34px}
 .rd-text{max-width:none}
 .rd-row{display:grid;grid-template-columns:2.4em minmax(0,66ch);gap:0 10px;align-items:baseline;margin:0 0 .85em;scroll-margin-top:140px}
 .rd-margin .rd-row{grid-template-columns:2.4em minmax(0,60ch) minmax(150px,1fr)}
-.rd-n{background:none;border:0;padding:0;font-family:var(--f-mono);font-variant-caps:normal;font-size:.72rem;color:color-mix(in oklab,var(--muted),transparent 25%);text-align:right;cursor:pointer;min-height:24px}
+.rd-n{background:none;border:0;padding:0;font-family:var(--f-mono);font-variant-caps:normal;font-size:max(var(--fs-min,0px),.72rem);color:color-mix(in oklab,var(--muted),transparent 25%);text-align:right;cursor:pointer;min-height:24px}
 .rd-n:hover,.rd-n:focus-visible{color:var(--red);text-decoration:underline}
 .rd-p{margin:0;font-size:1.1rem;line-height:1.78;hyphens:auto}
 .rd-hit .rd-p{background:color-mix(in oklab,var(--hl),transparent 40%);box-shadow:-8px 0 0 color-mix(in oklab,var(--hl),transparent 40%),8px 0 0 color-mix(in oklab,var(--hl),transparent 40%)}
@@ -32,7 +32,7 @@ html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif;--
 .rd-gm{font-family:var(--f-body);font-style:italic;font-size:.88em;color:var(--red);padding:0 .25em}
 .rd-gm::before{content:"("}.rd-gm::after{content:")"}
 .rd-margin .rd-gm{display:none!important}.rd-margin .rd-g{cursor:default}
-.rd-mg{font-size:.84rem;line-height:1.4;color:var(--muted);border-left:1px solid var(--rule);padding-left:10px}
+.rd-mg{font-size:max(var(--fs-min,0px),.84rem);line-height:1.4;color:var(--muted);border-left:1px solid var(--rule);padding-left:10px}
 .rd-mg p{margin:0 0 6px}.rd-mg b{color:var(--ink);font-weight:600}
 .rd-speech .rd-sp{background:color-mix(in oklab,var(--gilt),transparent 82%);border-radius:2px}
 .rd-speech .rd-p{color:color-mix(in oklab,var(--ink),transparent 22%)}
@@ -53,7 +53,7 @@ html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif;--
  .rd-sym{width:52px;height:52px}.rd-p{font-size:1.04rem}.rd-pick{gap:6px 14px}.rd-pick button{min-width:32px;min-height:32px}}
 @media print{.rd-pick,.rd-tools,.rd-side,.rd-foot,.rd-n{display:none!important}.rd-page{border:0;outline:0;padding:0}}
 /* the toolbar keeps Hereafter's spaced capitals, set in Caslon: a little tighter so it still fits one row */
-.tools .tog,.tools .seg button,.tools .btn,.tools .small-btn{letter-spacing:.06em;font-size:.72rem;padding-left:9px;padding-right:9px}
+.tools .tog,.tools .seg button,.tools .btn,.tools .small-btn{letter-spacing:.06em;font-size:max(var(--fs-min,0px),.72rem);padding-left:9px;padding-right:9px}
 .tools .lab{letter-spacing:.08em}
 
 /* THE FIVE LENS COLOURS (were never defined, so the badges showed blank): Prussian blue, plum, carol red, holly, gilt */
@@ -71,7 +71,7 @@ html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif;--
 .qfc-more[open]{display:contents}
 .quote .q-who{font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.06em;font-weight:600;color:var(--ink)}
 .quote .q-where{font-variant-caps:small-caps;letter-spacing:.05em}
-.quotes>.quote .q-actions .btn{font-size:.8rem}
+.quotes>.quote .q-actions .btn{font-size:max(var(--fs-min,0px),.8rem)}
 .quote .btn.lens{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
 .quote .btn.lens .ic{color:currentColor}
 
@@ -83,7 +83,7 @@ dialog.ex-dlg::before,dialog.ex-dlg::after{content:none;display:none}
 .ex-dlg .dlg-top .lab{margin:0 0 4px;color:var(--red)}
 .ex-dlg .h2s{font-family:var(--f-poster);font-weight:500;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.1;margin:0;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 1}
 .ex-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
-.ex-ctl .seg button{min-height:36px;font-size:.84rem;padding:4px 11px}
+.ex-ctl .seg button{min-height:36px;font-size:max(var(--fs-min,0px),.84rem);padding:4px 11px}
 .xnav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);margin:0 0 14px}
 .xnav .lab{color:var(--muted);text-align:center}.xnav .btn{white-space:nowrap;flex:none}
 .xsup{border:1px dashed var(--rule-2);background:color-mix(in oklab,var(--card),var(--paper) 50%);padding:10px 14px;margin:0 0 16px;border-radius:2px}
@@ -112,11 +112,11 @@ dialog.ex-dlg::before,dialog.ex-dlg::after{content:none;display:none}
 .ex-dlg .xp-l .xp-ic svg{width:19px;height:19px}
 .ex-dlg .xp-h{margin:0;font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.08em;font-weight:700;font-size:1rem;color:var(--lc)}
 .xp-ao{margin-left:auto;display:flex;gap:4px}
-.ao-tag{display:inline-block;font-family:var(--f-mono);font-variant-caps:normal;font-size:.68rem;letter-spacing:.04em;padding:1px 5px;border:1px solid var(--rule-2);border-radius:2px;color:var(--muted);vertical-align:middle;line-height:1.4}
+.ao-tag{display:inline-block;font-family:var(--f-mono);font-variant-caps:normal;font-size:max(var(--fs-min,0px),.68rem);letter-spacing:.04em;padding:1px 5px;border:1px solid var(--rule-2);border-radius:2px;color:var(--muted);vertical-align:middle;line-height:1.4}
 .ex-dlg .xp-core{font-family:var(--f-body);font-style:italic;font-weight:400;font-size:1.04rem;margin:0 0 6px}
-.ex-dlg .xp-p{font-size:.88rem;color:var(--muted);font-style:normal;margin:0 0 8px}
+.ex-dlg .xp-p{font-size:max(var(--fs-min,0px),.88rem);color:var(--muted);font-style:normal;margin:0 0 8px}
 .ex-dlg .xp-note .ta{min-height:58px;border:1px dashed var(--rule-2);background:color-mix(in oklab,var(--card),var(--paper) 40%)}
-.ex-dlg .showm,.lens-strip .showm{background:none;border:0;border-bottom:1px solid var(--lc,var(--red));border-radius:0;padding:0;min-height:24px;margin-top:6px;font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.06em;font-size:.86rem;color:var(--lc,var(--red));cursor:pointer}
+.ex-dlg .showm,.lens-strip .showm{background:none;border:0;border-bottom:1px solid var(--lc,var(--red));border-radius:0;padding:0;min-height:24px;margin-top:6px;font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.06em;font-size:max(var(--fs-min,0px),.86rem);color:var(--lc,var(--red));cursor:pointer}
 .ex-dlg .lmodel{font-family:var(--f-body);font-style:italic;font-size:.98rem;line-height:1.5;background:color-mix(in oklab,var(--card),var(--lc,var(--gilt)) 8%);border:1px solid color-mix(in oklab,var(--lc,var(--gilt)),transparent 50%);padding:8px 12px;margin:8px 0 0}
 /* the scaffold fades: Prompted drops the longer prompt; Icons keeps only the ring and the name; Alone keeps one box */
 .ex-dlg .xp[data-lvl="2"] .xp-p{display:none}
@@ -135,10 +135,10 @@ dialog.ex-dlg::before,dialog.ex-dlg::after{content:none;display:none}
 .ex-dlg .ex-box{background:none;border:0;box-shadow:none;transform:none;padding:0;counter-increment:none}
 .xuse .lab{color:var(--red);margin:0 0 6px}
 .xclaim{font-family:var(--f-poster);font-size:1.18rem;line-height:1.4;margin:0 0 10px;font-variation-settings:"opsz" 30,"SOFT" 100}
-.xclaim .lab{display:block;color:var(--port);font-family:var(--f-mono);font-size:.82rem;margin:0 0 2px}
+.xclaim .lab{display:block;color:var(--port);font-family:var(--f-mono);font-size:max(var(--fs-min,0px),.82rem);margin:0 0 2px}
 .ex-dlg .xuse-ctx{background:color-mix(in oklab,var(--card),var(--gilt) 9%);border:1px solid color-mix(in oklab,var(--l-a),transparent 45%);padding:12px 14px}
 .ex-dlg .xb-chain{display:grid;gap:8px}@media (min-width:640px){.ex-dlg .xb-chain{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
-.ex-dlg .xb-chain .mono{font-variant-caps:small-caps;color:var(--muted);font-size:.84rem;margin:0 0 4px}
+.ex-dlg .xb-chain .mono{font-variant-caps:small-caps;color:var(--muted);font-size:max(var(--fs-min,0px),.84rem);margin:0 0 4px}
 .ex-dlg .xb-here{background:color-mix(in oklab,var(--card),var(--red) 8%);border:1px solid var(--rule-2);padding:8px 10px}
 .ex-dlg .xb-here .mono{color:var(--red)}
 .ex-dlg .xb-lk{background:var(--card);border:1px solid var(--rule-2);border-radius:2px}
@@ -149,7 +149,7 @@ dialog.ex-dlg::before,dialog.ex-dlg::after{content:none;display:none}
 .ex-dlg .xb-rv>div{border-top:1px solid var(--rule-2);padding-top:6px}
 .ex-dlg .xb-q .lab{color:var(--l-a);margin-right:6px}
 .ex-dlg .dlg-foot{border-top:1px solid var(--rule-2);padding-top:12px;margin-top:10px}
-@media (max-width:640px){dialog.ex-dlg{padding:18px 14px 16px;outline-offset:-5px}.ex-ctl{margin-left:0}.ex-ctl .seg button{padding:4px 8px;font-size:.8rem}.xnav .lab{font-size:.78rem}}
+@media (max-width:640px){dialog.ex-dlg{padding:18px 14px 16px;outline-offset:-5px}.ex-ctl{margin-left:0}.ex-ctl .seg button{padding:4px 8px;font-size:max(var(--fs-min,0px),.8rem)}.xnav .lab{font-size:max(var(--fs-min,0px),.78rem)}}
 dialog.ex-dlg{max-width:min(1120px,calc(100vw - 24px))}
 .ex-dlg #ex-title:focus{outline:none}
 .ex-dlg :is(.xp-l,.xp-solo,.ex-box){box-shadow:none!important}
@@ -170,10 +170,10 @@ dialog.ex-dlg{max-width:min(1120px,calc(100vw - 24px))}
 .mo{display:grid;grid-template-columns:48px auto minmax(0,1fr);grid-template-rows:auto auto auto;gap:0 10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule-2);padding:10px 2px 12px;color:var(--ink);cursor:pointer}
 .mo:hover b{color:var(--red)}
 .mo-sym{grid-row:1/span 3;align-self:start;width:46px;height:46px}.mo-sym svg{width:100%;height:100%}
-.mo-n{font-family:var(--f-mono);font-variant-caps:normal;font-size:.8rem;color:var(--red)}
+.mo-n{font-family:var(--f-mono);font-variant-caps:normal;font-size:max(var(--fs-min,0px),.8rem);color:var(--red)}
 .mo b{font-family:var(--f-poster);font-weight:500;font-size:1.08rem}
 .mo-s{grid-column:2/-1;font-size:.92rem;color:var(--muted);line-height:1.45;margin-top:2px}
-.mo-go{grid-column:2/-1;font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.05em;font-size:.84rem;color:var(--red);margin-top:4px}
+.mo-go{grid-column:2/-1;font-family:var(--f-mono);font-variant-caps:small-caps;letter-spacing:.05em;font-size:max(var(--fs-min,0px),.84rem);color:var(--red);margin-top:4px}
 .quote .q-actions{gap:4px!important}
 .quotes>.quote .q-actions .btn,.view figure.quote .q-actions .btn{padding:3px 8px!important;letter-spacing:.02em}
 .quote .btn.copyq{border-style:solid;border-color:transparent;text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:3px}
