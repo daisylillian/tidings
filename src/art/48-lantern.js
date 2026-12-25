@@ -382,4 +382,6 @@
   b.push(`<g class="ld-man" style="--dx:${f(q[0]-p[0])}px;--dy:${f(q[1]-p[1])}px">`+fig(f(p[0]),f(p[1]),.98,{coat:"#5b6f86",hair:["hat","#4a4a45","#bb4540"],mid:scarf("#bb4540")+tails("#bb4540"),la:[-9,-15,-62,-4,-74],ra:n>=4||lit?[9,20,-74,24,-94]:[9,16,-62,14,-78],f:{grin:lit?1:0,look:2}})+"</g>");
   b.push(flakes(0,0,300,280,26,13));
   return `<svg viewBox="0 0 300 330" class="st st-plate st-title st-pc gt-lad" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H299V329H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
+ /* the people and places of this file, handed on to 52-friezes.js */
+ Object.assign(ART.kit,{fig,scrooge,night,bob,fred,mrsc,tim,past,present,torch,phantom,ghost,spire,glow,flakes,ragged,child,girl,collar,buttons,scarf,table,grate,sun});
 })();

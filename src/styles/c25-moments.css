@@ -1,0 +1,32 @@
+/* Round four: the Classroom's rows, a moment on the board, notes beside the text, and Read with me. */
+.cls-focus,.cls-up,.cls-pick>.row{display:grid!important;grid-template-columns:9.4em minmax(0,1fr);gap:6px 14px;align-items:center;margin:0 0 7px!important}.cls-focus{grid-template-columns:9.4em auto minmax(0,1fr)}
+.cls-focus .seg,.cls-up .seg{justify-self:start}.cls-focus select{justify-self:start;max-width:260px}.cls-pick{margin:12px 0 14px;padding-top:12px;border-top:1px solid var(--rule-2)}.cls-bs{display:flex;flex-wrap:wrap;gap:6px}
+.tm{display:grid;gap:18px 34px;align-items:start}.tm .tm-pic{width:100%;margin:0}.tm .lh{margin:0 0 4px}.tm-s{font-size:1.15em;line-height:1.45;margin:0 0 18px;max-width:58ch}.tm-q{margin:0 0 12px}.tm-t{margin-top:18px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}.tm-t .lh{margin:0 0 6px}
+@media (min-width:860px){.tm{grid-template-columns:minmax(0,38%) minmax(0,1fr)}}
+.tm-side{border:1px solid var(--rule-2);padding:12px 14px!important;background:var(--card)}.tm-side p{font-size:.95rem;line-height:1.45;margin:0 0 9px}
+/* Read with me */
+.rw{display:grid;gap:18px 44px;align-items:start;margin-top:6px}.rw-pic{margin:0}.rw-pic svg{width:100%;height:auto;display:block}.rw-pic figcaption{font-size:max(var(--fs-min,0px),.88rem);color:var(--muted);margin-top:6px;text-align:center}
+@media (min-width:860px){.rw{grid-template-columns:minmax(0,36%) minmax(0,1fr)}.rw-t{min-height:300px}}@media (max-width:859px){.rw-pic{max-width:300px;margin-inline:auto}}
+.rw-t{outline:none}.rw-t .h3{margin:0 0 8px}.rw-p{font-size:clamp(1.2rem,1.55vw,1.42rem);line-height:1.65;max-width:34em;margin:0 0 .8em}.rw-x{font-family:var(--f-body)}
+.rw-w{margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--rule-2);display:grid;gap:7px 26px}.rw-w>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px}.rw-w dt{font-weight:600}.rw-w dd{margin:0;color:var(--ink)}
+.rw-bar{height:6px;background:var(--card);border:1px solid var(--rule-2);margin:20px 0 12px;overflow:hidden}.rw-bar i{display:block;height:100%;background:var(--red)}
+@media (max-width:640px){.rw-w>div{grid-template-columns:minmax(0,1fr);gap:0}.rw-n{position:sticky;bottom:0;background:var(--paper);padding:8px 0;z-index:3;margin-inline:-4px;padding-inline:4px}.rw-n [data-go^="read."]{display:none}.cls-focus,.cls-up,.cls-pick>.row{grid-template-columns:minmax(0,1fr);gap:3px}}
+/* the long drawing across the top of a stave page */
+.fz-w{margin:4px 0 16px;border:1px solid var(--rule-2);padding:5px;background:var(--card)}.fz{display:block;width:100%;height:auto;aspect-ratio:1240/230}@media (max-width:760px){.fz{aspect-ratio:auto;height:150px}}@media print{.fz-w{display:none}}
+.fz-dr{animation:fzdr 7s ease-in-out infinite alternate}.fz-dr.d2{animation-duration:9s;animation-delay:-3s}.fz-dr.d3{animation-duration:8s;animation-delay:-5s}@keyframes fzdr{from{transform:translate(0,3px)}to{transform:translate(6px,-6px)}}
+.fz-fog{animation:fzfog 26s ease-in-out infinite alternate}@keyframes fzfog{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+.fz-ship{transform-origin:1156px 204px;animation:fzship 5s ease-in-out infinite alternate}@keyframes fzship{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg) translateY(-2px)}}
+.fz-hop{animation:fzhop 1.1s ease-in-out infinite alternate}@keyframes fzhop{from{transform:none}to{transform:translateY(-5px)}}
+.fz-bell{transform-origin:330px 140px;animation:fzbell 1.5s ease-in-out infinite alternate}@keyframes fzbell{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.fz-beam{animation:fzbeam 4s ease-in-out infinite alternate}@keyframes fzbeam{from{opacity:.25}to{opacity:.55}}
+html[data-calm] .fz *{animation:none!important}@media (prefers-reduced-motion:reduce){.fz *{animation:none!important}}
+.fz-w{position:relative}.fz-at{position:absolute;inset:auto 5px 5px;height:0}
+.fz-at button{position:absolute;bottom:4px;transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center;gap:3px;border:0;background:none;padding:3px 4px;min-width:34px;min-height:26px;cursor:pointer;color:var(--ink);font:inherit}
+.fz-at b{font-weight:600;font-size:max(var(--fs-min,0px),.82rem);line-height:1.2;background:#f7f1df;color:#23312b;border:1px solid #23312b;border-radius:2px;padding:1px 6px}
+.fz-at span{position:absolute;bottom:100%;white-space:nowrap;background:#23312b;color:#f7f1df;font-size:max(var(--fs-min,0px),.86rem);padding:3px 9px;border-radius:2px;opacity:0;pointer-events:none}
+.fz-at button:hover span,.fz-at button:focus-visible span{opacity:1}.fz-at button:hover b,.fz-at button:focus-visible b{background:var(--red);color:#fff;border-color:var(--red)}
+.fz-at button:first-child span{left:0}.fz-at button:last-child span{right:0}
+@media (max-width:760px){.fz-at{display:none}}
+/* the labels stand under the drawing, not on it; a paper scrap stands clear of the words beside a heading */
+@media (min-width:761px){.fz-w{padding-bottom:33px}.fz-at{bottom:1px}}
+@media (min-width:1101px){.head .scrap-wrap,#v-act header.head .scrap-wrap{right:96px;bottom:-30px}}

@@ -89,6 +89,8 @@
   upgrade:W("var(--wa-stone)","M9 14H55V58H9Z")+D("M9 24H17M9 34H17M9 44H17M47 24H55M47 34H55M47 44H55",.8)+W("#2f2c28","M17 24H47V58H17Z")+P("qg","M32 27C38 34 43 39 42 47C41 52 37 54 32 54S23 52 22 47C21 41 25 40 25.6 34C28.4 36 29 38 29.4 40C31 36 32.4 32 32 27Z")+P("qr","M33 38C36 42 38 44.6 37.6 48.4C37 51.4 34.6 52.4 32 52.4S27 51.4 26.6 48.6C26.4 46 28.4 45 29 43C30.4 44 30.8 45 31 46C32.4 43.6 33.2 41 33 38Z")+[22,28,34,40].map(x=>C("qk qcoal",x+1,53.4,3)).join("")+D("M18.6 50H45.4M18.6 56H45.4",1.8)+W("#e2d6b7","M5 8H59V15H5Z")+at(32,8,.2,sprig(32,32,1)),
   /* draft, revise, compare: the struck-out page and the fair copy */
   drc:G("rotate(-9 24 34)",W("#ddcb9d","M7 10H39V54H7Z")+D("M12 18H34M12 25H34M12 32H34M12 39H28",1.6)+D("M10.6 21L35 15.6M10.6 35L35 29",2,"#a3242c"))+G("rotate(5 42 36)",W("#f6eed8","M26 14H58V59H26Z")+D("M31 23H53M31 30H53M31 37H53M31 44H46",1.8)+D("M46 51l2.6 3L54 47.6",2.2,"#4f7a5c")),
+  /* first sentences: an open door with the light coming out */
+  open:W("#7b4c3a","M14 6H50V58H14Z")+W("#f6d98a","M18 10H46V58H18Z")+W("#4f7a5c","M18 10L33 15V62L18 58Z")+C("qr",29.4,37,1.7)+D("M36 26H43M36 33H43M36 40H41",2)+W(SNOW,"M7 58Q20 54 32 58T57 58V61H7Z"),
   context:S.pudding(),check:S.scales(),fix:S.lens(),timed:S.watch()};
  ART.write={};for(const k in WR)ART.write[k]=emb(WR[k],"em-w-"+k);
  /* and beside the tool’s own heading */

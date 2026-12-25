@@ -12,12 +12,12 @@ CH.wqSet=t=>{V.wq=t.value;nbSet("wq",t.value);keepFocus(t.id)};
 const qBlock=()=>{const p=PQ(wqid());return p?`<blockquote class="pq-focus"><p class="pq-q">${rich(p.q)}</p></blockquote>`:""};
 const wcount=s=>{s=String(s||"").trim();return s?s.split(/\s+/).length:0};
 const WRITE_CARDS=[["thesis","Thesis builder","Build one sentence that answers the question.",()=>!!THS],["plan","Essay planner","A stance, three paragraphs and a rival reading, for one question.",()=>true],
- ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["context","Fold in the context","One fact, three sentences. Which one uses it?",()=>typeof FOLDIN!=="undefined"&&FOLDIN.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
+ ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["open","First sentences","Three ways to begin an answer. Choose the one with somewhere to go.",()=>typeof OPENERS!=="undefined"&&OPENERS.length>0],["context","Fold in the context","One fact, three sentences. Which one uses it?",()=>typeof FOLDIN!=="undefined"&&FOLDIN.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
  ["fix","Find and fix","An answer with mistakes that examiners often report. Find each one, say what is wrong and fix it.",()=>typeof FIXIT!=="undefined"&&FIXIT.length>0],["twoq","Two questions, one extract","The same lines, chosen for two different questions.",()=>typeof TWOQ!=="undefined"&&TWOQ.length>0],
  ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","50-minute practice","Plan, write and check against the clock.",()=>true]];
-const WRITE_GROUPS=[["Plan it","Decide what you think, then choose the moments that prove it.",["thesis","plan","twoq"]],["Write it","See how a paragraph is made, then make your own better.",["worked","upgrade","context","drc"]],["Check it","Find what is missing while there is still time to fix it.",["check","fix","timed"]]];
+const WRITE_GROUPS=[["Plan it","Decide what you think, then choose the moments that prove it.",["thesis","plan","twoq"]],["Write it","See how a paragraph is made, then make your own better.",["worked","open","upgrade","context","drc"]],["Check it","Find what is missing while there is still time to fix it.",["check","fix","timed"]]];
 /* has this tool anything saved in it? */
-const wrBegun=k=>{const v=nb({thesis:"thesis_text",plan:"plan2",worked:"worked",upgrade:"up_text",drc:"drc",check:"aocheck",fix:"fix",timed:"timed",context:"foldin_text"}[k]||"none"),some=x=>x&&typeof x==="object"?Object.values(x).some(some):typeof x==="string"?x.trim()!=="":false;return some(v)};
+const wrBegun=k=>{const v=nb({thesis:"thesis_text",plan:"plan2",worked:"worked",upgrade:"up_text",drc:"drc",check:"aocheck",fix:"fix",timed:"timed",context:"foldin_text",open:"openers_text"}[k]||"none"),some=x=>x&&typeof x==="object"?Object.values(x).some(some):typeof x==="string"?x.trim()!=="":false;return some(v)};
 VIEWS.write=(a)=>{
   const f=WRITE_VIEWS[a];if(f)return f();
   const card=([k,t,d,ok])=>`<button type="button" class="wcard" data-go="write.${k}"${ok()?"":" disabled"}>${artOf("write",k)?`<span class="wc-pic" aria-hidden="true">${artOf("write",k)}</span>`:""}<span class="wc-t"><b>${esc(t)}</b><span>${esc(d)}</span>${k==="timed"&&!timedOn()?`<small>Off for now</small>`:wrBegun(k)?`<small>Begun. Carry on.</small>`:""}</span></button>`;
@@ -222,6 +222,8 @@ ACT.tqAgain=()=>{const T=tqS();V.tq={i:T.i,pick:{},checked:false};rerender()};
 
 /* ---------- Fold in the context: which version of a sentence uses its fact? ---------- */
 const FDL=typeof FOLDIN!=="undefined"?FOLDIN:[];
+/* three versions of one sentence to choose from; once one is chosen, each says what it is and why */
+const wayCards=(ways,pick,good,names,act,label)=>`<div class="fd-w" role="group" aria-label="${esc(label)}">${ways.map((w,k)=>`<button type="button" class="opt fd-o${pick!==""?(w.k===good?" right":+pick===k?" wrong":""):""}" data-act="${act}" data-k="${k}"${pick!==""?" disabled":""}>${pick!==""?`<b>${names[w.k]}</b>`:""}<span>${rich(w.t,{plain:true})}</span>${pick!==""?`<small>${rich(w.why,{plain:true})}</small>`:""}</button>`).join("")}</div>`;
 const FD_K={fold:"Folded in",bolt:"Stuck on the end",vague:"Too general"};
 const fdS=()=>V.fd||(V.fd={i:Math.max(0,FDL.findIndex(x=>!(nb("foldin")||{})[x.id])),pick:""});
 WRITE_VIEWS.context=()=>{if(!FDL.length)return `${head("Write","Fold in the context","")}${empty("Not written yet")}`;
@@ -229,8 +231,22 @@ WRITE_VIEWS.context=()=>{if(!FDL.length)return `${head("Write","Fold in the cont
   return `${head("Write","Fold in the context","Context earns marks (AO3) when it helps to explain something in the text. One fact, three sentences: choose the one that uses it.")}
   <div class="qfc">${qfcRow("Point",FDL.map((y,k)=>[String(k),y.focus+(done[y.id]?" ✓":"")]),String(T.i),"fdGo")}</div>
   <section class="panel flat">${gtable(pic,`<div class="fd-f"><h3 class="lh">The fact</h3><p>${rich(x.fact)}</p></div>
-   <div class="fd-w" role="group" aria-label="Three ways to use it">${x.ways.map((w,k)=>`<button type="button" class="opt fd-o${T.pick!==""?(w.k==="fold"?" right":+T.pick===k?" wrong":""):""}" data-act="fdPick" data-k="${k}"${T.pick!==""?" disabled":""}>${T.pick!==""?`<b>${FD_K[w.k]}</b>`:""}<span>${rich(w.t,{plain:true})}</span>${T.pick!==""?`<small>${rich(w.why,{plain:true})}</small>`:""}</button>`).join("")}</div>`)}
+   ${wayCards(x.ways,T.pick,"fold",FD_K,"fdPick","Three ways to use it")}`)}
    ${T.pick!==""?`<div class="fd-n"><h3 class="lh">Now you</h3><p>${rich(x.now)}</p>${ta("notes.foldin_text."+x.id,"Dickens … because …",3,"Your sentence with the context folded in")}<p class="note">Read it back without the fact. If the point is weaker, the fact is doing its job.</p><div class="row">${T.i<FDL.length-1?`<button type="button" class="btn pri" data-act="fdGo" data-k="${T.i+1}">Next point</button>`:""}${c?goBtn("context","Find another fact","sm"):""}</div></div>`:""}</section>
   ${nextStep([["Sentence upgrade","Make a weak sentence stronger, two steps at a time.",`data-go="write.upgrade"`],["Past questions","Try it on a real question.",`data-go="pastq"`]])}`};
 ACT.fdGo=b=>{V.fd={i:+b.dataset.k,pick:""};rerender();window.scrollTo(0,0)};
-ACT.fdPick=b=>{const T=fdS(),x=FDL[T.i],ok=x.ways[+b.dataset.k].k==="fold";T.pick=b.dataset.k;if(ok){nbSet("foldin."+x.id,1);save()}toastQ(ok?"right":"wrong");const y=scrollY;rerender();scrollTo(0,y)};
+ACT.fdPick=b=>{const T=fdS(),x=FDL[T.i],ok=x.ways[+b.dataset.k].k==="fold";T.pick=b.dataset.k;if(ok){nbSet("foldin."+x.id,1);save()}const y=scrollY;rerender();scrollTo(0,y)};
+
+/* ---------- First sentences: three openings for each past question ---------- */
+const OPN=typeof OPENERS!=="undefined"?OPENERS.filter(x=>PQ(x.pq)):[];
+const OP_K={argue:"This one argues",answer:"True, and it stops there",off:"This one tells or drifts"};
+WRITE_VIEWS.open=()=>{if(!OPN.length)return `${head("Write","First sentences","")}${empty("Not written yet")}`;
+  const T=V.op||(V.op={i:Math.max(0,OPN.findIndex(x=>x.pq===wqid())),pick:""}),x=OPN[T.i],p=PQ(x.pq);
+  return `${head("Write","First sentences","Three ways to begin the same answer. A strong first sentence says something that the rest of the essay has to prove. Which one is it?")}
+  <div class="row"><label class="qf-f" for="op-q"><span class="lab">Question</span><select id="op-q" data-ch="opQ">${OPN.map((y,k)=>`<option value="${k}"${k===T.i?" selected":""}>${esc(pqName(PQ(y.pq))+": "+pqText(PQ(y.pq),84))}</option>`).join("")}</select></label></div>
+  <section class="panel flat">${gtable(gtSlide(x.m,true,"",true),`<div class="fd-f"><h3 class="lh">The question</h3><p>${rich(p.q)}</p></div>
+   ${wayCards(x.ways,T.pick,"argue",OP_K,"opPick","Three first sentences")}`)}
+   ${T.pick!==""?`<div class="fd-n"><h3 class="lh">Now you</h3><p>Write a first sentence for this question that somebody could disagree with. Yours can be better than all three.</p>${ta("notes.openers_text."+x.pq,"Dickens suggests that …",3,"Your first sentence")}<p class="note">Advice: AQA sets no form for an opening. One or two sentences are enough, and then begin.</p><div class="row">${T.i<OPN.length-1?`<button type="button" class="btn pri" data-act="opGo" data-k="${T.i+1}">Next question</button>`:""}${goBtn("steps.essay."+x.pq,"Plan this question","sm")}</div></div>`:""}</section>
+  ${nextStep([["Thesis builder","Put a one-sentence answer together from its parts.",`data-go="write.thesis"`],["Whole essays","See where a strong first sentence can go.",`data-go="essays"`]])}`};
+ACT.opPick=b=>{V.op.pick=b.dataset.k;const y=scrollY;rerender();scrollTo(0,y)};
+ACT.opGo=b=>{V.op={i:+b.dataset.k,pick:""};rerender();scrollTo(0,0)};CH.opQ=t=>{V.op={i:+t.value,pick:""};keepFocus("op-q")};

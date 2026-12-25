@@ -17,8 +17,8 @@ VIEWS.act=a=>{
   const beats=arr(x.onstage);
   const kq=arr(x.key).filter(q=>QUOTE(q));
   const hasText=TXT.some(t=>String(t.n)===String(x.n));
-  return `${head(actLabel(x.n),x.title||actLabel(x.n),pick(x,"summary","lede")||"",x.n)}
-  <div class="row act-bar"><button type="button" class="btn sm" data-act="markStudied" data-p="act.${x.n}" aria-pressed="${done}">${done?"Marked as read":"Mark as read"}</button>${hasText?goBtn("read."+x.n,"Read the stave","sm"):""}${prev?goBtn("act."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("act."+next.n,actLabel(next.n)+" →","sm"):""}</div>
+  return `${ART.frieze&&ART.frieze[actNo(x.n)]?`<div class="fz-w">${ART.frieze[actNo(x.n)]}<div class="fz-at">${arr(ART.friezeAt[actNo(x.n)]).map(([m,at])=>{const t=PRT[x.n]&&PRT[x.n].parts[m-1];return t?`<button type="button" style="left:${at}%" data-go="read.${x.n}.p${m}" aria-label="${esc(x.n+"."+m+" "+t.t)}"><b>${x.n}.${m}</b><span>${esc(t.t)}</span></button>`:""}).join("")}</div></div>`:""}${head(actLabel(x.n),x.title||actLabel(x.n),pick(x,"summary","lede")||"",x.n)}
+  <div class="row act-bar"><button type="button" class="btn sm" data-act="markStudied" data-p="act.${x.n}" aria-pressed="${done}">${done?"Marked as read":"Mark as read"}</button>${hasText?goBtn("read."+x.n,"Read the stave","sm")+goBtn("with."+x.n+".1","Read with me","sm"):""}${prev?goBtn("act."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("act."+next.n,actLabel(next.n)+" →","sm"):""}</div>
   ${panel("onstage","What happens",beats.length?`<ol class="beats">${beats.map(b=>`<li class="beat">${richBeat(b)}</li>`).join("")}</ol>`:"")}
   ${hasText&&PRT[x.n]?panel("moments","The moments, one by one",`<ol class="mo-list">${PRT[x.n].parts.map((m,i)=>{const R=(typeof READING!=="undefined"&&READING[x.n+"."+(i+1)])||{};return `<li><button type="button" class="mo" data-go="read.${x.n}.p${i+1}">${slideArt(x.n,i+1)}<span class="mo-n">${x.n}.${i+1}</span><b>${esc(m.t)}</b>${R.sum?`<span class="mo-s">${esc(R.sum)}</span>`:""}<span class="mo-go">Read it →</span></button></li>`}).join("")}</ol>`):""}
   ${panel("learn","What changes, and the turning point",(x.reveals?`<h4 class="lh">What changes</h4><p>${cover(rich(x.reveals))}</p>`:"")+(x.turning?`<h4 class="lh">The turning point</h4><p>${cover(rich(x.turning))}</p>`:""))}
@@ -83,12 +83,13 @@ VIEWS.read=(a,b)=>{
      <span class="lab" id="rd-gl">Glosses</span><span class="seg" role="group" aria-labelledby="rd-gl">${segBtns("rdGl",gl,[["tap","Tap"],["margin","Margin"],["off","Off"]])}</span>
      <span class="lab" id="rd-hl">Mark</span><span class="seg" role="group" aria-labelledby="rd-hl">${segBtns("rdHl",hl,[["bank","Lines to know"],["speech","Speech"]])}</span>
      ${"speechSynthesis" in window?`<button type="button" class="tog" data-act="rdAloud" data-egg="aloud" aria-pressed="${!!V.rdAloud}">${V.rdAloud?"Stop reading":"Read aloud"}</button>`:""}
+     <button type="button" class="tog" data-go="with.${t.n}.${k+1}">Read with me</button>
     </div>
     ${utBox(t.n,pa,pb)}
     <div class="reader rd-text${hl==="speech"?" rd-speech":""}${gl==="margin"?" rd-margin":""}">${pre}${readPartHTML(t,k,hit)}</div>
     <footer class="rd-foot">${prev?`<button type="button" class="btn sm" data-go="read.${prev[0]}.p${prev[1]+1}">← ${esc(pname(prev))}</button>`:"<span></span>"}${next?`<button type="button" class="btn sm pri" data-go="read.${next[0]}.p${next[1]+1}">${esc(pname(next))} →</button>`:goBtn("act."+t.n,"About this stave","sm pri")}</footer>
    </article>
-   <aside class="rd-side" aria-label="About this moment">
+   <aside class="rd-side" aria-label="About this moment">${tmSide(ref)}
     ${RD.look?`<section><p class="lab">Notice</p><p class="rd-look">${rich(RD.look)}</p></section>`:""}
     ${xs.length?`<section><p class="lab">Extracts from here</p>${xs.map(x=>`<button type="button" class="rd-x" data-go="extract.${x.id}"><span>${esc(x.title||("Paragraphs "+(x.from+1)+"–"+(x.to+1)))}</span><small>Extract to essay →</small></button>`).join("")}</section>`:""}
     ${qs.length?`<section><p class="lab">Lines to know here</p><div class="rd-qs">${qs.map(qchip).join("")}</div></section>`:""}
