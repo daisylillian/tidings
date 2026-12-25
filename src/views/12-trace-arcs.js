@@ -69,7 +69,7 @@ VIEWS.trace=(kind,id)=>{
      <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):k==="idea"?goBtn("idea."+tid,"Read about this theme","sm"):""}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
     if(chose&&!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
   }
-  return `<h2 class="h2 sr" id="trace-h" tabindex="-1">Trace</h2>${scope}${pick}${trail||`<p class="note tr-empty">Choose a character, a theme or a motif. Its moments light up on the whole novella, and the thread opens below.</p>`}`};
+  return `<h2 class="h2 sr" id="trace-h" tabindex="-1">Trace</h2>${scope}${pick}${trail||`<p class="note tr-empty">Choose a character, a theme or a motif. Its moments light up on the whole novella, and the thread opens below.</p>`}${fwDoor()}`};
 /* the bead thread: one node per bank line, part by part (The novella page) */
 function threadHTML(lit){
   const L=new Set(lit);

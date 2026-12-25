@@ -1,0 +1,76 @@
+/* ---------- Follow a word: a garland for each stave, a berry for each use ---------- */
+.fw-f{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 12px}
+.fw-in{display:grid;gap:4px;font-size:.95rem;color:var(--muted)}.fw-in .inp{width:min(210px,40vw);font-size:1.15rem;font-family:var(--f-poster);color:var(--ink)}
+.fw-p{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.fw{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--rule)}
+.fw-row{border-bottom:1px solid var(--rule)}
+.fw-row>button{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:0 6px;min-height:58px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.fw-row>button:hover{background:color-mix(in oklab,var(--card),transparent 30%)}
+.fw-row.on>button{background:var(--card)}.fw-row.on .fw-n{color:var(--red)}
+.fw-n{font-family:var(--f-poster);font-size:1.1rem}
+.fw-g{position:relative;display:block;height:52px;margin-right:8px}
+.fw-rope{position:absolute;left:0;right:0;top:15px;height:3px;border-radius:2px;background:repeating-linear-gradient(115deg,#3e6b4d 0 7px,#2f553c 7px 12px)}
+.fw-l{position:absolute;top:8px;width:15px;height:15px;margin-left:-7px;background:#4f7a5c;border-radius:0 100% 0 100%;transform:rotate(12deg);box-shadow:inset 0 0 0 1px #2c4a37}
+.fw-b{position:absolute;top:calc(17px + var(--d,0)*6px);width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ef8d84 0 14%,#b8342f 32%,#8f1f22 100%);box-shadow:0 0 0 1px rgba(60,10,12,.55);animation:fw-pop .35s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i,0)*28ms)}
+.fw-b.wh{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#f1ecd9 45%,#cfc6a5 100%);box-shadow:0 0 0 1px #6d6a55}
+.fw-key .fw-b{position:static;display:inline-block;margin:0 3px 0 6px;vertical-align:-1px;animation:none}.fw-key .fw-b:first-child{margin-left:0}
+.fw-c{display:flex;gap:10px;font-variant-numeric:lining-nums}.fw-c b{font-family:var(--f-poster);font-weight:500;font-size:1.45rem;min-width:1.4em;text-align:right;color:var(--red)}.fw-c b.wh{color:var(--muted)}
+@keyframes fw-pop{from{transform:scale(0)}to{transform:none}}
+.fw-key{margin:8px 0 18px}
+.fw-two{display:grid;gap:22px}
+@media (min-width:960px){.fw-two{grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:36px}.fw-a{position:sticky;top:64px;align-self:start}}
+.fw-mo{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
+.fw-mo .slide{border:1px solid var(--rule-2);align-self:start}.fw-mo h4{margin:0 0 4px;font-family:var(--f-poster);font-weight:500;font-size:1.1rem}
+.fw-mo ul{list-style:none;margin:0;padding:0}
+.fw-mo li button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 0;color:var(--ink);font:inherit;line-height:1.45;cursor:pointer;min-height:28px}
+.fw-mo li button:hover{text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:3px}
+.fw-mo mark{background:none;color:var(--red);font-weight:700}.fw-mo li.wh mark{color:inherit;border-bottom:2px solid currentColor}
+.fw-door{display:grid;gap:18px;margin:30px 0 8px;padding:20px 0 0;border-top:1px solid var(--rule-2)}
+.fw-door .fw{border:0;pointer-events:none}.fw-door .fw-row{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:center;border:0}.fw-door .fw-g{height:44px}
+@media (min-width:860px){.fw-door{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:40px}}
+@media (max-width:640px){
+ .fw-row>button{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:6px 2px}.fw-row .fw-n{grid-column:1}.fw-row .fw-c{grid-column:2}.fw-row .fw-g{grid-column:1/-1;grid-row:2;margin-right:0}
+ .fw-mo{grid-template-columns:minmax(0,1fr);gap:8px}.fw-mo .slide{max-width:190px}.fw-b{width:9px;height:9px}
+}
+html[data-calm] .fw-b{animation:none}@media (prefers-reduced-motion:reduce){.fw-b{animation:none}}
+
+/* ---------- Learn it by heart: the snow settles on the words and on the picture ---------- */
+.ht-m{display:grid;gap:18px}@media (min-width:860px){.ht-m{grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:32px;align-items:start}}
+@media (max-width:859px){.ht-pic{max-width:300px;margin-inline:auto;width:100%}}
+.ht-pic{position:relative;border:7px solid #5a3621;border-radius:5px;overflow:hidden}
+.ht-drift{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:var(--h);animation:ht-rise .9s cubic-bezier(.3,.8,.3,1) both}
+.ht-drift path{fill:#f7f7f2;stroke:#b9c4c6;stroke-width:1.2;vector-effect:non-scaling-stroke}
+@keyframes ht-rise{from{transform:translateY(40%)}to{transform:none}}
+.ht-by{margin:0 0 6px;color:var(--muted)}.ht-by b{color:var(--ink)}
+.ht-l{font-family:var(--f-poster);font-size:clamp(1.55rem,3vw,2.3rem);line-height:1.62;margin:0 0 12px;max-width:none}
+.ht-w{position:relative;display:inline-block;border:0;padding:0 .12em;margin:0 -.06em;background:none;color:inherit;font:inherit;line-height:1.3;cursor:pointer;min-height:28px}
+.ht-w span{opacity:0;transition:opacity .2s}
+.ht-w::before{content:"";position:absolute;inset:.1em 0 .06em;border-radius:48% 52% 22% 24%/70% 62% 26% 24%;background:linear-gradient(#fff,#e7ecec);border:1px solid #a9b6b9;transform-origin:50% 100%;animation:ht-fall .5s ease-out both}
+.ht-w.up span{opacity:1}.ht-w.up::before{transform:scaleY(.16);animation:none;transition:transform .25s}
+@keyframes ht-fall{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.ht-say{font-size:1.08rem}.ht-st{display:flex;gap:7px;margin:14px 0 0}.ht-st i{width:12px;height:12px;border-radius:50%;border:1px solid var(--muted)}.ht-st i.on{background:var(--red);border-color:var(--red)}
+.ht-pk{display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.ht-pk ul{list-style:none;margin:0;padding:0}
+.ht-c{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font:inherit;line-height:1.35;padding:7px 2px;min-height:34px;cursor:pointer}.ht-c:hover,.ht-c[aria-pressed="true"]{color:var(--red)}
+.ht-c b{font-weight:600;color:var(--sage-ink)}
+/* ---------- Class words ---------- */
+.cw-f{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.cw-f label{flex:1 0 100%;font-weight:600}.cw-f .inp{flex:1 1 260px;max-width:460px;font-size:1.3rem;font-family:var(--f-poster)}
+.cw-e{color:var(--bad);font-weight:600}
+.cw-h{font-size:1.3rem;margin:0 0 6px}
+.cw-w{list-style:none;display:flex;flex-wrap:wrap;gap:0 .7em;margin:0 0 18px;padding:0;font-family:var(--f-poster);font-size:clamp(2.6rem,7vw,5.6rem);line-height:1.12}
+.cw-w li:nth-child(2){color:var(--red)}
+.cw-a{columns:2;column-gap:40px;font-size:1.05rem}.cw-a li{break-inside:avoid;margin-bottom:.6em}.cw-a b{display:block;font-weight:600}@media (max-width:760px){.cw-a{columns:1}}
+html[data-calm] :is(.ht-drift,.ht-w::before){animation:none}@media (prefers-reduced-motion:reduce){.ht-drift,.ht-w::before{animation:none}}
+html[data-calm] .ht-w::before{animation:none}
+/* ---------- Fold in the context ---------- */
+.fd-f{border-top:2px solid var(--red);border-bottom:1px solid var(--rule-2);padding:10px 0 12px;margin:0 0 14px}.fd-f p{margin:0;font-family:var(--f-poster);font-size:clamp(1.2rem,1.9vw,1.45rem);line-height:1.3;max-width:none}.fd-f .lh{margin:0 0 4px}
+.fd-w{display:grid;gap:9px}.fd-o{display:grid;gap:4px;text-align:left;line-height:1.45;padding:11px 14px;justify-items:start;font-weight:400}.fd-o b{font-family:var(--f-poster);font-weight:500;font-size:1.05rem}.fd-o small{font-size:.94rem;color:var(--muted)}
+.fd-w .opt[disabled]{opacity:1}
+.fd-n{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule-2)}
+/* ---------- phones: Menu shares the title's line ---------- */
+@media (max-width:640px){
+ .bar-in{flex-wrap:nowrap!important}
+ .menu-btn{order:9;flex:0 0 auto!important;margin-left:auto!important;padding:6px 12px!important;min-height:40px!important;width:auto!important}
+ .menu-btn .mb-now{display:none!important}
+ .edna-peek{right:128px;width:48px;height:39px}
+ .subnav{gap:0 2px!important}.subnav button{padding:4px 7px!important;letter-spacing:.05em!important}
+}

@@ -4201,6 +4201,83 @@ html[data-calm] :is(.qz-g li,.ord-card .slide svg){transition:none}
 @media (prefers-reduced-motion:reduce){:is(.gt-sl.lit.in .slide svg,.gc-f,.wn-blind.up,.wn-say path,.gap-fill,.ld-man,.lk-two.on>svg,.og-t,.mv-fl,.mv-ar,.mv-wk,.mv-sn>*){animation:none!important}:is(.qz-g li,.ord-card .slide svg){transition:none}}
 @media print{.gt-pic,.gcs-p,.lk-two{display:none}.gt{display:block}}
 
+/* ---------- Follow a word: a garland for each stave, a berry for each use ---------- */
+.fw-f{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 12px}
+.fw-in{display:grid;gap:4px;font-size:.95rem;color:var(--muted)}.fw-in .inp{width:min(210px,40vw);font-size:1.15rem;font-family:var(--f-poster);color:var(--ink)}
+.fw-p{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.fw{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--rule)}
+.fw-row{border-bottom:1px solid var(--rule)}
+.fw-row>button{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:0 6px;min-height:58px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.fw-row>button:hover{background:color-mix(in oklab,var(--card),transparent 30%)}
+.fw-row.on>button{background:var(--card)}.fw-row.on .fw-n{color:var(--red)}
+.fw-n{font-family:var(--f-poster);font-size:1.1rem}
+.fw-g{position:relative;display:block;height:52px;margin-right:8px}
+.fw-rope{position:absolute;left:0;right:0;top:15px;height:3px;border-radius:2px;background:repeating-linear-gradient(115deg,#3e6b4d 0 7px,#2f553c 7px 12px)}
+.fw-l{position:absolute;top:8px;width:15px;height:15px;margin-left:-7px;background:#4f7a5c;border-radius:0 100% 0 100%;transform:rotate(12deg);box-shadow:inset 0 0 0 1px #2c4a37}
+.fw-b{position:absolute;top:calc(17px + var(--d,0)*6px);width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ef8d84 0 14%,#b8342f 32%,#8f1f22 100%);box-shadow:0 0 0 1px rgba(60,10,12,.55);animation:fw-pop .35s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i,0)*28ms)}
+.fw-b.wh{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#f1ecd9 45%,#cfc6a5 100%);box-shadow:0 0 0 1px #6d6a55}
+.fw-key .fw-b{position:static;display:inline-block;margin:0 3px 0 6px;vertical-align:-1px;animation:none}.fw-key .fw-b:first-child{margin-left:0}
+.fw-c{display:flex;gap:10px;font-variant-numeric:lining-nums}.fw-c b{font-family:var(--f-poster);font-weight:500;font-size:1.45rem;min-width:1.4em;text-align:right;color:var(--red)}.fw-c b.wh{color:var(--muted)}
+@keyframes fw-pop{from{transform:scale(0)}to{transform:none}}
+.fw-key{margin:8px 0 18px}
+.fw-two{display:grid;gap:22px}
+@media (min-width:960px){.fw-two{grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:36px}.fw-a{position:sticky;top:64px;align-self:start}}
+.fw-mo{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
+.fw-mo .slide{border:1px solid var(--rule-2);align-self:start}.fw-mo h4{margin:0 0 4px;font-family:var(--f-poster);font-weight:500;font-size:1.1rem}
+.fw-mo ul{list-style:none;margin:0;padding:0}
+.fw-mo li button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 0;color:var(--ink);font:inherit;line-height:1.45;cursor:pointer;min-height:28px}
+.fw-mo li button:hover{text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:3px}
+.fw-mo mark{background:none;color:var(--red);font-weight:700}.fw-mo li.wh mark{color:inherit;border-bottom:2px solid currentColor}
+.fw-door{display:grid;gap:18px;margin:30px 0 8px;padding:20px 0 0;border-top:1px solid var(--rule-2)}
+.fw-door .fw{border:0;pointer-events:none}.fw-door .fw-row{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:center;border:0}.fw-door .fw-g{height:44px}
+@media (min-width:860px){.fw-door{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:40px}}
+@media (max-width:640px){
+ .fw-row>button{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:6px 2px}.fw-row .fw-n{grid-column:1}.fw-row .fw-c{grid-column:2}.fw-row .fw-g{grid-column:1/-1;grid-row:2;margin-right:0}
+ .fw-mo{grid-template-columns:minmax(0,1fr);gap:8px}.fw-mo .slide{max-width:190px}.fw-b{width:9px;height:9px}
+}
+html[data-calm] .fw-b{animation:none}@media (prefers-reduced-motion:reduce){.fw-b{animation:none}}
+
+/* ---------- Learn it by heart: the snow settles on the words and on the picture ---------- */
+.ht-m{display:grid;gap:18px}@media (min-width:860px){.ht-m{grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:32px;align-items:start}}
+@media (max-width:859px){.ht-pic{max-width:300px;margin-inline:auto;width:100%}}
+.ht-pic{position:relative;border:7px solid #5a3621;border-radius:5px;overflow:hidden}
+.ht-drift{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:var(--h);animation:ht-rise .9s cubic-bezier(.3,.8,.3,1) both}
+.ht-drift path{fill:#f7f7f2;stroke:#b9c4c6;stroke-width:1.2;vector-effect:non-scaling-stroke}
+@keyframes ht-rise{from{transform:translateY(40%)}to{transform:none}}
+.ht-by{margin:0 0 6px;color:var(--muted)}.ht-by b{color:var(--ink)}
+.ht-l{font-family:var(--f-poster);font-size:clamp(1.55rem,3vw,2.3rem);line-height:1.62;margin:0 0 12px;max-width:none}
+.ht-w{position:relative;display:inline-block;border:0;padding:0 .12em;margin:0 -.06em;background:none;color:inherit;font:inherit;line-height:1.3;cursor:pointer;min-height:28px}
+.ht-w span{opacity:0;transition:opacity .2s}
+.ht-w::before{content:"";position:absolute;inset:.1em 0 .06em;border-radius:48% 52% 22% 24%/70% 62% 26% 24%;background:linear-gradient(#fff,#e7ecec);border:1px solid #a9b6b9;transform-origin:50% 100%;animation:ht-fall .5s ease-out both}
+.ht-w.up span{opacity:1}.ht-w.up::before{transform:scaleY(.16);animation:none;transition:transform .25s}
+@keyframes ht-fall{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.ht-say{font-size:1.08rem}.ht-st{display:flex;gap:7px;margin:14px 0 0}.ht-st i{width:12px;height:12px;border-radius:50%;border:1px solid var(--muted)}.ht-st i.on{background:var(--red);border-color:var(--red)}
+.ht-pk{display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.ht-pk ul{list-style:none;margin:0;padding:0}
+.ht-c{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font:inherit;line-height:1.35;padding:7px 2px;min-height:34px;cursor:pointer}.ht-c:hover,.ht-c[aria-pressed="true"]{color:var(--red)}
+.ht-c b{font-weight:600;color:var(--sage-ink)}
+/* ---------- Class words ---------- */
+.cw-f{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.cw-f label{flex:1 0 100%;font-weight:600}.cw-f .inp{flex:1 1 260px;max-width:460px;font-size:1.3rem;font-family:var(--f-poster)}
+.cw-e{color:var(--bad);font-weight:600}
+.cw-h{font-size:1.3rem;margin:0 0 6px}
+.cw-w{list-style:none;display:flex;flex-wrap:wrap;gap:0 .7em;margin:0 0 18px;padding:0;font-family:var(--f-poster);font-size:clamp(2.6rem,7vw,5.6rem);line-height:1.12}
+.cw-w li:nth-child(2){color:var(--red)}
+.cw-a{columns:2;column-gap:40px;font-size:1.05rem}.cw-a li{break-inside:avoid;margin-bottom:.6em}.cw-a b{display:block;font-weight:600}@media (max-width:760px){.cw-a{columns:1}}
+html[data-calm] :is(.ht-drift,.ht-w::before){animation:none}@media (prefers-reduced-motion:reduce){.ht-drift,.ht-w::before{animation:none}}
+html[data-calm] .ht-w::before{animation:none}
+/* ---------- Fold in the context ---------- */
+.fd-f{border-top:2px solid var(--red);border-bottom:1px solid var(--rule-2);padding:10px 0 12px;margin:0 0 14px}.fd-f p{margin:0;font-family:var(--f-poster);font-size:clamp(1.2rem,1.9vw,1.45rem);line-height:1.3;max-width:none}.fd-f .lh{margin:0 0 4px}
+.fd-w{display:grid;gap:9px}.fd-o{display:grid;gap:4px;text-align:left;line-height:1.45;padding:11px 14px;justify-items:start;font-weight:400}.fd-o b{font-family:var(--f-poster);font-weight:500;font-size:1.05rem}.fd-o small{font-size:.94rem;color:var(--muted)}
+.fd-w .opt[disabled]{opacity:1}
+.fd-n{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule-2)}
+/* ---------- phones: Menu shares the title's line ---------- */
+@media (max-width:640px){
+ .bar-in{flex-wrap:nowrap!important}
+ .menu-btn{order:9;flex:0 0 auto!important;margin-left:auto!important;padding:6px 12px!important;min-height:40px!important;width:auto!important}
+ .menu-btn .mb-now{display:none!important}
+ .edna-peek{right:128px;width:48px;height:39px}
+ .subnav{gap:0 2px!important}.subnav button{padding:4px 7px!important;letter-spacing:.05em!important}
+}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -4470,7 +4547,7 @@ const ART={
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={review:"review",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding"};
+ const GM={review:"review",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */
@@ -5039,7 +5116,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   upgrade:W("var(--wa-stone)","M9 14H55V58H9Z")+D("M9 24H17M9 34H17M9 44H17M47 24H55M47 34H55M47 44H55",.8)+W("#2f2c28","M17 24H47V58H17Z")+P("qg","M32 27C38 34 43 39 42 47C41 52 37 54 32 54S23 52 22 47C21 41 25 40 25.6 34C28.4 36 29 38 29.4 40C31 36 32.4 32 32 27Z")+P("qr","M33 38C36 42 38 44.6 37.6 48.4C37 51.4 34.6 52.4 32 52.4S27 51.4 26.6 48.6C26.4 46 28.4 45 29 43C30.4 44 30.8 45 31 46C32.4 43.6 33.2 41 33 38Z")+[22,28,34,40].map(x=>C("qk qcoal",x+1,53.4,3)).join("")+D("M18.6 50H45.4M18.6 56H45.4",1.8)+W("#e2d6b7","M5 8H59V15H5Z")+at(32,8,.2,sprig(32,32,1)),
   /* draft, revise, compare: the struck-out page and the fair copy */
   drc:G("rotate(-9 24 34)",W("#ddcb9d","M7 10H39V54H7Z")+D("M12 18H34M12 25H34M12 32H34M12 39H28",1.6)+D("M10.6 21L35 15.6M10.6 35L35 29",2,"#a3242c"))+G("rotate(5 42 36)",W("#f6eed8","M26 14H58V59H26Z")+D("M31 23H53M31 30H53M31 37H53M31 44H46",1.8)+D("M46 51l2.6 3L54 47.6",2.2,"#4f7a5c")),
-  check:S.scales(),fix:S.lens(),timed:S.watch()};
+  context:S.pudding(),check:S.scales(),fix:S.lens(),timed:S.watch()};
  ART.write={};for(const k in WR)ART.write[k]=emb(WR[k],"em-w-"+k);
 
  /* ================= THE POSTCARDS: 360 by 190, one for the preface and one for each stave ================= */
@@ -6386,6 +6463,84 @@ const TWOQ=[
   {q:"I wish to be left alone",to:1,why:"His wish is to be outside society. An outsider line."},
   {q:"I don’t make merry myself at Christmas",to:1,why:"He stands outside the season everyone else shares. An outsider line."},
   {q:"those who are badly off must go there",to:2,why:"The poor are sent away, and so is any duty Scrooge has to them. Both."}]}
+];
+
+/* FOLDIN: context folded into a point (#write.context). m the moment (its slide), ctx the card in CONTEXT, fact the one fact to use,
+   ways: three versions of the same sentence, k fold (it helps explain the choice), bolt (true, but stuck on the end) or vague (too general
+   to be worth anything, or untrue of the period), why. now: another point to try. How context earns marks is AO3; the labels are advice. */
+const FOLDIN=[
+{id:"surplus",m:"1.3",ctx:"c-malthus",focus:"Scrooge and the poor",fact:"In 1798 Thomas Malthus argued that population can grow faster than the food supply.",
+ways:[
+{k:"bolt",t:"Scrooge says the poor should “decrease the surplus population”. Thomas Malthus wrote an essay about population in 1798.",why:"Both sentences are true, but the second does nothing for the first. Take it away and the point is the same."},
+{k:"fold",t:"When Scrooge talks about “the surplus population”, he sounds like the followers of Malthus, who worried that there were too many people to feed. Dickens takes an argument from books and lets us hear how it sounds when it is said about real people.",why:"The fact explains the choice of the word “surplus”, and why Dickens puts it in Scrooge’s mouth."},
+{k:"vague",t:"Scrooge talks about “the surplus population” because in Victorian times nobody cared about the poor.",why:"It is too general, and it is not true. The two collectors in the same scene care about the poor."}],
+now:"The Ghost of Christmas Present repeats Scrooge’s words when he asks about Tiny Tim. Fold the same fact into a sentence about that."},
+{id:"prisons",m:"1.3",ctx:"c-poorlaw",focus:"Scrooge refuses to help",fact:"After the 1834 Poor Law, workhouses were made harsh on purpose, to put people off asking for help.",
+ways:[
+{k:"vague",t:"Scrooge asks “Are there no prisons?” This shows what life was like in the olden days.",why:"Which part of life, and for whom? A reader learns nothing about 1843 or about Scrooge."},
+{k:"bolt",t:"Scrooge asks “Are there no prisons?”, which shows he is selfish. The Poor Law was passed in 1834 and families were split up in workhouses.",why:"The facts are right. They sit beside the point and never touch it."},
+{k:"fold",t:"By naming prisons and workhouses together, Scrooge shows that he thinks of poverty as something to punish. Workhouses had been made harsh on purpose after 1834, so his question offers the poor no help at all.",why:"The fact changes what the line means: he is not suggesting help, he is suggesting a threat."}],
+now:"In Stave 3 the Spirit asks Scrooge the same question about Ignorance and Want. Use the fact to say why it hurts more now."},
+{id:"want",m:"3.6",ctx:"c-children",focus:"Ignorance and Want",fact:"In 1843, after reading a report on child labour, Dickens planned a pamphlet for poor children. He wrote this story instead.",
+ways:[
+{k:"fold",t:"Dickens had planned a pamphlet about poor children in 1843, but a pamphlet can only tell. By making Ignorance and Want two starving children who cling to a Spirit, he makes Scrooge, and his readers, look at them.",why:"The fact explains why the idea has been turned into two children: it is about Dickens’s method."},
+{k:"vague",t:"Ignorance and Want are ragged children, because all Victorian children had to work in factories.",why:"Not all children did, and these two are not shown at work. A sweeping claim loses the reader’s trust."},
+{k:"bolt",t:"Ignorance and Want are “Yellow, meagre, ragged, scowling, wolfish”. Dickens also worked in a blacking warehouse when he was a boy.",why:"It is true and it is interesting, but the sentence never says what it has to do with these children."}],
+now:"The Spirit says that the children are “Man’s”. Fold in the fact to explain who Dickens is speaking to."},
+{id:"wage",m:"1.1",ctx:"c-work",focus:"Bob at work",fact:"Scrooge pays Bob fifteen shillings a week, and decides how much coal he may have.",
+ways:[
+{k:"bolt",t:"Bob’s fire “looked like one coal”. In those days money was in pounds, shillings and pence.",why:"True, but it would fit any sentence about any book from the period."},
+{k:"vague",t:"Bob’s fire “looked like one coal” because everybody was poor in the Hungry Forties.",why:"Scrooge was not poor, and that is Dickens’s point. ‘Everybody’ is a word to be careful with."},
+{k:"fold",t:"Bob’s fire “looked like one coal” because Scrooge keeps the coal-box in his own room. A clerk on fifteen shillings a week cannot afford to argue, so Dickens uses one small object to show how much power an employer had.",why:"The fact explains why Bob puts up with it, and that makes the coal-box mean something."}],
+now:"In Stave 5 Scrooge tells Bob to “Make up the fires”. Fold in the fact to show how much that changes."},
+{id:"dinner",m:"3.3",ctx:"c-festival",focus:"The Cratchits’ Christmas",fact:"Many poor families had no oven at home, so they took their Christmas dinner to the baker’s to be cooked.",
+ways:[
+{k:"vague",t:"The Cratchits fetch the goose from the baker’s because Christmas was very important to Victorians.",why:"It sounds like context, but it could be written about any page in the book."},
+{k:"fold",t:"The goose has to be cooked at the baker’s, as it was for many families with no oven, and it still has to be “Eked out by apple-sauce and mashed potatoes”. Dickens lets us count what the family lacks while they are busy praising what they have.",why:"The fact helps the reader see poverty that the Cratchits themselves do not mention."},
+{k:"bolt",t:"The goose is “Eked out by apple-sauce and mashed potatoes”. The first Christmas card was sold in 1843.",why:"A good fact in the wrong place. It has nothing to do with the goose."}],
+now:"Mrs Cratchit is proud of a pudding that is small for a large family. Fold in the fact to explain why the meal matters so much."},
+{id:"star",m:"1.5",ctx:"c-charity",focus:"Marley’s regret",fact:"Dickens’s readers knew the Christian story of the Wise Men, who followed a star to a child born in a poor place.",
+ways:[
+{k:"fold",t:"Marley wishes he had looked up at “that blessed Star which led the Wise Men to a poor abode”. Readers who knew the Christmas story would see that he means his own life: he had the light too, and he never let it lead him to a poor home.",why:"The fact is what makes the image work, so it belongs inside the explanation."},
+{k:"bolt",t:"Marley mentions “that blessed Star”. Most people in Victorian England went to church.",why:"The second sentence is a claim about church, not about Marley."},
+{k:"vague",t:"Marley mentions “that blessed Star” because religion was a big thing back then.",why:"‘A big thing’ says nothing a reader could check or use."}],
+now:"Tiny Tim hopes people in church will think of the man “who made lame beggars walk, and blind men see”. Fold the same knowledge into a sentence about Tim."}
+];
+
+/* FOLLOW: words to follow through the whole text (#word.<id>). forms: every form that counts. see: what the count shows, with {1} to {5}
+   for the number in that stave and {all} for the total, filled in from the text itself so that a number here can never be wrong.
+   with: a second word worth setting beside it. ask: the question to answer from the pattern. */
+const FOLLOW=[
+{id:"cold",forms:"cold|colder|coldest",with:"fire",ask:"The weather is still cold on Christmas morning. What has changed, then?",
+ see:"The cold is Scrooge’s own weather in Stave 1, which has the word {1} times. In Stave 5 it is still there: “cold; cold, piping for the blood to dance to”. The day is as cold as ever, but now it makes people want to dance."},
+{id:"fire",forms:"fire|fires|fireplace|fireside",with:"cold",ask:"Who has a good fire in each stave, and who controls it?",
+ see:"In Stave 1 a fire is something Scrooge rations. Stave 3 has {3}: the Cratchits, the miners, the lighthouse keepers and Fred’s guests all gather round one. The last of all is an order from Scrooge: “Make up the fires”."},
+{id:"dark",forms:"dark|darkness|darker|darkest",with:"light",ask:"Why does Dickens let this word drop out of the last stave?",
+ see:"The word is in four staves, and then it stops: Stave 5 has {5}. In Stave 1 we are told “Darkness is cheap, and Scrooge liked it.”"},
+{id:"light",forms:"light|lights|lighted",with:"dark",ask:"Which meaning of ‘light’ matters most at the end: not dark, or not heavy?",
+ see:"Stave 2 has the most, {2}, because the first Spirit is made of light. The only one in Stave 5 has a new meaning. “I am as light as a feather,” says Scrooge, who was told in Stave 1 that he wears a heavy chain."},
+{id:"merry",forms:"merry|merrier|merriment|merrily",with:"humbug",ask:"Who says ‘merry’ in Stave 1, and what do they mean by it? Who says it in Stave 5?",
+ see:"Stave 1 has {1}, and Scrooge says many of them himself, to mock the word. Stave 4 has {4}. In Stave 5 he takes it for his own: “I am as merry as a schoolboy.”"},
+{id:"humbug",forms:"humbug",with:"merry",ask:"What is Scrooge afraid of when he calls something humbug?",
+ see:"It is Scrooge’s word, and Stave 1 has {1} of the {all}. By the end of that stave he tries to say it and stops “at the first syllable”. The one in Stave 3 is Fred’s, telling the story against him."},
+{id:"laugh",forms:"laugh|laughs|laughed|laughing|laughter",with:"dead",ask:"Compare the laughter in Stave 4 with the laughter in Stave 3. What is each group laughing at?",
+ see:"Nobody laughs in Stave 1. Fezziwig brings it in, and Stave 3 is full of it. In Stave 4 the laughter is ugly: people are laughing about a man’s death. In Stave 5 it is Scrooge’s own, “The father of a long, long line of brilliant laughs!”"},
+{id:"dead",forms:"dead|death|deaths|die|dies|died|dying",with:"child",ask:"What does Dickens gain by using this word once, and only once, in Stave 5?",
+ see:"Stave 1 has {1} and Stave 4 has {4}, so the book begins and nearly ends with a death. Stave 5 has {5}, and it is about Tiny Tim, “who did not die”."},
+{id:"poor",forms:"poor|poorer|poorest",with:"good",ask:"Is ‘poor’ about money or about pity? Find one of each.",
+ see:"In Stave 1 ‘the Poor’ are mostly a group that somebody else should pay for. In Staves 2 and 4 the word is nearly always pity for one person: “Poor boy!”, “poor Tiny Tim”. Stave 5 has {5}."},
+{id:"chain",forms:"chain|chains|chained",with:"business",ask:"Why does the chain almost disappear from the book after Stave 1?",
+ see:"Stave 1 has {1} of the {all}, nearly all of them Marley’s. There is one more in Old Joe’s shop in Stave 4, where chains lie in a heap with “rusty keys, nails”."},
+{id:"point",forms:"point|points|pointed|pointing",with:"hand",ask:"What is more frightening: a Spirit that explains, or one that only points?",
+ see:"Stave 4 has {4} of the {all}. The last Spirit does not speak, so its hand does the work: “The Spirit answered not, but pointed onward with its hand.”"},
+{id:"child",forms:"child|children",with:"poor",ask:"How does Scrooge behave towards children at the start, and at the end?",
+ see:"Stave 1 has {1}: “no children asked him what it was o’clock”. Stave 5 has {5}, and it answers the first: he “patted children on the head”. In between, the Spirits show him child after child."},
+{id:"good",forms:"good",with:"poor",ask:"How does Dickens change what ‘good’ means between Stave 1 and Stave 5?",
+ see:"Stave 1 has {1}, which looks generous until you read them. Scrooge says “Good afternoon!” again and again to make people go away. In Stave 5 it describes him: “as good a friend, as good a master, and as good a man”."},
+{id:"home",forms:"home",with:"alone",ask:"Whose homes does Scrooge see, and what does each one have that his own does not?",
+ see:"Stave 2 has {2} of the {all}, because of Fan: “To bring you home, home, home!” It is the word the boy at the school has been waiting for."},
+{id:"door",forms:"door|doors",with:"home",ask:"Find a door that keeps somebody out and a door that lets somebody in.",
+ see:"Stave 1 has {1}. Scrooge keeps his office door open to watch his clerk, and double-locks himself in at night. In Stave 5 he passes Fred’s door “a dozen times, before he had the courage to go up and knock”."}
 ];
 
 /* Games content. WHOSAID: quote ids for Who said it? (speakers only, not the narrator). ORDER: Order the story, in the order it happened
@@ -9265,7 +9420,7 @@ const TABS=[
  [["exam","Exam room","Marks, past questions, decoder and models"],["extract","Extract","A real extract, then the essay, against the clock"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
-const TABOF={act:"play",lantern:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon"};
+const TABOF={word:"trace",act:"play",lantern:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon"};
 const ABOUT_LINKS=[["edna","Topper’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the novella, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -9310,13 +9465,13 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",lantern:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SECTION={home:"",play:"play",act:"play",lantern:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"Timeline",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","Timeline"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)]),[["lantern","Magic lantern"]]),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
- write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise"],["write.timed","50 minutes"]],
+ write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.context","Fold in context"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise"],["write.timed","50 minutes"]],
  exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["essays","Whole essays"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
@@ -9325,7 +9480,7 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",play:"Timeline",lantern:"Magic lantern",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",play:"Timeline",lantern:"Magic lantern",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="read")return "Read "+actLabel(r.a||1);
@@ -11417,7 +11572,7 @@ VIEWS.trace=(kind,id)=>{
      <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):k==="idea"?goBtn("idea."+tid,"Read about this theme","sm"):""}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
     if(chose&&!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
   }
-  return `<h2 class="h2 sr" id="trace-h" tabindex="-1">Trace</h2>${scope}${pick}${trail||`<p class="note tr-empty">Choose a character, a theme or a motif. Its moments light up on the whole novella, and the thread opens below.</p>`}`};
+  return `<h2 class="h2 sr" id="trace-h" tabindex="-1">Trace</h2>${scope}${pick}${trail||`<p class="note tr-empty">Choose a character, a theme or a motif. Its moments light up on the whole novella, and the thread opens below.</p>`}${fwDoor()}`};
 /* the bead thread: one node per bank line, part by part (The novella page) */
 function threadHTML(lit){
   const L=new Set(lit);
@@ -11530,12 +11685,12 @@ CH.wqSet=t=>{V.wq=t.value;nbSet("wq",t.value);keepFocus(t.id)};
 const qBlock=()=>{const p=PQ(wqid());return p?`<blockquote class="pq-focus"><p class="pq-q">${rich(p.q)}</p></blockquote>`:""};
 const wcount=s=>{s=String(s||"").trim();return s?s.split(/\s+/).length:0};
 const WRITE_CARDS=[["thesis","Thesis builder","Build one sentence that answers the question.",()=>!!THS],["plan","Essay planner","A stance, three paragraphs and a rival reading, for one question.",()=>true],
- ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
+ ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["context","Fold in the context","One fact, three sentences. Which one uses it?",()=>typeof FOLDIN!=="undefined"&&FOLDIN.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
  ["fix","Find and fix","An answer with mistakes that examiners often report. Find each one, say what is wrong and fix it.",()=>typeof FIXIT!=="undefined"&&FIXIT.length>0],["twoq","Two questions, one extract","The same lines, chosen for two different questions.",()=>typeof TWOQ!=="undefined"&&TWOQ.length>0],
  ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","50-minute practice","Plan, write and check against the clock.",()=>true]];
-const WRITE_GROUPS=[["Plan it","Decide what you think, then choose the moments that prove it.",["thesis","plan","twoq"]],["Write it","See how a paragraph is made, then make your own better.",["worked","upgrade","drc"]],["Check it","Find what is missing while there is still time to fix it.",["check","fix","timed"]]];
+const WRITE_GROUPS=[["Plan it","Decide what you think, then choose the moments that prove it.",["thesis","plan","twoq"]],["Write it","See how a paragraph is made, then make your own better.",["worked","upgrade","context","drc"]],["Check it","Find what is missing while there is still time to fix it.",["check","fix","timed"]]];
 /* has this tool anything saved in it? */
-const wrBegun=k=>{const v=nb({thesis:"thesis_text",plan:"plan2",worked:"worked",upgrade:"up_text",drc:"drc",check:"aocheck",fix:"fix",timed:"timed"}[k]||"none"),some=x=>x&&typeof x==="object"?Object.values(x).some(some):typeof x==="string"?x.trim()!=="":false;return some(v)};
+const wrBegun=k=>{const v=nb({thesis:"thesis_text",plan:"plan2",worked:"worked",upgrade:"up_text",drc:"drc",check:"aocheck",fix:"fix",timed:"timed",context:"foldin_text"}[k]||"none"),some=x=>x&&typeof x==="object"?Object.values(x).some(some):typeof x==="string"?x.trim()!=="":false;return some(v)};
 VIEWS.write=(a)=>{
   const f=WRITE_VIEWS[a];if(f)return f();
   const card=([k,t,d,ok])=>`<button type="button" class="wcard" data-go="write.${k}"${ok()?"":" disabled"}>${artOf("write",k)?`<span class="wc-pic" aria-hidden="true">${artOf("write",k)}</span>`:""}<span class="wc-t"><b>${esc(t)}</b><span>${esc(d)}</span>${k==="timed"&&!timedOn()?`<small>Off for now</small>`:wrBegun(k)?`<small>Begun. Carry on.</small>`:""}</span></button>`;
@@ -11737,6 +11892,21 @@ ACT.tqPick=b=>{V.tq={i:+b.dataset.i,pick:{},checked:false};rerender()};
 ACT.tqSet=b=>{const T=tqS();T.pick[+b.dataset.l]=+b.dataset.v;rerender();const f=document.querySelector(`[data-act="tqSet"][data-l="${b.dataset.l}"][data-v="${b.dataset.v}"]`);if(f)f.focus()};
 ACT.tqCheck=()=>{tqS().checked=true;rerender()};
 ACT.tqAgain=()=>{const T=tqS();V.tq={i:T.i,pick:{},checked:false};rerender()};
+
+/* ---------- Fold in the context: which version of a sentence uses its fact? ---------- */
+const FDL=typeof FOLDIN!=="undefined"?FOLDIN:[];
+const FD_K={fold:"Folded in",bolt:"Stuck on the end",vague:"Too general"};
+const fdS=()=>V.fd||(V.fd={i:Math.max(0,FDL.findIndex(x=>!(nb("foldin")||{})[x.id])),pick:""});
+WRITE_VIEWS.context=()=>{if(!FDL.length)return `${head("Write","Fold in the context","")}${empty("Not written yet")}`;
+  const T=fdS(),x=FDL[T.i],done=nb("foldin")||{},c=CTX.find(y=>y.id===x.ctx),pic=gtSlide(x.m,true,"",true);
+  return `${head("Write","Fold in the context","Context earns marks (AO3) when it helps to explain something in the text. One fact, three sentences: choose the one that uses it.")}
+  <div class="row" role="group" aria-label="Choose a point">${FDL.map((y,k)=>`<button type="button" class="tog" data-act="fdGo" data-i="${k}" aria-pressed="${k===T.i}">${esc(y.focus)}${done[y.id]?" ✓":""}</button>`).join("")}</div>
+  <section class="panel flat">${gtable(pic,`<div class="fd-f"><h3 class="lh">The fact</h3><p>${rich(x.fact)}</p></div>
+   <div class="fd-w" role="group" aria-label="Three ways to use it">${x.ways.map((w,k)=>`<button type="button" class="opt fd-o${T.pick!==""?(w.k==="fold"?" right":+T.pick===k?" wrong":""):""}" data-act="fdPick" data-k="${k}"${T.pick!==""?" disabled":""}>${T.pick!==""?`<b>${FD_K[w.k]}</b>`:""}<span>${rich(w.t,{plain:true})}</span>${T.pick!==""?`<small>${rich(w.why,{plain:true})}</small>`:""}</button>`).join("")}</div>`)}
+   ${T.pick!==""?`<div class="fd-n"><h3 class="lh">Now you</h3><p>${rich(x.now)}</p>${ta("notes.foldin_text."+x.id,"Dickens … because …",3,"Your sentence with the context folded in")}<p class="note">Read it back without the fact. If the point is weaker, the fact is doing its job.</p><div class="row">${T.i<FDL.length-1?`<button type="button" class="btn pri" data-act="fdGo" data-i="${T.i+1}">Next point</button>`:""}${c?goBtn("context","Find another fact","sm"):""}</div></div>`:""}</section>
+  ${nextStep([["Sentence upgrade","Make a weak sentence stronger, two steps at a time.",`data-go="write.upgrade"`],["Past questions","Try it on a real question.",`data-go="pastq"`]])}`};
+ACT.fdGo=b=>{V.fd={i:+b.dataset.i,pick:""};rerender();window.scrollTo(0,0)};
+ACT.fdPick=b=>{const T=fdS(),x=FDL[T.i],ok=x.ways[+b.dataset.k].k==="fold";T.pick=b.dataset.k;if(ok){nbSet("foldin."+x.id,1);save()}toastQ(ok?"right":"wrong");const y=scrollY;rerender();scrollTo(0,y)};
 /* ================= VIEW: Extract to essay (#extract[.<xid>[.<focus>]]) =================
    After Hereafter's page of the same name (9 Dec 2026). A real extract from the novella (EXTRACTS: a stave and a run of
    paragraphs from TEXT) printed as the paper prints it, with a glossary beside it, and an exam-style question on a chosen
@@ -12467,6 +12637,99 @@ ACT.pcMark=b=>{const st=GS.prompt;if(!st||!st.shown)return;const id=st.list[st.i
   if(st.i>=st.list.length){const P=nb("play.prompt")||{};if(st.score>(+P.best||0))nbSet("play.prompt",{best:st.score});bump("prompt");save()}rerender()};
 ACT.pcAgain=()=>{delete GS.prompt;rerender()};
 gameCards.push(["prompt","First letters","You get the first letter of each word. Can you say the line?",()=>pcPool().length>3,()=>{const b=best("prompt","best");return b?`Best: ${b}`:""}]);
+/* ================= FOLLOW A WORD (#word.<word>.<second word>) =================
+   Any word, followed through the whole text: a garland for each stave with a berry wherever the word is used (red holly for the first
+   word, white mistletoe for a second), and under it every sentence that uses it, by moment. The counts come from TEXT, never from the
+   content file. FOLLOW (src/content/follow.js) has fifteen words with something to notice. Notes are kept under U.notes.follow. */
+const FW_L=typeof FOLLOW!=="undefined"?FOLLOW:[],FW=id=>FW_L.find(x=>x.id===id);
+const fwClean=s=>String(s||"").toLowerCase().replace(/'/g,"’").replace(/[^\p{L}’-]/gu,"").slice(0,24);
+const fwEsc=s=>s.replace(/[-/\\^$*+?.()|[\]{}]/g,"\\$&");
+/* the word and its plain endings: walk finds walks, walked and walking */
+const fwRx=w=>new RegExp("(?<![\\p{L}’])(?:"+(FW(w)?FW(w).forms:fwEsc(w)+"(?:s|es|d|ed|ing|ly|er|est)?")+")(?![\\p{L}])","giu");
+let FW_LEN=null;
+const fwLens=()=>FW_LEN||(FW_LEN=TXT.map(t=>{let c=0;const at=t.p.map(p=>{const s=c;c+=p.length;return s});return {n:+t.n,at,all:c}}));
+const FW_HIT={};
+function fwFind(w){if(!w)return [];if(FW_HIT[w])return FW_HIT[w];const L=fwLens();
+  return FW_HIT[w]=TXT.map((t,i)=>{const R=partRanges(t.n),h=[];t.p.forEach((p,k)=>{for(const m of p.matchAll(fwRx(w)))h.push({n:+t.n,p:k,b:m.index,e:m.index+m[0].length,x:(L[i].at[k]+m.index)/L[i].all,m:R.findIndex(([a,b])=>k>=a&&k<=b)})});return h})}
+const fwTimes=n=>n===0?"none":n===1?"one":String(n);
+const fwNote=(f,H)=>f.see.replace(/has the word \{(\d)\} times/g,(_,d)=>`has the word ${H[d-1].length} times`).replace(/\{(\d|all)\}/g,(_,d)=>d==="all"?String(H.flat().length):fwTimes(H[d-1].length));
+/* the words round a hit, cut at a space; the word itself is marked */
+function fwLine(h){const p=TXT.find(t=>+t.n===h.n).p[h.p],R=76;let a=h.b-R,b=h.e+R;
+  if(a<=0)a=0;else{a=p.indexOf(" ",a);if(a<0||a>h.b)a=h.b;else a++}
+  if(b>=p.length)b=p.length;else{b=p.lastIndexOf(" ",b);if(b<h.e)b=h.e}
+  return `${a?"… ":""}${esc(p.slice(a,h.b))}<mark>${esc(p.slice(h.b,h.e))}</mark>${esc(p.slice(h.e,b))}${b<p.length?" …":""}`.replace(/ \/ /g," ")}
+const fwGo=(a,b)=>go("word."+a+(b?"."+b:""));
+function fwGarland(t,i,A,B,open){const R=partRanges(t.n),L=fwLens()[i];
+  const berry=(h,j,c)=>`<i class="fw-b ${c}" style="left:${(h.x*100).toFixed(2)}%;--d:${(j*3+(c==="wh"?1:0))%4};--i:${j}"></i>`;
+  return `<li class="fw-row${open?" on":""}"><button type="button" data-act="fwStave" data-n="${t.n}" aria-pressed="${open}" aria-label="${esc(actLabel(t.n))}: ${A.length}${B?" and "+B.length:""}. Show the sentences."><span class="fw-n">${esc(actLabel(t.n))}</span>
+    <span class="fw-g" aria-hidden="true"><span class="fw-rope"></span>${R.map(([a],k)=>k?`<i class="fw-l" style="left:${(L.at[a]/L.all*100).toFixed(2)}%"></i>`:"").join("")}${A.map((h,j)=>berry(h,j,"rd")).join("")}${(B||[]).map((h,j)=>berry(h,j,"wh")).join("")}</span>
+    <span class="fw-c"><b>${A.length}</b>${B?`<b class="wh">${B.length}</b>`:""}</span></button></li>`}
+VIEWS.word=(a,b)=>{
+  const w=fwClean(a)||(FW_L[0]||{}).id||"cold",w2=fwClean(b),f=FW(w),H=fwFind(w),H2=w2&&w2!==w?fwFind(w2):null,T=TXT.filter(t=>frAllowed(t.n));
+  const cnt=i=>H[i].length,all=T.reduce((s,t)=>s+cnt(TXT.indexOf(t)),0);
+  if(V.fwW!==w){V.fwW=w;V.fwN=0}
+  const best=T.slice().sort((x,y)=>cnt(TXT.indexOf(y))-cnt(TXT.indexOf(x)))[0],cur=T.find(t=>+t.n===+V.fwN)||best,ci=TXT.indexOf(cur);
+  const hits=cur?H[ci].concat(H2?H2[ci].map(h=>Object.assign({two:1},h)):[]).sort((x,y)=>x.p-y.p||x.b-y.b):[],ms=[...new Set(hits.map(h=>h.m))];
+  const P=cur&&PRT[cur.n];
+  return `${head("","Follow a word","Choose a word and see where Dickens uses it. Each berry is one use. Look for the stave where the berries gather, and the stave where they stop.")}
+  <form class="fw-f" data-fw><label class="fw-in"><span>Word</span><input class="inp" id="fw-a" value="${esc(w)}" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+   <label class="fw-in wh"><span>Set another beside it</span><input class="inp" id="fw-b" value="${esc(w2)}" maxlength="24" placeholder="${esc((f&&f.with)||"")}" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+   <button type="submit" class="btn pri">Follow</button></form>
+  <div class="fw-p" role="group" aria-label="Words worth following">${FW_L.map(x=>`<button type="button" class="qchipf" data-go="word.${x.id}" aria-pressed="${x.id===w}">${esc(x.id)}</button>`).join("")}</div>
+  ${all||(H2&&H2.flat().length)?`<ol class="fw">${T.map(t=>{const i=TXT.indexOf(t);return fwGarland(t,i,H[i],H2&&H2[i],t===cur)}).join("")}</ol>
+  <p class="fw-key note"><i class="fw-b rd" aria-hidden="true"></i> ${esc(w)}, ${all} in ${T.length<5?"the staves you have read":"the book"}${H2?` <i class="fw-b wh" aria-hidden="true"></i> ${esc(w2)}, ${T.reduce((s,t)=>s+H2[TXT.indexOf(t)].length,0)}`:""}. A leaf marks the start of a new moment.</p>
+  <div class="fw-two"><section class="fw-s" aria-labelledby="fw-h"><h3 class="h3" id="fw-h">${esc(actLabel(cur.n))}</h3>
+   ${ms.length?ms.map(m=>`<div class="fw-mo">${slideArt(cur.n,m+1,"fw-pic")}<div><h4>${esc(P&&P.parts[m]?P.parts[m].t:actLabel(cur.n))}</h4><ul>${hits.filter(h=>h.m===m).map(h=>`<li${h.two?' class="wh"':""}><button type="button" data-go="read.${h.n}.${h.p+1}" title="Read it in the novella">${fwLine(h)}</button></li>`).join("")}</ul></div></div>`).join(""):`<p class="note">The word is not used in this stave. Ask why not.</p>`}</section>
+   <aside class="fw-a">${f&&T.length===5?`<h3 class="h3">What the pattern shows</h3><p>${cover(rich(fwNote(f,H)))}</p><p class="xb-q">${rich(f.ask)}</p>`:`<h3 class="h3">What to look for</h3><ul class="list"><li>Where is the word used most? What is happening there?</li><li>Who says it, or what is it said about?</li><li>Does it mean the same thing the first time and the last time?</li></ul>`}
+    ${ta("notes.follow."+w.replace(/[^\p{L}]/gu,""),"The word … gathers in Stave … because …",3,"What I notice about this word")}
+    ${f&&f.with&&w2!==f.with?`<p class="row"><button type="button" class="btn sm" data-go="word.${w}.${f.with}">Set ‘${esc(f.with)}’ beside it</button></p>`:""}
+    <p class="note">A count is a place to begin. The marks come from saying what one use of the word does.</p></aside></div>`
+  :`<p class="note fw-0">Dickens never uses ‘${esc(w)}’ in ${T.length<5?"the staves you have read":"this book"}. Try another form of the word, or one of the words above.</p>`}
+  ${nextStep([["Trace a motif","Cold, light, chains and more, line by line.",`data-go="trace.motif.cold"`],["Use it in an essay","Plan a paragraph around one repeated word.",`data-go="write.plan"`]])}`};
+ACT.fwStave=b=>{V.fwN=+b.dataset.n;const y=scrollY;rerender();scrollTo(0,y);const x=$(`[data-act="fwStave"][data-n="${V.fwN}"]`);if(x)x.focus({preventScroll:true})};
+document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closest("[data-fw]");if(!f)return;e.preventDefault();const a=fwClean($("#fw-a").value),b=fwClean($("#fw-b").value);if(a)fwGo(a,b)});
+/* the way in from Trace: three garlands in little */
+function fwDoor(){const L=["cold","laugh","dark"].filter(FW);return L.length&&(!S.first||frAllRead())?`<section class="fw-door"><div><h3 class="h3">Follow a word</h3><p>Type any word to see every place Dickens uses it. Which stave has no laughter? Which has no darkness?</p>${goBtn("word","Follow a word","pri")}</div><ol class="fw" aria-hidden="true">${TXT.map((t,i)=>`<li class="fw-row"><span class="fw-n">${esc(actLabel(t.n))}</span><span class="fw-g"><span class="fw-rope"></span>${fwFind("laugh")[i].map((h,j)=>`<i class="fw-b rd" style="left:${(h.x*100).toFixed(1)}%;--d:${j*3%4};--i:${j}"></i>`).join("")}${fwFind("dark")[i].map((h,j)=>`<i class="fw-b wh" style="left:${(h.x*100).toFixed(1)}%;--d:${(j*3+1)%4};--i:${j}"></i>`).join("")}</span></li>`).join("")}</ol></section>`:""}
+/* ================= LEARN IT BY HEART (#games.heart.<line>) =================
+   One line, five times. Each time you say it aloud, more snow settles on the words and on the picture; tap a snowed word to brush it
+   clear. When the snow has covered it all, you say it and check. What you know is kept under U.notes.heart {line: {n, d}}: n how many
+   times you have had it word for word, d the day. A line you know comes back on a later day, already half covered. */
+const HT_LV=[0,.3,.55,.8,1],HT_GAP=[1,1,3,7,14];
+const htAll=()=>QB.filter(q=>!q.sd&&frAllowed(q.act)&&q.text.split(" ").length>=3&&q.text.split(" ").length<=18);
+const htOf=id=>{const h=(nb("heart")||{})[id];return isObj(h)?h:null};
+const htDue=id=>{const h=htOf(id);return !!h&&dayIndex()-h.d>=HT_GAP[Math.min(h.n,4)]};
+/* what to learn next: a line that is due, then a core line you have not begun, then any other */
+const htNext=not=>{const l=htAll().filter(q=>q.id!==not);return (l.find(q=>htDue(q.id))||l.find(q=>q.core&&!htOf(q.id))||l.find(q=>!htOf(q.id))||l[0]||{}).id};
+/* the order in which the snow takes the words: the same each time, and the first word goes last */
+const htOrder=(n,seed)=>shuffleStable(Array.from({length:n-1},(_,i)=>i+1),seed).concat(0);
+const htSeed=id=>[...String(id)].reduce((s,c)=>s*7+c.charCodeAt(0),1)%97;
+const HT_DRIFT=lv=>lv?`<svg class="ht-drift" viewBox="0 0 360 190" preserveAspectRatio="none" aria-hidden="true" focusable="false" style="--h:${[0,24,50,78,100][lv]}%"><path d="M0 26Q40 6 92 18T190 12T282 20T360 10V190H0Z"/></svg>`:"";
+VIEW_GAMES.heart=(a,b)=>{
+  const L=htAll();if(!L.length)return `${gameHead("Learn it by heart","")}${empty("No lines yet")}`;
+  const id=(b&&L.some(q=>q.id===b)?b:GS.heart&&L.some(q=>q.id===GS.heart.id)?GS.heart.id:htNext()),q=QUOTE(id);
+  if(!GS.heart||GS.heart.id!==id)GS.heart={id,lv:htOf(id)?2:0,peek:{},looks:0,done:""};
+  const st=GS.heart,W=q.text.split(" "),ord=htOrder(W.length,htSeed(id)),hid=new Set(ord.slice(0,Math.round(W.length*HT_LV[st.lv]))),known=Object.keys(nb("heart")||{}).filter(x=>QUOTE(x)),full=st.lv===4;
+  const words=W.map((w,i)=>hid.has(i)&&!st.done?`<button type="button" class="ht-w${st.peek[i]?" up":""}" data-act="htPeek" data-i="${i}" aria-label="${st.peek[i]?esc(w):"A covered word. Tap to brush the snow off."}"><span>${esc(w)}</span></button>`:`<span class="ht-o">${esc(w)}</span>`).join(" ");
+  const p=partRef(id).split("."),pic=slideArt(p[0],p[1]);
+  const say=["Read it aloud twice. Look at the picture as you say it.","Say the whole line. The snow has taken a few words.","Again, without stopping. Tap a word only if you are stuck.","Nearly all gone. Say it with the picture, then without.","Say the whole line to the snow. Then see if you had it."][st.lv];
+  return `${gameHead("Learn it by heart","Say the line aloud. Each time, more snow falls on it, until you are saying it from memory.")}
+  <section class="panel flat ht"><div class="ht-m">${pic?`<div class="ht-pic">${pic}${st.done?"":HT_DRIFT(st.lv)}</div>`:""}
+   <div class="ht-b"><p class="ht-by"><b>${esc(whoName(q.who,q))}</b> ${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}</p>
+    <p class="ht-l lv${st.lv}" aria-live="off">${words}</p>
+    ${st.done?`<div class="gfb" role="status"><p><b>${st.done==="yes"?(htOf(id)&&htOf(id).n>1?"Still there.":"You have it by heart."):"Nearly. Have another go with less snow."}</b> ${st.done==="yes"?`It will come back in ${HT_GAP[Math.min(htOf(id).n,4)]===1?"a day":HT_GAP[Math.min(htOf(id).n,4)]+" days"}, half covered. ${rich((q.ex&&q.ex.says)||"")}`:""}</p><div class="row">${lensBtn(id)}${keepBtn(id)}</div></div>
+     <div class="row">${st.done==="yes"?`<button type="button" class="btn pri" data-act="htGo" data-k="${htNext(id)}">Learn another</button>`:`<button type="button" class="btn pri" data-act="htLv" data-k="2">Try again</button>`}${goBtn("games","All games")}</div>`
+    :`<p class="ht-say">${say}</p><div class="row">${full?`<button type="button" class="btn pri" data-act="htEnd" data-k="yes">I had every word</button><button type="button" class="btn" data-act="htEnd" data-k="no">Not yet</button>`:`<button type="button" class="btn pri" data-act="htLv" data-k="${st.lv+1}">I have said it. Let it snow</button>`}${st.lv?`<button type="button" class="btn" data-act="htLv" data-k="${st.lv-1}">Clear some snow</button>`:""}</div>
+     <p class="ht-st" role="img" aria-label="Time ${st.lv+1} of 5">${HT_LV.map((_,i)=>`<i class="${i<=st.lv?"on":""}"></i>`).join("")}</p>`}</div></div></section>
+  ${fold(`Choose a line${known.length?` (${known.length} known)`:""}`,`<div class="ht-pk">${ACTL.filter(x=>actNo(x.n)>0&&frAllowed(x.n)).map(x=>{const l=L.filter(q=>+q.act===actNo(x.n));return l.length?`<div><h4 class="lh">${esc(actLabel(x.n))}</h4><ul>${l.map(q=>`<li><button type="button" class="ht-c" data-act="htGo" data-k="${q.id}" aria-pressed="${q.id===id}">${htOf(q.id)?`<b title="${htDue(q.id)?"Ready to say again":"Known by heart"}">${htDue(q.id)?"Again":"Known"}</b> `:""}${esc(q.text)}</button></li>`).join("")}</ul></div>`:""}).join("")}</div>`)}`};
+const htDraw=()=>{const y=scrollY;rerender();scrollTo(0,y)};
+ACT.htPeek=b=>{const st=GS.heart;if(!st)return;const i=b.dataset.i;st.peek[i]=!st.peek[i];b.classList.toggle("up",st.peek[i]);b.setAttribute("aria-label",st.peek[i]?b.textContent:"A covered word. Tap to brush the snow off.");if(st.peek[i])st.looks++};
+ACT.htLv=b=>{const st=GS.heart;if(!st)return;st.lv=Math.max(0,Math.min(4,+b.dataset.k));st.peek={};st.done="";htDraw();const n=$('.ht [data-act="htLv"],.ht [data-act="htEnd"]');if(n)n.focus({preventScroll:true})};
+ACT.htEnd=b=>{const st=GS.heart;if(!st)return;const ok=b.dataset.k==="yes",h=htOf(st.id);st.done=b.dataset.k;
+  if(ok)nbSet("heart."+st.id,{n:Math.min(9,(h?h.n:0)+1),d:dayIndex()});else if(h)nbSet("heart."+st.id,{n:0,d:dayIndex()});
+  if(ITEMS["who."+st.id])mark("who."+st.id,ok);bump("heart");save();if(ok)toastQ("right");htDraw()};
+ACT.htGo=b=>{GS.heart=null;const k="games.heart."+b.dataset.k;if(ROUTE.key===k)rerender();else go(k);window.scrollTo(0,0)};
+gameCards.push(["heart","Learn it by heart","Say a line while the snow slowly covers it.",()=>htAll().length>0,()=>{const l=Object.keys(nb("heart")||{}),d=l.filter(htDue).length;return d?d+" to say again":l.length?l.length+" known":""}]);
+{const g=GAME_GROUPS.find(x=>x[0]==="remember");if(g)g[3].splice(1,0,"heart")}
 /* ================= I HAVE A TEST SOON · REVISION PLANNER =================
    soon: SOON {intro, plans[{id,title,tag,steps[]}], sixSentences[], doNow[{q,a}], recall[{id,prompt,answer}], five[quote ids], checklist[], panic[]}.
    Every part is optional; the page makes its own Do Now and recall from the quotation bank and the people if they are missing.
@@ -12695,6 +12958,54 @@ function printCards(){const S_=PC_SET(),k=S_.some(s=>s[0]===V.pcSet)?V.pcSet:"co
   ${l.length?`<div class="qc-s" data-print="cards">${l.map(q=>`<div class="qc"><p class="qc-f">“${esc(q.text)}”</p><div class="qc-b">${V.pcBlank?`<p><b>Who, and which stave?</b></p><p><b>What does it show?</b></p>`:`<p><b>${esc(whoName(q.who,q))}</b> ${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}</p><p>${esc((q.ex&&q.ex.says)||"")}</p>`}</div></div>`).join("")}</div>`:empty("Nothing kept yet","Press Keep beside a quotation and it will be here.")}`}
 ACT.pcSet=b=>{V.pcSet=b.dataset.v;tqRedraw()};CH.pcBlank=t=>{V.pcBlank=t.checked;tqRedraw()};
 {const _o=VIEWS.organiser;VIEWS.organiser=(a,b)=>a==="print"?printCards():_o(a,b)}
+/* ================= CLASS WORDS (#games.class.<word>.<…>) =================
+   Three words on the board give every device the same ten questions. Nothing is sent: the words are the quiz. Fifteen bits, five to a
+   word: how far the class has read and the kind of question (five bits, of which twelve of the thirty-two mean nothing, so a wrong word
+   is often caught), and a seed for the shuffle (ten bits). The bits are stirred first, so that quizzes alike do not have words alike.
+   A word is known by its first three letters. The questions come from the content lists in their own order, never from saved work. */
+const CW_W=["bell","candle","chain","goose","holly","knocker","lantern","turkey","pudding","snow","stave","spirit","ledger","clerk","door","fog","feast","fiddle","frost","gravy","ivy","key","mistletoe","nightcap","orange","punch","robin","sledge","torch","window","wreath","apple"];
+const CW_KIND=[["mix","A mixture"],["who","Who said it?"],["gap","Fill the gap"],["tf","True or false"]];
+const CW_MUL=20077,CW_INV=(()=>{let x=1;for(let i=0;i<6;i++)x=(x*(2-CW_MUL*x%32768+65536))%32768;return (x+32768)%32768})();
+function cwMake(read,kind,seed){const v=(((read-1)*4+kind)<<10)|(seed&1023),s=((v^0x2b5d)*CW_MUL)%32768;return [s>>10&31,s>>5&31,s&31].map(i=>CW_W[i])}
+const cwWords=t=>String(t||"").toLowerCase().split(/[^a-z]+/).filter(Boolean);
+function cwRead(t){const w=cwWords(t),i=w.map(x=>x.length<3?-1:CW_W.findIndex(y=>y.slice(0,3)===x.slice(0,3)));if(w.length!==3)return {err:"Type all three words, with a space between them."};
+  const bad=i.indexOf(-1);if(bad>=0)return {err:`“${w[bad]}” is not one of the class words. Check the board.`};
+  const s=(i[0]<<10)|(i[1]<<5)|i[2],v=((s*CW_INV)%32768)^0x2b5d,h=v>>10;if(h>=20)return {err:"Those three words do not go together. Check them against the board."};
+  return {read:(h>>2)+1,kind:h&3,seed:v&1023,words:i.map(k=>CW_W[k])}}
+/* the ten questions: a plain shuffle from the seed, the same on every device */
+function cwList(c){let r=(c.seed*7919+c.kind*31+c.read*101+17)%233280;const R=()=>{r=(r*9301+49297)%233280;return r/233280},sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const ok=id=>{const q=QUOTE(id);return q&&+q.act<=c.read},who=WHO_L.filter(ok).map(q=>({type:"who",q,id:"who."+q})),gap=GAPS.filter(g=>ok(g.qid)&&QUOTE(g.qid).text.toLowerCase().includes(String(g.word).toLowerCase())).map(g=>({type:"gap",q:g.qid,id:"gap."+g.qid})),tf=TF_L.map((t,i)=>({type:"tf",i,id:"tf."+i,m:t.m})).filter(t=>t.m&&+t.m[0]<=c.read);
+  const k=CW_KIND[c.kind][0];if(k==="who")return sh(who).slice(0,10);if(k==="gap")return sh(gap).slice(0,10);if(k==="tf")return sh(tf).slice(0,10);
+  const w=sh(who).slice(0,4),used=new Set(w.map(x=>x.q));return sh(w.concat(sh(gap.filter(x=>!used.has(x.q))).slice(0,3),sh(tf).slice(0,3)))}
+const cwAns=it=>it.type==="tf"?[tfOf(TF_L[it.i]).s,(tfOf(TF_L[it.i]).a?"True. ":"False. ")+tfOf(TF_L[it.i]).why]:it.type==="who"?["“"+QUOTE(it.q).text+"”",whoName(QUOTE(it.q).who,QUOTE(it.q))+", "+actLabel(QUOTE(it.q).act)]:["“"+QUOTE(it.q).text+"”","The missing word: "+gapWord(gapOf(it.q))];
+const cwCard=w=>`<ol class="cw-w">${w.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
+
+/* pupils: three words in, ten questions */
+VIEW_GAMES.class=(a,b)=>{const st=GS.class;
+  if(!st)return `${gameHead("Class words","Your teacher has three words on the board. Type them here, and you will get the same ten questions as everybody else.")}
+   <section class="panel flat"><form class="cw-f" data-cw><label for="cw-in">The three words</label><input class="inp" id="cw-in" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="holly goose lantern" value="${esc(V.cwT||"")}"><button type="submit" class="btn pri">Start</button></form>
+   ${V.cwErr?`<p class="cw-e" role="alert">${esc(V.cwErr)}</p>`:""}<p class="note">The first three letters of each word are enough. Nothing you do here is sent to anybody.</p></section>`;
+  if(st.i>=st.list.length)return `${gameHead("Class words","")}${gtEnd({k:"class",act:"cwAgain",again:"Different words",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(x=>x.type==="tf"?`<li><b>${rich(cwAns(x)[0])}</b><span>${rich(cwAns(x)[1])}</span></li>`:missQ(x.q))})}`;
+  return `${gameHead("Class words",st.words.join(", ")+".")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${itemHTML(st.list[st.i],st,"cwAns",`<div class="row"><button type="button" class="btn pri" data-act="cwNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
+document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closest("[data-cw]");if(!f)return;e.preventDefault();V.cwT=$("#cw-in").value;const c=cwRead(V.cwT);
+  if(c.err){V.cwErr=c.err;rerender();const x=$("#cw-in");if(x)x.focus();return}
+  if(S.first&&!frAllowed(c.read)){V.cwErr="These questions go up to "+actLabel(c.read)+", and First reading is on. Mark the staves you have read, or turn First reading off in Settings.";rerender();return}
+  V.cwErr="";GS.class={list:cwList(c),words:c.words,i:0,ans:null,opts:{},log:[]};rerender();scrollTo(0,0)});
+ACT.cwAns=b=>{const st=GS.class;if(!st||st.ans!=null)return;const it=st.list[st.i],ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;st.log.push(ok);if(ITEMS[it.id])mark(it.id,ok);toastQ(ok?"right":"wrong");rerender();const n=$('[data-act="cwNext"]');if(n)n.focus({preventScroll:true})};
+ACT.cwNext=()=>{const st=GS.class;st.i++;st.ans=null;rerender()};
+ACT.cwAgain=()=>{GS.class=null;V.cwT="";rerender()};
+gameCards.push(["class","Class words","Three words from your teacher, and the same ten questions as everybody.",()=>true,()=>""]);
+
+/* teachers: a board */
+const cwBoardState=()=>{const read=+clsUp()||5,k=V.cwK||0;if(!V.cwS||V.cwKey!==read+"."+k){V.cwKey=read+"."+k;V.cwS=1+Math.floor(Math.random()*1023);V.cwShow=false}return {read,kind:k,seed:V.cwS}};
+function cwBoard(){const c=cwBoardState(),w=cwMake(c.read,c.kind,c.seed),l=cwList(c);
+  return `<p class="cw-h">Open Games, then Class words, and type:</p>${cwCard(w)}
+   <div class="row"><span class="seg" role="group" aria-label="Kind of question">${CW_KIND.map(([,n],i)=>`<button type="button" data-act="cwKind" data-v="${i}" aria-pressed="${c.kind===i}">${n}</button>`).join("")}</span><button type="button" class="btn" data-act="cwNew">New words</button><button type="button" class="btn" data-act="cwShow" aria-pressed="${!!V.cwShow}">${V.cwShow?"Hide":"Show"} the answers</button></div>
+   ${V.cwShow?`<ol class="cw-a">${l.map(x=>{const [q,a]=cwAns(x);return `<li><span>${esc(q)}</span> <b>${esc(a)}</b></li>`}).join("")}</ol>`:`<p class="note">${l.length} questions from ${c.read<5?"Stave 1"+(c.read>1?" to "+actLabel(c.read):""):"the whole novella"}. The same words always give the same questions, so an absent pupil can do them at home.</p>`}`}
+ACT.cwKind=b=>{V.cwK=+b.dataset.v;tqRedraw()};ACT.cwNew=()=>{V.cwS=0;tqRedraw()};ACT.cwShow=()=>{V.cwShow=!V.cwShow;tqRedraw()};
+BOARDS.splice(BOARDS.findIndex(b=>b[0]==="teams")+1,0,["class","Class words"]);
+{const _b=boardBody;boardBody=k=>k==="class"?cwBoard():_b(k)}
+{const g=GAME_GROUPS.find(x=>x[0]==="remember");if(g)g[3].push("class")}
 /* ================= VIEWS: title page and How to use ================= */
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};

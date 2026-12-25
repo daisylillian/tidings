@@ -43,9 +43,12 @@ src/features/party.js
 src/features/budget.js
 src/features/carol.js
 src/features/recall.js
+src/features/follow.js
+src/features/heart.js
 src/features/soon-planner.js
 src/views/10-book-classroom.js
 src/features/teams.js
+src/features/classword.js
 src/views/11-home-help.js
 src/features/reach.js
 src/features/pinquote.js
