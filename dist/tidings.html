@@ -4576,6 +4576,26 @@ html[data-calm] .sn-bell.ring{animation:none}@media (prefers-reduced-motion:redu
 .yr-li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;align-content:center;border:0;border-top:1px solid var(--rule);padding:12px 0 4px}
 .yr-li-a{grid-row:1/3;display:grid;place-items:center;height:46px;opacity:.42}.yr-li-a svg{max-width:44px;max-height:42px;display:block}.yr-li.got .yr-li-a{opacity:1}
 .decode-step .note:last-child{margin-top:8px}
+/* Word help: a dotted line under a hard word, and a gift tag with its meaning */
+.whw{cursor:help;text-decoration:underline dotted color-mix(in oklab,var(--muted),transparent 20%);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.whw:hover,.whw[aria-expanded="true"]{color:var(--red);text-decoration-color:var(--red)}
+.whp{position:fixed;z-index:90;box-sizing:border-box;width:min(350px,calc(100vw - 20px));padding:14px 18px 14px 46px;background:var(--card);color:var(--ink);border:1.5px solid var(--gilt,#b8923a);border-radius:26px 4px 4px 26px;font:400 1.02rem/1.45 var(--f-body);text-align:left}
+.whp::before{content:"";position:absolute;left:15px;top:50%;width:11px;height:11px;margin-top:-7px;border:2px solid var(--red);border-radius:50%;background:var(--paper)}
+.whp p{margin:0 0 9px}.whp p:last-child{margin:0}.whp b{display:block;font-family:var(--f-head);font-size:1.2rem;color:var(--red)}.whp .row{gap:7px}
+@media print{.whw{text-decoration:none!important}.whp{display:none!important}}
+/* Stave 1: fog over the street, thinner with each moment read, and the bell that begins to swing */
+.fog{position:absolute;inset:5px 5px 33px;overflow:hidden;pointer-events:none;opacity:var(--fog,1);transition:opacity .8s}
+.fog i{position:absolute;inset:0 -30%;background:radial-gradient(28% 46% at 14% 62%,#e9ead9e6,transparent 72%),radial-gradient(24% 40% at 40% 78%,#dfe1d2e6,transparent 72%),radial-gradient(30% 44% at 66% 60%,#e9ead9e0,transparent 72%),radial-gradient(24% 42% at 90% 76%,#dfe1d2e6,transparent 72%);animation:fog 38s ease-in-out infinite alternate}
+.fog i:nth-child(2){inset:18% -30% -10%;animation-duration:54s;animation-direction:alternate-reverse;opacity:.85}
+.fog i:nth-child(3){inset:46% -10% -20%;background:linear-gradient(transparent,#e6e8d9f0 55%);animation:none}
+@keyframes fog{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+.fz-w:hover .fog{opacity:calc(var(--fog,1)*.45)}
+.fog-n{margin:-6px 0 14px;font-size:max(var(--fs-min,0px),.92rem);color:var(--muted)}
+@keyframes swing1{0%,100%{transform:rotate(0)}8%{transform:rotate(3deg)}22%{transform:rotate(-7deg)}38%{transform:rotate(13deg)}54%{transform:rotate(-13deg)}68%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}91%{transform:rotate(2deg)}}
+[data-swing] .bell .ic{transform-origin:50% 8%;animation:swing1 3.6s ease-in-out 1}
+html[data-calm] .fog i,html[data-calm][data-swing] .bell .ic{animation:none}
+@media (prefers-reduced-motion:reduce){.fog i,[data-swing] .bell .ic{animation:none}}
+@media (max-width:760px){.fog{inset:5px}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -7477,8 +7497,10 @@ const HELP=[
 "Mark a stave as read, at the foot of its page, and Scrooge adds a few lines to his letter. You will find it in My notebook, with a list of everything you have written in the writing tools and games."]},
 {id:"year",g:"Finding your way, and comfort",title:"Through the year",body:[
 "On some days of the year a small decoration hangs below the masthead. In December there is a door a day: open today’s for a line from the book. New Year, Twelfth Night, Dickens’s birthday, Valentine’s Day and Halloween each have something too."]},
+{id:"wordhelp",g:"Finding your way, and comfort",title:"Hard words",body:[
+"A dotted line under a word means that you can press it. A gift tag gives its meaning in plain words, reads it aloud and will keep it in My notebook. Word help in Settings turns the lines off."]},
 {id:"settings",g:"Finding your way, and comfort",title:"Make it comfortable",go:"@settings",body:[
-"Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler and Calmer motion. Your choices are remembered on this device."]},
+"Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler, Calmer motion and Word help. Your choices are remembered on this device."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
 "Classroom puts one board on the screen at a time, sized for the back row. Board mode hides everything else; Full screen, Copy text and Print sit beside it.",
 "Two teams is a quiz for the whole class, Holly against Ivy. Set how far the class has read, and the questions follow."]},
@@ -8318,6 +8340,91 @@ const PHRASES={
   "Revision planner":"Plan your revision.",
   "Step by step":"Five steps through the novella."
 };
+
+/* PLAIN: words from the novella and this guide that a reader may not know, each with a plain meaning as it is used here. Word help
+   (src/features/wordhelp.js) puts a dotted line under the first one of each on a page. Each entry: the forms of the word, separated by
+   spaces, then the meaning. Literary terms are not here: they come from TERMS (the glossary), where the names are single words. */
+const PLAIN=[
+["avaricious avarice","Greedy for money, and never satisfied with what you have."],
+["miser","A person who loves money and hates to spend it."],
+["miserly","Hating to spend money, or to give it away."],
+["covetous","Greedy for what belongs to other people."],
+["penitent penitence","Truly sorry for something wrong that you did."],
+["repent repents repenting repentance","To be sorry for something wrong and turn away from it."],
+["redemption","Being saved from the wrong you have done, and given a new start."],
+["redeemed redeem","Saved from the wrong you have done."],
+["salvation","Being saved from sin or from ruin."],
+["conversion","A complete change in what you believe or how you live."],
+["benevolent benevolence","Kind, and wanting to do good for other people."],
+["compassion compassionate","Feeling sorry for someone who suffers, and wanting to help."],
+["empathy","Understanding what somebody else feels."],
+["indifferent indifference","Not caring one way or the other."],
+["conscience","The part of you that knows right from wrong."],
+["morality","What is right and what is wrong, and how people should behave."],
+["charitable","Ready to give help or money to people who need it."],
+["hospitality","Welcoming guests, and giving them food and comfort."],
+["fellowship","Being friendly together, as equals."],
+["goodwill","Friendly, helpful feeling towards other people."],
+["dignity dignified","Being calm and worthy of respect."],
+["exploit exploits exploited exploitation","To use somebody unfairly for your own gain."],
+["neglect neglects neglected","Not giving somebody the care they need."],
+["isolation isolated","Being alone and cut off from other people."],
+["solitary","Alone."],
+["outsider outsiders","Somebody who does not belong to the group."],
+["destitute destitution","So poor that you have nothing at all."],
+["workhouse workhouses","A place where very poor people had to live and work in return for food. It was made harsh on purpose."],
+["almshouses","Houses given to poor or old people to live in for nothing."],
+["treadmill","A big wheel that prisoners had to turn by walking on its steps."],
+["parish parishes","The area looked after by one church. It also had to look after its own poor."],
+["pamphlet","A thin booklet, often written to win an argument."],
+["deterrent","Something meant to put people off."],
+["scarcity","Not having enough of something for everybody."],
+["surplus","More than is needed; left over."],
+["economic economics","To do with money, work and trade."],
+["economist","Somebody who studies money, work and trade."],
+["socialist","Somebody who thinks that wealth should be shared much more equally."],
+["apprentice apprentices apprenticeship","A young person learning a trade from a master."],
+["ledger","The big book in which a business writes down its money."],
+["shilling shillings","A coin. Twenty shillings made one pound."],
+["counting-house","The office where a merchant kept his accounts."],
+["phrenologists","People who claimed that the bumps on your head showed your character. They were wrong."],
+["mourn mourned mourners mourning unmourned","To feel and show sorrow for somebody who has died."],
+["grieving grieves","Feeling great sorrow, above all when somebody has died."],
+["lament laments","To cry out in sorrow or regret."],
+["gravestone","The stone over a grave, with a name cut into it."],
+["shroud shrouded","The cloth that a dead body is wrapped in, or covered up as if by one."],
+["spectre spectral","A ghost, or like a ghost."],
+["apparition","A ghost that suddenly appears."],
+["phantom phantoms","A ghost."],
+["uncanny","Strange in a way that makes you uneasy."],
+["apocalyptic","Like the end of the world."],
+["prophecy","Words that say what will happen in the future."],
+["heathen","An old word for somebody who does not believe in the Christian God."],
+["cornucopia","A horn full of fruit and flowers. It is a sign of plenty."],
+["abundance abundant","Far more than enough of something."],
+["caricature","A drawing or description that makes one feature far too big, usually for a joke."],
+["sentimental","Full of soft, tender feelings, sometimes too full."],
+["nostalgic nostalgia","Happy and sad at once about the past."],
+["melancholy","A quiet, lasting sadness."],
+["stoical","Bearing pain or trouble without complaining."],
+["defiant","Refusing to give in."],
+["vulnerable","Easily hurt."],
+["tentative","Not completely sure, and saying so."],
+["arguable arguably","Something you could argue for, though others may disagree."],
+["conceptual","Built around one big idea."],
+["implies imply implied","Suggests something without saying it."],
+["contradicts contradict contradiction","Says the opposite of something else."],
+["complicates complicate","Makes something less simple."],
+["undercuts undercut","Makes something seem weaker or less serious."],
+["consequences consequence","What happens because of something you did."],
+["responsibility","A duty to look after something or somebody."],
+["reputation","What people in general think of you."],
+["relapse","To slip back into a bad old habit."],
+["subjunctive","The form of a verb for things that are wished for or not certain."],
+["refrain","A line that keeps coming back, as in a song."],
+["mouthpiece","A character who says what the writer thinks."],
+["meekness","Being quiet and gentle, and not standing up for yourself."]
+];
 
 /* Fill the gap: a word to take out of a bank line (the word must be in the quotation), three words that would also make sense there
    (near), and what Dickens's own word does that they would not (why). */
@@ -10469,7 +10576,7 @@ function load(){
   Object.keys(U_FIELDS).forEach(f=>{const v=lsJSON("td-u-"+f);if(v!==undefined&&Array.isArray(v)===Array.isArray(U_FIELDS[f]))o.U[f]=v});
   return o}
 const STORED=load();
-const S_DEFAULTS={show:1,size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",chosen:false,present:false,recall:false,sound:false,morning:false,rung:false,lastAct:"1",rate:0.95,year:"11",timed:"auto",first:false,cnotes:false,big:false,spacing:"normal",contrast:false,curtainCall:false,exl:1};
+const S_DEFAULTS={show:1,size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",chosen:false,present:false,recall:false,sound:false,morning:false,rung:false,lastAct:"1",rate:0.95,year:"11",timed:"auto",first:false,cnotes:false,big:false,spacing:"normal",contrast:false,curtainCall:false,exl:1,words:true};
 const S=Object.assign({},S_DEFAULTS,STORED.S||{});
 /* settings are only ever short words, numbers or true/false: anything else (say, from an edited file) falls back to its default */
 Object.keys(S).forEach(k=>{const v=S[k];if(v!=null&&typeof v==="object"||typeof v==="string"&&!/^[\w.:-]{0,40}$/.test(v))S[k]=k in S_DEFAULTS?S_DEFAULTS[k]:null});
@@ -10628,7 +10735,7 @@ function dispPanel(){
    <div class="dp-tg">
      ${tgBtn("tglS","present","Present",S.present,"Larger text for the board")}${tgBtn("tglS","big","Bigger buttons",S.big,"Larger tap targets")}${tgBtn("tglS","contrast","High contrast",S.contrast,"Black and white, stronger colours, no paper texture")}
      ${tgBtn("tglS","clear","Clear reading",S.clear,"Plainer font, larger text")}${tgBtn("tglS","ruler","Reading ruler",S.ruler,"A band that follows your pointer")}
-     ${tgBtn("tglS","calm","Calmer motion",S.calm,"Turn off animation")}${tgBtn("tglS","sound","Sound",S.sound,"The bells and the clock make a sound")}
+     ${tgBtn("tglS","calm","Calmer motion",S.calm,"Turn off animation")}${tgBtn("tglS","words","Word help",S.words!==false,"A dotted line under hard words. Press one for its meaning")}${tgBtn("tglS","sound","Sound",S.sound,"The bells and the clock make a sound")}
      ${tgBtn("tglS","morning","Morning",S.morning,"Bright Christmas-morning light, as when Scrooge throws open the window")}</div>
    </div>
    <div class="dp-g"><span class="dp-h">Your work</span><div class="row"><button type="button" class="btn sm" data-sw-open>Save or move my work</button></div><p class="note">Your work stays in this browser. Save it to a file to take it to another computer.</p></div>
@@ -10700,6 +10807,7 @@ function render(keep){
   try{autoNext(r)}catch(e){console.error(e)}
   try{dykSlip(r)}catch(e){console.error(e)}
   try{eggTag()}catch(e){console.error(e)}
+  try{whClose();wordHelp($("#main"))}catch(e){console.error(e)}
   try{if(typeof scrapsPlace==="function")scrapsPlace(r)}catch(e){console.error(e)}
   try{cameoPlay()}catch(e){console.error(e)}
   if(!same){RENDERS++;try{if(Date.now()-EGGAT>1200)ACT.closeE();trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
@@ -10775,7 +10883,7 @@ ACT.setSpacing=b=>{S.spacing=b.dataset.v;applySettings();setStick()};
 ACT.setOv=b=>{S.ov=b.dataset.v;applySettings()};
 IN.ovStr=t=>{S.ovA=+t.value;const o=$("#overlay");o.style.setProperty("--ov-a",String(S.ovA/100));t.nextElementSibling.textContent=S.ovA+"%";saveSoon()};
 ACT.setTheme=b=>{S.theme=b.dataset.v;applySettings();if(S.theme==="allyear")try{curtainRise()}catch(e){}};
-ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(["recall","first","cnotes","big"].includes(b.dataset.k))rerender();if(b.dataset.k==="morning")try{eggMorning(S.morning)}catch(e){console.error(e)}};
+ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(["recall","first","cnotes","big","words"].includes(b.dataset.k))rerender();if(b.dataset.k==="morning")try{eggMorning(S.morning)}catch(e){console.error(e)}};
 ACT.tglTimed=()=>{S.timed=timedOn()?"off":"on";applySettings();rerender()};
 ACT.setYear=b=>{S.year=b.dataset.v;S.timed="auto";S.chosen=true;applySettings();rerender()};
 ACT.stepsBtn=()=>{if(ROUTE.v==="steps")go(V.fullKey&&V.fullKey!=="steps"?V.fullKey:"home");else go("steps")};
@@ -11067,13 +11175,13 @@ function exHTML(id){
   <div class="dlg-foot"><span class="row">${readAt?`<button type="button" class="btn" data-go="${readAt}">Read it in the novella</button>`:""}<button type="button" class="btn" data-go="${q.act!=null&&ACTN(q.act)?"act."+q.act:"play"}">Open ${esc(actLabel(q.act))}</button><button type="button" class="btn" data-go="exam">How this earns marks</button></span></div>`}
 function openExplode(id,opener){
   const q=QUOTE(id);if(!q||!q.ex){toast("There is nothing to explode here yet");return}
-  const d=$("#dlg");V.exId=id;if(opener)V.exOpener=opener;d.innerHTML=exHTML(id);d.className="ex-dlg";/* a new quotation bursts open; a redraw of the same one (exRedraw) stays still */d.dataset.who=q.who;d.dataset.actn=q.act;
+  const d=$("#dlg");V.exId=id;if(opener)V.exOpener=opener;d.innerHTML=exHTML(id);wordHelp(d);d.className="ex-dlg";/* a new quotation bursts open; a redraw of the same one (exRedraw) stays still */d.dataset.who=q.who;d.dataset.actn=q.act;
   openDlg(d);d.scrollTop=0;const h=$("#ex-title");if(h)h.focus({preventScroll:true});
   try{const k="ex."+id;U.notes.seenEx=U.notes.seenEx||{};if(!U.notes.seenEx[id]){U.notes.seenEx[id]=1;saveSoon()}}catch(e){}
   try{eggCheckEx()}catch(e){}
 }
 function exRedraw(){const d=$("#dlg");if(d.open&&V.exId){const y=d.scrollTop,ae=document.activeElement,k=ae&&d.contains(ae)&&ae.dataset&&ae.dataset.act?[ae.dataset.act,ae.dataset.v]:null;
-  d.innerHTML=exHTML(V.exId);d.classList.add("ex-still");d.scrollTop=y;if(k){const el=$$(`#dlg [data-act="${k[0]}"]`).find(x=>x.dataset.v===k[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}}
+  d.innerHTML=exHTML(V.exId);wordHelp(d);d.classList.add("ex-still");d.scrollTop=y;if(k){const el=$$(`#dlg [data-act="${k[0]}"]`).find(x=>x.dataset.v===k[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}}
 ACT.explode=b=>{openExplode(b.dataset.q,b)};
 /* the dialog's controls fold into one line under the title, so the quotation comes first; open or shut is kept for the visit */
 document.addEventListener("toggle",e=>{const t=e.target;if(t&&t.matches&&t.matches("#dlg .ex-set"))V.exSet=t.open},true);
@@ -14419,6 +14527,15 @@ ACT.rwGo=b=>{try{speechSynthesis.cancel()}catch(e){}
 ACT.rwSay=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($$("#main .rw-x").map(e=>e.textContent).join(" "));u.lang="en-GB";u.rate=+S.rate||.95;speechSynthesis.speak(u)}catch(e){}};
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="with"||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
   const b=e.key==="ArrowRight"?$("#rw-next"):e.key==="ArrowLeft"?$("#rw-back"):null;if(b&&!b.disabled){e.preventDefault();b.click()}});
+
+/* ---------- Stave 1: the fog. It lies over the street on the stave's page and lifts a little with every moment opened in the novella
+   (momentSeen). Opening the moment where the old bell begins to swing sets the masthead bell swinging, once. ---------- */
+const FOG_N=()=>PRT[1]?PRT[1].parts.length:0,fogSeen=()=>Object.keys(momentSeen()).filter(k=>k.startsWith("1.")).length;
+{const _a=VIEWS.act;VIEWS.act=(a,b)=>{const h=_a(a,b);if(String(a)!=="1"||!h.includes('class="fz-w"'))return h;const n=Math.min(fogSeen(),FOG_N()),t=FOG_N();
+  return h.replace('<div class="fz-at">',()=>`<div class="fog" aria-hidden="true" style="--fog:${(1-n/t).toFixed(2)}"><i></i><i></i><i></i></div><div class="fz-at">`)
+   .replace('<header class="head',()=>`<p class="fog-n">${n>=t?"The fog has lifted. You have opened every moment in Stave 1.":`“The fog came pouring in at every chink and keyhole”. It lifts as you read: ${n} of ${t} moments opened.`}</p><header class="head`)}}
+{const _r=AFTER.read;AFTER.read=(a,b)=>{if(_r)_r(a,b);if(a+"."+b!=="1.p5"||V.fogBell)return;
+  V.fogBell=1;setTimeout(()=>{if(ROUTE.v!=="read")return;R.dataset.swing="";setTimeout(()=>{delete R.dataset.swing},4200)},900)}}
 /* ================= EIGHT FOR THE TREE =================
    games.eight: choose eight lines to know by heart. Each past question is a candle: one line lights it low, and two lines from different
    staves make it burn. Then a question is picked, and the pupil taps every line of theirs that would earn its place in the answer.
@@ -14819,6 +14936,35 @@ IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();let any=false;
 AFTER.home=()=>{setTimeout(()=>{V.progSeen=true},1600)};
 /* the knocker on the title page: Marley’s face for a moment (secret s23, tap:knocker) */
 ACT.knockTap=b=>{const d=b.closest(".bk-door");if(!d)return;d.classList.add("marley");clearTimeout(ACT.knockTap.t);ACT.knockTap.t=setTimeout(()=>d.classList.remove("marley"),2600)};
+/* ================= WORD HELP =================
+   The first time a hard word comes up on a page it has a fine dotted line under it. Press it for a gift tag with a plain meaning, to hear
+   it, or to keep it in My notebook. Words: PLAIN (src/content/plainwords.js) and the one-word names in the glossary. Settings turns it
+   off (S.words). It wraps only text already on the page: never inside a button, a heading, a drawing, a field, a sheet to print, a
+   covered answer or the novella itself, which has its own meanings. The idea comes from the Reckoning site. */
+const WH={};
+if(typeof PLAIN!=="undefined")arr(PLAIN).forEach(([w,m])=>w.split(" ").forEach(x=>{WH[x]={w:x,m}}));
+Object.keys(TRM).forEach(k=>{const t=TERM(k),w=t&&String(t.term||"").toLowerCase();if(w&&/^[a-z]{4,}$/.test(w)&&t.def&&!WH[w]&&!["listing","repetition","contrast","register","stave","novella","symbol","exclamation","perspective"].includes(w))WH[w]={w,m:t.def.split(/(?<=[.!?])\s/)[0],id:k}});
+const WH_RE=new RegExp("(?<![\\p{L}’'-])("+Object.keys(WH).sort((a,b)=>b.length-a.length).join("|")+")(?![\\p{L}’'-])","iu");
+const WH_NOT="button,summary,a,h1,h2,h3,h4,h5,label,svg,textarea,select,[role=button],[data-print],.cover,.rd-text,.sh,.board,.nextstep,.head,.gl-item,.note,.x-para,.lt";
+function wordHelp(box){
+  if(!box||S.words===false||!Object.keys(WH).length)return;const seen=new Set(),list=[],w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.data.length>3&&WH_RE.test(n.data)?1:2});
+  while(w.nextNode())list.push(w.currentNode);
+  list.forEach(n=>{let at=n;if(!n.parentElement||!n.parentElement.closest("p,li,dd,td")||n.parentElement.closest(WH_NOT))return;
+    for(let k=0;k<3;k++){const m=at.data.match(WH_RE);if(!m)return;const key=m[1].toLowerCase(),hit=at.splitText(m.index),rest=hit.splitText(m[1].length),e=WH[key];
+      if(!seen.has(e.m)){seen.add(e.m);const s=document.createElement("span");s.className="whw";s.tabIndex=0;s.setAttribute("role","button");s.setAttribute("aria-haspopup","dialog");s.dataset.act="wordHelp";s.dataset.w=key;hit.replaceWith(s);s.append(hit)}
+      at=rest}})}
+let WH_AT=null;
+const whClose=back=>{const p=$("#whp");if(p)p.remove();if(WH_AT){WH_AT.removeAttribute("aria-expanded");if(back)WH_AT.focus({preventScroll:true});WH_AT=null}};
+ACT.wordHelp=b=>{const was=WH_AT===b;whClose();if(was)return;const e=WH[b.dataset.w];if(!e)return;WH_AT=b;b.setAttribute("aria-expanded","true");
+  const p=document.createElement("div"),has=U.words.some(x=>x.w.toLowerCase()===e.w);p.id="whp";p.className="whp";p.setAttribute("role","dialog");p.setAttribute("aria-label","What "+e.w+" means");
+  p.innerHTML=`<p><b>${esc(b.textContent)}</b> ${esc(e.m)}</p><p class="row">${sbSay(e.w)}<button type="button" class="btn sm" data-act="whKeep" data-w="${esc(e.w)}" data-m="${esc(e.m)}"${has?" disabled":""}>${has?"In your notebook":"Keep it"}</button><button type="button" class="btn sm" data-act="whShut">Close</button></p>`;
+  const host=b.closest("dialog")||document.body;host.append(p);
+  const r=b.getClientRects()[0]||b.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,low=r.bottom+h+16>innerHeight&&r.top>h+16,x=Math.max(10,Math.min(innerWidth-w-10,r.left+r.width/2-w/2)),y=low?r.top-h-10:r.bottom+10;
+  if(host===document.body){p.style.position="absolute";p.style.left=x+scrollX+"px";p.style.top=y+scrollY+"px"}else{p.style.left=x+"px";p.style.top=y+"px"}
+  $("button:not([disabled])",p).focus({preventScroll:true})};
+ACT.whKeep=b=>{ACT.addWord(b);whClose(true)};ACT.whShut=()=>whClose(true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#whp")){e.preventDefault();e.stopPropagation();whClose(true)}},true);
+document.addEventListener("click",e=>{if($("#whp")&&!e.target.closest("#whp,.whw"))whClose()});
 /* ================= ALWAYS IN REACH (22 Dec 2026) =================
    Phones and tablets (wherever the tabs fold into the Menu): once the header has scrolled away, a slim strip holds the Menu (with the page's name), Search and Top.
    Menu goes up to the real menu; closing it again without choosing goes back to the same place on the page.
@@ -15068,7 +15214,7 @@ function swReload(m,n){clearTimeout(svT);try{localStorage.setItem("td-sw-return"
 /* ---------- the dialogue ---------- */
 const SW_NAMES={"td-set":"Settings","td-u-saved":"Kept lines","td-u-words":"Terms","td-u-eggs":"Secrets found","td-u-studied":"Staves read","td-u-rc":"Review records",
  "td-u-notes":"Your notes and games","td-u-ex":"Notes on quotations","td-u-steps":"Step by step","td-u-plan":"Plans","td-u-bookNotes":"Notes on kept lines","td-u-self":"Self-assessment"};
-const SW_SET={show:"Show level",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",rate:"Reading speed",chosen:"Show chosen",present:"Present",recall:"Recall",sound:"Sound",rung:"Bell rung",lastAct:"Last stave opened",morning:"Morning",year:"Class",timed:"Timed tasks",first:"First reading",cnotes:"Content notes",big:"Bigger buttons",spacing:"Line and letter spacing",contrast:"High contrast",curtainCall:"All the year unlocked",exl:"Quote explosion help"};
+const SW_SET={show:"Show level",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",rate:"Reading speed",chosen:"Show chosen",present:"Present",recall:"Recall",sound:"Sound",rung:"Bell rung",lastAct:"Last stave opened",morning:"Morning",year:"Class",timed:"Timed tasks",first:"First reading",cnotes:"Content notes",big:"Bigger buttons",spacing:"Line and letter spacing",contrast:"High contrast",curtainCall:"All the year unlocked",exl:"Quote explosion help",words:"Word help"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k,path){const base=SW_NAMES[k]||k;path=path||[];if(!path.length)return base;
  if(k==="td-set")return base+" · "+(SW_SET[path[0]]||path[0]);

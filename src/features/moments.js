@@ -56,3 +56,12 @@ ACT.rwGo=b=>{try{speechSynthesis.cancel()}catch(e){}
 ACT.rwSay=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($$("#main .rw-x").map(e=>e.textContent).join(" "));u.lang="en-GB";u.rate=+S.rate||.95;speechSynthesis.speak(u)}catch(e){}};
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="with"||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
   const b=e.key==="ArrowRight"?$("#rw-next"):e.key==="ArrowLeft"?$("#rw-back"):null;if(b&&!b.disabled){e.preventDefault();b.click()}});
+
+/* ---------- Stave 1: the fog. It lies over the street on the stave's page and lifts a little with every moment opened in the novella
+   (momentSeen). Opening the moment where the old bell begins to swing sets the masthead bell swinging, once. ---------- */
+const FOG_N=()=>PRT[1]?PRT[1].parts.length:0,fogSeen=()=>Object.keys(momentSeen()).filter(k=>k.startsWith("1.")).length;
+{const _a=VIEWS.act;VIEWS.act=(a,b)=>{const h=_a(a,b);if(String(a)!=="1"||!h.includes('class="fz-w"'))return h;const n=Math.min(fogSeen(),FOG_N()),t=FOG_N();
+  return h.replace('<div class="fz-at">',()=>`<div class="fog" aria-hidden="true" style="--fog:${(1-n/t).toFixed(2)}"><i></i><i></i><i></i></div><div class="fz-at">`)
+   .replace('<header class="head',()=>`<p class="fog-n">${n>=t?"The fog has lifted. You have opened every moment in Stave 1.":`“The fog came pouring in at every chink and keyhole”. It lifts as you read: ${n} of ${t} moments opened.`}</p><header class="head`)}}
+{const _r=AFTER.read;AFTER.read=(a,b)=>{if(_r)_r(a,b);if(a+"."+b!=="1.p5"||V.fogBell)return;
+  V.fogBell=1;setTimeout(()=>{if(ROUTE.v!=="read")return;R.dataset.swing="";setTimeout(()=>{delete R.dataset.swing},4200)},900)}}

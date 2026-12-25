@@ -76,13 +76,13 @@ function exHTML(id){
   <div class="dlg-foot"><span class="row">${readAt?`<button type="button" class="btn" data-go="${readAt}">Read it in the novella</button>`:""}<button type="button" class="btn" data-go="${q.act!=null&&ACTN(q.act)?"act."+q.act:"play"}">Open ${esc(actLabel(q.act))}</button><button type="button" class="btn" data-go="exam">How this earns marks</button></span></div>`}
 function openExplode(id,opener){
   const q=QUOTE(id);if(!q||!q.ex){toast("There is nothing to explode here yet");return}
-  const d=$("#dlg");V.exId=id;if(opener)V.exOpener=opener;d.innerHTML=exHTML(id);d.className="ex-dlg";/* a new quotation bursts open; a redraw of the same one (exRedraw) stays still */d.dataset.who=q.who;d.dataset.actn=q.act;
+  const d=$("#dlg");V.exId=id;if(opener)V.exOpener=opener;d.innerHTML=exHTML(id);wordHelp(d);d.className="ex-dlg";/* a new quotation bursts open; a redraw of the same one (exRedraw) stays still */d.dataset.who=q.who;d.dataset.actn=q.act;
   openDlg(d);d.scrollTop=0;const h=$("#ex-title");if(h)h.focus({preventScroll:true});
   try{const k="ex."+id;U.notes.seenEx=U.notes.seenEx||{};if(!U.notes.seenEx[id]){U.notes.seenEx[id]=1;saveSoon()}}catch(e){}
   try{eggCheckEx()}catch(e){}
 }
 function exRedraw(){const d=$("#dlg");if(d.open&&V.exId){const y=d.scrollTop,ae=document.activeElement,k=ae&&d.contains(ae)&&ae.dataset&&ae.dataset.act?[ae.dataset.act,ae.dataset.v]:null;
-  d.innerHTML=exHTML(V.exId);d.classList.add("ex-still");d.scrollTop=y;if(k){const el=$$(`#dlg [data-act="${k[0]}"]`).find(x=>x.dataset.v===k[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}}
+  d.innerHTML=exHTML(V.exId);wordHelp(d);d.classList.add("ex-still");d.scrollTop=y;if(k){const el=$$(`#dlg [data-act="${k[0]}"]`).find(x=>x.dataset.v===k[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}}
 ACT.explode=b=>{openExplode(b.dataset.q,b)};
 /* the dialog's controls fold into one line under the title, so the quotation comes first; open or shut is kept for the visit */
 document.addEventListener("toggle",e=>{const t=e.target;if(t&&t.matches&&t.matches("#dlg .ex-set"))V.exSet=t.open},true);

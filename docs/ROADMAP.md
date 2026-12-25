@@ -49,7 +49,7 @@
 - ✓ The menu button on the wordmark's line on phones (version 42)
 - ✓ Extract to essay: the text beside the work on a wide screen, one tap apart on a phone (version 46)
 - ✓ Test soon as a guided run, and the planner as a calendar (version 46)
-- ○ Fog that thins as Stave 1's page is read; the bell-pull swings once on arrival at Stave 1
+- ✓ Fog over Stave 1's street that lifts with each moment read; the masthead bell swings once at 1.5 (version 47)
 
 **Fun and seasons**
 - ✓ Twelfth Night, New Year, Dickens’s birthday (7 February), the last day before the exam (version 45)
@@ -58,7 +58,9 @@
 - ✓ The daily Yes and No result to copy, which gives nothing away
 
 **Accuracy, code and access**
-- ○ Past questions 2017 to 2022 and 2025 checked against AQA's own papers
+- ✓ Every past question checked against AQA's papers, and the ten real extracts in Extract to essay (version 47)
+- ✓ Older pages looked at afresh: Trace by stave, the open moment, the decoder, the map of ties, plainer labels (version 47)
+- ✓ Word help: press a hard word for its meaning (version 47)
 - ○ Old style files merged where a later one overrides them; dead rules out
 - ○ A pass with a screen reader's order in mind over the new games
 

@@ -59,6 +59,7 @@ src/features/recap.js
 src/features/letter.js
 src/features/cracker.js
 src/views/11-home-help.js
+src/features/wordhelp.js
 src/features/reach.js
 src/features/pinquote.js
 src/features/savedwork.js

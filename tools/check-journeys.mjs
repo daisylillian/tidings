@@ -831,10 +831,33 @@ const JOURNEYS = {
     await goto(page, "extract.x2"); const s0 = await page.$$eval("#main .xs", l => l.map(x => x.textContent)); ok(!s0.some(s => s.endsWith("Mr.")), "no sentence stops at Mr.");
     ok(await page.isHidden("#main .xs2-w"), "on a phone the extract comes first"); await page.click('#main [data-act="xSide"][data-k="w"]');
     ok(await page.isVisible("#main .xs2-w") && await page.isHidden("#main .xs2-t"), "and Your work takes its place");
+    await page.waitForTimeout(700); /* let the page finish its own save first, or it writes over the one made here */
     await page.evaluate(() => { const n = JSON.parse(localStorage.getItem("td-u-notes")); n.ext = { x2: { picks: [1], m1: "An old note" } }; localStorage.setItem("td-u-notes", JSON.stringify(n)); });
     await page.reload(); await page.waitForTimeout(500); await goto(page, "extract.x2");
     ok(await page.$$eval("#main .xs.on", l => l.length) === 1 && await page.$eval("#main .xm-list textarea", t => t.value) === "An old note", "an older pick and its note are kept");
     const kept = JSON.parse(await store(page, "td-u-notes")); ok(/kindness lasts/.test(JSON.stringify(kept.ledger_text)) && /counted out/.test(JSON.stringify(kept.fade_text)) && kept.soon.n === 1, "the judgement, the sentence and the session are saved");
+    ok(await noOverflow(page), "no sideways scroll"); clean(errors); await ctx.close();
+  },
+  async "round eight: AQA's own extracts, the decoder's words, the thread by stave, word help, the fog"() {
+    const { ctx, page, errors } = await fresh(1280);
+    /* every past question opens its own extract, with the question AQA set */
+    let real = 0; for (const p of C.PASTQ) { await goto(page, "extract." + p.x); const t = await page.textContent("#main .xpq-q").catch(() => ""); if (t.includes(p.q)) real++; }
+    ok(real === C.PASTQ.length, "all ten AQA extracts print the question AQA set (" + real + ")");
+    /* a retired practice extract is listed only when there is work on it */
+    const old = C.EXTRACTS.find(x => x.old); await goto(page, "extract"); ok(!(await page.$(`#main option[value="${old.id}"]`)), "an older practice extract is out of the list");
+    await page.waitForTimeout(700); /* let the page finish its own save first, or it writes over the one made here */
+    await page.evaluate(id => { const n = JSON.parse(localStorage.getItem("td-u-notes") || "{}"); n.ext = { [id]: { picks: [1], m1: "Kept" } }; localStorage.setItem("td-u-notes", JSON.stringify(n)); }, old.id);
+    await page.reload(); await page.waitForTimeout(500); await goto(page, "extract"); ok(!!(await page.$(`#main option[value="${old.id}"]`)), "and comes back for somebody with work on it");
+    await goto(page, "decode.2019-ss"); const h = await page.$$eval("#main .decode-step h4", l => l.map(x => x.textContent)); ok(/uses/.test(h[1]) && /ghosts/.test(h[2]), "the decoder is headed with the words of the question");
+    await goto(page, "trace.person.fred"); ok((await page.$$("#main .tr-st")).length >= 2 && (await page.$$("#main .tr-pic svg")).length >= 2, "a thread runs by stave, with pictures");
+    /* a hard word: its tag, kept, closed with Escape; and Settings turns the lines off */
+    await goto(page, "person.scrooge"); await page.locator("#main .whw").first().focus(); await page.keyboard.press("Enter"); ok(!!(await page.$("#whp")), "a hard word opens from the keyboard");
+    await page.click('#whp [data-act="whKeep"]'); ok(!(await page.$("#whp")) && JSON.parse(await store(page, "td-u-words")).length === 1, "Keep it puts the word in My notebook");
+    await page.locator("#main .whw").first().click(); await page.keyboard.press("Escape"); ok(!(await page.$("#whp")) && await page.evaluate(() => document.activeElement.className === "whw"), "Escape puts it away and gives the place back");
+    await page.click('[data-act="toggleDisp"]'); await page.click('[data-act="tglS"][data-k="words"]'); await page.waitForTimeout(200); ok(!(await page.$("#main .whw")), "Word help can be turned off in Settings");
+    /* the fog lifts with each moment opened */
+    await goto(page, "act.1"); const f0 = await page.$eval("#main .fog", e => +e.style.getPropertyValue("--fog")); await goto(page, "read.1.p1"); await goto(page, "read.1.p2"); await goto(page, "act.1");
+    ok(await page.$eval("#main .fog", e => +e.style.getPropertyValue("--fog")) < f0, "the fog is thinner after two moments");
     ok(await noOverflow(page), "no sideways scroll"); clean(errors); await ctx.close();
   },
   async "always in reach: Menu, Search and Top"() {

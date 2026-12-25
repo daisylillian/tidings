@@ -92,8 +92,10 @@ const HELP=[
 "Mark a stave as read, at the foot of its page, and Scrooge adds a few lines to his letter. You will find it in My notebook, with a list of everything you have written in the writing tools and games."]},
 {id:"year",g:"Finding your way, and comfort",title:"Through the year",body:[
 "On some days of the year a small decoration hangs below the masthead. In December there is a door a day: open today’s for a line from the book. New Year, Twelfth Night, Dickens’s birthday, Valentine’s Day and Halloween each have something too."]},
+{id:"wordhelp",g:"Finding your way, and comfort",title:"Hard words",body:[
+"A dotted line under a word means that you can press it. A gift tag gives its meaning in plain words, reads it aloud and will keep it in My notebook. Word help in Settings turns the lines off."]},
 {id:"settings",g:"Finding your way, and comfort",title:"Make it comfortable",go:"@settings",body:[
-"Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler and Calmer motion. Your choices are remembered on this device."]},
+"Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler, Calmer motion and Word help. Your choices are remembered on this device."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
 "Classroom puts one board on the screen at a time, sized for the back row. Board mode hides everything else; Full screen, Copy text and Print sit beside it.",
 "Two teams is a quiz for the whole class, Holly against Ivy. Set how far the class has read, and the questions follow."]},
