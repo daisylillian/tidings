@@ -4074,6 +4074,121 @@ html[data-calm] .hf{animation:none}@media (prefers-reduced-motion:reduce){.hf{an
 .qc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);background:var(--card);min-height:150px;break-inside:avoid}.qc>*{padding:14px}.qc-f{margin:0;display:grid;place-items:center;text-align:center;font-family:var(--f-poster);font-size:1.14rem;line-height:1.35;border-right:1px dashed var(--rule-2)}.qc-b p{margin:0 0 6px;line-height:1.35}.pc-w{display:inline-flex;gap:8px;align-items:center;min-height:36px}
 @media print{html[data-printing="cards"] .qc-s{display:grid!important;grid-template-columns:1fr;gap:0}html[data-printing="cards"] .qc{min-height:45mm;border:1px solid #000;break-inside:avoid}html[data-printing="essay"] .es-p{grid-template-columns:1fr;padding:2mm 0;gap:1mm}html[data-printing="essay"] .es-t{font-size:10pt;line-height:1.42}html[data-printing="essay"] .es-n{columns:2;font-size:8pt;line-height:1.3}html[data-printing="essay"] .es-both,html[data-printing="essay"] .es-job{break-after:avoid}html[data-printing="essay"] .es-t{orphans:4;widows:4}html[data-printing="essay"] .es-side{gap:1.5mm 7mm}html[data-printing="essay"] .es-ph{display:block!important;font-size:11pt;margin:0 0 2mm}html[data-printing="essay"] .es-end p{font-size:9pt}html[data-printing="essay"] .xb-q,html[data-printing="essay"] .es textarea{break-before:avoid}}
 
+/* ---------- the game table (games.js: gtable, gtSlide, gtCandles, gtEnd) ----------
+   The picture beside the question, and the score as a row of candles. */
+.gt{display:grid;gap:14px}
+.gt-pic{min-width:0}
+.gt-pic>svg{display:block;width:100%;height:auto}
+.gt-b{min-width:0}.gt-b>:first-child{margin-top:0}
+@media (max-width:859px){.gt-pic{max-width:380px;margin-inline:auto;width:100%}.gt-pic>.gt-lad{max-width:210px;margin-inline:auto}}
+@media (min-width:860px){.gt{grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:28px;align-items:start}.gt-pic>.gt-lad{max-height:440px}
+ .gcs:not(.big){margin-top:-10px;margin-bottom:10px}}
+.gt .choices{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.gt .game-q.quote .q-text.q-text{font-size:clamp(1.35rem,2.5vw,1.9rem)!important;line-height:1.28!important}.gt .game-q{border-top:0;padding-top:0}
+.gt .tf-s{font-family:var(--f-poster);font-size:clamp(1.35rem,2.3vw,1.8rem);line-height:1.25;margin:0 0 16px;text-wrap:balance}
+
+/* a slide at the table: out of focus until the answer brings it in */
+.gt-sl{margin:0;min-width:0}
+.gt-sl .slide{overflow:hidden;border:7px solid #5a3621;border-radius:5px;background:#f3ead6}
+.gt-sl .slide svg{border-radius:3px;transform-origin:50% 50%}
+.gt-sl:not(.lit) .slide svg{filter:blur(9px) saturate(.55) brightness(.86);transform:scale(1.06)}
+.gt-sl.lit.in .slide svg{animation:gt-focus .9s cubic-bezier(.2,.7,.2,1) both}
+.gt-sl figcaption{margin-top:6px;font-size:.92rem;color:var(--muted);text-align:center;min-height:1.4em}
+@keyframes gt-focus{from{filter:blur(9px) saturate(.55) brightness(.86);transform:scale(1.06)}to{filter:none;transform:none}}
+
+/* candles */
+.gcs{display:flex;flex-wrap:wrap;gap:5px 7px;margin:0 0 14px;align-items:flex-end}
+.gc{width:12px;height:29px;overflow:visible}
+.gc-b{fill:var(--paper);stroke:var(--muted);stroke-width:1}
+.gc-w{stroke:var(--ink);stroke-width:1.1;fill:none}.gc-d{fill:var(--muted)}
+.gc-f{fill:#e39a2b;transform-box:fill-box;transform-origin:50% 100%;animation:gc-lick 2.6s ease-in-out infinite}
+.gc-s{fill:none;stroke:var(--muted);stroke-width:1.1;stroke-linecap:round;opacity:.8}
+.gc-on .gc-b{fill:#f7ecc9;stroke:var(--gilt-ink)}
+.gc-now .gc-b{stroke:var(--red);stroke-width:1.8}.gc-now .gc-d{fill:var(--red)}
+.gc-no{opacity:.62}
+.gcs>:nth-child(2n) .gc-f{animation-delay:-.9s}.gcs>:nth-child(3n) .gc-f{animation-delay:-1.7s}
+.gcs.big{justify-content:center;gap:8px 12px;margin:4px 0 6px}.gcs.big .gc{width:19px;height:46px}
+@keyframes gc-lick{0%,100%{transform:none}35%{transform:scale(.88,1.08) skewX(3deg)}70%{transform:scale(1.06,.94) skewX(-3deg)}}
+
+/* the end of a game */
+.gend .row{justify-content:center}.gend>p:not(.big),p.og-h.og-h{max-width:none}
+.opt:is(.right,.wrong)[disabled]{opacity:1}
+.gt-miss{max-width:760px;margin:18px auto 20px;text-align:left}
+.gt-miss ul{list-style:none;margin:8px 0 0;padding:0}
+.gt-miss li{display:grid;gap:2px;padding:10px 2px;border-top:1px solid var(--rule)}
+.gt-miss li:last-child{border-bottom:1px solid var(--rule)}
+.gt-miss li>span:last-child{color:var(--muted)}
+.gt-miss li b{font-weight:600}
+@media (min-width:700px){.gt-miss li:has(>.qchip:first-child):not(:has(>.qchip+.qchip)){grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:center}}
+
+/* Who said it?: the blind goes up on the speaker */
+.wn-blind.up{transform:translateY(-104%);transform-box:fill-box;animation:wn-up 1s cubic-bezier(.5,0,.2,1) both}
+@keyframes wn-up{from{transform:none}to{transform:translateY(-104%)}}
+.wn-say path{animation:wn-say 2.2s ease-in-out infinite}.wn-say path:nth-child(2){animation-delay:.25s}.wn-say path:nth-child(3){animation-delay:.5s}
+@keyframes wn-say{0%,100%{opacity:.25}40%{opacity:1}}
+
+/* Fill the gap: the word drops into its place */
+.gap-fill{display:inline-block;animation:gap-in .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes gap-in{from{transform:translateY(-.8em);opacity:0}to{transform:none;opacity:1}}
+
+/* Climb the ladder: one rung for each sentence */
+.ld-man{animation:ld-climb .7s cubic-bezier(.4,0,.3,1) both}
+@keyframes ld-climb{from{transform:translate(var(--dx,0),var(--dy,0))}to{transform:none}}
+
+/* Link it: two slides and the thread between them */
+.lk-two{display:grid;grid-template-columns:minmax(0,1fr) clamp(34px,9vw,120px) minmax(0,1fr);align-items:center;max-width:780px;margin:0 auto 14px}
+.lk-two svg[preserveAspectRatio="none"]{width:100%;height:60px;margin-bottom:26px;overflow:visible}
+.lk-two>svg path{fill:none;stroke:var(--red);stroke-width:2.4;vector-effect:non-scaling-stroke;opacity:0}
+.lk-two.on>svg path{opacity:1}.lk-two.on>svg{animation:lk-tie 1s ease-out both}
+.lk-two.back .gt-sl:first-child{order:3}.lk-two.back>svg{order:2;transform:scaleX(-1)}.lk-two.back .gt-sl:last-child{order:1}
+@keyframes lk-tie{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -2% -20% -2%)}}
+
+/* Order the story: a strip of slides */
+.ord-strip,.ord-tray,.og-row{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ord-strip{grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;margin:0 0 18px;padding:9px;background:#4d2b19;border-radius:4px}
+.ord-tray{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));margin-bottom:16px}
+.ord-slot{min-width:0;position:relative}
+.ord-card{display:flex;flex-direction:column;width:100%;height:100%;padding:0;text-align:left;border:1px solid var(--rule-2);border-radius:3px;background:var(--card,var(--paper));color:var(--ink);overflow:hidden;cursor:pointer;font:inherit;line-height:1.25}
+.ord-card .ord-label{font-family:var(--f-body);font-weight:600;color:var(--ink);padding:7px 9px 0;font-variant-caps:normal;letter-spacing:0}
+.ord-card .ord-clue{padding:3px 9px 9px;color:var(--muted);font-size:max(var(--fs-min,0px),.88rem)}
+.ord-card:hover:not([disabled]){border-color:var(--red)}
+.ord-card:hover:not([disabled]) .slide svg{transform:scale(1.04)}.ord-card .slide{overflow:hidden}.ord-card .slide svg{transition:transform .3s}
+.ord-card[disabled]{opacity:1;cursor:default}
+.ord-strip .ord-label{font-size:max(var(--fs-min,0px),.8rem);padding:6px 7px 8px;font-weight:500}
+.ord-no{position:absolute;z-index:1;left:4px;top:4px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#f3ead3;color:#1b2620;font-family:var(--f-poster);font-size:.95rem;font-variant-numeric:lining-nums}
+.ord-slot.ord-free{min-height:118px;border:1px dashed #a98463;border-radius:3px}.ord-slot.ord-free .ord-no{background:none;color:#e9d9b8}
+.ord-slot.ord-free.next{border:2px solid #e2c26c}
+.ord-slot.right .ord-card{border:3px solid #7fb08a}.ord-slot.wrong .ord-card{border:3px solid #e08a7f}
+.ord-v{margin-top:auto;padding:4px 7px 7px;font-size:max(var(--fs-min,0px),.8rem);font-weight:600}
+.ord-slot.right .ord-v{color:var(--good)}.ord-slot.wrong .ord-v{color:var(--bad)}
+/* the two orders, joined */
+.og{margin:18px 0}
+.og-row{grid-template-columns:repeat(9,minmax(0,1fr));gap:0}
+.og-row li{display:grid;justify-items:center;gap:3px;padding:0 5px;text-align:center;font-size:max(var(--fs-min,0px),.8rem);line-height:1.25;align-content:start}
+.og-row .slide{width:100%;border:1px solid var(--rule-2)}
+.og-row b{font-family:var(--f-poster);font-size:1.1rem;color:var(--red)}
+.og-h{margin:0 0 8px;color:var(--muted);text-align:center}.og-row+.og-h{margin:10px 0 0}
+.og-t{display:block;width:100%;height:96px;margin:4px 0;overflow:visible}
+.og-t path{fill:none;stroke:var(--red);stroke-width:2;vector-effect:non-scaling-stroke}
+.og-t{animation:og-draw 1.6s ease-in-out both}
+.og-t path.same{stroke:var(--muted)}
+@keyframes og-draw{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -2% 0)}}
+@media (max-width:859px){
+ .ord-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.ord-slot.ord-free{min-height:64px}
+ .ord-tray{grid-template-columns:1fr 1fr}
+ .og-row li span:last-child{display:none}.og-row li{padding:0 2px}
+}
+
+/* Which character are you?: the guests step forward or fade as you answer */
+.qz-g{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:18px 0 6px;padding:0}
+.qz-g li{width:clamp(46px,8vw,84px);opacity:calc(.3 + .7*var(--k));transform:translateY(calc((1 - var(--k))*8px)) scale(calc(.86 + .14*var(--k)));transition:opacity .4s,transform .4s}
+.qz-g svg{display:block;width:100%;height:auto}
+
+html[data-calm] :is(.gt-sl.lit.in .slide svg,.gc-f,.wn-blind.up,.wn-say path,.gap-fill,.ld-man,.lk-two.on>svg,.og-t){animation:none}
+html[data-calm] :is(.qz-g li,.ord-card .slide svg){transition:none}
+@media (prefers-reduced-motion:reduce){:is(.gt-sl.lit.in .slide svg,.gc-f,.wn-blind.up,.wn-say path,.gap-fill,.ld-man,.lk-two.on>svg,.og-t){animation:none}:is(.qz-g li,.ord-card .slide svg){transition:none}}
+@media print{.gt-pic,.gcs,.lk-two{display:none}.gt{display:block}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -4815,6 +4930,8 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   husband:"a cheerful man with side-whiskers, holding a present",caroline:"a young man with a careworn face"};
  /* a hat or a pointing hand may break out over the top half of the frame; the robe that shelters the two children stays inside it */
  const LOW="M-10-14H132V75H113.6A53.6 68.6 0 0 1 6.4 75H-10V-14Z",ALL="M6.4 75A53.6 68.6 0 0 1 113.6 75A53.6 68.6 0 0 1 6.4 75Z";
+ /* the same head and shoulders with no oval round it, for a scene to frame (the window in Who said it?) */
+ ART.bust=k=>B[k]?`<g class="pt cut cprop">${B[k]()}</g>`:"";
  for(const k in B){const id="pt-"+k+"{{u}}";
   ART.person[k]=`<svg ${NS} viewBox="0 0 120 150" class="sil sil-${k} st pt" role="img" aria-label="{{name}}: ${label[k]}"><defs><clipPath id="${id}"><path d="${k==="children"?ALL:LOW}"/></clipPath></defs><ellipse class="m-fr" cx="60" cy="75" rx="57.6" ry="72.6"/><ellipse class="m-bg" cx="60" cy="75" rx="53.6" ry="68.6"/><ellipse class="m-ln" cx="60" cy="75" rx="55.4" ry="70.4"/><g class="cut cprop" clip-path="url(#${id})">${B[k]()}</g><path class="m-ln" d="M4.6 75A55.4 70.4 0 0 0 115.4 75"/></svg>`}
 })();
@@ -5354,6 +5471,42 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
    for(let i=0;i<Math.min(7,g.loaves||0);i++)b.push(W("#c08a4c",`M${286+(i%4)*17} ${158-(i>3?10:0)}v-6q0 -6 7 -6t7 6v6Z`)+D(`M${290+(i%4)*17} ${149-(i>3?10:0)}l2 3M${294+(i%4)*17} ${148-(i>3?10:0)}l2 3`,.7))}
   if(o.tree)b.push(`<g transform="translate(352 46) scale(1.2)">${o.tree}</g>`);
   return `<svg viewBox="0 0 480 220" class="st st-plate st-title st-pc hearth" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H479V219H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
+ /* ================= THE GAMES' SCENES =================
+    ART.window(o), 360 by 250: a window in a brick wall on a snowy night, for Who said it?. The blind is down and lit from behind while the
+    question waits; o.who (a character's id) raises it on the speaker. ART.ladder(n,from,lit), 300 by 330: the lamplighter of Stave III on a
+    ladder of four rungs, n sentences up, for Climb the ladder; o lit, the lamp is alight and the street with it. */
+ const halo=id=>`<defs><radialGradient id="${id}"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".45" stop-color="#ffe0a0" stop-opacity=".45"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></radialGradient></defs>`;
+ ART.window=o=>{o=o||{};const b=[],x=104,y=24,w=152,h=178,who=o.who&&ART.bust?ART.bust(o.who):"";
+  b.push(`<rect width="360" height="250" style="fill:#5c6a72"/>`+W("#8d5e4c","M0 0H360V222H0Z",";stroke:none")+brickOn(0,360,2,220)+`<rect width="360" height="222" style="fill:#2c3a44;opacity:.42"/>`);
+  b.push(`${halo("wn-g")}<circle class="an-gl" cx="180" cy="112" r="190" style="fill:url(#wn-g);opacity:.5"/>`);
+  /* the room behind the glass */
+  b.push(`<defs><clipPath id="wn-c"><path d="M${x} ${y}H${x+w}V${y+h}H${x}Z"/></clipPath></defs><g clip-path="url(#wn-c)">`+W("#f0d49a",`M${x} ${y}H${x+w}V${y+h}H${x}Z`)+vl(x,x+w,y,y+h,13,.28)
+   +(who?`<g transform="translate(${x+3} ${y+8}) scale(1.22)">${who}</g>`:"")
+   +`<g class="wn-blind${who?" up":""}">`+W("#f3e3b8",`M${x} ${y-2}H${x+w}V${y+h-14}H${x}Z`)+hl(x+4,x+w-4,y+14,y+h-20,17,.3,.35)+W("#d9c08a",`M${x} ${y+h-20}H${x+w}V${y+h-12}H${x}Z`)+D(`M${x+w/2} ${y+h-12}v11`,1)+C("qr",x+w/2,y+h+1,2.8)+"</g></g>");
+  /* the frame, its glazing bars only while the sash is shut */
+  b.push(D(`M${x} ${y}H${x+w}V${y+h}H${x}Z`,7)+D(`M${x} ${y}H${x+w}V${y+h}H${x}Z`,4.6,"#f1ead6")+(who?"":D(`M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}`,4.4)+D(`M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}`,2.4,"#f1ead6")));
+  b.push(W("#d8ccb0",`M${x-14} ${y-20}H${x+w+14}V${y-5}H${x-14}Z`)+snowCap(x-16,x+w+16,y-20,6)+W("#d8ccb0",`M${x-16} ${y+h+4}H${x+w+16}V${y+h+15}H${x-16}Z`)+snowCap(x-18,x+w+18,y+h+4,7));
+  b.push(at(48,132,.92,S.wreath())+at(312,132,.92,S.wreath()));
+  /* somebody is speaking behind the blind */
+  if(!who)b.push(`<g class="wn-say">${D("M274 50q7 9 0 18M284 43q12 16 0 32M294 36q17 23 0 46",2.6,"#f3e3b8")}</g>`);
+  b.push(`<path d="M0 226Q60 214 120 222T250 220T360 224V250H0Z" style="fill:${SNOW};stroke:${INK};stroke-width:1"/>`+flakes(0,0,96,214,16,7)+flakes(266,0,94,214,16,21));
+  return `<svg viewBox="0 0 360 250" class="st st-plate st-title st-pc gt-win" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H359V249H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
+ ART.ladder=(n,from,lit)=>{const b=[],up=k=>k*37,LX=150,by=304;
+  b.push(`<rect width="300" height="330" style="fill:${lit?"#66798a":"#55646f"}"/>`+hl(0,300,6,250,4,.7,.12));
+  if(lit)b.push(`${halo("ld-g")}<circle class="an-gl" cx="196" cy="78" r="190" style="fill:url(#ld-g);opacity:.8"/>`);
+  /* a row of houses across the way */
+  b.push([[-6,150,74],[66,122,60],[214,136,58],[262,112,60]].map(([X,H,w],i)=>W(["#7a6a62","#6a6f72","#74665c","#6b6a66"][i],`M${X} 286V${286-H}L${X+w/2} ${286-H-26}L${X+w} ${286-H}V286Z`)+snowCap(X+4,X+w-4,286-H-3,4)
+   +[0,1].map(r=>[0,1].map(c=>`<rect x="${X+12+c*(w-36)}" y="${286-H+18+r*38}" width="13" height="19" style="fill:${lit?LIT:"#3c4850"};stroke:${INK};stroke-width:1"/>`).join("")).join("")).join(""));
+  b.push(`<path d="M0 286Q80 274 160 283T300 280V330H0Z" style="fill:${SNOW};stroke:${INK};stroke-width:1"/>`);
+  /* the lamp-post, with a bar for the ladder to lean on */
+  b.push(W("#3d4a44","M192 300V104H200V300Z")+W("#3d4a44","M184 306V296H208V306Z")+D("M172 112H220",4)+W(lit?"#ffe7a3":"#98a3a3","M182 98L176 58H216L210 98Z")+D("M196 58V98",1)+W("#3d4a44","M172 58L196 38L220 58Z")+C("qk",196,35,3)+(lit?at(196,84,.5,S.flame()):""));
+  /* the ladder: four rungs to climb, and feet in the snow */
+  const lad=[`M${LX-14} ${by}L${LX+16} 96`,`M${LX+14} ${by}L${LX+44} 96`];b.push(D(lad.join(""),6)+D(lad.join(""),3.6,"#b98d57"));
+  for(let k=1;k<=5;k++){const y=by-up(k)+4,dx=30*(by-y)/(by-96);b.push(D(`M${f(LX-14+dx)} ${y}h28`,5)+D(`M${f(LX-14+dx)} ${y}h28`,2.8,k<=n?"#e4b95c":"#b98d57"))}
+  const pos=k=>[LX+30*(up(k))/(by-96),by-up(k)+2],p=pos(n),q=pos(from==null?n:from);
+  b.push(`<g class="ld-man" style="--dx:${f(q[0]-p[0])}px;--dy:${f(q[1]-p[1])}px">`+fig(f(p[0]),f(p[1]),.98,{coat:"#5b6f86",hair:["hat","#4a4a45","#bb4540"],mid:scarf("#bb4540")+tails("#bb4540"),la:[-9,-15,-62,-4,-74],ra:n>=4||lit?[9,20,-74,24,-94]:[9,16,-62,14,-78],f:{grin:lit?1:0,look:2}})+"</g>");
+  b.push(flakes(0,0,300,280,26,13));
+  return `<svg viewBox="0 0 300 330" class="st st-plate st-title st-pc gt-lad" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H299V329H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
 })();
 
 /* ENGRAVED INITIALS, one ground for each stave (25 Dec 2026). A letter opens each stave, as a printer of 1843 would have set it:
@@ -6223,18 +6376,60 @@ const TWOQ=[
    in Scrooge’s life and the order Dickens tells it. TRUEFALSE: claims with the reason. */
 const WHOSAID=["q08","q09","q10","q11","q13","q15","q16","q17","q20","q21","q22","q23","q24","q25","q26","q27","q28","q29","q30","q31","q32","q33","q37","q42","q44","q45","q46","q50","q51","q52","q55","q57","q58","q61","q62","q63","q64","q65","q66","q67","q68","q70","q71","q72","q73","q74","q75","q76"];
 
+/* a hint for every line: what is happening, never the name */
 const WHOSAID_HINTS={
-q13:"A joke about digestion from a frightened man.",
-q16:"A businessman, too late, on what his business was.",
-q26:"A child bringing good news about a parent.",
-q31:"Three words naming what has taken her place.",
-q46:"An angry echo of a toast.",
-q58:"A thief quoting her victim’s philosophy.",
-q71:"A rich old man who would like to start again."
+ q08:"The person who says this enjoys every Christmas, and says so to the least festive man in London.",
+ q09:"The clerk applauds this speech from his cell.",
+ q10:"A question asked when somebody wanted a donation.",
+ q11:"The first time we hear it, it is an insult. Later a Spirit throws it back.",
+ q13:"A pun, made by a man who is trying not to show that he is frightened.",
+ q15:"The speaker’s chain is made of cash-boxes, keys and ledgers.",
+ q16:"A businessman who learned, too late, what his business was.",
+ q17:"The speaker walked past poor homes with eyes turned down, and regrets it now.",
+ q20:"Somebody has just asked this speaker to put on a cap.",
+ q21:"A short answer to “what business brought him there”.",
+ q22:"The speaker already knows who is in the schoolroom.",
+ q23:"The speaker is looking at himself.",
+ q24:"The speaker has seen an old friend from a story book.",
+ q25:"The speaker is thinking of a boy who sang a carol at his keyhole.",
+ q26:"A child with good news about home.",
+ q27:"The speaker is talking about somebody’s sister, who has died.",
+ q28:"The speaker wants the floor cleared for dancing.",
+ q29:"The speaker is defending an old employer, and forgets to be careful.",
+ q30:"The speaker pays that clerk fifteen shillings a week.",
+ q31:"Three words, from somebody in a mourning-dress. What has taken this person’s place?",
+ q32:"The speaker watched a young man’s hopes shrink until only one was left.",
+ q33:"The speaker passed an office window and saw a candle inside.",
+ q37:"The speaker sits on a heap of food and holds a glowing torch.",
+ q42:"The last word of the book goes to this speaker too.",
+ q44:"The speaker can see an empty seat by a fire, and says so gently.",
+ q45:"The speaker is quoting somebody else’s cruel words back at him.",
+ q46:"The speaker would like to give the Founder “a piece of my mind to feast upon”.",
+ q50:"The speaker has been hiding two children under a robe.",
+ q51:"The speaker points towards the city as this is said.",
+ q52:"This is an echo. The clock strikes twelve straight afterwards.",
+ q55:"The Spirit being spoken to does not reply.",
+ q57:"The speaker has a large chin, and cannot think of anybody who would go.",
+ q58:"The speaker has a bundle to sell.",
+ q61:"The speaker owes money, and has just heard that the lender is dead.",
+ q62:"The speaker cannot bear what is under the sheet in the dark room.",
+ q63:"The speaker has walked to a green place, and will go again on Sunday.",
+ q64:"The speaker is sitting with his family by the fire, with one place empty.",
+ q65:"The speaker has not yet read what is written on the stone.",
+ q66:"The speaker is asking whether the future is fixed.",
+ q67:"The speaker is holding on to a Spirit’s robe.",
+ q68:"A promise, made on the speaker’s knees.",
+ q70:"The speaker has just found his bed-curtains still hanging.",
+ q71:"The speaker does not know what day of the month it is, and does not mind.",
+ q72:"A joke about a present that is to be sent in secret.",
+ q73:"The speaker has whispered an amount in somebody’s ear.",
+ q74:"The speaker walked past the door a dozen times before he dared to knock.",
+ q75:"The person listening thinks of hitting the speaker with a ruler.",
+ q76:"A present for the coldest room in the story."
 };
 
 const ORDER={
-note:"Numbers are the order it happened in Scrooge’s life; columns are the order Dickens tells it. Play both ways.",
+note:"Follow a thread from the top row to find where Dickens puts that event in the book.",
 happened:["school","fan","fezziwig","belle","alone","refuses","marley","grave","morning"],
 revealed:["refuses","marley","school","fan","fezziwig","belle","alone","grave","morning"],
 items:[
@@ -6247,21 +6442,39 @@ items:[
 {id:"marley",label:"Marley’s ghost visits",clue:"A chain of cash-boxes and ledgers.",when:"Christmas Eve, night",act:1,qid:"q15"},
 {id:"grave",label:"He reads his own name on a gravestone",clue:"Will be, or May be?",when:"The night of the visits",act:4,qid:"q65"},
 {id:"morning",label:"He wakes and sends the turkey",clue:"Twice the size of Tiny Tim.",when:"Christmas Day",act:5,qid:"q72"}],
-why:"Dickens starts with the finished man and only then goes back to show how he was made. Readers judge Scrooge first and understand him afterwards, so Stave 2 complicates a verdict they have already reached."};
+why:"Dickens starts with the finished man and only then goes back to show how he was made. We dislike Scrooge before we know why he is like this. In Stave 2 we see the lonely boy, and our first opinion of him has to change."};
 
+/* s the claim, a whether it is true, why the proof, m the moment whose slide comes into focus.
+   Saved work remembers a claim by its place in the list: add new ones at the end and never reorder. */
 const TRUEFALSE=[
-{s:"Scrooge’s clerk earns fifteen shillings a week.",a:true,why:"The narrator says he “pocketed on Saturdays but fifteen copies of his Christian name”: a shilling was a ‘bob’."},
-{s:"Marley died ten years before the story begins.",a:false,why:"Marley has been dead seven years, to the night."},
-{s:"The Ghost of Christmas Past shows Scrooge the Cratchits’ dinner.",a:false,why:"That is the Ghost of Christmas Present, in Stave 3."},
-{s:"Fred is the son of Scrooge’s sister Fan.",a:true,why:"The Spirit says Fan had children. Scrooge corrects it: one child, his nephew."},
-{s:"Scrooge gives the turkey to the Cratchits in person.",a:false,why:"He sends it in a cab anonymously, and laughs that Bob will not know who sent it."},
-{s:"The Ghost of Christmas Yet to Come never speaks.",a:true,why:"It answers only by pointing: “The Spirit answered not, but pointed onward with its hand.”"},
-{s:"Ignorance and Want belong to the Ghost of Christmas Present.",a:false,why:"The Spirit says they are Man’s children, clinging to it for refuge."},
-{s:"Tiny Tim dies at the end of the book.",a:false,why:"In the vision he has died, but the narrator says in Stave 5 that Tim “did not die”."},
-{s:"Belle’s husband saw Scrooge alone in his office on the night Marley was dying.",a:true,why:"“Quite alone in the world, I do believe.”"},
-{s:"In Stave 5, Scrooge raises Bob’s salary on Christmas Day.",a:false,why:"It happens the morning after Christmas, when Bob arrives late."},
-{s:"The book is divided into five chapters called staves.",a:true,why:"A stave is a verse of a song or a line of music, to match the title’s carol."},
-{s:"Old Joe buys the dead man’s bed-curtains.",a:true,why:"The charwoman brings them, “rings and all”, with the dead man lying under them."}];
+{s:"Scrooge’s clerk earns fifteen shillings a week.",a:true,why:"He “pocketed on Saturdays but fifteen copies of his Christian name”. A ‘bob’ was slang for a shilling.",m:"1.1"},
+{s:"Marley died ten years before the story begins.",a:false,why:"He died seven years before, on Christmas Eve.",m:"1.5"},
+{s:"The Ghost of Christmas Past shows Scrooge the Cratchits’ dinner.",a:false,why:"That is the Ghost of Christmas Present, in Stave 3.",m:"3.3"},
+{s:"Fred is the son of Scrooge’s sister Fan.",a:true,why:"The Spirit says that Fan had children. “One child,” Scrooge returns, and it is his nephew.",m:"2.3"},
+{s:"Scrooge takes the turkey to the Cratchits himself.",a:false,why:"He sends it in a cab and keeps it a secret. “He sha’n’t know who sends it,” he whispers.",m:"5.2"},
+{s:"The Ghost of Christmas Yet to Come never speaks.",a:true,why:"It only points: “The Spirit answered not, but pointed onward with its hand.”",m:"4.1"},
+{s:"Ignorance and Want are the children of the Ghost of Christmas Present.",a:false,why:"“They are Man’s,” says the Spirit. Everybody is responsible for them.",m:"3.6"},
+{s:"Tiny Tim dies at the end of the book.",a:false,why:"He is dead in the future the third Spirit shows. In Stave 5 the narrator says that Tim “did not die”.",m:"4.6"},
+{s:"Belle’s husband saw Scrooge alone in his office while Marley was dying.",a:true,why:"“Quite alone in the world, I do believe,” he says.",m:"2.6"},
+{s:"Scrooge raises Bob’s salary on Christmas Day.",a:false,why:"He does it the next morning, when Bob comes in late to work.",m:"5.5"},
+{s:"The book is divided into five staves instead of chapters.",a:true,why:"A stave is a verse of a song, to match the word ‘Carol’ in the title.",m:"5.6"},
+{s:"Old Joe buys the dead man’s bed-curtains.",a:true,why:"The charwoman took them down, “rings and all”, with the dead man lying there.",m:"4.3"},
+{s:"The counting-house is dark by three in the afternoon because of the fog.",a:true,why:"The clocks had “only just gone three, but it was quite dark already”.",m:"1.1"},
+{s:"Bob cannot make up his own fire, because Scrooge keeps the coal-box.",a:true,why:"Scrooge “kept the coal-box in his own room”, so he decides how cold his clerk will be.",m:"1.1"},
+{s:"Scrooge gives the charity collectors half a crown to go away.",a:false,why:"He gives them nothing. When they ask what to put him down for, he says “Nothing!”",m:"1.3"},
+{s:"Scrooge sees Marley’s face in the door knocker.",a:true,why:"It had “a dismal light about it, like a bad lobster in a dark cellar”.",m:"1.4"},
+{s:"Marley’s chain is made of prison irons.",a:false,why:"It is made of “cash-boxes, keys, padlocks, ledgers, deeds, and heavy purses wrought in steel”: his working life.",m:"1.5"},
+{s:"The Ghost of Christmas Past looks like a child and like an old man.",a:true,why:"It was “like a child: yet not so like a child as like an old man”. Memory is both young and old.",m:"2.1"},
+{s:"Fezziwig makes his apprentices work until midnight on Christmas Eve.",a:false,why:"He calls out “No more work to-night.” and holds a ball in the warehouse.",m:"2.4"},
+{s:"Belle leaves Scrooge because he has become poor.",a:false,why:"She says that “Another idol has displaced me”. The idol is money.",m:"2.5"},
+{s:"Scrooge tries to put out the first Spirit’s light.",a:true,why:"He presses the cap down over it, but “he could not hide the light”.",m:"2.6"},
+{s:"The Ghost of Christmas Present has more than eighteen hundred brothers.",a:true,why:"One for each Christmas since the first. Dickens was writing in 1843.",m:"3.1"},
+{s:"Tiny Tim walks to church on his own on Christmas morning.",a:false,why:"Bob carries him home on his shoulder. He has “a little crutch”.",m:"3.3"},
+{s:"Mrs Cratchit is glad to drink to Scrooge’s health.",a:false,why:"She does it for Bob’s sake and for the day’s, “not for his”.",m:"3.3"},
+{s:"Fred’s guests play a game in which the answer is Scrooge.",a:true,why:"It is Yes and No. The answer is “a disagreeable animal, a savage animal”, who lives in London.",m:"3.5"},
+{s:"The businessmen are upset to hear that Scrooge is dead.",a:false,why:"They joke about it. One would go to the funeral “if a lunch is provided”.",m:"4.2"},
+{s:"Caroline and her husband are relieved when their creditor dies.",a:true,why:"The only feeling the Spirit can show him, caused by this death, “was one of pleasure”.",m:"4.5"},
+{s:"Scrooge has slept through Christmas Day.",a:false,why:"The boy in the street tells him that it is Christmas Day. The Spirits did it “all in one night”.",m:"5.2"}];
 
 /* The glossary (TERMS). Ids are what QUOTES[].ex.method uses. g groups them on the Glossary page.
    eg is a bank quote id; use is a sentence using the term about that line. */
@@ -10590,14 +10803,31 @@ const gameCards=[
  ];
 VIEWS.games=(a,b)=>{
   const g=a&&VIEW_GAMES[a];
-  if(g){const NU={who:()=>GS.who&&GS.who.i>=GS.who.list.length,tf:()=>GS.tf&&GS.tf.i>=GS.tf.list.length,order:()=>GS.order&&GS.order.checked};
-    return g(a,b)+(NU[a]&&NU[a]()?nowUse(a):"")}
+  if(g)return g(a,b);
   return `${head(SITE.text,"Games","Each game is short, and each trains something the exam asks for: knowing who says what, and the order of events.")}
   ${panel("games","Choose a game",`<div class="cards games">${gameCards.map(([k,t,d,ok,stat])=>`<button type="button" class="card game-card" data-go="games.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${(()=>{const t=ok()?stat():"Needs more content";return t?`<span class="chip">${esc(t)}</span>`:""})()}</button>`).join("")}</div>`)}`};
 const gameHead=(t,d)=>head("Games",t,d);
 const choices=(opts,chosen,right,act,extra)=>`<div class="choices${opts.some(o=>o[2])?" faces":""}" role="group">${opts.map(([v,l,pic])=>`<button type="button" class="opt${chosen!=null?(v===right?" right":v===chosen?" wrong":""):""}" data-act="${act}" data-k="${esc(v)}"${extra||""}${chosen!=null?" disabled":""}>${pic?`<span class="opt-f" aria-hidden="true">${pic}</span>`:""}<span class="opt-n">${esc(l)}</span></button>`).join("")}</div>`;
 /* the portrait on an answer: the same drawing as on the character's own page, without its hidden secret */
 const faceArt=id=>personArt(id).replace(/ data-egg="[^"]*"/,"");
+/* ---------- the game table: a picture beside the question ----------
+   gtable(pic, body) sets the two side by side on a wide page and one over the other on a phone. gtSlide(ref) is the lantern slide of a
+   moment ("3.4"), out of focus until lit is true, as a lanternist would bring it in. gtCandles(log, n) is the score: one candle for each
+   question, lit for a right answer and smoking for a wrong one. gtEnd is the same ending for every game: the score, what was missed, one
+   thing to do next. */
+const gtable=(pic,body)=>pic?`<div class="gt"><div class="gt-pic">${pic}</div><div class="gt-b">${body}</div></div>`:body;
+const gtSlide=(ref,lit,cap,still)=>{const [n,k]=String(ref||"").split("."),s=ref?slideArt(n,k):"";return s?`<figure class="gt-sl${lit?" lit":""}${still?"":" in"}">${s}<figcaption>${lit&&cap?cap:lit?"":"The slide comes into focus when you answer."}</figcaption></figure>`:""};
+const gtWhere=id=>{const p=partOf(id),q=QUOTE(id);return p?`${esc(actLabel(q.act))}: ${esc(p.t)}`:esc(actLabel(q.act))};
+const CANDLE=k=>`<svg viewBox="0 0 14 34" class="gc gc-${k}" aria-hidden="true" focusable="false">${k==="on"?'<path class="gc-f" d="M7 1C10 6 11 8 10 11C9 14 5 14 4 11C3 8 4 6 7 1Z"/>':k==="off"?'<path class="gc-s" d="M7 12C4 9 10 7 7 3"/>':""}<path class="gc-w" d="M7 12V16"/><path class="gc-b" d="M4 16H10V31H4Z"/><path class="gc-d" d="M1.500 31H12.500V33H1.500Z"/></svg>`;
+const gtCandles=(log,n,big)=>`<span class="gcs${big?" big":""}" role="img" aria-label="${log.filter(Boolean).length} right so far, out of ${log.length}">${Array.from({length:n},(_,i)=>CANDLE(i<log.length?(log[i]?"on":"off"):i===log.length&&!big?"now":"no")).join("")}</span>`;
+/* what to play next: the first game nobody has scored in yet, from a short list that suits this one */
+const GT_NEXT={who:["gap","link","order"],gap:["prompt","who","link"],prompt:["gap","who","cards"],tf:["order","who","yesno"],order:["thennow","tf","link"],link:["pick","ladder","who"],grade:["ladder","pick","gap"],chain:["who","prompt","gap"],review:["yesno","link","order"]};
+const gtNext=k=>{const l=(GT_NEXT[k]||["who"]).map(x=>gameCards.find(c=>c[0]===x)).filter(c=>c&&c[3]());return l.find(c=>!c[4]())||l[0]};
+function gtEnd(o){const n=o.log.length,s=o.log.filter(Boolean).length,nx=gtNext(o.k),miss=arr(o.miss);
+  return `<section class="panel flat gend">${gtCandles(o.log,n,true)}<p class="big">${s} of ${n}</p><p>${o.say||(s===n?"Every one right.":s>=n*.7?"Nearly all of them.":s>=n/2?"More than half. The ones you missed are below.":"A hard round. Read the ones below, then try again.")}</p>
+   ${miss.length?`<div class="gt-miss"><h3 class="lh">Look at ${miss.length===1?"this one":"these"} again</h3><ul>${miss.join("")}</ul></div>`:""}
+   <div class="row"><button type="button" class="btn pri" data-act="${o.act||"gameAgain"}" data-k="${o.k}">${o.again||"Play again"}</button>${nx?goBtn("games."+nx[0],"Try "+nx[1]):""}${o.more||""}${goBtn("games","All games")}</div></section>${nowUse(o.k)}`}
+const missQ=id=>`<li>${qchip(id)}<span>${esc(whoName(QUOTE(id).who,QUOTE(id)))}, ${gtWhere(id)}</span></li>`;
 /* --- Who said it? --- */
 /* four choices: the speaker and three others, the same three each time for a line, in the cast order */
 function whoOptions(id){const q=QUOTE(id);const order=(typeof SITE!=="undefined"&&SITE.speakers)||[];const all=[...new Set(QB.filter(x=>!x.sd).map(x=>x.who))];
@@ -10605,17 +10835,17 @@ function whoOptions(id){const q=QUOTE(id);const order=(typeof SITE!=="undefined"
   const others=all.filter(w=>w!==q.who).map(w=>[w,cfHash(h,w)]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>x[0]);
   return [q.who].concat(others).sort((a,b)=>(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99)).map(w=>[w,whoName(w),w==="sd"?"":faceArt(w)])}
 const cfHash=(h,w)=>{let x=h;for(const c of w)x=(x*33+c.charCodeAt(0))>>>0;return (x*2654435761)>>>0};
-function whoQ(id,ans,act,nextHTML){const q=QUOTE(id);
-  return `<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>${ans==null&&WHH[id]?`<details class="hint"><summary>A hint</summary><p>${rich(WHH[id])}</p></details>`:""}${choices(whoOptions(id),ans,q.who,act)}
-  ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===q.who?"Yes.":"Not quite."}</b> ${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}.</p><div class="row">${lensBtn(id)}${keepBtn(id)}</div></div>${nextHTML||""}`:""}`}
+function whoQ(id,ans,act,nextHTML,bare){const q=QUOTE(id);
+  return gtable(!bare&&ART.window?ART.window({who:ans==null?"":q.who}):"",`<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>${ans==null&&WHH[id]?`<details class="hint"><summary>A hint</summary><p>${rich(WHH[id])}</p></details>`:""}${choices(whoOptions(id),ans,q.who,act)}
+  ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===q.who?"Yes.":"Not quite."}</b> ${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}.</p><div class="row">${lensBtn(id)}${keepBtn(id)}</div></div>${nextHTML||""}`:""}`)}
 const gstate=(k,init)=>GS[k]||(GS[k]=init());
 const VIEW_GAMES={};
 VIEW_GAMES.who=()=>{
-  const st=gstate("who",()=>({list:shuffle(gamePool()).slice(0,8),i:0,score:0,ans:null}));
-  if(st.i>=st.list.length){const b=Math.max(best("who","best"),st.score);return `${gameHead("Who said it?","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Every one. Now try Order the story.":"Wrong answers come back in the review queue."}</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="who">Play again</button>${goBtn("games","All games")}</div></section>`}
+  const st=gstate("who",()=>({list:shuffle(gamePool()).slice(0,8),i:0,score:0,ans:null,log:[]}));
+  if(st.i>=st.list.length)return `${gameHead("Who said it?","")}${gtEnd({k:"who",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ)})}`;
   const id=st.list[st.i];
-  return `${gameHead("Who said it?",`Question ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}<section class="panel flat">${whoQ(id,st.ans,"whoAns",`<div class="row"><button type="button" class="btn pri" data-act="whoNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
-ACT.whoAns=b=>{const st=GS.who;if(!st||st.ans!=null)return;const id=st.list[st.i],ok=b.dataset.k===QUOTE(id).who;st.ans=b.dataset.k;if(ok)st.score++;mark("who."+id,ok);rerender()};
+  return `${gameHead("Who said it?","Somebody is talking behind the blind. Work out who, and it goes up.")}<section class="panel flat">${gtCandles(st.log,st.list.length)}${whoQ(id,st.ans,"whoAns",`<div class="row"><button type="button" class="btn pri" data-act="whoNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
+ACT.whoAns=b=>{const st=GS.who;if(!st||st.ans!=null)return;const id=st.list[st.i],ok=b.dataset.k===QUOTE(id).who;st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;mark("who."+id,ok);rerender()};
 ACT.whoNext=()=>{const st=GS.who;st.i++;st.ans=null;if(st.i>=st.list.length){if(st.score===st.list.length&&st.list.length>=8)eggDo("perfect-who");const p=nb("play.who")||{};nbSet("play.who",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 ACT.gameAgain=b=>{delete GS[b.dataset.k];rerender()};
 /* --- Order the story ---
@@ -10623,27 +10853,33 @@ ACT.gameAgain=b=>{delete GS[b.dataset.k];rerender()};
 function orderItems(){
   if(ORD&&arr(ORD.items).length>1){const hp=arr(ORD.happened).map(String),rv=arr(ORD.revealed).map(String);
     return ORD.items.map((x,i)=>{const id=String(x.id);const n=hp.indexOf(id),r=rv.indexOf(id);
-      return {id,label:x.label||"",clue:x.clue||"",when:x.when||"",act:x.act,qid:x.qid,who:x.who||x.id,n:n>=0?n+1:i+1,r:r>=0?r+1:(n>=0?n+1:i+1)}})}
+      return {id,m:x.m,label:x.label||"",clue:x.clue||"",when:x.when||"",act:x.act,qid:x.qid,who:x.who||x.id,n:n>=0?n+1:i+1,r:r>=0?r+1:(n>=0?n+1:i+1)}})}
   return CHN.map(c=>({id:String(c.n),label:c.what||"",clue:"",when:c.when||"",act:c.revealed,qid:c.qid,who:c.who,n:+c.n,r:+(c.revealOrder??c.n)}))}
 const orderRight=(items,mode)=>items.slice().sort((a,b)=>(mode==="revealed"?a.r-b.r:a.n-b.n));
-const orderWho=c=>c.who&&PERSON(c.who)?whoName(c.who):"";
-/* both orders at once: a row for each event (in the order it happened), a column for each place in the order Dickens tells it */
-function orderGrid(items){const hp=orderRight(items,"happened"),n=items.length;
-  return `<h4 class="lh">Both orders at once</h4>${ORD&&ORD.note?`<p class="note">${rich(ORD.note)}</p>`:""}<div class="matrix-wrap"><table class="ord-grid"><thead><tr><th scope="col">Happened</th>${hp.map((x,i)=>`<th scope="col"><span class="sr">Revealed </span>${i+1}</th>`).join("")}</tr></thead><tbody>${hp.map((c,i)=>`<tr><th scope="row"><span class="chain-no">${i+1}</span> ${esc(c.label)}</th>${hp.map((_,j)=>`<td>${c.r===j+1?`<span aria-label="Revealed ${j+1}">●</span>`:""}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Rows: the order it happened. Columns: the order Dickens tells it.</p>`}
+/* both orders at once: the events along the top as they happened and along the foot as Dickens tells them, a thread from each to itself */
+const ordPic=c=>{const [n,k]=(c.m||partRef(c.qid)||"").split(".");return slideArt(n,k,"ord-pic")};
+function orderGrid(items){const hp=orderRight(items,"happened"),rv=orderRight(items,"revealed"),n=items.length,x=i=>(i+.5)*(1000/n);
+  const row=(l,cap)=>`<ol class="og-row" aria-label="${cap}">${l.map(c=>`<li>${ordPic(c)}<b>${c.n}</b><span>${esc(c.label)}</span></li>`).join("")}</ol>`;
+  return `<div class="og"><h4 class="lh">Both orders at once</h4>${ORD&&ORD.note?`<p class="note">${rich(ORD.note)}</p>`:""}<p class="og-h">As it happened in Scrooge’s life</p>${row(hp,"As it happened")}
+   <svg class="og-t" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">${hp.map((c,i)=>{const j=rv.indexOf(c);return `<path class="${i===j?"same":""}" style="--i:${i}" pathLength="1" d="M${x(i)} 0C${x(i)} 60 ${x(j)} 60 ${x(j)} 120"/>`}).join("")}</svg>
+   ${row(rv,"As Dickens tells it")}<p class="og-h">As Dickens tells it</p></div>`}
 VIEW_GAMES.order=()=>{
   const items=orderItems();
   const st=gstate("order",()=>({mode:"happened",pool:shuffle(items.map(c=>c.id)),seq:[],checked:false}));
   const by=id=>items.find(c=>c.id===id);
   const right=st.checked?orderRight(items,st.mode):[];
   const score=st.checked?st.seq.filter((id,i)=>right[i].id===id).length:0;
-  const label=c=>`<span class="ord-label">${rich(c.label)}</span>${c.clue?` <small class="ord-clue">Clue: ${esc(c.clue)}</small>`:""}`;
-  const slot=(id,i)=>{const c=by(id);return `<li class="ord-slot${st.checked?(right[i].id===id?" right":" wrong"):""}"><button type="button" class="ord-item" data-act="ordRemove" data-n="${esc(id)}"${st.checked?" disabled":""}><span class="chain-no">${i+1}</span>${label(c)}</button></li>`};
-  return `${gameHead("Order the story","Tap the events in the order you choose. Tap one you have placed to take it back.")}
-  <div class="row"><span class="seg" role="group" aria-label="Order">${segBtns("ordMode",st.mode,[["happened","As it happened"],["revealed","As Dickens tells it"]])}</span></div>
-  <section class="panel flat"><h3 class="lh">Your order</h3><ol class="ord-seq">${st.seq.map(slot).join("")||`<li class="note">Nothing placed yet.</li>`}</ol>
-  ${st.checked?`<div class="gfb" role="status"><p><b>${score} of ${items.length} in the right place.</b></p><h4 class="lh">The right order</h4><ol class="ord-right">${right.map((c,i)=>`<li class="ord-ans"><span class="chain-no">${i+1}</span><div><p><b>${rich(c.label)}</b></p><p class="note">${esc(c.when)}${c.act!=null&&c.act!==""?" · "+esc(actLabel(c.act)):""}${orderWho(c)?" · "+esc(orderWho(c)):""}</p>${c.qid&&QUOTE(c.qid)?`<p>${qchip(c.qid)}</p>`:""}</div></li>`).join("")}</ol>${orderGrid(items)}${ORD&&ORD.why?`<h4 class="lh">Why Dickens tells it in this order</h4><p>${rich(ORD.why)}</p>`:""}<div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="order">Try again</button>${st.mode==="happened"?`<button type="button" class="btn" data-act="ordMode" data-v="revealed">Now as Dickens tells it</button>`:`<button type="button" class="btn" data-act="ordMode" data-v="happened">Now as it happened</button>`}</div></div>`
-  :`<h3 class="lh">Still to place</h3><ul class="ord-pool">${st.pool.filter(id=>!st.seq.includes(id)).map(id=>`<li><button type="button" class="ord-item" data-act="ordAdd" data-n="${esc(id)}">${label(by(id))}</button></li>`).join("")}</ul>
-  <div class="row"><button type="button" class="btn pri" data-act="ordCheck" ${st.seq.length===items.length?"":"disabled"}>Check my order</button><button type="button" class="btn" data-act="ordClear">Start again</button></div>`}</section>`};
+  const card=c=>`${ordPic(c)}<span class="ord-label">${rich(c.label,{plain:true})}</span>`;
+  const slot=(id,i)=>{const c=by(id),ok=st.checked&&right[i].id===id;return `<li class="ord-slot${st.checked?(ok?" right":" wrong"):""}"><button type="button" class="ord-card" data-act="ordRemove" data-n="${esc(id)}"${st.checked?" disabled":""}><span class="ord-no">${i+1}</span>${card(c)}${st.checked?`<span class="ord-v">${ok?"Right":"Belongs at "+(right.findIndex(r=>r.id===id)+1)}</span>`:""}</button></li>`};
+  const left=st.pool.filter(id=>!st.seq.includes(id));
+  return `${gameHead("Order the story",st.checked?"":"Tap the slides in order. Tap one again to take it back.")}
+  <div class="row"><span class="seg" role="group" aria-label="Which order">${segBtns("ordMode",st.mode,[["happened","As it happened"],["revealed","As Dickens tells it"]])}</span><span class="note">${st.mode==="happened"?"Start with Scrooge as a boy.":"Start with the first page of the book."}</span></div>
+  <section class="panel flat"><ol class="ord-strip" aria-label="Your order">${st.seq.map(slot).join("")}${st.checked?"":left.map((_,i)=>`<li class="ord-slot ord-free${i?"":" next"}" aria-hidden="true"><span class="ord-no">${st.seq.length+i+1}</span></li>`).join("")}</ol>
+  ${st.checked?`<div class="gfb" role="status"><p><b>${score} of ${items.length} in the right place.</b> ${score===items.length?"The whole story, in order.":"The numbers show where the others belong."}</p></div>
+   ${orderGrid(items)}${ORD&&ORD.why?`<h4 class="lh">Why Dickens tells it in this order</h4><p>${rich(ORD.why)}</p>`:""}
+   <div class="row"><button type="button" class="btn pri" data-act="ordMode" data-v="${st.mode==="happened"?"revealed":"happened"}">${st.mode==="happened"?"Now as Dickens tells it":"Now as it happened"}</button><button type="button" class="btn" data-act="gameAgain" data-k="order">Try again</button>${goBtn("games","All games")}</div>${nowUse("order")}`
+  :`${left.length?`<ul class="ord-tray" aria-label="Still to place">${left.map(id=>`<li><button type="button" class="ord-card" data-act="ordAdd" data-n="${esc(id)}">${card(by(id))}<small class="ord-clue">${esc(by(id).clue)}</small></button></li>`).join("")}</ul>`:`<p class="note">All placed. Check it, or tap a slide to move it.</p>`}
+  <div class="row"><button type="button" class="btn pri" data-act="ordCheck" ${left.length?"disabled":""}>Check my order</button><button type="button" class="btn" data-act="ordClear"${st.seq.length?"":" disabled"}>Start again</button></div>`}</section>`};
 ACT.ordMode=b=>{const items=orderItems();GS.order={mode:b.dataset.v,pool:shuffle(items.map(c=>c.id)),seq:[],checked:false};rerender()};
 ACT.ordAdd=b=>{GS.order.seq.push(b.dataset.n);rerender()};
 ACT.ordRemove=b=>{const st=GS.order;st.seq=st.seq.filter(n=>n!==b.dataset.n);rerender()};
@@ -10651,24 +10887,17 @@ ACT.ordClear=()=>{GS.order.seq=[];rerender()};
 ACT.ordCheck=()=>{const st=GS.order,items=orderItems();st.checked=true;const right=orderRight(items,st.mode);const sc=st.seq.filter((id,i)=>right[i].id===id).length;
   const p=nb("play.order")||{};nbSet("play.order",{best:Math.max(p.best||0,sc),plays:(p.plays||0)+1});save();rerender()};
 /* --- True or false --- */
+function tfQ(x,ans,act,nextHTML,bare){const t=tfOf(x),ok=ans===String(t.a);
+  return gtable(bare?"":gtSlide(x.m,ans!=null,""),`<p class="tf-s">${rich(t.s)}</p>${choices([["true","True"],["false","False: humbug!"]],ans,String(t.a),act)}
+  ${ans!=null?`<div class="gfb" role="status"><p><b>${ok?"Yes.":"Not quite."}</b> It is ${t.a?"true":"false"}. ${rich(t.why)}</p></div>${nextHTML||""}`:""}`)}
 VIEW_GAMES.tf=()=>{
   if(!TF_L.length)return `${gameHead("True or false","")}${empty("No statements yet")}`;
-  const st=gstate("tf",()=>({list:shuffle(TF_L.map((_,i)=>i)),i:0,score:0,ans:null}));
-  if(st.i>=st.list.length){return `${gameHead("True or false","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="tf">Play again</button>${goBtn("games","All games")}</div></section>`}
+  const st=gstate("tf",()=>({list:shuffle(TF_L.map((_,i)=>i)).filter(i=>!S.first||!TF_L[i].m||frAllowed(TF_L[i].m[0])).slice(0,12),i:0,score:0,ans:null,log:[]}));
+  if(st.i>=st.list.length){return `${gameHead("True or false","")}${gtEnd({k:"tf",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(x=>`<li><b>${rich(tfOf(TF_L[x]).s)}</b><span>${rich(tfOf(TF_L[x]).why)}</span></li>`)})}`}
   const i=st.list[st.i],t=tfOf(TF_L[i]);
-  return `${gameHead("True or false",`Statement ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}<section class="panel flat"><p class="tf-s">${rich(t.s)}</p>${choices([["true","True"],["false","False"]],st.ans,String(t.a),"tfAns")}
-  ${st.ans!=null?`<div class="gfb" role="status"><p><b>${st.ans===String(t.a)?"Yes.":"Not quite."}</b> It is ${t.a?"true":"false"}. ${rich(t.why)}</p></div><div class="row"><button type="button" class="btn pri" data-act="tfNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`:""}</section>`};
-ACT.tfAns=b=>{const st=GS.tf;if(st.ans!=null)return;const i=st.list[st.i],ok=b.dataset.k===String(tfOf(TF_L[i]).a);st.ans=b.dataset.k;if(ok)st.score++;mark("tf."+i,ok);rerender()};
+  return `${gameHead("True or false","Did it happen in the novella? If not, say humbug.")}<section class="panel flat">${gtCandles(st.log,st.list.length)}${tfQ(TF_L[i],st.ans,"tfAns",`<div class="row"><button type="button" class="btn pri" data-act="tfNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
+ACT.tfAns=b=>{const st=GS.tf;if(st.ans!=null)return;const i=st.list[st.i],ok=b.dataset.k===String(tfOf(TF_L[i]).a);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;mark("tf."+i,ok);rerender()};
 ACT.tfNext=()=>{const st=GS.tf;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.tf")||{};nbSet("play.tf",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
-/* --- Review queue --- */
-VIEW_GAMES.review=()=>{
-  const due=dueItems(),weak=notYet();const st=gstate("rev",()=>({ans:null,cur:null}));
-  const it=(st.cur&&ITEMS[st.cur])||due[0];
-  if(!it)return `${gameHead("Review queue","Questions you miss come back here after a day, then three, then a week.")}<section class="panel flat">${empty("Nothing is due","Play Who said it? or True or false and your wrong answers will wait here.")}${weak.length?`<p class="note">${weak.length} question${weak.length===1?"":"s"} still to master.</p>`:""}</section>`;
-  const body=it.type==="who"?whoQ(it.q,st.ans,"revAns",`<div class="row"><button type="button" class="btn pri" data-act="revNext">Next</button></div>`):(()=>{const t=tfOf(TF_L[it.i]);return `<p class="tf-s">${rich(t.s)}</p>${choices([["true","True"],["false","False"]],st.ans,String(t.a),"revAns")}${st.ans!=null?`<div class="gfb"><p><b>${st.ans===String(t.a)?"Yes.":"Not quite."}</b> ${rich(t.why)}</p></div><div class="row"><button type="button" class="btn pri" data-act="revNext">Next</button></div>`:""}`})();
-  return `${gameHead("Review queue",`${due.length} due.`)}<section class="panel flat">${body}</section>`};
-ACT.revAns=b=>{const st=GS.rev,it=(st.cur&&ITEMS[st.cur])||dueItems()[0];if(!it||st.ans!=null)return;st.cur=it.id;let ok;if(it.type==="who")ok=b.dataset.k===QUOTE(it.q).who;else ok=b.dataset.k===String(tfOf(TF_L[it.i]).a);st.ans=b.dataset.k;mark(it.id,ok);rerender()};
-ACT.revNext=()=>{GS.rev.ans=null;GS.rev.cur=null;rerender()};
 /* ================= THE NEWER GAMES =================
    games.review (Review today) · games.gap (Fill the gap)
    games.grade (Guess the grade) · games.quiz (Which character are you?) · games.cards (Postcards).
@@ -10682,12 +10911,14 @@ function gapOptions(g,store){const k=g.qid;if(store&&store[k])return store[k];
   const w=gapWord(g),others=shuffle(GAPS.filter(x=>x.qid!==k&&QUOTE(x.qid)&&x.word.toLowerCase()!==w.toLowerCase()&&QUOTE(x.qid).text.toLowerCase().includes(x.word.toLowerCase())).map(gapWord));
   const seen=new Set([w.toLowerCase()]),d=[];others.forEach(x=>{const l=x.toLowerCase();if(d.length<3&&!seen.has(l)){seen.add(l);d.push(x)}});
   const o=shuffle([w].concat(d)).map(x=>[x,x]);if(store)store[k]=o;return o}
-function gapQ(qid,ans,act,nextHTML,store){
+function gapQ(qid,ans,act,nextHTML,store,bare){
   const g=gapOf(qid),q=QUOTE(qid),w=gapWord(g),t=q.text,i=t.toLowerCase().indexOf(w.toLowerCase());
   const line=esc(t.slice(0,i))+(ans!=null?`<span class="gap-fill ${ans===w?"right":"wrong"}">${esc(w)}</span>`:`<span class="gap-blank" aria-label="a missing word">_____</span>`)+esc(t.slice(i+w.length));
-  return `<figure class="quote game-q gap-q"><blockquote class="q-text"><p>${q.sd?"<i>":"“"}${line}${q.sd?"</i>":"”"}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>
+  return gtable(bare?"":gtSlide(partRef(qid),true,gtWhere(qid),true),`<figure class="quote game-q gap-q"><blockquote class="q-text"><p>${q.sd?"<i>":"“"}${line}${q.sd?"</i>":"”"}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>
   ${choices(gapOptions(g,store),ans,w,act)}
-  ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===w?"Yes.":"Not quite."}</b> The missing word is <b>${esc(w)}</b>. ${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}. What does that one word do?</p><div class="row">${lensBtn(qid)}${keepBtn(qid)}</div></div>${nextHTML||""}`:""}`}
+  ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===w?"Yes.":"Not quite."}</b> The missing word is <b>${esc(w)}</b>. ${gapWhy(q,w)}</p><div class="row">${lensBtn(qid)}${keepBtn(qid)}</div></div>${nextHTML||""}`:""}`)}
+/* the bank's own note on the word, where the missing word is the one it explains */
+const gapWhy=(q,w)=>{const x=q.ex&&q.ex.w;return x&&String(x.word).toLowerCase()===w.toLowerCase()?rich(x.note):"What does that one word do?"};
 /* ---------- Review today: what is due first, then a few new things, ten at most ---------- */
 const REVIEW_MAX=10,REVIEW_NEW=5;
 function newItemPool(){return Object.keys(ITEMS).filter(id=>!U.rc[id]&&ITEMS[id]&&itemOK(ITEMS[id]))}
@@ -10695,50 +10926,49 @@ function itemOK(it){if(it.type==="who"||it.type==="gap"||false)return qOK(it.q);
 function revBuild(){
   const due=shuffle(dueItems().filter(itemOK)).slice(0,REVIEW_MAX).map(x=>x.id);
   const fresh=shuffle(newItemPool()).slice(0,Math.max(0,Math.min(REVIEW_NEW,REVIEW_MAX-due.length))).map(x=>x);
-  return {list:due.concat(fresh),dueN:due.length,i:0,score:0,ans:null,opts:{},wrong:[]}}
+  return {list:due.concat(fresh),dueN:due.length,i:0,score:0,ans:null,opts:{},wrong:[],log:[]}}
 function itemRight(it){
   if(it.type==="who")return QUOTE(it.q).who;
   if(it.type==="tf")return String(tfOf(TF_L[it.i]).a);
   if(it.type==="gap")return gapWord(gapOf(it.q));
   return ""}
-function itemHTML(it,st,act,nextHTML){
-  if(it.type==="who")return whoQ(it.q,st.ans,act,nextHTML);
-  if(it.type==="gap")return gapQ(it.q,st.ans,act,nextHTML,st.opts);
-  const t=tfOf(TF_L[it.i]);return `<p class="tf-s">${rich(t.s)}</p>${choices([["true","True"],["false","False"]],st.ans,String(t.a),act)}${st.ans!=null?`<div class="gfb"><p><b>${st.ans===String(t.a)?"Yes.":"Not quite."}</b> ${rich(t.why)}</p></div>${nextHTML||""}`:""}`}
+function itemHTML(it,st,act,nextHTML,bare){
+  if(it.type==="who")return whoQ(it.q,st.ans,act,nextHTML,bare);
+  if(it.type==="gap")return gapQ(it.q,st.ans,act,nextHTML,st.opts,bare);
+  return tfQ(TF_L[it.i],st.ans,act,nextHTML,bare)}
 VIEW_GAMES.review=()=>{
   const st=gstate("rev",()=>revBuild());
   if(!st.list.length)return `${gameHead("Review today","Questions you miss come back after a day, then three, then a week.")}<section class="panel flat">${empty("Nothing is due, and nothing new is open","Play Who said it? or Fill the gap, and anything you miss will wait here.")}</section>`;
   if(st.i>=st.list.length){
-    return `${gameHead("Review today","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.wrong.length?`${st.wrong.length} will be back tomorrow, while they are still fresh.`:"Every one. Come back tomorrow and the hard ones will be waiting."}</p>
-    <div class="row"><button type="button" class="btn pri" data-act="revAgain">Another round</button>${goBtn("games","All games")}${goBtn("book","My notebook")}</div></section>${nowUse("review")}`}
+    return `${gameHead("Review today","")}${gtEnd({k:"review",act:"revAgain",again:"Another round",log:st.log,miss:st.wrong.map(id=>{const x=ITEMS[id];return x.type==="tf"?`<li><b>${rich(tfOf(TF_L[x.i]).s)}</b><span>${rich(tfOf(TF_L[x.i]).why)}</span></li>`:missQ(x.q)}),say:st.wrong.length?`${st.wrong.length===1?"One question comes":st.wrong.length+" questions come"} back tomorrow.`:"Every one right. The harder ones will be back in a few days."})}`}
   const it=ITEMS[st.list[st.i]];
-  return `${gameHead("Review today",`Question ${st.i+1} of ${st.list.length}. ${st.dueN>st.i?"Due today.":"New today."}`)}<section class="panel flat">${itemHTML(it,st,"revAns",`<div class="row"><button type="button" class="btn pri" data-act="revNext">${st.i+1>=st.list.length?"See how it went":"Next"}</button></div>`)}</section>`};
-ACT.revAns=b=>{const st=GS.rev;if(!st||st.ans!=null)return;const it=ITEMS[st.list[st.i]];const ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;if(ok)st.score++;else st.wrong.push(it.id);mark(it.id,ok);toastQ(ok?"right":"wrong");rerender()};
+  return `${gameHead("Review today",`Question ${st.i+1} of ${st.list.length}. ${st.dueN>st.i?"Due today.":"New today."}`)}<section class="panel flat">${gtCandles(st.log,st.list.length)}${itemHTML(it,st,"revAns",`<div class="row"><button type="button" class="btn pri" data-act="revNext">${st.i+1>=st.list.length?"See how it went":"Next"}</button></div>`)}</section>`};
+ACT.revAns=b=>{const st=GS.rev;if(!st||st.ans!=null)return;const it=ITEMS[st.list[st.i]];const ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;else st.wrong.push(it.id);mark(it.id,ok);toastQ(ok?"right":"wrong");rerender()};
 ACT.revNext=()=>{const st=GS.rev;st.i++;st.ans=null;if(st.i>=st.list.length){bump("review");save();toastQ("review")}rerender()};
 ACT.revAgain=()=>{delete GS.rev;rerender()};
 
 /* ---------- Fill the gap ---------- */
 VIEW_GAMES.gap=()=>{
   const pool=gapPool();if(pool.length<4)return `${gameHead("Fill the gap","")}${empty("Not enough lines yet")}`;
-  const st=gstate("gap",()=>({list:shuffle(pool).slice(0,8).map(g=>g.qid),i:0,score:0,ans:null,opts:{}}));
-  if(st.i>=st.list.length){const p=nb("play.gap")||{};return `${gameHead("Fill the gap","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${p.best?`Your best is ${p.best}. `:""}One word can carry a whole idea: look back at the ones you missed.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="gap">Play again</button>${goBtn("games","All games")}</div></section>${nowUse("gap")}`}
+  const st=gstate("gap",()=>({list:shuffle(pool).slice(0,8).map(g=>g.qid),i:0,score:0,ans:null,opts:{},log:[]}));
+  if(st.i>=st.list.length)return `${gameHead("Fill the gap","")}${gtEnd({k:"gap",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ)})}`;
   const id=st.list[st.i];
-  return `${gameHead("Fill the gap",`Line ${st.i+1} of ${st.list.length}. Score ${st.score}. Pick the word that has been taken out.`)}<section class="panel flat">${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts)}</section>`};
-ACT.gapAns=b=>{const st=GS.gap;if(!st||st.ans!=null)return;const g=gapOf(st.list[st.i]),ok=b.dataset.k===gapWord(g);st.ans=b.dataset.k;if(ok)st.score++;mark("gap."+g.qid,ok);bump("gap");toastQ(ok?"right":"wrong");rerender()};
+  return `${gameHead("Fill the gap","One word has been taken out of each line. Put it back.")}<section class="panel flat">${gtCandles(st.log,st.list.length)}${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts)}</section>`};
+ACT.gapAns=b=>{const st=GS.gap;if(!st||st.ans!=null)return;const g=gapOf(st.list[st.i]),ok=b.dataset.k===gapWord(g);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;mark("gap."+g.qid,ok);bump("gap");toastQ(ok?"right":"wrong");rerender()};
 ACT.gapNext=()=>{const st=GS.gap;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.gap")||{};nbSet("play.gap",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 
 /* ---------- Guess the grade: paragraphs from the models, grades 4, 6, 8 and 9 ---------- */
 const gradePool=()=>MOD.filter(m=>!isEssay(m)&&m.text&&GRADES.includes(+m.grade));
 VIEW_GAMES.grade=()=>{
   const pool=gradePool();if(pool.length<4)return `${gameHead("Guess the grade","")}${empty("No graded paragraphs yet")}`;
-  const st=gstate("grade",()=>({list:shuffle(pool.map((m,i)=>i)).slice(0,6),i:0,score:0,ans:null}));
-  if(st.i>=st.list.length)return `${gameHead("Guess the grade","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p class="note">These are teaching illustrations, not AQA-marked scripts. Look for what lifts one grade to the next: more precise words, a reason, and a reading.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="grade">Play again</button>${goBtn("games","All games")}${goBtn("models","Model answers")}</div></section>${nowUse("grade")}`;
+  const st=gstate("grade",()=>({list:shuffle(pool.map((m,i)=>i)).slice(0,6),i:0,score:0,ans:null,log:[]}));
+  if(st.i>=st.list.length)return `${gameHead("Guess the grade","")}${gtEnd({k:"grade",log:st.log,say:"To move up a grade, look for a more exact word, a reason, or a second reading. (These paragraphs were written for this guide. They are not AQA-marked scripts.)",more:goBtn("models","Model answers")})}`;
   const m=pool[st.list[st.i]],A=annotate(m.text,m.ao),pq=PQ(m.qid);
-  return `${gameHead("Guess the grade",`Paragraph ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}<section class="panel flat">${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}
+  return `${gameHead("Guess the grade","Be the examiner. Read the paragraph, then decide what it is worth.")}<section class="panel flat">${gtCandles(st.log,st.list.length)}${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}
   <article class="model guess"><p class="model-text">${st.ans!=null?A.html:esc(m.text)}</p></article>
   <div class="guess-row" role="group" aria-label="Which grade?">${GRADES.map(g=>`<button type="button" class="btn sm${st.ans!=null?(g===+m.grade?" right":+st.ans===g?" wrong":""):""}" data-act="gradeAns" data-g="${g}"${st.ans!=null?" disabled":""}>${g}</button>`).join("")}</div>
   ${st.ans!=null?`<div class="gfb" role="status"><p><b>${+st.ans===+m.grade?"Yes":"Not quite"}: this is grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}</p>${A.notes}</div><div class="row"><button type="button" class="btn pri" data-act="gradeNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`:""}</section>`};
-ACT.gradeAns=b=>{const st=GS.grade,m=gradePool()[st.list[st.i]];if(st.ans!=null)return;st.ans=+b.dataset.g;const ok=st.ans===+m.grade;if(ok)st.score++;
+ACT.gradeAns=b=>{const st=GS.grade,m=gradePool()[st.list[st.i]];if(st.ans!=null)return;st.ans=+b.dataset.g;const ok=st.ans===+m.grade;st.log.push(ok);if(ok)st.score++;
   const s=nb("play.grade")||{right:0,total:0,best:0,run:0};s.total++;if(ok){s.right++;s.run=(s.run||0)+1;s.best=Math.max(s.best||0,s.run)}else s.run=0;nbSet("play.grade",s);bump("grade");toastQ("grade");rerender()};
 ACT.gradeNext=()=>{GS.grade.i++;GS.grade.ans=null;rerender()};
 
@@ -10756,7 +10986,7 @@ VIEW_GAMES.quiz=()=>{
     <p class="note">Runner-up: <b>${esc(whoName(run))}</b>. This is for fun: it is not a test, and nobody in the novella is only one thing.</p>
     <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="quiz">Try again</button>${goBtn("person."+who,"Read about "+whoName(who))}${goBtn("games","All games")}</div></section>${nowUse("quiz")}`}
   const q=Q[st.i];
-  return `${gameHead("Which character are you?",st.i===0?WAI.intro||"":`Question ${st.i+1} of ${Q.length}.`)}<section class="panel flat"><p class="tf-s">${esc(q.q)}</p><div class="choices" role="group" aria-label="Answers">${q.a.map((o,i)=>`<button type="button" class="opt" data-act="quizAns" data-i="${i}">${esc(o.t)}</button>`).join("")}</div>${st.i>0?`<p class="row"><button type="button" class="btn sm" data-act="quizBack">← Back</button></p>`:""}</section>`};
+  return `${gameHead("Which character are you?",st.i===0?WAI.intro||"":`Question ${st.i+1} of ${Q.length}.`)}<section class="panel flat"><p class="tf-s">${esc(q.q)}</p><div class="choices" role="group" aria-label="Answers">${q.a.map((o,i)=>`<button type="button" class="opt" data-act="quizAns" data-i="${i}">${esc(o.t)}</button>`).join("")}</div>${(()=>{const sc=quizScores(st.ans),mx=Math.max(1,...WAI.people.map(p=>sc[p]||0));return `<ul class="qz-g" aria-hidden="true">${WAI.people.map(p=>`<li style="--k:${st.i?((sc[p]||0)/mx).toFixed(2):.5}">${faceArt(p)}</li>`).join("")}</ul>`})()}${st.i>0?`<p class="row"><button type="button" class="btn sm" data-act="quizBack">Back</button></p>`:""}</section>`};
 ACT.quizAns=b=>{const st=GS.quiz;st.ans[st.i]=+b.dataset.i;st.i++;if(st.i>=WAI.questions.length){bump("quiz");const sc=quizScores(st.ans);if(WAI.never&&(sc[WAI.never]||0)>=5)eggDo("quiz-ins")}rerender()};
 ACT.quizBack=()=>{const st=GS.quiz;if(st.i>0)st.i--;rerender()};
 
@@ -11803,19 +12033,20 @@ function lkRound(L,dir){
 function lkList(){const ok=LK_L.filter(L=>QUOTE(L.a)&&QUOTE(L.b)&&frAllowed(QUOTE(L.a).act)&&frAllowed(QUOTE(L.b).act));
   return shuffle(ok).slice(0,6).map((L,i)=>lkRound(L,i%2?"earlier":"later"))}
 VIEW_GAMES.link=()=>{
-  const st=gstate("link",()=>({list:lkList(),i:0,score:0,ans:null}));
+  const st=gstate("link",()=>({list:lkList(),i:0,score:0,ans:null,log:[]}));
   if(!st.list.length)return gameHead("Link it","")+empty("Nothing here yet");
-  if(st.i>=st.list.length)return `${gameHead("Link it","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Every link found. Two linked lines make a strong paragraph, because together they cover the novella.":"Each pair is worth a paragraph. Play again for different pairs."}</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="link">Play again</button>${goBtn("trace","Trace a thread")}${goBtn("games","All games")}</div></section>`;
+  if(st.i>=st.list.length)return `${gameHead("Link it","")}${gtEnd({k:"link",log:st.log,say:"Any of these pairs could carry a paragraph, because it takes you from one stave to another.",more:goBtn("trace","Trace a thread"),miss:st.list.filter((x,i)=>!st.log[i]).map(x=>`<li>${qchip(x.L.a)}${qchip(x.L.b)}<span>${rich(x.L.how||"")}</span></li>`)})}`;
   const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans;
   const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${evWho(q)}</span></button>`};
-  return `${gameHead("Link it",`Pair ${st.i+1} of ${st.list.length}. Score ${st.score}. Examiners reward links across the novella: find the line this one is tied to.`)}<section class="panel flat lk">
+  return `${gameHead("Link it","Two lines from different staves belong together. Find the second one, and the thread joins them.")}<section class="panel flat lk">${gtCandles(st.log,st.list.length)}
+   <div class="lk-two${ans!=null?" on":""}${r.dir==="later"?"":" back"}">${gtSlide(partRef(r.shown),true,gtWhere(r.shown),true)}<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 30C25 4 45 58 62 30S88 14 100 30"/></svg>${gtSlide(partRef(r.want),ans!=null,gtWhere(r.want))}</div>
    <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(s)}</p></blockquote><figcaption class="pk-who">${evWho(s)}</figcaption></figure>
    <p class="lh lk-ask">${r.dir==="later"?"Which later line does this one set up?":"Which earlier line does this one answer?"}</p>
    <div class="choices lk-ch" role="group">${r.opts.map(opt).join("")}</div>
    ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===r.want?"Yes.":"Not quite."}</b> <span class="pk-tag pk-best">${esc(r.L.kind||"A link")}</span> ${rich(r.L.how||"")}</p><div class="row">${lensBtn(r.shown)}${lensBtn(r.want)}</div></div>
    <div class="row"><button type="button" class="btn pri" data-act="lkNext">${st.i+1>=st.list.length?"See my score":"Next pair"}</button></div>`:""}
   </section>`};
-ACT.lkAns=b=>{const st=GS.link;if(!st||st.ans!=null)return;const r=st.list[st.i];st.ans=b.dataset.k;const ok=st.ans===r.want;if(ok)st.score++;rerender()};
+ACT.lkAns=b=>{const st=GS.link;if(!st||st.ans!=null)return;const r=st.list[st.i];st.ans=b.dataset.k;const ok=st.ans===r.want;st.log.push(ok);if(ok)st.score++;rerender()};
 ACT.lkNext=()=>{const st=GS.link;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.link")||{};nbSet("play.link",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 
 /* ---------- Climb the ladder: four sentences on one line, put in order from a claim to an argument ---------- */
@@ -11834,17 +12065,16 @@ VIEW_GAMES.ladder=(a,b)=>{
   return `${gameHead("Climb the ladder","Four sentences about the same line. Tap them in order, from the simplest to the deepest.")}
   <section class="panel flat ld">
    <div class="row ld-pick" role="group" aria-label="Choose a line">${list.map(l=>`<button type="button" class="btn sm" data-go="games.ladder.${l.id}" aria-pressed="${l.id===cur.id}">${esc(l.focus)}${ldDone().includes(l.id)?" ✓":""}</button>`).join("")}</div>
-   <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote><figcaption class="pk-who">${evWho(q)}</figcaption></figure>
-   ${st.done?`<p class="pk-sum" role="status"><b>${right===4?"All four in order.":right+" of 4 in the right place."}</b> The deeper sentences are not longer for the sake of it: each one does more with the same evidence. Read the ladder from the top.</p>${ladder}`
-     :`<p class="pk-count" aria-live="polite">${st.pick.length?`${st.pick.length} of 4 placed. Tap a placed sentence to take it back.`:"Tap the simplest sentence first."}</p><ol class="ld-rungs">${order.map(rung).join("")}</ol>`}
-   <div class="row">${st.done?`<button type="button" class="btn" data-act="ldAgain">Try again</button>${list.length>1?`<button type="button" class="btn pri" data-act="ldNext">Next line</button>`:""}`:`<button type="button" class="btn pri" data-act="ldCheck"${st.pick.length===4?"":" disabled"}>Check my order</button>`}</div>
+   ${gtable(ART.ladder(st.done?right:st.pick.length,st.from,st.done&&right===4),`<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote><figcaption class="pk-who">${evWho(q)}</figcaption></figure>${st.done?`<p class="pk-sum" role="status"><b>${right===4?"All four in order, and the lamp is lit.":right+" of 4 in the right place."}</b> Read the ladder from the top. Each step up does more with the same line.</p>${ladder}`
+     :`<p class="pk-count" aria-live="polite">${st.pick.length?`${st.pick.length} of 4 placed. Tap a placed sentence to take it back.`:"Tap the simplest sentence first. The lamplighter climbs a rung for each one."}</p><ol class="ld-rungs">${order.map(rung).join("")}</ol>`}
+   <div class="row">${st.done?`<button type="button" class="btn" data-act="ldAgain">Try again</button>${list.length>1?`<button type="button" class="btn pri" data-act="ldNext">Next line</button>`:""}`:`<button type="button" class="btn pri" data-act="ldCheck"${st.pick.length===4?"":" disabled"}>Check my order</button>`}</div>`)}
    ${st.done?`<h4 class="lh">Now climb it yourself</h4><p class="note">Choose another line you know and write it at the top step: connect it to the whole novella and to what Dickens wants.</p>${ta("notes.ladder."+cur.id,"Dickens…",3,"Your top step")}`:""}
    <p class="note">These four steps are teaching illustrations of thinking at different depths, not AQA levels or grades.</p>
   </section>`};
-ACT.ldTap=b=>{const st=V.ld;if(!st||st.done)return;const i=+b.dataset.k,at=st.pick.indexOf(i);if(at>=0)st.pick.splice(at,1);else if(st.pick.length<4)st.pick.push(i);rerender()};
-ACT.ldCheck=()=>{const st=V.ld;if(!st||st.pick.length!==4)return;st.done=true;
+ACT.ldTap=b=>{const st=V.ld;if(!st||st.done)return;st.from=st.pick.length;const i=+b.dataset.k,at=st.pick.indexOf(i);if(at>=0)st.pick.splice(at,1);else if(st.pick.length<4)st.pick.push(i);rerender()};
+ACT.ldCheck=()=>{const st=V.ld;if(!st||st.pick.length!==4)return;st.from=4;st.done=true;
   if(st.pick.every((v,i)=>v===i)){const o=nb("play.ladder")||{};const d=arr(o.done);if(!d.includes(st.id))d.push(st.id);nbSet("play.ladder",{done:d});save()}rerender()};
-ACT.ldAgain=()=>{if(V.ld){V.ld.pick=[];V.ld.done=false}rerender()};
+ACT.ldAgain=()=>{if(V.ld){V.ld.from=V.ld.pick.length;V.ld.pick=[];V.ld.done=false}rerender()};
 ACT.ldNext=()=>{const list=LD_L.filter(l=>QUOTE(l.qid)&&frAllowed(QUOTE(l.qid).act));const i=list.findIndex(l=>l.id===V.ldq);
   const next=list.slice(i+1).concat(list.slice(0,i+1)).find(l=>!ldDone().includes(l.id))||list[(i+1)%list.length];go("games.ladder."+next.id)};
 
@@ -11919,7 +12149,7 @@ VIEW_GAMES.chain=()=>{
   const it=ITEMS[st.q[st.i%st.q.length]];
   return `${gameHead("Break the chain","Marley says that Scrooge has a chain of his own. Each right answer breaks a link. Each wrong one forges another.")}
   <section class="panel flat lk">${pic}<p class="lk-n" aria-live="polite"><b>${st.links}</b> link${st.links===1?"":"s"} left</p>
-   ${itemHTML(it,st,"lkgAns",`<div class="row"><button type="button" class="btn pri" data-act="lkgNext">${st.links<=0?"Take it off":"Next question"}</button></div>`)}</section>`};
+   ${itemHTML(it,st,"lkgAns",`<div class="row"><button type="button" class="btn pri" data-act="lkgNext">${st.links<=0?"Take it off":"Next question"}</button></div>`,true)}</section>`};
 ACT.lkgAns=b=>{const st=GS.chain;if(!st||st.ans!=null)return;const it=ITEMS[st.q[st.i%st.q.length]],ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;st.ok=ok;st.asked++;
   if(ok){st.links--;st.right++;st.fx="off"}else{st.fx=st.links<CH_MAX?"on":"";st.links=Math.min(CH_MAX,st.links+1);st.q.splice(Math.min(st.q.length,(st.i%st.q.length)+5),0,it.id)}
   mark(it.id,ok);toastQ(ok?"right":"wrong");rerender();const n=$('[data-act="lkgNext"]');if(n)n.focus({preventScroll:true})};
@@ -12201,24 +12431,22 @@ function pcMatch(line,tryT){const a=pcWords(line),b=pcWords(tryT);if(!b.length)r
   return {got:L[a.length][b.length],of:a.length}}
 VIEW_GAMES.prompt=()=>{
   const pool=pcPool();if(pool.length<4)return `${gameHead("First letters","")}${empty("Not enough lines yet")}`;
-  const st=gstate("prompt",()=>({list:shuffle(pool).slice(0,Math.min(PC_N,pool.length)),i:0,score:0,shown:false,tryT:"",res:null}));
-  if(st.i>=st.list.length){const P=nb("play.prompt")||{};
-    return `${gameHead("First letters","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Word perfect. You know these lines by heart.":"The lines you missed come back in Review today."}</p>${P.best?`<p class="note">Your best: ${P.best}.</p>`:""}
-    <div class="row"><button type="button" class="btn pri" data-act="pcAgain">Six more lines</button>${goBtn("games","All games")}</div></section>${nowUse("who")}`}
+  const st=gstate("prompt",()=>({list:shuffle(pool).slice(0,Math.min(PC_N,pool.length)),i:0,score:0,shown:false,tryT:"",res:null,log:[]}));
+  if(st.i>=st.list.length)return `${gameHead("First letters","")}${gtEnd({k:"prompt",act:"pcAgain",again:"Six more lines",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ),say:st.score===st.list.length?"Word perfect.":"The lines you missed come back in Review today."})}`;
   const id=st.list[st.i],q=QUOTE(id),m=st.shown?st.res:null;
-  return `${gameHead("First letters",`Line ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}
-  <section class="panel flat pc-game"><div class="pc-book">
+  return `${gameHead("First letters","The slide shows the moment. The letters start each word. Can you say the line?")}
+  <section class="panel flat pc-game">${gtCandles(st.log,st.list.length)}${gtable(gtSlide(partRef(id),true,gtWhere(id),true),`<div class="pc-book">
    <p class="pc-cue"><span class="pc-who">${esc(whoName(q.who,q))}</span> <span class="pc-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span></p>
    <p class="pc-hint" aria-label="The first letter of each word">${pcHint(q.text)}</p>
    ${st.shown?`<figure class="quote game-q pc-line"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>`:""}</div>
    ${st.shown?`<div class="gfb" role="status">${m?`<p>Your try had <b>${m.got} of ${m.of}</b> words in the right order.</p>`:""}<p>Did you have it, word for word?</p>
      <div class="row"><button type="button" class="btn pri" data-act="pcMark" data-k="1">I had it</button><button type="button" class="btn" data-act="pcMark" data-k="0">Not yet</button>${lensBtn(id)}</div></div>`
    :`<p class="note">Say the line aloud, or type it. Then check.</p><label class="sr" for="pc-try">Your try</label><textarea class="inp pc-try" id="pc-try" rows="2" data-in="pcTry" placeholder="Type the line, if you like">${esc(st.tryT)}</textarea>
-     <div class="row"><button type="button" class="btn pri" data-act="pcShow">Check the line</button></div>`}
+     <div class="row"><button type="button" class="btn pri" data-act="pcShow">Check the line</button></div>`}`)}
   </section>`};
 IN.pcTry=t=>{const st=GS.prompt;if(st)st.tryT=t.value};
 ACT.pcShow=()=>{const st=GS.prompt;if(!st)return;const q=QUOTE(st.list[st.i]);st.res=pcMatch(q.text,st.tryT);st.shown=true;rerender()};
-ACT.pcMark=b=>{const st=GS.prompt;if(!st||!st.shown)return;const id=st.list[st.i],ok=b.dataset.k==="1";if(ok)st.score++;
+ACT.pcMark=b=>{const st=GS.prompt;if(!st||!st.shown)return;const id=st.list[st.i],ok=b.dataset.k==="1";st.log.push(ok);if(ok)st.score++;
   if(ITEMS["who."+id])mark("who."+id,ok);toastQ(ok?"right":"wrong");st.i++;st.shown=false;st.tryT="";st.res=null;
   if(st.i>=st.list.length){const P=nb("play.prompt")||{};if(st.score>(+P.best||0))nbSet("play.prompt",{best:st.score});bump("prompt");save()}rerender()};
 ACT.pcAgain=()=>{delete GS.prompt;rerender()};

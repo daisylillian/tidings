@@ -238,6 +238,8 @@
   husband:"a cheerful man with side-whiskers, holding a present",caroline:"a young man with a careworn face"};
  /* a hat or a pointing hand may break out over the top half of the frame; the robe that shelters the two children stays inside it */
  const LOW="M-10-14H132V75H113.6A53.6 68.6 0 0 1 6.4 75H-10V-14Z",ALL="M6.4 75A53.6 68.6 0 0 1 113.6 75A53.6 68.6 0 0 1 6.4 75Z";
+ /* the same head and shoulders with no oval round it, for a scene to frame (the window in Who said it?) */
+ ART.bust=k=>B[k]?`<g class="pt cut cprop">${B[k]()}</g>`:"";
  for(const k in B){const id="pt-"+k+"{{u}}";
   ART.person[k]=`<svg ${NS} viewBox="0 0 120 150" class="sil sil-${k} st pt" role="img" aria-label="{{name}}: ${label[k]}"><defs><clipPath id="${id}"><path d="${k==="children"?ALL:LOW}"/></clipPath></defs><ellipse class="m-fr" cx="60" cy="75" rx="57.6" ry="72.6"/><ellipse class="m-bg" cx="60" cy="75" rx="53.6" ry="68.6"/><ellipse class="m-ln" cx="60" cy="75" rx="55.4" ry="70.4"/><g class="cut cprop" clip-path="url(#${id})">${B[k]()}</g><path class="m-ln" d="M4.6 75A55.4 70.4 0 0 0 115.4 75"/></svg>`}
 })();

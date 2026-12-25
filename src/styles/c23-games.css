@@ -1,0 +1,114 @@
+/* ---------- the game table (games.js: gtable, gtSlide, gtCandles, gtEnd) ----------
+   The picture beside the question, and the score as a row of candles. */
+.gt{display:grid;gap:14px}
+.gt-pic{min-width:0}
+.gt-pic>svg{display:block;width:100%;height:auto}
+.gt-b{min-width:0}.gt-b>:first-child{margin-top:0}
+@media (max-width:859px){.gt-pic{max-width:380px;margin-inline:auto;width:100%}.gt-pic>.gt-lad{max-width:210px;margin-inline:auto}}
+@media (min-width:860px){.gt{grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:28px;align-items:start}.gt-pic>.gt-lad{max-height:440px}
+ .gcs:not(.big){margin-top:-10px;margin-bottom:10px}}
+.gt .choices{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.gt .game-q.quote .q-text.q-text{font-size:clamp(1.35rem,2.5vw,1.9rem)!important;line-height:1.28!important}.gt .game-q{border-top:0;padding-top:0}
+.gt .tf-s{font-family:var(--f-poster);font-size:clamp(1.35rem,2.3vw,1.8rem);line-height:1.25;margin:0 0 16px;text-wrap:balance}
+
+/* a slide at the table: out of focus until the answer brings it in */
+.gt-sl{margin:0;min-width:0}
+.gt-sl .slide{overflow:hidden;border:7px solid #5a3621;border-radius:5px;background:#f3ead6}
+.gt-sl .slide svg{border-radius:3px;transform-origin:50% 50%}
+.gt-sl:not(.lit) .slide svg{filter:blur(9px) saturate(.55) brightness(.86);transform:scale(1.06)}
+.gt-sl.lit.in .slide svg{animation:gt-focus .9s cubic-bezier(.2,.7,.2,1) both}
+.gt-sl figcaption{margin-top:6px;font-size:.92rem;color:var(--muted);text-align:center;min-height:1.4em}
+@keyframes gt-focus{from{filter:blur(9px) saturate(.55) brightness(.86);transform:scale(1.06)}to{filter:none;transform:none}}
+
+/* candles */
+.gcs{display:flex;flex-wrap:wrap;gap:5px 7px;margin:0 0 14px;align-items:flex-end}
+.gc{width:12px;height:29px;overflow:visible}
+.gc-b{fill:var(--paper);stroke:var(--muted);stroke-width:1}
+.gc-w{stroke:var(--ink);stroke-width:1.1;fill:none}.gc-d{fill:var(--muted)}
+.gc-f{fill:#e39a2b;transform-box:fill-box;transform-origin:50% 100%;animation:gc-lick 2.6s ease-in-out infinite}
+.gc-s{fill:none;stroke:var(--muted);stroke-width:1.1;stroke-linecap:round;opacity:.8}
+.gc-on .gc-b{fill:#f7ecc9;stroke:var(--gilt-ink)}
+.gc-now .gc-b{stroke:var(--red);stroke-width:1.8}.gc-now .gc-d{fill:var(--red)}
+.gc-no{opacity:.62}
+.gcs>:nth-child(2n) .gc-f{animation-delay:-.9s}.gcs>:nth-child(3n) .gc-f{animation-delay:-1.7s}
+.gcs.big{justify-content:center;gap:8px 12px;margin:4px 0 6px}.gcs.big .gc{width:19px;height:46px}
+@keyframes gc-lick{0%,100%{transform:none}35%{transform:scale(.88,1.08) skewX(3deg)}70%{transform:scale(1.06,.94) skewX(-3deg)}}
+
+/* the end of a game */
+.gend .row{justify-content:center}.gend>p:not(.big),p.og-h.og-h{max-width:none}
+.opt:is(.right,.wrong)[disabled]{opacity:1}
+.gt-miss{max-width:760px;margin:18px auto 20px;text-align:left}
+.gt-miss ul{list-style:none;margin:8px 0 0;padding:0}
+.gt-miss li{display:grid;gap:2px;padding:10px 2px;border-top:1px solid var(--rule)}
+.gt-miss li:last-child{border-bottom:1px solid var(--rule)}
+.gt-miss li>span:last-child{color:var(--muted)}
+.gt-miss li b{font-weight:600}
+@media (min-width:700px){.gt-miss li:has(>.qchip:first-child):not(:has(>.qchip+.qchip)){grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:center}}
+
+/* Who said it?: the blind goes up on the speaker */
+.wn-blind.up{transform:translateY(-104%);transform-box:fill-box;animation:wn-up 1s cubic-bezier(.5,0,.2,1) both}
+@keyframes wn-up{from{transform:none}to{transform:translateY(-104%)}}
+.wn-say path{animation:wn-say 2.2s ease-in-out infinite}.wn-say path:nth-child(2){animation-delay:.25s}.wn-say path:nth-child(3){animation-delay:.5s}
+@keyframes wn-say{0%,100%{opacity:.25}40%{opacity:1}}
+
+/* Fill the gap: the word drops into its place */
+.gap-fill{display:inline-block;animation:gap-in .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes gap-in{from{transform:translateY(-.8em);opacity:0}to{transform:none;opacity:1}}
+
+/* Climb the ladder: one rung for each sentence */
+.ld-man{animation:ld-climb .7s cubic-bezier(.4,0,.3,1) both}
+@keyframes ld-climb{from{transform:translate(var(--dx,0),var(--dy,0))}to{transform:none}}
+
+/* Link it: two slides and the thread between them */
+.lk-two{display:grid;grid-template-columns:minmax(0,1fr) clamp(34px,9vw,120px) minmax(0,1fr);align-items:center;max-width:780px;margin:0 auto 14px}
+.lk-two svg[preserveAspectRatio="none"]{width:100%;height:60px;margin-bottom:26px;overflow:visible}
+.lk-two>svg path{fill:none;stroke:var(--red);stroke-width:2.4;vector-effect:non-scaling-stroke;opacity:0}
+.lk-two.on>svg path{opacity:1}.lk-two.on>svg{animation:lk-tie 1s ease-out both}
+.lk-two.back .gt-sl:first-child{order:3}.lk-two.back>svg{order:2;transform:scaleX(-1)}.lk-two.back .gt-sl:last-child{order:1}
+@keyframes lk-tie{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -2% -20% -2%)}}
+
+/* Order the story: a strip of slides */
+.ord-strip,.ord-tray,.og-row{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ord-strip{grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;margin:0 0 18px;padding:9px;background:#4d2b19;border-radius:4px}
+.ord-tray{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));margin-bottom:16px}
+.ord-slot{min-width:0;position:relative}
+.ord-card{display:flex;flex-direction:column;width:100%;height:100%;padding:0;text-align:left;border:1px solid var(--rule-2);border-radius:3px;background:var(--card,var(--paper));color:var(--ink);overflow:hidden;cursor:pointer;font:inherit;line-height:1.25}
+.ord-card .ord-label{font-family:var(--f-body);font-weight:600;color:var(--ink);padding:7px 9px 0;font-variant-caps:normal;letter-spacing:0}
+.ord-card .ord-clue{padding:3px 9px 9px;color:var(--muted);font-size:max(var(--fs-min,0px),.88rem)}
+.ord-card:hover:not([disabled]){border-color:var(--red)}
+.ord-card:hover:not([disabled]) .slide svg{transform:scale(1.04)}.ord-card .slide{overflow:hidden}.ord-card .slide svg{transition:transform .3s}
+.ord-card[disabled]{opacity:1;cursor:default}
+.ord-strip .ord-label{font-size:max(var(--fs-min,0px),.8rem);padding:6px 7px 8px;font-weight:500}
+.ord-no{position:absolute;z-index:1;left:4px;top:4px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#f3ead3;color:#1b2620;font-family:var(--f-poster);font-size:.95rem;font-variant-numeric:lining-nums}
+.ord-slot.ord-free{min-height:118px;border:1px dashed #a98463;border-radius:3px}.ord-slot.ord-free .ord-no{background:none;color:#e9d9b8}
+.ord-slot.ord-free.next{border:2px solid #e2c26c}
+.ord-slot.right .ord-card{border:3px solid #7fb08a}.ord-slot.wrong .ord-card{border:3px solid #e08a7f}
+.ord-v{margin-top:auto;padding:4px 7px 7px;font-size:max(var(--fs-min,0px),.8rem);font-weight:600}
+.ord-slot.right .ord-v{color:var(--good)}.ord-slot.wrong .ord-v{color:var(--bad)}
+/* the two orders, joined */
+.og{margin:18px 0}
+.og-row{grid-template-columns:repeat(9,minmax(0,1fr));gap:0}
+.og-row li{display:grid;justify-items:center;gap:3px;padding:0 5px;text-align:center;font-size:max(var(--fs-min,0px),.8rem);line-height:1.25;align-content:start}
+.og-row .slide{width:100%;border:1px solid var(--rule-2)}
+.og-row b{font-family:var(--f-poster);font-size:1.1rem;color:var(--red)}
+.og-h{margin:0 0 8px;color:var(--muted);text-align:center}.og-row+.og-h{margin:10px 0 0}
+.og-t{display:block;width:100%;height:96px;margin:4px 0;overflow:visible}
+.og-t path{fill:none;stroke:var(--red);stroke-width:2;vector-effect:non-scaling-stroke}
+.og-t{animation:og-draw 1.6s ease-in-out both}
+.og-t path.same{stroke:var(--muted)}
+@keyframes og-draw{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -2% 0)}}
+@media (max-width:859px){
+ .ord-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.ord-slot.ord-free{min-height:64px}
+ .ord-tray{grid-template-columns:1fr 1fr}
+ .og-row li span:last-child{display:none}.og-row li{padding:0 2px}
+}
+
+/* Which character are you?: the guests step forward or fade as you answer */
+.qz-g{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:18px 0 6px;padding:0}
+.qz-g li{width:clamp(46px,8vw,84px);opacity:calc(.3 + .7*var(--k));transform:translateY(calc((1 - var(--k))*8px)) scale(calc(.86 + .14*var(--k)));transition:opacity .4s,transform .4s}
+.qz-g svg{display:block;width:100%;height:auto}
+
+html[data-calm] :is(.gt-sl.lit.in .slide svg,.gc-f,.wn-blind.up,.wn-say path,.gap-fill,.ld-man,.lk-two.on>svg,.og-t){animation:none}
+html[data-calm] :is(.qz-g li,.ord-card .slide svg){transition:none}
+@media (prefers-reduced-motion:reduce){:is(.gt-sl.lit.in .slide svg,.gc-f,.wn-blind.up,.wn-say path,.gap-fill,.ld-man,.lk-two.on>svg,.og-t){animation:none}:is(.qz-g li,.ord-card .slide svg){transition:none}}
+@media print{.gt-pic,.gcs,.lk-two{display:none}.gt{display:block}}

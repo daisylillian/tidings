@@ -342,4 +342,40 @@
    for(let i=0;i<Math.min(7,g.loaves||0);i++)b.push(W("#c08a4c",`M${286+(i%4)*17} ${158-(i>3?10:0)}v-6q0 -6 7 -6t7 6v6Z`)+D(`M${290+(i%4)*17} ${149-(i>3?10:0)}l2 3M${294+(i%4)*17} ${148-(i>3?10:0)}l2 3`,.7))}
   if(o.tree)b.push(`<g transform="translate(352 46) scale(1.2)">${o.tree}</g>`);
   return `<svg viewBox="0 0 480 220" class="st st-plate st-title st-pc hearth" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H479V219H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
+ /* ================= THE GAMES' SCENES =================
+    ART.window(o), 360 by 250: a window in a brick wall on a snowy night, for Who said it?. The blind is down and lit from behind while the
+    question waits; o.who (a character's id) raises it on the speaker. ART.ladder(n,from,lit), 300 by 330: the lamplighter of Stave III on a
+    ladder of four rungs, n sentences up, for Climb the ladder; o lit, the lamp is alight and the street with it. */
+ const halo=id=>`<defs><radialGradient id="${id}"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".45" stop-color="#ffe0a0" stop-opacity=".45"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></radialGradient></defs>`;
+ ART.window=o=>{o=o||{};const b=[],x=104,y=24,w=152,h=178,who=o.who&&ART.bust?ART.bust(o.who):"";
+  b.push(`<rect width="360" height="250" style="fill:#5c6a72"/>`+W("#8d5e4c","M0 0H360V222H0Z",";stroke:none")+brickOn(0,360,2,220)+`<rect width="360" height="222" style="fill:#2c3a44;opacity:.42"/>`);
+  b.push(`${halo("wn-g")}<circle class="an-gl" cx="180" cy="112" r="190" style="fill:url(#wn-g);opacity:.5"/>`);
+  /* the room behind the glass */
+  b.push(`<defs><clipPath id="wn-c"><path d="M${x} ${y}H${x+w}V${y+h}H${x}Z"/></clipPath></defs><g clip-path="url(#wn-c)">`+W("#f0d49a",`M${x} ${y}H${x+w}V${y+h}H${x}Z`)+vl(x,x+w,y,y+h,13,.28)
+   +(who?`<g transform="translate(${x+3} ${y+8}) scale(1.22)">${who}</g>`:"")
+   +`<g class="wn-blind${who?" up":""}">`+W("#f3e3b8",`M${x} ${y-2}H${x+w}V${y+h-14}H${x}Z`)+hl(x+4,x+w-4,y+14,y+h-20,17,.3,.35)+W("#d9c08a",`M${x} ${y+h-20}H${x+w}V${y+h-12}H${x}Z`)+D(`M${x+w/2} ${y+h-12}v11`,1)+C("qr",x+w/2,y+h+1,2.8)+"</g></g>");
+  /* the frame, its glazing bars only while the sash is shut */
+  b.push(D(`M${x} ${y}H${x+w}V${y+h}H${x}Z`,7)+D(`M${x} ${y}H${x+w}V${y+h}H${x}Z`,4.6,"#f1ead6")+(who?"":D(`M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}`,4.4)+D(`M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}`,2.4,"#f1ead6")));
+  b.push(W("#d8ccb0",`M${x-14} ${y-20}H${x+w+14}V${y-5}H${x-14}Z`)+snowCap(x-16,x+w+16,y-20,6)+W("#d8ccb0",`M${x-16} ${y+h+4}H${x+w+16}V${y+h+15}H${x-16}Z`)+snowCap(x-18,x+w+18,y+h+4,7));
+  b.push(at(48,132,.92,S.wreath())+at(312,132,.92,S.wreath()));
+  /* somebody is speaking behind the blind */
+  if(!who)b.push(`<g class="wn-say">${D("M274 50q7 9 0 18M284 43q12 16 0 32M294 36q17 23 0 46",2.6,"#f3e3b8")}</g>`);
+  b.push(`<path d="M0 226Q60 214 120 222T250 220T360 224V250H0Z" style="fill:${SNOW};stroke:${INK};stroke-width:1"/>`+flakes(0,0,96,214,16,7)+flakes(266,0,94,214,16,21));
+  return `<svg viewBox="0 0 360 250" class="st st-plate st-title st-pc gt-win" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H359V249H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
+ ART.ladder=(n,from,lit)=>{const b=[],up=k=>k*37,LX=150,by=304;
+  b.push(`<rect width="300" height="330" style="fill:${lit?"#66798a":"#55646f"}"/>`+hl(0,300,6,250,4,.7,.12));
+  if(lit)b.push(`${halo("ld-g")}<circle class="an-gl" cx="196" cy="78" r="190" style="fill:url(#ld-g);opacity:.8"/>`);
+  /* a row of houses across the way */
+  b.push([[-6,150,74],[66,122,60],[214,136,58],[262,112,60]].map(([X,H,w],i)=>W(["#7a6a62","#6a6f72","#74665c","#6b6a66"][i],`M${X} 286V${286-H}L${X+w/2} ${286-H-26}L${X+w} ${286-H}V286Z`)+snowCap(X+4,X+w-4,286-H-3,4)
+   +[0,1].map(r=>[0,1].map(c=>`<rect x="${X+12+c*(w-36)}" y="${286-H+18+r*38}" width="13" height="19" style="fill:${lit?LIT:"#3c4850"};stroke:${INK};stroke-width:1"/>`).join("")).join("")).join(""));
+  b.push(`<path d="M0 286Q80 274 160 283T300 280V330H0Z" style="fill:${SNOW};stroke:${INK};stroke-width:1"/>`);
+  /* the lamp-post, with a bar for the ladder to lean on */
+  b.push(W("#3d4a44","M192 300V104H200V300Z")+W("#3d4a44","M184 306V296H208V306Z")+D("M172 112H220",4)+W(lit?"#ffe7a3":"#98a3a3","M182 98L176 58H216L210 98Z")+D("M196 58V98",1)+W("#3d4a44","M172 58L196 38L220 58Z")+C("qk",196,35,3)+(lit?at(196,84,.5,S.flame()):""));
+  /* the ladder: four rungs to climb, and feet in the snow */
+  const lad=[`M${LX-14} ${by}L${LX+16} 96`,`M${LX+14} ${by}L${LX+44} 96`];b.push(D(lad.join(""),6)+D(lad.join(""),3.6,"#b98d57"));
+  for(let k=1;k<=5;k++){const y=by-up(k)+4,dx=30*(by-y)/(by-96);b.push(D(`M${f(LX-14+dx)} ${y}h28`,5)+D(`M${f(LX-14+dx)} ${y}h28`,2.8,k<=n?"#e4b95c":"#b98d57"))}
+  const pos=k=>[LX+30*(up(k))/(by-96),by-up(k)+2],p=pos(n),q=pos(from==null?n:from);
+  b.push(`<g class="ld-man" style="--dx:${f(q[0]-p[0])}px;--dy:${f(q[1]-p[1])}px">`+fig(f(p[0]),f(p[1]),.98,{coat:"#5b6f86",hair:["hat","#4a4a45","#bb4540"],mid:scarf("#bb4540")+tails("#bb4540"),la:[-9,-15,-62,-4,-74],ra:n>=4||lit?[9,20,-74,24,-94]:[9,16,-62,14,-78],f:{grin:lit?1:0,look:2}})+"</g>");
+  b.push(flakes(0,0,300,280,26,13));
+  return `<svg viewBox="0 0 300 330" class="st st-plate st-title st-pc gt-lad" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H299V329H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
 })();
