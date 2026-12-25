@@ -100,7 +100,7 @@
  const swag=(x0,x1,y,dip,n)=>{let o=`<path d="M${x0} ${y}Q${(x0+x1)/2} ${y+dip*2} ${x1} ${y}" style="fill:none;stroke:#4f7a5c;stroke-width:3.4"/>`+D(`M${x0} ${y}Q${(x0+x1)/2} ${y+dip*2} ${x1} ${y}`,.5);for(let i=0;i<=n;i++){const t=i/n,X=x0+(x1-x0)*t,Y=y+dip*4*t*(1-t);o+=sprig(f(X),f(Y),.34,(t-.5)*70)}return o};
  const floor=(y,c)=>W(c||"var(--wa-wood)",`M0 ${y}H360V190H0Z`)+hl(2,358,y+6,188,7,.4,.4)+[40,120,210,300,80,170,260,330].map((x,i)=>D(`M${x} ${y+6+(i%4)*7}v7`,.4)).join("");
  const pc=(k,b)=>{const id="pc-c-"+k;return plate(360,190,`<g clip-path="url(#${id})">${b}</g>`+D("M5 5H355V185H5Z",1.3)+D("M8.4 8.4H351.6V181.6H8.4Z",.5),{norule:true,cls:"st-title st-pc"}).replace("<rect",`<defs><clipPath id="${id}"><path d="M10 10H350V180H10Z"/></clipPath></defs><rect`)};
- const candle2=(x,y,h)=>`<circle class="an-gl" cx="${x}" cy="${y-h-8}" r="22" style="fill:${LIT};opacity:.3"/>`+W("#f3edda",`M${x-3.4} ${y}V${y-h}H${x+3.4}V${y}Z`)+P("qg",`M${x} ${y-h-14}C${x+3.6} ${y-h-8} ${x+4} ${y-h-5} ${x+3} ${y-h-3}A3.4 3.4 0 0 1 ${x-3} ${y-h-3}C${x-4} ${y-h-5} ${x-3} ${y-h-9} ${x} ${y-h-14}Z`)+W("var(--wa-brass)",`M${x-8} ${y}H${x+8}L${x+6} ${y+4}H${x-6}Z`);
+ const candle2=(x,y,h)=>`<circle class="an-gl" cx="${x}" cy="${y-h-8}" r="22" style="fill:${LIT};opacity:.3"/>`+W("#f3edda",`M${x-3.4} ${y}V${y-h}H${x+3.4}V${y}Z`)+`<g class="mv-fl">`+P("qg",`M${x} ${y-h-14}C${x+3.6} ${y-h-8} ${x+4} ${y-h-5} ${x+3} ${y-h-3}A3.4 3.4 0 0 1 ${x-3} ${y-h-3}C${x-4} ${y-h-5} ${x-3} ${y-h-9} ${x} ${y-h-14}Z`)+"</g>"+W("var(--wa-brass)",`M${x-8} ${y}H${x+8}L${x+6} ${y+4}H${x-6}Z`);
  ART.pcard={};
  /* the preface: the ghost of an idea getting up out of the book */
  ART.pcard.p=pc("p",W(mix("var(--wa-green)",46),"M0 0H360V134H0Z",";stroke:none")+vl(6,354,0,134,12,.35)

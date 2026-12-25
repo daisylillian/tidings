@@ -16,7 +16,10 @@
 
  /* ---------- people ---------- */
  const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" style="fill:${SKIN};stroke:${INK};stroke-width:1"/>`;
- const arm=(a,c,w)=>limb(`M${a[0]} -59L${a[1]} ${a[2]}L${a[3]} ${a[4]}`,w||5.4,c)+hand(f(a[3]+(a[3]-a[1])/Math.hypot(a[3]-a[1],a[4]-a[2])*2.2),f(a[4]+(a[4]-a[2])/Math.hypot(a[3]-a[1],a[4]-a[2])*2.2));
+ /* what moves in a slide (c23-games.css): a raised arm waves or points (mv-ar), somebody walking rocks (mv-wk), flames (mv-fl) and
+    snow (mv-sn). Everything else stays still, as in a real slide with one moving slip of glass. */
+ const arm=(a,c,w)=>a[4]<-49?`<g class="mv-ar" style="transform-origin:${a[0]}px -59px">${arm0(a,c,w)}</g>`:arm0(a,c,w);
+ const arm0=(a,c,w)=>limb(`M${a[0]} -59L${a[1]} ${a[2]}L${a[3]} ${a[4]}`,w||5.4,c)+hand(f(a[3]+(a[3]-a[1])/Math.hypot(a[3]-a[1],a[4]-a[2])*2.2),f(a[4]+(a[4]-a[2])/Math.hypot(a[3]-a[1],a[4]-a[2])*2.2));
  const SHAPE={
   coat:(w,h)=>`M${-w*.82} -61C${-w*.5} -68 ${w*.5} -68 ${w*.82} -61C${w+2} -50 ${w+2} -40 ${w} ${h}Q0 ${h+3} ${-w} ${h}C${-w-2} -40 ${-w-2} -50 ${-w*.82} -61Z`,
   gown:(w)=>`M${-w*.82} -61C${-w*.5} -68 ${w*.5} -68 ${w*.82} -61C${w+3} -44 ${w+5} -20 ${w+6} -1H${-w-6}C${-w-5} -20 ${-w-3} -44 ${-w*.82} -61Z`,
@@ -37,10 +40,11 @@
  const fig=(x,y,s,o)=>{const w=o.w||11,k=o.kind||"coat",h=o.hem||-30,leg=o.legs||"#5d5a52",ft=o.foot||"#3d3a35",st2=o.step||0,hr=o.hr||11.4,hy=o.hy||-79;
   const legs=k==="coat"?limb(`M-5 ${h+2}L${-6-st2} -4`,5.6,leg)+limb(`M5 ${h+2}L${6+st2} -4`,5.6,leg)+limb(`M${-6-st2} -2.4L${-9-st2} -2`,4.4,ft)+limb(`M${6+st2} -2.4L${9.6+st2} -2`,4.4,ft):o.feet===0?"":limb("M-5 -1.4h-3",4,ft)+limb("M5 -1.4h3",4,ft);
   const d=SHAPE[k](w,h);
-  return G(`translate(${x} ${y}) scale(${o.flip?-s:s} ${s})`,(o.under||"")+(o.back?arm(o.back,o.sleeve||o.coat):"")+legs+W(o.coat,d)+(k==="dress"?D("M-13 -22C-17 -14 -18 -7 -18 -1M0 -40V-1M13 -22C17 -14 18 -7 18 -1M-7 -43H7",.7):k==="gown"?D("M-5 -40C-6 -24 -7 -12 -7 -2M5 -40C6 -24 7 -12 7 -2",.7):D(`M0 -61V${h+1}`,.7))
+  const arms=o.still?arm0:arm;
+  return G(`translate(${x} ${y}) scale(${o.flip?-s:s} ${s})`,(o.step?`<g class="mv-wk">`:"")+(o.under||"")+(o.back?arms(o.back,o.sleeve||o.coat):"")+legs+W(o.coat,d)+(k==="dress"?D("M-13 -22C-17 -14 -18 -7 -18 -1M0 -40V-1M13 -22C17 -14 18 -7 18 -1M-7 -43H7",.7):k==="gown"?D("M-5 -40C-6 -24 -7 -12 -7 -2M5 -40C6 -24 7 -12 7 -2",.7):D(`M0 -61V${h+1}`,.7))
    +hatch(k==="dress"?"M6 -60L9 -61L8 -44C18 -34 24 -18 25 0H15C15 -18 11 -36 4 -44Z":`M${w*.3} -64Q${w*.7} -64 ${w*.82} -61C${w+3} -46 ${w+3} -30 ${w} ${k==="gown"?-1:h}H${w*.4}C${w*.9} -30 ${w*.8} -50 ${w*.3} -64Z`,.42)
-   +(o.over||"")+(o.la===0?"":arm(o.la||[-w*.8,-w-4,-47,-w-2,-34],o.sleeve||o.coat))+(o.ra===0?"":arm(o.ra||[w*.8,w+4,-47,w+2,-34],o.sleeve||o.coat))
-   +(o.mid||"")+`<g transform="translate(${o.hx||0} ${hy})">${o.behind||""}${face(0,0,hr,Object.assign({},o.f))}${o.hair?HAIRS[o.hair[0]](...o.hair.slice(1)):""}${o.top||""}</g>`)};
+   +(o.over||"")+(o.la===0?"":arms(o.la||[-w*.8,-w-4,-47,-w-2,-34],o.sleeve||o.coat))+(o.ra===0?"":arms(o.ra||[w*.8,w+4,-47,w+2,-34],o.sleeve||o.coat))
+   +(o.mid||"")+`<g transform="translate(${o.hx||0} ${hy})">${o.behind||""}${face(0,0,hr,Object.assign({},o.f))}${o.hair?HAIRS[o.hair[0]](...o.hair.slice(1)):""}${o.top||""}</g>`+(o.step?"</g>":""))};
  const collar=W("#faf6ea","M-6.6 -64L0 -58L6.6 -64L4 -68H-4Z"),scarf=c=>W(c,"M-9.4 -67Q0 -61 9.4 -67L10 -61.4Q0 -55 -10 -61.4Z"),tails=c=>W(c,"M3 -62L9 -40L3.6 -38.4L-2 -60Z");
  const buttons=D("M2.4 -52v.1M2.4 -45v.1M2.4 -38v.1",1.8);
  /* Scrooge by day: a black coat, bald on top; by night: nightgown, plum dressing-gown, nightcap */
@@ -56,7 +60,7 @@
    over:W(bs,"M-12.8 -44Q0 -40 12.8 -44L13 -39Q0 -35 -13 -39Z")+[[-9,-23,"#bb4540"],[-4,-21,"#d9b25c"],[1,-20.6,"#6f8fa0"],[6,-21.4,"#bb4540"],[10,-23,"#d9b25c"]].map(([X,Y,c])=>`<circle cx="${X}" cy="${Y}" r="2" style="fill:${c};stroke:${INK};stroke-width:.5"/>`).join("")},o));
  const cap=(x,y,r,s)=>G(`translate(${x} ${y}) rotate(${r||0}) scale(${s||1})`,W("#9c9a90","M0 -16L10 8H-10Z")+W(rd,"M-10 6H10V9H-10Z")+C("qk",0,-17,1.8));
  /* the Ghost of Christmas Present: a jolly giant in a green robe bordered with white fur, a holly wreath, dark brown curls */
- const present=(x,y,s,o)=>fig(x,y,s,Object.assign({kind:"gown",w:17,coat:"#4f7a5c",foot:SKIN,hr:12.6,hy:-80,hair:["none"],f:{},
+ const present=(x,y,s,o)=>fig(x,y,s,Object.assign({kind:"gown",still:1,w:17,coat:"#4f7a5c",foot:SKIN,hr:12.6,hy:-80,hair:["none"],f:{},
    behind:W(HAIR,"M-11 -8C-20 -6 -20 4 -16 8C-20 14 -14 22 -8 20H8C14 22 20 14 16 8C20 4 20 -6 11 -8Z"),
    over:W(SKIN,"M-7 -64L0 -40L7 -64Z")+D("M-8 -65L0 -39L8 -65",4.8)+D("M-8 -65L0 -39L8 -65",3.4,WHT)+D("M0 -39V-3",4.8)+D("M0 -39V-3",3.4,WHT)+W(WHT,"M-23 -5Q0 -1 23 -5L23.4 0Q0 4 -23.4 0Z"),
    top:W(HAIR,"M-10 3C-9 16 -4 20 0 20S9 16 10 3C8 8 5 8.6 3 7.4Q0 6 -3 7.4C-5 8.6 -8 8 -10 3Z")+W("#6b2320","M-4.4 8.6H4.4Q4 13.6 0 13.6T-4.4 8.6Z")+W(HAIR,"M-12 -1C-14 -14 14 -14 12 -1C8 -6 4 -7 0 -7S-8 -6 -12 -1Z")+[-10,-4,3,9].map((X,i)=>sprig(X,-9-(i%3?3:0),.24,(X)*4)).join("")},o));
@@ -80,10 +84,10 @@
  const snowy=y=>`<rect y="${y}" width="360" height="${190-y}" style="fill:${SNOW}"/>`+D(`M0 ${y+12}Q90 ${y+4} 180 ${y+11}T360 ${y+8}M0 ${y+30}Q110 ${y+22} 220 ${y+30}T360 ${y+27}`,.55);
  const nightSky=(y,c)=>`<rect width="360" height="${y}" style="fill:${c||"#7e919b"};opacity:.85"/>`+hl(0,360,4,y-4,3.4,.7,.12);
  const grate=(x,y,w,h,fire)=>W(st,`M${x} ${y}H${x+w}V${y+h}H${x}Z`)+hatch(`M${x+w-8} ${y}H${x+w}V${y+h}H${x+w-8}Z`,.5)+W("#e2d6b7",`M${x-6} ${y-8}H${x+w+6}V${y+1}H${x-6}Z`)+W("#2f2c28",`M${x+12} ${y+16}H${x+w-12}V${y+h}H${x+12}Z`)
-  +(fire?glow(x+w/2,y+h-20,fire>1?36:20,.36,"#e8a94a")+at(x+w/2,y+h-(fire>1?18:12),fire>1?.72:.42,S.flame()):"")+D(`M${x+15} ${y+h-6}H${x+w-15}M${x+15} ${y+h-11}H${x+w-15}`,1.8,"#8c8a80");
+  +(fire?glow(x+w/2,y+h-20,fire>1?36:20,.36,"#e8a94a")+`<g class="mv-fl">${at(x+w/2,y+h-(fire>1?18:12),fire>1?.72:.42,S.flame())}</g>`:"")+D(`M${x+15} ${y+h-6}H${x+w-15}M${x+15} ${y+h-11}H${x+w-15}`,1.8,"#8c8a80");
  const shelf=(x,y,w,n)=>W(wd,`M${x} ${y}H${x+w}V${y+4}H${x}Z`)+Array.from({length:n},(_,i)=>{const bw=(w-6)/n,c=["#7d4a55","#4e6f58","#8a6646","#5c6f7a","#a08c5a"][i*7%5],h=[17,20,15,19,16][i*3%5];return W(c,`M${f(x+3+i*bw)} ${y}V${y-h}H${f(x+3+(i+1)*bw-1)}V${y}Z`)+D(`M${f(x+4+i*bw)} ${y-h+4}h${f(bw-3)}`,.7,"#e4d6ae")}).join("");
  const opendoor=(x,y,w,h,out)=>W("#5c4637",`M${x-5} ${y+h}V${y-6}H${x+w+5}V${y+h}Z`)+W("#a9bac2",`M${x} ${y+h}V${y}H${x+w}V${y+h}Z`)+(out||"")+D(`M${x} ${y+h}V${y}H${x+w}V${y+h}`,1.2);
- const flakes=(x,y,w,h,n,seed)=>{let o="",r=seed||5;const R=()=>{r=(r*9301+49297)%233280;return r/233280};for(let i=0;i<n;i++)o+=`<circle cx="${f(x+R()*w)}" cy="${f(y+R()*h)}" r="${f(.9+R()*1.3)}" style="fill:${SNOW};stroke:${INK};stroke-width:.25"/>`;return o};
+ const flakes=(x,y,w,h,n,seed)=>{let o="",r=seed||5;const R=()=>{r=(r*9301+49297)%233280;return r/233280};for(let i=0;i<n;i++)o+=`<circle cx="${f(x+R()*w)}" cy="${f(y+R()*h)}" r="${f(.9+R()*1.3)}" style="fill:${SNOW};stroke:${INK};stroke-width:.25"/>`;return `<g class="mv-sn">${o}</g>`};
  const table=(x,y,w,h)=>W(wd,`M${x} ${y}H${x+w}V${y+6}H${x}Z`)+W(wd,`M${x+4} ${y+6}H${x+9}V${y+h}H${x+4}ZM${x+w-9} ${y+6}H${x+w-4}V${y+h}H${x+w-9}Z`);
  const chair=(x,y,c,fl)=>G(`translate(${x} ${y}) scale(${fl?-1:1} 1)`,W(c,"M-22 -76C-24 -84 14 -84 12 -76L10 -34H-20Z")+hatch("M4 -82Q12 -82 12 -76L10 -34H3Z",.45)+W(c,"M-24 -44H24C28 -44 28 -34 24 -34H20V-14H-22V-34H-24C-28 -34 -28 -44 -24 -44Z")+D("M-18 -14V0M16 -14V0",3.4));
  const spire=(x,y,c)=>W(c,`M${x-14} ${y}V${y-62}H${x+14}V${y}ZM${x-14} ${y-62}L${x} ${y-94}L${x+14} ${y-62}Z`)+D(`M${x} ${y-94}v-9M${x-3.6} ${y-99}h7.2`,1.4)+W("#46525a",`M${x-5} ${y-40}v-10a5 5 0 0 1 10 0v10Z`);
@@ -193,7 +197,7 @@
   +house(234,120,40,mix(cr,86),{brick:0,pots:[246,330],rows:[52,82],cols:4,ww:14,lit:[2,4]}).replace(/214/g,"152")+W("#5c4637","M244 152V104H300V152Z")+W(cr,"M246 106H298V115H246Z")+`<text x="272" y="113" text-anchor="middle" style="font:700 6.6px Georgia,serif;letter-spacing:1px;fill:${INK}">BAKER</text>`+W("#e8a94a","M250 118H294V148H250Z")+glow(272,134,22,.4)+door(314,110,20,42,"#4e6f58",1)
   +snowCap(4,118,96,2.6,3)+snowCap(242,302,104,2.4,6)+snowy(152)
   /* a snowball, a shovel, a dinner on its way to the baker's */
-  +fig(162,174,.72,{coat:"#8a6646",hair:["flat",BLK],la:[-9,-20,-58,-29,-68],ra:[9,18,-46,14,-34],mid:scarf("#6f8fa0"),f:{grin:1,look:-2},step:3})+`<circle cx="137" cy="116" r="3.6" style="fill:${SNOW};stroke:${INK};stroke-width:.8"/>`+""
+  +fig(162,174,.72,{coat:"#8a6646",hair:["flat",BLK],la:[-9,-20,-58,-29,-68],ra:[9,18,-46,14,-34],mid:scarf("#6f8fa0"),f:{grin:1,look:-2},step:3,still:1})+`<circle cx="137" cy="116" r="3.6" style="fill:${SNOW};stroke:${INK};stroke-width:.8"/>`+""
   +fig(124,178,.68,{coat:"#5c6f7a",hair:["hat","#6d675c"],flip:1,la:[-9,-15,-46,-8,-36],ra:[9,18,-62,14,-74],f:{grin:1}})
   +fig(268,178,.84,{kind:"dress",coat:"#7a5568",hair:["bonnet","#8a6646","#99724a"],la:[-8,-15,-46,-3,-42],ra:[8,15,-46,6,-42],over:W("#8a5a70","M-11 -62Q0 -70 11 -62L15 -34Q0 -26 -15 -34Z"),f:{look:2}})+G("translate(270 142)",W(WHT,"M-15 -2Q0 6 15 -2L12 5H-12Z")+W("#a8805a","M-11 -2C-10 -11 10 -11 11 -2Z")+D("M-5 -11q-2 -4 0 -7M3 -11q-2 -4 0 -7",.9))
   /* the Spirit, sprinkling from his torch */
@@ -356,7 +360,7 @@
    +`<g class="wn-blind${who?" up":""}">`+W("#f3e3b8",`M${x} ${y-2}H${x+w}V${y+h-14}H${x}Z`)+hl(x+4,x+w-4,y+14,y+h-20,17,.3,.35)+W("#d9c08a",`M${x} ${y+h-20}H${x+w}V${y+h-12}H${x}Z`)+D(`M${x+w/2} ${y+h-12}v11`,1)+C("qr",x+w/2,y+h+1,2.8)+"</g></g>");
   /* the frame, its glazing bars only while the sash is shut */
   b.push(D(`M${x} ${y}H${x+w}V${y+h}H${x}Z`,7)+D(`M${x} ${y}H${x+w}V${y+h}H${x}Z`,4.6,"#f1ead6")+(who?"":D(`M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}`,4.4)+D(`M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}`,2.4,"#f1ead6")));
-  b.push(W("#d8ccb0",`M${x-14} ${y-20}H${x+w+14}V${y-5}H${x-14}Z`)+snowCap(x-16,x+w+16,y-20,6)+W("#d8ccb0",`M${x-16} ${y+h+4}H${x+w+16}V${y+h+15}H${x-16}Z`)+snowCap(x-18,x+w+18,y+h+4,7));
+  b.push(W("#d8ccb0",`M${x-14} ${y-20}H${x+w+14}V${y-5}H${x-14}Z`)+snowCap(x-16,x+w+16,y-20,6,3)+W("#d8ccb0",`M${x-16} ${y+h+4}H${x+w+16}V${y+h+15}H${x-16}Z`)+snowCap(x-18,x+w+18,y+h+4,7,5));
   b.push(at(48,132,.92,S.wreath())+at(312,132,.92,S.wreath()));
   /* somebody is speaking behind the blind */
   if(!who)b.push(`<g class="wn-say">${D("M274 50q7 9 0 18M284 43q12 16 0 32M294 36q17 23 0 46",2.6,"#f3e3b8")}</g>`);
@@ -366,7 +370,7 @@
   b.push(`<rect width="300" height="330" style="fill:${lit?"#66798a":"#55646f"}"/>`+hl(0,300,6,250,4,.7,.12));
   if(lit)b.push(`${halo("ld-g")}<circle class="an-gl" cx="196" cy="78" r="190" style="fill:url(#ld-g);opacity:.8"/>`);
   /* a row of houses across the way */
-  b.push([[-6,150,74],[66,122,60],[214,136,58],[262,112,60]].map(([X,H,w],i)=>W(["#7a6a62","#6a6f72","#74665c","#6b6a66"][i],`M${X} 286V${286-H}L${X+w/2} ${286-H-26}L${X+w} ${286-H}V286Z`)+snowCap(X+4,X+w-4,286-H-3,4)
+  b.push([[-6,150,74],[66,122,60],[214,136,58],[262,112,60]].map(([X,H,w],i)=>W(["#7a6a62","#6a6f72","#74665c","#6b6a66"][i],`M${X} 286V${286-H}L${X+w/2} ${286-H-26}L${X+w} ${286-H}V286Z`)+snowCap(X+4,X+w-4,286-H-3,4,i+2)
    +[0,1].map(r=>[0,1].map(c=>`<rect x="${X+12+c*(w-36)}" y="${286-H+18+r*38}" width="13" height="19" style="fill:${lit?LIT:"#3c4850"};stroke:${INK};stroke-width:1"/>`).join("")).join("")).join(""));
   b.push(`<path d="M0 286Q80 274 160 283T300 280V330H0Z" style="fill:${SNOW};stroke:${INK};stroke-width:1"/>`);
   /* the lamp-post, with a bar for the ladder to lean on */

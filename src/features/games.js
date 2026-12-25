@@ -39,7 +39,7 @@ const gtable=(pic,body)=>pic?`<div class="gt"><div class="gt-pic">${pic}</div><d
 const gtSlide=(ref,lit,cap,still)=>{const [n,k]=String(ref||"").split("."),s=ref?slideArt(n,k):"";return s?`<figure class="gt-sl${lit?" lit":""}${still?"":" in"}">${s}<figcaption>${lit&&cap?cap:lit?"":"The slide comes into focus when you answer."}</figcaption></figure>`:""};
 const gtWhere=id=>{const p=partOf(id),q=QUOTE(id);return p?`${esc(actLabel(q.act))}: ${esc(p.t)}`:esc(actLabel(q.act))};
 const CANDLE=k=>`<svg viewBox="0 0 14 34" class="gc gc-${k}" aria-hidden="true" focusable="false">${k==="on"?'<path class="gc-f" d="M7 1C10 6 11 8 10 11C9 14 5 14 4 11C3 8 4 6 7 1Z"/>':k==="off"?'<path class="gc-s" d="M7 12C4 9 10 7 7 3"/>':""}<path class="gc-w" d="M7 12V16"/><path class="gc-b" d="M4 16H10V31H4Z"/><path class="gc-d" d="M1.500 31H12.500V33H1.500Z"/></svg>`;
-const gtCandles=(log,n,big)=>`<span class="gcs${big?" big":""}" role="img" aria-label="${log.filter(Boolean).length} right so far, out of ${log.length}">${Array.from({length:n},(_,i)=>CANDLE(i<log.length?(log[i]?"on":"off"):i===log.length&&!big?"now":"no")).join("")}</span>`;
+const gtCandles=(log,n,big,at)=>`<div class="gcs-p${big?" big":""}"><span class="gcs" role="img" aria-label="${log.filter(Boolean).length} right so far, out of ${log.length}">${Array.from({length:n},(_,i)=>CANDLE(i<log.length?(log[i]?"on":"off"):i===log.length&&at>i?"now":"no")).join("")}</span>${big?"":`<span class="gcs-n">Question ${at} of ${n}</span>`}</div>`;
 /* what to play next: the first game nobody has scored in yet, from a short list that suits this one */
 const GT_NEXT={who:["gap","link","order"],gap:["prompt","who","link"],prompt:["gap","who","cards"],tf:["order","who","yesno"],order:["thennow","tf","link"],link:["pick","ladder","who"],grade:["ladder","pick","gap"],chain:["who","prompt","gap"],review:["yesno","link","order"]};
 const gtNext=k=>{const l=(GT_NEXT[k]||["who"]).map(x=>gameCards.find(c=>c[0]===x)).filter(c=>c&&c[3]());return l.find(c=>!c[4]())||l[0]};
@@ -64,7 +64,7 @@ VIEW_GAMES.who=()=>{
   const st=gstate("who",()=>({list:shuffle(gamePool()).slice(0,8),i:0,score:0,ans:null,log:[]}));
   if(st.i>=st.list.length)return `${gameHead("Who said it?","")}${gtEnd({k:"who",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ)})}`;
   const id=st.list[st.i];
-  return `${gameHead("Who said it?","Somebody is talking behind the blind. Work out who, and it goes up.")}<section class="panel flat">${gtCandles(st.log,st.list.length)}${whoQ(id,st.ans,"whoAns",`<div class="row"><button type="button" class="btn pri" data-act="whoNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
+  return `${gameHead("Who said it?","Somebody is talking behind the blind. Work out who, and it goes up.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${whoQ(id,st.ans,"whoAns",`<div class="row"><button type="button" class="btn pri" data-act="whoNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
 ACT.whoAns=b=>{const st=GS.who;if(!st||st.ans!=null)return;const id=st.list[st.i],ok=b.dataset.k===QUOTE(id).who;st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;mark("who."+id,ok);rerender()};
 ACT.whoNext=()=>{const st=GS.who;st.i++;st.ans=null;if(st.i>=st.list.length){if(st.score===st.list.length&&st.list.length>=8)eggDo("perfect-who");const p=nb("play.who")||{};nbSet("play.who",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 ACT.gameAgain=b=>{delete GS[b.dataset.k];rerender()};
@@ -115,6 +115,6 @@ VIEW_GAMES.tf=()=>{
   const st=gstate("tf",()=>({list:shuffle(TF_L.map((_,i)=>i)).filter(i=>!S.first||!TF_L[i].m||frAllowed(TF_L[i].m[0])).slice(0,12),i:0,score:0,ans:null,log:[]}));
   if(st.i>=st.list.length){return `${gameHead("True or false","")}${gtEnd({k:"tf",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(x=>`<li><b>${rich(tfOf(TF_L[x]).s)}</b><span>${rich(tfOf(TF_L[x]).why)}</span></li>`)})}`}
   const i=st.list[st.i],t=tfOf(TF_L[i]);
-  return `${gameHead("True or false","Did it happen in the novella? If not, say humbug.")}<section class="panel flat">${gtCandles(st.log,st.list.length)}${tfQ(TF_L[i],st.ans,"tfAns",`<div class="row"><button type="button" class="btn pri" data-act="tfNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
+  return `${gameHead("True or false","Did it happen in the novella? If not, say humbug.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${tfQ(TF_L[i],st.ans,"tfAns",`<div class="row"><button type="button" class="btn pri" data-act="tfNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
 ACT.tfAns=b=>{const st=GS.tf;if(st.ans!=null)return;const i=st.list[st.i],ok=b.dataset.k===String(tfOf(TF_L[i]).a);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;mark("tf."+i,ok);rerender()};
 ACT.tfNext=()=>{const st=GS.tf;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.tf")||{};nbSet("play.tf",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};

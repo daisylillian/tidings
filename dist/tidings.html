@@ -4080,9 +4080,10 @@ html[data-calm] .hf{animation:none}@media (prefers-reduced-motion:reduce){.hf{an
 .gt-pic{min-width:0}
 .gt-pic>svg{display:block;width:100%;height:auto}
 .gt-b{min-width:0}.gt-b>:first-child{margin-top:0}
-@media (max-width:859px){.gt-pic{max-width:380px;margin-inline:auto;width:100%}.gt-pic>.gt-lad{max-width:210px;margin-inline:auto}}
+@media (max-width:859px){.gt-pic{max-width:340px;margin-inline:auto;width:100%}.gt-pic>.gt-lad{max-width:190px;margin-inline:auto}}
+@media (max-width:560px){.gt{gap:10px}.gt-pic{max-width:236px}.gt-sl .slide{border-width:5px}.gt-pic figcaption{margin-top:3px;font-size:.89rem}.gt .choices{grid-template-columns:1fr 1fr}.gt .lk-ch,.gt .choices:has(.opt:only-child){grid-template-columns:1fr}}
 @media (min-width:860px){.gt{grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:28px;align-items:start}.gt-pic>.gt-lad{max-height:440px}
- .gcs:not(.big){margin-top:-10px;margin-bottom:10px}}
+ .gcs-p:not(.big){margin-top:-10px;margin-bottom:10px}}
 .gt .choices{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .gt .game-q.quote .q-text.q-text{font-size:clamp(1.35rem,2.5vw,1.9rem)!important;line-height:1.28!important}.gt .game-q{border-top:0;padding-top:0}
 .gt .tf-s{font-family:var(--f-poster);font-size:clamp(1.35rem,2.3vw,1.8rem);line-height:1.25;margin:0 0 16px;text-wrap:balance}
@@ -4097,7 +4098,8 @@ html[data-calm] .hf{animation:none}@media (prefers-reduced-motion:reduce){.hf{an
 @keyframes gt-focus{from{filter:blur(9px) saturate(.55) brightness(.86);transform:scale(1.06)}to{filter:none;transform:none}}
 
 /* candles */
-.gcs{display:flex;flex-wrap:wrap;gap:5px 7px;margin:0 0 14px;align-items:flex-end}
+.gcs-p{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 14px;margin:0 0 14px}.gcs-n{color:var(--muted);font-size:.92rem;line-height:1.2}
+.gcs{display:flex;flex-wrap:wrap;gap:5px 7px;align-items:flex-end}
 .gc{width:12px;height:29px;overflow:visible}
 .gc-b{fill:var(--paper);stroke:var(--muted);stroke-width:1}
 .gc-w{stroke:var(--ink);stroke-width:1.1;fill:none}.gc-d{fill:var(--muted)}
@@ -4107,7 +4109,7 @@ html[data-calm] .hf{animation:none}@media (prefers-reduced-motion:reduce){.hf{an
 .gc-now .gc-b{stroke:var(--red);stroke-width:1.8}.gc-now .gc-d{fill:var(--red)}
 .gc-no{opacity:.62}
 .gcs>:nth-child(2n) .gc-f{animation-delay:-.9s}.gcs>:nth-child(3n) .gc-f{animation-delay:-1.7s}
-.gcs.big{justify-content:center;gap:8px 12px;margin:4px 0 6px}.gcs.big .gc{width:19px;height:46px}
+.gcs-p.big{justify-content:center;margin:4px 0 6px}.big>.gcs{justify-content:center;gap:8px 12px}.big .gc{width:19px;height:46px}
 @keyframes gc-lick{0%,100%{transform:none}35%{transform:scale(.88,1.08) skewX(3deg)}70%{transform:scale(1.06,.94) skewX(-3deg)}}
 
 /* the end of a game */
@@ -4184,10 +4186,20 @@ html[data-calm] .hf{animation:none}@media (prefers-reduced-motion:reduce){.hf{an
 .qz-g li{width:clamp(46px,8vw,84px);opacity:calc(.3 + .7*var(--k));transform:translateY(calc((1 - var(--k))*8px)) scale(calc(.86 + .14*var(--k)));transition:opacity .4s,transform .4s}
 .qz-g svg{display:block;width:100%;height:auto}
 
-html[data-calm] :is(.gt-sl.lit.in .slide svg,.gc-f,.wn-blind.up,.wn-say path,.gap-fill,.ld-man,.lk-two.on>svg,.og-t){animation:none}
+/* ---------- the slides move a little when they are the thing you are looking at: the lantern show, a slide in focus, a moment under the pointer ---------- */
+:is(.ln-pic,.gt-sl.lit,.mo:hover,.tl-card:hover) .mv-fl,.gt-lad .mv-fl{transform-box:fill-box;transform-origin:50% 100%;animation:gc-lick 2.4s ease-in-out infinite}
+:is(.ln-pic,.gt-sl.lit,.mo:hover,.tl-card:hover) .mv-ar,.gt-lad .mv-ar{animation:mv-ar 3.8s ease-in-out infinite}
+:is(.ln-pic,.gt-sl.lit,.mo:hover,.tl-card:hover) .mv-wk{transform-origin:0 0;animation:mv-wk 2.2s ease-in-out infinite}
+:is(.ln-pic,.gt-sl.lit,.mo:hover,.tl-card:hover) .mv-sn>*,:is(.gt-win,.gt-lad) .mv-sn>*{animation:mv-sn 7s linear infinite}
+.mv-sn>:nth-child(3n+1){animation-delay:-2.3s!important}.mv-sn>:nth-child(3n+2){animation-delay:-4.9s!important}.mv-sn>:nth-child(5n){animation-duration:9s!important}
+@keyframes mv-ar{0%,55%,100%{transform:none}70%{transform:rotate(-6deg)}85%{transform:rotate(2deg)}}
+@keyframes mv-wk{0%,100%{transform:rotate(-1.6deg)}50%{transform:translateY(-1px) rotate(1.6deg)}}
+@keyframes mv-sn{0%{transform:translate(-3px,-14px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(4px,16px);opacity:0}}
+
+html[data-calm] :is(.gt-sl.lit.in .slide svg,.gc-f,.wn-blind.up,.wn-say path,.gap-fill,.ld-man,.lk-two.on>svg,.og-t,.mv-fl,.mv-ar,.mv-wk,.mv-sn>*){animation:none!important}
 html[data-calm] :is(.qz-g li,.ord-card .slide svg){transition:none}
-@media (prefers-reduced-motion:reduce){:is(.gt-sl.lit.in .slide svg,.gc-f,.wn-blind.up,.wn-say path,.gap-fill,.ld-man,.lk-two.on>svg,.og-t){animation:none}:is(.qz-g li,.ord-card .slide svg){transition:none}}
-@media print{.gt-pic,.gcs,.lk-two{display:none}.gt{display:block}}
+@media (prefers-reduced-motion:reduce){:is(.gt-sl.lit.in .slide svg,.gc-f,.wn-blind.up,.wn-say path,.gap-fill,.ld-man,.lk-two.on>svg,.og-t,.mv-fl,.mv-ar,.mv-wk,.mv-sn>*){animation:none!important}:is(.qz-g li,.ord-card .slide svg){transition:none}}
+@media print{.gt-pic,.gcs-p,.lk-two{display:none}.gt{display:block}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -5038,7 +5050,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
  const swag=(x0,x1,y,dip,n)=>{let o=`<path d="M${x0} ${y}Q${(x0+x1)/2} ${y+dip*2} ${x1} ${y}" style="fill:none;stroke:#4f7a5c;stroke-width:3.4"/>`+D(`M${x0} ${y}Q${(x0+x1)/2} ${y+dip*2} ${x1} ${y}`,.5);for(let i=0;i<=n;i++){const t=i/n,X=x0+(x1-x0)*t,Y=y+dip*4*t*(1-t);o+=sprig(f(X),f(Y),.34,(t-.5)*70)}return o};
  const floor=(y,c)=>W(c||"var(--wa-wood)",`M0 ${y}H360V190H0Z`)+hl(2,358,y+6,188,7,.4,.4)+[40,120,210,300,80,170,260,330].map((x,i)=>D(`M${x} ${y+6+(i%4)*7}v7`,.4)).join("");
  const pc=(k,b)=>{const id="pc-c-"+k;return plate(360,190,`<g clip-path="url(#${id})">${b}</g>`+D("M5 5H355V185H5Z",1.3)+D("M8.4 8.4H351.6V181.6H8.4Z",.5),{norule:true,cls:"st-title st-pc"}).replace("<rect",`<defs><clipPath id="${id}"><path d="M10 10H350V180H10Z"/></clipPath></defs><rect`)};
- const candle2=(x,y,h)=>`<circle class="an-gl" cx="${x}" cy="${y-h-8}" r="22" style="fill:${LIT};opacity:.3"/>`+W("#f3edda",`M${x-3.4} ${y}V${y-h}H${x+3.4}V${y}Z`)+P("qg",`M${x} ${y-h-14}C${x+3.6} ${y-h-8} ${x+4} ${y-h-5} ${x+3} ${y-h-3}A3.4 3.4 0 0 1 ${x-3} ${y-h-3}C${x-4} ${y-h-5} ${x-3} ${y-h-9} ${x} ${y-h-14}Z`)+W("var(--wa-brass)",`M${x-8} ${y}H${x+8}L${x+6} ${y+4}H${x-6}Z`);
+ const candle2=(x,y,h)=>`<circle class="an-gl" cx="${x}" cy="${y-h-8}" r="22" style="fill:${LIT};opacity:.3"/>`+W("#f3edda",`M${x-3.4} ${y}V${y-h}H${x+3.4}V${y}Z`)+`<g class="mv-fl">`+P("qg",`M${x} ${y-h-14}C${x+3.6} ${y-h-8} ${x+4} ${y-h-5} ${x+3} ${y-h-3}A3.4 3.4 0 0 1 ${x-3} ${y-h-3}C${x-4} ${y-h-5} ${x-3} ${y-h-9} ${x} ${y-h-14}Z`)+"</g>"+W("var(--wa-brass)",`M${x-8} ${y}H${x+8}L${x+6} ${y+4}H${x-6}Z`);
  ART.pcard={};
  /* the preface: the ghost of an idea getting up out of the book */
  ART.pcard.p=pc("p",W(mix("var(--wa-green)",46),"M0 0H360V134H0Z",";stroke:none")+vl(6,354,0,134,12,.35)
@@ -5145,7 +5157,10 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
 
  /* ---------- people ---------- */
  const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" style="fill:${SKIN};stroke:${INK};stroke-width:1"/>`;
- const arm=(a,c,w)=>limb(`M${a[0]} -59L${a[1]} ${a[2]}L${a[3]} ${a[4]}`,w||5.4,c)+hand(f(a[3]+(a[3]-a[1])/Math.hypot(a[3]-a[1],a[4]-a[2])*2.2),f(a[4]+(a[4]-a[2])/Math.hypot(a[3]-a[1],a[4]-a[2])*2.2));
+ /* what moves in a slide (c23-games.css): a raised arm waves or points (mv-ar), somebody walking rocks (mv-wk), flames (mv-fl) and
+    snow (mv-sn). Everything else stays still, as in a real slide with one moving slip of glass. */
+ const arm=(a,c,w)=>a[4]<-49?`<g class="mv-ar" style="transform-origin:${a[0]}px -59px">${arm0(a,c,w)}</g>`:arm0(a,c,w);
+ const arm0=(a,c,w)=>limb(`M${a[0]} -59L${a[1]} ${a[2]}L${a[3]} ${a[4]}`,w||5.4,c)+hand(f(a[3]+(a[3]-a[1])/Math.hypot(a[3]-a[1],a[4]-a[2])*2.2),f(a[4]+(a[4]-a[2])/Math.hypot(a[3]-a[1],a[4]-a[2])*2.2));
  const SHAPE={
   coat:(w,h)=>`M${-w*.82} -61C${-w*.5} -68 ${w*.5} -68 ${w*.82} -61C${w+2} -50 ${w+2} -40 ${w} ${h}Q0 ${h+3} ${-w} ${h}C${-w-2} -40 ${-w-2} -50 ${-w*.82} -61Z`,
   gown:(w)=>`M${-w*.82} -61C${-w*.5} -68 ${w*.5} -68 ${w*.82} -61C${w+3} -44 ${w+5} -20 ${w+6} -1H${-w-6}C${-w-5} -20 ${-w-3} -44 ${-w*.82} -61Z`,
@@ -5166,10 +5181,11 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
  const fig=(x,y,s,o)=>{const w=o.w||11,k=o.kind||"coat",h=o.hem||-30,leg=o.legs||"#5d5a52",ft=o.foot||"#3d3a35",st2=o.step||0,hr=o.hr||11.4,hy=o.hy||-79;
   const legs=k==="coat"?limb(`M-5 ${h+2}L${-6-st2} -4`,5.6,leg)+limb(`M5 ${h+2}L${6+st2} -4`,5.6,leg)+limb(`M${-6-st2} -2.4L${-9-st2} -2`,4.4,ft)+limb(`M${6+st2} -2.4L${9.6+st2} -2`,4.4,ft):o.feet===0?"":limb("M-5 -1.4h-3",4,ft)+limb("M5 -1.4h3",4,ft);
   const d=SHAPE[k](w,h);
-  return G(`translate(${x} ${y}) scale(${o.flip?-s:s} ${s})`,(o.under||"")+(o.back?arm(o.back,o.sleeve||o.coat):"")+legs+W(o.coat,d)+(k==="dress"?D("M-13 -22C-17 -14 -18 -7 -18 -1M0 -40V-1M13 -22C17 -14 18 -7 18 -1M-7 -43H7",.7):k==="gown"?D("M-5 -40C-6 -24 -7 -12 -7 -2M5 -40C6 -24 7 -12 7 -2",.7):D(`M0 -61V${h+1}`,.7))
+  const arms=o.still?arm0:arm;
+  return G(`translate(${x} ${y}) scale(${o.flip?-s:s} ${s})`,(o.step?`<g class="mv-wk">`:"")+(o.under||"")+(o.back?arms(o.back,o.sleeve||o.coat):"")+legs+W(o.coat,d)+(k==="dress"?D("M-13 -22C-17 -14 -18 -7 -18 -1M0 -40V-1M13 -22C17 -14 18 -7 18 -1M-7 -43H7",.7):k==="gown"?D("M-5 -40C-6 -24 -7 -12 -7 -2M5 -40C6 -24 7 -12 7 -2",.7):D(`M0 -61V${h+1}`,.7))
    +hatch(k==="dress"?"M6 -60L9 -61L8 -44C18 -34 24 -18 25 0H15C15 -18 11 -36 4 -44Z":`M${w*.3} -64Q${w*.7} -64 ${w*.82} -61C${w+3} -46 ${w+3} -30 ${w} ${k==="gown"?-1:h}H${w*.4}C${w*.9} -30 ${w*.8} -50 ${w*.3} -64Z`,.42)
-   +(o.over||"")+(o.la===0?"":arm(o.la||[-w*.8,-w-4,-47,-w-2,-34],o.sleeve||o.coat))+(o.ra===0?"":arm(o.ra||[w*.8,w+4,-47,w+2,-34],o.sleeve||o.coat))
-   +(o.mid||"")+`<g transform="translate(${o.hx||0} ${hy})">${o.behind||""}${face(0,0,hr,Object.assign({},o.f))}${o.hair?HAIRS[o.hair[0]](...o.hair.slice(1)):""}${o.top||""}</g>`)};
+   +(o.over||"")+(o.la===0?"":arms(o.la||[-w*.8,-w-4,-47,-w-2,-34],o.sleeve||o.coat))+(o.ra===0?"":arms(o.ra||[w*.8,w+4,-47,w+2,-34],o.sleeve||o.coat))
+   +(o.mid||"")+`<g transform="translate(${o.hx||0} ${hy})">${o.behind||""}${face(0,0,hr,Object.assign({},o.f))}${o.hair?HAIRS[o.hair[0]](...o.hair.slice(1)):""}${o.top||""}</g>`+(o.step?"</g>":""))};
  const collar=W("#faf6ea","M-6.6 -64L0 -58L6.6 -64L4 -68H-4Z"),scarf=c=>W(c,"M-9.4 -67Q0 -61 9.4 -67L10 -61.4Q0 -55 -10 -61.4Z"),tails=c=>W(c,"M3 -62L9 -40L3.6 -38.4L-2 -60Z");
  const buttons=D("M2.4 -52v.1M2.4 -45v.1M2.4 -38v.1",1.8);
  /* Scrooge by day: a black coat, bald on top; by night: nightgown, plum dressing-gown, nightcap */
@@ -5185,7 +5201,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
    over:W(bs,"M-12.8 -44Q0 -40 12.8 -44L13 -39Q0 -35 -13 -39Z")+[[-9,-23,"#bb4540"],[-4,-21,"#d9b25c"],[1,-20.6,"#6f8fa0"],[6,-21.4,"#bb4540"],[10,-23,"#d9b25c"]].map(([X,Y,c])=>`<circle cx="${X}" cy="${Y}" r="2" style="fill:${c};stroke:${INK};stroke-width:.5"/>`).join("")},o));
  const cap=(x,y,r,s)=>G(`translate(${x} ${y}) rotate(${r||0}) scale(${s||1})`,W("#9c9a90","M0 -16L10 8H-10Z")+W(rd,"M-10 6H10V9H-10Z")+C("qk",0,-17,1.8));
  /* the Ghost of Christmas Present: a jolly giant in a green robe bordered with white fur, a holly wreath, dark brown curls */
- const present=(x,y,s,o)=>fig(x,y,s,Object.assign({kind:"gown",w:17,coat:"#4f7a5c",foot:SKIN,hr:12.6,hy:-80,hair:["none"],f:{},
+ const present=(x,y,s,o)=>fig(x,y,s,Object.assign({kind:"gown",still:1,w:17,coat:"#4f7a5c",foot:SKIN,hr:12.6,hy:-80,hair:["none"],f:{},
    behind:W(HAIR,"M-11 -8C-20 -6 -20 4 -16 8C-20 14 -14 22 -8 20H8C14 22 20 14 16 8C20 4 20 -6 11 -8Z"),
    over:W(SKIN,"M-7 -64L0 -40L7 -64Z")+D("M-8 -65L0 -39L8 -65",4.8)+D("M-8 -65L0 -39L8 -65",3.4,WHT)+D("M0 -39V-3",4.8)+D("M0 -39V-3",3.4,WHT)+W(WHT,"M-23 -5Q0 -1 23 -5L23.4 0Q0 4 -23.4 0Z"),
    top:W(HAIR,"M-10 3C-9 16 -4 20 0 20S9 16 10 3C8 8 5 8.6 3 7.4Q0 6 -3 7.4C-5 8.6 -8 8 -10 3Z")+W("#6b2320","M-4.4 8.6H4.4Q4 13.6 0 13.6T-4.4 8.6Z")+W(HAIR,"M-12 -1C-14 -14 14 -14 12 -1C8 -6 4 -7 0 -7S-8 -6 -12 -1Z")+[-10,-4,3,9].map((X,i)=>sprig(X,-9-(i%3?3:0),.24,(X)*4)).join("")},o));
@@ -5209,10 +5225,10 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
  const snowy=y=>`<rect y="${y}" width="360" height="${190-y}" style="fill:${SNOW}"/>`+D(`M0 ${y+12}Q90 ${y+4} 180 ${y+11}T360 ${y+8}M0 ${y+30}Q110 ${y+22} 220 ${y+30}T360 ${y+27}`,.55);
  const nightSky=(y,c)=>`<rect width="360" height="${y}" style="fill:${c||"#7e919b"};opacity:.85"/>`+hl(0,360,4,y-4,3.4,.7,.12);
  const grate=(x,y,w,h,fire)=>W(st,`M${x} ${y}H${x+w}V${y+h}H${x}Z`)+hatch(`M${x+w-8} ${y}H${x+w}V${y+h}H${x+w-8}Z`,.5)+W("#e2d6b7",`M${x-6} ${y-8}H${x+w+6}V${y+1}H${x-6}Z`)+W("#2f2c28",`M${x+12} ${y+16}H${x+w-12}V${y+h}H${x+12}Z`)
-  +(fire?glow(x+w/2,y+h-20,fire>1?36:20,.36,"#e8a94a")+at(x+w/2,y+h-(fire>1?18:12),fire>1?.72:.42,S.flame()):"")+D(`M${x+15} ${y+h-6}H${x+w-15}M${x+15} ${y+h-11}H${x+w-15}`,1.8,"#8c8a80");
+  +(fire?glow(x+w/2,y+h-20,fire>1?36:20,.36,"#e8a94a")+`<g class="mv-fl">${at(x+w/2,y+h-(fire>1?18:12),fire>1?.72:.42,S.flame())}</g>`:"")+D(`M${x+15} ${y+h-6}H${x+w-15}M${x+15} ${y+h-11}H${x+w-15}`,1.8,"#8c8a80");
  const shelf=(x,y,w,n)=>W(wd,`M${x} ${y}H${x+w}V${y+4}H${x}Z`)+Array.from({length:n},(_,i)=>{const bw=(w-6)/n,c=["#7d4a55","#4e6f58","#8a6646","#5c6f7a","#a08c5a"][i*7%5],h=[17,20,15,19,16][i*3%5];return W(c,`M${f(x+3+i*bw)} ${y}V${y-h}H${f(x+3+(i+1)*bw-1)}V${y}Z`)+D(`M${f(x+4+i*bw)} ${y-h+4}h${f(bw-3)}`,.7,"#e4d6ae")}).join("");
  const opendoor=(x,y,w,h,out)=>W("#5c4637",`M${x-5} ${y+h}V${y-6}H${x+w+5}V${y+h}Z`)+W("#a9bac2",`M${x} ${y+h}V${y}H${x+w}V${y+h}Z`)+(out||"")+D(`M${x} ${y+h}V${y}H${x+w}V${y+h}`,1.2);
- const flakes=(x,y,w,h,n,seed)=>{let o="",r=seed||5;const R=()=>{r=(r*9301+49297)%233280;return r/233280};for(let i=0;i<n;i++)o+=`<circle cx="${f(x+R()*w)}" cy="${f(y+R()*h)}" r="${f(.9+R()*1.3)}" style="fill:${SNOW};stroke:${INK};stroke-width:.25"/>`;return o};
+ const flakes=(x,y,w,h,n,seed)=>{let o="",r=seed||5;const R=()=>{r=(r*9301+49297)%233280;return r/233280};for(let i=0;i<n;i++)o+=`<circle cx="${f(x+R()*w)}" cy="${f(y+R()*h)}" r="${f(.9+R()*1.3)}" style="fill:${SNOW};stroke:${INK};stroke-width:.25"/>`;return `<g class="mv-sn">${o}</g>`};
  const table=(x,y,w,h)=>W(wd,`M${x} ${y}H${x+w}V${y+6}H${x}Z`)+W(wd,`M${x+4} ${y+6}H${x+9}V${y+h}H${x+4}ZM${x+w-9} ${y+6}H${x+w-4}V${y+h}H${x+w-9}Z`);
  const chair=(x,y,c,fl)=>G(`translate(${x} ${y}) scale(${fl?-1:1} 1)`,W(c,"M-22 -76C-24 -84 14 -84 12 -76L10 -34H-20Z")+hatch("M4 -82Q12 -82 12 -76L10 -34H3Z",.45)+W(c,"M-24 -44H24C28 -44 28 -34 24 -34H20V-14H-22V-34H-24C-28 -34 -28 -44 -24 -44Z")+D("M-18 -14V0M16 -14V0",3.4));
  const spire=(x,y,c)=>W(c,`M${x-14} ${y}V${y-62}H${x+14}V${y}ZM${x-14} ${y-62}L${x} ${y-94}L${x+14} ${y-62}Z`)+D(`M${x} ${y-94}v-9M${x-3.6} ${y-99}h7.2`,1.4)+W("#46525a",`M${x-5} ${y-40}v-10a5 5 0 0 1 10 0v10Z`);
@@ -5322,7 +5338,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   +house(234,120,40,mix(cr,86),{brick:0,pots:[246,330],rows:[52,82],cols:4,ww:14,lit:[2,4]}).replace(/214/g,"152")+W("#5c4637","M244 152V104H300V152Z")+W(cr,"M246 106H298V115H246Z")+`<text x="272" y="113" text-anchor="middle" style="font:700 6.6px Georgia,serif;letter-spacing:1px;fill:${INK}">BAKER</text>`+W("#e8a94a","M250 118H294V148H250Z")+glow(272,134,22,.4)+door(314,110,20,42,"#4e6f58",1)
   +snowCap(4,118,96,2.6,3)+snowCap(242,302,104,2.4,6)+snowy(152)
   /* a snowball, a shovel, a dinner on its way to the baker's */
-  +fig(162,174,.72,{coat:"#8a6646",hair:["flat",BLK],la:[-9,-20,-58,-29,-68],ra:[9,18,-46,14,-34],mid:scarf("#6f8fa0"),f:{grin:1,look:-2},step:3})+`<circle cx="137" cy="116" r="3.6" style="fill:${SNOW};stroke:${INK};stroke-width:.8"/>`+""
+  +fig(162,174,.72,{coat:"#8a6646",hair:["flat",BLK],la:[-9,-20,-58,-29,-68],ra:[9,18,-46,14,-34],mid:scarf("#6f8fa0"),f:{grin:1,look:-2},step:3,still:1})+`<circle cx="137" cy="116" r="3.6" style="fill:${SNOW};stroke:${INK};stroke-width:.8"/>`+""
   +fig(124,178,.68,{coat:"#5c6f7a",hair:["hat","#6d675c"],flip:1,la:[-9,-15,-46,-8,-36],ra:[9,18,-62,14,-74],f:{grin:1}})
   +fig(268,178,.84,{kind:"dress",coat:"#7a5568",hair:["bonnet","#8a6646","#99724a"],la:[-8,-15,-46,-3,-42],ra:[8,15,-46,6,-42],over:W("#8a5a70","M-11 -62Q0 -70 11 -62L15 -34Q0 -26 -15 -34Z"),f:{look:2}})+G("translate(270 142)",W(WHT,"M-15 -2Q0 6 15 -2L12 5H-12Z")+W("#a8805a","M-11 -2C-10 -11 10 -11 11 -2Z")+D("M-5 -11q-2 -4 0 -7M3 -11q-2 -4 0 -7",.9))
   /* the Spirit, sprinkling from his torch */
@@ -5485,7 +5501,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
    +`<g class="wn-blind${who?" up":""}">`+W("#f3e3b8",`M${x} ${y-2}H${x+w}V${y+h-14}H${x}Z`)+hl(x+4,x+w-4,y+14,y+h-20,17,.3,.35)+W("#d9c08a",`M${x} ${y+h-20}H${x+w}V${y+h-12}H${x}Z`)+D(`M${x+w/2} ${y+h-12}v11`,1)+C("qr",x+w/2,y+h+1,2.8)+"</g></g>");
   /* the frame, its glazing bars only while the sash is shut */
   b.push(D(`M${x} ${y}H${x+w}V${y+h}H${x}Z`,7)+D(`M${x} ${y}H${x+w}V${y+h}H${x}Z`,4.6,"#f1ead6")+(who?"":D(`M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}`,4.4)+D(`M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}`,2.4,"#f1ead6")));
-  b.push(W("#d8ccb0",`M${x-14} ${y-20}H${x+w+14}V${y-5}H${x-14}Z`)+snowCap(x-16,x+w+16,y-20,6)+W("#d8ccb0",`M${x-16} ${y+h+4}H${x+w+16}V${y+h+15}H${x-16}Z`)+snowCap(x-18,x+w+18,y+h+4,7));
+  b.push(W("#d8ccb0",`M${x-14} ${y-20}H${x+w+14}V${y-5}H${x-14}Z`)+snowCap(x-16,x+w+16,y-20,6,3)+W("#d8ccb0",`M${x-16} ${y+h+4}H${x+w+16}V${y+h+15}H${x-16}Z`)+snowCap(x-18,x+w+18,y+h+4,7,5));
   b.push(at(48,132,.92,S.wreath())+at(312,132,.92,S.wreath()));
   /* somebody is speaking behind the blind */
   if(!who)b.push(`<g class="wn-say">${D("M274 50q7 9 0 18M284 43q12 16 0 32M294 36q17 23 0 46",2.6,"#f3e3b8")}</g>`);
@@ -5495,7 +5511,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   b.push(`<rect width="300" height="330" style="fill:${lit?"#66798a":"#55646f"}"/>`+hl(0,300,6,250,4,.7,.12));
   if(lit)b.push(`${halo("ld-g")}<circle class="an-gl" cx="196" cy="78" r="190" style="fill:url(#ld-g);opacity:.8"/>`);
   /* a row of houses across the way */
-  b.push([[-6,150,74],[66,122,60],[214,136,58],[262,112,60]].map(([X,H,w],i)=>W(["#7a6a62","#6a6f72","#74665c","#6b6a66"][i],`M${X} 286V${286-H}L${X+w/2} ${286-H-26}L${X+w} ${286-H}V286Z`)+snowCap(X+4,X+w-4,286-H-3,4)
+  b.push([[-6,150,74],[66,122,60],[214,136,58],[262,112,60]].map(([X,H,w],i)=>W(["#7a6a62","#6a6f72","#74665c","#6b6a66"][i],`M${X} 286V${286-H}L${X+w/2} ${286-H-26}L${X+w} ${286-H}V286Z`)+snowCap(X+4,X+w-4,286-H-3,4,i+2)
    +[0,1].map(r=>[0,1].map(c=>`<rect x="${X+12+c*(w-36)}" y="${286-H+18+r*38}" width="13" height="19" style="fill:${lit?LIT:"#3c4850"};stroke:${INK};stroke-width:1"/>`).join("")).join("")).join(""));
   b.push(`<path d="M0 286Q80 274 160 283T300 280V330H0Z" style="fill:${SNOW};stroke:${INK};stroke-width:1"/>`);
   /* the lamp-post, with a bar for the ladder to lean on */
@@ -10819,7 +10835,7 @@ const gtable=(pic,body)=>pic?`<div class="gt"><div class="gt-pic">${pic}</div><d
 const gtSlide=(ref,lit,cap,still)=>{const [n,k]=String(ref||"").split("."),s=ref?slideArt(n,k):"";return s?`<figure class="gt-sl${lit?" lit":""}${still?"":" in"}">${s}<figcaption>${lit&&cap?cap:lit?"":"The slide comes into focus when you answer."}</figcaption></figure>`:""};
 const gtWhere=id=>{const p=partOf(id),q=QUOTE(id);return p?`${esc(actLabel(q.act))}: ${esc(p.t)}`:esc(actLabel(q.act))};
 const CANDLE=k=>`<svg viewBox="0 0 14 34" class="gc gc-${k}" aria-hidden="true" focusable="false">${k==="on"?'<path class="gc-f" d="M7 1C10 6 11 8 10 11C9 14 5 14 4 11C3 8 4 6 7 1Z"/>':k==="off"?'<path class="gc-s" d="M7 12C4 9 10 7 7 3"/>':""}<path class="gc-w" d="M7 12V16"/><path class="gc-b" d="M4 16H10V31H4Z"/><path class="gc-d" d="M1.500 31H12.500V33H1.500Z"/></svg>`;
-const gtCandles=(log,n,big)=>`<span class="gcs${big?" big":""}" role="img" aria-label="${log.filter(Boolean).length} right so far, out of ${log.length}">${Array.from({length:n},(_,i)=>CANDLE(i<log.length?(log[i]?"on":"off"):i===log.length&&!big?"now":"no")).join("")}</span>`;
+const gtCandles=(log,n,big,at)=>`<div class="gcs-p${big?" big":""}"><span class="gcs" role="img" aria-label="${log.filter(Boolean).length} right so far, out of ${log.length}">${Array.from({length:n},(_,i)=>CANDLE(i<log.length?(log[i]?"on":"off"):i===log.length&&at>i?"now":"no")).join("")}</span>${big?"":`<span class="gcs-n">Question ${at} of ${n}</span>`}</div>`;
 /* what to play next: the first game nobody has scored in yet, from a short list that suits this one */
 const GT_NEXT={who:["gap","link","order"],gap:["prompt","who","link"],prompt:["gap","who","cards"],tf:["order","who","yesno"],order:["thennow","tf","link"],link:["pick","ladder","who"],grade:["ladder","pick","gap"],chain:["who","prompt","gap"],review:["yesno","link","order"]};
 const gtNext=k=>{const l=(GT_NEXT[k]||["who"]).map(x=>gameCards.find(c=>c[0]===x)).filter(c=>c&&c[3]());return l.find(c=>!c[4]())||l[0]};
@@ -10844,7 +10860,7 @@ VIEW_GAMES.who=()=>{
   const st=gstate("who",()=>({list:shuffle(gamePool()).slice(0,8),i:0,score:0,ans:null,log:[]}));
   if(st.i>=st.list.length)return `${gameHead("Who said it?","")}${gtEnd({k:"who",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ)})}`;
   const id=st.list[st.i];
-  return `${gameHead("Who said it?","Somebody is talking behind the blind. Work out who, and it goes up.")}<section class="panel flat">${gtCandles(st.log,st.list.length)}${whoQ(id,st.ans,"whoAns",`<div class="row"><button type="button" class="btn pri" data-act="whoNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
+  return `${gameHead("Who said it?","Somebody is talking behind the blind. Work out who, and it goes up.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${whoQ(id,st.ans,"whoAns",`<div class="row"><button type="button" class="btn pri" data-act="whoNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
 ACT.whoAns=b=>{const st=GS.who;if(!st||st.ans!=null)return;const id=st.list[st.i],ok=b.dataset.k===QUOTE(id).who;st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;mark("who."+id,ok);rerender()};
 ACT.whoNext=()=>{const st=GS.who;st.i++;st.ans=null;if(st.i>=st.list.length){if(st.score===st.list.length&&st.list.length>=8)eggDo("perfect-who");const p=nb("play.who")||{};nbSet("play.who",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 ACT.gameAgain=b=>{delete GS[b.dataset.k];rerender()};
@@ -10895,7 +10911,7 @@ VIEW_GAMES.tf=()=>{
   const st=gstate("tf",()=>({list:shuffle(TF_L.map((_,i)=>i)).filter(i=>!S.first||!TF_L[i].m||frAllowed(TF_L[i].m[0])).slice(0,12),i:0,score:0,ans:null,log:[]}));
   if(st.i>=st.list.length){return `${gameHead("True or false","")}${gtEnd({k:"tf",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(x=>`<li><b>${rich(tfOf(TF_L[x]).s)}</b><span>${rich(tfOf(TF_L[x]).why)}</span></li>`)})}`}
   const i=st.list[st.i],t=tfOf(TF_L[i]);
-  return `${gameHead("True or false","Did it happen in the novella? If not, say humbug.")}<section class="panel flat">${gtCandles(st.log,st.list.length)}${tfQ(TF_L[i],st.ans,"tfAns",`<div class="row"><button type="button" class="btn pri" data-act="tfNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
+  return `${gameHead("True or false","Did it happen in the novella? If not, say humbug.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${tfQ(TF_L[i],st.ans,"tfAns",`<div class="row"><button type="button" class="btn pri" data-act="tfNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
 ACT.tfAns=b=>{const st=GS.tf;if(st.ans!=null)return;const i=st.list[st.i],ok=b.dataset.k===String(tfOf(TF_L[i]).a);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;mark("tf."+i,ok);rerender()};
 ACT.tfNext=()=>{const st=GS.tf;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.tf")||{};nbSet("play.tf",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 /* ================= THE NEWER GAMES =================
@@ -10942,7 +10958,7 @@ VIEW_GAMES.review=()=>{
   if(st.i>=st.list.length){
     return `${gameHead("Review today","")}${gtEnd({k:"review",act:"revAgain",again:"Another round",log:st.log,miss:st.wrong.map(id=>{const x=ITEMS[id];return x.type==="tf"?`<li><b>${rich(tfOf(TF_L[x.i]).s)}</b><span>${rich(tfOf(TF_L[x.i]).why)}</span></li>`:missQ(x.q)}),say:st.wrong.length?`${st.wrong.length===1?"One question comes":st.wrong.length+" questions come"} back tomorrow.`:"Every one right. The harder ones will be back in a few days."})}`}
   const it=ITEMS[st.list[st.i]];
-  return `${gameHead("Review today",`Question ${st.i+1} of ${st.list.length}. ${st.dueN>st.i?"Due today.":"New today."}`)}<section class="panel flat">${gtCandles(st.log,st.list.length)}${itemHTML(it,st,"revAns",`<div class="row"><button type="button" class="btn pri" data-act="revNext">${st.i+1>=st.list.length?"See how it went":"Next"}</button></div>`)}</section>`};
+  return `${gameHead("Review today",st.dueN>st.i?"This one is due today.":"This one is new.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${itemHTML(it,st,"revAns",`<div class="row"><button type="button" class="btn pri" data-act="revNext">${st.i+1>=st.list.length?"See how it went":"Next"}</button></div>`)}</section>`};
 ACT.revAns=b=>{const st=GS.rev;if(!st||st.ans!=null)return;const it=ITEMS[st.list[st.i]];const ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;else st.wrong.push(it.id);mark(it.id,ok);toastQ(ok?"right":"wrong");rerender()};
 ACT.revNext=()=>{const st=GS.rev;st.i++;st.ans=null;if(st.i>=st.list.length){bump("review");save();toastQ("review")}rerender()};
 ACT.revAgain=()=>{delete GS.rev;rerender()};
@@ -10953,7 +10969,7 @@ VIEW_GAMES.gap=()=>{
   const st=gstate("gap",()=>({list:shuffle(pool).slice(0,8).map(g=>g.qid),i:0,score:0,ans:null,opts:{},log:[]}));
   if(st.i>=st.list.length)return `${gameHead("Fill the gap","")}${gtEnd({k:"gap",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ)})}`;
   const id=st.list[st.i];
-  return `${gameHead("Fill the gap","One word has been taken out of each line. Put it back.")}<section class="panel flat">${gtCandles(st.log,st.list.length)}${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts)}</section>`};
+  return `${gameHead("Fill the gap","One word has been taken out of each line. Put it back.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts)}</section>`};
 ACT.gapAns=b=>{const st=GS.gap;if(!st||st.ans!=null)return;const g=gapOf(st.list[st.i]),ok=b.dataset.k===gapWord(g);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;mark("gap."+g.qid,ok);bump("gap");toastQ(ok?"right":"wrong");rerender()};
 ACT.gapNext=()=>{const st=GS.gap;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.gap")||{};nbSet("play.gap",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 
@@ -10964,7 +10980,7 @@ VIEW_GAMES.grade=()=>{
   const st=gstate("grade",()=>({list:shuffle(pool.map((m,i)=>i)).slice(0,6),i:0,score:0,ans:null,log:[]}));
   if(st.i>=st.list.length)return `${gameHead("Guess the grade","")}${gtEnd({k:"grade",log:st.log,say:"To move up a grade, look for a more exact word, a reason, or a second reading. (These paragraphs were written for this guide. They are not AQA-marked scripts.)",more:goBtn("models","Model answers")})}`;
   const m=pool[st.list[st.i]],A=annotate(m.text,m.ao),pq=PQ(m.qid);
-  return `${gameHead("Guess the grade","Be the examiner. Read the paragraph, then decide what it is worth.")}<section class="panel flat">${gtCandles(st.log,st.list.length)}${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}
+  return `${gameHead("Guess the grade","Be the examiner. Read the paragraph, then decide what it is worth.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}
   <article class="model guess"><p class="model-text">${st.ans!=null?A.html:esc(m.text)}</p></article>
   <div class="guess-row" role="group" aria-label="Which grade?">${GRADES.map(g=>`<button type="button" class="btn sm${st.ans!=null?(g===+m.grade?" right":+st.ans===g?" wrong":""):""}" data-act="gradeAns" data-g="${g}"${st.ans!=null?" disabled":""}>${g}</button>`).join("")}</div>
   ${st.ans!=null?`<div class="gfb" role="status"><p><b>${+st.ans===+m.grade?"Yes":"Not quite"}: this is grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}</p>${A.notes}</div><div class="row"><button type="button" class="btn pri" data-act="gradeNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`:""}</section>`};
@@ -12038,7 +12054,7 @@ VIEW_GAMES.link=()=>{
   if(st.i>=st.list.length)return `${gameHead("Link it","")}${gtEnd({k:"link",log:st.log,say:"Any of these pairs could carry a paragraph, because it takes you from one stave to another.",more:goBtn("trace","Trace a thread"),miss:st.list.filter((x,i)=>!st.log[i]).map(x=>`<li>${qchip(x.L.a)}${qchip(x.L.b)}<span>${rich(x.L.how||"")}</span></li>`)})}`;
   const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans;
   const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${evWho(q)}</span></button>`};
-  return `${gameHead("Link it","Two lines from different staves belong together. Find the second one, and the thread joins them.")}<section class="panel flat lk">${gtCandles(st.log,st.list.length)}
+  return `${gameHead("Link it","Two lines from different staves belong together. Find the second one, and the thread joins them.")}<section class="panel flat lk">${gtCandles(st.log,st.list.length,false,st.i+1)}
    <div class="lk-two${ans!=null?" on":""}${r.dir==="later"?"":" back"}">${gtSlide(partRef(r.shown),true,gtWhere(r.shown),true)}<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 30C25 4 45 58 62 30S88 14 100 30"/></svg>${gtSlide(partRef(r.want),ans!=null,gtWhere(r.want))}</div>
    <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(s)}</p></blockquote><figcaption class="pk-who">${evWho(s)}</figcaption></figure>
    <p class="lh lk-ask">${r.dir==="later"?"Which later line does this one set up?":"Which earlier line does this one answer?"}</p>
@@ -12435,7 +12451,7 @@ VIEW_GAMES.prompt=()=>{
   if(st.i>=st.list.length)return `${gameHead("First letters","")}${gtEnd({k:"prompt",act:"pcAgain",again:"Six more lines",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ),say:st.score===st.list.length?"Word perfect.":"The lines you missed come back in Review today."})}`;
   const id=st.list[st.i],q=QUOTE(id),m=st.shown?st.res:null;
   return `${gameHead("First letters","The slide shows the moment. The letters start each word. Can you say the line?")}
-  <section class="panel flat pc-game">${gtCandles(st.log,st.list.length)}${gtable(gtSlide(partRef(id),true,gtWhere(id),true),`<div class="pc-book">
+  <section class="panel flat pc-game">${gtCandles(st.log,st.list.length,false,st.i+1)}${gtable(gtSlide(partRef(id),true,gtWhere(id),true),`<div class="pc-book">
    <p class="pc-cue"><span class="pc-who">${esc(whoName(q.who,q))}</span> <span class="pc-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span></p>
    <p class="pc-hint" aria-label="The first letter of each word">${pcHint(q.text)}</p>
    ${st.shown?`<figure class="quote game-q pc-line"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>`:""}</div>

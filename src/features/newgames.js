@@ -42,7 +42,7 @@ VIEW_GAMES.review=()=>{
   if(st.i>=st.list.length){
     return `${gameHead("Review today","")}${gtEnd({k:"review",act:"revAgain",again:"Another round",log:st.log,miss:st.wrong.map(id=>{const x=ITEMS[id];return x.type==="tf"?`<li><b>${rich(tfOf(TF_L[x.i]).s)}</b><span>${rich(tfOf(TF_L[x.i]).why)}</span></li>`:missQ(x.q)}),say:st.wrong.length?`${st.wrong.length===1?"One question comes":st.wrong.length+" questions come"} back tomorrow.`:"Every one right. The harder ones will be back in a few days."})}`}
   const it=ITEMS[st.list[st.i]];
-  return `${gameHead("Review today",`Question ${st.i+1} of ${st.list.length}. ${st.dueN>st.i?"Due today.":"New today."}`)}<section class="panel flat">${gtCandles(st.log,st.list.length)}${itemHTML(it,st,"revAns",`<div class="row"><button type="button" class="btn pri" data-act="revNext">${st.i+1>=st.list.length?"See how it went":"Next"}</button></div>`)}</section>`};
+  return `${gameHead("Review today",st.dueN>st.i?"This one is due today.":"This one is new.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${itemHTML(it,st,"revAns",`<div class="row"><button type="button" class="btn pri" data-act="revNext">${st.i+1>=st.list.length?"See how it went":"Next"}</button></div>`)}</section>`};
 ACT.revAns=b=>{const st=GS.rev;if(!st||st.ans!=null)return;const it=ITEMS[st.list[st.i]];const ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;else st.wrong.push(it.id);mark(it.id,ok);toastQ(ok?"right":"wrong");rerender()};
 ACT.revNext=()=>{const st=GS.rev;st.i++;st.ans=null;if(st.i>=st.list.length){bump("review");save();toastQ("review")}rerender()};
 ACT.revAgain=()=>{delete GS.rev;rerender()};
@@ -53,7 +53,7 @@ VIEW_GAMES.gap=()=>{
   const st=gstate("gap",()=>({list:shuffle(pool).slice(0,8).map(g=>g.qid),i:0,score:0,ans:null,opts:{},log:[]}));
   if(st.i>=st.list.length)return `${gameHead("Fill the gap","")}${gtEnd({k:"gap",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ)})}`;
   const id=st.list[st.i];
-  return `${gameHead("Fill the gap","One word has been taken out of each line. Put it back.")}<section class="panel flat">${gtCandles(st.log,st.list.length)}${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts)}</section>`};
+  return `${gameHead("Fill the gap","One word has been taken out of each line. Put it back.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts)}</section>`};
 ACT.gapAns=b=>{const st=GS.gap;if(!st||st.ans!=null)return;const g=gapOf(st.list[st.i]),ok=b.dataset.k===gapWord(g);st.ans=b.dataset.k;st.log.push(ok);if(ok)st.score++;mark("gap."+g.qid,ok);bump("gap");toastQ(ok?"right":"wrong");rerender()};
 ACT.gapNext=()=>{const st=GS.gap;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.gap")||{};nbSet("play.gap",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 
@@ -64,7 +64,7 @@ VIEW_GAMES.grade=()=>{
   const st=gstate("grade",()=>({list:shuffle(pool.map((m,i)=>i)).slice(0,6),i:0,score:0,ans:null,log:[]}));
   if(st.i>=st.list.length)return `${gameHead("Guess the grade","")}${gtEnd({k:"grade",log:st.log,say:"To move up a grade, look for a more exact word, a reason, or a second reading. (These paragraphs were written for this guide. They are not AQA-marked scripts.)",more:goBtn("models","Model answers")})}`;
   const m=pool[st.list[st.i]],A=annotate(m.text,m.ao),pq=PQ(m.qid);
-  return `${gameHead("Guess the grade","Be the examiner. Read the paragraph, then decide what it is worth.")}<section class="panel flat">${gtCandles(st.log,st.list.length)}${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}
+  return `${gameHead("Guess the grade","Be the examiner. Read the paragraph, then decide what it is worth.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}
   <article class="model guess"><p class="model-text">${st.ans!=null?A.html:esc(m.text)}</p></article>
   <div class="guess-row" role="group" aria-label="Which grade?">${GRADES.map(g=>`<button type="button" class="btn sm${st.ans!=null?(g===+m.grade?" right":+st.ans===g?" wrong":""):""}" data-act="gradeAns" data-g="${g}"${st.ans!=null?" disabled":""}>${g}</button>`).join("")}</div>
   ${st.ans!=null?`<div class="gfb" role="status"><p><b>${+st.ans===+m.grade?"Yes":"Not quite"}: this is grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}</p>${A.notes}</div><div class="row"><button type="button" class="btn pri" data-act="gradeNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`:""}</section>`};

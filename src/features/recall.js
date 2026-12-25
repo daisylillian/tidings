@@ -18,7 +18,7 @@ VIEW_GAMES.prompt=()=>{
   if(st.i>=st.list.length)return `${gameHead("First letters","")}${gtEnd({k:"prompt",act:"pcAgain",again:"Six more lines",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ),say:st.score===st.list.length?"Word perfect.":"The lines you missed come back in Review today."})}`;
   const id=st.list[st.i],q=QUOTE(id),m=st.shown?st.res:null;
   return `${gameHead("First letters","The slide shows the moment. The letters start each word. Can you say the line?")}
-  <section class="panel flat pc-game">${gtCandles(st.log,st.list.length)}${gtable(gtSlide(partRef(id),true,gtWhere(id),true),`<div class="pc-book">
+  <section class="panel flat pc-game">${gtCandles(st.log,st.list.length,false,st.i+1)}${gtable(gtSlide(partRef(id),true,gtWhere(id),true),`<div class="pc-book">
    <p class="pc-cue"><span class="pc-who">${esc(whoName(q.who,q))}</span> <span class="pc-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span></p>
    <p class="pc-hint" aria-label="The first letter of each word">${pcHint(q.text)}</p>
    ${st.shown?`<figure class="quote game-q pc-line"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>`:""}</div>

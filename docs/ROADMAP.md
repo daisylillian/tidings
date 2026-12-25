@@ -9,9 +9,10 @@
 - ✓ A critical read-through of the whole content, with corrections; aims, context and theme notes in plainer words
 
 **Round two: the games, and pictures that move** ✱
-- ✱ Play every existing game and improve it: something to look at in each, a reason after every answer, an ending that says what to do next (Daisy, 01:03)
-- ○ Who said it?: portraits that react; Order the story: with slides; Fill the gap: easier and harder settings
-- ○ Slides with one small movement each (a flame, a door, snow, a pointing hand), still under calmer motion
+- ✓ Play every existing game and improve it: something to look at in each, a reason after every answer, an ending that says what to do next (Daisy, 01:03)
+- ✓ Who said it?: the blind goes up on the speaker; Order the story with slides
+- ○ Fill the gap: easier and harder settings
+- ✓ Slides with one small movement each (a flame, a door, snow, a pointing hand), still under calmer motion
 - ○ Stave openings: the stave's slide as a scene across the page
 
 **Learning and revising**
