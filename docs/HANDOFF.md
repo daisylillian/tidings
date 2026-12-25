@@ -163,3 +163,25 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **Timeline**: each stave's scene stands beside its heading. Trail and page titles name the step.
 - **Not done**: “monthly parts” with a number and a price on the staves. *A Christmas Carol* came out whole, on 19 December 1843, so a serial wrapper would teach something untrue.
 - **Settings panel** (`fitPanel()` in `src/core/01-app-core.js`, after Hereafter's `fitDisp`): when the toolbar wraps and Settings lands near the left edge, the panel lines up with the button's left instead of running off the page; it is never taller than the space below it.
+
+## The Christmas round (25 Dec 2026)
+Daisy asked for as much improvement as possible on every front, in rounds. The list is in `docs/ROADMAP.md`; versions 37 onwards in the README say what went live when.
+
+New pieces:
+| Piece | What it holds |
+|---|---|
+| `art/47-slides.js`, `art/48-lantern.js` | `ART.slide["n.k"]`, a drawn lantern slide for each of the 31 moments; the small kit of figures and furniture they are built from; `ART.hearth(o)`, Bob's fire |
+| `features/lantern.js`, `content/lantern.js` | `#lantern.<stave>.<moment>`: Watch, or Tell it yourself. `slideArt(n,k,cls)` draws a slide anywhere |
+| `features/party.js`, `content/party.js` | Fred's party: Yes and No (new each day), Blind man's buff, How When and Where, the alphabet, forfeits |
+| `features/budget.js`, `content/budget.js` | `#games.fifteen`: three weeks of the Cratchits' budget |
+| `features/carol.js`, `content/carol.js` | `#games.carol` (five verses, the tune played with WebAudio, each syllable lit) and `#games.cake` (twelve ten-minute jobs) |
+| `views/16-essays.js`, `content/essays.js` | `#essays.<id>[.side]`: whole answers with notes, or two on the same question side by side |
+| `features/teams.js` | The Two teams board (`V.tq`, never saved) and `#organiser.print` (cards to print) |
+| `styles/c16` to `c22` | One file a set, loaded last. `c21-scale.css` is the desktop scale: from 1101px up, type 15px, nothing under 12.5px (`--fs-min`), page `clamp(1320px,84vw,1520px)`, heading beside its introduction |
+
+Things to know:
+- Any `font-size` under .89rem is written `max(var(--fs-min,0px), X)`; keep to it, so that small labels stay readable on a desktop.
+- The title page (`11-home-help.js`): the hearth has a coal for each seal, the tree inside it holds the scraps, `threeToday()` picks one shaky thing, one unopened moment and one game, `seasonHTML()` adds the cake until Twelfth Night and the carol in December.
+- Saved under `U.notes` only: `lantern`, `play.fifteen`, `fifteen_line`, `play.cake`, `carol_verse`, `essay_borrow`, `read.seen`. No key and no saved shape changed.
+- `tools/content.mjs` now loads every constant a content file declares, so a new file cannot miss the quotation check. `YESNO` is checked for two answers that nobody could tell apart, and for the stave each thing is first met in.
+- The aims and context notes in `quotes.js` were rewritten on 25 December. They start from the detail, not from “Dickens shows”. Keep them that way.

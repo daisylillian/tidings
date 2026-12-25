@@ -31,3 +31,6 @@ On a dark page an emblem’s ink turns cream (`--st-ink`). A symbol whose lines 
 
 ## Movement
 - **Anything that walks** (24 Dec 2026) is jointed at hip and knee, and the foot on the ground must not slide. Work out the stride from the distance, then the keyframes. End on a standing pose.
+
+## Lantern slides (25 Dec 2026)
+`ART.slide["n.k"]` is a scene 480 by 300 in the engraved manner, built from a shared kit in `47-slides.js` and `48-lantern.js`: `fig()` is the face-on toy-theatre figure (one plain shape for a head, dots for eyes, joints for arms), with `bob`, `tim`, `fred`, `girl`, `child` and the rest made from it; `at(x,y,s,svg)` places a symbol. One light source to a slide, in `LIT`. Give a slide one thing to look at. The room behind is laid in with ruled lines (`hl`). `ART.hearth(o)` uses the same kit and grows from one coal to a full grate.

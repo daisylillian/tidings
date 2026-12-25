@@ -1,5 +1,63 @@
 # Roadmap: Tidings
 
+## The Christmas round (Daisy, 25 Dec 2026)
+“As much as possible, on every front.” Low-risk sets go straight to live; anything that changes saved work waits on the test link. ✓ done, ✱ in hand, ○ to come.
+
+**Round one** ✓ (versions 37 to 40)
+- ✓ Engraved initials, the magic lantern, Fred's party, Bob's fire and a new title page, the glossary as a dictionary, shorter pages, desktop scale
+- ✓ Fifteen shillings, the carol, the Twelfth-cake, whole essays, Two teams, cards to print, six secrets
+- ✓ A critical read-through of the whole content, with corrections; aims, context and theme notes in plainer words
+
+**Round two: the games, and pictures that move** ✱
+- ✱ Play every existing game and improve it: something to look at in each, a reason after every answer, an ending that says what to do next (Daisy, 01:03)
+- ○ Who said it?: portraits that react; Order the story: with slides; Fill the gap: easier and harder settings
+- ○ Slides with one small movement each (a flame, a door, snow, a pointing hand), still under calmer motion
+- ○ Stave openings: the stave's slide as a scene across the page
+
+**Learning and revising**
+- ○ Learn it by heart: a line fades a few words at a time, with its picture, then comes back tomorrow
+- ○ Which eight: the smallest set of quotations that reaches the most past questions, then a test on a question picked at random
+- ○ One word, five staves: cold, light, chain, bell, door followed through the book
+- ○ Ghost's-eye view: the same moment told by someone else in the room
+- ○ Two-minute recap for a stave: slides, three lines, three questions
+- ○ Mistakes shown first, the better version on opening
+
+**Exam**
+- ○ Mark it yourself: an answer beside the six levels, choose one, then see why
+- ○ From extract to whole book: a ladder for getting out of the extract
+- ○ Opening sentences: a weak one, a sound one, a strong one, for each past question
+- ○ Context in half a sentence: drag a fact into a point until it earns AO3
+- ○ An argument ledger: claims on one side, evidence on the other, and the balance struck
+
+**Teaching**
+- ○ Five-minute starters by stave, ready for the board
+- ○ A folded teacher's note for each moment: the usual muddle, a good question, a complication
+- ○ Class words: three words on the board give the class a set of tasks
+- ○ A cover lesson for each stave that needs no preparation
+
+**Support and stretch**
+- ○ Read with me: a moment in short lines with pictures and key words first
+- ○ Sentence frames that fade over three goes
+- ○ Critics' corner at Stretch: two readings of a scene and a side to take
+- ○ Then and now comprehension: long Dickens sentences, more of them, untangled
+
+**Look and movement**
+- ○ The remaining weak plates redrawn; theme pages with their own scene
+- ○ The menu button on the wordmark's line on phones
+- ○ Text and task switch on phones for Extract to essay
+- ○ Fog that thins as Stave 1's page is read; the bell-pull swings once on arrival at Stave 1
+
+**Fun and seasons**
+- ○ Twelfth Night, New Year, Dickens's birthday (7 February), the last day before the exam
+- ○ A letter from Scrooge, one line longer for each stave finished
+- ○ Topper's jokes, one to a page of the calendar
+- ○ The daily Yes and No result to copy, which gives nothing away
+
+**Accuracy, code and access**
+- ○ Past questions 2017 to 2022 and 2025 checked against AQA's own papers
+- ○ Old style files merged where a later one overrides them; dead rules out
+- ○ A pass with a screen reader's order in mind over the new games
+
 ## Next up
 
 **More its own, done 24 Dec 2026:** a jointed lamplighter, Topper drawn again, Then and now, Break the chain, scenes on the Timeline. Monthly-part wrappers dropped: the novella was not a serial. Still open: engraved initials for each stave.
