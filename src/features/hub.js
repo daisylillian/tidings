@@ -30,7 +30,7 @@ const GAME_GROUPS=[
   const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
   const groups=GAME_GROUPS.concat(rest.length?[["more","More","",rest]]:[]).map(g=>[g[0],g[1],g[2],g[3],g[3].map(stub).join("")]).filter(g=>g[4]);
   return `${head("","Games","Short games, each training something the exam asks for. Wrong answers come back in Review today.")}
-  <div class="ghub">${groups.map(([id,t,d,,h])=>`<section class="ghub-g" aria-labelledby="gh-${id}"><h3 class="ghub-h" id="gh-${id}">${esc(t)}</h3>${d?`<p class="ghub-d">${esc(d)}</p>`:""}<div class="ghub-l">${h}</div></section>`).join("")}</div>${trophyShelf()}`}}
+  <div class="ghub">${groups.map(([id,t,d,,h])=>`<details class="ghub-g" data-gh="${id}"${(V.gh||{})[id]??innerWidth>640?" open":""}><summary><h3 class="ghub-h" id="gh-${id}">${esc(t)}</h3><span class="ghub-n">${(h.match(/<button/g)||[]).length} games</span></summary>${d?`<p class="ghub-d">${esc(d)}</p>`:""}<div class="ghub-l">${h}</div></details>`).join("")}</div>${trophyShelf()}`}}
 /* the shelf, under the hub: each game you have a score or a saved piece for, with the seals beside it */
 function trophyShelf(){
   const got=gameCards.filter(c=>{try{return c[0]!=="review"&&c[3]()&&c[4]()}catch(e){return false}});
@@ -59,3 +59,5 @@ ACT.boTap=b=>{const B=boCur();if(!B)return;const k="blackout."+B.id,j=+b.dataset
 ACT.boAll=()=>{const B=boCur();if(!B)return;nbSet("blackout."+B.id,nqWords(boPara(B)).map((x,j)=>j));save();toast("All blacked out. Tap words to bring them back.");rerender()};
 ACT.boClear=()=>{const B=boCur();if(!B)return;V.boUndo=[B.id,arr(nb("blackout."+B.id))];nbSet("blackout."+B.id,[]);save();rerender();toastUndo("Cleared","boUndo")};
 ACT.boUndo=()=>{if(!V.boUndo)return;nbSet("blackout."+V.boUndo[0],V.boUndo[1]);V.boUndo=null;save();$("#toast").hidden=true;rerender()};
+/* on a phone the lists start folded; one you open stays open while you are here */
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.gh){V.gh=V.gh||{};V.gh[d.dataset.gh]=d.open}},true);

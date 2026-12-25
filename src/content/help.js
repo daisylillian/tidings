@@ -51,6 +51,7 @@ const HELP=[
 {id:"cards",g:"Revision and the exam",title:"Cards to print",go:"organiser.print",body:[
 "In the Organiser. Choose the core lines, one stave or the lines you have kept, then print, cut and fold. You can leave the backs blank and write them yourself."]},
 {id:"games",g:"Revision and the exam",title:"Games",body:[
+"Not sure where to begin? Press an arm of the signpost at the top of Games, or the one in Write, and it shows two or three places that help.",
 "Review today brings back what you got wrong, spaced out over days, which helps you remember it. Who said it?, Fill the gap, Order the story and True or false each take a few minutes. After each game there is one short writing task.",
 "Fred’s party has games for two or more people: Yes and No, How, When and Where, Blind man’s buff and Topper’s forfeits. In Fifteen shillings a week you do Bob’s shopping for three weeks. The story as a carol and The Twelfth-cake are there for the season, and all year."]},
 {id:"eight",g:"Revision and the exam",title:"Eight for the tree",go:"games.eight",body:[

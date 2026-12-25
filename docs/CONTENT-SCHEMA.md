@@ -206,6 +206,7 @@ Twelve pairs: `a` a line from Stave 1, `b` the line in Stave 5 that answers it, 
 - `budget.js`: `BUDGET` {wage, rent, raise (in pence), rows:[{id, l, p, u, need, max, none, short, full}], events, weeks, think, frames, model}. Prices are rounded and the needs are a guess; the page says so.
 - `carol.js`: `CAROL.v[i]={l:[three lines], r:[refrain], why}`; a hyphen splits syllables, `*` marks a word that can be hidden; each line must have the tune's number of syllables. `CAKE` {intro, jobs:[{s, t, d, go}], cards, ask}.
 - `essays.js`: `ESSAYS` [{id, qid (a past question), lvl, pair?, label, plan, paras:[{job, text, ao:[{span, ao, note}]}], why, lift}]; `span` must be word for word in `text`. The levels are this guide's judgement, and `ESSAYS_NOTE` says so.
+- `signpost.js`: `SIGNPOST.games` and `.write` {ask, arms:[{id, t (what a pupil would say), go:[[route, name, why]]}]}: two or three places, the best first.
 - A debate in `context.js` may have `go:[route, label]`, a button under it.
 
 ## Ids and checks

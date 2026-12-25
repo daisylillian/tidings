@@ -59,6 +59,7 @@ src/features/elbow.js
 src/features/methods.js
 src/features/icicles.js
 src/features/warm.js
+src/features/signpost.js
 src/features/lesson.js
 src/features/sheets.js
 src/features/recap.js

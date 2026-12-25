@@ -177,7 +177,7 @@ const JOURNEYS = {
     if (await page.isVisible("#disp-panel")) await page.click('#disp-panel [data-act="toggleDisp"]');
     await goto(page, "context"); await page.waitForTimeout(150);
     ok(await has("visit"), "visiting a page finds its secret");
-    await goto(page, "quotes"); await page.click('#main [data-act="explode"][data-q="q01"]'); await page.waitForTimeout(150); await close();
+    await goto(page, "quotes"); await page.click('#main [data-act="qfEvery"]'); await page.click('#main [data-act="explode"][data-q="q01"]'); await page.waitForTimeout(150); await close();
     ok(await has("look"), "looking closer at a line finds its secret");
     for (const k of ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"]) await page.keyboard.press(k);
     await page.waitForTimeout(150);
@@ -891,7 +891,7 @@ const JOURNEYS = {
     await page.click("#main [data-act=mwMode][data-v=name]"); await page.click('#main [data-act=mwPick][data-k="6"]'); ok(/1 of 1 named/.test(await page.textContent("#mw")) && !!(await page.$("#mw .opt.right")), "naming the method counts");
     await page.click("#main #gl-irony summary"); await page.click("#main #gl-irony [data-act=mwOpen]"); ok((await page.textContent("#mw .mw-h")).trim() === "Irony", "a word in the glossary opens its scene");
     /* the bank: by scene, and every line once when all are shown */
-    await goto(page, "quotes"); ok((await page.$$("#main .qg .qg-pic svg")).length >= 3, "the lines stand under pictures of their scenes");
+    await page.click('#tools [data-act="setShow"][data-v="2"]'); await goto(page, "quotes"); ok((await page.$$("#main .qg .qg-pic svg")).length >= 3, "the lines stand under pictures of their scenes");
     await page.click("#main [data-act=qfMore]"); const qs = await page.$$eval("#main .qg .quote", l => l.map(x => x.dataset.q)); ok(qs.length === C.QUOTES.length && new Set(qs).size === qs.length, "Show all brings every line once (" + qs.length + ")");
     ok(await page.evaluate(() => !!document.activeElement.closest(".qg")), "and the keyboard goes to the first new scene");
     /* a context card */
@@ -970,6 +970,23 @@ const JOURNEYS = {
     await goto(page, "games.who"); await page.click('#main [data-act="gtHard"][data-v="1"]'); await page.click("#main .choices .opt"); ok((await page.$$('#main [data-act="whoWhen"]')).length === 3, "the harder round asks when, with three slides"); await page.click('#main [data-act="whoWhen"]'); ok(!!(await page.$("#main .gfb")) && !!(await page.$("#main [data-next]")), "then says which, and moves on");
     await goto(page, "games.order"); for (let i = 0; i < 9 && await page.$('#main [data-act="ordHelp"]'); i++) await page.click('#main [data-act="ordHelp"]'); await page.click('#main [data-act="ordCheck"]'); ok(/^(\d+) of \1 /.test((await page.textContent("#main .gfb b"))), "Place the next one builds the right order");
     await goto(page, "games.prompt"); await page.click('#main [data-act="pcGive"]'); ok((await page.$$("#main .pc-w.given")).length === 1, "First letters gives one word"); await page.click('#main [data-act="gtHard"][data-v="1"]'); ok((await page.$$("#main .pc-hint b")).length === 1, "or only the first letter of the line");
+    clean(errors); await ctx.close();
+  },
+  async "round fourteen: a signpost, lines to learn first, the paper in pictures"() {
+    const { ctx, page, errors } = await fresh(390);
+    const show = n => page.click(`#tools [data-act="setShow"][data-v="${n}"]`);
+    await goto(page, "quotes"); await show(1); const n = () => page.$$eval("#main [data-act=explode]", l => l.filter(e => e.offsetParent).length);
+    const few = await n(); ok(few > 9 && few < 20 && !(await page.isVisible("#main .qfc")), "Must know: the quotations open on the lines to learn first, with the choices folded"); await page.click('#main [data-act="qfEvery"]'); ok(await n() > few * 3, "Show all brings the rest");
+    await goto(page, "exam"); ok((await page.$$("#main .gl li svg")).length === 5 && !(await page.isVisible("#main .pap")), "Must know: the paper in five pictures"); await show(2); ok(await page.isVisible("#main .pap"), "Useful adds the detail"); await show(1);
+    for (const [v, k] of [["games", "games"], ["write", "write"]]) {
+      const arms = C.SIGNPOST[k].arms; let dead = [];
+      for (const a of arms) for (const g of a.go) { await goto(page, g[0]); if (await page.$("#main .empty") || !(await page.$("#main h1,#main h2"))) dead.push(g[0]); }
+      ok(!dead.length, k + ": every place the signpost points to opens" + (dead.length ? ": " + dead.join(" ") : ""));
+      await goto(page, v); ok((await page.$$("#main .sg-arms button")).length === arms.length, k + ": an arm for each answer");
+      await page.click(`#sg-${k}-${arms[1].id}`); ok((await page.$$("#main .sg-go")).length === arms[1].go.length, "pressing one shows where to go"); ok(await page.$eval(`#sg-${k}-${arms[1].id}`, e => e === document.activeElement && e.getAttribute("aria-expanded") === "true"), "the arm keeps the focus and says it is open");
+      await page.click("#main .sg-go.first"); ok(await until(page, r => location.hash === "#" + r, arms[1].go[0][0]), "the first one opens its page");
+    }
+    await goto(page, "games"); ok(await page.evaluate(() => [...document.querySelectorAll(".ghub-g")].every(d => !d.open)), "on a phone the lists of games start folded"); await page.click("#gh-remember"); ok(await page.$eval('[data-gh="remember"]', d => d.open), "and open at a press");
     clean(errors); await ctx.close();
   },
   async "always in reach: Menu, Search and Top"() {

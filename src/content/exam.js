@@ -3,6 +3,13 @@
 const EXAM={
 paper:{
 name:"AQA GCSE English Literature (8702), Paper 1: Shakespeare and the 19th-century novel",
+/* the same facts at a glance: [picture, the thing to remember, what it means for you, advice?] */
+glance:[
+["paper","1 extract","A passage from the novella is printed on the paper. You must write about it."],
+["books","The whole novella","You must also write about other staves, from memory. You can’t take the book in."],
+["quill","1 question","There is no choice. It asks how Dickens presents something, such as kindness."],
+["purse","30 marks","For your ideas, for how Dickens writes, and for the world he wrote in."],
+["candle","About 50 minutes","Half of the paper. Shakespeare needs the other half.",1]],
 facts:[
 "Paper 1 lasts 1 hour 45 minutes, carries 64 marks and counts for 40% of the GCSE. The exam is closed book.",
 "Section A is Shakespeare. Section B is the 19th-century novel: one question on A Christmas Carol, with no choice of question.",
@@ -10,9 +17,9 @@ facts:[
 "The question is worded ‘Starting with this extract, explore how Dickens presents…’, with two bullets: write about the extract, and about the novel as a whole. The paper heads the extract ‘Chapter 3’ and so on: its chapters are Dickens’s staves.",
 "Section B carries 30 marks. There are no AO4 marks for this answer: the four AO4 marks on Paper 1 belong to Shakespeare. Clear writing still helps the examiner follow your argument."]},
 aos:[
-{ao:"AO1",marks:12,means:"Your argument. Answer the question with an idea of your own, and support it with well-chosen moments and quotations from the extract and the whole novella."},
-{ao:"AO2",marks:12,means:"Dickens’s methods. Explain how his words, the order he tells things in and the kind of story he chose create meaning. Use a term where it helps."},
-{ao:"AO3",marks:6,means:"The world around the book. Connect its ideas to the beliefs and conditions of the time (social, moral, religious or literary), so that the context changes how we read the line."}],
+{ao:"AO1",marks:12,plain:"Your idea, and the moments and words that prove it.",means:"Your argument. Answer the question with an idea of your own, and support it with well-chosen moments and quotations from the extract and the whole novella."},
+{ao:"AO2",marks:12,plain:"How Dickens does it: his words, his pictures, and the order he tells it in.",means:"Dickens’s methods. Explain how his words, the order he tells things in and the kind of story he chose create meaning. Use a term where it helps."},
+{ao:"AO3",marks:6,plain:"How life in 1843 helps to explain it.",means:"The world around the book. Connect its ideas to the beliefs and conditions of the time (social, moral, religious or literary), so that the context changes how we read the line."}],
 note:"These are the marks for this question. Examiners judge the whole answer by best fit; they do not award a mark for each technique or contextual fact, so a good paragraph usually does all three at once.",
 advice:[
 {label:"Advice, not an AQA rule",text:"Allow roughly 50 minutes for this section and protect time for Shakespeare. One split: 7 minutes to read and plan, 40 to write, 3 to check."},
