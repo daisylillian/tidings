@@ -745,6 +745,54 @@ const JOURNEYS = {
     ok(!!(await page.$("#main .ut-plain")) && seen.size === all && !seen.has(-1), `all ${all} long sentences can be untangled (${seen.size})`);
     ok(await noOverflow(page), "no sideways scroll"); clean(errors); await ctx.close();
   },
+  async "round six: a whole lesson, sheets, two minutes, the letter, the cracker"() {
+    const { ctx, page, errors } = await fresh(1280);
+    /* A whole lesson, by the arrow keys, from the plan to the end */
+    await goto(page, "classroom"); await page.click('.ls-way [data-go="lesson.3"]'); await page.waitForTimeout(250); await page.click('#main [data-go="lesson.3.1"]'); await page.waitForTimeout(250);
+    const burnt = [];
+    for (let s = 1; s <= 6; s++) { burnt.push(parseFloat(await page.evaluate(() => document.getElementById("ls-c").style.getPropertyValue("--p")))); if (s < 6) { await page.keyboard.press("ArrowRight"); await page.waitForTimeout(200); } }
+    ok(burnt.every((x, i) => !i || x > burnt[i - 1]) && /lesson\.3\.6/.test(page.url()), "six steps, and the candle is shorter at each");
+    ok(await noOverflow(page), "no sideways scroll on the board");
+    /* every sheet draws, for the choices in its list, and the quiz can be changed */
+    const thin = await page.evaluate(async () => {
+      const out = [], wait = ms => new Promise(r => setTimeout(r, ms));
+      for (const k of ["lesson", "stave", "extract", "plan", "line", "quiz", "eight", "faces"]) {
+        location.hash = "sheets." + k; await wait(90);
+        const L = [...(document.querySelector("#sh-w") || { options: [] }).options].map(o => o.value);
+        for (const v of L.length > 24 ? L.filter((_, i) => i % 6 === 0) : L) {
+          location.hash = "sheets." + k + (v ? "." + v : ""); await wait(40);
+          const e = document.querySelector("#main .sh");
+          if (!e || e.textContent.length < 60 || /undefined|NaN/.test(e.textContent)) out.push(k + "." + v);
+          else if ([...e.querySelectorAll(".sh-tx p")].some(p => p.scrollWidth > p.clientWidth + 1)) out.push(k + "." + v + " runs over");
+        }
+      }
+      return out;
+    });
+    ok(!thin.length, "every sheet draws" + (thin.length ? ": " + thin.join(", ") : ""));
+    await goto(page, "sheets.quiz"); const q1 = await page.textContent("#main .sh-qz"); await page.click('#main [data-act="shNew"]');
+    ok(q1 !== await page.textContent("#main .sh-qz"), "ten different questions");
+    /* the story in two minutes: going back does not ask a question twice */
+    await goto(page, "recap.1"); for (let i = 0; i < 6; i++) await page.click("#rc-next");
+    for (let i = 0; i < 6; i++) {
+      await page.click("#main .rc .opt");
+      if (i === 2) { await page.click("#rc-back"); await page.click("#rc-next"); ok(!!(await page.$("#main .rc .gfb")), "a question already answered stays answered"); }
+      await page.click("#rc-next");
+    }
+    ok(/of 6/.test(await page.textContent("#main .rc .h3")), "it ends with a score");
+    /* the letter: nothing, then all five parts, and a reply only at the end */
+    await goto(page, "letter"); ok((await page.$$("#main .lt-no")).length === 5, "no part has come yet");
+    for (const n of [1, 2, 3, 4, 5]) { await goto(page, "act." + n); await page.click('#main [data-act="markStudied"]'); await page.waitForTimeout(80); }
+    await goto(page, "letter");
+    ok(!(await page.$("#main .lt-no")) && (await page.getAttribute("#main .lt-pic", "data-got")) === "1 2 3 4 5", "five staves read: the whole letter and the whole picture");
+    await page.fill("#main textarea", "Dear Mr Scrooge, did it last?"); await page.waitForTimeout(500);
+    /* the cracker: one a day, kept */
+    await goto(page, "edna"); await page.click('#main [data-act="xkPull"]'); await page.click('#main [data-act="xkSay"]'); await page.click('#main [data-act="xkVote"]'); await page.reload(); await page.waitForTimeout(400);
+    ok(!(await page.$('#main [data-act="xkPull"]')) && /1 (laugh|groan)/.test(await page.textContent("#main .xk")), "one cracker a day, and the score is kept");
+    const kept = JSON.parse(await store(page, "td-u-notes"));
+    ok(/did it last/.test(kept.letter_reply) && kept.recap["1"] >= 0 && kept.motto.got.length === 1, "the reply, the score and the joke are saved");
+    await goto(page, "book"); ok(/did it last/.test(await page.evaluate(() => document.getElementById("main").textContent)), "My notebook gathers the reply");
+    clean(errors); await ctx.close();
+  },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);

@@ -4,10 +4,10 @@
 const LTR=typeof LETTER!=="undefined"?LETTER:[];
 const ltGot=()=>LTR.filter(x=>U.studied["act."+x.n]||(ACTL.find(a=>actNo(a.n)===x.n)||{}).n!=null&&U.studied["act."+ACTL.find(a=>actNo(a.n)===x.n).n]);
 VIEWS.letter=()=>{const G=ltGot(),n=G.length,left=LTR.filter(x=>!G.includes(x));
-  return `${head("Yours","A letter from Scrooge","It grows by a few lines each time you mark a stave as read. Invented for this guide: Dickens never wrote it.")}
-  <article class="lt"><div class="lt-top"><p>The counting-house, London<br>Boxing Day, a good while afterwards</p></div><p class="lt-d">My dear reader,</p>
+  return `${head("Yours","A letter from Scrooge","The letter and the picture both grow each time you mark a stave as read. Invented for this guide: Dickens never wrote it.")}
+  <div class="lt-w"><div class="lt-pic slide" role="img" aria-label="Scrooge at his desk, writing${n?`, with ${["a door knocker","a fiddle","a pudding","red bed-curtains","Bob by the fire"].filter((_,i)=>G.some(x=>x.n===i+1)).join(", ")}`:""}" data-got="${G.map(x=>x.n).join(" ")}">${artOf("desk")}</div><article class="lt"><div class="lt-top"><p>The counting-house, London<br>Boxing Day, a good while afterwards</p></div><p class="lt-d">My dear reader,</p>
    ${LTR.map(x=>G.includes(x)?`<section class="lt-p">${x.t.map(p=>`<p>${esc(p)}</p>`).join("")}</section>`:`<section class="lt-p lt-no"><p aria-hidden="true">${"<i></i>".repeat(3)}</p><p class="note">${actLabel(x.n)} is not marked as read. ${`<button type="button" class="link" data-go="act.${x.n}">Open it</button>`}</p></section>`).join("")}
-   ${n===LTR.length?`<p class="lt-s">Your obliged friend,<br><span>Ebenezer Scrooge</span></p><p class="lt-ps">P.S. Bob asks me to say that the fire is lit, and that you are to sit nearest.</p>`:""}</article>
+   ${n===LTR.length?`<p class="lt-s">Your obliged friend,<br><span>Ebenezer Scrooge</span></p><p class="lt-ps">P.S. Bob asks me to say that the fire is lit, and that you are to sit nearest.</p>`:""}</article></div>
   ${n===LTR.length?`<section class="fd-n"><h3 class="lh">Write back</h3><p>What would you ask him? What do you still not believe?</p>${ta("notes.letter_reply","Dear Mr Scrooge, …",5,"Your reply to Scrooge")}</section>`:""}
   ${nextStep([left[0]?["Read "+actLabel(left[0].n),"The next part of the letter is waiting.",`data-go="act.${left[0].n}"`]:["Whole essays","See an argument carried all the way through.",`data-go="essays"`],["Magic lantern","The whole story in pictures.",`data-go="lantern"`]])}`};
 /* marking a stave as read says that the letter has grown */

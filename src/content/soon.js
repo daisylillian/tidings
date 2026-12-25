@@ -3,7 +3,7 @@ const SOON={
 intro:"With a test coming up, you do not need to read everything. You need the shape of the book, a handful of lines you can explain, and a way to turn an extract into an argument. Pick the length that matches your time.",
 plans:[
 {id:"ten",title:"Ten minutes",tag:"Bus stop revision",steps:[
-"Read the book in six sentences below, out loud.",
+"Read the book in six sentences below, out loud. If one stave has gone, go through it in two minutes.",
 "Cover the answers and do five of the Do now questions.",
 "Look at the five lines in ‘Keep these five’ and say what each one shows about Scrooge.",
 "Choose one past question and say your answer to it in one sentence."]},

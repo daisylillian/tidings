@@ -38,6 +38,8 @@ const HELP=[
 "Five moments told by somebody else in the room. Some of what they say is in the novella and some has been invented. Find the inventions, see the proof, then tell the moment through another character."]},
 {id:"critics",g:"The novella and its people",title:"What readers have said",go:"critics",body:[
 "Five real opinions of the book, from 1844 to 1940, each with a line that supports it and a line that argues back. You do not need critics in the exam. They are here to sharpen your own view."]},
+{id:"recap",g:"The novella and its people",title:"The story in two minutes",go:"recap",body:[
+"One stave at a time: its pictures with a sentence each, then six quick questions. The questions change every day."]},
 {id:"trace",g:"The novella and its people",title:"Trace",body:[
 "Trace lays out the whole book as one line of dots, one dot for each quotation in the bank. Choose a character or a theme and their dots light up, with arcs between linked lines. Then follow the thread step by step."]},
 {id:"lantern",g:"The novella and its people",title:"Magic lantern",go:"lantern",body:[
@@ -57,6 +59,11 @@ const HELP=[
 "One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
 {id:"moment",g:"Teaching with it",title:"A moment on the board",go:"classroom",body:[
 "In Classroom, A moment gives you a slide, a starter that needs nothing but the room, and one question worth the time, for each of the thirty-one moments. The answer and the usual muddle stay covered. Switch on Teacher notes in Step by step and the same notes stand beside the text."]},
+{id:"lesson",g:"Teaching with it",title:"A whole lesson",go:"lesson",body:[
+"Six lessons of fifty minutes, one for each stave and one on answering a question. Each has six steps on the board, and the words to read aloud are there too. An adult who has never read the novella can teach from it: the plan begins with what they need to know.",
+"The arrow keys, or a clicker, move from step to step. The candle along the top burns down with the clock. The timings are a suggestion."]},
+{id:"sheets",g:"Teaching with it",title:"Sheets to print",go:"sheets",body:[
+"Eight kinds of worksheet, made from the guide itself: one for each lesson, a stave moment by moment, extracts with numbered lines, plans, quizzes with the answers upside down, and more. Each is shown as it will print on A4."]},
 {id:"classwords",g:"Teaching with it",title:"Class words",go:"games.class",body:[
 "In Classroom, choose Class words and show three words on the board. Pupils type them in Games, and everybody gets the same ten questions on their own device. Nothing is sent: the words themselves hold the quiz."]},
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
@@ -74,8 +81,12 @@ const HELP=[
 {id:"secrets",g:"Finding your way, and comfort",title:"Topper’s list",body:[
 "There are small secrets hidden around the guide. Topper’s list (in the Menu) gives a riddle for each, and every one you find teaches something about the book.",
 "Twelve small pictures, like Victorian paper scraps, are tucked into the tops of some pages. Tap one to collect it. Each tells you something about the book, then hangs on the tree on the title page."]},
+{id:"cracker",g:"Finding your way, and comfort",title:"Today’s cracker",go:"edna",body:[
+"Topper keeps a box of crackers on his list. You can pull one a day, and there is a joke in each."]},
+{id:"letter",g:"Finding your way, and comfort",title:"A letter from Scrooge",go:"letter",body:[
+"Mark a stave as read, at the foot of its page, and Scrooge adds a few lines to his letter. You will find it in My notebook, with a list of everything you have written in the writing tools and games."]},
 {id:"year",g:"Finding your way, and comfort",title:"Through the year",body:[
-"On some days of the year a small decoration hangs below the masthead. In December there is a door a day: open today’s for a line from the book."]},
+"On some days of the year a small decoration hangs below the masthead. In December there is a door a day: open today’s for a line from the book. New Year, Twelfth Night, Dickens’s birthday, Valentine’s Day and Halloween each have something too."]},
 {id:"settings",g:"Finding your way, and comfort",title:"Make it comfortable",go:"@settings",body:[
 "Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler and Calmer motion. Your choices are remembered on this device."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[

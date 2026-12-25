@@ -384,4 +384,17 @@
   return `<svg viewBox="0 0 300 330" class="st st-plate st-title st-pc gt-lad" aria-hidden="true" focusable="false" style="overflow:hidden">${b.join("")}<path d="M1 1H299V329H1Z" style="fill:none;stroke:${INK};stroke-width:2"/></svg>`};
  /* the people and places of this file, handed on to 52-friezes.js */
  Object.assign(ART.kit,{fig,scrooge,night,bob,fred,mrsc,tim,past,present,torch,phantom,ghost,spire,glow,flakes,ragged,child,girl,collar,buttons,scarf,table,grate,sun});
+ /* Scrooge at his desk on Boxing Day, writing his letter (#letter). A part of the picture for each stave marked as read (.dk1 to .dk5,
+    c28-recap.css): the knocker, Fezziwig's fiddle, the pudding, the bed-curtains put back up, and Bob beside a proper fire. */
+ const dk=(n,b)=>`<g class="dk dk${n}">${b}</g>`;
+ ART.desk=pc("desk",wall("#7f9a86",150,58)+stripes(150,11)+floor(150)
+  +W(wd,"M96 24H190V104H96Z")+W("#a9bac2","M102 30H184V98H102Z")+`<path d="M102 98V84q20 -9 41 -3t41 -5V98Z" style="fill:${SNOW}"/>`+flakes(104,32,78,50,16,7)+D("M143 30V98M102 64H184",2.6)+D("M143 30V98M102 64H184",1.2,wd)
+  +dk(4,D("M82 20H204",3.4)+D("M82 20H204",1.6,bs)+W("#9b3b3a","M84 20H112C114 52 108 84 98 112H82Z")+W("#9b3b3a","M202 20H174C172 52 178 84 188 112H204Z")+vl(88,104,24,108,5,.5)+vl(182,200,24,108,5,.5)+[88,98,108,178,188,198].map(x=>`<circle cx="${x}" cy="20" r="2.6" style="fill:none;stroke:${INK};stroke-width:1"/>`).join(""))
+  +dk(1,G("translate(50 66) scale(1.2)",W("#6b4a33","M-17 -22H17V26H-17Z")+`<circle r="11" style="fill:#d9c48a;stroke:${INK};stroke-width:1"/>`+D("M-6 -2q2 -2 4 0M2 -2q2 -2 4 0M-4 4q4 3 8 0",1.1)+W("#e9dcae","M-11.4 -4C-12 6 -8 12 0 13C8 12 12 6 11.4 -4L9.2 -4C9.2 5 5.6 10 0 10S-9.2 5 -9.2 -4Z")+D("M-6 13a7 7 0 1 0 12 0",2.4)))
+  +dk(2,G("translate(230 56) rotate(24)",W("#a5673b","M0 -9C8 -12 13 -5 9 1C7 4 8 6 11 9C16 18 8 26 0 26S-16 18 -11 9C-8 6 -7 4 -9 1C-13 -5 -8 -12 0 -9Z")+W("#3d3a35","M-1.8 -34H1.8V8H-1.8Z")+D("M-5 -30h10M-5 -26h10",1.4)+D("M-1 -30V20M1 -30V20",.4,"#f3edda")+D("M-5 6q-2 4 0 8M5 6q2 4 0 8",1)+W("#3d3a35","M-4 19H4V22H-4Z"))+D("M212 26L250 88",1.6,"#6b4a33"))
+  +scrooge(138,162,1.12,{la:[-9,-18,-50,-4,-44],ra:[9,20,-50,26,-38],still:1,f:{grin:1,look:2}})
+  +W(br,"M66 122H212V130H66Z")+W(br,"M72 130H206V168H72Z")+D("M116 130V168M162 130V168M94 147h2M138 147h2M184 147h2",1)
+  +W("#f8efd6","M128 121L166 118L172 122L134 125Z")+D("M136 121.600l24 -1.900M139 123.300l22 -1.700",.6)+W(SNOW,"M167 120C172 106 180 100 186 99C184 108 176 116 169 121Z")+D("M167 121L184 101",.8)+W("#3d3a35","M150 121V114H158V121Z")
+  +candle2(86,122,17)+dk(3,at(196,111,.52,S.pudding()))
+  +grate(268,72,70,78,0)+dk(5,glow(303,128,38,.4,"#e8a94a")+`<g class="mv-fl">${at(303,132,.72,S.flame())}</g>`+bob(252,168,1,{la:[-9,-16,-46,-12,-36],ra:[9,19,-52,30,-56],f:{grin:1,look:3}})+W("#5d5a52","M288 156H338L332 174H294Z")+[[298,155],[306,152],[314,154],[322,151],[330,155]].map(([x,y])=>W("#2f2c28",`M${x-6} ${y+3}L${x-3} ${y-4}L${x+4} ${y-3}L${x+6} ${y+3}Z`)).join("")));
 })();
