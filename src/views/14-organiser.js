@@ -27,7 +27,7 @@ function organiserText(){
   L.push("","Five lines to know");orgFive().forEach(id=>{const q=QUOTE(id);L.push("- “"+q.text+"” ("+whoName(q.who,q)+", "+actLabel(q.act)+")")});
   L.push("","The exam");arr(EXM.aos).forEach(a=>L.push("- "+a.ao+" ("+a.marks+"): "+a.means));
   return L.join("\n").replace(/[«»]/g,"")}
-const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["organiser.hunt","Word hunt"]];
+const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["organiser.hunt","Word hunt"],["organiser.print","Cards to print"]];
 /* the organiser on screen, as Hereafter's (Daisy, 12 Dec 2026): the big question, a Revise it strip of the tools that test
    it, then each box of the sheets as a numbered fold. The two A4 sheets are still what prints (Print the organiser). */
 const orgSecs=()=>organiserSheets().split('<section class="org-box">').slice(1).map((s,i)=>{const m=s.match(/^\s*<h4 class="lh">([\s\S]*?)<\/h4>([\s\S]*?)<\/section>/);return m?{n:i+1,t:m[1],body:m[2]}:null}).filter(Boolean);

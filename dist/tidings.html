@@ -4047,6 +4047,31 @@ html[data-calm] .hf{animation:none}@media (prefers-reduced-motion:reduce){.hf{an
  :root:not([data-present]) .tools :is(.tog,.seg button){padding-left:7px;padding-right:7px;letter-spacing:.03em}
 }
 
+/* Whole essays, the two-team wall and the cards to print */
+.es-pick{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule-2);margin:0 0 16px;background:var(--card)}
+.es-b{padding:12px 14px;border:0;border-left:1px solid var(--rule-2);background:none;color:var(--ink);text-align:left;cursor:pointer}.es-b:first-child{border-left:0}
+.es-b b{display:block;font-family:var(--f-head);font-weight:500;font-size:1.08rem;line-height:1.25}.es-b span{color:var(--muted);line-height:1.3}
+.es-b[aria-pressed="true"]{box-shadow:inset 0 3px 0 var(--red)}.es-b[aria-pressed="true"] b{color:var(--red)}.es-b:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.es-tools{margin:14px 0 4px}
+.es-p{display:grid;grid-template-columns:minmax(0,64ch) minmax(220px,1fr);gap:0 44px;padding:18px 0;border-top:1px solid var(--rule)}
+.es-job{grid-column:1/-1;margin:0 0 6px;font-family:var(--f-head);font-weight:500;font-size:1.1rem;color:var(--red)}.es-job b{font-weight:500}.es-job span{color:var(--muted);margin-right:4px}
+.es-job .cv{border:0;border-bottom:1px dashed var(--red);background:none;color:inherit;font:inherit;padding:2px 0;min-height:28px;cursor:pointer}
+.es-t{margin:0;font-size:1.1rem;line-height:1.72;max-width:none!important}.es-n .ao-notes{margin:4px 0 0}
+.es-end,.es-side{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.es-end{border-top:3px double var(--rule-2);padding-top:14px}
+.es-side{border-top:1px solid var(--rule)}.es-both{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:14px}.es-side .es-t{padding-bottom:16px}.es-lv{margin:10px 0;font-size:1.1rem}
+@media (max-width:760px){.es-pick{grid-template-columns:1fr 1fr}.es-b:nth-child(odd){border-left:0}.es-b:nth-child(n+3){border-top:1px solid var(--rule-2)}.es-p,.es-end{grid-template-columns:minmax(0,1fr)}.es-side{gap:0 0;grid-template-columns:minmax(0,1fr)}.es-lv{display:none}.es-side .es-t+.es-t{border-left:3px double var(--rule-2);padding-left:14px;margin-bottom:16px;padding-bottom:0}}
+/* the wall */
+.tq-s{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}.tq-t{display:flex;align-items:baseline;gap:12px;margin:0;padding:8px 14px;border:2px solid transparent;border-bottom-color:currentColor;font-size:1.2em}.tq-t span{font-family:var(--f-poster);font-size:1.7em;line-height:1;margin-left:auto;order:3}.tq-t small{opacity:.8}.tq-t.on{border-color:currentColor}
+.tq-w{width:100%;border-collapse:separate;border-spacing:8px;table-layout:fixed}.tq-w :is(th,td){border:0;background:none!important;padding:0;color:inherit}.tq-w th{font-family:var(--f-head);font-weight:500;padding:0 0 4px;text-align:center;line-height:1.2}
+.tq-w button{width:100%;min-height:clamp(52px,8vh,84px);border:1px solid currentColor;background:color-mix(in oklab,currentColor,transparent 90%);color:inherit;cursor:pointer}.tq-w button:hover:not(:disabled){background:color-mix(in oklab,currentColor,transparent 78%)}
+.tq-w button:disabled{opacity:.55;cursor:default;background:none;border-style:dashed}.tq-w button.tq-holly{background:#a5342f;opacity:.75}.tq-w button.tq-ivy{background:#4c8a63;opacity:.75}
+.tq-br{display:inline-flex;gap:5px}.tq-br i{width:15px;height:15px;border-radius:50%;background:#d2453c;border:1.5px solid #f6d9c4}
+@media (max-width:640px){.tq-w{border-spacing:4px}.tq-w th{font-size:.9rem}.tq-br{flex-wrap:wrap;justify-content:center;max-width:36px}.tq-br i{width:12px;height:12px}}
+/* the cards */
+.qc-s{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:14px}
+.qc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);background:var(--card);min-height:150px;break-inside:avoid}.qc>*{padding:14px}.qc-f{margin:0;display:grid;place-items:center;text-align:center;font-family:var(--f-poster);font-size:1.14rem;line-height:1.35;border-right:1px dashed var(--rule-2)}.qc-b p{margin:0 0 6px;line-height:1.35}.pc-w{display:inline-flex;gap:8px;align-items:center;min-height:36px}
+@media print{html[data-printing="cards"] .qc-s{display:grid!important;grid-template-columns:1fr;gap:0}html[data-printing="cards"] .qc{min-height:52mm;border:1px solid #000}html[data-printing="essay"] .es-p{grid-template-columns:1fr;padding:3mm 0}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -4311,7 +4336,7 @@ const ART={
  /* ================= EMBLEMS: one symbol on no ground ================= */
  const emb=(b,cls)=>`<svg ${NS} class="st st-emb${cls?" "+cls:""}" viewBox="-2 -2 68 68" aria-hidden="true" focusable="false">${b}</svg>`;
  const EM={play:"book",read:"candle",act:"book",people:"hat",ideas:"holly",context:"workhouse",quotes:"quill",glossary:"books",games:"pudding",write:"quill",soon:"watch",planner:"calendar",
-  exam:"paper",pastq:"envelope",decode:"key",models:"wreath",organiser:"ledger",book:"journal",classroom:"board",teachers:"board",help:"lantern",edna:"hat",
+  exam:"paper",pastq:"envelope",decode:"key",models:"wreath",essays:"paper",organiser:"ledger",book:"journal",classroom:"board",teachers:"board",help:"lantern",edna:"hat",
   steps:"stairs",trace:"chain",chain:"chain",learn:"book",practise:"pudding",examroom:"paper",notebook:"journal",search:"lens",settings:"sliders",home:"knocker",review:"review",arcs:"candle"};
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
@@ -5785,6 +5810,59 @@ const FIXES=[
 {wrong:"Dickens tells us what illness Tim has.",right:"The book shows he is disabled and ill but names no diagnosis. Medical guesses are only guesses."},
 {wrong:"The turkey is the main proof that Scrooge has changed.",right:"It is the first sign. The raise, the coal and becoming a second father to Tim show the change lasts."},
 {wrong:"All Victorians thought the poor deserved the workhouse.",right:"The Poor Law had opponents at the time. Dickens was one of many critics."}];
+
+/* ESSAYS: whole answers, written for this guide. Every quotation is word for word in the novella. Two of them answer the same question,
+   paragraph for paragraph, so they can be read side by side (pair). lvl is the level the essay is written to show (LEVELS), never a grade.
+   paras: {job: what the paragraph is for, text, ao:[{span, ao, note}]}. The span must be in the text. */
+const ESSAYS_NOTE="These essays were written for this guide to show what each level describes. They are not AQA scripts and no examiner has marked them. Yours can be shorter, in another order, and make other choices.";
+const ESSAYS=[
+{id:"poor-4",qid:"2020-ss",lvl:4,pair:"poor-6",label:"The suffering of the poor: a clear answer",
+plan:["Argument: rich people could stop this suffering if they looked at it.","The extract: Ignorance and Want, “wolfish”.","Back to Stave 1: “Are there no prisons?”","The Cratchits: hard-working and still poor.","The end: Scrooge helps, but the two children are still there."],
+paras:[
+{job:"Answers the question",text:"Dickens presents the suffering of the poor as something that rich people like Scrooge could stop, if they chose to look at it. The extract shows suffering at its worst, through two starving children, and the rest of the novella shows who is to blame.",
+ao:[{span:"something that rich people like Scrooge could stop",ao:"AO1",note:"An argument, not a list of what the essay will do."}]},
+{job:"Looks closely at the extract",text:"In the extract, Ignorance and Want are described as “Yellow, meagre, ragged, scowling, wolfish”. This list of adjectives builds up a picture of children who are ill, hungry and dangerous. The word “wolfish” compares them to animals, which suggests that poverty has taken their childhood away. Dickens wants the reader to be shocked, because no child should look like this at Christmas or at any other time.",
+ao:[{span:"This list of adjectives builds up a picture",ao:"AO2",note:"Names a method and says what it does."},{span:"The word “wolfish” compares them to animals",ao:"AO2",note:"Zooms in on one word."},{span:"poverty has taken their childhood away",ao:"AO1",note:"The meaning, tied to the question."}]},
+{job:"Links back to Stave 1",text:"The Spirit then repeats Scrooge’s own words: “Are there no prisons?” Scrooge said this in Stave 1, when two gentlemen asked him to give money to the poor. He thought that prisons and workhouses were enough. Workhouses were made harsh on purpose, so that people would stay away from them. When the Spirit repeats the question, Scrooge can see the children it is about, so his words now sound cruel.",
+ao:[{span:"Scrooge said this in Stave 1",ao:"AO1",note:"Moves from the extract to the whole novella."},{span:"Workhouses were made harsh on purpose",ao:"AO3",note:"One fact, used to explain why the words are cruel."},{span:"When the Spirit repeats the question",ao:"AO2",note:"Repetition across staves is a method too."}]},
+{job:"Adds a second example",text:"Dickens also shows suffering through the Cratchits. Bob works hard, but he earns only fifteen shillings a week, and the goose has to be “Eked out by apple-sauce and mashed potatoes”. They are cheerful, but Tiny Tim is ill, and the Ghost sees “a crutch without an owner”. This shows that poverty can kill, even in a loving family, and that it is not their fault.",
+ao:[{span:"“Eked out by apple-sauce and mashed potatoes”",ao:"AO1",note:"A short quotation, fitted into the sentence."},{span:"it is not their fault",ao:"AO1",note:"Keeps the argument about blame going."}]},
+{job:"Finishes the argument",text:"At the end, Scrooge treats the poor differently. He gives money to the charity collector and raises Bob’s salary, and Tiny Tim “did not die”. This shows that one person can make a real difference. However, Ignorance and Want do not come back, so the reader may ask what happened to them. Dickens suggests that the suffering of the poor will only end when everybody takes responsibility for it.",
+ao:[{span:"However, Ignorance and Want do not come back",ao:"AO1",note:"Notices something the ending leaves out. This is the start of a thoughtful answer."}]}],
+why:"It answers the question in every paragraph, uses short quotations it can explain, and covers the extract and the whole novella. Each point is clear, and each has a reason.",
+lift:"Stay with one word for longer, and follow the idea at the end about the two children who never come back. It is the best idea in the essay and it gets two sentences."},
+{id:"poor-6",qid:"2020-ss",lvl:6,pair:"poor-4",label:"The suffering of the poor: a convincing answer",
+plan:["Argument: the suffering goes on because comfortable people find ways of not seeing it.","The extract: where the children are hidden, and when.","The question that changes sides: “Are there no prisons?”","The Cratchits: poverty in small, exact details.","Against the happy ending: the two children are left with us."],
+paras:[
+{job:"Answers the question",text:"Dickens presents the suffering of the poor less as a misfortune than as a decision: it continues because comfortable people have found ways of not seeing it. Ignorance and Want are the most disturbing figures in the novella because they make that decision visible, and because they are the one problem that Scrooge’s own reform cannot solve.",
+ao:[{span:"less as a misfortune than as a decision",ao:"AO1",note:"A concept that can run through the whole essay."},{span:"the one problem that Scrooge’s own reform cannot solve",ao:"AO1",note:"Promises a complication, which the last paragraph keeps."}]},
+{job:"Looks closely at the extract",text:"The children come out from “the foldings of its robe”, the robe of a Spirit who stands for plenty, so abundance and starvation are kept under the same cloth. Their place in the structure matters as much. Dickens holds them back until the end of the stave of feasting, when the reader, like Scrooge, has been enjoying the food. The list “wretched, abject, frightful, hideous, miserable” moves from pity towards fear and back again, and “Where graceful youth should have filled their features out” sets the childhood they were owed against the one they were given. Tiny Tim is easy to love. These two are “wolfish”, and Dickens asks us to feel responsible for them anyway.",
+ao:[{span:"abundance and starvation are kept under the same cloth",ao:"AO2",note:"Reads where the children are hidden as an image."},{span:"Dickens holds them back until the end of the stave of feasting",ao:"AO2",note:"Structure: when we meet them is part of the meaning."},{span:"the childhood they were owed against the one they were given",ao:"AO2",note:"Explains the effect of a whole sentence, not one word."},{span:"Tiny Tim is easy to love.",ao:"AO1",note:"A comparison that sharpens the point."}]},
+{job:"Links back to Stave 1",text:"The children are “Man’s”, the Spirit says, and the possessive settles the question of blame. When Scrooge cries “Have they no refuge or resource?” he is asking for what the charity collectors asked of him in Stave 1, so he now stands where they stood, and the Spirit answers as Scrooge did: “Are there no prisons?” In 1843 that question had a real answer. The Poor Law of 1834 had made the workhouse deliberately unpleasant, to discourage people from asking for help. By turning the phrase round, Dickens exposes how official language lets a man believe that suffering has been dealt with when it has only been put out of sight.",
+ao:[{span:"the possessive settles the question of blame",ao:"AO2",note:"One apostrophe, and it earns its place."},{span:"he now stands where they stood",ao:"AO1",note:"Sees the pattern in the scene, not only the repeated words."},{span:"The Poor Law of 1834 had made the workhouse deliberately unpleasant",ao:"AO3",note:"Context that explains the force of the line."},{span:"official language lets a man believe that suffering has been dealt with",ao:"AO1",note:"Comes back to the argument about not seeing."}]},
+{job:"Adds a second example",text:"The Cratchits make the same argument from the inside. Their poverty is measured in small, exact details: a dinner “Eked out by apple-sauce and mashed potatoes”, a “twice-turned gown”, a wage that the narrator turns into a joke about fifteen copies of Bob’s name. Nobody complains, and the family can seem too good to be true. One reading is that this is Dickens’s strategy, because by removing every excuse he leaves his readers unable to call the poor idle. When Scrooge asks about Tim, the Ghost hands him back his own phrase, “the surplus population”, and a theory about numbers has to be said over the head of one child.",
+ao:[{span:"Their poverty is measured in small, exact details",ao:"AO2",note:"Three details, one point about method."},{span:"the family can seem too good to be true",ao:"AO1",note:"Meets an objection, then uses it."},{span:"a theory about numbers has to be said over the head of one child",ao:"AO3",note:"The population argument of the time, turned into a scene."}]},
+{job:"Finishes the argument",text:"It is tempting to read the ending as the cure. Scrooge pays his “great many back-payments”, raises Bob’s salary and becomes “a second father” to Tim. Yet Dickens leaves the other two children where they were. They never return, and we are not told that the writing on the boy’s brow has been erased. The Spirit stretched out its hand “towards the city”, past Scrooge and towards everybody else. The novella gives Scrooge a happy ending and hands the unfinished work to its readers, which may be the most unsettling thing about so cheerful a book.",
+ao:[{span:"It is tempting to read the ending as the cure.",ao:"AO1",note:"Sets up a view in order to question it."},{span:"past Scrooge and towards everybody else",ao:"AO2",note:"Goes back to the extract for one last detail."},{span:"hands the unfinished work to its readers",ao:"AO1",note:"The argument has moved on since the first paragraph."}]}],
+why:"One idea, about seeing and not seeing, runs from the first sentence to the last, and each paragraph changes it a little. The quotations are short, and structure is treated as seriously as words.",
+lift:"At this level the risk is trying to say everything. Choose the two paragraphs you would keep if you had twenty minutes."},
+{id:"alone-5",qid:"2022-ss",lvl:5,label:"Loneliness and isolation: a thoughtful answer",
+plan:["Argument: isolation is done to Scrooge first, and then he chooses it.","The extract: the empty schoolroom.","The friends in his books.","The adult in Stave 1: “solitary as an oyster”.","What it costs, in Stave 4.","How it ends: he knocks and asks."],
+paras:[
+{job:"Answers the question",text:"Dickens presents isolation as something that is first done to Scrooge and then chosen by him. The school extract matters because it makes the reader feel sorry for a man the first stave has taught us to dislike.",
+ao:[{span:"first done to Scrooge and then chosen by him",ao:"AO1",note:"Two halves, which gives the essay its shape."}]},
+{job:"Looks closely at the extract",text:"In the extract, Scrooge’s younger self is “a lonely boy” reading “near a feeble fire”, in a room made “barer still” by rows of desks. The desks are for other children, so even the furniture shows who is missing. Dickens then piles up negatives, “Not a latent echo in the house, not a squeak and scuffle from the mice”, until small noises begin to sound like company the boy has not got. The old man weeps “to see his poor forgotten self”. The word “forgotten” can be read in two ways: his family forgot him, and he has forgotten that he was ever this child.",
+ao:[{span:"even the furniture shows who is missing",ao:"AO2",note:"Setting, read as meaning."},{span:"Dickens then piles up negatives",ao:"AO2",note:"Names the pattern and explains its effect."},{span:"The word “forgotten” can be read in two ways",ao:"AO2",note:"Two possible meanings, both useful to the argument."}]},
+{job:"Finds a complication",text:"His only friends are in books. When Ali Baba appears at the window Scrooge calls out “in ecstasy”, in a voice “between laughing and crying”. This suggests that being alone did not destroy his imagination. It gave him somewhere to go. Dickens needs us to see this early, because it makes the joyful Scrooge of Stave 5 a man recovering something and not a stranger.",
+ao:[{span:"It gave him somewhere to go.",ao:"AO1",note:"A thoughtful point that goes against the easy answer."},{span:"Dickens needs us to see this early",ao:"AO2",note:"Structure, linked to the ending."}]},
+{job:"Turns to the whole novella",text:"In Stave 1, which comes before this scene, isolation has become a habit he is proud of. He is “solitary as an oyster”, a simile that gives him a hard shell, although an oyster may have something valuable inside. Nobody ever stops him in the street, and that is “the very thing he liked”. Reading back from Stave 2, we can see a boy who was left alone and learned to need nobody. Belle understands this when she tells him that “Gain” has become his master-passion: money is safer than people, because it does not leave.",
+ao:[{span:"although an oyster may have something valuable inside",ao:"AO2",note:"Takes the simile further than the obvious point."},{span:"learned to need nobody",ao:"AO1",note:"Brings the two halves of the argument together."}]},
+{job:"Shows the effects",text:"The effects reach a long way. Scrooge turns Fred away and leaves his clerk with one coal, so his loneliness makes other people colder too. In Stave 4 the punishment fits: he sees a man lying “unwatched, unwept, uncared for”. Many Victorian readers would have expected a family to gather round a deathbed, so a body left alone while thieves sell the curtains from round it would have seemed a terrible end.",
+ao:[{span:"his loneliness makes other people colder too",ao:"AO1",note:"Answers the word ‘effects’ in the question."},{span:"Many Victorian readers would have expected a family to gather round a deathbed",ao:"AO3",note:"Context that explains why the scene is frightening."}]},
+{job:"Finishes the argument",text:"Dickens ends the isolation with ordinary things. Scrooge walks about the streets, “patted children on the head”, and then stands at his nephew’s house asking “Will you let me in, Fred?” It is a question, so for once he risks being refused. Dickens suggests that loneliness can be cured, but only when somebody is brave enough to knock.",
+ao:[{span:"It is a question, so for once he risks being refused.",ao:"AO2",note:"Looks at the kind of sentence, and what it costs him to say it."}]}],
+why:"The two-part argument in the first sentence gives every paragraph a job, and the essay is willing to complicate itself in the third.",
+lift:"Bring in Fred or the Cratchits as a contrast, and ask whether Dickens blames the boy’s father, the man himself or the city they live in."}];
 
 /* Pick the evidence (games.pick), Link it (games.link) and Climb the ladder (games.ladder). Seventh pass, 9 Dec 2026;
    Pick and Link are ported by idea from Reckoning. Shape in docs/CONTENT-SCHEMA.md.
@@ -8936,7 +9014,7 @@ const TABS=[
  [["exam","Exam room","Marks, past questions, decoder and models"],["extract","Extract","A real extract, then the essay, against the clock"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
-const TABOF={act:"play",lantern:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
+const TABOF={act:"play",lantern:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon"};
 const ABOUT_LINKS=[["edna","Topper’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the novella, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -8981,14 +9059,14 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",lantern:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SECTION={home:"",play:"play",act:"play",lantern:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"Timeline",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","Timeline"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)]),[["lantern","Magic lantern"]]),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
  write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise"],["write.timed","50 minutes"]],
- exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
+ exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["essays","Whole essays"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
  games:()=>[["games","All games"],["games.review","Review today"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.order","Order the story"],["games.tf","True or false"],["games.grade","Guess the grade"],["games.cards","Postcards"]]
@@ -8996,7 +9074,7 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",play:"Timeline",lantern:"Magic lantern",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",play:"Timeline",lantern:"Magic lantern",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="read")return "Read "+actLabel(r.a||1);
@@ -9474,6 +9552,7 @@ function crumbs(r){
   const at=TRAIL.findIndex(x=>x.key===r.key);
   if(r.v==="home")TRAIL.length=0;
   else if(at>=0)TRAIL.length=at+1;
+  else if(cur&&cur.t===routeTitle(r))cur.key=r.key;   /* another side of the same page: the step moves on, and is not repeated */
   else{TRAIL.push({key:r.key,t:routeTitle(r),y:0});if(TRAIL.length>6)TRAIL.shift()}
   if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
@@ -11484,7 +11563,7 @@ function organiserText(){
   L.push("","Five lines to know");orgFive().forEach(id=>{const q=QUOTE(id);L.push("- “"+q.text+"” ("+whoName(q.who,q)+", "+actLabel(q.act)+")")});
   L.push("","The exam");arr(EXM.aos).forEach(a=>L.push("- "+a.ao+" ("+a.marks+"): "+a.means));
   return L.join("\n").replace(/[«»]/g,"")}
-const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["organiser.hunt","Word hunt"]];
+const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["organiser.hunt","Word hunt"],["organiser.print","Cards to print"]];
 /* the organiser on screen, as Hereafter's (Daisy, 12 Dec 2026): the big question, a Revise it strip of the tools that test
    it, then each box of the sheets as a numbered fold. The two A4 sheets are still what prints (Print the organiser). */
 const orgSecs=()=>organiserSheets().split('<section class="org-box">').slice(1).map((s,i)=>{const m=s.match(/^\s*<h4 class="lh">([\s\S]*?)<\/h4>([\s\S]*?)<\/section>/);return m?{n:i+1,t:m[1],body:m[2]}:null}).filter(Boolean);
@@ -11545,6 +11624,30 @@ function huntView(){
 ACT.huntPick=b=>{const st=GS.hunt;if(st.ans!=null)return;const q=QUOTE(st.list[st.i]),w=q.ex.w.word,clean=b.dataset.w.replace(/[^\p{L}’']/gu,"");st.ans=b.dataset.w;st.right=clean.toLowerCase()===w.toLowerCase();if(st.right)st.score++;
   const t=nb("play.hunt")||{n:0,right:0};nbSet("play.hunt",{n:(t.n||0)+1,right:(t.right||0)+(st.right?1:0)});toastQ(st.right?"right":"wrong");rerender()};
 ACT.huntNext=()=>{GS.hunt.i++;GS.hunt.ans=null;rerender()};
+/* ================= VIEW: Whole essays (#essays.<id>.<mode>) =================
+   Complete answers from ESSAYS, each paragraph with what it is for and its notes beside it. mode "side" sets two answers to the same
+   question next to each other, paragraph by paragraph. Labels hides what each paragraph is for, so a pupil can say it first. */
+const ESL=typeof ESSAYS!=="undefined"?ESSAYS:[];
+const esLevel=e=>(LEVELS||[]).find(l=>l.lvl===e.lvl)||{};
+const esWords=e=>e.paras.reduce((n,p)=>n+p.text.split(/\s+/).length,0);
+const esJob=(x,i)=>`<h4 class="es-job"><span>${i+1}</span> ${V.esHide?`<button type="button" class="cv" data-act="esShow">What is this paragraph for?</button><b hidden>${esc(x.job)}</b>`:`<b>${esc(x.job)}</b>`}</h4>`;
+VIEWS.essays=(id,mode)=>{if(!ESL.length)return `${head(SITE.paper,"Whole essays","")}${empty("No essays yet")}`;
+  const e=ESL.find(x=>x.id===id)||ESL[0],pair=e.pair&&ESL.find(x=>x.id===e.pair),side=mode==="side"&&pair,p=PQ(e.qid),L=esLevel(e);
+  const a=side&&pair.lvl<e.lvl?pair:e,b=side?(a===e?pair:e):null;
+  const body=side?`<div class="es-side"><p class="es-lv"><b>Level ${a.lvl}</b> ${esc((esLevel(a).key||"").toLowerCase())}</p><p class="es-lv"><b>Level ${b.lvl}</b> ${esc((esLevel(b).key||"").toLowerCase())}</p>${a.paras.map((x,i)=>{const y=b.paras[i];return `<div class="es-both">${esJob(x,i)}</div><p class="es-t">${esc(x.text)}</p><p class="es-t">${esc(y?y.text:"")}</p>`}).join("")}</div>
+    <p class="xb-q">Choose one pair of paragraphs. What does the second one do that the first does not? Name one thing you could borrow.</p>${ta("notes.essay_borrow","From the second essay I could borrow …",2,"What you could borrow")}`
+   :`<div class="es-body">${e.paras.map((x,i)=>{const A=annotate(x.text,x.ao);return `<section class="es-p">${esJob(x,i)}<p class="es-t">${A.html}</p><div class="es-n">${A.notes}</div></section>`}).join("")}</div>
+    <div class="es-end"><div><h4 class="lh">Why it works</h4><p>${cover(rich(e.why))}</p></div><div><h4 class="lh">What would make it better</h4><p>${cover(rich(e.lift))}</p></div></div>`;
+  return `${head(SITE.paper,"Whole essays","Complete answers to past questions, with notes on what each part is doing. Read one before you write your own.")}
+  <div class="es-pick" role="group" aria-label="Which essay">${ESL.map(x=>`<button type="button" class="es-b" data-go="essays.${x.id}" aria-pressed="${x===e&&!side}"><b>${esc(x.label.split(":")[0])}</b><span>Level ${x.lvl}, ${esc((esLevel(x).key||"").toLowerCase())}. ${esWords(x)} words</span></button>`).join("")}${ESL.filter(x=>x.pair&&x.lvl<(ESL.find(y=>y.id===x.pair)||{}).lvl).map(x=>`<button type="button" class="es-b" data-go="essays.${x.id}.side" aria-pressed="${!!side}"><b>Two answers side by side</b><span>The same question at Level ${x.lvl} and Level ${ESL.find(y=>y.id===x.pair).lvl}</span></button>`).join("")}</div>
+  ${p?pqBlock(p):""}
+  ${side?"":fold("The plan behind it",`<ol class="list plan-list">${e.plan.map(x=>`<li>${rich(x)}</li>`).join("")}</ol>`)}
+  <div class="row es-tools"><button type="button" class="tog" data-act="esHide" aria-pressed="${!!V.esHide}">Hide what each paragraph is for</button><button type="button" class="btn sm" data-act="printPage" data-what="essay">Print it</button></div>
+  <div class="es" data-print="essay">${body}</div>
+  <p class="note">${side?"":`Level ${e.lvl} (${esc(L.marks||"")} marks): ${esc((L.desc||"").replace(/^./,c=>c.toLowerCase()))} `}${esc(ESSAYS_NOTE)}</p>
+  ${nextStep([["Plan this question yourself","Take it through Step by step.",`data-go="steps.essay.${e.qid}"`],["Paragraphs at different grades","One paragraph at a time.",`data-go="models"`]])}`};
+ACT.esHide=()=>{V.esHide=!V.esHide;const y=scrollY;rerender();scrollTo(0,y)};
+ACT.esShow=b=>{const x=b.nextElementSibling;x.hidden=false;b.remove()};
 /* ================= THE GAMES HUB, BLACKOUT AND THE PLAN CHECK =================
    The games hub, Hereafter's way: every game on one screen in its groups, with a shelf of best scores underneath.
    games.blackout: a passage of the novella (BLACKOUT, src/content/blackout.js), blacked out word by word until a message is left.
@@ -12284,6 +12387,43 @@ CH.clsQ=t=>{V.clsQ=t.value;rerender()};CH.clsE=t=>{V.clsE=t.value;rerender()};
 function boardRefresh(){if(ROUTE.v==="classroom"&&V.cls==="explode")rerender()}
 CH.clsP=t=>{V.clsP=t.value;rerender()};
 
+/* ================= TWO TEAMS (a Classroom board) and QUOTATION CARDS (#organiser.print) =================
+   teams: Holly against Ivy. Four kinds of question, each worth one to four berries; the wall is built from the bank, so it follows the
+   board's focus and how far the class has read. The state lives in V only: nothing is saved. */
+const TQ_CAT=[["who","Who says it?"],["next","Finish the line"],["stave","Which stave?"],["show","What does it show?"]];
+const TQ_TEAM=[["holly","Holly"],["ivy","Ivy"]];
+function tqWall(){const pool=focusQ(true).filter(q=>!q.sd),core=shuffle(pool.filter(q=>q.core)),rest=shuffle(pool.filter(q=>!q.core)),used=new Set();
+  const take=(hard,ok)=>{const l=(hard?rest.concat(core):core.concat(rest)).filter(ok),q=l.find(x=>!used.has(x.id))||l[0]||pool[0];if(q)used.add(q.id);return q&&q.id};
+  const long=q=>q.text.split(" ").length>5,said=q=>q.who&&q.who!=="narrator";
+  return TQ_CAT.map(([k])=>[1,2,3,4].map(n=>({k,n,q:take(n>2,k==="next"?long:k==="who"?(n>2?()=>true:said):()=>true)})))}
+const tqState=()=>V.tq||(V.tq={wall:tqWall(),done:{},s:{holly:0,ivy:0},turn:"holly",open:""});
+function tqAsk(c){const q=QUOTE(c.q);if(!q)return ["",""];const w=q.text.split(" "),cut=Math.ceil(w.length/2);
+  return c.k==="who"?[`Who says “${q.text}”?`,whoName(q.who,q)+", "+actLabel(q.act)]:c.k==="stave"?[`Which stave is this from, and what is happening? “${q.text}”`,actLabel(q.act)+(q.moment?": "+q.moment:"")]
+   :c.k==="next"?[`Finish the line: “${w.slice(0,cut).join(" ")} …”`,"“"+q.text+"” "+whoName(q.who,q)+"."]:[`What does this line show? “${q.text}” Say it in one sentence, with a reason.`,(q.ex&&q.ex.says)||""]}
+const tqBerry=n=>`<span class="tq-br" aria-hidden="true">${"<i></i>".repeat(n)}</span>`;
+function tqBoard(){const st=tqState(),left=16-Object.keys(st.done).length,c=st.open&&st.wall[+st.open[0]][+st.open[1]];
+  const score=`<div class="tq-s">${TQ_TEAM.map(([k,n])=>`<p class="tq-t tq-${k}${st.turn===k&&left?" on":""}"><b>${n}</b> <span>${st.s[k]}</span>${st.turn===k&&left?"<small>to choose</small>":""}</p>`).join("")}</div>`;
+  if(c){const [q,a]=tqAsk(c);return `${score}<p class="note">${esc(TQ_CAT[+st.open[0]][1])} for ${c.n} ${c.n===1?"berry":"berries"}. ${TQ_TEAM.find(t=>t[0]===st.turn)[1]} answer first; if they miss, the other team may try.</p><p class="board-big">${esc(q)}</p><p>${hold(esc(a))}</p>
+    <div class="row">${TQ_TEAM.map(([k,n])=>`<button type="button" class="btn" data-act="tqWin" data-v="${k}">${n} got it</button>`).join("")}<button type="button" class="btn" data-act="tqWin" data-v="">Nobody did</button></div>`}
+  if(!left){const d=st.s.holly-st.s.ivy;return `${score}<p class="board-big">${d?`${d>0?"Holly":"Ivy"} win by ${Math.abs(d)}.`:"A draw. Both teams bear the crown."}</p><p class="note">Before you go: each team chooses the best line it heard, and says what it proves.</p><p class="row"><button type="button" class="btn" data-act="tqNew">Play again</button></p>`}
+  return `${score}<table class="tq-w"><thead><tr>${TQ_CAT.map(([,l])=>`<th scope="col">${esc(l)}</th>`).join("")}</tr></thead><tbody>${[0,1,2,3].map(r=>`<tr>${TQ_CAT.map(([,l],i)=>{const d=st.done[i+""+r];return `<td><button type="button" data-act="tqOpen" data-v="${i}${r}" ${d!=null?"disabled":""} class="${d?"tq-"+d:""}" aria-label="${esc(l)} for ${r+1}${d!=null?", done":""}">${d!=null?"":tqBerry(r+1)}</button></td>`}).join("")}</tr>`).join("")}</tbody></table>
+   <p class="note">Teams take turns to choose. Harder questions are worth more berries.</p><p class="row"><button type="button" class="btn" data-act="tqNew">New questions</button></p>`}
+const tqRedraw=()=>{const y=scrollY;rerender();scrollTo(0,y)};
+ACT.tqOpen=b=>{V.tq.open=b.dataset.v;tqRedraw()};
+ACT.tqWin=b=>{const st=V.tq,c=st.wall[+st.open[0]][+st.open[1]],v=b.dataset.v;st.done[st.open]=v;if(v)st.s[v]+=c.n;st.open="";st.turn=st.turn==="holly"?"ivy":"holly";tqRedraw()};
+ACT.tqNew=()=>{V.tq=null;tqRedraw()};
+BOARDS.splice(Math.max(0,BOARDS.findIndex(b=>b[0]==="bingo")),0,["teams","Two teams"]);
+{const _b=boardBody;boardBody=k=>k==="teams"?tqBoard():_b(k)}
+
+/* ---------- cards to print: the line on the left, who, when and why it matters on the right, to fold down the middle ---------- */
+const PC_SET=()=>[["core","The core lines",QB.filter(q=>q.core)],["kept","The lines I have kept",QB.filter(q=>arr(U.kept).includes(q.id))]].concat(ACTL.filter(a=>actNo(a.n)>0).map(a=>["s"+actNo(a.n),actLabel(a.n),QB.filter(q=>actNo(q.act)===actNo(a.n))]));
+function printCards(){const S_=PC_SET(),k=S_.some(s=>s[0]===V.pcSet)?V.pcSet:"core",l=S_.find(s=>s[0]===k)[2].filter(q=>frAllowed(q.act)&&!q.sd);
+  return `${head("Revise from cards","Cards to print","Print on one side, cut along the solid lines and fold down the middle. The line is on the front, and who, when and why is on the back.")}
+  <div class="row no-print" role="group" aria-label="Which lines">${S_.map(([v,n,x])=>`<button type="button" class="tog" data-act="pcSet" data-v="${v}" aria-pressed="${v===k}">${esc(n)} (${x.length})</button>`).join("")}</div>
+  <div class="row no-print"><button type="button" class="btn pri" data-act="printPage" data-what="cards"${l.length?"":" disabled"}>Print ${l.length} cards</button><label class="pc-w"><input type="checkbox" data-ch="pcBlank"${V.pcBlank?" checked":""}> Leave the backs blank, to write myself</label></div>
+  ${l.length?`<div class="qc-s" data-print="cards">${l.map(q=>`<div class="qc"><p class="qc-f">“${esc(q.text)}”</p><div class="qc-b">${V.pcBlank?`<p><b>Who, and which stave?</b></p><p><b>What does it show?</b></p>`:`<p><b>${esc(whoName(q.who,q))}</b> ${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}</p><p>${esc((q.ex&&q.ex.says)||"")}</p>`}</div></div>`).join("")}</div>`:empty("Nothing kept yet","Press Keep beside a quotation and it will be here.")}`}
+ACT.pcSet=b=>{V.pcSet=b.dataset.v;tqRedraw()};CH.pcBlank=t=>{V.pcBlank=t.checked;tqRedraw()};
+{const _o=VIEWS.organiser;VIEWS.organiser=(a,b)=>a==="print"?printCards():_o(a,b)}
 /* ================= VIEWS: title page and How to use ================= */
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
@@ -12305,7 +12445,7 @@ function hearthHTML(){const n=sealsEarned().length,tot=SEALS.length,g=scrGot(),k
   const say=!n?"Bob’s fire is out. Every seal you earn puts a coal on it.":n===1?"One coal, as in Stave 1.":n<tot/2?n+" coals. It is starting to warm the room.":n<tot?n+" coals, and Bob has taken his hands out of his coat.":"Every coal. “Make up the fires”, says Scrooge at last.";
   return `<figure class="hth">${ART.hearth({n,tot,tree:scrapTreeArt()})}<figcaption><b>${say}</b> ${next&&n<tot?`Next: ${esc(next[2].replace(/^./,c=>c.toLowerCase()))}. `:""}<span>${n} of ${tot} coals, ${k} of ${SCR.length} scraps on the tree.${k?"":" The scraps are small pictures tucked into the pages: tap one and it hangs here."}</span></figcaption></figure>`}
 /* the contents: every page under its group, as the Menu has them, on a few lines */
-const contentsHTML=()=>`<nav class="toc" aria-label="Contents">${TABS.map((g,i)=>`<section><h3>${GROUP_NAMES[i]}</h3><ul>${(i===3?g.concat(ABOUT_LINKS):i===2?g.concat([["pastq","Past questions","Every question since 2017"],["models","Model answers","Paragraphs at different grades"]]):i===1?[["steps","Step by step","Five short steps, from the story to a paragraph"]].concat(g):g.concat([["lantern","Magic lantern","The story in 31 slides"]])).map(([v,l,t])=>`<li><button type="button" class="cat-e" data-go="${v}" title="${esc(t)}">${artOf("emblem",v)||artOf("symbol","lantern")?`<span class="cat-em" aria-hidden="true">${artOf("emblem",v)||artOf("symbol","lantern")}</span>`:""}<b>${esc(l)}</b></button></li>`).join("")}</ul></section>`).join("")}</nav>`;
+const contentsHTML=()=>`<nav class="toc" aria-label="Contents">${TABS.map((g,i)=>`<section><h3>${GROUP_NAMES[i]}</h3><ul>${(i===3?g.concat(ABOUT_LINKS):i===2?g.concat([["pastq","Past questions","Every question since 2017"],["models","Model answers","Paragraphs at different grades"],["essays","Whole essays","Complete answers with notes"]]):i===1?[["steps","Step by step","Five short steps, from the story to a paragraph"]].concat(g):g.concat([["lantern","Magic lantern","The story in 31 slides"]])).map(([v,l,t])=>`<li><button type="button" class="cat-e" data-go="${v}" title="${esc(t)}">${artOf("emblem",v)||artOf("symbol","lantern")?`<span class="cat-em" aria-hidden="true">${artOf("emblem",v)||artOf("symbol","lantern")}</span>`:""}<b>${esc(l)}</b></button></li>`).join("")}</ul></section>`).join("")}</nav>`;
 VIEWS.home=()=>{
   const lot=lineOfDay(),res=resumeTarget();
   const due={due:typeof dueToday==="function"?dueToday():0};

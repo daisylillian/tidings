@@ -6,6 +6,8 @@ export function loadContent() {
   const CONTENT = process.env.CONTENT_DIR ? process.env.CONTENT_DIR.replace(/\/?$/, "/") : ROOT + "src/content/";
   const files = readdirSync(CONTENT).filter(f => f.endsWith(".js")).sort();
   const code = files.map(f => readFileSync(CONTENT + f, "utf8")).join("\n;\n");
+  // every constant a content file declares is loaded and checked, listed above or not, so a new file cannot be missed
+  for (const m of code.matchAll(/^const ([A-Z][A-Z0-9_]*)\s*=/gm)) if (!NAMES.includes(m[1])) NAMES.push(m[1]);
   const C = new Function(code + "\nreturn {" + NAMES.map(n => `${n}:typeof ${n}!=='undefined'?${n}:undefined`).join(",") + "}")();
   return { C, files };
 }
