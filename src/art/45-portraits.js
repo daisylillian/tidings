@@ -4,7 +4,7 @@
    The details are the novella's own: Scrooge's thin blue lips and frosty eyebrows, Marley's kerchief, pigtail and turned-up
    spectacles, Bob's white comforter, Fezziwig's Welsh wig, the jet of light from the Ghost of Christmas Past.
    They fill the ovals (ART.person) everywhere a character is shown; the narrator keeps the quill in 40-engravings.js.
-   Classes, inked in src/styles/99zzzzzzzzzzz-portraits.css: pf skin, pc cheek, pk line, ph hatching, pz the heavy edge on the
+   Classes, inked in src/styles/c11-portraits.css: pf skin, pc cheek, pk line, ph hatching, pz the heavy edge on the
    side away from the light, and washes pw-*. {{u}} becomes a number, so that two copies of a portrait never share a clip. */
 (()=>{
  if(typeof ART==="undefined")return;

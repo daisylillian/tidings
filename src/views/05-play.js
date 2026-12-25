@@ -17,10 +17,10 @@ VIEWS.act=a=>{
   const beats=arr(x.onstage);
   const kq=arr(x.key).filter(q=>QUOTE(q));
   const hasText=TXT.some(t=>String(t.n)===String(x.n));
-  return `${coverArt(String(x.n))}${head(actLabel(x.n),x.title||actLabel(x.n),pick(x,"summary","lede")||"")}
+  return `${head(actLabel(x.n),x.title||actLabel(x.n),pick(x,"summary","lede")||"",x.n)}
   <div class="row act-bar"><button type="button" class="btn sm" data-act="markStudied" data-p="act.${x.n}" aria-pressed="${done}">${done?"Marked as read":"Mark as read"}</button>${hasText?goBtn("read."+x.n,"Read the stave","sm"):""}${prev?goBtn("act."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("act."+next.n,actLabel(next.n)+" →","sm"):""}</div>
   ${panel("onstage","What happens",beats.length?`<ol class="beats">${beats.map(b=>`<li class="beat">${richBeat(b)}</li>`).join("")}</ol>`:"")}
-  ${hasText&&PRT[x.n]?panel("moments","The moments, one by one",`<ol class="mo-list">${PRT[x.n].parts.map((m,i)=>{const R=(typeof READING!=="undefined"&&READING[x.n+"."+(i+1)])||{};return `<li><button type="button" class="mo" data-go="read.${x.n}.p${i+1}">${artOf("symbol",R.sym)?`<span class="mo-sym" aria-hidden="true">${artOf("symbol",R.sym)}</span>`:""}<span class="mo-n">${x.n}.${i+1}</span><b>${esc(m.t)}</b>${R.sum?`<span class="mo-s">${esc(R.sum)}</span>`:""}<span class="mo-go">Read it →</span></button></li>`}).join("")}</ol>`):""}
+  ${hasText&&PRT[x.n]?panel("moments","The moments, one by one",`<ol class="mo-list">${PRT[x.n].parts.map((m,i)=>{const R=(typeof READING!=="undefined"&&READING[x.n+"."+(i+1)])||{};return `<li><button type="button" class="mo" data-go="read.${x.n}.p${i+1}">${slideArt(x.n,i+1)}<span class="mo-n">${x.n}.${i+1}</span><b>${esc(m.t)}</b>${R.sum?`<span class="mo-s">${esc(R.sum)}</span>`:""}<span class="mo-go">Read it →</span></button></li>`}).join("")}</ol>`):""}
   ${panel("learn","What changes, and the turning point",(x.reveals?`<h4 class="lh">What changes</h4><p>${cover(rich(x.reveals))}</p>`:"")+(x.turning?`<h4 class="lh">The turning point</h4><p>${cover(rich(x.turning))}</p>`:""))}
   ${panel("stagecraft","How Dickens tells it",plist(x.stage,"stage"))}
   ${panel("irony","Echoes across the book",plist(x.irony),{d:2})}
@@ -48,14 +48,16 @@ function readPara(p,marks,seen){const hits=[],gl=rdSet("gl")||"tap",hl=rdSet("hl
   if(gl!=="off")glRx().forEach(g=>{if(seen.has(g.w))return;const r=g.rx.exec(p);if(!r)return;const at=r.index,e=at+r[0].length;if(hits.some(h=>at<h.e&&e>h.b))return;seen.add(g.w);hits.push({b:at,e,g,k:"g"})});
   hits.sort((x,y)=>x.b-y.b);let out="",i=0;const side=[];
   hits.forEach(h=>{out+=esc(p.slice(i,h.b));const t=esc(p.slice(h.b,h.e));
-    if(h.k==="q")out+=`<button type="button" class="iq rd-q" data-act="explode" data-q="${h.id}" title="Explode this line">${t}</button>`;
-    else{out+=`<button type="button" class="rd-g" data-act="rdGloss" aria-expanded="false" aria-label="${t}: what it means">${t}</button><span class="rd-gm" hidden>${esc(h.g.m)}</span>`;side.push(h.g)}
+    if(h.k==="q")out+=`<span role="button" tabindex="0" class="iq rd-q" data-act="explode" data-q="${h.id}" title="Explode this line">${t}</span>`;
+    else{out+=`<span role="button" tabindex="0" class="rd-g" data-act="rdGloss" aria-expanded="false" aria-label="${t}: what it means">${t}</span><span class="rd-gm" hidden>${esc(h.g.m)}</span>`;side.push(h.g)}
     i=h.e});
   out+=esc(p.slice(i));
   if(hl==="speech")out=out.replace(/“([^”]*)”/g,'<span class="rd-sp">“$1”</span>');
   return {html:out,side}}
+/* the first letter of a stave is an engraved initial; the letter itself stays in the text for copying and reading aloud */
+const openingLetter=(h,n)=>{const m=h.match(/^((?:<[^>]+>|[“‘])*)([A-Z])/),s=m&&initial(n,m[2]);return s?`<span class="rd-ini" aria-hidden="true">${s}</span>${m[1]}<span class="rd-l">${m[2]}</span>${h.slice(m[0].length)}`:h};
 function readPartHTML(t,k,hit){const R=partRanges(t.n),[a,b]=R[k]||R[0],marks=readMarks(t.n),seen=new Set(),gl=rdSet("gl")||"tap";
-  return t.p.slice(a,b+1).map((p,j)=>{const n=a+j+1,P=readPara(p,marks,seen);
+  return t.p.slice(a,b+1).map((p,j)=>{const n=a+j+1,P=readPara(p,marks,seen);if(!k&&!j)P.html=openingLetter(P.html,t.n);
     return `<div class="rd-row${hit===n?" rd-hit":""}" id="rd-${t.n}-${n}"><button type="button" class="rd-n" data-act="rdPara" data-n="${t.n}" data-p="${n}" aria-label="Paragraph ${n}: make it an extract" title="Make this an extract">${n}</button><p class="rd-p">${P.html}</p>${gl==="margin"&&P.side.length?`<aside class="rd-mg">${P.side.map(g=>`<p><b>${esc(g.w)}</b> ${esc(g.m)}</p>`).join("")}</aside>`:""}</div>`}).join("")}
 const partWords=(t,k)=>{const [a,b]=partRanges(t.n)[k]||[0,0];return t.p.slice(a,b+1).join(" ").split(/\s+/).filter(Boolean).length};
 VIEWS.read=(a,b)=>{
@@ -67,7 +69,7 @@ VIEWS.read=(a,b)=>{
   const all=TXT.filter(x=>frAllowed(x.n)),flat=[];all.forEach(x=>partRanges(x.n).forEach((_,i)=>flat.push([x.n,i])));
   const at=flat.findIndex(([n,i])=>+n===+t.n&&i===k),prev=flat[at-1],next=flat[at+1];
   const pname=([n,i])=>{const Q=PRT[n];return n+"."+(i+1)+" · "+(Q&&Q.parts[i]?Q.parts[i].t:actLabel(n))};
-  const picker=`<nav class="rd-pick" aria-label="Every moment in the novella">${all.map(x=>`<div class="rd-pk-s"><span class="rd-pk-n" aria-hidden="true">${romanN(+x.n)}</span>${partRanges(x.n).map((_,i)=>`<button type="button" data-go="read.${x.n}.p${i+1}" aria-current="${+x.n===+t.n&&i===k}" aria-label="${esc(pname([x.n,i]))}" title="${esc(pname([x.n,i]))}">${i+1}</button>`).join("")}</div>`).join("")}</nav>`;
+  const picker=`<nav class="rd-pick" aria-label="Every moment in the novella">${all.map(x=>`<div class="rd-pk-s${+x.n===+t.n?" on":""}"><button type="button" class="rd-pk-n" data-go="read.${x.n}.p1" aria-label="${esc(actLabel(x.n))}" title="${esc(actLabel(x.n))}">${romanN(+x.n)}</button>${partRanges(x.n).map((_,i)=>`<button type="button" style="--k:${i}" data-go="read.${x.n}.p${i+1}" aria-current="${+x.n===+t.n&&i===k}" aria-label="${esc(pname([x.n,i]))}" title="${esc(pname([x.n,i]))}">${i+1}</button>`).join("")}</div>`).join("")}</nav>`;
   const xs=XTR_ALL().filter(x=>+x.n===+t.n&&x.from<=pb&&x.to>=pa),qs=QB.filter(q=>{const o=partOf(q.id);return o&&+o.n===+t.n&&o.k===k}).map(q=>q.id);
   const w=partWords(t,k),gl=rdSet("gl")||"tap",hl=rdSet("hl")||"bank";
   if(hit)setTimeout(()=>{const e=document.getElementById("rd-"+t.n+"-"+hit);if(e)e.scrollIntoView({block:"center"})},60);
@@ -76,7 +78,7 @@ VIEWS.read=(a,b)=>{
   ${picker}
   <div class="rd-wrap">
    <article class="rd-page" aria-labelledby="rd-h">
-    <header class="rd-head">${artOf("symbol",RD.sym)?`<span class="rd-sym" aria-hidden="true">${artOf("symbol",RD.sym)}</span>`:""}<div><p class="lab">${esc(actLabel(t.n))} · ${esc(t.title)} · ${esc(ref)}</p><h3 class="rd-h" id="rd-h">${esc(pt)}</h3>${RD.sum?`<p class="rd-sum">${rich(RD.sum)}</p>`:""}</div></header>
+    <header class="rd-head">${slideArt(t.n,k+1,"rd-slide")}<div><p class="lab">${esc(actLabel(t.n))} · ${esc(t.title)} · ${esc(ref)}</p><h3 class="rd-h" id="rd-h">${esc(pt)}</h3>${RD.sum?`<p class="rd-sum">${rich(RD.sum)}</p>`:""}</div></header>
     <div class="rd-tools">
      <span class="lab" id="rd-gl">Glosses</span><span class="seg" role="group" aria-labelledby="rd-gl">${segBtns("rdGl",gl,[["tap","Tap"],["margin","Margin"],["off","Off"]])}</span>
      <span class="lab" id="rd-hl">Mark</span><span class="seg" role="group" aria-labelledby="rd-hl">${segBtns("rdHl",hl,[["bank","Lines to know"],["speech","Speech"]])}</span>

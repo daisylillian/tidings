@@ -1,0 +1,75 @@
+/* The magic lantern (src/features/lantern.js), and its slides wherever else they are drawn: the Timeline, the reader and the stave pages */
+.slide{display:block}
+.slide svg{display:block;width:100%;height:auto}
+
+/* the show: a dark room, the slide in its mahogany frame with the light on it, the lanternist's words underneath */
+.ln-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 14px}.ln-bar .note{margin:0}
+.ln{--ln-ink:#f6eedb;--ln-dim:#c9c0a6;background:radial-gradient(120% 90% at 50% 0,#3a3326 0,#211d17 46%,#14120f 100%);color:var(--ln-ink);padding:22px 22px 18px;border-radius:2px;margin:0 0 14px;overflow:clip}
+.ln-sheet{max-width:760px;margin:0 auto;padding:12px;background:linear-gradient(#6b3f26,#4d2b19);border-radius:4px;box-shadow:0 0 90px 12px rgba(255,220,150,.24)}
+.ln-pic{border-radius:10px;overflow:hidden;background:#f3ead6;box-shadow:0 0 0 2px #c79a4b}
+.ln-pic svg{animation:ln-in .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ln-in{0%{transform:translateX(26%);opacity:.2}100%{transform:none;opacity:1}}
+.ln-cap{max-width:760px;margin:16px auto 0;min-height:8.6em}
+.ln .ln-cap p{max-width:none}
+.ln-no{margin:0;color:var(--ln-dim);font-size:.9rem}
+.ln-t{font-family:var(--f-poster);font-weight:500;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.12;margin:2px 0 6px;color:var(--ln-ink)}
+.ln-s,.ln-start,.ln-use{margin:0 0 8px;font-size:1.1rem;line-height:1.5}
+.ln-use i{font-weight:600}
+.ln-cap .row{margin:8px 0 0}
+.ln-nav{max-width:760px;margin:10px auto 0;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.ln-nav>.btn{flex:none}
+.ln-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:0;align-items:center}
+.ln-d{width:16px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.ln-d::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--ln-dim);box-sizing:border-box}
+.ln-d.told::before{background:var(--ln-dim)}
+.ln-d:hover::before{border-color:#fff}
+.ln-d[aria-current="step"]::before{width:12px;height:12px;background:#e2c26c;border-color:#e2c26c}
+.ln-gap{width:9px}
+.ln .iq{color:inherit}
+.ln-go{margin-bottom:26px}
+@media (max-width:640px){.ln{margin-inline:-6px;padding:10px 10px 14px}.ln-sheet{padding:7px}.ln-cap{min-height:12.5em;margin-top:12px}.ln-dots{display:none}.ln-s,.ln-start,.ln-use{font-size:1.02rem}}
+html[data-present] .ln-sheet,html[data-present] .ln-cap,html[data-present] .ln-nav{max-width:min(1100px,calc((100vh - 260px)*1.9))}
+html[data-calm] .ln-pic svg{animation:none}
+@media (prefers-reduced-motion:reduce){.ln-pic svg{animation:none}}
+@media print{.ln-bar,.ln-nav,.ln-go{display:none}}
+
+/* the Timeline: a small slide on every card, and the open moment's slide beside what happens */
+.tl-card .slide{align-self:stretch;margin:-2px 0 6px;border:1px solid var(--rule-2)}
+.tl-card .tl-open{position:static;order:9;margin-top:auto}
+.tl-pic{float:right;width:min(48%,400px);margin:0 0 12px 24px;padding:0;border:1px solid var(--rule-2);background:none;cursor:pointer}
+.tl-pic:hover{border-color:var(--red)}
+#tl-t{font-family:var(--hl-title);font-weight:500;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.08;margin:0 0 10px}
+.tl-main .qcards,.tl-main .qgrid{clear:both}
+@media (max-width:760px){.tl-pic{float:none;display:block;width:100%;margin:0 0 14px}}
+
+/* the reader and the stave pages */
+.rd-slide{width:min(290px,34vw);border:1px solid var(--rule-2)}
+@media (max-width:640px){.rd-head:has(.rd-slide){grid-template-columns:minmax(0,1fr);gap:12px}.rd-slide{width:100%}}
+.mo-list.mo-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px 22px}
+.mo:has(.slide){grid-template-columns:auto minmax(0,1fr);border-top:0;padding:0}
+.mo .slide{grid-column:1/-1;border:1px solid var(--rule-2);margin-bottom:8px}
+.mo:hover .slide{border-color:var(--red)}
+.mo .mo-s,.mo .mo-go{grid-column:1/-1}
+@media (max-width:640px){.mo-list.mo-list{gap:16px}.mo:has(.slide){grid-template-columns:128px auto minmax(0,1fr);gap:0 10px}.mo .slide{grid-column:1;grid-row:1/span 3;align-self:start;margin:2px 0 0}.mo .mo-s,.mo .mo-go{grid-column:2/-1}.mo .mo-s{font-size:.88rem}}
+
+/* engraved initials (src/art/49-initials.js): at the head of a stave page, and where each stave opens in the reader */
+.ini-svg{display:block;width:100%;height:100%}
+.ini-svg text{font-family:var(--f-poster);font-weight:700;font-size:74px}
+.ini-t{fill:none;stroke-width:7;stroke-linejoin:round}.ini-t2{fill:#fbf4e2}
+.head .ini.ini-big{width:1.75em;height:1.75em;border:0;box-shadow:none;background:none;padding:0;vertical-align:-.5em;margin-right:.22em}
+.rd-ini{float:left;width:104px;height:104px;margin:5px 12px 0 0}
+.rd-l{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media (max-width:640px){.rd-ini{width:78px;height:78px;margin-right:10px}}
+
+/* the row of moments in the reader: on a phone, five staves and then the moments of this one */
+.rd-pick .rd-pk-n{border:0;background:none;min-width:1.9em;padding:0;font-family:var(--f-poster);font-size:1.1rem;color:var(--red)}
+.rd-pick .rd-pk-n:hover{text-decoration:underline}
+@media (max-width:640px){
+ .rd-pick{gap:8px 4px;margin:0 0 14px;padding:8px 0;position:relative;padding-bottom:50px}
+ .rd-pk-s{flex:1 1 0;position:static;justify-content:center}.rd-pk-s>button:not(.rd-pk-n){display:none}
+ .rd-pick .rd-pk-n{flex:1;margin:0;min-height:38px;border:1px solid var(--rule-2);background:var(--card);border-radius:2px}
+ .rd-pk-s.on .rd-pk-n{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+ .rd-pk-s.on>button:not(.rd-pk-n){display:block;position:absolute;bottom:8px;left:calc((100% + 4px)/7*var(--k));width:calc((100% + 4px)/7 - 4px);min-height:36px}
+}
+/* a string of lights on a phone: twelve with room to glow, not twenty-four in a blur */
+@media (max-width:640px){.yr .yr-b.ev{display:none}}

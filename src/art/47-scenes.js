@@ -6,7 +6,7 @@
    · ART.write    one picture for each writing tool
    · ART.pcard    the picture side of a postcard, one scene for each stave and one for the preface
    The lamplighter's run (three strides, slowing to a stand) is worked out so that his feet do not slide.
-   Motion is in src/styles/99zzzzzzzzzzzzz-scenes.css, and all of it stops under calm motion and reduced motion. */
+   Motion is in src/styles/c13-scenes.css, and all of it stops under calm motion and reduced motion. */
 (()=>{
  if(typeof ART==="undefined"||!ART.kit)return;
  const {P,C,E,R,L,at,f,S,sprig,emb,plate,hl,vl,W,brickOn,snowCap,snow,bareTree}=ART.kit;
@@ -185,4 +185,6 @@
   +limb("M42 104L30 92L16 78",7,"#f3edda")+limb("M74 104L90 94L112 84",7,"#f3edda")+W(SKIN,"M12 80a4 4 0 1 1 6 -3.4z")+W(SKIN,"M111 87.4a4 4 0 1 1 5 -5z")+W("#f3edda","M38 126C38 104 44 98 58 98S78 104 78 126Z")+D("M58 102V124M50 104v20M66 104v20",.6)
   +face(58,84,13.4,{grin:1,shut:1,look:2})+W("#faf6ea","M44.6 82C40 88 42 94 46 95C45 90 46 86 47 83ZM71.4 82C76 88 74 94 70 95C71 90 70 86 69 83Z")+W("#f3edda","M43 80C43 64 54 58 64 60C76 62 84 70 90 82C82 78 76 74 72.6 80Q58 72 43 80Z")+D("M44 78Q58 70 72.4 78",.8)+C("qr",91,84,3.6)
   +W("var(--wa-cream)","M6 122H108V132H6Z")+snowCap(6,108,122.6,2.6,8)+swag(14,100,134,6,6));
+ /* the tools of this file, handed on to 48-lantern.js */
+ Object.assign(ART.kit,{INK,SKIN,SNOW,LIT,G,mix,D,hatch,limb,win,door,house,shop,face,swag,floor,pc,candle2,tree,stone});
 })();
