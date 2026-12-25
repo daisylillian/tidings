@@ -117,4 +117,12 @@ CH.pcTh=t=>{V.pcTh=t.value;V.pcI=0;V.pcFlip=false;rerender()};
 ACT.pcMove=b=>{V.pcI=(V.pcI||0)+ +b.dataset.d;V.pcFlip=false;rerender()};
 ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("flip",V.pcFlip);const b=$('[data-act="pcFlip"]');if(b)b.textContent=V.pcFlip?"Turn to the front":"Turn it over";if(V.pcFlip)setTimeout(()=>{const t=$(".pc-back textarea");t&&t.focus({preventScroll:true})},450)}};
 /* printing: html[data-printing=<what>] shows only what is marked data-print=<what> (src/styles/00-engine.css) */
-ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";save();setTimeout(()=>{try{window.print()}catch(e){toast("Printing is not available here. Use your browser’s print option.")}setTimeout(()=>{delete R.dataset.printing},500)},50)};
+/* the mark comes off when the browser says that it has finished: on an iPad print() comes back at once, before the page is drawn for paper */
+let PRT_T=0;const prtOff=()=>{clearTimeout(PRT_T);delete R.dataset.printing};
+ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";save();clearTimeout(PRT_T);PRT_T=setTimeout(prtOff,60000);setTimeout(()=>{try{window.print()}catch(e){prtOff();toast("Printing is not available here. Use your browser’s print option.")}},50)};
+/* Ctrl+P on a page with one thing to print does what its Print button does */
+window.addEventListener("beforeprint",()=>{if(R.dataset.printing)return;const w=[...new Set($$('#main [data-act="printPage"][data-what]').map(b=>b.dataset.what))];
+  if(w.length===1&&$(`#main .view>[data-print="${w[0]}"]`))R.dataset.printing=w[0];
+  /* any other page prints with its sections open, and closes them again afterwards */
+  else $$("#main details.panel:not([open])").forEach(d=>{d.open=true;d.dataset.shut="1"})});
+window.addEventListener("afterprint",()=>{prtOff();$$('#main details[data-shut="1"]').forEach(d=>{d.open=false;d.dataset.shut=""})});

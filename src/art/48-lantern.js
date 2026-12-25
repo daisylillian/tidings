@@ -161,12 +161,12 @@
  Z["2.5"]=pc("2.5",wall("#8d8396",148,46)+stripes(148,14)+floor(148)
   +glow(28,70,86,.26)
   +W(wd,"M134 20H226V94H134Z")+W("#5f7683","M140 26H220V88H140Z")+hl(141,219,28,60,4,.6,.15)+flakes(142,28,76,56,14,12)+D("M180 26V88M140 57H220",2.6)+D("M180 26V88M140 57H220",1.2,wd)+W("#7a5568","M128 14H146C144 40 140 66 130 98H124ZM232 14H214C216 40 220 66 230 98H236Z")
-  /* a bench with a space between them, and in the space a gold ring */
+  /* a bench with a space between them, and in the space a gold coin, for the idol that has taken her place (the novella mentions no ring) */
   +W(wd,"M92 104H276V110H92ZM92 116H276V121H92Z")
   +fig(134,170,1,{kind:"dress",coat:"#4a4a52",feet:0,hair:["bun","#d9b25c"],la:[-8,-15,-46,-4,-38],ra:[8,15,-46,4,-37],f:{sad:1,look:-2},over:collar})
   +fig(238,170,1.02,{coat:"#5c4f45",legs:"#6d675c",hair:["boy","#4a3c30"],over:collar+buttons,la:[-9,-15,-46,-8,-36],ra:[9,16,-46,12,-34],f:{sad:1,look:3}})
   +W(wd,"M88 134H280V142H88Z")+D("M100 142V170M268 142V170M184 142V166",4)+W("#4a4a52","M112 134H156C160 146 162 158 162 170H106C106 158 108 146 112 134Z")+D("M122 142L118 168M134 140V168M146 142L150 168",.7)+limb("M232 136L222 142L221 164",6,"#6d675c")+limb("M244 136L252 144L253 164",6,"#6d675c")+limb("M221 166h-7",4.4,"#3d3a35")+limb("M253 166h7",4.4,"#3d3a35")
-  +glow(186,128,14,.6)+`<circle cx="186" cy="129" r="4.4" style="fill:none;stroke:${INK};stroke-width:3.6"/><circle cx="186" cy="129" r="4.4" style="fill:none;stroke:#e4b95c;stroke-width:2.2"/>`+P("pice","M126.6 93C128.4 96 128.2 98.4 126.6 98.4S124.8 96 126.6 93Z").replace('class="pice"',`style="fill:#a9cde0;stroke:${INK};stroke-width:.6"`)
+  +glow(186,128,14,.6)+E("qg",186,131,7,2.8)+E("qg",186,128,7,2.8)+E("qg",186,125,7,2.8)+P("pice","M126.6 93C128.4 96 128.2 98.4 126.6 98.4S124.8 96 126.6 93Z").replace('class="pice"',`style="fill:#a9cde0;stroke:${INK};stroke-width:.6"`)
   +G("translate(312 150)",W("#8a6646","M-24 -12H24V18H-24Z")+[[-14,-16],[0,-19],[13,-15],[-6,-22],[6,-24]].map(([x,y])=>E("qg",x,y,8,3.4)+E("qg",x,y-3,8,3.4)).join("")+D("M-24 0H24",1))+past(36,174,1.02,{ra:[9,17,-52,14,-40]}));
  const child=(x,y,s,c,h,o)=>fig(x,y,s,Object.assign({coat:c,hr:14,hair:["boy",h],hem:-28,legs:"#6d675c",f:{grin:1},over:collar},o));
  const girl=(x,y,s,c,h,o)=>fig(x,y,s,Object.assign({kind:"dress",coat:c,hr:14,hair:["long",h],f:{grin:1}},o));

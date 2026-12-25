@@ -36,7 +36,7 @@ const PICKS=[
  other:["q10","q37","q53"]},
 {pq:"2021-ss",
  best:[{id:"q28",role:"Joy given freely",why:"Fezziwig ends work and starts a party. Joy in the novella is shared, and it starts with someone choosing to give it."},
-  {id:"q42",role:"Joy without money",why:"Tim’s blessing comes from the poorest table in the book. Joy does not depend on wealth."},
+  {id:"q42",role:"Joy without money",why:"Tim’s blessing comes from a very poor table. Joy does not depend on wealth."},
   {id:"q78",role:"Scrooge finds it",why:"By Stave 5 Scrooge’s heart laughs. Joy becomes the sign that he has changed."}],
  alt:[{id:"q70",why:"Scrooge’s lightness on waking shows joy as freedom from the weight he carried."}],
  trap:{id:"q12",why:"Scrooge does like the darkness, but this is pleasure in saving money. Use it as the contrast that the joyful scenes answer."},
@@ -80,13 +80,13 @@ const PICKS=[
 const LINKS=[
 {a:"q07",b:"q76",kind:"A promise kept",how:"In Stave 1 Bob’s fire «looked like one coal». In Stave 5 Scrooge tells him to buy a whole coal-scuttle. Dickens measures the change in the same small unit, so you can see it."},
 {a:"q11",b:"q45",kind:"Words turned back",how:"The Spirit repeats Scrooge’s own phrase once he has asked whether Tim will live. The same words sound cruel when they have a child’s face behind them."},
-{a:"q10",b:"q52",kind:"Words turned back",how:"Scrooge asks the collectors about prisons. At the end of Stave 3 the Spirit asks him about workhouses, in his own voice, while he looks at Ignorance and Want."},
+{a:"q10",b:"q52",kind:"Words turned back",how:"Scrooge asks the collectors about prisons. At the end of Stave 3 the Spirit asks him about workhouses, in Scrooge’s own words, while he looks at Ignorance and Want."},
 {a:"q04",b:"q74",kind:"Change",how:"The man who was «solitary as an oyster» ends up at Fred’s door, asking to come in. The shell opens."},
-{a:"q22",b:"q77",kind:"An answer",how:"The neglected child of Stave 2 grows into a «second father» to Tim. The care Scrooge never had as a boy, he gives in the end."},
+{a:"q22",b:"q77",kind:"An answer",how:"The neglected child of Stave 2 grows into a «second father» to Tim. The care that Scrooge missed as a boy, he gives in the end."},
 {a:"q29",b:"q75",kind:"An answer",how:"Scrooge says Fezziwig had the power to make his workers happy. In Stave 5 he uses the same power for Bob."},
 {a:"q15",b:"q60",kind:"A contrast",how:"Marley’s life left him a chain. In Stave 4 the narrator says a good man’s deeds spring from his wound «to sow the world with life immortal». A life leaves something behind either way."},
 {a:"q16",b:"q79",kind:"A lesson learned",how:"Marley says «Mankind was my business.» At the end the narrator says Scrooge «knew how to keep Christmas well». He has made mankind his business."},
-{a:"q42",b:"q80",kind:"An echo",how:"Tim’s blessing in Stave 3 becomes the last words of the book, with capital letters. The narrator ends by speaking in the voice of the poorest child."},
+{a:"q42",b:"q80",kind:"An echo",how:"Tim’s blessing in Stave 3 becomes the last words of the book, with capital letters. The narrator ends by using the words of a poor child."},
 {a:"q44",b:"q77",kind:"A future undone",how:"The crutch «without an owner» is a future that does not happen. Stave 5 says Tim did not die, and Scrooge becomes a second father to him."},
 {a:"q05",b:"q70",kind:"Change",how:"The cold «froze his old features» in Stave 1. In Stave 5 he is «as light as a feather». Dickens moves him from frozen to weightless."},
 {a:"q31",b:"q57",kind:"A consequence",how:"Belle sees money become Scrooge’s idol. In Stave 4 his funeral is only a question of whether there will be lunch: the idol paid him nothing back."},
@@ -125,5 +125,5 @@ const LADDERS=[
  rungs:["Tiny Tim is nice.",
   "Tiny Tim is good and hopeful: he says «God bless us every one!» even though he is ill.",
   "Tim’s blessing includes everyone, even the master who underpays his father. His goodness makes the threat of his death feel unjust, which is why it moves Scrooge.",
-  "Dickens ends the book with «God bless Us, Every One!», so the narrator takes the words of the poorest, weakest character as his own. One reading is that the novella argues the poor have something to teach the rich."]}];
+  "Dickens ends the book with «God bless Us, Every One!», so the narrator takes the words of a poor, sick child as his own. One reading is that the novella argues the poor have something to teach the rich."]}];
 const LADDER_STEPS=[["A claim","Says something true, but proves nothing yet."],["A claim with evidence","Backs the claim with a quotation."],["Analysis","Explains how the words work and what they suggest."],["An argument","Connects the line to the whole novella and to Dickens’s purpose."]];

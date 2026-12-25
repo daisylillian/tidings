@@ -68,6 +68,10 @@
 - ✓ Plain versions of every character, theme and stave at Must know, and a sentence to finish for each character (version 49)
 - ✓ At your elbow, `#games.elbow`: where the narrator stands, line by line (version 49)
 - ✓ The secret won merely by arriving is now the narrator himself, to be tapped (version 49)
+- ✓ A second reading of everything new against the novella: about 35 corrections, among them Belle's ring, which is not in the book (version 50)
+- ✓ Every sheet and long page printed to PDF and looked at; Ctrl+P prints the sheet, or the page with its sections open (version 50)
+- ✓ A method at work: twelve scenes on the Glossary, and Name it (version 50)
+- ✓ Quotes gathered under a picture of their scene; pictures beside past questions; a context card read without the fact, then with it (version 50)
 - ○ Old style files merged where a later one overrides them; dead rules out
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 

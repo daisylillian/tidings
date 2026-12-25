@@ -202,5 +202,8 @@ function partOf(qid){if(qid in PART_CACHE)return PART_CACHE[qid];const q=QUOTE(q
    const pi=T.p.findIndex(p=>lo(p).includes(t)),st=partStarts(n);let k=0;st.forEach((s,i)=>{if(s>=0&&pi>=s)k=i});
    r={n,k,pi,ref:n+"."+(k+1),t:S.parts[k].t}}}
  return PART_CACHE[qid]=r}
+/* the moment an extract mostly falls in, as "3.6" */
+const xtrRef=x=>{const e=typeof x==="string"?typeof XTR!=="undefined"&&XTR.find(e=>e.id===x):x;if(!e||e.from==null)return "";const mid=(e.from+e.to)/2;let k=0;partStarts(e.n).forEach((s,i)=>{if(s>=0&&s<=mid)k=i});return e.n+"."+(k+1)};
+const xtrPic=(x,cls)=>{const r=xtrRef(x);return r&&frAllowed(+r[0])?slideArt(r[0],r.slice(2),cls):""};
 const partRef=qid=>{const p=partOf(qid);return p?p.ref:""};
 const romanN=n=>["","I","II","III","IV","V","VI"][n]||String(n);

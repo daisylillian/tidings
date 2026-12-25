@@ -1935,6 +1935,21 @@ div.era-art{max-width:min(260px,70%);margin:4px auto 18px}
  .pc-pic svg{max-height:62mm}
  .pc-back .ta{border:0;border-bottom:1pt solid #999;background:repeating-linear-gradient(to bottom,transparent 0 7.5mm,#bbb 7.5mm calc(7.5mm + .3pt))}
 }
+@media print{
+ /* nothing that belongs to the screen lands on the paper: the card for a secret, a hidden scrap */
+ #eggcard,.scrap-wrap,.scrap{display:none!important}
+ /* a long section may run over the page: kept whole, it left half-empty pages behind it */
+ .panel,details.panel{break-inside:auto}
+ details.panel>summary{break-after:avoid}
+ .quote,.q-x,.mo,.dos-r,.beat,.gt-sl{break-inside:avoid}
+ .sh ol.sh-qz{padding-left:26px!important}
+ .aos td svg{display:none!important}
+ /* a lesson plan is one side of A4 */
+ html[data-printing="lesson"] .ls-pl{font-size:9.4pt;line-height:1.34;zoom:.93}
+ /* and so is a whole essay with its notes */
+ html[data-printing="essay"] [data-print]{zoom:.92}
+ .xp{grid-template-columns:minmax(0,1fr) 42mm!important;gap:0 6mm!important}
+}
 
 /* MOTION: small and theatrical. Every animation here is switched off by 00-engine.css under Calmer motion (html[data-calm])
    and prefers-reduced-motion; at rest everything is already in its final place, so nothing is lost. */
@@ -4843,6 +4858,66 @@ html[data-calm] .tk *::after,html[data-calm] .tk *::before{animation:none!import
 html[data-calm] .elb-him,html[data-calm] .elb-th{transition:none}
 @media (prefers-reduced-motion:reduce){.elb-him,.elb-th{transition:none}}
 
+/* A method at work (features/methods.js, art/57-methods.js). Every rule for movement says where a thing comes from: it ends where it is drawn. */
+.mw{margin:6px 0 26px;border-block:3px double var(--rule-2);padding:14px 0 16px}
+.mw-top{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;margin:0 0 12px}.mw-lead{margin:0;font-style:italic;color:var(--muted)}
+.mw-two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px 32px;align-items:start}
+.mw-fig{margin:0}.mw-pic{overflow:hidden;border:7px solid #5a3621;border-radius:5px;background:#f3ead6}.mw-svg{display:block;width:100%;height:auto}
+.mw-t{font-family:var(--f-poster);font-weight:600;stroke:none}
+.mw-line{margin:8px 0 0;font-family:var(--f-poster);font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.35;text-align:center}
+.mw-h{margin:0 0 4px;font-family:var(--f-poster);font-weight:500;font-size:clamp(1.5rem,2.2vw,1.9rem)}.mw-def{margin:0 0 12px;color:var(--muted)}
+.mw-ask{margin:0 0 12px;font-size:1.12rem;line-height:1.45}.mw-does{margin:0 0 14px;padding:10px 0 2px;border-top:1px solid var(--rule-2);outline:0}.mw-does p{margin:0 0 8px}
+.mw-ch{display:grid;gap:8px;margin:8px 0 12px}
+.mw-pick{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+@media (max-width:760px){.mw-two{grid-template-columns:minmax(0,1fr)}.mw-pic{border-width:4px}.mw-pick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-inline:-2px}.mw-pick .qchipf{flex:none}}
+.mw-out{opacity:0}.mw-fade{opacity:.16}
+.mw-tip,.mw-lid{transform-box:fill-box}.mw-tip{transform-origin:50% 0;transform:rotate(-5deg)}
+.go .mw-a{animation:mw-in .5s var(--d) both}
+.go .mw-drop{animation:mw-drop .5s var(--d) cubic-bezier(.3,.1,.3,1.3) both}
+.go .mw-pop{transform-box:fill-box;transform-origin:50% 60%;animation:mw-pop .45s var(--d) cubic-bezier(.3,.1,.3,1.4) both}
+.go .mw-right{animation:mw-right .8s var(--d) cubic-bezier(.2,.7,.2,1) both}
+.go .mw-copy{animation:mw-copy 1.1s var(--d) cubic-bezier(.4,.1,.2,1) both}
+.go .mw-grab{transform-origin:400px 170px;animation:mw-grab .7s var(--d) cubic-bezier(.3,.1,.3,1.1) both}
+.go .mw-out{animation:mw-out .45s var(--d) both}.go .mw-dim{animation:mw-in 3.6s var(--d) both}
+.go .mw-fade{animation:mw-fade 2.2s var(--d) both}
+.go .mw-lift{animation:mw-lift .9s var(--d) cubic-bezier(.3,.1,.3,1) both}
+.go .mw-wait>*{animation:mw-in .35s calc(var(--d) + .2s) both}.go .mw-wait>:nth-child(2){animation-delay:calc(var(--d) + .7s)}.go .mw-wait>:nth-child(3){animation-delay:calc(var(--d) + 1.2s)}.go .mw-wait{animation:none}
+.go .mw-tip{animation:mw-tip 4.2s var(--d) cubic-bezier(.4,0,.4,1) both}
+.mw-lid{transform-origin:50% 100%}.go .mw-lid{animation:mw-lid 1s var(--d) cubic-bezier(.5,0,.6,1.2) both}
+.mw-lift{transform:translateY(-54px)}
+@keyframes mw-in{from{opacity:0}}@keyframes mw-out{from{opacity:1}}@keyframes mw-fade{from{opacity:1}}
+@keyframes mw-drop{from{opacity:0;transform:translateY(-70px)}}
+@keyframes mw-pop{from{opacity:0;transform:scale(.5)}}
+@keyframes mw-right{from{opacity:0;transform:translateX(150px)}}
+@keyframes mw-copy{0%{opacity:0;transform:translateX(-246px)}15%{opacity:1;transform:translateX(-246px)}}
+@keyframes mw-grab{from{opacity:0;transform:scaleX(.3)}}
+@keyframes mw-lift{from{transform:none}}
+@keyframes mw-lid{from{transform:translateY(-34px) rotate(-14deg)}}
+@keyframes mw-tip{0%{transform:none}25%{transform:rotate(6deg)}55%{transform:rotate(-7deg)}78%{transform:rotate(3deg)}}
+html[data-calm] .mw *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.mw *{animation:none!important}}
+@media print{.mw{display:none}}
+
+/* Round eleven: pictures on the oldest pages. Quotes gathered by scene, a context card in two lights, a past question beside its extract. */
+.qg{display:grid;grid-template-columns:210px minmax(0,1fr);gap:12px 28px;padding:18px 0 20px;border-top:1px solid var(--rule-2)}
+.qg-h{align-self:start;position:sticky;top:64px}.qg-h h3{margin:8px 0 0;font-family:var(--f-poster);font-weight:500;font-size:1.22rem;line-height:1.25}.qg-h small{color:var(--red);font-size:1rem;margin-right:4px}
+.qg-pic{display:block;width:100%;padding:0;border:4px solid #5a3621;border-radius:4px;background:#f3ead6;cursor:pointer;overflow:hidden}.qg-pic:hover{border-color:var(--red)}
+.qg .quotes{margin:0}.qg .quote{margin:0}
+@media (max-width:760px){.qg{grid-template-columns:minmax(0,1fr);padding:14px 0 16px}.qg-h{position:static;display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 14px;align-items:center}.qg-h:not(:has(.qg-pic)){grid-template-columns:1fr}.qg-h h3{margin:0}.qg-pic{border-width:3px}}
+.cx-at{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 24px;align-items:start}
+.cx-atp .slide{overflow:hidden;border:5px solid #5a3621;border-radius:4px;background:#f3ead6}.cx-atl{margin:8px 0 0;text-align:center;font-family:var(--f-poster);font-size:1.1rem;line-height:1.35}
+.cx-atp svg{filter:brightness(.62) saturate(.35);transition:filter 1.1s}.cx-at.on .cx-atp svg{filter:none}
+.cx-att>*{margin:0 0 12px}.cx-wo p:last-child{margin:0}.cx-at.on .cx-wo p:last-child{color:var(--muted)}.cx-so p+p{margin-top:6px}.cx-so{outline:0}
+.cx-at.on .cx-so{animation:mw-in .7s .25s both}
+.pq-focus.pic{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:0 28px;align-items:start}.pq-focus.pic>*{grid-column:1}.pq-focus.pic>.pq-pic{grid-column:2;grid-row:1/span 9;border:4px solid #5a3621;border-radius:4px;overflow:hidden;background:#f3ead6}
+.pqr.pic{grid-template-columns:132px minmax(0,1fr) auto}.pqr-pic{border:3px solid #5a3621;border-radius:4px;overflow:hidden;background:#f3ead6}
+@media (max-width:1100px){.pqr.pic{grid-template-columns:132px minmax(0,1fr)}.pqr.pic .row{grid-column:1/-1}}
+@media (max-width:760px){.cx-at{grid-template-columns:minmax(0,1fr)}.pq-focus.pic{grid-template-columns:minmax(0,1fr) 104px;gap:0 14px}.pq-focus.pic>.pq-pic{grid-row:1/span 2;border-width:3px}.pqr.pic{grid-template-columns:104px minmax(0,1fr);gap:8px 14px}.pq-focus.pic>:is(.pq-wa,.pq-bullets,.pq-ext,.note){grid-column:1/-1}}
+.mod-from{margin:0 0 12px;padding:0 0 10px;border-bottom:1px dotted var(--rule-2)}
+html[data-calm] .cx-at *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.cx-at *{transition:none!important;animation:none!important}}
+@media print{.cx-atp svg{filter:none}.pq-pic,.pqr-pic,.qg-pic{display:none}.qg{grid-template-columns:1fr}.qg-h{position:static}.pq-focus.pic{display:block}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5968,12 +6043,12 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
  Z["2.5"]=pc("2.5",wall("#8d8396",148,46)+stripes(148,14)+floor(148)
   +glow(28,70,86,.26)
   +W(wd,"M134 20H226V94H134Z")+W("#5f7683","M140 26H220V88H140Z")+hl(141,219,28,60,4,.6,.15)+flakes(142,28,76,56,14,12)+D("M180 26V88M140 57H220",2.6)+D("M180 26V88M140 57H220",1.2,wd)+W("#7a5568","M128 14H146C144 40 140 66 130 98H124ZM232 14H214C216 40 220 66 230 98H236Z")
-  /* a bench with a space between them, and in the space a gold ring */
+  /* a bench with a space between them, and in the space a gold coin, for the idol that has taken her place (the novella mentions no ring) */
   +W(wd,"M92 104H276V110H92ZM92 116H276V121H92Z")
   +fig(134,170,1,{kind:"dress",coat:"#4a4a52",feet:0,hair:["bun","#d9b25c"],la:[-8,-15,-46,-4,-38],ra:[8,15,-46,4,-37],f:{sad:1,look:-2},over:collar})
   +fig(238,170,1.02,{coat:"#5c4f45",legs:"#6d675c",hair:["boy","#4a3c30"],over:collar+buttons,la:[-9,-15,-46,-8,-36],ra:[9,16,-46,12,-34],f:{sad:1,look:3}})
   +W(wd,"M88 134H280V142H88Z")+D("M100 142V170M268 142V170M184 142V166",4)+W("#4a4a52","M112 134H156C160 146 162 158 162 170H106C106 158 108 146 112 134Z")+D("M122 142L118 168M134 140V168M146 142L150 168",.7)+limb("M232 136L222 142L221 164",6,"#6d675c")+limb("M244 136L252 144L253 164",6,"#6d675c")+limb("M221 166h-7",4.4,"#3d3a35")+limb("M253 166h7",4.4,"#3d3a35")
-  +glow(186,128,14,.6)+`<circle cx="186" cy="129" r="4.4" style="fill:none;stroke:${INK};stroke-width:3.6"/><circle cx="186" cy="129" r="4.4" style="fill:none;stroke:#e4b95c;stroke-width:2.2"/>`+P("pice","M126.6 93C128.4 96 128.2 98.4 126.6 98.4S124.8 96 126.6 93Z").replace('class="pice"',`style="fill:#a9cde0;stroke:${INK};stroke-width:.6"`)
+  +glow(186,128,14,.6)+E("qg",186,131,7,2.8)+E("qg",186,128,7,2.8)+E("qg",186,125,7,2.8)+P("pice","M126.6 93C128.4 96 128.2 98.4 126.6 98.4S124.8 96 126.6 93Z").replace('class="pice"',`style="fill:#a9cde0;stroke:${INK};stroke-width:.6"`)
   +G("translate(312 150)",W("#8a6646","M-24 -12H24V18H-24Z")+[[-14,-16],[0,-19],[13,-15],[-6,-22],[6,-24]].map(([x,y])=>E("qg",x,y,8,3.4)+E("qg",x,y-3,8,3.4)).join("")+D("M-24 0H24",1))+past(36,174,1.02,{ra:[9,17,-52,14,-40]}));
  const child=(x,y,s,c,h,o)=>fig(x,y,s,Object.assign({coat:c,hr:14,hair:["boy",h],hem:-28,legs:"#6d675c",f:{grin:1},over:collar},o));
  const girl=(x,y,s,c,h,o)=>fig(x,y,s,Object.assign({kind:"dress",coat:c,hr:14,hair:["long",h],f:{grin:1}},o));
@@ -6341,8 +6416,8 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
    +fig(876,206,.66,{coat:"#5c6f7a",hair:["short",HAIR],over:collar,la:[-9,-20,-58,-28,-66],ra:[9,20,-56,28,-58],f:{grin:1},step:4})+fig(912,206,.64,{kind:"dress",coat:"#6f8fa0",hair:["long","#d9b25c"],la:[-8,-18,-56,-26,-58],ra:[8,18,-60,24,-72],f:{grin:1}})+candle2(942,197,14))
   +W(wd,"M1066 178H1194V184H1066Z")+D("M1076 184V212M1184 184V212M1130 184V210",3)
   +fig(1090,212,.8,{kind:"dress",coat:"#4a4a52",hair:["bun","#d9b25c"],over:collar,f:{sad:1,look:-2}})+fig(1172,212,.84,{coat:"#5c4f45",hair:["boy","#4a3c30"],over:collar+buttons,f:{sad:1,look:3}})
-  +glow(1131,170,14,.6)+`<circle cx="1131" cy="172" r="4.6" style="fill:none;stroke:${INK};stroke-width:3.4"/><circle cx="1131" cy="172" r="4.6" style="fill:none;stroke:#e4b95c;stroke-width:2"/>`+flakes(960,10,270,180,26,8),
-  "Stave 2 in one drawing: the Ghost of Christmas Past shows Scrooge the boy left at school, Fan, Fezziwig’s ball, and Belle parting from him with a gold ring between them.");
+  +glow(1131,170,14,.6)+[174,171,168].map(y=>`<ellipse cx="1131" cy="${y}" rx="7" ry="2.8" style="fill:#e4b95c;stroke:${INK};stroke-width:1"/>`).join("")+flakes(960,10,270,180,26,8),
+  "Stave 2 in one drawing: the Ghost of Christmas Past shows Scrooge the boy left at school, Fan, Fezziwig’s ball, and Belle parting from him with gold coins between them.");
 
  /* Stave 3: the shops, the Spirit, the Cratchits' room, the lighthouse and the ship */
  Z[3]=frame(3,sky("#cddadd","#4e6673",3)+roofs([[-20,60,120],[300,70,130],[372,60,140]],"#8a8f8c")
@@ -6453,7 +6528,7 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
   wall("#6e7f86",146,58)+stripes(146,13)+floor(146)+W(wd,"M30 14H86V86H30Z")+W("#5d5a52","M36 20H80V80H36Z")+D("M44 74q6 -30 14 -30t14 30",1)+grate(254,72,78,78,1)+D("M100 150V52H150V150M106 58H144V96H106ZM106 104H144V144H106Z",1.6)
    +chair(200,168,"#7d4a55")+night(196,164,.98,{feet:0,hem:-20,la:[-9,-15,-46,-6,-38],ra:[9,20,-50,30,-46],f:{sad:1,look:3}})+W("#7d4a55","M174 124H222V152H176Z")+limb("M202 136L222 140L223 160",6,WHT)+D("M178 152V166M218 152V166",3.4)+E("qg",228,112,8,3)+chair(48,170,"#6d675c")+chair(96,174,"#6d675c",1));
  house("G",wall("#8d8396",146,46)+stripes(146,14)+floor(146)+pane(146,22,62,62,{in:flakes(146,22,62,62,16,12)})+shelf(250,56,84,9)
-   +lady(122,170,1.04,"#4a4a52","#d9b25c",{flip:1,f:{sad:1,look:-2},ra:[8,16,-48,10,-34],la:[-8,-20,-52,-32,-56]})+glow(158,112,12,.7)+`<circle cx="158" cy="112" r="4.4" style="fill:none;stroke:${INK};stroke-width:3.6"/><circle cx="158" cy="112" r="4.4" style="fill:none;stroke:#e4b95c;stroke-width:2.2"/>`
+   +lady(122,170,1.04,"#4a4a52","#d9b25c",{flip:1,f:{sad:1,look:-2},ra:[8,16,-48,10,-34],la:[-8,-20,-52,-32,-56]})
    +fig(232,170,1.04,{coat:"#5c4f45",legs:"#6d675c",hair:["boy","#4a3c30"],over:collar+buttons,f:{sad:1,look:2},ra:[9,18,-48,26,-38]})+desk(262,122,76)+coins(284,120,4)+coins(302,120,7)+coins(320,120,5),
   wall(st,146,58)+vl(0,360,0,146,22,.4)+floor(146)+shelf(24,56,84,9)+pane(146,22,62,62,{in:hl(146,208,24,84,3,.8,.15)})
    +[[40,170,1.7],[70,172,1.500],[52,150,1.300],[322,172,1.600],[296,174,1.300],[312,152,1.200]].map(a=>box(a[0],a[1],a[2])).join("")
@@ -6513,6 +6588,111 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
   +G("translate(532 236)",D("M0 -60V4M-10 6H10",3.4)+glow(0,-74,26,.4)+candle2(0,-60,13))
   +`<g class="elb-spots">${[["far",286,246],["head",186,210],["near",392,252]].map(([k,x,y])=>`<g class="elb-sp elb-sp-${k}"><ellipse cx="${x}" cy="${y}" rx="17" ry="5"/></g>`).join("")}</g>`
   +`<g class="elb-him" data-egg="narrator">${him}</g></svg>`;
+})();
+
+/* A METHOD AT WORK: ART.method, twelve small scenes in which a line of the novella does what its method is named for: the list piles up,
+   the shell shuts, the three candles go out one by one (features/methods.js, on the Glossary page). 25 Dec 2026. 540 by 270.
+   act(kind, delay, body) is the only thing that moves (c37-methods.css). What is drawn here is where everything ends up, so with calmer
+   motion the picture is simply the finished one. Same theatre as the lantern slides (48-lantern.js). */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit||!ART.kit.scrooge)return;
+ const {W,D,C,E,G,P,f,hatch,limb,face,wall,stripes,floor,table,box,fig,scrooge,night,fred,mrsc,tim,present,ghost,ragged,glow,flakes,collar,buttons,grate,bed,candle2,INK,SKIN,SNOW,LIT}=ART.kit;
+ const st="var(--wa-stone)",br="var(--wa-brown)",wd="var(--wa-wood)",rd="var(--wa-red)",bs="var(--wa-brass)",WHT="#f3edda",HAIR="#6f4a33",CREAM="#f6eed8",RED="#8c1f27",BLK="#2a2420";
+ const act=(k,d,b)=>`<g class="mw-a mw-${k}" style="--d:${d}s">${b}</g>`;
+ const room=(c,o)=>G("scale(1.5)",wall(c,140,60)+stripes(140,14)+floor(140,o||"#8d6b4c"));
+ /* words: tx() bare, tag() on a slip of paper; a part in [square brackets] is red */
+ const tx=(s,x,y,z,o)=>{o=o||{};return `<text class="mw-t" x="${x}" y="${y}" text-anchor="${o.a||"middle"}" style="font-size:${z}px;fill:${o.c||BLK}">${String(s).replace(/\[([^\]]+)\]/g,`<tspan style="fill:${o.r||RED}">$1</tspan>`)}</text>`};
+ const wide=(s,z)=>s.replace(/[[\]]/g,"").length*z*.5+18;
+ const tag=(s,x,y,z,o)=>{o=o||{};const w=o.w||wide(s,z),h=z*1.45;return G(o.t?`rotate(${o.t} ${x} ${y})`:"",W(o.bg||CREAM,`M${f(x-w/2)} ${f(y-h/2)}H${f(x+w/2)}V${f(y+h/2)}H${f(x-w/2)}Z`)+tx(s,x,f(y+z*.33),z,o))};
+ const bub=(l,x,y,w,z,tl)=>{const h=l.length*z*1.22+14;return W(CREAM,`M${x+10} ${y}H${x+w-10}Q${x+w} ${y} ${x+w} ${y+10}V${f(y+h-10)}Q${x+w} ${f(y+h)} ${x+w-10} ${f(y+h)}H${tl+16}L${tl-4} ${f(y+h+20)}L${tl} ${f(y+h)}H${x+10}Q${x} ${f(y+h)} ${x} ${f(y+h-10)}V${y+10}Q${x} ${y} ${x+10} ${y}Z`)+l.map((s,i)=>tx(s,x+w/2,f(y+z*1.06+4+i*z*1.22),z)).join("")};
+ const pic=b=>`<svg viewBox="0 0 540 270" class="st st-plate st-pc mw-svg" aria-hidden="true" focusable="false">${b}</svg>`;
+ const flame=(x,y,k)=>P("qg",`M${x} ${y-20*k}C${x+7*k} ${y-11*k} ${x+8*k} ${y-6*k} ${x+6*k} ${y-3*k}A6 6 0 0 1 ${x-6*k} ${y-3*k}C${x-8*k} ${y-6*k} ${x-6*k} ${y-12*k} ${x} ${y-20*k}Z`);
+
+ const listing=room("#7f8f8a")
+  +scrooge(92,246,1.7,{la:[-9,-17,-44,-3,-36],ra:[9,17,-44,3,-36]})+G("translate(92 188) scale(1.7)",box(0,0,1.2))
+  +[["squeezing,",330,236],["wrenching,",346,209],["grasping,",326,182],["scraping,",344,155],["clutching,",324,128],["covetous,",342,101]].map(([s,x,y],i)=>act("drop",.3+i*.55,tag(s,x,y,20,{w:170}))).join("")
+  +act("drop",3.9,tag("old sinner!",334,68,25,{w:190,bg:RED,c:"#fff8ea"}));
+
+ const shellLow=W("#8f9a96","M-78 0C-74 44 -40 62 0 62S74 44 78 0Q40 14 0 14T-78 0Z")+D("M-60 14Q-40 44 -14 56M-36 14Q-22 40 -6 58M60 14Q40 44 14 56M36 14Q22 40 6 58",1.1)+W("#e9e2cf","M-74 1Q-40 -10 0 -10T74 1Q40 14 0 14T-74 1Z");
+ const shellTop=W("#a5afaa","M-80 0C-78 -44 -42 -66 0 -66S78 -44 80 0Q68 10 56 3Q44 12 32 5Q18 14 0 7Q-18 14 -32 5Q-44 12 -56 3Q-68 10 -80 0Z")+D("M-62 -6Q-44 -40 -14 -58M-36 0Q-24 -34 -6 -60M62 -6Q44 -40 14 -58M36 0Q24 -34 6 -60M0 2V-60M-72 -16q6 -4 9 2M-50 -42q6 -2 8 4M72 -16q-6 -4 -9 2M50 -42q-6 -2 -8 4",1.1)+hatch("M20 -64C60 -56 78 -34 80 0Q60 6 44 8C48 -20 40 -44 20 -64Z",.45);
+ const simile=G("scale(1.5)",wall("#6f8a93",150,60)+W("#c9b184","M0 150Q60 140 130 150T260 148T360 152V190H0Z"))+D("M40 40q14 -8 28 0t28 0M400 34q14 -8 28 0t28 0M210 60q12 -7 24 0t24 0",1.4,"#dfe9ea")
+  +scrooge(104,250,1.75,{la:[-9,-17,-46,2,-44],ra:[9,17,-44,-3,-39]})
+  +act("in",.7,tx("[as]",232,150,34,{r:"#fff3dc"}))
+  +act("right",1.2,G("translate(396 184)",shellLow+G("translate(0 -12)",face(0,0,19,{sad:1})+W("#cfccc0","M-19 1C-24 -10 -20 -18 -13 -17C-15 -9 -15 -4 -15 4ZM19 1C24 -10 20 -18 13 -17C15 -9 15 -4 15 4Z"))+`<g class="mw-a mw-lid" style="--d:2.6s">${G("translate(0 -36)",shellTop)}</g>`))
+  +act("in",3.7,tag("solitary",300,34,27,{w:150}));
+
+ const link=(x,y,r)=>G(`translate(${x} ${y}) rotate(${r||0})`,`<ellipse rx="15" ry="8.500" style="fill:none;stroke:${INK};stroke-width:7"/><ellipse rx="15" ry="8.500" style="fill:none;stroke:#a7a59a;stroke-width:4.400"/>`);
+ const metaphor=room("#5f6d70","#6f5844")
+  +ghost(92,248,1.75)+act("in",.3,link(118,186,18)+link(140,197,30)+link(160,212,38))
+  +[["cash-boxes",230,218,-2],["keys",336,224,2],["padlocks",438,220,-2]].map(([s,x,y,t],i)=>act("drop",.8+i*.6,link(f(x-wide(s,18)/2-9),y+3,8)+tag(s,x,y,18,{t}))).join("")
+  +act("in",3.4,bub(["I wear the chain","I [forged] in life"],196,34,252,29,214));
+
+ const coin=`<circle cx="0" cy="0" r="66" style="fill:#e4b95c;stroke:${INK};stroke-width:1.6"/><circle cx="0" cy="0" r="57" style="fill:none;stroke:${INK};stroke-width:1;stroke-dasharray:3 4"/>`+E("qi",-19,-9,5,7)+E("qi",19,-9,5,7)+D("M-32 -29L-11 -20M32 -29L11 -20",4)+D("M-26 20Q0 40 26 20",4)+W(rd,"M-40 -58L-46 -96L-22 -76L0 -104L22 -76L46 -96L40 -58Q0 -72 -40 -58Z")+C("qg",-46,-97,5)+C("qg",0,-105,5)+C("qg",46,-97,5);
+ const personification=room("#8a7f86")
+  +G("translate(20 30)",W("#5f7683","M0 0H74V92H0Z")+flakes(2,2,70,86,16,9)+D("M37 0V92M0 46H74",3)+D("M0 0H74V92H0Z",3))
+  +fig(120,248,1.62,{kind:"dress",coat:"#4b4a52",hair:["long","#b98a4a"],f:{sad:1,look:-2},over:collar,la:[-9,-15,-46,-4,-36],ra:[9,15,-46,4,-36]})
+  +act("right",.5,G("translate(400 142)",coin))
+  +fig(276,248,1.62,{coat:"#6d5a46",hair:["boy",HAIR],over:collar+buttons,f:{sad:1,look:2}})
+  +act("grab",1.7,limb("M352 168Q300 214 256 178",13,"#e4b95c")+limb("M446 188Q380 250 262 208",13,"#e4b95c")+C("qg",254,177,10)+C("qg",260,207,10))
+  +act("pop",2.7,tag("Gain",400,238,30,{bg:RED,c:"#fff8ea",w:96}));
+
+ const cand=(x,i)=>W(WHT,`M${x-9} 176V108H${x+9}V176Z`)+D(`M${x-4} 116v18M${x+4} 112v10`,1,"#b9ad8e")+D(`M${x} 108V101`,1.6)+W(bs,`M${x-24} 176H${x+24}L${x+17} 184H${x-17}Z`)
+  +act("out",1.2+i*1.3,`<circle cx="${x}" cy="90" r="42" style="fill:${LIT};opacity:.35"/>`+flame(x,103,1.35))+act("in",1.5+i*1.3,D(`M${x} 99q-7 -9 0 -18t0 -20`,1.6,"#d8d3c4"));
+ const tricolon=room("#5b6167","#5b4a3c")
+  +G("translate(0 6)",W(br,"M28 100H50V244H28ZM490 100H512V244H490Z")+W("#d9d5c6","M50 184Q150 160 270 166T490 184V232H50Z")+hatch("M330 168Q430 172 490 184V232H410C400 206 372 180 330 168Z",.4)+D("M50 214Q270 190 490 214",1)+W("#ece7d6","M58 186Q70 150 116 156Q136 166 134 186Q96 196 58 186Z"))
+  +act("dim",1.2,`<rect width="540" height="270" style="fill:#14171a;opacity:.42"/>`)
+  +[["[un]watched",130],["[un]wept",276],["[un]cared for",420]].map(([s,x],i)=>cand(x,i)+act("in",1+i*1.3,tag(s,x,222,23,{w:s.length*12-4}))).join("");
+
+ const cute=["decrease the","[surplus population]"];
+ const repetition=G("scale(1.5)",wall("#a89a78",140,60)+floor(140,"#8d6b4c"))+W("#87997f","M272 0H540V210H272Z")+D("M271 0V270",3)
+  +scrooge(76,252,1.36,{ra:[9,19,-52,28,-58]})+tag("Stave 1",48,24,17)+tag("Stave 3",492,24,17)
+  +present(478,254,1.22)+night(330,252,1.14,{la:[-9,-15,-52,-4,-66],ra:[9,15,-52,4,-66]})
+  +act("in",.4,bub(cute,34,40,222,21,112))+act("copy",2,bub(cute,284,40,222,21,452));
+
+ const boat=W("#e9e2cf","M-46 -10C-60 -26 -38 -30 -30 -16H36C52 -26 64 -20 58 -12C46 12 30 22 4 22S-36 14 -46 -10Z")+W("#8a5a35","M-28 -15H36Q4 -4 -28 -15Z")+W("#e9e2cf","M-16 22H24L30 32H-22Z")+D("M-46 -10C-66 -6 -58 14 -38 10",3)+D("M-6 -30q-7 -9 0 -17t0 -16M12 -30q-7 -9 0 -17t0 -16",1.6,"#fbf6e6");
+ const grv=W(st,"M-34 34V-20A34 34 0 0 1 34 -20V34Z")+hatch("M12 -52Q34 -44 34 -20V34H16Z",.5)+D("M-16 -18H16M-20 -6H20M-14 6H14",1.6)+W(SNOW,"M-35 -22Q-30 -55 0 -55T35 -22Q22 -42 0 -42T-35 -22Z")+W(SNOW,"M-52 36Q-26 22 0 30T52 36Z");
+ const pun=room("#6b6f78","#6f5844")
+  +night(66,248,1.6,{ra:[9,19,-52,30,-58],f:{grin:1}})+ghost(478,248,1.6)
+  +act("pop",.5,G("translate(190 156) scale(1.2)",boat)+tag("grav[y]",192,222,33,{w:112}))
+  +act("pop",2,G("translate(346 146) scale(1.15)",grv)+tag("grav[e]",346,222,33,{w:112}))
+  +act("in",3.4,D("M252 226Q270 240 288 226",2.4,"#fff3dc")+tag("one letter apart",270,40,22));
+
+ const gent=(x,s,o)=>fig(x,248,s,Object.assign({coat:"#5d4a3b",hair:["side"],w:13,over:collar+buttons},o));
+ const question=room("#8f8468")
+  +W(wd,"M20 196H170V206H20Z")+W(br,"M28 206H42V262H28ZM148 206H162V262H148Z")+scrooge(96,250,1.7,{ra:[9,19,-54,30,-62],la:[-9,-17,-46,-10,-36]})+W(wd,"M20 196H170V206H20Z")
+  +gent(388,1.5,{f:{sad:1},la:[-9,-17,-46,-6,-34]})+gent(470,1.42,{coat:"#4f6470",hair:["short","#8a7a64"],f:{sad:1}})
+  +act("in",.4,bub(["Are there no prisons[?]"],52,22,274,25,140))
+  +act("in",1.8,`<rect x="352" y="62" width="150" height="44" rx="11" style="fill:none;stroke:#fff3dc;stroke-width:2.200;stroke-dasharray:7 6"/>`+D("M420 106L410 122L434 106",2.2,"#fff3dc"))
+  +act("wait",2.2,C("qp",402,84,5)+C("qp",427,84,5)+C("qp",452,84,5));
+
+ const antithesis=room("#a08e6c")
+  +fig(270,256,1.62,{coat:"#a4433f",w:15,hair:["side"],over:W(WHT,"M-6 -64H6L8 -34H-8Z")+buttons,la:[-11,-22,-62,-16,-84],ra:[11,22,-62,16,-84],f:{grin:1}})
+  +`<g class="mw-a mw-tip" style="--d:.5s">${D("M106 92H434",9)+D("M106 92H434",6,"#d6b566")+C("qg",270,92,9)
+   +G("translate(106 92)",D("M0 0L-52 62M0 0L52 62",1.6)+W(bs,"M-62 62H62Q50 84 0 84T-62 62Z")+fig(-20,62,.62,{coat:"#6f8fa0",hr:14,hair:["boy",HAIR],f:{grin:1},la:[-9,-19,-60,-26,-74],ra:[9,19,-60,26,-74]})+fig(22,62,.62,{kind:"dress",coat:"#bb4540",hr:14,hair:["long","#8a5a35"],f:{grin:1},la:[-9,-19,-60,-26,-74],ra:[9,19,-60,26,-74]}))
+   +G("translate(434 92)",D("M0 0L-52 62M0 0L52 62",1.6)+W(bs,"M-62 62H62Q50 84 0 84T-62 62Z")+fig(0,62,.62,{coat:"#77736a",hr:14,hair:["short","#4a3c30"],f:{sad:1}}))}</g>`
+  +act("in",1,tag("happy",106,222,29,{w:104}))+act("in",1.8,tag("[un]happy",434,222,29,{w:128}))+act("in",1.4,tag("or",270,30,24,{w:50}));
+
+ const irony=room("#a4906a")
+  +mrsc(110,250,1.75,{la:[-9,-19,-48,-12,-36],ra:[9,20,-54,32,-62],f:{sad:1}})
+  +W("#efe8d6","M212 196H524V208Q490 218 456 208T388 208T320 208T252 208L212 206Z")+W(br,"M228 212H242V264H228ZM494 212H508V264H494Z")
+  +E("qk",368,192,84,9)+act("in",2.6,tx("nothing",368,180,28,{c:"#fff3dc"}))
+  +act("lift",1.7,W("#b9bcb8","M296 190C296 136 330 116 368 116S440 136 440 190Z")+hatch("M392 120C424 130 440 152 440 190H404C408 160 404 138 392 120Z",.5)+C("qg",368,109,8)+D("M312 176C314 150 326 136 342 130",3,"#f3f3ec"))
+  +act("in",.3,bub(["The [Founder of the Feast]","indeed!"],14,12,278,21,150));
+
+ const symbol=room("#8d8163","#80603f")
+  +G("translate(300 62) scale(1.36)",grate(0,0,112,96,2))+swagless()
+  +act("fade",1,G("translate(0 4)",tim(196,246,2.05,{ra:[9,14,-46,12,-36],mid:W("#bb4540","M-9.4 -67Q0 -61 9.4 -67L10 -61.4Q0 -55 -10 -61.4Z")})))
+  +G("translate(252 250) rotate(9)",D("M0 0V-112M-17 -114H17",10)+D("M0 0V-112M-17 -114H17",6.6,"#c19a64")+D("M-9 -62H9",7)+D("M-9 -62H9",4.4,"#c19a64"))
+  +act("in",2.4,tag("a crutch",120,44,27))+act("in",3,tag("[without an owner]",146,84,24,{w:210}));
+ function swagless(){return W("#b98a55","M52 210H120V218H52Z")+W(br,"M60 218H68V256H60ZM104 218H112V256H104Z")}
+
+ const hearth=(x,d,b,l,w)=>G(`translate(${x} 74)`,W(st,"M0 0H140V130H0Z")+hatch("M124 0H140V130H124Z",.5)+W("#e2d6b7","M-8 -12H148V3H-8Z")+W("#2f2c28","M20 26H120V130H20Z"))+act("in",d,G(`translate(${x} 74)`,b))+G(`translate(${x} 74)`,D("M26 122H114M26 113H114",2.6,"#8c8a80"))+act("in",d+.3,tag(l,x+70,236,w||19))+tag("Stave "+[1,3,5][[24,200,376].indexOf(x)],x+70,38,18);
+ const motif=room("#9a8a68")
+  +hearth(24,.4,`<circle cx="70" cy="106" r="16" style="fill:#e8a94a;opacity:.4"/>`+W("#c8552f","M60 110L64 100L76 99L81 110Z"),"like one coal")
+  +hearth(200,1.6,`<circle cx="70" cy="80" r="62" style="fill:#e8a94a;opacity:.38"/>`+flame(50,112,2.6)+flame(90,112,2.6)+flame(70,114,3.9)+G("",W(rd,"M70 62C84 82 88 94 82 106Q70 116 58 106C52 94 58 80 70 62Z")),"a mighty blaze",18)
+  +hearth(376,2.8,`<circle cx="60" cy="96" r="38" style="fill:#e8a94a;opacity:.4"/>`+flame(48,112,1.9)+flame(72,112,2.3)+W("#54564f","M94 100L124 92L132 128H98Z")+D("M96 96Q108 74 126 90",3)+C("qk",104,96,5)+C("qk",114,92,6),"another coal-scuttle",16);
+
+ ART.method={listing:pic(listing),simile:pic(simile),metaphor:pic(metaphor),personification:pic(personification),tricolon:pic(tricolon),repetition:pic(repetition),pun:pic(pun),"rhetorical-question":pic(question),antithesis:pic(antithesis),irony:pic(irony),symbol:pic(symbol),motif:pic(motif)};
 })();
 
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
@@ -6717,7 +6897,7 @@ a:{label:"One reading: a Christian story",text:"Marley’s Star of Bethlehem, Ti
 b:{label:"Another reading: a social protest",text:"The prisons, workhouses, Ignorance and Want, and Bob’s fifteen shillings make it an argument about how society treats the poor."},
 ev:[{qid:"q17",side:"a",note:"The allusion to the Wise Men places Christmas in a poor stable."},
 {qid:"q50",side:"b",note:"The children are named after social problems."},
-{qid:"q42",side:"both",note:"A blessing from the poorest child in the book."},
+{qid:"q42",side:"both",note:"A blessing from a poor, sick child."},
 {qid:"q11",side:"b",note:"The language of economics is the target."}]},
 {id:"rv3",q:"Is the ending too neat?",
 a:{label:"One reading: a happy ending that solves things",text:"Scrooge pays, raises, feasts and becomes a second father: the problems in sight are put right."},
@@ -6748,7 +6928,7 @@ const BALANCE=[
  {q:"q74",side:"f",t:"When he asks to come in, he is let in. He could have asked in any of the years before."}],
  bal:"Although Scrooge was a neglected child, Dickens shows him choosing to stay alone as a man, because Fred’s door was open to him every Christmas."},
 {id:"money",say:"The Cratchits show that money does not matter.",th:"P",e:[
- {q:"q41",side:"f",t:"Two tumblers and a broken cup do the job. The pleasure comes from the company."},
+ {q:"q41",side:"f",t:"Two tumblers and a cup with no handle do the job. The pleasure comes from the company."},
  {q:"q40",side:"a",t:"“Eked out” means made to go further. Somebody has had to plan so that nobody leaves the table hungry."},
  {q:"q42",side:"f",t:"The child with the least asks a blessing for everybody."},
  {q:"q44",side:"a",t:"Tim may die, and his father cannot pay for a different ending. Love has not been enough to make him well."},
@@ -6756,10 +6936,10 @@ const BALANCE=[
  {q:"q75",side:"a",t:"Once he has changed, Scrooge does more than wish them well. He raises Bob’s wages."}],
  bal:"Although the Cratchits are happier than Scrooge with far less, Dickens does not say that money does not matter, because the want of it nearly costs them Tiny Tim."},
 {id:"one",say:"One kind employer is enough to put things right.",th:"R",e:[
- {q:"q77",side:"f",t:"One man’s change is enough to save one child’s life, and the narrator tells us so."},
+ {q:"q77",side:"f",t:"Scrooge changes, and Tim “did not die”. The narrator sets the two side by side."},
  {q:"q50",side:"a",t:"These two are nobody’s children in particular. Nothing Scrooge does in Stave 5 is shown to reach them."},
  {q:"q29",side:"f",t:"An employer decides what every working day feels like. Dickens takes that power seriously."},
- {q:"q51",side:"a",t:"The warning is addressed to everybody. The writing is still on the boy’s forehead when the book closes."},
+ {q:"q51",side:"a",t:"The warning is addressed to everybody. We are never told that the writing on the boy’s brow has been erased."},
  {q:"q16",side:"e",t:"Marley blames himself, so one person’s choices matter. But his word is “Mankind”, which is much bigger than one office."},
  {q:"q75",side:"f",t:"It is a practical promise, and he keeps it. The Cratchits’ lives change that week."}],
  bal:"Although Scrooge’s kindness transforms the Cratchits, Dickens leaves Ignorance and Want where they were, so one good master looks like a beginning and not an answer."},
@@ -6777,7 +6957,7 @@ const BALANCE=[
  {q:"q09",side:"f",t:"Fred already thinks of other people as companions on the same journey. Scrooge has to learn it."},
  {q:"q56",side:"a",t:"Fred talks. This Spirit will not say a word, and its silence is what makes Scrooge think for himself."},
  {q:"q74",side:"f",t:"There is a door to knock on because Fred went on asking, year after year."},
- {q:"q37",side:"e",t:"The Spirit throws the door open and says come in. It sounds a good deal like Fred."}],
+ {q:"q37",side:"e",t:"The Spirit calls Scrooge by his name and tells him to come in. It sounds a good deal like Fred."}],
  bal:"Although it takes the Spirits to make Scrooge want to change, Fred gives him somewhere to go when he has."}
 ];
 const FADE=[
@@ -7007,7 +7187,7 @@ const DEBATES=[
 {id:"b2",q:"Is the book an attack on capitalism?",known:"Scrooge’s profits, Bob’s wage and the merciless creditor show the cost of business without conscience.",unknown:"Fezziwig and the changed Scrooge are still businessmen. The book argues for how wealth is used, not for a new system.",best:"Dickens attacks a way of doing business that forgets people, not business itself."},
 {id:"b3",q:"Is private charity enough?",known:"Stave 5 shows one rich man fixing the problems within his reach.",unknown:"Ignorance and Want are “Man’s” children, a whole society’s. No turkey answers them.",best:"The book praises private kindness and also leaves a bigger problem with its readers."},
 {id:"b4",q:"Does Tim live because Scrooge changes?",known:"The Ghost of Christmas Present says Tim will die “If these shadows remain unaltered by the Future”, so they can be altered, and in Stave 5 the narrator tells us he “did not die”.",unknown:"The book never says exactly what saved him.",best:"Dickens links them closely enough that Scrooge’s care for Tim becomes the proof of his change."},
-{id:"b5",go:["games.fifteen","Try living on fifteen shillings"],q:"Is the Cratchits’ poverty shown honestly?",known:"The details are real: one coal, fifteen shillings, a goose “Eked out by apple-sauce and mashed potatoes”, a child who may die.",unknown:"The family are always cheerful, grateful and clean. Some readers feel Dickens makes poverty too sweet to trouble the middle classes.",best:"Dickens softens the Cratchits to win sympathy, and keeps the hard edge for Ignorance and Want, who are anything but sweet."},
+{id:"b5",go:["games.fifteen","Try living on fifteen shillings"],q:"Is the Cratchits’ poverty shown honestly?",known:"The details are real: a tiny fire, fifteen shillings, a goose “Eked out by apple-sauce and mashed potatoes”, a child who may die.",unknown:"In Stave 3 the family are cheerful, grateful and clean. Some readers feel Dickens makes poverty too sweet to trouble the middle classes.",best:"Dickens softens the Cratchits to win sympathy, and keeps the hard edge for Ignorance and Want, who are anything but sweet."},
 {id:"b6",q:"Is Scrooge a believable person or a symbol?",known:"He is drawn larger than life, “a squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!”, and changes in one night.",unknown:"Stave 2 gives him a lonely childhood, a sister and a lost love, which explain how he became hard.",best:"He is a type with a history: Dickens makes him a symbol of a social attitude, then gives that attitude a human cause."}];
 
 const FIXES=[
@@ -7146,7 +7326,7 @@ ao:[{span:"even the furniture shows who is missing",ao:"AO2",note:"Setting, read
 ao:[{span:"It gave him somewhere to go.",ao:"AO1",note:"A thoughtful point that goes against the easy answer."},{span:"Dickens needs us to see this early",ao:"AO2",note:"Structure, linked to the ending."}]},
 {job:"Turns to the whole novella",text:"In Stave 1, which comes before this scene, isolation has become a habit he is proud of. He is “solitary as an oyster”, a simile that gives him a hard shell, although an oyster may have something valuable inside. Nobody ever stops him in the street, and that is “the very thing he liked”. Reading back from Stave 2, we can see a boy who was left alone and learned to need nobody. Belle understands this when she tells him that “Gain” has become his master-passion: money is safer than people, because it does not leave.",
 ao:[{span:"although an oyster may have something valuable inside",ao:"AO2",note:"Takes the simile further than the obvious point."},{span:"learned to need nobody",ao:"AO1",note:"Brings the two halves of the argument together."}]},
-{job:"Shows the effects",text:"The effects reach a long way. Scrooge turns Fred away and leaves his clerk with one coal, so his loneliness makes other people colder too. In Stave 4 the punishment fits: he sees a man lying “unwatched, unwept, uncared for”. Many Victorian readers would have expected a family to gather round a deathbed, so a body left alone while thieves sell the curtains from round it would have seemed a terrible end.",
+{job:"Shows the effects",text:"The effects reach a long way. Scrooge turns Fred away and leaves his clerk with a tiny fire, so his loneliness makes other people colder too. In Stave 4 the punishment fits: he sees a man lying “unwatched, unwept, uncared for”. Many Victorian readers would have expected a family to gather round a deathbed, so a body left alone while thieves sell the curtains from round it would have seemed a terrible end.",
 ao:[{span:"his loneliness makes other people colder too",ao:"AO1",note:"Answers the word ‘effects’ in the question."},{span:"Many Victorian readers would have expected a family to gather round a deathbed",ao:"AO3",note:"Context that explains why the scene is frightening."}]},
 {job:"Finishes the argument",text:"Dickens ends the isolation with ordinary things. Scrooge walks about the streets, “patted children on the head”, and then stands at his nephew’s house asking “Will you let me in, Fred?” It is a question, so for once he risks being refused. Dickens suggests that loneliness can be cured, but only when somebody is brave enough to knock.",
 ao:[{span:"It is a question, so for once he risks being refused.",ao:"AO2",note:"Looks at the kind of sentence, and what it costs him to say it."}]}],
@@ -7191,7 +7371,7 @@ const PICKS=[
  other:["q10","q37","q53"]},
 {pq:"2021-ss",
  best:[{id:"q28",role:"Joy given freely",why:"Fezziwig ends work and starts a party. Joy in the novella is shared, and it starts with someone choosing to give it."},
-  {id:"q42",role:"Joy without money",why:"Tim’s blessing comes from the poorest table in the book. Joy does not depend on wealth."},
+  {id:"q42",role:"Joy without money",why:"Tim’s blessing comes from a very poor table. Joy does not depend on wealth."},
   {id:"q78",role:"Scrooge finds it",why:"By Stave 5 Scrooge’s heart laughs. Joy becomes the sign that he has changed."}],
  alt:[{id:"q70",why:"Scrooge’s lightness on waking shows joy as freedom from the weight he carried."}],
  trap:{id:"q12",why:"Scrooge does like the darkness, but this is pleasure in saving money. Use it as the contrast that the joyful scenes answer."},
@@ -7235,13 +7415,13 @@ const PICKS=[
 const LINKS=[
 {a:"q07",b:"q76",kind:"A promise kept",how:"In Stave 1 Bob’s fire «looked like one coal». In Stave 5 Scrooge tells him to buy a whole coal-scuttle. Dickens measures the change in the same small unit, so you can see it."},
 {a:"q11",b:"q45",kind:"Words turned back",how:"The Spirit repeats Scrooge’s own phrase once he has asked whether Tim will live. The same words sound cruel when they have a child’s face behind them."},
-{a:"q10",b:"q52",kind:"Words turned back",how:"Scrooge asks the collectors about prisons. At the end of Stave 3 the Spirit asks him about workhouses, in his own voice, while he looks at Ignorance and Want."},
+{a:"q10",b:"q52",kind:"Words turned back",how:"Scrooge asks the collectors about prisons. At the end of Stave 3 the Spirit asks him about workhouses, in Scrooge’s own words, while he looks at Ignorance and Want."},
 {a:"q04",b:"q74",kind:"Change",how:"The man who was «solitary as an oyster» ends up at Fred’s door, asking to come in. The shell opens."},
-{a:"q22",b:"q77",kind:"An answer",how:"The neglected child of Stave 2 grows into a «second father» to Tim. The care Scrooge never had as a boy, he gives in the end."},
+{a:"q22",b:"q77",kind:"An answer",how:"The neglected child of Stave 2 grows into a «second father» to Tim. The care that Scrooge missed as a boy, he gives in the end."},
 {a:"q29",b:"q75",kind:"An answer",how:"Scrooge says Fezziwig had the power to make his workers happy. In Stave 5 he uses the same power for Bob."},
 {a:"q15",b:"q60",kind:"A contrast",how:"Marley’s life left him a chain. In Stave 4 the narrator says a good man’s deeds spring from his wound «to sow the world with life immortal». A life leaves something behind either way."},
 {a:"q16",b:"q79",kind:"A lesson learned",how:"Marley says «Mankind was my business.» At the end the narrator says Scrooge «knew how to keep Christmas well». He has made mankind his business."},
-{a:"q42",b:"q80",kind:"An echo",how:"Tim’s blessing in Stave 3 becomes the last words of the book, with capital letters. The narrator ends by speaking in the voice of the poorest child."},
+{a:"q42",b:"q80",kind:"An echo",how:"Tim’s blessing in Stave 3 becomes the last words of the book, with capital letters. The narrator ends by using the words of a poor child."},
 {a:"q44",b:"q77",kind:"A future undone",how:"The crutch «without an owner» is a future that does not happen. Stave 5 says Tim did not die, and Scrooge becomes a second father to him."},
 {a:"q05",b:"q70",kind:"Change",how:"The cold «froze his old features» in Stave 1. In Stave 5 he is «as light as a feather». Dickens moves him from frozen to weightless."},
 {a:"q31",b:"q57",kind:"A consequence",how:"Belle sees money become Scrooge’s idol. In Stave 4 his funeral is only a question of whether there will be lunch: the idol paid him nothing back."},
@@ -7280,7 +7460,7 @@ const LADDERS=[
  rungs:["Tiny Tim is nice.",
   "Tiny Tim is good and hopeful: he says «God bless us every one!» even though he is ill.",
   "Tim’s blessing includes everyone, even the master who underpays his father. His goodness makes the threat of his death feel unjust, which is why it moves Scrooge.",
-  "Dickens ends the book with «God bless Us, Every One!», so the narrator takes the words of the poorest, weakest character as his own. One reading is that the novella argues the poor have something to teach the rich."]}];
+  "Dickens ends the book with «God bless Us, Every One!», so the narrator takes the words of a poor, sick child as his own. One reading is that the novella argues the poor have something to teach the rich."]}];
 const LADDER_STEPS=[["A claim","Says something true, but proves nothing yet."],["A claim with evidence","Backs the claim with a quotation."],["Analysis","Explains how the words work and what they suggest."],["An argument","Connects the line to the whole novella and to Dickens’s purpose."]];
 
 /* The exam: AQA GCSE English Literature 8702, Paper 1, Section B. Facts, marks and AOs from the department’s files
@@ -7587,13 +7767,13 @@ const FOLLOW=[
 {id:"humbug",forms:"humbug",with:"merry",ask:"What is Scrooge afraid of when he calls something humbug?",
  see:"It is Scrooge’s word, and Stave 1 has {1} of the {all}. By the end of that stave he tries to say it and stops “at the first syllable”. The one in Stave 3 is Fred’s, telling the story against him."},
 {id:"laugh",forms:"laugh|laughs|laughed|laughing|laughter",with:"dead",ask:"Compare the laughter in Stave 4 with the laughter in Stave 3. What is each group laughing at?",
- see:"Nobody laughs in Stave 1. Fezziwig brings it in, and Stave 3 is full of it. In Stave 4 the laughter is ugly: people are laughing about a man’s death. In Stave 5 it is Scrooge’s own, “The father of a long, long line of brilliant laughs!”"},
+ see:"Nobody laughs in Stave 1. In Stave 2 Fan does, and then Fezziwig, and Stave 3 is full of it. In Stave 4 the laughter is ugly: people are laughing about a man’s death. In Stave 5 it is Scrooge’s own, “The father of a long, long line of brilliant laughs!”"},
 {id:"dead",forms:"dead|death|deaths|die|dies|died|dying",with:"child",ask:"What does Dickens gain by using this word once, and only once, in Stave 5?",
  see:"Stave 1 has {1} and Stave 4 has {4}, so the book begins and nearly ends with a death. Stave 5 has {5}, and it is about Tiny Tim, “who did not die”."},
 {id:"poor",forms:"poor|poorer|poorest",with:"good",ask:"Is ‘poor’ about money or about pity? Find one of each.",
  see:"In Stave 1 ‘the Poor’ are mostly a group that somebody else should pay for. In Staves 2 and 4 the word is nearly always pity for one person: “Poor boy!”, “poor Tiny Tim”. Stave 5 has {5}."},
 {id:"chain",forms:"chain|chains|chained",with:"business",ask:"Why does the chain almost disappear from the book after Stave 1?",
- see:"Stave 1 has {1} of the {all}, nearly all of them Marley’s. There is one more in Old Joe’s shop in Stave 4, where chains lie in a heap with “rusty keys, nails”."},
+ see:"Stave 1 has {1} of the {all}, nearly all of them Marley’s. The only one in Stave 3 is a necklace, at Fred’s party. In Stave 4, in Old Joe’s shop, chains lie in a heap with “rusty keys, nails”."},
 {id:"point",forms:"point|points|pointed|pointing",with:"hand",ask:"What is more frightening: a Spirit that explains, or one that only points?",
  see:"Stave 4 has {4} of the {all}. The last Spirit does not speak, so its hand does the work: “The Spirit answered not, but pointed onward with its hand.”"},
 {id:"child",forms:"child|children",with:"poor",ask:"How does Scrooge behave towards children at the start, and at the end?",
@@ -8020,7 +8200,7 @@ const LANTERN={
    the lever acts out, word for word; see says what to notice in it; more goes further, at Stretch. */
 const LEVERS={
 "1.4":{q:"As Scrooge looked fixedly at this phenomenon, it was a knocker again.",see:"There is no flash and no bang. Dickens drops back into a flat, everyday sentence, so Scrooge can tell himself nothing happened.",more:"“Phenomenon” is a scientist’s word for something observed. Scrooge meets the supernatural by trying to examine it."},
-"1.5":{q:"its lower jaw dropped down upon its breast!",see:"The bandage tied up a dead man’s jaw. When Marley takes it off, the joke about gravy stops and Scrooge falls to his knees.",more:"Comedy and horror share a page here. Scrooge uses jokes to keep fear away, and this is the moment they stop working."},
+"1.5":{q:"its lower jaw dropped down upon its breast!",see:"The bandage tied up a dead man’s jaw. When Marley takes it off, Scrooge stops joking and falls to his knees.",more:"Comedy and horror share a page here. Scrooge uses jokes to keep fear away, and this is the moment they stop working."},
 "1.6":{q:"The air was filled with phantoms, wandering hither and thither in restless haste, and moaning as they went.",see:"“Filled” tells us Marley is one of many. “Restless” tells us their punishment has no end.",more:"They want to help the living and have lost the power. The punishment is caring too late."},
 "2.1":{q:"The curtains of his bed were drawn aside, I tell you, by a hand.",see:"The storyteller leans in with “I tell you”, as if we might not believe it. We see a hand before we see whose it is.",more:"Bed curtains shut the world out, as Scrooge does. The first thing the Spirit does is open them."},
 "2.4":{q:"cut so deftly, that he appeared to wink with his legs",see:"To “cut” was to jump and cross the feet very fast. Winking legs are a silly picture, and they make us like Fezziwig at once.",more:"Fezziwig is an employer too. His joy costs little, which is the point Scrooge defends a moment later."},
@@ -8048,7 +8228,7 @@ const LEAPS=[
   {m:"5.2",k:"hard",q:"It’s twice the size of Tiny Tim.",t:"He is enjoying what he has learned. You would have to explain what the lesson was before the joke could prove it."}],
  bridge:["Watching the thieves, Scrooge admits that this man’s case “might be my own”.","Marley gave him the same warning in Stave 1, when he would not hear it:","“I wear the chain I forged in life” is a lesson that takes three more visits to learn."]},
 {pq:"2023-ss",m:"2.5",from:"Another idol has displaced me",see:"Belle says that money has become the thing he worships.",
- to:[{m:"4.3",k:"best",q:"to profit us when he was dead",t:"The end of the same story. He gave up Belle for profit, and in the end he is only a profit to somebody else."},
+ to:[{m:"4.3",k:"best",q:"to profit us when he was dead",t:"The end of the same story. He chose profit and lost Belle, and in the end he is only a profit to somebody else."},
   {m:"1.1",k:"also",q:"Even the blind men’s dogs appeared to know him",t:"What greed has made of him by the time the book opens: something to be pulled away from."},
   {m:"3.1",k:"hard",q:"a glowing torch, in shape not unlike Plenty’s horn",t:"Generosity is the opposite of greed, but the question asks what greed does. You would need another step to get there."}],
  bridge:["Belle leaves because “another idol” has taken her place.","Dickens shows what that idol pays him in Stave 4, when","a thief laughs that he frightened everyone away “to profit us when he was dead”."]},
@@ -8106,9 +8286,9 @@ const LESSONS=[
  talk:{c:"Scrooge is cruel, not just mean.",yes:["If they would rather die","Are there no prisons?"],no:["It’s not my business","I help to support the establishments I have mentioned"],nudge:"Cruel people enjoy the hurt. Does he, or does he simply not look?"},
  write:{task:"How does Dickens present Scrooge’s attitude to the poor?",ways:[["Begin","When Scrooge asks “Are there no prisons?”, he shows that …"],["Build","Choose one word from “decrease the surplus population”. Say what it suggests, and what Dickens might want the reader to feel."],["Argue","Dickens lets Scrooge pay his taxes and still condemns him. Explain what Scrooge has left out."]]},
  leave:[["What does Scrooge give the two gentlemen?","Nothing. “I wish to be left alone.”"],["Name two places Scrooge says the poor should go.","Prisons and workhouses."],["What does Bob do on the way home?","He goes down a slide twenty times and runs home to play."]],
- early:"Find one sentence in what you have read where the weather sounds like Scrooge."},
+ early:"Find one sentence near the start of Stave 1 where the weather sounds like Scrooge."},
 {n:2,t:"What makes a good master?",aim:"What does Scrooge learn from watching a party?",
- know:["The Ghost of Christmas Past is showing Scrooge his own youth. Nobody they watch can see them.","Fezziwig was Scrooge’s first employer. Scrooge and Dick Wilkins were his apprentices: they learned the trade and slept in the shop.","At the end, the Ghost pretends to think the party was nothing much. It wants Scrooge to argue."],
+ know:["The Ghost of Christmas Past is showing Scrooge his own youth. Nobody they watch can see them.","Fezziwig was Scrooge’s first employer. Scrooge and Dick Wilkins were his apprentices: they learned the trade and slept in the shop.","At the end, the Ghost says the party was a small matter, perhaps so that Scrooge will argue."],
  say:["Fezziwig: FEZZ-ee-wig","’prentices: apprentices"],
  settle:"Think of somebody who was in charge of you and made a job easier. What did they do? It must be something that cost no money.",
  read:[[2,84,107]],voices:["Narrator","Fezziwig","The Ghost","Scrooge"],
@@ -8152,7 +8332,7 @@ const LESSONS=[
  leave:[["Who gets the turkey, and do they know who sent it?","The Cratchits, and no."],["How late is Bob?","Eighteen minutes and a half."],["What happens to Tiny Tim?","He “did not die”, and Scrooge is “a second father” to him."]],
  early:"Scrooge pats the door knocker. Go back to Stave 1 and find out why that matters."},
 {n:6,t:"One answer, start to finish",aim:"How do you get from an extract to an answer in one lesson?",
- know:["The exam gives an extract of about a page and one question. Pupils write about the extract and about the rest of the novella.","The question below is a real one, from 2020. The extract is this guide’s choice, not the one that was on the paper.","You do not have to mark anything. Pupils check their own work at the end."],
+ know:["The exam gives an extract of about a page and one question. Pupils write about the extract and about the rest of the novella.","The question below is a real one, from 2020. The extract is the passage from Stave 3 that was on the paper.","You do not have to mark anything. Pupils check their own work at the end."],
  say:["Meagre: MEE-guh (thin, underfed)","Abject: AB-jekt (as low as it is possible to be)"],
  settle:"Without looking: write down three things in the novella that show the suffering of the poor. One word each will do.",
  read:[[3,136,146]],voices:["Narrator","Scrooge","The Ghost"],
@@ -8173,6 +8353,24 @@ const LETTER=[
 {n:3,t:["I am told that I was good at the guessing games. Nobody heard me, so you will have to take my word for it.","I have thought about that pudding more than about any dinner I ever paid for. There was not enough of it, and not one of them said so. I had always believed that poor people did nothing but complain.","The two children under the robe were real enough. I had walked past them for years."]},
 {n:4,t:["This is the part where people ask when I knew. Not at the bed. I asked to be shown something else, as one does.","I had always been careful to be respected by men of business. You heard what they said. One of them wanted his lunch.","If you have to visit a churchyard, go with somebody who talks."]},
 {n:5,t:["The boy was back in no time, with the poulterer’s man and the turkey. I have never spent money better, and I have been over the figures.","People ask if it lasted. I can only tell you that one morning does not do it. You have to get up the next day and be early at the office, and be kind to somebody who is late.","Bob has the larger coal-box now. I keep the smaller one, and I ask him for coal."]}
+];
+
+/* A method at work (the Glossary page, features/methods.js; pictures in src/art/57-methods.js). id is a TERMS key and an ART.method key;
+   q a bank line; ask a question about the effect, never the name; does the answer in plain words; more a further step, for Stretch.
+   short: the words of a longer line to print under the picture. 25 Dec 2026. */
+const METHODS=[
+{id:"listing",q:"q03",ask:"Dickens could have used one harsh word and stopped. What does the long list do instead?",does:"The words pile up until there is no room left to defend him. Nearly all of them are things greedy hands do.",more:"The first six describe a grip or a want. The last, “sinner”, is a judgement on his soul, so the list moves from what he does to what he is."},
+{id:"simile",q:"q04",ask:"An oyster has a hard shell that clamps shut. What does that say about Scrooge?",does:"He shuts everybody out, and it is hard to get him to open up.",more:"One reading: an oyster may have a pearl in it. The simile could hint that there is something worth finding in Scrooge."},
+{id:"metaphor",q:"q15",ask:"Marley’s chain is made of cash-boxes and keys. Who made it?",does:"He did. Each selfish choice was another link, and now he has to carry them all.",more:"“Forged” means made in a fire by hard work. His punishment is not handed to him: it is what he spent his life making."},
+{id:"personification",q:"q32",ask:"Belle talks about Gain, meaning profit, as if it were a person. What is it doing to Scrooge?",does:"It has taken hold of him. Money is now in charge, and there is no room for Belle.",more:"The capital letter makes Gain a rival with a name, and “master” turns Scrooge into its servant."},
+{id:"tricolon",q:"q59",ask:"What do you hear at the start of every word?",does:"‘Un-’, three times. Each word takes something away, until nobody is left beside the dead man.",more:"The words move from the body to the feeling: nobody watches, nobody cries, nobody ever minded. The last is the worst."},
+{id:"repetition",q:"q45",short:"decrease the surplus population",ask:"Scrooge said these words first, in Stave 1. Why do they hurt in Stave 3?",does:"Now they are about a child he has met. The Spirit hands Scrooge his own words back.",more:"The words have not changed, but the listener has. The Spirit does not need to argue: it only has to quote him."},
+{id:"pun",q:"q13",ask:"‘Gravy’ and ‘grave’ sound alike. Why would Scrooge joke at a moment like this?",does:"He is frightened. The narrator says that he makes jokes to keep down his terror.",more:"The joke is an argument too: Scrooge would like Marley to be something he ate, because then he need not listen."},
+{id:"rhetorical-question",q:"q10",ask:"Does Scrooge want an answer?",does:"No. The question is there to end the conversation, and it lets him refuse without saying no.",more:"In Stave 3 the Spirit asks him the same question. This time Scrooge is the one with no answer."},
+{id:"antithesis",q:"q29",ask:"One small word stands between happy and unhappy. Who tips the scales?",does:"The employer does. Fezziwig could make his workers’ days either way, and he chose happy.",more:"Scrooge says this himself, and then thinks of his clerk. He has just described his own power over Bob."},
+{id:"irony",q:"q46",ask:"What feast did Scrooge give them?",does:"None. Mrs Cratchit says the title so that everybody can hear it does not fit.",more:"Bob means the title kindly and she does not, so the same words are a blessing in one mouth and an accusation in the other."},
+{id:"symbol",q:"q44",short:"a crutch without an owner",ask:"Dickens does not write that Tim is dead. What tells us?",does:"The crutch does. It is still there by the fire, and the boy who needs it is not.",more:"“Carefully preserved” gives the crutch a second meaning: it stands for Tim, and also for how much he was loved."},
+{id:"motif",q:"q07",short:"it looked like one coal",ask:"Fires come back all through the book. What changes when a fire gets bigger?",does:"People do. A small fire goes with meanness and a big one with generosity.",more:"Look at who controls the fuel. In Stave 1 Scrooge keeps the coal-box. In Stave 5 he tells Bob to buy another coal-scuttle."}
 ];
 
 /* The big question for each stave on the Timeline, as Hereafter asks one of each act. The moments themselves come from
@@ -8488,7 +8686,7 @@ prop:"His white comforter",
 first:"q07",
 summary:"We see Bob at work and at home. At work he is cold, underpaid and nervous; at home he carries Tiny Tim on his shoulder, insists on toasting Scrooge as “the Founder of the Feast” and grieves openly for his child in the vision of the future. You could say he is polite to Scrooge because he is generous, or because he cannot afford to be anything else. When Scrooge meets the family, “the poor” turn into people with names.",
 byAct:{
-1:"Works by a fire so small “it looked like one coal” and nervously asks for Christmas Day.",
+1:"Works by a fire so small “it looked like one coal” and is nervous when Scrooge asks about Christmas Day.",
 3:"Comes home from church with Tim, makes the punch and proposes a toast to Scrooge despite his wife’s anger.",
 4:"Comes home from seeing where Tim will be buried, and breaks down: “My little, little child!”",
 5:"Arrives late, expects to be sacked, and is given a raise and a warmer office."},
@@ -8527,7 +8725,7 @@ readings:[
 {label:"One reading: the book’s heart",text:"We care about Tim, so we care whether Scrooge changes in time to save him."},
 {label:"Another reading: a symbol more than a boy",text:"Some critics argue that Tim is used to stand for the deserving poor. He has few lines and no diagnosis, and the text leaves his illness open."}],
 stretch:"Does Tim need to be so good for his life to matter?",
-foil:{id:"scrooge",why:"The poorest, weakest character blesses everyone; the richest blesses no one."}},
+foil:{id:"scrooge",why:"A poor, sick child blesses everyone. Scrooge, with all his money, blesses no one until the end."}},
 
 {id:"fan",name:"Fan",also:"Scrooge’s little sister",nick:"The sister who brings him home",
 tag:"Father is so much kinder than he used to be",
@@ -8730,13 +8928,13 @@ fred:{who:"Scrooge’s nephew: the son of Scrooge’s sister, Fan. He asks his u
  5:"Scrooge comes to dinner at last, and Fred welcomes him."}},
 bob:{who:"He works for Scrooge in a freezing office. He earns fifteen shillings a week, which is very little for a big family.",
  use:"Bob shows us what life is like for poor workers. He works hard and is badly paid, but he is still kind and loves his family.",
- acts:{1:"He has only one coal on his fire. He is nervous when he asks for Christmas Day off.",
+ acts:{1:"His fire is so small that it looks like one coal. He is nervous when Scrooge asks about Christmas Day.",
  3:"He carries Tiny Tim home from church. At dinner he drinks to Scrooge’s health, though Scrooge is mean to him.",
  4:"Tim has died. Bob tries to be brave, then he cries: “My little, little child!”",
  5:"He is late for work and thinks he will lose his job. Scrooge pays him more instead."}},
 mrsc:{who:"Bob’s wife. She feeds a big family on very little money.",
  use:"Mrs Cratchit shows us how hard poor families worked to have a good Christmas. She also says what Bob will not: that Scrooge is mean.",
- acts:{3:"She cooks the goose and the pudding. She does not want to drink to Scrooge’s health, but she does it for Bob.",
+ acts:{3:"She makes the gravy and the pudding. She does not want to drink to Scrooge’s health, but she does it for Bob.",
  4:"She sews by the fire and hides her tears, so that Bob will not see them."}},
 tim:{who:"Bob’s youngest son. He walks with a crutch and he is very ill. He will die unless something changes.",
  use:"Tiny Tim makes Scrooge care. Scrooge has talked about the poor as if they were only numbers. Tim is a real child, and Scrooge wants him to live.",
@@ -8763,7 +8961,7 @@ future:{who:"The last of the three Spirits. It wears black, hides its face and n
  acts:{4:"It shows him a man nobody misses, the Cratchits without Tim, and at last his own grave."}},
 children:{who:"Two thin, ragged children who hide under the robe of the Ghost of Christmas Present.",
  use:"These two are not ordinary children. They stand for two problems. Ignorance means people who are given no education, and Want means people who do not have enough. Dickens says everybody must help.",
- acts:{3:"They crawl out from the Spirit’s robe near midnight. Scrooge is shocked."}},
+ acts:{3:"The Spirit brings them out from under its robe near midnight. Scrooge is shocked."}},
 collectors:{who:"Two gentlemen who ask for money for the poor at Christmas.",
  use:"The collectors test Scrooge. In Stave 1 he gives nothing. In Stave 5 he gives a lot. That is how we can see he has changed.",
  acts:{1:"They ask Scrooge for money. He tells them that the poor can go to prison or the workhouse.",
@@ -8803,13 +9001,13 @@ act:{
 3:{what:["The second Spirit comes: the Ghost of Christmas Present, a jolly giant with a room full of food.",
  "They walk through the streets and see people getting ready for Christmas.",
  "They visit Bob’s family. The goose is small, so they fill up with apple-sauce and potatoes. They are poor, but they are happy.",
- {t:"Tiny Tim is very ill. Scrooge asks if he will live. The Spirit sees “a crutch without an owner”, which means that Tim will die.",q:"q44"},
+ {t:"Tiny Tim is very ill. Scrooge asks if he will live. The Spirit sees “a crutch without an owner”, which means that Tim will die if nothing changes.",q:"q44"},
  "The Spirit repeats Scrooge’s own cruel words about “the surplus population”. Scrooge is ashamed.",
  "They see miners, a lighthouse and a ship. Then they go to Fred’s party, where the guests play games and laugh at Scrooge.",
  {t:"The Spirit shows Scrooge two starving children. “This boy is Ignorance. This girl is Want.”",q:"q50"}],
  change:"Scrooge starts to care about other people. The poor are not just numbers to him now. They are people with names.",
  turn:"Scrooge asks if Tiny Tim will live. He is worried about somebody else.",
- how:["We start in one room and go further and further out: a street, a house, the sea. Then we see the two children.","There are long lists of food, so we notice more when people have very little.","The Spirit uses Scrooge’s words from Stave 1. They sound much worse the second time."]},
+ how:["We start in one room and go further and further out: a street, a house, the sea. Then comes Fred’s party, and last the two children.","There are long lists of food, so we notice more when people have very little.","The Spirit uses Scrooge’s words from Stave 1. They sound much worse the second time."]},
 4:{what:[{t:"The last Spirit comes: “The Phantom slowly, gravely, silently, approached.” It never says a word.",q:"q53"},
  {t:"Some businessmen talk about a man who has died. They do not care. One says it will be “a very cheap funeral”.",q:"q57"},
  "Three people sell things they have taken from the dead man’s room. They took his bed-curtains and even his shirt.",
@@ -9281,7 +9479,7 @@ R:{a:{m:"1.3",t:"Scrooge, with his money and his fire."},b:{m:"3.6",t:"Ignorance
  say:"Scrooge has never met these children, and he says that the poor are “not my business”. Dickens puts them in front of him, calls them “Man’s”, and so makes them everybody’s."},
 P:{a:{m:"3.3",t:"The Cratchits: eight people and one small pudding."},b:{m:"1.5",t:"Scrooge: a houseful of rooms and one person."},q:"Which of these rooms is poor?",
  say:"The Cratchits are poor, and Dickens never pretends that love will feed them. But Scrooge lives as though he had nothing: “Darkness is cheap, and Scrooge liked it.” One room has too little money. The other has nobody to spend it on."},
-G:{a:{m:"2.5",t:"Belle gives back the ring."},b:{m:"1.1",t:"Scrooge, many years later, with the money he chose."},q:"What did he pay for what is on the desk?",
+G:{a:{m:"2.5",t:"Belle sets Scrooge free."},b:{m:"1.1",t:"Scrooge, many years later, with the money he chose."},q:"What did he pay for what is on the desk?",
  say:"Belle tells him “You fear the world too much”. The money was meant to keep him safe. It cost him the person who would have shared it, and he is still afraid."},
 K:{a:{m:"2.4",t:"Fezziwig clears the warehouse for a dance."},b:{m:"5.5",t:"Scrooge makes up the fire for Bob."},q:"What has Scrooge learnt from the first room?",
  say:"Fezziwig has the power to make his workers happy, and he uses it. In Stave 5 Scrooge is the master, and the first things he offers Bob are a raise and a warmer room."},
@@ -9453,7 +9651,7 @@ const SBS_Q=[
   L:{m:["What does Tim want?","He wants everyone to be blessed."],
    i:["What do you picture?","A small, ill boy at a poor table, wishing good things for everyone."],
    f:["How does it make you feel?","Moved. He is kind even though he has so little."],
-   a:["Why does Dickens give this line to Tim?","The poorest, weakest person is the most generous. It shames Scrooge."],
+   a:["Why does Dickens give this line to Tim?","A poor, sick child is generous to everyone. It shames Scrooge."],
    l:["Where does this come back?","It is the last line of the book."]},
   w:"Dickens presents Tiny Tim as kind and generous. He says “God bless us every one!”, which shows he wants good for everyone. This is the opposite of Scrooge, who only thinks of himself.",
   gap:"Dickens presents Tiny Tim as [[kind]] and generous. He says “God bless us every one!”, which shows he wants good for [[everyone]]. This is the opposite of [[Scrooge]].",
@@ -10011,7 +10209,7 @@ const TMOMENTS={
 "2.2":{start:"Write down one smell or sound that takes you straight back to being small.",ask:"Which comes first in this scene, Scrooge’s tears or Scrooge’s pity for someone else?",hear:"He weeps for himself, then wishes he had given something to the boy who sang at his door. Feeling for himself opens the way.",muddle:"This does not excuse Scrooge. Ask for ‘helps to explain’ in place of ‘makes it all right’."},
 "2.3":{start:"Say this line as a five-year-old, then as a teenager: “Father is so much kinder than he used to be”. What do you hear?",ask:"Why does the Spirit bring up Fan’s child?",hear:"Fred is all that is left of her. Scrooge is “uneasy in his mind” because he has just turned Fred away.",muddle:"Pupils mix up Fan and Belle. Fan is the sister who fetches him home, and Belle is the fiancée who lets him go."},
 "2.4":{start:"List everything Fezziwig’s party has to eat, from memory, after one reading. Why so many things?",ask:"The Ghost says it was only “a few pounds of your mortal money”. Is that praise or a test?",hear:"It is a test. The Spirit talks like Scrooge so that Scrooge has to argue the other side, and he does.",muddle:"Fezziwig is not a rich man giving to charity. He is an employer, so he belongs in answers about Bob."},
-"2.5":{start:"Finish the sentence three ways: ‘You used to …, but now …’",ask:"Belle says “Another idol has displaced me”. What does the word idol add that ‘love of money’ would not?",hear:"An idol is worshipped, and it is false. The word turns greed into a kind of religion.",muddle:"Belle does not leave because Scrooge is poor or because he is rich. She leaves because he has changed, and he does not deny it."},
+"2.5":{start:"Finish the sentence three ways: ‘You used to …, but now …’",ask:"Belle says “Another idol has displaced me”. What does the word idol add that ‘love of money’ would not?",hear:"An idol is worshipped, and it is false. The word turns greed into a kind of religion.",muddle:"Belle does not leave because Scrooge is poor or because he is rich. She leaves because he has changed. He half admits it (“Even if I have grown so much wiser, what then?”), and says that his feelings for her have not."},
 "2.6":{start:"Count the children in the room as someone reads. Give up. That is the point.",ask:"Why does Dickens show Belle’s happiness after showing her loss?",hear:"Scrooge sees the life he might have had, and a daughter who might have called him father.",muddle:"The husband’s news comes from the night Marley was dying. It helps to put both on the timeline."},
 "3.1":{start:"Hear the list of food once with eyes shut. What can you smell? Write three things.",ask:"The Spirit wears a scabbard with no sword in it. What has he come without?",hear:"He comes without violence, and the rust shows how long peace has lasted.",muddle:"The Spirit is not Father Christmas, though he looks like him to us. He is this year’s Christmas, and he has one day to live."},
 "3.2":{start:"What is in your street on a cold morning? Three things that are ugly, three that are cheerful.",ask:"Who gets the most from the Spirit’s torch, and why?",hear:"A poor dinner gets the most, “Because it needs it most.”",muddle:"‘Victorian London was horrible’ misses half the scene. The streets are dirty and the people are glad, both at once."},
@@ -10022,7 +10220,7 @@ const TMOMENTS={
 "4.1":{start:"Give a partner an instruction with one hand and no words. Now make it frightening without touching or moving closer.",ask:"What does Scrooge do because the Phantom will not speak?",hear:"He fills the silence with his own questions and starts to answer them himself.",muddle:"Avoid ‘the scary one’. The other two Spirits teach by talking, and this one leaves Scrooge to work it out."},
 "4.2":{start:"Overhear this: “It’s likely to be a very cheap funeral”. What do you already know about the dead person?",ask:"When does the reader know who the dead man is, and when does Scrooge?",hear:"We guess almost at once, and Scrooge takes the whole stave. We watch him not wanting to know.",muddle:"These men are not villains. They are much like Scrooge in Stave 1, and that is why it hurts."},
 "4.3":{start:"One object in your bag tells a stranger about you. Which, and what would they get wrong?",ask:"Are the thieves worse than Scrooge?",hear:"The charwoman argues that he never looked after anybody, so nobody looked after him. She has a point, and she is still selling a dead man’s shirt.",muddle:"This is not comic relief on its own. The jokes are about what a man is worth when nobody loved him."},
-"4.4":{start:"In silence, read one sentence each around the room. Where does the voice change?",ask:"Why will Scrooge not lift the sheet?",hear:"He could know, and he chooses not to look. He says “I have not the power”, the word the phantoms were left with too.",muddle:"Pupils think that Scrooge has understood by now. He says he sees the lesson, and still asks to see something else."},
+"4.4":{start:"In silence, read one sentence each around the room. Where does the voice change?",ask:"Why will Scrooge not lift the sheet?",hear:"He could know. He longs to look, and he cannot. He says “I have not the power”, the word the phantoms were left with too.",muddle:"Pupils think that Scrooge has understood by now. He says he sees the lesson, and still asks to see something else."},
 "4.5":{start:"Good news and bad news in one sentence: write one.",ask:"Caroline is thankful, then sorry. Which feeling does Dickens want us to notice?",hear:"The first is honest and the second is kind. A death that brings relief tells us how the man had lived.",muddle:"Caroline is easy to forget and useful to know. She and her husband are the only people shown to feel something at the man’s death, and it is relief."},
 "4.6":{start:"How do you show that a room is sad without saying so? Three details, no feelings named.",ask:"What is missing from this scene that filled the same room in Stave 3?",hear:"Noise, jokes, movement, and Tim. “Quiet. Very quiet.” does the work of a paragraph.",muddle:"This is a possible future. Use ‘would’ or ‘may’ about Tim’s death, since in Stave 5 he “did not die”."},
 "4.7":{start:"Two words on the board: Will and May. Write one sentence with each about next year. Which one would you rather have?",ask:"Scrooge asks if these are “shadows of the things that Will be” or “May be, only”. Why does everything turn on that?",hear:"If the future is fixed, there is no reason to change. He is asking if he is still free.",muddle:"‘He changes because he is scared of dying’ is half an answer. He has been softening since Stave 2, and he asks for a chance to act."},
@@ -11040,8 +11238,29 @@ const CRITICS=[
  plain:"Scrooge swings from one extreme to the other. When Christmas is finished he will go back to being gloomy.",
  on:{q:"laughing and crying in the same breath",t:"His joy is wild. Somebody this excited may not stay that way."},
  against:{q:"it was always said of him, that he knew how to keep Christmas well",t:"The narrator tells us about the years that follow, and says “always”."},
- use:"Scrooge is “laughing and crying in the same breath”, which might make us doubt him, so Dickens ends with the word “always”."}
+ use:"Scrooge is “laughing and crying in the same breath”, which might make us doubt him, so Dickens looks ahead: it was “always said of him” that he kept Christmas well."}
 ];
+
+/* Without the fact, with the fact (Context, one card at a time). For each CONTEXT id: m the moment whose picture stands beside it, line a line from it,
+   without: a fair first reading by somebody who does not know the fact (never a silly one). The reading with the fact is the card's own why;
+   now is a sentence to put first where why talks about something wider. 25 Dec 2026. */
+const WITHFACT={
+"c-poorlaw":{m:"1.3",line:"Are there no prisons?",without:"Scrooge is being rude, and it is odd that he talks about prisons."},
+"c-malthus":{m:"1.3",line:"decrease the surplus population",without:"Scrooge has made up a cruel way of talking about poor people."},
+"c-children":{m:"3.6",line:"This boy is Ignorance. This girl is Want.",without:"Two ragged children appear from under a robe, and they give Scrooge a fright."},
+"c-ragged":{m:"3.6",line:"most of all beware this boy",without:"The boy is called Ignorance, so perhaps he does not know very much."},
+"c-hungry":{m:"3.6",line:"Doom, unless the writing be erased",without:"The Spirit is warning Scrooge that something bad will happen to him."},
+"c-work":{m:"1.1",line:"it looked like one coal",without:"Bob is cold because his fire is small.",now:"Bob is cold because Scrooge has decided it. The coal-box stays in Scrooge’s own room, and a clerk on fifteen shillings a week can hardly argue."},
+"c-childhood":{m:"2.2",line:"A solitary child, neglected by his friends",without:"It is sad that young Scrooge has been left at school by himself."},
+"c-writer":{m:"1.6",line:"Ghost of an Idea",without:"It is a book about ghosts, so Dickens is making a joke about ghosts."},
+"c-festival":{m:"3.3",line:"There never was such a goose.",without:"The Cratchits are enjoying a good dinner."},
+"c-charity":{m:"1.5",line:"that blessed Star which led the Wise Men to a poor abode",without:"Marley wishes that he had looked up at the stars."},
+"c-novella":{m:"5.5",line:"buy another coal-scuttle before you dot another i",without:"Scrooge wants the office to be warmer."},
+"c-ghost":{m:"1.4",line:"Marley’s face.",without:"A face on a door-knocker makes the reader jump."},
+"c-allegory":{m:"1.5",line:"I wear the chain I forged in life",without:"Marley has a chain because ghosts in stories often rattle one."},
+"c-publish":{m:"5.5",line:"assist your struggling family",without:"Scrooge is being kind to one family."},
+"c-piracy":{m:"3.5",line:"haunt their houses pleasantly",without:"Dickens hopes that people will like his book."}
+};
 
 /* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words).
    Quotations in “ ” must be in the novella. Shapes and timings are advice, not AQA rules. */
@@ -11104,14 +11323,14 @@ const YEAR_DAYS={
  halloween:{name:"Halloween",when:"in late October",charm:"ghost",title:"A ghost story of Christmas",qid:"q15",
   note:"Dickens called his book a ghost story of Christmas. Marley comes with a chain, a bound jaw and a cold breath, and the preface hopes the book will haunt readers’ houses pleasantly. One reading: the fear is the point, because it is what makes Scrooge listen."},
  christmas:{name:"Christmas",when:"in the days after Christmas",charm:"cracker",title:"God bless us every one",qid:"q42",
-  note:"Tiny Tim’s blessing, at the Cratchits’ table, comes from the poorest, weakest person in the room. The narrator repeats it as the book’s last words, so the blessing reaches the readers too."},
+  note:"Tiny Tim’s blessing, at the Cratchits’ table, comes from the weakest person in the room. The narrator repeats it as the book’s last words, so the blessing reaches the readers too."},
  newyear:{name:"New Year",when:"on New Year’s Eve and New Year’s Day",charm:"clock",title:"Time to make amends",qid:"q69",
   note:"Scrooge wakes to find that “the Time before him was his own, to make amends in!” A new year asks the book’s question: can people change, and will the change last?"},
  twelfth:{name:"Twelfth Night",when:"on 5 and 6 January",charm:"cake",title:"The last night of Christmas",qid:"q79",
   note:"Fred’s guests keep Christmas with games, and the last night of it was Twelfth Night, with a great iced cake. Tomorrow the holly comes down. The book’s last question starts now: can you keep Christmas well in the middle of January?"},
  birthday:{name:"Dickens’s birthday",when:"on 7 February",charm:"candles",title:"Born on this day in 1812",qid:"q22",
   note:"When Dickens was twelve his father was sent to prison for debt, and the boy was put to work in a blacking factory. He told very few people. One reading: that lonely boy is somewhere in the lonely boys he wrote about."},
- valentine:{name:"Valentine’s Day",when:"in the week of 14 February",charm:"ring",title:"A golden idol",qid:"q31",
+ valentine:{name:"Valentine’s Day",when:"in the week of 14 February",charm:"idol",title:"A golden idol",qid:"q31",
   note:"Belle releases Scrooge from their engagement because another idol has replaced her: “A golden one.”"}};
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -11659,6 +11878,9 @@ function partOf(qid){if(qid in PART_CACHE)return PART_CACHE[qid];const q=QUOTE(q
    const pi=T.p.findIndex(p=>lo(p).includes(t)),st=partStarts(n);let k=0;st.forEach((s,i)=>{if(s>=0&&pi>=s)k=i});
    r={n,k,pi,ref:n+"."+(k+1),t:S.parts[k].t}}}
  return PART_CACHE[qid]=r}
+/* the moment an extract mostly falls in, as "3.6" */
+const xtrRef=x=>{const e=typeof x==="string"?typeof XTR!=="undefined"&&XTR.find(e=>e.id===x):x;if(!e||e.from==null)return "";const mid=(e.from+e.to)/2;let k=0;partStarts(e.n).forEach((s,i)=>{if(s>=0&&s<=mid)k=i});return e.n+"."+(k+1)};
+const xtrPic=(x,cls)=>{const r=xtrRef(x);return r&&frAllowed(+r[0])?slideArt(r[0],r.slice(2),cls):""};
 const partRef=qid=>{const p=partOf(qid);return p?p.ref:""};
 const romanN=n=>["","I","II","III","IV","V","VI"][n]||String(n);
 /* ================= LOOK CLOSER: the five-lens explosion dialog =================
@@ -12355,11 +12577,20 @@ const cxList=()=>{const s=(V.cx.q||"").trim().toLowerCase();return CTX.filter(c=
 /* the bank lines a card quotes, in its facts or its So what */
 const cxLines=c=>{const out=[],t=(c.fact||"")+" "+(c.why||"");(t.match(/[“«]([^”»]{3,})[”»]/g)||[]).forEach(m=>{const s=m.slice(1,-1).trim();const q=QB.find(q=>q.text.includes(s)||s.includes(q.text));if(q&&!out.includes(q.id))out.push(q.id)});return out};
 const cxMark=id=>+nb("ctx."+id)||0;
+/* Without the fact, with the fact (WITHFACT): a line and its picture in poor light, with the reading somebody would give who did not know
+   this. Add the fact, and the light comes up on what it changes. V.cxw holds what has been lit on this visit. */
+const cxWith=c=>{const w=typeof WITHFACT!=="undefined"&&WITHFACT[c.id],so=c.why?`<div class="cx-so"><p class="cx-lab">${w?"With the fact":"So what? How it changes the reading"}</p>${w&&w.now?`<p>${rich(w.now)}</p>`:""}<p>${rich(c.why)}</p></div>`:"";
+  if(!w||!frAllowed(+w.m[0]))return so;const on=!!(V.cxw||{})[c.id];
+  return `<div class="cx-at${on?" on":""}"><div class="cx-atp">${slideArt(w.m[0],w.m.slice(2))}<p class="cx-atl">“${esc(w.line)}”</p></div>
+   <div class="cx-att" role="status"><div class="cx-wo"><p class="cx-lab">Without the fact</p><p>${esc(w.without)}</p></div>${on?so:`<p><button type="button" class="btn pri" data-act="cxLight" data-k="${esc(c.id)}">Now add the fact</button></p>`}</div></div>`};
+ACT.cxLight=b=>{(V.cxw=V.cxw||{})[b.dataset.k]=1;const at=b.closest(".cx-at"),c=CTX.find(x=>x.id===b.dataset.k),t=document.createElement("div");t.innerHTML=cxWith(c);
+  /* the picture stays, so that its light can come up; only the words are drawn again */
+  $(".cx-att",at).innerHTML=$(".cx-att",t).innerHTML;at.classList.add("on");const so=$(".cx-so",at);if(so){so.tabIndex=-1;try{so.focus({preventScroll:true})}catch(e){}}};
 const cxCard=(c,i,n)=>{const m=cxMark(c.id),ls=cxLines(c),nx=cxList()[i+1];
   return `<article class="cx-card" aria-labelledby="cx-t-${esc(c.id)}">
    <div class="cx-top">${plateArt("ctx."+c.id,"cx-plate")}<div><p class="cx-kick">${esc(cxEraLab(c.era))} · ${i+1} of ${n} <span class="ao-tag">AO3</span></p><h3 class="cx-title" id="cx-t-${esc(c.id)}">${esc(c.title)}</h3></div></div>
    ${(()=>{const t=String(c.fact||""),i=t.search(/(?<=[.!?])\s+(?=[A-Z“‘])/);return i>0?`<p class="cx-sum">${rich(t.slice(0,i))}</p><details class="cx-facts" open><summary>The facts</summary><p>${rich(t.slice(i).trim())}</p></details>`:`<p class="cx-sum">${rich(t)}</p>`})()}
-   ${c.why?`<div class="cx-so"><p class="cx-lab">So what? How it changes the reading</p><p>${rich(c.why)}</p></div>`:""}
+   ${cxWith(c)}
    <details class="cx-weave"><summary><span class="cx-lab">Have a go</span> Weave it into a sentence about a line</summary>${ta("notes.ctxw."+c.id,"Name the line, say what it shows, then let this context explain why.",3,"Your sentence weaving in "+c.title)}</details>
    ${(()=>{const d=DYKS.find(x=>x&&x.ctx===c.id);if(!d)return "";const it=dykItem(d);return `<div class="cx-dyk">${dykSym(it)}<div><p class="cx-lab">Did you know?</p><p>${it.title?`<b>${esc(it.title)}.</b> `:""}${rich(it.text)}</p></div></div>`})()}
    ${ls.length?`<div class="cx-see"><p class="cx-lab">See it in the novella</p><div class="row">${ls.map(qchip).join("")}</div></div>`:""}
@@ -12396,7 +12627,12 @@ IN.cxQ=t=>{V.cx.q=t.value;clearTimeout(IN.cxQ.t);IN.cxQ.t=setTimeout(()=>{const 
 /* ---------- quotations: filter by character, stave, theme ---------- */
 function qfList(){const f=V.qf,s=(f.q||"").trim().toLowerCase();
   return QB.filter(q=>(!f.ch||q.who===f.ch)&&(!f.act||String(q.act)===String(f.act))&&(!f.th||arr(q.themes).includes(f.th))&&(!f.kept||isKept(q.id))&&(!f.core||q.core)&&(!s||(q.text+" "+whoName(q.who,q)+" "+(q.moment||"")).toLowerCase().includes(s)))}
-function qfBody(){const l=qfList();return `<p class="qf-count" id="qf-count" role="status">Showing ${l.length} of ${QB.length} quotation${QB.length===1?"":"s"}</p>${l.length?qcards(l.map(q=>q.id),{limit:V.qfAll?0:12}):empty("Nothing matches those filters","Try clearing one.")}`}
+/* the lines gathered under a picture of the moment they come from: dual coding, and a better way to find a line than its first word */
+function qfScenes(l){const G=[];l.forEach(q=>{const p=partOf(q.id),ref=p?p.ref:"",g=G.find(x=>x.ref===ref);if(g)g.l.push(q);else G.push({ref,n:q.act,k:p?p.k+1:0,t:p?p.t:q.act==="p"?"The preface":actLabel(q.act),l:[q]})});
+  let n=0;const show=V.qfAll||l.length<=14?G:G.filter(g=>{const on=n<11;n+=g.l.length;return on}),left=show.length<G.length;
+  return `<div class="qg-all">${show.map(g=>{const pic=g.k&&frAllowed(g.n)?slideArt(g.n,g.k):"";return `<section class="qg" data-ref="${esc(g.ref)}"><div class="qg-h">${pic?`<button type="button" class="qg-pic" data-go="lantern.${esc(g.ref)}" aria-label="Open ${esc(g.t)} in the magic lantern">${pic}</button>`:""}<h3>${g.ref?`<small>${esc(g.ref)}</small> `:""}${esc(g.t)}</h3></div><div class="quotes">${g.l.map(q=>qcard(q.id)).join("")}</div></section>`}).join("")}</div>${left?`<button type="button" class="btn q-more" data-act="qfMore">Show all ${l.length} lines</button>`:""}`}
+ACT.qfMore=()=>{const n=$$("#qf-body .qg").length;V.qfAll=true;qfRedraw();const g=$$("#qf-body .qg")[n],f=g&&$("button",g);if(f)try{f.focus({preventScroll:true})}catch(e){}};
+function qfBody(){const l=qfList();return `<p class="qf-count" id="qf-count" role="status">Showing ${l.length} of ${QB.length} quotation${QB.length===1?"":"s"}</p>${l.length?qfScenes(l):empty("Nothing matches those filters","Try clearing one.")}`}
 /* Show all: the rest of a long list of quotation cards; the first card it shows takes the focus. The bank remembers it while you filter. */
 ACT.qMore=b=>{const g=b.previousElementSibling;if(!g)return;if(b.closest("#qf-body"))V.qfAll=true;g.classList.remove("q-few");const f=g.querySelector(".q-x button");b.remove();if(f)try{f.focus()}catch(e){}};
 /* One-tap filters, Hereafter's way: a row of chips for who, act and idea, then words and Kept only. */
@@ -12425,10 +12661,11 @@ const termList=()=>Object.keys(TRM).map(k=>Object.assign({id:k},TERM(k))).filter
 /* the bank lines whose Look closer names this method (QUOTES[].ex.method holds TERMS keys) */
 const glLines=k=>QB.filter(q=>q.ex&&arr(q.ex.method).includes(k)&&frAllowed(q.act)).map(q=>q.id);
 /* a dictionary row: the word and its meaning always in sight, the example and how to use it when it is opened */
-const termHTML=t=>{const ls=glLines(t.id).filter(i=>i!==t.eg);return `<details class="gl-item" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><summary><b>${esc(t.term)}</b> <span>${rich(t.def||"",{plain:true})}</span></summary><div class="gl-in">${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in</span> ${qchip(t.eg)}</p>`:""}${t.use?`<p class="gl-use"><span class="lab">How you might use it</span> ${cover(rich(t.use))}</p>`:""}${ls.length?`<details class="gl-more" data-d="2"><summary>Every line it is named in (${ls.length})</summary><p class="gl-lines">${ls.map(qchip).join("")}</p></details>`:""}<p><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep this word</button></p></div></details>`};
+const termHTML=t=>{const ls=glLines(t.id).filter(i=>i!==t.eg);return `<details class="gl-item" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><summary><b>${esc(t.term)}</b> <span>${rich(t.def||"",{plain:true})}</span></summary><div class="gl-in">${typeof mwAll==="function"&&mwAll().some(m=>m.id===t.id)?`<p><button type="button" class="btn sm" data-act="mwOpen" data-k="${esc(t.id)}">Watch it work</button></p>`:""}${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in</span> ${qchip(t.eg)}</p>`:""}${t.use?`<p class="gl-use"><span class="lab">How you might use it</span> ${cover(rich(t.use))}</p>`:""}${ls.length?`<details class="gl-more" data-d="2"><summary>Every line it is named in (${ls.length})</summary><p class="gl-lines">${ls.map(qchip).join("")}</p></details>`:""}<p><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep this word</button></p></div></details>`};
 VIEWS.glossary=()=>{
   const ts=termList(),gs=[...new Set(ts.map(t=>t.g||"Terms"))];
   return `${head("Words for the exam","Glossary","Every term the guide uses, with its meaning. Open a word for a line to see it in and a way to use it. Name a method only to explain what it does here.")}
+  ${typeof methodsBox==="function"?methodsBox():""}
   <div class="qfc gl-chips" role="group" aria-label="Show one group"><div class="qfc-r"><span class="qfc-l">Group</span><span class="qfc-o">${[["","All"]].concat(gs.map(g=>[g,g])).map(([v,l])=>`<button type="button" class="qchipf" data-act="glGroup" data-k="${esc(v)}" aria-pressed="${(V.glG||"")===v}">${esc(l)}</button>`).join("")}</span></div></div>
   <p class="row"><label class="sr" for="gl-q">Filter terms</label><input class="inp" id="gl-q" type="search" data-in="glFilter" placeholder="Filter, for example irony"><span class="note" id="gl-count" role="status">${ts.filter(t=>!V.glG||(t.g||"Terms")===V.glG).length} terms</span></p>
   ${gs.filter(g=>!V.glG||V.glG===g).map(g=>panel("g-"+pcls(g).toLowerCase(),g+" ("+ts.filter(t=>(t.g||"Terms")===g).length+")",`<div class="glossary">${ts.filter(t=>(t.g||"Terms")===g).map(termHTML).join("")}</div>`)).join("")||empty("No terms written yet")}
@@ -12451,7 +12688,7 @@ const pqBadge=p=>p.practice?`<span class="badge pend" title="Written for this gu
 /* in a menu a question is named by its focus, which is what tells one from another: every one of them begins "Starting with this extract" */
 const pqText=(p,len)=>{const q=p.focus||p.q;return q.length>len?q.slice(0,len).replace(/[\s,]+\S*$/,"")+"…":q};
 /* the question as a block: its line, its words, any "write about" bullets and any note */
-const pqBlock=p=>`<blockquote class="pq-focus"><p class="pq-meta">${esc(pqLine(p))} ${pqBadge(p)}</p><p class="pq-q">${rich(p.q)}</p>${arr(p.bullets).length?`<p class="pq-wa">Write about:</p>${plist(p.bullets,"pq-bullets")}`:""}${p.ext?`<p class="pq-ext"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}</blockquote>`;
+const pqBlock=p=>`<blockquote class="pq-focus${p.x&&xtrRef(p.x)?" pic":""}">${p.x?xtrPic(p.x,"pq-pic"):""}<p class="pq-meta">${esc(pqLine(p))} ${pqBadge(p)}</p><p class="pq-q">${rich(p.q)}</p>${arr(p.bullets).length?`<p class="pq-wa">Write about:</p>${plist(p.bullets,"pq-bullets")}`:""}${p.ext?`<p class="pq-ext"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}</blockquote>`;
 const pqOpt=(p,cur)=>`<option value="${esc(p.id)}"${cur===p.id?" selected":""}>${esc(pqName(p)+": "+pqText(p,84))}</option>`;
 function pqSelect(id,cur,all,withPractice){return `<label class="qf-f" for="${id}"><span class="lab">Question</span><select id="${id}" data-ch="${id}">${all?`<option value="">All questions</option>`:""}${withPractice&&PRL.length?`<optgroup label="Past papers">${PQL.map(p=>pqOpt(p,cur)).join("")}</optgroup><optgroup label="Practice questions (not AQA)">${PRL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:PQL.map(p=>pqOpt(p,cur)).join("")}</select></label>`}
 const pqCard=(p,btns)=>`<li class="pastq" data-id="${esc(p.id)}"><p class="pq-meta">${esc(pqLine(p))} ${pqBadge(p)}</p><p class="pq-q">${rich(p.q)}</p>${arr(p.bullets).length?`<p class="pq-wa">Write about:</p>${plist(p.bullets,"pq-bullets")}`:""}${p.ext?`<p class="pq-ext"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}${p.focus&&!p.practice?`<p class="note">Focus: ${esc(p.focus)}</p>`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}<div class="row">${btns}</div></li>`;
@@ -12479,7 +12716,7 @@ VIEWS.exam=()=>{
    paper, so they are said once above the list; Plan it and Decode it still print them in full. */
 const pqBegun=id=>{const e=nb("sbs.essay."+id);return !!e&&typeof e==="object"&&Object.values(e).some(Boolean)};
 const hasX=p=>p.x&&typeof XTR!=="undefined"&&XTR.some(e=>e.id===p.x);
-const pqRow=p=>`<li class="pqr" data-id="${esc(p.id)}"><div><p class="pq-q">${rich(p.q)}</p>${p.ext?`<p class="pqr-m"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}</div>
+const pqRow=p=>`<li class="pqr${p.x&&xtrRef(p.x)?" pic":""}" data-id="${esc(p.id)}">${p.x?xtrPic(p.x,"pqr-pic"):""}<div><p class="pq-q">${rich(p.q)}</p>${p.ext?`<p class="pqr-m"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}</div>
    <div class="row">${goBtn("steps.essay."+p.id,pqBegun(p.id)?"Carry on":"Plan it","sm pq-go")}${goBtn("decode."+p.id,"Decode it","sm pq-lk")}${hasX(p)?goBtn("extract."+p.x,"Read the extract","sm pq-lk"):""}${pkOf(p.id)?goBtn("games.pick."+p.id,"Pick evidence","sm pq-lk"):""}${MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm pq-lk"):""}</div></li>`;
 VIEWS.pastq=()=>{
   const ths=IDL.filter(i=>arr(i.pastq).some(id=>PQL.some(p=>p.id===id))),th=ths.find(i=>i.id===V.pqT),list=th?PQL.filter(p=>th.pastq.includes(p.id)):PQL,notes=[...new Set(list.map(p=>p.note).filter(Boolean))];
@@ -12513,11 +12750,11 @@ function annotate(text,aos){text=String(text||"");const spans=[];
   return {html:out,notes:(notes||loose_)?`<ol class="ao-notes">${notes}${loose_}</ol>`:""}}
 const GRADES=(()=>{const g=[...new Set(MOD.map(m=>+m.grade).filter(Boolean))].sort((a,b)=>a-b);return g.length>1?g:[4,6,8,9]})();
 const isEssay=m=>m&&(m.essay||m.full||Array.isArray(m.paras));
-function modelCard(m,guess){const A=annotate(m.text,m.ao);
+function modelCard(m,guess,prev){const A=annotate(m.text,m.ao);
   const gk="g."+m.qid+"."+m.grade+"."+(m.text||"").length;const done=V.gs[gk];
   return `<article class="model${guess?" guess":""}" data-grade="${esc(m.grade)}">
    <div class="model-top">${guess?`<span class="chip">Which grade?</span>`:`<span class="chip grade">Grade ${esc(m.grade)}</span>`}</div>
-   <p class="model-text">${A.html}</p>
+   ${prev&&prev.lift?`<p class="mod-from"><b>The advice at grade ${esc(prev.grade)} was:</b> ${rich(prev.lift)} <i>Look for it here.</i></p>`:""}<p class="model-text">${A.html}</p>
    ${guess?`<div class="guess-row" role="group" aria-label="Guess the grade">${GRADES.map(g=>`<button type="button" class="btn sm${done&&+done.pick===g?(done.ok?" right":" wrong"):""}" data-act="guessGrade" data-k="${esc(gk)}" data-g="${g}" data-t="${esc(m.grade)}" ${done?"disabled":""}>${g}</button>`).join("")}</div><div class="guess-out" aria-live="polite">${done?`<p><b>${done.ok?"Yes":"Not quite"}: this is grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}</p>${A.notes}`:""}</div>`
         :`${A.notes}${m.lift?`<p class="lift"><b>What would lift it:</b> ${rich(m.lift)}</p>`:""}`}
   </article>`}
@@ -12539,7 +12776,7 @@ VIEWS.models=a=>{
   const essay=essayHTML();
   /* one paragraph at a time: a grade to read and a step up to the next, or all of them together */
   const mgAll=V.mGrade==="all",mSel=ms.find(m=>String(m.grade)===String(V.mGrade))||ms[0],mIx=ms.indexOf(mSel),mUp=ms[mIx+1];
-  const graded=!ms.length?"":guess?ms.map(m=>modelCard(m,1)).join(""):`<div class="row mg-pick" role="group" aria-label="Which grade to read"><span class="lab">Grade</span><span class="seg">${segBtns("setGrade",mgAll?"all":String(mSel.grade),ms.map(m=>[String(m.grade),String(m.grade)]).concat([["all","All of them"]]))}</span></div>${mgAll?ms.map(m=>modelCard(m)).join(""):modelCard(mSel)+(mUp?`<p class="row"><button type="button" class="btn" data-act="setGrade" data-v="${esc(mUp.grade)}">Now read the grade ${esc(mUp.grade)} paragraph</button></p>`:"")}`;
+  const graded=!ms.length?"":guess?ms.map(m=>modelCard(m,1)).join(""):`<div class="row mg-pick" role="group" aria-label="Which grade to read"><span class="lab">Grade</span><span class="seg">${segBtns("setGrade",mgAll?"all":String(mSel.grade),ms.map(m=>[String(m.grade),String(m.grade)]).concat([["all","All of them"]]))}</span></div>${mgAll?ms.map(m=>modelCard(m)).join(""):modelCard(mSel,0,ms[mIx-1])+(mUp?`<p class="row"><button type="button" class="btn" data-act="setGrade" data-v="${esc(mUp.grade)}">Now read the grade ${esc(mUp.grade)} paragraph</button></p>`:"")}`;
   return `${head(SITE.paper,"Model answers","Paragraphs at different grades, marked up by objective. They are models to learn from, not the only way to write.")}
   ${MODN?`<p class="advice-label"><span class="badge lab-note">Teaching illustrations</span> ${rich(MODN)}</p>`:""}
   <div class="row">${withModels.length?`<label class="qf-f" for="mod-q"><span class="lab">Question</span><select id="mod-q" data-ch="mod-q">${withModels.map(x=>pqOpt(x,qid)).join("")}</select></label>`:""}
@@ -13091,7 +13328,15 @@ CH.pcTh=t=>{V.pcTh=t.value;V.pcI=0;V.pcFlip=false;rerender()};
 ACT.pcMove=b=>{V.pcI=(V.pcI||0)+ +b.dataset.d;V.pcFlip=false;rerender()};
 ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("flip",V.pcFlip);const b=$('[data-act="pcFlip"]');if(b)b.textContent=V.pcFlip?"Turn to the front":"Turn it over";if(V.pcFlip)setTimeout(()=>{const t=$(".pc-back textarea");t&&t.focus({preventScroll:true})},450)}};
 /* printing: html[data-printing=<what>] shows only what is marked data-print=<what> (src/styles/00-engine.css) */
-ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";save();setTimeout(()=>{try{window.print()}catch(e){toast("Printing is not available here. Use your browser’s print option.")}setTimeout(()=>{delete R.dataset.printing},500)},50)};
+/* the mark comes off when the browser says that it has finished: on an iPad print() comes back at once, before the page is drawn for paper */
+let PRT_T=0;const prtOff=()=>{clearTimeout(PRT_T);delete R.dataset.printing};
+ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";save();clearTimeout(PRT_T);PRT_T=setTimeout(prtOff,60000);setTimeout(()=>{try{window.print()}catch(e){prtOff();toast("Printing is not available here. Use your browser’s print option.")}},50)};
+/* Ctrl+P on a page with one thing to print does what its Print button does */
+window.addEventListener("beforeprint",()=>{if(R.dataset.printing)return;const w=[...new Set($$('#main [data-act="printPage"][data-what]').map(b=>b.dataset.what))];
+  if(w.length===1&&$(`#main .view>[data-print="${w[0]}"]`))R.dataset.printing=w[0];
+  /* any other page prints with its sections open, and closes them again afterwards */
+  else $$("#main details.panel:not([open])").forEach(d=>{d.open=true;d.dataset.shut="1"})});
+window.addEventListener("afterprint",()=>{prtOff();$$('#main details[data-shut="1"]').forEach(d=>{d.open=false;d.dataset.shut=""})});
 /* ================= SECRETS: Topper’s list =================
    The content (EDNA) says which secrets exist: {id, riddle, how (a mechanic id), arg, hint, qid?, reveal}. The engine implements the mechanics:
      type            arg is the word, typed anywhere on the page (not in a box) or into Search and Enter. Several words: arg "a|b"
@@ -13279,7 +13524,7 @@ const YR_ART={
  clock:'<svg viewBox="0 0 34 34"><circle class="yr-ink" cx="17" cy="17" r="15"/><circle class="yr-face" cx="17" cy="17" r="12"/><path class="yr-hand" d="M17 17V7M17 17V8.5"/><circle class="yr-ink" cx="17" cy="17" r="1.6"/></svg>',
  cake:'<svg viewBox="0 0 44 26"><path class="yr-ink" d="M3 24L7 9L40 13V24Z"/><path class="yr-gold" d="M5.500 15L39 18V20.500L4.700 18Z"/><path class="yr-face" d="M7 9C16 3 32 4 40 13L38 15.500L34 13.500L30 16L25 12.500L20 14.500L15 11.500L10 13Z"/><circle class="yr-red" cx="24" cy="6" r="3"/></svg>',
  candles:'<svg viewBox="0 0 40 34"><path class="yr-red" d="M4 18H36V32H4Z"/><path class="yr-gold" d="M4 18H36V22Q32 26 28 22Q24 26 20 22Q16 26 12 22Q8 26 4 22Z"/><path class="yr-ink" d="M10 18V10H13V18ZM18.500 18V8H21.500V18ZM27 18V10H30V18Z"/><path class="yr-gold" d="M11.500 2Q15 7 11.500 9.500Q8 7 11.500 2ZM20 0Q23.500 5 20 7.500Q16.500 5 20 0ZM28.500 2Q32 7 28.500 9.500Q25 7 28.500 2Z"/></svg>',
- ring:'<svg viewBox="0 0 30 36"><path class="yr-gold" d="M10 10L15 3L20 10L15 14Z"/><circle class="yr-band" cx="15" cy="23" r="10"/></svg>'};
+ idol:'<svg viewBox="0 0 30 36"><path class="yr-gold" d="M3 27A12 4 0 0 0 27 27V31A12 4 0 0 1 3 31Z"/><path class="yr-gold" d="M3 20A12 4 0 0 0 27 20V24A12 4 0 0 1 3 24Z"/><ellipse class="yr-gold" cx="15" cy="13" rx="12" ry="4"/><path class="yr-gold" d="M3 13A12 4 0 0 0 27 13V17A12 4 0 0 1 3 17Z"/></svg>'};
 const YR_HOLLY='<svg viewBox="0 0 30 22"><path class="yr-leaf" d="M15 11C12 6 7 4 2 5C4 7 3 9 5 10C3 12 4 14 6 14C9 15 13 13 15 11ZM15 11C18 6 23 4 28 5C26 7 27 9 25 10C27 12 26 14 24 14C21 15 17 13 15 11Z"/><circle class="yr-berry" cx="13" cy="13" r="2.3"/><circle class="yr-berry" cx="17" cy="13" r="2.3"/><circle class="yr-berry" cx="15" cy="16.5" r="2.3"/></svg>';
 const YR_BOW='<svg viewBox="0 0 28 26"><path class="yr-red" d="M14 9C10 3 3 2 3 7C3 12 10 12 14 9ZM14 9C18 3 25 2 25 7C25 12 18 12 14 9Z"/><path class="yr-red" d="M13 10L8 24L11 22L13 25ZM15 10L20 24L17 22L15 25Z"/><circle class="yr-gold" cx="14" cy="9.5" r="2.4"/></svg>';
 const YR_MIST='<svg viewBox="0 0 32 30"><path d="M16 0V9" stroke="var(--string)" stroke-width="1.2"/><path class="yr-leaf" d="M16 9C11 9 5 12 3 18C8 18 13 15 16 9ZM16 9C21 9 27 12 29 18C24 18 19 15 16 9ZM16 9C14 14 13 20 15 27C18 21 18 14 16 9Z"/><circle class="yr-berry" cx="13" cy="12" r="2.2"/><circle class="yr-berry" cx="19" cy="12" r="2.2"/><circle class="yr-berry" cx="16" cy="14.5" r="2.2"/></svg>';
@@ -15372,6 +15617,39 @@ ACT.elbFx=b=>{const st=elbS();if(st.fx!=null)return;st.fx=+b.dataset.i;rerender(
 ACT.elbNext=()=>{const st=elbS(),n=elbList().length;Object.assign(st,{i:st.i+1,at:"",miss:[],fx:null});if(st.i>=n){bump("elbow");save()}rerender();scrollTo(0,0)};
 ACT.elbAgain=()=>{GS.elbow=null;rerender();scrollTo(0,0)};
 gameCards.push(["elbow","At your elbow","Where is the narrator standing, and what does that do to you?",()=>elbList().length>0,()=>""]);
+/* ================= A METHOD AT WORK =================
+   At the top of the Glossary: twelve short scenes (ART.method) in which a line does what its method is named for. Pick a method and the scene
+   plays once; "What does it do here?" is asked before it is answered. "Name it" hides the names and asks which method it was.
+   Nothing is kept. V.mw {i, play, seen, mode, done, right, n}. */
+const mwAll=()=>typeof METHODS!=="undefined"?METHODS.filter(m=>QUOTE(m.q)&&frAllowed(QUOTE(m.q).act)&&TRM[m.id]&&artOf("method",m.id)):[];
+const mwNow=()=>V.mw||(V.mw={i:0,play:0,seen:false,mode:"watch",done:"",right:0,n:0});
+const mwName=m=>String(TERM(m.id).term).replace(/\s*\(.*\)$/,"");
+/* three names to choose from: the right one and two others, in an order that stays put for the visit */
+const mwOpts=i=>{const o=shuffleStable(mwAll().map((_,k)=>k).filter(k=>k!==i),i*7+3).slice(0,2);return shuffleStable([i,...o],i*5+1)};
+const mwStage=(m,T)=>`<figure class="mw-fig"><div class="mw-pic${T.play?" go":""}" role="img" aria-label="${esc(QUOTE(m.q).text)}">${artOf("method",m.id)}</div><figcaption class="mw-line">“${esc(m.short||QUOTE(m.q).text)}”</figcaption></figure>`;
+function methodsBox(){const MTW=mwAll();if(!MTW.length)return "";const T=mwNow(),m=MTW[T.i]||MTW[0],name=T.mode==="name",t=TERM(m.id);
+ const side=name
+  ?`<h3 class="mw-h">Which method is at work?</h3><div class="choices mw-ch">${mwOpts(T.i).map(k=>{const on=T.done!=="",ok=k===T.i;return `<button type="button" class="opt${on?ok?" right":String(k)===T.done?" wrong":"":""}" data-act="mwPick" data-k="${k}"${on?" disabled":""}>${esc(mwName(MTW[k]))}</button>`}).join("")}</div>
+    <div role="status">${T.done!==""?`<p class="gfb"><b>${+T.done===T.i?"Yes":"It is "+esc(mwName(m).toLowerCase())}.</b> ${rich(m.ask,{plain:true})} ${rich(m.does,{plain:true})}</p>`:""}</div>
+    <p class="row">${T.done!==""?`<button type="button" class="btn pri" data-act="mwStep" data-k="1">Next scene</button>`:""}<button type="button" class="btn" data-act="mwPlay">Play it again</button>${T.n?`<span class="note">${T.right} of ${T.n} named</span>`:""}</p>`
+  :`<h3 class="mw-h">${esc(mwName(m))}</h3><p class="mw-def">${rich(t.def||"",{plain:true})}</p>
+    <p class="mw-ask">${rich(m.ask,{plain:true})}</p>
+    ${T.seen?`<div class="mw-does" tabindex="-1"><p>${rich(m.does,{plain:true})}</p><p data-d="3">${rich(m.more,{plain:true})}</p></div>`:""}
+    <p class="row">${T.seen?"":`<button type="button" class="btn pri" data-act="mwSee">See an answer</button>`}<button type="button" class="btn${T.seen?" pri":""}" data-act="mwPlay">${T.play?"Play it again":"Play the scene"}</button>${lensBtn(m.q)}</p>`;
+ return `<div class="mw" id="mw"><div class="mw-top"><p class="mw-lead">${name?"Watch the line, then name the method.":"Pick a method and watch the line act it out."}</p><span class="seg" role="group" aria-label="How to use the scenes">${segBtns("mwMode",T.mode,[["watch","Watch"],["name","Name it"]])}</span></div>
+  <div class="mw-two">${mwStage(m,T)}<div class="mw-side">${side}</div></div>
+  ${name?"":`<div class="mw-pick" role="group" aria-label="Methods">${MTW.map((x,k)=>`<button type="button" class="qchipf" data-act="mwGo" data-k="${k}" aria-pressed="${k===T.i}">${esc(mwName(x))}</button>`).join("")}</div>`}</div>`}
+/* redraw the box alone, and put the focus back where it was */
+const mwDraw=sel=>{const b=$("#mw");if(!b)return;b.outerHTML=methodsBox();const f=sel&&$("#mw "+sel);if(f)try{f.focus({preventScroll:true})}catch(e){}};
+const mwSet=(i,o)=>Object.assign(mwNow(),{i:Math.max(0,i)%mwAll().length,play:1,seen:false,done:""},o||{});
+ACT.mwGo=b=>{const k=+b.dataset.k;mwSet(k);mwDraw(`[data-act="mwGo"][data-k="${k}"]`)};
+ACT.mwPlay=()=>{mwNow().play=1;mwDraw('[data-act="mwPlay"]')};
+ACT.mwSee=()=>{const T=mwNow();T.seen=true;T.play=0;mwDraw(".mw-does")};
+ACT.mwMode=b=>{const v=b.dataset.v,T=mwNow();if(T.mode===v)return;mwSet(v==="name"?T.i+5:T.i,{mode:v,right:0,n:0});mwDraw(`[data-act="mwMode"][data-v="${v}"]`)};
+ACT.mwPick=b=>{const T=mwNow();if(T.done!=="")return;T.done=b.dataset.k;T.n++;if(+T.done===T.i)T.right++;T.play=0;mwDraw('[data-act="mwStep"]')};
+ACT.mwStep=()=>{const T=mwNow();mwSet(T.i+5);mwDraw(".mw-ch button")};
+/* from a word in the glossary to its scene */
+ACT.mwOpen=b=>{mwSet(mwAll().findIndex(m=>m.id===b.dataset.k),{mode:"watch"});const p=$("#mw").closest("details");if(p)p.open=true;mwDraw('[data-act="mwPlay"]');$("#mw").scrollIntoView({block:"center",behavior:S.calm||matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 /* ================= A WHOLE LESSON =================
    #lesson            six lessons of fifty minutes, one for each stave and one on answering a question (LESSONS, src/content/lessons.js)
    #lesson.<n>        the plan: what an adult who has never read the novella needs, the six steps, and a page to print

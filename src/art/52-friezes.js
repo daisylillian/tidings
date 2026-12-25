@@ -54,8 +54,8 @@
    +fig(876,206,.66,{coat:"#5c6f7a",hair:["short",HAIR],over:collar,la:[-9,-20,-58,-28,-66],ra:[9,20,-56,28,-58],f:{grin:1},step:4})+fig(912,206,.64,{kind:"dress",coat:"#6f8fa0",hair:["long","#d9b25c"],la:[-8,-18,-56,-26,-58],ra:[8,18,-60,24,-72],f:{grin:1}})+candle2(942,197,14))
   +W(wd,"M1066 178H1194V184H1066Z")+D("M1076 184V212M1184 184V212M1130 184V210",3)
   +fig(1090,212,.8,{kind:"dress",coat:"#4a4a52",hair:["bun","#d9b25c"],over:collar,f:{sad:1,look:-2}})+fig(1172,212,.84,{coat:"#5c4f45",hair:["boy","#4a3c30"],over:collar+buttons,f:{sad:1,look:3}})
-  +glow(1131,170,14,.6)+`<circle cx="1131" cy="172" r="4.6" style="fill:none;stroke:${INK};stroke-width:3.4"/><circle cx="1131" cy="172" r="4.6" style="fill:none;stroke:#e4b95c;stroke-width:2"/>`+flakes(960,10,270,180,26,8),
-  "Stave 2 in one drawing: the Ghost of Christmas Past shows Scrooge the boy left at school, Fan, Fezziwig’s ball, and Belle parting from him with a gold ring between them.");
+  +glow(1131,170,14,.6)+[174,171,168].map(y=>`<ellipse cx="1131" cy="${y}" rx="7" ry="2.8" style="fill:#e4b95c;stroke:${INK};stroke-width:1"/>`).join("")+flakes(960,10,270,180,26,8),
+  "Stave 2 in one drawing: the Ghost of Christmas Past shows Scrooge the boy left at school, Fan, Fezziwig’s ball, and Belle parting from him with gold coins between them.");
 
  /* Stave 3: the shops, the Spirit, the Cratchits' room, the lighthouse and the ship */
  Z[3]=frame(3,sky("#cddadd","#4e6673",3)+roofs([[-20,60,120],[300,70,130],[372,60,140]],"#8a8f8c")

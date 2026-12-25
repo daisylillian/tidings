@@ -12,7 +12,7 @@ const pqBadge=p=>p.practice?`<span class="badge pend" title="Written for this gu
 /* in a menu a question is named by its focus, which is what tells one from another: every one of them begins "Starting with this extract" */
 const pqText=(p,len)=>{const q=p.focus||p.q;return q.length>len?q.slice(0,len).replace(/[\s,]+\S*$/,"")+"…":q};
 /* the question as a block: its line, its words, any "write about" bullets and any note */
-const pqBlock=p=>`<blockquote class="pq-focus"><p class="pq-meta">${esc(pqLine(p))} ${pqBadge(p)}</p><p class="pq-q">${rich(p.q)}</p>${arr(p.bullets).length?`<p class="pq-wa">Write about:</p>${plist(p.bullets,"pq-bullets")}`:""}${p.ext?`<p class="pq-ext"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}</blockquote>`;
+const pqBlock=p=>`<blockquote class="pq-focus${p.x&&xtrRef(p.x)?" pic":""}">${p.x?xtrPic(p.x,"pq-pic"):""}<p class="pq-meta">${esc(pqLine(p))} ${pqBadge(p)}</p><p class="pq-q">${rich(p.q)}</p>${arr(p.bullets).length?`<p class="pq-wa">Write about:</p>${plist(p.bullets,"pq-bullets")}`:""}${p.ext?`<p class="pq-ext"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}</blockquote>`;
 const pqOpt=(p,cur)=>`<option value="${esc(p.id)}"${cur===p.id?" selected":""}>${esc(pqName(p)+": "+pqText(p,84))}</option>`;
 function pqSelect(id,cur,all,withPractice){return `<label class="qf-f" for="${id}"><span class="lab">Question</span><select id="${id}" data-ch="${id}">${all?`<option value="">All questions</option>`:""}${withPractice&&PRL.length?`<optgroup label="Past papers">${PQL.map(p=>pqOpt(p,cur)).join("")}</optgroup><optgroup label="Practice questions (not AQA)">${PRL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:PQL.map(p=>pqOpt(p,cur)).join("")}</select></label>`}
 const pqCard=(p,btns)=>`<li class="pastq" data-id="${esc(p.id)}"><p class="pq-meta">${esc(pqLine(p))} ${pqBadge(p)}</p><p class="pq-q">${rich(p.q)}</p>${arr(p.bullets).length?`<p class="pq-wa">Write about:</p>${plist(p.bullets,"pq-bullets")}`:""}${p.ext?`<p class="pq-ext"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}${p.focus&&!p.practice?`<p class="note">Focus: ${esc(p.focus)}</p>`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}<div class="row">${btns}</div></li>`;
@@ -40,7 +40,7 @@ VIEWS.exam=()=>{
    paper, so they are said once above the list; Plan it and Decode it still print them in full. */
 const pqBegun=id=>{const e=nb("sbs.essay."+id);return !!e&&typeof e==="object"&&Object.values(e).some(Boolean)};
 const hasX=p=>p.x&&typeof XTR!=="undefined"&&XTR.some(e=>e.id===p.x);
-const pqRow=p=>`<li class="pqr" data-id="${esc(p.id)}"><div><p class="pq-q">${rich(p.q)}</p>${p.ext?`<p class="pqr-m"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}</div>
+const pqRow=p=>`<li class="pqr${p.x&&xtrRef(p.x)?" pic":""}" data-id="${esc(p.id)}">${p.x?xtrPic(p.x,"pqr-pic"):""}<div><p class="pq-q">${rich(p.q)}</p>${p.ext?`<p class="pqr-m"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}</div>
    <div class="row">${goBtn("steps.essay."+p.id,pqBegun(p.id)?"Carry on":"Plan it","sm pq-go")}${goBtn("decode."+p.id,"Decode it","sm pq-lk")}${hasX(p)?goBtn("extract."+p.x,"Read the extract","sm pq-lk"):""}${pkOf(p.id)?goBtn("games.pick."+p.id,"Pick evidence","sm pq-lk"):""}${MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm pq-lk"):""}</div></li>`;
 VIEWS.pastq=()=>{
   const ths=IDL.filter(i=>arr(i.pastq).some(id=>PQL.some(p=>p.id===id))),th=ths.find(i=>i.id===V.pqT),list=th?PQL.filter(p=>th.pastq.includes(p.id)):PQL,notes=[...new Set(list.map(p=>p.note).filter(Boolean))];
@@ -74,11 +74,11 @@ function annotate(text,aos){text=String(text||"");const spans=[];
   return {html:out,notes:(notes||loose_)?`<ol class="ao-notes">${notes}${loose_}</ol>`:""}}
 const GRADES=(()=>{const g=[...new Set(MOD.map(m=>+m.grade).filter(Boolean))].sort((a,b)=>a-b);return g.length>1?g:[4,6,8,9]})();
 const isEssay=m=>m&&(m.essay||m.full||Array.isArray(m.paras));
-function modelCard(m,guess){const A=annotate(m.text,m.ao);
+function modelCard(m,guess,prev){const A=annotate(m.text,m.ao);
   const gk="g."+m.qid+"."+m.grade+"."+(m.text||"").length;const done=V.gs[gk];
   return `<article class="model${guess?" guess":""}" data-grade="${esc(m.grade)}">
    <div class="model-top">${guess?`<span class="chip">Which grade?</span>`:`<span class="chip grade">Grade ${esc(m.grade)}</span>`}</div>
-   <p class="model-text">${A.html}</p>
+   ${prev&&prev.lift?`<p class="mod-from"><b>The advice at grade ${esc(prev.grade)} was:</b> ${rich(prev.lift)} <i>Look for it here.</i></p>`:""}<p class="model-text">${A.html}</p>
    ${guess?`<div class="guess-row" role="group" aria-label="Guess the grade">${GRADES.map(g=>`<button type="button" class="btn sm${done&&+done.pick===g?(done.ok?" right":" wrong"):""}" data-act="guessGrade" data-k="${esc(gk)}" data-g="${g}" data-t="${esc(m.grade)}" ${done?"disabled":""}>${g}</button>`).join("")}</div><div class="guess-out" aria-live="polite">${done?`<p><b>${done.ok?"Yes":"Not quite"}: this is grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}</p>${A.notes}`:""}</div>`
         :`${A.notes}${m.lift?`<p class="lift"><b>What would lift it:</b> ${rich(m.lift)}</p>`:""}`}
   </article>`}
@@ -100,7 +100,7 @@ VIEWS.models=a=>{
   const essay=essayHTML();
   /* one paragraph at a time: a grade to read and a step up to the next, or all of them together */
   const mgAll=V.mGrade==="all",mSel=ms.find(m=>String(m.grade)===String(V.mGrade))||ms[0],mIx=ms.indexOf(mSel),mUp=ms[mIx+1];
-  const graded=!ms.length?"":guess?ms.map(m=>modelCard(m,1)).join(""):`<div class="row mg-pick" role="group" aria-label="Which grade to read"><span class="lab">Grade</span><span class="seg">${segBtns("setGrade",mgAll?"all":String(mSel.grade),ms.map(m=>[String(m.grade),String(m.grade)]).concat([["all","All of them"]]))}</span></div>${mgAll?ms.map(m=>modelCard(m)).join(""):modelCard(mSel)+(mUp?`<p class="row"><button type="button" class="btn" data-act="setGrade" data-v="${esc(mUp.grade)}">Now read the grade ${esc(mUp.grade)} paragraph</button></p>`:"")}`;
+  const graded=!ms.length?"":guess?ms.map(m=>modelCard(m,1)).join(""):`<div class="row mg-pick" role="group" aria-label="Which grade to read"><span class="lab">Grade</span><span class="seg">${segBtns("setGrade",mgAll?"all":String(mSel.grade),ms.map(m=>[String(m.grade),String(m.grade)]).concat([["all","All of them"]]))}</span></div>${mgAll?ms.map(m=>modelCard(m)).join(""):modelCard(mSel,0,ms[mIx-1])+(mUp?`<p class="row"><button type="button" class="btn" data-act="setGrade" data-v="${esc(mUp.grade)}">Now read the grade ${esc(mUp.grade)} paragraph</button></p>`:"")}`;
   return `${head(SITE.paper,"Model answers","Paragraphs at different grades, marked up by objective. They are models to learn from, not the only way to write.")}
   ${MODN?`<p class="advice-label"><span class="badge lab-note">Teaching illustrations</span> ${rich(MODN)}</p>`:""}
   <div class="row">${withModels.length?`<label class="qf-f" for="mod-q"><span class="lab">Question</span><select id="mod-q" data-ch="mod-q">${withModels.map(x=>pqOpt(x,qid)).join("")}</select></label>`:""}

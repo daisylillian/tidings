@@ -48,7 +48,7 @@ a:{label:"One reading: a Christian story",text:"Marley’s Star of Bethlehem, Ti
 b:{label:"Another reading: a social protest",text:"The prisons, workhouses, Ignorance and Want, and Bob’s fifteen shillings make it an argument about how society treats the poor."},
 ev:[{qid:"q17",side:"a",note:"The allusion to the Wise Men places Christmas in a poor stable."},
 {qid:"q50",side:"b",note:"The children are named after social problems."},
-{qid:"q42",side:"both",note:"A blessing from the poorest child in the book."},
+{qid:"q42",side:"both",note:"A blessing from a poor, sick child."},
 {qid:"q11",side:"b",note:"The language of economics is the target."}]},
 {id:"rv3",q:"Is the ending too neat?",
 a:{label:"One reading: a happy ending that solves things",text:"Scrooge pays, raises, feasts and becomes a second father: the problems in sight are put right."},

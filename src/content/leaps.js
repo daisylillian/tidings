@@ -13,7 +13,7 @@ const LEAPS=[
   {m:"5.2",k:"hard",q:"It’s twice the size of Tiny Tim.",t:"He is enjoying what he has learned. You would have to explain what the lesson was before the joke could prove it."}],
  bridge:["Watching the thieves, Scrooge admits that this man’s case “might be my own”.","Marley gave him the same warning in Stave 1, when he would not hear it:","“I wear the chain I forged in life” is a lesson that takes three more visits to learn."]},
 {pq:"2023-ss",m:"2.5",from:"Another idol has displaced me",see:"Belle says that money has become the thing he worships.",
- to:[{m:"4.3",k:"best",q:"to profit us when he was dead",t:"The end of the same story. He gave up Belle for profit, and in the end he is only a profit to somebody else."},
+ to:[{m:"4.3",k:"best",q:"to profit us when he was dead",t:"The end of the same story. He chose profit and lost Belle, and in the end he is only a profit to somebody else."},
   {m:"1.1",k:"also",q:"Even the blind men’s dogs appeared to know him",t:"What greed has made of him by the time the book opens: something to be pulled away from."},
   {m:"3.1",k:"hard",q:"a glowing torch, in shape not unlike Plenty’s horn",t:"Generosity is the opposite of greed, but the question asks what greed does. You would need another step to get there."}],
  bridge:["Belle leaves because “another idol” has taken her place.","Dickens shows what that idol pays him in Stave 4, when","a thief laughs that he frightened everyone away “to profit us when he was dead”."]},

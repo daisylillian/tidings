@@ -76,5 +76,5 @@ const CRITICS=[
  plain:"Scrooge swings from one extreme to the other. When Christmas is finished he will go back to being gloomy.",
  on:{q:"laughing and crying in the same breath",t:"His joy is wild. Somebody this excited may not stay that way."},
  against:{q:"it was always said of him, that he knew how to keep Christmas well",t:"The narrator tells us about the years that follow, and says “always”."},
- use:"Scrooge is “laughing and crying in the same breath”, which might make us doubt him, so Dickens ends with the word “always”."}
+ use:"Scrooge is “laughing and crying in the same breath”, which might make us doubt him, so Dickens looks ahead: it was “always said of him” that he kept Christmas well."}
 ];

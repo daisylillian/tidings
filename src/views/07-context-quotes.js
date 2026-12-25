@@ -29,11 +29,20 @@ const cxList=()=>{const s=(V.cx.q||"").trim().toLowerCase();return CTX.filter(c=
 /* the bank lines a card quotes, in its facts or its So what */
 const cxLines=c=>{const out=[],t=(c.fact||"")+" "+(c.why||"");(t.match(/[“«]([^”»]{3,})[”»]/g)||[]).forEach(m=>{const s=m.slice(1,-1).trim();const q=QB.find(q=>q.text.includes(s)||s.includes(q.text));if(q&&!out.includes(q.id))out.push(q.id)});return out};
 const cxMark=id=>+nb("ctx."+id)||0;
+/* Without the fact, with the fact (WITHFACT): a line and its picture in poor light, with the reading somebody would give who did not know
+   this. Add the fact, and the light comes up on what it changes. V.cxw holds what has been lit on this visit. */
+const cxWith=c=>{const w=typeof WITHFACT!=="undefined"&&WITHFACT[c.id],so=c.why?`<div class="cx-so"><p class="cx-lab">${w?"With the fact":"So what? How it changes the reading"}</p>${w&&w.now?`<p>${rich(w.now)}</p>`:""}<p>${rich(c.why)}</p></div>`:"";
+  if(!w||!frAllowed(+w.m[0]))return so;const on=!!(V.cxw||{})[c.id];
+  return `<div class="cx-at${on?" on":""}"><div class="cx-atp">${slideArt(w.m[0],w.m.slice(2))}<p class="cx-atl">“${esc(w.line)}”</p></div>
+   <div class="cx-att" role="status"><div class="cx-wo"><p class="cx-lab">Without the fact</p><p>${esc(w.without)}</p></div>${on?so:`<p><button type="button" class="btn pri" data-act="cxLight" data-k="${esc(c.id)}">Now add the fact</button></p>`}</div></div>`};
+ACT.cxLight=b=>{(V.cxw=V.cxw||{})[b.dataset.k]=1;const at=b.closest(".cx-at"),c=CTX.find(x=>x.id===b.dataset.k),t=document.createElement("div");t.innerHTML=cxWith(c);
+  /* the picture stays, so that its light can come up; only the words are drawn again */
+  $(".cx-att",at).innerHTML=$(".cx-att",t).innerHTML;at.classList.add("on");const so=$(".cx-so",at);if(so){so.tabIndex=-1;try{so.focus({preventScroll:true})}catch(e){}}};
 const cxCard=(c,i,n)=>{const m=cxMark(c.id),ls=cxLines(c),nx=cxList()[i+1];
   return `<article class="cx-card" aria-labelledby="cx-t-${esc(c.id)}">
    <div class="cx-top">${plateArt("ctx."+c.id,"cx-plate")}<div><p class="cx-kick">${esc(cxEraLab(c.era))} · ${i+1} of ${n} <span class="ao-tag">AO3</span></p><h3 class="cx-title" id="cx-t-${esc(c.id)}">${esc(c.title)}</h3></div></div>
    ${(()=>{const t=String(c.fact||""),i=t.search(/(?<=[.!?])\s+(?=[A-Z“‘])/);return i>0?`<p class="cx-sum">${rich(t.slice(0,i))}</p><details class="cx-facts" open><summary>The facts</summary><p>${rich(t.slice(i).trim())}</p></details>`:`<p class="cx-sum">${rich(t)}</p>`})()}
-   ${c.why?`<div class="cx-so"><p class="cx-lab">So what? How it changes the reading</p><p>${rich(c.why)}</p></div>`:""}
+   ${cxWith(c)}
    <details class="cx-weave"><summary><span class="cx-lab">Have a go</span> Weave it into a sentence about a line</summary>${ta("notes.ctxw."+c.id,"Name the line, say what it shows, then let this context explain why.",3,"Your sentence weaving in "+c.title)}</details>
    ${(()=>{const d=DYKS.find(x=>x&&x.ctx===c.id);if(!d)return "";const it=dykItem(d);return `<div class="cx-dyk">${dykSym(it)}<div><p class="cx-lab">Did you know?</p><p>${it.title?`<b>${esc(it.title)}.</b> `:""}${rich(it.text)}</p></div></div>`})()}
    ${ls.length?`<div class="cx-see"><p class="cx-lab">See it in the novella</p><div class="row">${ls.map(qchip).join("")}</div></div>`:""}
@@ -70,7 +79,12 @@ IN.cxQ=t=>{V.cx.q=t.value;clearTimeout(IN.cxQ.t);IN.cxQ.t=setTimeout(()=>{const 
 /* ---------- quotations: filter by character, stave, theme ---------- */
 function qfList(){const f=V.qf,s=(f.q||"").trim().toLowerCase();
   return QB.filter(q=>(!f.ch||q.who===f.ch)&&(!f.act||String(q.act)===String(f.act))&&(!f.th||arr(q.themes).includes(f.th))&&(!f.kept||isKept(q.id))&&(!f.core||q.core)&&(!s||(q.text+" "+whoName(q.who,q)+" "+(q.moment||"")).toLowerCase().includes(s)))}
-function qfBody(){const l=qfList();return `<p class="qf-count" id="qf-count" role="status">Showing ${l.length} of ${QB.length} quotation${QB.length===1?"":"s"}</p>${l.length?qcards(l.map(q=>q.id),{limit:V.qfAll?0:12}):empty("Nothing matches those filters","Try clearing one.")}`}
+/* the lines gathered under a picture of the moment they come from: dual coding, and a better way to find a line than its first word */
+function qfScenes(l){const G=[];l.forEach(q=>{const p=partOf(q.id),ref=p?p.ref:"",g=G.find(x=>x.ref===ref);if(g)g.l.push(q);else G.push({ref,n:q.act,k:p?p.k+1:0,t:p?p.t:q.act==="p"?"The preface":actLabel(q.act),l:[q]})});
+  let n=0;const show=V.qfAll||l.length<=14?G:G.filter(g=>{const on=n<11;n+=g.l.length;return on}),left=show.length<G.length;
+  return `<div class="qg-all">${show.map(g=>{const pic=g.k&&frAllowed(g.n)?slideArt(g.n,g.k):"";return `<section class="qg" data-ref="${esc(g.ref)}"><div class="qg-h">${pic?`<button type="button" class="qg-pic" data-go="lantern.${esc(g.ref)}" aria-label="Open ${esc(g.t)} in the magic lantern">${pic}</button>`:""}<h3>${g.ref?`<small>${esc(g.ref)}</small> `:""}${esc(g.t)}</h3></div><div class="quotes">${g.l.map(q=>qcard(q.id)).join("")}</div></section>`}).join("")}</div>${left?`<button type="button" class="btn q-more" data-act="qfMore">Show all ${l.length} lines</button>`:""}`}
+ACT.qfMore=()=>{const n=$$("#qf-body .qg").length;V.qfAll=true;qfRedraw();const g=$$("#qf-body .qg")[n],f=g&&$("button",g);if(f)try{f.focus({preventScroll:true})}catch(e){}};
+function qfBody(){const l=qfList();return `<p class="qf-count" id="qf-count" role="status">Showing ${l.length} of ${QB.length} quotation${QB.length===1?"":"s"}</p>${l.length?qfScenes(l):empty("Nothing matches those filters","Try clearing one.")}`}
 /* Show all: the rest of a long list of quotation cards; the first card it shows takes the focus. The bank remembers it while you filter. */
 ACT.qMore=b=>{const g=b.previousElementSibling;if(!g)return;if(b.closest("#qf-body"))V.qfAll=true;g.classList.remove("q-few");const f=g.querySelector(".q-x button");b.remove();if(f)try{f.focus()}catch(e){}};
 /* One-tap filters, Hereafter's way: a row of chips for who, act and idea, then words and Kept only. */
@@ -99,10 +113,11 @@ const termList=()=>Object.keys(TRM).map(k=>Object.assign({id:k},TERM(k))).filter
 /* the bank lines whose Look closer names this method (QUOTES[].ex.method holds TERMS keys) */
 const glLines=k=>QB.filter(q=>q.ex&&arr(q.ex.method).includes(k)&&frAllowed(q.act)).map(q=>q.id);
 /* a dictionary row: the word and its meaning always in sight, the example and how to use it when it is opened */
-const termHTML=t=>{const ls=glLines(t.id).filter(i=>i!==t.eg);return `<details class="gl-item" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><summary><b>${esc(t.term)}</b> <span>${rich(t.def||"",{plain:true})}</span></summary><div class="gl-in">${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in</span> ${qchip(t.eg)}</p>`:""}${t.use?`<p class="gl-use"><span class="lab">How you might use it</span> ${cover(rich(t.use))}</p>`:""}${ls.length?`<details class="gl-more" data-d="2"><summary>Every line it is named in (${ls.length})</summary><p class="gl-lines">${ls.map(qchip).join("")}</p></details>`:""}<p><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep this word</button></p></div></details>`};
+const termHTML=t=>{const ls=glLines(t.id).filter(i=>i!==t.eg);return `<details class="gl-item" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><summary><b>${esc(t.term)}</b> <span>${rich(t.def||"",{plain:true})}</span></summary><div class="gl-in">${typeof mwAll==="function"&&mwAll().some(m=>m.id===t.id)?`<p><button type="button" class="btn sm" data-act="mwOpen" data-k="${esc(t.id)}">Watch it work</button></p>`:""}${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in</span> ${qchip(t.eg)}</p>`:""}${t.use?`<p class="gl-use"><span class="lab">How you might use it</span> ${cover(rich(t.use))}</p>`:""}${ls.length?`<details class="gl-more" data-d="2"><summary>Every line it is named in (${ls.length})</summary><p class="gl-lines">${ls.map(qchip).join("")}</p></details>`:""}<p><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep this word</button></p></div></details>`};
 VIEWS.glossary=()=>{
   const ts=termList(),gs=[...new Set(ts.map(t=>t.g||"Terms"))];
   return `${head("Words for the exam","Glossary","Every term the guide uses, with its meaning. Open a word for a line to see it in and a way to use it. Name a method only to explain what it does here.")}
+  ${typeof methodsBox==="function"?methodsBox():""}
   <div class="qfc gl-chips" role="group" aria-label="Show one group"><div class="qfc-r"><span class="qfc-l">Group</span><span class="qfc-o">${[["","All"]].concat(gs.map(g=>[g,g])).map(([v,l])=>`<button type="button" class="qchipf" data-act="glGroup" data-k="${esc(v)}" aria-pressed="${(V.glG||"")===v}">${esc(l)}</button>`).join("")}</span></div></div>
   <p class="row"><label class="sr" for="gl-q">Filter terms</label><input class="inp" id="gl-q" type="search" data-in="glFilter" placeholder="Filter, for example irony"><span class="note" id="gl-count" role="status">${ts.filter(t=>!V.glG||(t.g||"Terms")===V.glG).length} terms</span></p>
   ${gs.filter(g=>!V.glG||V.glG===g).map(g=>panel("g-"+pcls(g).toLowerCase(),g+" ("+ts.filter(t=>(t.g||"Terms")===g).length+")",`<div class="glossary">${ts.filter(t=>(t.g||"Terms")===g).map(termHTML).join("")}</div>`)).join("")||empty("No terms written yet")}

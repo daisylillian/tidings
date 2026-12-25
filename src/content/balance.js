@@ -20,7 +20,7 @@ const BALANCE=[
  {q:"q74",side:"f",t:"When he asks to come in, he is let in. He could have asked in any of the years before."}],
  bal:"Although Scrooge was a neglected child, Dickens shows him choosing to stay alone as a man, because Fred’s door was open to him every Christmas."},
 {id:"money",say:"The Cratchits show that money does not matter.",th:"P",e:[
- {q:"q41",side:"f",t:"Two tumblers and a broken cup do the job. The pleasure comes from the company."},
+ {q:"q41",side:"f",t:"Two tumblers and a cup with no handle do the job. The pleasure comes from the company."},
  {q:"q40",side:"a",t:"“Eked out” means made to go further. Somebody has had to plan so that nobody leaves the table hungry."},
  {q:"q42",side:"f",t:"The child with the least asks a blessing for everybody."},
  {q:"q44",side:"a",t:"Tim may die, and his father cannot pay for a different ending. Love has not been enough to make him well."},
@@ -28,10 +28,10 @@ const BALANCE=[
  {q:"q75",side:"a",t:"Once he has changed, Scrooge does more than wish them well. He raises Bob’s wages."}],
  bal:"Although the Cratchits are happier than Scrooge with far less, Dickens does not say that money does not matter, because the want of it nearly costs them Tiny Tim."},
 {id:"one",say:"One kind employer is enough to put things right.",th:"R",e:[
- {q:"q77",side:"f",t:"One man’s change is enough to save one child’s life, and the narrator tells us so."},
+ {q:"q77",side:"f",t:"Scrooge changes, and Tim “did not die”. The narrator sets the two side by side."},
  {q:"q50",side:"a",t:"These two are nobody’s children in particular. Nothing Scrooge does in Stave 5 is shown to reach them."},
  {q:"q29",side:"f",t:"An employer decides what every working day feels like. Dickens takes that power seriously."},
- {q:"q51",side:"a",t:"The warning is addressed to everybody. The writing is still on the boy’s forehead when the book closes."},
+ {q:"q51",side:"a",t:"The warning is addressed to everybody. We are never told that the writing on the boy’s brow has been erased."},
  {q:"q16",side:"e",t:"Marley blames himself, so one person’s choices matter. But his word is “Mankind”, which is much bigger than one office."},
  {q:"q75",side:"f",t:"It is a practical promise, and he keeps it. The Cratchits’ lives change that week."}],
  bal:"Although Scrooge’s kindness transforms the Cratchits, Dickens leaves Ignorance and Want where they were, so one good master looks like a beginning and not an answer."},
@@ -49,7 +49,7 @@ const BALANCE=[
  {q:"q09",side:"f",t:"Fred already thinks of other people as companions on the same journey. Scrooge has to learn it."},
  {q:"q56",side:"a",t:"Fred talks. This Spirit will not say a word, and its silence is what makes Scrooge think for himself."},
  {q:"q74",side:"f",t:"There is a door to knock on because Fred went on asking, year after year."},
- {q:"q37",side:"e",t:"The Spirit throws the door open and says come in. It sounds a good deal like Fred."}],
+ {q:"q37",side:"e",t:"The Spirit calls Scrooge by his name and tells him to come in. It sounds a good deal like Fred."}],
  bal:"Although it takes the Spirits to make Scrooge want to change, Fred gives him somewhere to go when he has."}
 ];
 const FADE=[

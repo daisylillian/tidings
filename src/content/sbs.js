@@ -156,7 +156,7 @@ const SBS_Q=[
   L:{m:["What does Tim want?","He wants everyone to be blessed."],
    i:["What do you picture?","A small, ill boy at a poor table, wishing good things for everyone."],
    f:["How does it make you feel?","Moved. He is kind even though he has so little."],
-   a:["Why does Dickens give this line to Tim?","The poorest, weakest person is the most generous. It shames Scrooge."],
+   a:["Why does Dickens give this line to Tim?","A poor, sick child is generous to everyone. It shames Scrooge."],
    l:["Where does this come back?","It is the last line of the book."]},
   w:"Dickens presents Tiny Tim as kind and generous. He says “God bless us every one!”, which shows he wants good for everyone. This is the opposite of Scrooge, who only thinks of himself.",
   gap:"Dickens presents Tiny Tim as [[kind]] and generous. He says “God bless us every one!”, which shows he wants good for [[everyone]]. This is the opposite of [[Scrooge]].",

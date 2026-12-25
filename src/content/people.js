@@ -63,7 +63,7 @@ prop:"His white comforter",
 first:"q07",
 summary:"We see Bob at work and at home. At work he is cold, underpaid and nervous; at home he carries Tiny Tim on his shoulder, insists on toasting Scrooge as “the Founder of the Feast” and grieves openly for his child in the vision of the future. You could say he is polite to Scrooge because he is generous, or because he cannot afford to be anything else. When Scrooge meets the family, “the poor” turn into people with names.",
 byAct:{
-1:"Works by a fire so small “it looked like one coal” and nervously asks for Christmas Day.",
+1:"Works by a fire so small “it looked like one coal” and is nervous when Scrooge asks about Christmas Day.",
 3:"Comes home from church with Tim, makes the punch and proposes a toast to Scrooge despite his wife’s anger.",
 4:"Comes home from seeing where Tim will be buried, and breaks down: “My little, little child!”",
 5:"Arrives late, expects to be sacked, and is given a raise and a warmer office."},
@@ -102,7 +102,7 @@ readings:[
 {label:"One reading: the book’s heart",text:"We care about Tim, so we care whether Scrooge changes in time to save him."},
 {label:"Another reading: a symbol more than a boy",text:"Some critics argue that Tim is used to stand for the deserving poor. He has few lines and no diagnosis, and the text leaves his illness open."}],
 stretch:"Does Tim need to be so good for his life to matter?",
-foil:{id:"scrooge",why:"The poorest, weakest character blesses everyone; the richest blesses no one."}},
+foil:{id:"scrooge",why:"A poor, sick child blesses everyone. Scrooge, with all his money, blesses no one until the end."}},
 
 {id:"fan",name:"Fan",also:"Scrooge’s little sister",nick:"The sister who brings him home",
 tag:"Father is so much kinder than he used to be",

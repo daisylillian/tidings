@@ -31,3 +31,18 @@
  .pc-pic svg{max-height:62mm}
  .pc-back .ta{border:0;border-bottom:1pt solid #999;background:repeating-linear-gradient(to bottom,transparent 0 7.5mm,#bbb 7.5mm calc(7.5mm + .3pt))}
 }
+@media print{
+ /* nothing that belongs to the screen lands on the paper: the card for a secret, a hidden scrap */
+ #eggcard,.scrap-wrap,.scrap{display:none!important}
+ /* a long section may run over the page: kept whole, it left half-empty pages behind it */
+ .panel,details.panel{break-inside:auto}
+ details.panel>summary{break-after:avoid}
+ .quote,.q-x,.mo,.dos-r,.beat,.gt-sl{break-inside:avoid}
+ .sh ol.sh-qz{padding-left:26px!important}
+ .aos td svg{display:none!important}
+ /* a lesson plan is one side of A4 */
+ html[data-printing="lesson"] .ls-pl{font-size:9.4pt;line-height:1.34;zoom:.93}
+ /* and so is a whole essay with its notes */
+ html[data-printing="essay"] [data-print]{zoom:.92}
+ .xp{grid-template-columns:minmax(0,1fr) 42mm!important;gap:0 6mm!important}
+}

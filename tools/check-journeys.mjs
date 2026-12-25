@@ -862,6 +862,29 @@ const JOURNEYS = {
     ok(await page.$eval("#main .fog", e => +e.style.getPropertyValue("--fog")) < f0, "the fog is thinner after two moments");
     ok(await noOverflow(page), "no sideways scroll"); clean(errors); await ctx.close();
   },
+  async "round eleven: a method at work, the bank by scene, a context card in two lights, Ctrl+P"() {
+    const { ctx, page, errors } = await fresh(1280);
+    /* the glossary: a method plays, its question is answered, and Name it counts */
+    await goto(page, "glossary"); ok((await page.$$("#main [data-act=mwGo]")).length === C.METHODS.length && !(await page.$("#main .mw-pic.go")), "every method is there, and nothing plays on arrival");
+    await page.click('#main [data-act=mwGo][data-k="1"]'); ok(!!(await page.$("#main .mw-pic.go")) && !(await page.$("#main .mw-does")), "a method plays its scene and asks first");
+    await page.click("#main [data-act=mwSee]"); ok((await page.textContent("#main .mw-does")).includes(C.METHODS[1].does), "then the answer shows");
+    await page.click("#main [data-act=mwMode][data-v=name]"); await page.click('#main [data-act=mwPick][data-k="6"]'); ok(/1 of 1 named/.test(await page.textContent("#mw")) && !!(await page.$("#mw .opt.right")), "naming the method counts");
+    await page.click("#main #gl-irony summary"); await page.click("#main #gl-irony [data-act=mwOpen]"); ok((await page.textContent("#mw .mw-h")).trim() === "Irony", "a word in the glossary opens its scene");
+    /* the bank: by scene, and every line once when all are shown */
+    await goto(page, "quotes"); ok((await page.$$("#main .qg .qg-pic svg")).length >= 3, "the lines stand under pictures of their scenes");
+    await page.click("#main [data-act=qfMore]"); const qs = await page.$$eval("#main .qg .quote", l => l.map(x => x.dataset.q)); ok(qs.length === C.QUOTES.length && new Set(qs).size === qs.length, "Show all brings every line once (" + qs.length + ")");
+    ok(await page.evaluate(() => !!document.activeElement.closest(".qg")), "and the keyboard goes to the first new scene");
+    /* a context card */
+    await goto(page, "context"); ok(!(await page.$("#main .cx-so")), "the card first reads the line without the fact"); await page.click("#main [data-act=cxLight]"); ok(await page.isVisible("#main .cx-at.on .cx-so"), "the fact lights the picture and changes the reading");
+    /* past questions and models */
+    await goto(page, "pastq"); ok((await page.$$("#main .pqr .pqr-pic svg")).length === (await page.$$("#main .pqr")).length, "every past question has a picture of its extract");
+    await goto(page, "models"); await page.click('#main [data-act=setGrade][data-v="5"]'); ok(await page.isVisible("#main .mod-from"), "a paragraph carries the advice given to the one below it");
+    /* the browser's own Print: a page with one sheet prints the sheet, a long page prints open and closes again */
+    const fire = n => page.evaluate(n => { window.dispatchEvent(new Event(n)); return document.documentElement.dataset.printing || ""; }, n);
+    await goto(page, "sheets.quiz"); ok(await fire("beforeprint") === "sheet" && await fire("afterprint") === "", "Ctrl+P picks the sheet and lets go of it");
+    await goto(page, "person.bob"); const shut = () => page.$$eval("#main details.panel:not([open])", l => l.length), n0 = await shut(); await fire("beforeprint"); const n1 = await shut(); await fire("afterprint"); ok(n0 > 0 && n1 === 0 && await shut() === n0, "a long page opens for the printer and closes again");
+    clean(errors); await ctx.close();
+  },
   async "round ten: plain versions at Must know, a sentence to finish, At your elbow"() {
     const { ctx, page, errors } = await fresh(1280);
     await goto(page, "person.bob"); const short = await page.textContent("#main .role"); ok(await page.isVisible("#main .pl-n"), "the plain version says that it is one");
