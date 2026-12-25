@@ -20,7 +20,7 @@
 - ✓ Which eight: Eight for the tree, `#games.eight` (version 44)
 - ✓ Follow a word: any word through the five staves, or two side by side (version 42)
 - ✓ Another pair of eyes: five moments told by somebody else, partly invented, `#games.eyes` (version 44)
-- ○ Two-minute recap for a stave: slides, three lines, three questions
+- ✓ Two-minute recap for a stave: The story in two minutes, `#recap` (version 45)
 - ○ Mistakes shown first, the better version on opening
 
 **Exam**
@@ -35,7 +35,8 @@
 - ✓ A way to start for each moment, ready for the board (version 43)
 - ✓ A teacher's note for each moment: a question, what a good answer says, the usual muddle (version 43)
 - ✓ Class words: three words on the board give the class the same ten questions (version 42)
-- ○ A cover lesson for each stave that needs no preparation
+- ✓ A whole lesson, `#lesson`: one for each stave and one on answering a question, for an adult who has never read the novella (version 45)
+- ✓ Sheets to print, `#sheets`: eight kinds, made from the guide’s own content (version 45)
 
 **Support and stretch**
 - ✓ Read with me: a moment a few sentences at a time, with the picture and the hard words first (version 43)
@@ -50,10 +51,10 @@
 - ○ Fog that thins as Stave 1's page is read; the bell-pull swings once on arrival at Stave 1
 
 **Fun and seasons**
-- ○ Twelfth Night, New Year, Dickens's birthday (7 February), the last day before the exam
-- ○ A letter from Scrooge, one line longer for each stave finished
-- ○ Topper's jokes, one to a page of the calendar
-- ○ The daily Yes and No result to copy, which gives nothing away
+- ✓ Twelfth Night, New Year, Dickens’s birthday (7 February), the last day before the exam (version 45)
+- ✓ A letter from Scrooge, a part longer for each stave read, `#letter` (version 45)
+- ✓ Topper's jokes: one cracker a day on Topper's list (version 45)
+- ✓ The daily Yes and No result to copy, which gives nothing away
 
 **Accuracy, code and access**
 - ○ Past questions 2017 to 2022 and 2025 checked against AQA's own papers
