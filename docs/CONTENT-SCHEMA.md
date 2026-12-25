@@ -112,7 +112,7 @@ const TRUEFALSE=[{s:"A claim.", a:false, why:"Why."}];
 The days a charm hangs from the masthead (Through the year): `{name, when, charm, title, qid, note}`. Advent (1 to 24 December) is a door a day instead, the bank in story order.
 
 ## `soon.js`: `SOON`
-`const SOON={intro, plans:[{id:"ten"|"thirty"|…, title, tag, steps[]}], sixSentences[], doNow:[{q,a}], recall:[{id,prompt,answer}], five:[quote ids], checklist[], panic[]}`. Every part is optional. `ten` and `thirty` plans get a timer.
+`const SOON={intro, plans:[{id, title, tag, steps:[{k, m, n, t, say}]}], sixSentences[], doNow:[{q,a}], five:[quote ids], checklist[], panic[]}`. Each step is one page: `k` the kind of work (six, ask, who, five, look, pq, plan, write, model, check, calm), `m` minutes, `n` how many, `t` its title, `say` one line of instruction.
 
 ## `help.js`: `HELP`, `ABOUT`
 `const HELP=[{id:"what", g:"Start here", title:"…", body:["paragraph", …]}]` (filterable on How to use, which opens over the page you are on); items with the same `g` sit under one heading, in the order the groups first appear (Hereafter’s order: Start here, Quotations, the novella and its people, revision and the exam, finding your way); no `g` means “More”. `const ABOUT={title, body:[…]}` closes the guide.
@@ -160,6 +160,8 @@ Each is one plain `const` per name, listed in `tools/content.mjs` `NAMES`, with 
 - `teachmoments.js`: `TMOMENTS`, keyed `"1.3"`: `start` (two minutes to begin), `ask` (one question), `hear` (what a good answer says), `muddle` (the usual mistake, and what sorts it out).
 - `openers.js`: `OPENERS` (`pq` a past-question id, `m` the moment, three `ways` with `k` argue, answer or off, `t` and `why`). The field is `pq`, because the quotation check reads any `qid` as a line in the bank.
 - `eight.js`: `EIGHT`, `{qid, on: {past-question id: how the line answers it}}`.
+- `rooms.js`: `ROOMS`, keyed by theme id: `a` and `b` (`m` the moment, `t` what is in the room), `q` the question that joins them, `say` one possible answer. The drawing is `ART.rooms.<id>`.
+- `balance.js`: `BALANCE`, claims somebody could argue with: `say`, `e` six bank lines with `side` f, a or e (either) and `t` why, `bal` one judgement. At least two lines on each side. `FADE`, one move in a paragraph, three goes: `frame` with [slots], then `start` (first words), then `jobs`; `ex` one way of writing it.
 - `lessons.js`: `LESSONS`, six lessons: `n`, `t` title, `aim`, `know` three facts for the adult, `say` names to say aloud, `settle` the starter, `read` as [stave, first paragraph, last paragraph], `voices`, `hear` three things to listen for, `line` a bank id, `look` three [question, answer], `talk` a claim with lines for each side, `write` a task with three ways in, `leave` three [question, answer], `early`, and `min` when the timings differ (they must come to 50).
 - `letter.js`: `LETTER`, one part for each stave (`n`, `t` paragraphs). Invented, and the page says so. A part may not give away a later stave.
 - `mottoes.js`: `MOTTOES`, Topper's jokes (`n` stave, `q`, `a`). Add at the end only.

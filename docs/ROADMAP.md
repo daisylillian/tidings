@@ -29,7 +29,7 @@
 - ✓ First sentences: three ways to begin, for each past question, then your own (version 43)
 - ✓ Fold in the context: one fact, three sentences, then your own (version 42)
 - ✓ Exam room: the paper as a candle clock, the 30 marks as coins, plainer wording (version 42)
-- ○ An argument ledger: claims on one side, evidence on the other, and the balance struck
+- ✓ An argument ledger: Strike a balance, `#write.ledger` (version 46)
 
 **Teaching**
 - ✓ A way to start for each moment, ready for the board (version 43)
@@ -40,14 +40,15 @@
 
 **Support and stretch**
 - ✓ Read with me: a moment a few sentences at a time, with the picture and the hard words first (version 43)
-- ○ Sentence frames that fade over three goes
+- ✓ Sentence frames that fade over three goes: Lose the frame, `#write.fade` (version 46)
 - ✓ What readers have said: five published views, 1844 to 1940, a line for each side, `#critics` (version 44)
 - ✓ Untangle a sentence: 24 long sentences, and a page for them, `#games.untangle` (version 44)
 
 **Look and movement**
-- ○ The remaining weak plates redrawn; theme pages with their own scene
+- ✓ Theme pages with their own scene: a doll’s house with two rooms (version 46)
 - ✓ The menu button on the wordmark's line on phones (version 42)
-- ○ Text and task switch on phones for Extract to essay
+- ✓ Extract to essay: the text beside the work on a wide screen, one tap apart on a phone (version 46)
+- ✓ Test soon as a guided run, and the planner as a calendar (version 46)
 - ○ Fog that thins as Stave 1's page is read; the bell-pull swings once on arrival at Stave 1
 
 **Fun and seasons**

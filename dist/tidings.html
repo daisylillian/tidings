@@ -715,7 +715,7 @@ details.spoil>summary{font-family:var(--f-hand);font-style:italic!important;colo
 .ribbon{position:absolute;right:42px;top:-1px;z-index:3;width:26px;height:92px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);box-shadow:none}
 button.ribbon{border:0;padding:0;cursor:pointer}
 button.ribbon:hover{height:104px}
-@media (max-width:640px){.ribbon{right:22px;height:70px;width:22px}.prog-leaf{padding:34px 18px 30px}.tp-top{padding-right:30px}}
+@media (max-width:640px){.ribbon{right:21px;height:70px;width:24px}.prog-leaf{padding:34px 18px 30px}.tp-top{padding-right:30px}}
 
 /* the cast, in order of appearance */
 .prog-cast{grid-column:1/-1;position:relative;padding:8px clamp(14px,3vw,30px) 20px;background:var(--card);background-image:var(--grain);border-top:1px solid var(--rule);box-shadow:0 30px 44px -32px rgba(40,10,20,.5)}
@@ -14771,6 +14771,10 @@ const RC_MQ=matchMedia("(max-width:1259px),(max-height:480px)");
  const m0=menu();if(m0)new MutationObserver(()=>setTimeout(()=>{if(m0.hidden){if(from!=null&&back){const y=from;window.scrollTo({top:y,behavior:"instant"});sync();const b=el.querySelector(".rc-menu");if(!el.hidden)b.focus({preventScroll:true})}from=null}soon()},0)).observe(m0,{attributes:true,attributeFilter:["hidden"]})}
 /* how much of the header goes out of sight before it sticks: everything above the tabs (or above the Menu button where the tabs are folded away) */
 function headPin(h){const t=[$("#tabs"),$("#menu-btn")].find(e=>e&&e.getClientRects().length);if(!h||!t)return 0;return Math.max(0,Math.round(t.getBoundingClientRect().top-h.getBoundingClientRect().top)-7)}
+/* printed from Fog, the pale ink of a dark lighting would come out faint: the page borrows the daylight while it prints */
+{let was;const on=()=>{if(was===undefined){was=R.getAttribute("data-theme");R.setAttribute("data-theme","candle")}},off=()=>{if(was===undefined)return;if(was===null)R.removeAttribute("data-theme");else R.setAttribute("data-theme",was);was=undefined};
+ window.addEventListener("beforeprint",on);window.addEventListener("afterprint",off);
+ try{matchMedia("print").addEventListener("change",e=>e.matches?on():off())}catch(_){}}
 /* ================= THE QUOTATION STAYS IN SIGHT =================
    In the Explode pop-up the five boxes run past the bottom of the screen, so by the third one the quotation has scrolled away.
    Once it has, a slim copy sits along the top edge of the pop-up; tapping it goes back up. Nothing is stored. */
