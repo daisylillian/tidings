@@ -93,20 +93,17 @@ mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .
 .th-node{width:20px;height:20px;border-radius:50%;border:2px solid var(--line,#999);background:transparent;padding:0;cursor:pointer;opacity:.55}
 .th-node.lit{background:var(--red,#a3162c);border-color:var(--red,#a3162c);opacity:1;transform:scale(1.15)}
 .th-node[disabled]{opacity:.2;cursor:not-allowed}
-.seat-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;margin:10px 0}
 .seat{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border:2px solid var(--line,#999);border-radius:12px;background:var(--paper,transparent);cursor:pointer;color:inherit;font:inherit}
 .seat.on{border-color:var(--red,#a3162c);background:color-mix(in oklab,var(--red,#a3162c),transparent 90%)}
 .seat.right{border-color:var(--ok,#2c7a4b)}.seat.wrong{border-color:var(--bad,#a3162c);border-style:dashed}
-.seat .mount{width:56px;height:56px}.seat-table{display:none}
-@media (max-width:520px){.seat-plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seat .mount{width:56px;height:56px}
 .gap-blank{display:inline-block;min-width:4em;border-bottom:2px solid currentColor;text-align:center;opacity:.7}
 .gap-fill.right{color:var(--ok,#2c7a4b);font-weight:700}.gap-fill.wrong{color:var(--bad,#a3162c);font-weight:700}
 .seals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .seal-item{display:flex;flex-direction:column;gap:2px;padding:10px;border:1px dashed var(--line,#aaa);border-radius:2px}
 .seal-item:not(.earned) .seal-art{opacity:.45}
 .seal-item.earned{border-style:solid;border-color:var(--gilt,#b8892e)}
-.seal-art svg{width:34px;height:34px}
-.port-level{display:grid;gap:6px}.pl-bar{display:block;height:14px;border:2px solid currentColor;border-radius:8px;overflow:hidden}.pl-bar i{display:block;height:100%;background:var(--red,#a3162c)}
+.seal-art svg{width:34px;height:34px}.pl-bar{display:block;height:14px;border:2px solid currentColor;border-radius:8px;overflow:hidden}.pl-bar i{display:block;height:100%;background:var(--red,#a3162c)}
 .pl-art svg{width:48px;height:48px}
 .pc-wrap{perspective:1200px;max-width:560px;margin:12px auto}
 .pc{position:relative;min-height:300px}
@@ -359,7 +356,6 @@ hr{border:0;height:5px;margin:22px auto;width:min(160px,40%);border-top:1px soli
 /* the tools strip stays in view while you scroll; on phones the whole masthead scrolls away, so the page gets the screen */
 @media (min-width:641px){html[data-stick] .mast{position:sticky;top:calc(var(--mast-h,0px) * -1)}}
 .mast{--stage-h:clamp(64px,calc(min(100vw,1280px) / 8.6),148px)}
-.proscenium{position:relative;z-index:2;display:block;height:var(--stage-h);max-width:1280px;margin:0 auto;overflow:hidden;background:var(--lp-sky0);outline:1px solid color-mix(in oklab,var(--fringe),transparent 30%);outline-offset:3px}
 .stage-svg{position:absolute;left:50%;bottom:0;height:100%;width:auto;min-width:100%;transform:translateX(-50%);aspect-ratio:1200/170}
 @media (max-width:640px){.stage-svg{width:auto;height:100%;transform:translateX(-41%)}}
 /* the street's inks: night sky, far roofs, near walls, snow, lamplight */
@@ -370,13 +366,10 @@ hr{border:0;height:5px;margin:22px auto;width:min(160px,40%);border-top:1px soli
 .stage-svg .sv-bar{fill:none;stroke:var(--lp-near)}.stage-svg .sv-holly{fill:none;stroke:#2f6650}
 .stage-svg .sv-glow{fill:var(--lp-gold);opacity:.16}
 .stage-svg .sv-sign{font-family:var(--f-head);font-size:11px;font-weight:700;letter-spacing:.16em;fill:var(--lp-gold)}
-.proscenium{pointer-events:none}
 /* the staves warm the street as Scrooge warms */
 .proscenium .stage-svg{filter:saturate(calc(1 - var(--chill) * 1.2))}
-.proscenium::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 -8px 14px -10px rgba(0,0,0,.5)}
 /* in Fog the street all but goes: a bank of fog across it */
 :root:is([data-theme="fog"],[data-theme="dark"]) .proscenium::after{background:linear-gradient(0deg,rgba(120,128,120,.32),rgba(120,128,120,.12) 60%,rgba(120,128,120,.22))}
-@media (prefers-color-scheme:dark){:root:not([data-theme]) .proscenium::after{background:linear-gradient(0deg,rgba(120,128,120,.32),rgba(120,128,120,.12) 60%,rgba(120,128,120,.22))}}
 
 /* the band: crest, bell, wordmark and Menu on one line; cream on green, like the wrapper of a monthly number */
 .bar{position:relative;z-index:20}
@@ -406,7 +399,6 @@ hr{border:0;height:5px;margin:22px auto;width:min(160px,40%);border-top:1px soli
 .ntab small{display:block;color:var(--muted);font-size:.8em;font-weight:400;font-family:var(--f-body);font-style:italic}
 .ntab kbd{display:none}
 .nt-help{font-style:italic}
-.tsep{width:6px;height:6px;background:var(--band-acc);opacity:.6;margin:0 6px;transform:rotate(45deg)}
 /* the tabs in their groups: a small italic bill heading over each, a gilt rule between */
 .tgrp{display:flex;align-items:center;padding:0 8px;position:relative}
 .tgrp+.tgrp::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:1px;background:color-mix(in oklab,var(--band-ink),transparent 62%)}
@@ -439,7 +431,6 @@ hr{border:0;height:5px;margin:22px auto;width:min(160px,40%);border-top:1px soli
 @media (min-width:1240px){.tabs{display:flex}.menu-btn{display:none!important}}
 /* sixteen pages: a tighter row, so the tabs sit on one line; below 1240px the Menu takes over */
 @media (min-width:1240px){.tabs .ntab{font-size:.92rem;padding:6px 4px}.tabs .ntab::after{left:4px;right:4px}.tgrp{padding:0 7px}}
-
 
 /* the tools strip: a slim light strip under the band, stuck to the top while you scroll. On a phone: Show across the
    top, then four small labelled tools in a row (Step by step, How to use, Search, Settings) */
@@ -562,27 +553,11 @@ button.card:hover{transform:translateY(-3px) rotate(calc(var(--tilt) * -.4deg))}
    head, the title in the Didone, and its rooms listed with dotted leaders like a running order */
 .doors3 .doors{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
 .door{--door-c:var(--port);padding:0;overflow:hidden;border-radius:4px;border:0;background:var(--card);box-shadow:0 0 0 1px var(--rule),0 18px 30px -24px rgba(40,10,20,.6)}
-.door-art{display:block;line-height:0;border-bottom:1px solid var(--rule)}
-.door-art svg{aspect-ratio:300/120}
 .door[data-door="learn"]{--door-c:var(--red)}.door[data-door="practise"]{--door-c:var(--teal)}.door[data-door="exam"]{--door-c:var(--plum)}
-.door-main{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:none;border:0;padding:16px 18px 6px;color:var(--ink);font:inherit;cursor:pointer}
-.door-main b{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.5rem;line-height:1.1;color:var(--door-c)}
-:root:is([data-theme="fog"],[data-theme="dark"]) .door-main b{color:var(--ink)}
-.door-main span{color:var(--muted);font-size:.95rem;line-height:1.45;font-style:italic}
-.door-main:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
-.door-links{list-style:none;margin:0;padding:4px 18px 16px}
-.door-links li{display:flex;align-items:baseline;gap:8px}
-.door-links li::after{content:"›";order:2;color:var(--door-c);font-family:var(--f-ui)}
-.door-links li::before{content:"";flex:1;border-bottom:1px dotted var(--rule-2);order:1;transform:translateY(-.3em)}
-.door-links .link{order:0;min-height:38px;text-align:left;color:var(--ink);text-decoration:none;font-family:var(--f-ui);font-weight:400;font-size:1rem}
-.door-links .link:hover{color:var(--door-c)}
 button.card.door:hover{transform:none}
 /* Where you are: the port glass and a tally */
 .progress-sec .port-level{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;align-items:center}
-.progress-sec .pl-art{grid-row:1/span 2;width:64px}.progress-sec .pl-art svg{width:64px;height:auto}
 .pl-glass .pl-wine{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(max(.02,var(--lv,0)));transition:transform 1.4s cubic-bezier(.3,0,.2,1)}
-.progress-sec .pl-bar{display:none}
-.progress-sec .pl-t{margin:0}
 .tally{list-style:none;margin:16px 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));background:var(--card);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .tally li{box-shadow:0 0 0 .5px var(--rule);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .tally b{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.35rem;line-height:1.1;color:var(--port)}
@@ -590,11 +565,8 @@ button.card.door:hover{transform:none}
 
 .home-title{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.3rem,16.5cqi,6.6rem);line-height:.95;margin:10px 0 12px;color:var(--port);letter-spacing:-.005em;font-variation-settings:"opsz" 36;overflow-wrap:normal;word-break:keep-all}
 .home-title::first-letter{color:var(--red)}
-.tp-dot{color:var(--red)}
-.tp-line{font-family:var(--f-body);font-style:italic;font-size:clamp(1.1rem,2.4vw,1.35rem);margin:0 0 4px;color:var(--ink)}
 .tp-meta{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--muted);font-size:.92rem;margin:0 0 22px}
 .tp-lot{text-align:left;border-top:1px solid var(--rule-2);padding-top:16px;margin-top:8px}
-.tp-lab{font-family:var(--f-body);font-style:italic;color:var(--red);margin:0 0 8px}
 .tp-src{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--muted);font-size:max(var(--fs-min,0px),.86rem);margin:8px 0 10px}
 /* cut-out words for the line of the day: typed strips, pasted at a slant (as in a found poem) */
 .lot-strips{display:flex;flex-wrap:wrap;gap:8px 6px;margin:0;font-family:var(--f-body);font-size:clamp(1.3rem,3.2vw,1.8rem);line-height:1.1}
@@ -615,10 +587,6 @@ button.card.door:hover{transform:none}
 .home-sec>.h3{margin-bottom:12px}
 /* Did you know?: a cutting from a newspaper, torn top and bottom */
 .dyk-sec,.dyk{position:relative;background:var(--card);padding:18px 18px 16px;margin-top:10px;margin-bottom:34px;box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.5deg));border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
-.dyk-sec::before,.dyk-sec::after{content:"";position:absolute;left:-1px;right:-1px;height:12px;background:var(--card);-webkit-mask:var(--art-torn) 0 0/240px 12px repeat-x;mask:var(--art-torn) 0 0/240px 12px repeat-x}
-.dyk-sec::before{top:-11px}.dyk-sec::after{bottom:-11px;transform:scaleY(-1)}
-.dyk-sec .h3{font-family:var(--f-body);font-weight:800;font-size:1.25rem;color:var(--ink);border-bottom:3px double var(--ink);padding-bottom:6px}
-.dyk-sec p{font-size:1.06rem;column-width:min(22em,100%);column-gap:28px;column-rule:1px solid var(--rule)}
 .resume{}
 /* next step: a pair of tickets */
 .nextstep{margin:30px 0 8px;padding-top:16px;border-top:3px double var(--rule-2)}.ns-h{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;margin:0 0 10px;color:var(--port)}
@@ -637,8 +605,6 @@ details.spoil>summary{font-family:var(--f-hand);font-style:italic!important;colo
 .now-use .lh{margin-top:0;font-family:var(--f-poster);font-weight:var(--w-poster);color:var(--red)}
 /* the colophon: the back page of the programme. A small print of the house at night, the school's seal, the imprint */
 .colophon{position:relative;max-width:760px;margin:40px auto 0;padding:0 var(--gutter) 46px;color:var(--muted);font-size:.9rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
-.col-band{width:min(100%,520px);height:auto;margin:0 0 18px;line-height:0;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
-.col-band svg{aspect-ratio:240/96;max-height:150px}
 .col-crest{display:block;border-radius:50%;margin-top:4px}
 .seal{display:block;width:60px;height:60px;background:var(--crest) center/contain no-repeat;transition:transform .25s,filter .35s}
 .col-crest:hover .seal,.col-crest:focus-visible .seal{transform:translateY(-2px) rotate(-3deg)}
@@ -650,9 +616,6 @@ details.spoil>summary{font-family:var(--f-hand);font-style:italic!important;colo
 .col-crest.lit~.col-school .motto,.col-crest:active~.col-school .motto{color:#8e6cc4}
 :root:is([data-theme="fog"],[data-theme="dark"]) :is(.col-crest.lit,.col-crest:active)~.col-school :is(.sc,.motto){color:#c9b2ec}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) :is(.col-crest.lit,.col-crest:active)~.col-school :is(.sc,.motto){color:#c9b2ec}}
-.col-imprint{margin:2px 0;font-size:max(var(--fs-min,0px),.86rem);font-style:italic}.col-imprint span{font-family:var(--f-poster);font-style:normal;font-weight:var(--w-poster);margin-right:6px;color:var(--ink)}
-.col-name{margin:10px 0 2px;max-width:36em;line-height:1.5}
-.col-note{font-size:max(var(--fs-min,0px),.82rem);max-width:36em}
 @media (max-width:640px){.h2{font-size:clamp(1.9rem,9vw,2.4rem)}}
 
 
@@ -667,55 +630,28 @@ details.spoil>summary{font-family:var(--f-hand);font-style:italic!important;colo
 
 /* the cover */
 .prog-cover{position:relative;z-index:2;align-self:start;margin-top:14px;background:var(--band-2);box-shadow:0 30px 44px -28px rgba(30,8,14,.7),0 2px 0 rgba(0,0,0,.2);transform:rotate(calc(var(--tilt) * -1.2deg));transform-origin:100% 50%}
-.prog-cover figure.cover-art{margin:0;max-width:none;padding:0;background:none;box-shadow:none;transform:none;border:0}
-.prog-cover figure.cover-art::before{display:none}
-.poster-set{display:grid;background:var(--band-2)}
-.poster-set .ps{grid-area:1/1;display:block;width:100%;height:auto;aspect-ratio:511/1024;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity 1.3s ease}
-:root:not([data-theme]) .ps-pink,:root[data-theme="candle"] .ps-pink,:root[data-theme="allyear"] .ps-pink{opacity:1}
-:root:is([data-theme="fog"],[data-theme="dark"]) .ps-black{opacity:1}
-@media (prefers-color-scheme:dark){:root:not([data-theme]) .ps-pink{opacity:0}:root:not([data-theme]) .ps-black{opacity:1}}
-:root[data-theme="allyear"] .ps-pink{filter:sepia(.3) saturate(1.25)}
-.pg-price{position:absolute;left:14px;bottom:14px;z-index:3;display:grid;place-items:center;width:62px;height:62px;margin:0;border-radius:50%;background:var(--poster-cream);color:var(--red);box-shadow:0 0 0 2px var(--poster-cream),0 0 0 3.5px var(--red),0 6px 10px -4px rgba(0,0,0,.5);font-family:var(--f-body);font-style:italic;font-size:max(var(--fs-min,0px),.72rem);line-height:1;text-align:center;transform:rotate(calc(var(--tilt) * -9deg))}
-.pg-price b{display:block;font-family:var(--f-bill);font-style:normal;font-weight:400;font-size:1.35rem;letter-spacing:.02em;margin-top:2px}
-@media (max-width:899px){.prog-cover{transform:none;margin-top:0;overflow:hidden}.poster-set .ps{aspect-ratio:4/4.6;object-position:50% 8%}}
 
 /* the inside leaf: card stock, a double printer's rule, everything centred like a bill */
 .prog-leaf{container-type:inline-size;position:relative;z-index:1;align-self:stretch;min-height:100%;padding:40px clamp(20px,5cqi,58px) 34px;text-align:center;background:var(--card);background-image:var(--grain);box-shadow:0 30px 44px -30px rgba(40,10,20,.55);transform-origin:0 50%}
 .prog-leaf::before{content:"";position:absolute;inset:11px;border:3px double var(--rule-2);pointer-events:none}
 .prog-leaf::after{content:"";position:absolute;inset:18px;border:1px solid color-mix(in oklab,var(--rule),transparent 40%);pointer-events:none}
 .prog-leaf>*{position:relative;z-index:1}
-.tp-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--f-body);font-style:italic;color:var(--muted);margin:0 0 20px;padding:0 34px 0 0;font-size:.95rem}
-.tp-greet{color:var(--ink)}
-.tp-ed{font-family:var(--f-bill);font-style:normal;letter-spacing:.06em;color:var(--red)}
-.pg-pres{font-family:var(--f-body);font-style:italic;font-size:1.05rem;color:var(--muted);margin:0}
 .prog .home-title{font-size:clamp(2.3rem,11.5cqi,5rem);line-height:1;margin:4px 0 12px;text-shadow:none;font-variation-settings:"opsz" 36;letter-spacing:-.015em;text-wrap:balance}
 .pg-play{position:relative;font-family:var(--f-body);font-size:clamp(1.02rem,2.6cqi,1.22rem);color:var(--ink);padding:10px 0;margin:0 auto 14px;max-width:34em}
 .pg-play::before,.pg-play::after{content:"";position:absolute;left:12%;right:12%;height:4px;border-top:1px solid var(--red);border-bottom:1px solid var(--red)}
 .pg-play::before{top:0}.pg-play::after{bottom:0}
 .prog .tp-meta{margin-bottom:18px}
-.pg-h{display:flex;align-items:center;gap:14px;justify-content:center;font-family:var(--f-head);font-style:italic;font-weight:600;font-size:1.25rem;color:var(--port);margin:22px 0 12px}
-.pg-h::before,.pg-h::after{content:"";flex:1;max-width:120px;height:0;border-top:1px solid var(--rule-2);box-shadow:0 3px 0 -2px var(--rule-2)}
 /* Tonight's performance: a running order with roman numerals and dotted leaders */
 .pg-run{list-style:none;margin:0 auto;padding:0;max-width:560px;text-align:left}
-.pg-item{display:grid;grid-template-columns:3.2rem 1fr;align-items:baseline;gap:4px 10px;width:100%;padding:11px 8px 12px;border:0;border-bottom:2px dotted var(--rule-2);background:none;color:var(--ink);text-align:left;cursor:pointer;border-radius:0;transition:background .25s}
-.pg-item:hover{background:color-mix(in oklab,var(--card),var(--hl) 70%)}
-.pg-n{font-family:var(--f-bill);font-size:1.7rem;line-height:1;color:var(--red);text-align:right}
-.pg-t b{display:block;font-family:var(--f-head);font-weight:750;font-size:1.28rem;line-height:1.2}
-.pg-t span{display:block;font-style:italic;color:var(--muted);font-size:.95rem;line-height:1.4;margin-top:2px}
-.pg-item.pri{background:color-mix(in oklab,var(--card),var(--hl) 85%)}
-.pg-item.pri b{color:var(--red)}
-.pg-item.pri b::after{content:"";display:inline-block;width:.9em;height:.6em;margin-left:.4em;background:currentColor;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
 /* Your seat */
 .pg-seat{margin:22px auto 4px;max-width:520px;padding:16px 16px 14px;border:1.5px dashed var(--rule-2);border-radius:var(--radius);background:color-mix(in oklab,var(--card),var(--paper) 40%)}
-.pg-sh{font-family:var(--f-head);font-weight:700;font-size:1.05rem;margin:4px 0 6px;color:var(--ink)}
-.pg-seat .seg{margin:0 auto 8px}
 .exl-note{font-size:.9rem;margin:4px auto 12px;max-width:36ch}
 .prog .lamp{position:absolute;right:24px;bottom:22px}
 /* the ribbon: continue where you left off */
 .ribbon{position:absolute;right:42px;top:-1px;z-index:3;width:26px;height:92px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);box-shadow:none}
 button.ribbon{border:0;padding:0;cursor:pointer}
 button.ribbon:hover{height:104px}
-@media (max-width:640px){.ribbon{right:21px;height:70px;width:24px}.prog-leaf{padding:34px 18px 30px}.tp-top{padding-right:30px}}
+@media (max-width:640px){.ribbon{right:21px;height:70px;width:24px}.prog-leaf{padding:34px 18px 30px}}
 
 /* the cast, in order of appearance */
 .prog-cast{grid-column:1/-1;position:relative;padding:8px clamp(14px,3vw,30px) 20px;background:var(--card);background-image:var(--grain);border-top:1px solid var(--rule);box-shadow:0 30px 44px -32px rgba(40,10,20,.5)}
@@ -766,7 +702,6 @@ button.ribbon:hover{height:104px}
 .bk-btn.pri:hover{background:color-mix(in oklab,var(--red),#000 10%)}
 .bk-sh2{font-family:var(--f-head);font-weight:600;font-size:1.2rem;margin:10px 0 8px}
 .bk-card .seg{margin:0 auto 6px}
-.bk-prog{font-family:var(--f-ui);font-size:max(var(--fs-min,0px),.82rem);color:var(--muted);margin:10px 0 12px;padding-top:10px;border-top:1px dotted var(--rule-2)}
 .bk-title{box-shadow:none}
 .bk-hero{margin:6px auto 16px;max-width:300px}
 .bk-hero .cover-art{margin:0 auto;max-width:none}
@@ -784,24 +719,16 @@ button.ribbon:hover{height:104px}
 .cat-head{text-align:center;margin:0 auto 18px;max-width:620px}
 .cat-head .headpiece{width:min(100%,600px);margin:0 auto 6px}
 .cat-h{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2rem,5vw,2.8rem);letter-spacing:.14em;margin:6px 0 0;color:var(--ink)}
-.cat-init{display:inline-grid;place-items:center;width:1.25em;height:1.25em;background:var(--red);color:#fff8ec;letter-spacing:0;box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3.5px #fff8ec}
-.cat-sub{font-family:var(--f-head);font-style:italic;color:var(--muted);margin:6px 0 0}
 .cat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,214px),1fr));border-top:2px solid var(--ink);box-shadow:inset 0 3px 0 -2px var(--ink)}
 .cat li{border-bottom:1px solid var(--rule-2)}
 .cat-e{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;width:100%;height:100%;padding:16px 10px 16px 4px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;transition:background-color .2s}
 .cat-em{width:48px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
 .cat-e:hover{background:color-mix(in oklab,var(--paper),var(--hl) 50%)}
 .cat-e:is(:hover,:focus-visible) .cat-em{transform:rotate(-10deg) scale(1.08)}
-.cat-t b{display:block;font-family:var(--f-head);font-weight:600;font-size:1.22rem;line-height:1.15}
-.cat-t span{display:block;font-family:var(--f-body);font-size:.9rem;color:var(--muted);margin-top:4px;line-height:1.4}
-.cat-e:hover .cat-t b{color:var(--red)}
 /* On this page */
 .otp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 10px;font-size:.95rem}
 .otp-l{font-family:var(--f-ui);font-size:max(var(--fs-min,0px),.78rem);letter-spacing:.04em;color:var(--muted)}
 .otp .link{font-family:var(--f-body)}
-.egg-dots{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
-.egg-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--port)}
-.egg-dots i.on{background:var(--red);border-color:var(--red)}
 #v-home .pg-cast{margin-top:4px}
 
 /* QUOTATIONS and LOOK CLOSER: the base rules. The Tidings look for both (ruled cards, the five lenses round the line,
@@ -838,7 +765,6 @@ dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}
 .x{border-radius:var(--round);padding:6px 14px;min-height:40px;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400}
 .ex-dlg .dlg-top .mono{font-size:.92rem;color:var(--muted);margin:0 0 4px}
 .ex-dlg .h2s{font-size:clamp(1.4rem,4.8vw,1.9rem)}
-.ex-lvl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .ex-q{position:relative;margin:4px 0 10px;padding:18px 18px 16px 30px;font-size:1.32rem;line-height:1.45;background:var(--index);border:1px solid var(--rule);box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.6deg))}
 .ex-q p{margin:0}
 .ex-meta{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:62px;padding-right:90px;margin-bottom:6px}
@@ -847,8 +773,6 @@ dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}
 .ex-box{counter-increment:ex;position:relative;border:1px solid var(--rule);border-top:3px solid var(--index-top);border-radius:2px;padding:12px 14px 12px;background:var(--index);line-height:1.6;box-shadow:var(--lift)}
 .ex-h{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400;font-size:1.06rem;margin:0 0 8px;padding-bottom:6px;border-bottom:1.5px solid var(--index-rule);line-height:1.4;color:var(--ink)}
 .ex-box p,.ex-box li{line-height:1.6}
-.xb-terms{list-style:none;padding:0}.xb-terms li{margin:0 0 .5em}.xb-terms b{font-family:var(--f-head);font-stretch:88%;color:var(--port)}
-.xb-claim{font-weight:600}
 .xb-chain{display:grid;gap:10px}@media (min-width:640px){.xb-chain{grid-template-columns:1fr 1.4fr}}
 .xb-here{}
 .xb-lk{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--rule-2);border-radius:2px;padding:7px 11px;margin:5px 0;line-height:1.4;transition:transform .2s}
@@ -858,9 +782,6 @@ dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}
 .xb-rev .mono{color:var(--red);margin-right:6px}
 .xb-into{margin-top:10px}
 .xb-rv{display:grid;gap:12px}@media (min-width:640px){.xb-rv{grid-template-columns:1fr 1fr}}
-.xb-zoom{margin-top:12px}
-.ex-notes{margin-top:12px}
-.ex-notes .lab{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--ink)}
 .dlg-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--folder-2)}
 .dlg-foot .row{margin:0}
 
@@ -870,7 +791,6 @@ dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}
 @media (min-width:760px){.xp{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"m q i" "l q f" "l a f" "s s s"}}
 .xp-q{grid-area:q;align-self:center;position:relative;padding:12px 6px}
 .xp-q .ex-q{text-align:left}
-.xp-zoomline{font-family:var(--f-hand);font-style:italic;color:var(--muted);font-size:1.02rem;margin:6px 0 0}
 mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m),transparent 65%) 55%);color:inherit;padding:0 2px}
 .xp-l{--lc:var(--l-m);position:relative;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--lc);border-radius:2px;padding:12px 14px 12px 60px;min-height:62px;box-shadow:var(--lift);line-height:1.55}
 .xp-l[data-lens="m"]{grid-area:m;--lc:var(--l-m)}.xp-l[data-lens="i"]{grid-area:i;--lc:var(--l-i)}.xp-l[data-lens="f"]{grid-area:f;--lc:var(--l-f)}.xp-l[data-lens="a"]{grid-area:a;--lc:var(--l-a)}.xp-l[data-lens="l"]{grid-area:l;--lc:var(--l-l)}
@@ -887,10 +807,6 @@ mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m)
 .lmodel{font-family:var(--f-hand);font-style:italic;font-size:1.06rem;line-height:1.45;color:var(--ink);background:color-mix(in oklab,var(--index),var(--lc,var(--gilt)) 10%);border:1px solid color-mix(in oklab,var(--lc,var(--gilt)),transparent 50%);padding:8px 12px;margin:6px 0 0}
 .xp[data-lvl="3"] .xp-l{padding-top:14px;min-height:64px}
 .xp-solo{grid-area:s;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:12px 14px;box-shadow:var(--lift)}
-.ex-help{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 6px}
-.ex-help .seg button{font-size:max(var(--fs-min,0px),.84rem);padding:5px 10px;min-height:34px}
-.xp-note-all{font-family:var(--f-hand);font-style:italic;font-size:1.02rem}
-.ex-beyond-h{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400;font-size:1.1rem;color:var(--port);border-top:1px dashed var(--folder-2);padding-top:12px;margin-top:14px}
 /* the same five lenses as a strip (Exam room, Step by step) and on the Classroom board */
 .lens-strip{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .lens-strip .lens-item{--lc:var(--l-m);position:relative;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--lc);border-radius:2px}
@@ -937,10 +853,6 @@ dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font
 .sil .neg{fill:var(--mount)}
 .sil .acc{fill:var(--liquor)}
 .sil .gold,.sil .glint{fill:var(--gilt)}
-.sil .ring-in{fill:none!important;stroke:var(--gilt)}
-.sil .whisky{fill:var(--whisky)}
-.sil .sepia{fill:var(--sepia)}
-.sil .ph-back{opacity:0}
 .sil-empty ellipse{stroke:currentColor}
 .people{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 .person-card{padding:0;overflow:visible}
@@ -949,7 +861,6 @@ dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font
 .pc-main .mount{margin-bottom:4px}
 .tag{font-family:var(--f-hand);font-style:italic;font-size:1.02rem;line-height:1.35;color:var(--port)}
 .person-card .arc{margin-top:4px}
-.person-card .photo-show{margin:0 14px 14px}
 .role{font-size:1.1rem}
 .arc{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:400}
 .arc-changes{background:var(--hl);color:var(--ink);border-color:var(--gilt)}
@@ -961,15 +872,7 @@ dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font
 .person-top>div{flex:1 1 240px}
 .prop{font-family:var(--f-hand);font-style:italic;font-size:1.08rem;background:var(--hl);display:inline-block;padding:2px 10px;transform:rotate(calc(var(--tilt) * -1deg));border-radius:2px}
 .prop .lab{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--ink)}
-.byact{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
-.byact dt{font-family:var(--f-poster);color:var(--port);white-space:nowrap}
-.byact dd{margin:0}
-@media (max-width:520px){.byact{grid-template-columns:1fr}.byact dd{margin-bottom:8px}}
 .foils{}
-.ring-tok .art-ring,.photo-bar .art-photo,.photo-show .art-photo{width:26px;height:26px;color:var(--gilt-ink)}
-.ring-tok[aria-pressed="true"] .art-ring{color:var(--pri-ink)}
-.photo-bar .btn[aria-pressed="true"] .art-photo{color:var(--pri-ink)}
-.photo-show.done{border-style:dashed;opacity:.85}
 /* the chain of events: a red thread pinned through each card */
 .chain-wrap{margin-top:6px}
 .chain-toggle{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
@@ -1044,8 +947,6 @@ dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font
 /* context: each era opens with a collage (ART.era); 1912 is a newspaper cutting; 1945 a poster; Priestley a wireless talk; the form a playbill */
 .era-art{position:relative;max-width:470px;margin:2px auto 18px;box-shadow:0 18px 30px -18px rgba(30,10,20,.6),0 0 0 1px var(--rule-2);transform:rotate(calc(var(--tilt) * -.6deg))}
 .era-art::after{content:"";position:absolute;right:18px;top:-9px;width:70px;height:18px;background:color-mix(in oklab,var(--hl),transparent 25%);transform:rotate(5deg)}
-figure.poster-art{max-width:260px;margin:0 auto 18px;box-shadow:0 18px 30px -18px rgba(30,10,20,.6),0 0 0 1px var(--rule-2);transform:rotate(calc(var(--tilt) * 1.2deg))}
-@media (min-width:760px){figure.poster-art{float:right;width:230px;margin:0 0 14px 20px}}
 .ctx-list{display:grid;gap:16px}@media (min-width:760px){.ctx-list{grid-template-columns:1fr 1fr}}
 .ctx-card{position:relative;background:var(--card);border:1px solid var(--rule);padding:14px 16px;box-shadow:var(--lift);border-radius:2px}
 .ctx-card .lh{margin-top:0;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;color:var(--ink)}
@@ -1186,7 +1087,6 @@ html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,
 .art-peek .pk-jamb{fill:none}.art-peek .pk-cut{fill:var(--cut)}.art-peek .pk-eye{fill:var(--mount)}.art-peek .pk-stem{stroke:var(--sage-ink)}.art-peek .pk-leaf{fill:var(--sage)}.art-peek .pk-berry{fill:var(--mount);stroke:var(--sage-ink);stroke-width:.6}
 /* the telephone rings */
 .phone-ring{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:110;background:var(--ink);color:var(--paper);border:0;border-radius:var(--round);padding:12px 20px 12px 54px;min-height:48px;font-family:var(--f-ui);font-weight:700;box-shadow:0 12px 30px -8px rgba(0,0,0,.55);max-width:calc(100vw - 32px)}
-.phone-ring::after{content:"";position:absolute;left:14px;top:50%;width:30px;height:30px;margin-top:-15px;background:var(--red);-webkit-mask:var(--art-icon-phone) center/contain no-repeat;mask:var(--art-icon-phone) center/contain no-repeat}
 /* Edna's calling card: a found secret slides in at the foot of the page, small, and goes by itself (src/features/secrets.js) */
 .eggcard{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + var(--dock-h,0px));z-index:120;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:start;width:min(380px,calc(100vw - 24px));padding:12px 10px 12px 12px;background:var(--card);color:var(--ink);border-radius:6px;box-shadow:0 0 0 1px var(--rule-2),0 20px 40px -14px rgba(20,6,10,.55);transform:translateY(calc(100% + 30px));opacity:0;transition:transform .6s cubic-bezier(.2,.9,.25,1.05),opacity .4s}
 .eggcard.in{transform:none;opacity:1}
@@ -1303,7 +1203,6 @@ svg.st path{fill-rule:evenodd}
 .sy-ledger,.sy-book,.sy-books,.sy-tree,.sy-wreath{--wash:var(--wa-cloth)}
 .sy-house{--wash:var(--wa-brick)}
 .sy-nightcap,.sy-scarf,.sy-quill,.sy-paper,.sy-envelope,.sy-card,.sy-calendar,.sy-blackout,.sy-review{--wash:var(--wa-cream)}
-.st .qdoor{--wash:#47664f}.st .qpanel{--wash:#56775d}
 /* the plates have no glow behind them; only the stave covers and the title page keep the lamplight */
 .st-plate:not(.st-act):not(.st-cover) .qglo{display:none}
 /* a dusk plate (the stave covers, the title page): a washed winter sky instead of the paper */
@@ -1347,7 +1246,6 @@ html[data-read="clear"] .st-plate>g{filter:none}
 /* LATER ROOMS AND HOOKS: Morning, folds inside panels, labels, the glossary, mix-ups, debates, timelines, paths, holding Eva */
 /* Morning: the next day. Daylight through the window, the lamp out, the paper a little paler, the decanter empty */
 html[data-morning]{--sky-1:#fff6dc;--sky-2:#bcd6e6;--glow:rgba(255,255,255,0);--pf:0;--chill:12%}
-html[data-morning] .proscenium .scene{filter:saturate(.75) brightness(1.12) sepia(.12)}
 /* folds inside a panel */
 details.fold{border-top:1px dashed var(--rule-2);margin:10px 0 0;padding-top:4px}
 details.fold>summary{cursor:pointer;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--port);min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}
@@ -1392,7 +1290,6 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 /* games, the soon page, teachers */
 .ord-label{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--muted)}.ord-clue{font-style:italic}.ord-right{color:var(--good)}.ord-ans{font-family:var(--f-hand);font-style:italic}
 .ord-grid{display:grid;gap:10px}@media (min-width:760px){.ord-grid{grid-template-columns:1fr 1fr}}
-.led-reading{font-size:.96rem}
 .six{counter-reset:six;list-style:none;padding:0}.six li{counter-increment:six;position:relative;padding-left:2.4em;margin-bottom:.7em}
 .six li::before{content:counter(six);position:absolute;left:0;top:0;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font-family:var(--f-poster);font-size:.9rem;background:var(--pri);color:var(--pri-ink)}
 .plan-steps{padding-left:1.3em}.plan-steps li::marker{font-family:var(--f-poster);color:var(--port)}
@@ -1500,20 +1397,16 @@ details.fold>summary{padding:8px 12px}
 .tr-steps{list-style:none;margin:16px 0 0;padding:0;position:relative}
 .tr-steps::before{content:"";position:absolute;left:33px;top:20px;bottom:20px;border-left:2px dotted var(--red)}
 .tr-step{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;padding:14px 0 14px 88px;border-bottom:1px solid var(--rule);min-height:96px}
-.tr-no{position:absolute;left:0;top:50%;transform:translateY(-50%);width:66px;height:66px;border-radius:50%;border:2px solid var(--red);background:var(--paper,var(--card));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.tr-no b{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:500;font-size:.92rem;color:var(--red)}
-.tr-no small{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.78rem);color:var(--muted)}
 .tr-body h5{margin:0 0 4px;font-family:var(--f-head);font-weight:400;font-size:1.2rem;color:var(--ink)}
 .tr-q{margin:0 0 2px;padding:0;border:0;font-family:var(--f-poster);font-style:italic;font-size:1.18rem;line-height:1.35;color:var(--red)}
 .tr-who{margin:0 0 4px;font-family:var(--f-head);font-style:italic;font-size:max(var(--fs-min,0px),.86rem);color:var(--muted)}
 .tr-says{margin:0;max-width:64ch}
-.tr-go{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .tr-essay{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 14px}
 .tr-essay>div{border:1px solid var(--ink);padding:16px 18px;background:var(--card)}
 .tr-essay h4{margin:4px 0 8px;font-family:var(--f-poster);font-weight:400;font-size:1.35rem}
 .tr-essay p{margin:0 0 8px}
 .tr-qn{font-family:var(--f-poster);font-style:italic;font-size:1.08rem}
-@media (max-width:640px){.tr-row{grid-template-columns:1fr}.tr-lab{margin:0}.tr-step{grid-template-columns:1fr;padding-left:72px;align-items:start}.tr-no{width:54px;height:54px;top:16px;transform:none}.tr-steps::before{left:27px}.tr-go{flex-direction:row;flex-wrap:wrap}.tr-essay{grid-template-columns:1fr}.tr-head{flex-wrap:wrap}.tr-count{text-align:left}}
+@media (max-width:640px){.tr-row{grid-template-columns:1fr}.tr-lab{margin:0}.tr-step{grid-template-columns:1fr;padding-left:72px;align-items:start}.tr-steps::before{left:27px}.tr-essay{grid-template-columns:1fr}.tr-head{flex-wrap:wrap}.tr-count{text-align:left}}
 @media print{.tr-scope{display:none}}
 /* Read the novella: the moments as headings in the text, and the line arrived at from Trace */
 .rd-part{margin:26px 0 10px;font-family:var(--f-head);font-weight:400;font-size:1.2rem;color:var(--ink);border-top:1px solid var(--rule);padding-top:12px}
@@ -1761,23 +1654,13 @@ details.fold>summary{padding:8px 12px}
 /* page titles take focus after a page change (for screen readers); no box round them */
 #main :is(.h2,.home-title)[tabindex="-1"]:focus,#main :is(.h2,.home-title)[tabindex="-1"]:focus-visible{outline:none;box-shadow:none}
 
-
-
 /* Who knows what? */
 
 /* Echoes */
 .echo-pair{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:6px;margin:8px 0 14px}
-.echo-thread svg{width:100%;height:40px;overflow:visible}
-.echo-thread path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:4 5}
-@media (max-width:640px){.echo-pair{grid-template-columns:1fr}.echo-thread{height:30px;transform:rotate(90deg);width:30px;margin:0 auto}}
 
 /* Old line, new question */
 .nq-ask{font-family:var(--f-head);font-weight:700;font-size:1.15em;margin:6px 0 10px}
-.nq-q .q-text p{line-height:2.1}
-.nq-w{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:0 1px;cursor:pointer;border-radius:2px}
-.nq-w:hover{background:color-mix(in oklab,var(--gilt),transparent 75%)}
-.nq-w.on{background:color-mix(in oklab,var(--gilt),transparent 45%)}
-.nq-w.sug{border-bottom-color:var(--red);border-bottom-style:double;border-bottom-width:4px}
 
 /* Does the plan hold together? */
 .bones{margin:12px 0;padding-left:1.4em}.bones li{margin:6px 0}.bones li.gap{color:var(--muted)}
@@ -1802,22 +1685,6 @@ details.fold>summary{padding:8px 12px}
 /* Case board: cork, photographs, index cards and red thread */
 .cb-board{position:relative;padding:18px 14px 26px;border-radius:4px;background:#b98a5a;background-image:radial-gradient(rgba(60,30,10,.35) 1px,transparent 1.4px),radial-gradient(rgba(255,240,210,.25) 1px,transparent 1.4px),var(--grain);
  background-size:7px 7px,11px 11px,auto;box-shadow:inset 0 0 0 8px #6b4426,inset 0 0 0 10px #3e2614;overflow:hidden}
-.cb-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.cb-th{fill:none;stroke:#b3121f;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
-.cb-pin{fill:#e8c35a;stroke:#5a3b0a;stroke-width:1}
-.cb-people{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:26px;position:relative;z-index:1}
-.cb-p{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 10px;background:#fbf7ee;border:0;border-radius:1px;box-shadow:0 3px 6px rgba(0,0,0,.35);cursor:pointer;width:104px;font-family:var(--f-hand);font-style:italic;font-size:.95rem;color:#1d1424}
-.cb-p .mount{width:72px;height:auto}
-.cb-p.on{outline:3px solid var(--red);outline-offset:2px;transform:rotate(-2deg) scale(1.04)}
-.cb-p.pinned{opacity:.85}
-.cb-clues{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));position:relative;z-index:1}
-.cb-c{text-align:left;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.92rem;line-height:1.35;color:#1d1424;padding:12px 12px 14px;border:0;border-radius:1px;cursor:pointer;
- background:#fffdf6;background-image:linear-gradient(transparent 1.3em,rgba(60,90,154,.25) 0);background-size:100% 1.35em;box-shadow:0 3px 6px rgba(0,0,0,.3);transform:rotate(var(--tilt,0deg))}
-.cb-c:disabled{cursor:default;opacity:1}
-.cb-c.pinned{background-color:#fff6e0}
-.cb-when{display:block;font-family:var(--f-hand);font-style:italic;color:#8a1c2b;margin-bottom:4px}
-.cb-tag{display:block;margin-top:8px;font-family:var(--f-hand);font-style:italic;color:#8a1c2b}
-.cb-stamp{position:absolute;right:16px;bottom:10px;z-index:3;margin:0;font-family:var(--f-poster);font-size:1.4rem;color:#b3121f;border:3px solid #b3121f;padding:2px 10px;transform:rotate(-8deg);opacity:.85;mix-blend-mode:multiply;background:transparent}
 
 /* Blackout */
 .bo-who{display:flex;flex-wrap:wrap;margin:0 0 12px}
@@ -1833,40 +1700,15 @@ details.fold>summary{padding:8px 12px}
 .bo-left .lab{display:block}
 
 /* the 1945 poster */
-.pst-ctl{display:grid;gap:6px;justify-items:start;min-width:0}.pst-ctl .seg{flex-wrap:wrap;border-radius:18px;max-width:100%}
-.pst-mots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;justify-self:stretch;min-width:0}@media (max-width:520px){.pst-mots{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pst-mot{min-width:0;justify-content:flex-start;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border:1px solid var(--rule);border-radius:6px;background:var(--card);cursor:pointer;font-family:var(--f-ui);color:var(--ink)}
-.pst-mot span{display:block;width:100%;--lp-paper:#efe1c3;--lp-ink:#1d1424;--lp-red:#c8233a;--lp-gold:#e8b23e;--lp-dusk:#4a3b4a;background:#efe1c3;border-radius:3px;height:84px;overflow:hidden;display:flex;align-items:center;justify-content:center}.pst-mot span>svg{display:block;width:100%;height:100%;max-height:84px}.pst-mot span .mount{display:block;width:56px;height:auto;max-height:76px;margin:0 auto}
-.pst-mot small{font-size:max(var(--fs-min,0px),.74rem);line-height:1.2;text-align:center}
-.pst-mot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--pri);border-color:var(--pri)}
-.pst{--lp-paper:var(--p-bg);--lp-ink:var(--p-ink);--lp-red:var(--p-hi);--lp-gold:#e8b23e;--lp-dusk:color-mix(in oklab,var(--p-ink),var(--p-bg) 45%);--lp-rose:color-mix(in oklab,var(--p-hi),var(--p-bg) 70%)}
-.pst-fig.is-mot{background:none;position:relative;min-height:120px;overflow:hidden}.pst-fig.is-mot>svg{position:absolute;inset:6px 22px;width:calc(100% - 44px);height:calc(100% - 12px)}.pst-ctl .inp{justify-self:stretch}.pst-ctl .lab{margin-top:8px}
-.pst-lines{display:flex;flex-wrap:wrap;gap:6px}.pst-lines .chip{cursor:pointer;font:inherit;font-size:.9em}.pst-lines .chip[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink)}
+.pst-ctl{display:grid;gap:6px;justify-items:start;min-width:0}.pst{--lp-paper:var(--p-bg);--lp-ink:var(--p-ink);--lp-red:var(--p-hi);--lp-gold:#e8b23e;--lp-dusk:color-mix(in oklab,var(--p-ink),var(--p-bg) 45%);--lp-rose:color-mix(in oklab,var(--p-hi),var(--p-bg) 70%)}
 .pst{--p-bg:#efe1c3;--p-ink:#1d1424;--p-hi:#c8233a;margin:0 auto;max-width:420px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 22px;gap:8px;
  background:var(--p-bg);background-image:var(--grain);color:var(--p-ink);box-shadow:var(--lift);border:6px solid var(--p-bg);outline:2px solid var(--p-ink);outline-offset:-12px}
 .pst[data-pal="green"]{--p-bg:#e9e3cc;--p-ink:#1f3d2f;--p-hi:#4c7a4e}
 .pst[data-pal="blue"]{--p-bg:#f2d24b;--p-ink:#1c2a4f;--p-hi:#2f4f9a}
-.pst-top{margin:6px 0 0;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:.85em;letter-spacing:.04em}
-.pst-h{margin:0;font-family:var(--f-poster);font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.02;color:var(--p-hi);overflow-wrap:anywhere}
-.pst-fig{flex:1;align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:0;margin:0 -22px;background:repeating-conic-gradient(from 0deg at 50% 55%,color-mix(in oklab,var(--p-hi),transparent 78%) 0 7deg,transparent 7deg 14deg)}
-.pst-fig .mount{width:clamp(90px,28vw,150px);height:auto;filter:drop-shadow(3px 3px 0 var(--p-hi))}
-.pst-q{margin:0;font-family:var(--f-head);font-weight:800;font-size:1.05em;line-height:1.25}
-.pst-by{font-family:var(--f-hand);font-style:italic;font-size:.95em}
 
 /* the fingerprint hunt */
 .fp{display:inline-flex;vertical-align:middle;width:22px;height:28px;padding:0;margin-left:4px;border:0;background:none;color:var(--muted);opacity:.32;cursor:pointer;border-radius:3px}
-.fp svg,.fp-ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.fp:hover,.fp:focus-visible{opacity:.75}
-.fp.got{color:var(--red);opacity:.55}
-.fp-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.fp-list li{display:flex;gap:10px;align-items:center}.fp-list li.got{color:var(--muted)}
-.fp-ic{display:inline-block;width:18px;height:22px;flex:none;color:var(--muted)}.fp-list li.got .fp-ic{color:var(--red)}
 .warrant{max-width:440px;margin:0 auto;padding:16px 18px;background:#f4ecd8;background-image:var(--grain);color:#1d1424;border:2px solid #23365e;border-radius:8px;box-shadow:var(--lift)}
-.wr-top{margin:0;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:#23365e}
-.wr-h{margin:2px 0 10px;font-family:var(--f-poster);color:#23365e}
-.wr-body{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center}.wr-body .mount{width:90px;height:auto}
-.wr-name{font-family:var(--f-hand);font-style:italic;font-size:1.4rem;margin:0;border-bottom:1px solid #23365e}
-.wr-sig{font-family:var(--f-hand);font-style:italic;text-align:right;margin:8px 0 0}
 
 /* Resources shelf */
 .shelf{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
@@ -1875,9 +1717,6 @@ details.fold>summary{padding:8px 12px}
 
 /* motion, off under Calmer motion and reduced motion */
 @media (prefers-reduced-motion:no-preference){
- :root:not([data-calm]) .cb-th.new{stroke-dasharray:1;stroke-dashoffset:1;animation:cf-draw .9s ease-out forwards}
- :root:not([data-calm]) .fp.new{animation:cf-dust 1.2s ease-out}
- :root:not([data-calm]) .cb-stamp{animation:cf-stamp .5s cubic-bezier(.3,1.6,.6,1) both}
  :root:not([data-calm]) .bo-w{transition:background-color .25s,color .25s}
 }
 @keyframes cf-draw{to{stroke-dashoffset:0}}
@@ -1955,9 +1794,7 @@ div.era-art{max-width:min(260px,70%);margin:4px auto 18px}
    and prefers-reduced-motion; at rest everything is already in its final place, so nothing is lost. */
 /* the curtain rises once a visit */
 html[data-curtain="rising"] .curtain{animation:td-rise 1.45s cubic-bezier(.62,0,.22,1) .15s both}
-html[data-curtain="rising"] .curtain-r{animation-delay:.22s}
 @keyframes td-rise{0%{transform:translateY(0) scaleY(1)}12%{transform:translateY(0) scaleY(1.01)}100%{transform:translateY(-101%) scaleY(1)}}
-html[data-curtain="rising"] .proscenium{animation:td-houselights 1.6s ease-out backwards}
 @keyframes td-houselights{0%,60%{filter:brightness(.35)}100%{filter:brightness(1)}}
 /* the doorbell: the bell jumps on its spring, the push glows */
 html[data-bell] .bell .bell-b{animation:td-ring .7s ease-out;transform-box:fill-box;transform-origin:50% 0}
@@ -1971,7 +1808,6 @@ html[data-bell] .bell::after{animation:td-ripple .7s ease-out}
    No white burst, no strobing, nothing faster than a slow breath. */
 html[data-dim] body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:#140a0e;animation:td-dim 2.4s ease-in-out both}
 @keyframes td-dim{0%,100%{opacity:0}40%,60%{opacity:.22}}
-html[data-dim] .proscenium{filter:brightness(.7);transition:filter 1s ease}
 /* a timer ends: the clock face rocks twice, gently */
 html[data-clock="strike"] .clock{animation:td-strike 2.2s ease-in-out;display:inline-block}
 @keyframes td-strike{0%,50%,100%{transform:rotate(0)}12%,62%{transform:rotate(-4deg)}25%,75%{transform:rotate(3deg)}}
@@ -1986,16 +1822,11 @@ html[data-clock="strike"] .clock{animation:td-strike 2.2s ease-in-out;display:in
 @keyframes td-pin{from{opacity:0;transform:translateX(-10px) rotate(-2deg)}to{opacity:1;transform:none}}
 /* the photograph turns over: there is only pencil on the back */
 .art-photo .ph-back{opacity:0}
-.art-photo .ph-turn{transform-box:fill-box;transform-origin:50% 50%}
-.photo-bar .btn:hover .ph-turn,.photo-bar .btn[aria-pressed="true"] .ph-turn,.photo-show:hover .ph-turn,.photo-show:focus-visible .ph-turn{animation:td-turn 1.3s ease-in-out}
-.photo-bar .btn:hover .ph-front,.photo-bar .btn[aria-pressed="true"] .ph-front,.photo-show:hover .ph-front,.photo-show:focus-visible .ph-front{animation:td-front 1.3s steps(1,end)}
-.photo-bar .btn:hover .ph-back,.photo-bar .btn[aria-pressed="true"] .ph-back,.photo-show:hover .ph-back,.photo-show:focus-visible .ph-back{animation:td-back 1.3s steps(1,end)}
 @keyframes td-turn{0%,100%{transform:scaleX(1)}25%{transform:scaleX(0)}50%{transform:scaleX(1)}75%{transform:scaleX(0)}}
 @keyframes td-front{0%{opacity:1}25%{opacity:0}75%{opacity:1}}
 @keyframes td-back{0%{opacity:0}25%{opacity:1}75%{opacity:0}}
 /* the ring catches the light */
 .ring-tok .glint,.sil .glint{transform-box:fill-box;transform-origin:50% 50%}
-.ring-tok:hover .glint,.ring-tok[aria-pressed="true"] .glint{animation:td-twinkle 1.4s ease-in-out infinite}
 @keyframes td-twinkle{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.25) rotate(45deg);opacity:1}}
 /* hover life on the mounts: the frame swings on its nail, and each prop does its one thing */
 :is(.pc-main:hover,.pc-main:focus-visible) .mount,.mount.big:hover{animation:td-sway 1.8s ease-in-out}
@@ -2010,9 +1841,6 @@ html[data-clock="strike"] .clock{animation:td-strike 2.2s ease-in-out;display:in
 @keyframes td-lid{0%,100%{transform:none}30%,55%{transform:rotate(-62deg)}}
 :is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .p-tumbler{transform-origin:100% 100%;animation:td-drink 1.6s ease-in-out}
 @keyframes td-drink{0%,100%{transform:none}40%,60%{transform:translate(2px,-4px) rotate(22deg)}}
-:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .ph-card{transform-origin:50% 50%;animation:td-turn 1.6s ease-in-out}
-:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .sil .ph-front{animation:td-front 1.6s steps(1,end)}
-:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .sil .ph-back{animation:td-back 1.6s steps(1,end)}
 :is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .p-tray{transform-origin:80% 50%;animation:td-tray 1.4s ease-in-out}
 @keyframes td-tray{0%,100%{transform:none}25%{transform:rotate(-3deg)}50%{transform:rotate(2deg)}75%{transform:rotate(-1deg)}}
 @keyframes td-march{to{stroke-dashoffset:-11.2}}
@@ -2021,7 +1849,6 @@ html[data-clock="strike"] .clock{animation:td-strike 2.2s ease-in-out;display:in
 /* the telephone shivers on the sideboard, and on the button */
 
 .phone-ring:not([hidden]){animation:td-call 2s ease-in-out infinite}
-.phone-ring::after{animation:td-shiver .6s ease-in-out infinite}
 @keyframes td-shiver{0%,100%{translate:0 0}25%{translate:-1px 0}75%{translate:1px 0}}
 @keyframes td-call{0%,100%{transform:translateX(-50%) rotate(0)}10%{transform:translateX(-50%) rotate(-1.5deg)}20%{transform:translateX(-50%) rotate(1.5deg)}30%{transform:translateX(-50%) rotate(0)}}
 /* small kindnesses */
@@ -2047,21 +1874,14 @@ details.panel[open]>:not(summary){animation:td-unfold .3s ease-out}
 /* the gaslight breathes; lit windows come on one at a time; the red thread draws itself in */
 .lp .an-glow{animation:td-breathe 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes td-breathe{0%,100%{opacity:.82;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
-.lp .an-win{animation:td-win 1.4s ease-out both;animation-delay:calc(.35s + var(--i,0) * .45s)}
 @keyframes td-win{from{opacity:.15}to{opacity:1}}
-.lp .an-th{animation:td-draw 2.4s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(.3s + var(--i,0) * .5s)}
 @keyframes td-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.lp .an-smoke{animation:td-smoke 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes td-smoke{0%,100%{transform:translateY(0) scale(1);opacity:.5}50%{transform:translateY(-4px) scale(1.06);opacity:.3}}
-.lp .an-sway{animation:td-sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
 @keyframes td-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-.lp .an-ring{animation:td-ringw 3.2s ease-out infinite;animation-delay:calc(var(--i,0) * .3s)}
 @keyframes td-ringw{0%,55%,100%{opacity:0}15%{opacity:1}}
-.lp .an-flick{animation:td-flame 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes td-flame{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.05) skewX(-2deg)}}
 /* the cover assembles like a toy theatre: the house rises into place, then the man walks up to the gate */
 .cov-home .cv-house{animation:td-flat 1.2s cubic-bezier(.2,.8,.2,1) both}
-.cov-home .cv-man{animation:td-walk 2.6s cubic-bezier(.3,0,.2,1) .6s both}
 @keyframes td-flat{from{transform:translate(172px,350px) scale(1.7)}to{transform:translate(172px,330px) scale(1.7)}}
 @keyframes td-walk{from{opacity:0;transform:translate(172px,452px) scale(1.05)}to{opacity:1;transform:translate(172px,436px) scale(.9)}}
 /* the stage: the pendulum swings; the clock's hands creep */
@@ -2262,7 +2082,6 @@ details.panel>summary::before{min-width:1.8em;padding:0;background:none!importan
 .cat-h{letter-spacing:.01em;font-weight:500;font-size:clamp(1.9rem,4.4vw,2.5rem)}
 .cat-em{width:44px}
 .cat-e{grid-template-columns:44px 1fr}
-.cat-t b{font-weight:500}
 
 /* ---------- quotations: an index card, the speaker named in colour ---------- */
 .quote::before,.quote::after{display:none}
@@ -2415,11 +2234,6 @@ html[data-view="steps"] .bar-in{padding-bottom:10px}
 .ex-set>summary::-webkit-details-marker{display:none}
 .ex-set>summary::before{content:"+";font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--red);width:12px}
 .ex-set[open]>summary::before{content:"−"}
-.ex-set-h{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.78rem);color:var(--ink)}
-.ex-set-now{font-family:var(--f-body);font-style:italic;font-size:.9rem;color:var(--muted)}
-.ex-set[open]>summary .ex-set-now{display:none}
-.ex-set .ex-lvl{margin:2px 0 8px}
-.ex-set .ex-help{margin:0 0 10px}
 
 /* EASE (12 Nov 2026), from a side-by-side walk through Hereafter and Commonplace: less header, a wider page, quotation
    cards in a grid, and less to read at Must know.
@@ -2433,16 +2247,8 @@ html[data-view="steps"] .bar-in{padding-bottom:10px}
 .mast{--stage-h:72px}
 .bar-in{row-gap:4px}
 .bar-in>.tabs{order:10}
-.bar-in .proscenium{order:4;flex:none;align-self:center;margin:2px 0 2px auto;height:var(--stage-h);width:auto;aspect-ratio:1200/170;max-width:none;
- border-radius:2px;outline:1px solid color-mix(in oklab,var(--fringe),transparent 35%);outline-offset:3px;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
-.bar-in .proscenium .stage-svg{left:0;top:0;bottom:auto;width:100%;height:100%;min-width:0;min-height:0;transform:none}
 @media (min-width:900px) and (max-width:1179px){.mast{--stage-h:60px}}
 /* below 900px the Menu button takes the brand's row, so the stage is a strip of its own, the room's middle band */
-@media (max-width:899px){
- .bar-in .proscenium{order:6;flex:1 1 100%;width:100%;height:auto;aspect-ratio:1200/170;max-height:64px;margin:2px 0 4px;outline-offset:2px}
- .bar-in .proscenium .stage-svg{left:50%;top:50%;width:100%;height:auto;transform:translate(-50%,-50%);aspect-ratio:1200/170}
-}
-@media (max-width:640px){.bar-in .proscenium{max-height:52px}}
 
 /* ---------- the tabs on one row; Menu below 1180px ---------- */
 @media (min-width:900px) and (max-width:1179px){.tabs{display:none!important}.menu-btn{display:inline-flex!important}}
@@ -2462,7 +2268,6 @@ html[data-view="steps"] .bar-in{padding-bottom:10px}
 main{max-width:1280px}
 .subnav,.crumbs{max-width:1280px}
 .view .panel :is(p,li,dd):not(.quote *,.cards *,.chain *,.hp-start *),.view>p,.view .lede{max-width:78ch}
-.view .byact.by3 dd{max-width:none}
 
 /* ---------- quotation cards: a grid of compact cards, then Show all ---------- */
 .quotes{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px 16px;align-items:start}
@@ -2483,8 +2288,6 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 
 /* ---------- a person, act by act: three columns side by side ---------- */
 .byact.by3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 24px}
-.byact.by3 .ba{border-top:2px solid var(--rule-2);padding-top:8px;min-width:0}
-.byact.by3 dt{margin:0 0 4px}
 
 /* ---------- How to use: three first moves, numbered, as admission tickets ---------- */
 .hp-start{list-style:none;padding:0;margin:4px 0 22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
@@ -2530,9 +2333,6 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .pmap .map-wrap{max-width:520px}
 .pmap .people-map{width:100%;height:auto;display:block}
 .pmap .map-node text{font-size:15px}
-
-.pmap-who{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-family:var(--f-head);font-size:1.15rem}
-.pmap-who .pmap-mount{width:44px;flex:none}
 .pmap .rel-list{margin:0 0 8px;padding-left:1.1em;font-size:.92rem}
 @media (max-width:720px){.pmap{grid-template-columns:1fr}.pmap .map-node text{font-size:19px}}
 
@@ -2656,7 +2456,6 @@ details.panel>summary{min-height:48px}
 .pm2 .rel-love,.rl2 [data-kind="love"] .rl-swatch{stroke:var(--red);background:var(--red)}.pm2 .rel-love{stroke-dasharray:2 4;stroke-linecap:round}
 .pm2 .rel-care,.rl2 [data-kind="care"] .rl-swatch{stroke:var(--gilt,#b8923a);background:var(--gilt,#b8923a)}
 .pm2 .map-node>circle{fill:var(--card,#fffaf0);stroke:var(--ink);stroke-width:1.4}
-.pm2 .map-node .mn-in{fill:none;stroke:var(--rule-2);stroke-width:.8}
 .pm2 .map-node.on>circle:first-child{stroke:var(--red);stroke-width:3}
 .pm2 .map-node.faint{opacity:.45}
 .pm2 .map-node text{font-family:var(--f-poster);font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--card,#fffaf0);stroke-width:5px;stroke-linejoin:round}
@@ -2867,7 +2666,6 @@ dialog.ex-dlg{max-width:min(1120px,calc(100vw - 24px))}
 .mo-list{list-style:none;margin:0;padding:0;display:grid;gap:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:24px}
 .mo{display:grid;grid-template-columns:48px auto minmax(0,1fr);grid-template-rows:auto auto auto;gap:0 10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule-2);padding:10px 2px 12px;color:var(--ink);cursor:pointer}
 .mo:hover b{color:var(--red)}
-.mo-sym{grid-row:1/span 3;align-self:start;width:46px;height:46px}.mo-sym svg{width:100%;height:100%}
 .mo-n{font-family:var(--f-mono);font-variant-caps:normal;font-size:max(var(--fs-min,0px),.8rem);color:var(--red)}
 .mo b{font-family:var(--f-poster);font-weight:500;font-size:1.08rem}
 .mo-s{grid-column:2/-1;font-size:.92rem;color:var(--muted);line-height:1.45;margin-top:2px}
@@ -2995,8 +2793,6 @@ header.head{position:relative}
 .scr-orn .qk,.scr-orn .qplat{stroke-width:2.4}
 .scr-star{fill:var(--gilt)}
 .scr-tree.lit .scr-fir{opacity:1}
-.scr-cap{margin:0;font-size:.9rem;line-height:1.4;color:var(--muted)}
-.scr-cap b{color:var(--ink);font-weight:600}
 
 /* ---------- Title page on a phone: the title first, then Start here ---------- */
 @media (max-width:899px){.book .bk-title{order:-1}.book .bk-cover{order:1}}
@@ -3150,8 +2946,6 @@ html[data-read="clear"] .tabs .ntab{font-family:var(--f-ui)}
  .cat{grid-template-columns:1fr 1fr}
  .cat-e{grid-template-columns:30px 1fr;gap:8px;padding:10px 6px 10px 2px;align-items:center}
  .cat-em{width:30px}
- .cat-t b{font-size:1.02rem}
- .cat-t span{display:none}
 }
 
 /* ---------- a stave's hidden scrap sits beside the cover, not on it (the turkey was in the Stave V sky) ---------- */
@@ -4917,6 +4711,28 @@ html[data-calm] .mw *{animation:none!important}
 html[data-calm] .cx-at *{transition:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){.cx-at *{transition:none!important;animation:none!important}}
 @media print{.cx-atp svg{filter:none}.pq-pic,.pqr-pic,.qg-pic{display:none}.qg{grid-template-columns:1fr}.qg-h{position:static}.pq-focus.pic{display:block}}
+
+/* Round twelve: Long and short (features/icicles.js), How warm is Scrooge? (features/warm.js), common mix-ups that open */
+.icy-pic{border:1px solid var(--rule-2);background:linear-gradient(#4d626d,#7d939c);overflow:hidden}.icy svg{display:block;width:100%;height:auto}
+.icy-i{fill:#e6f0f3;stroke:#2b3a42;stroke-width:.8;cursor:pointer;transition:fill .15s}.icy-i:hover{fill:#fff}.icy-i.on{fill:#e4b95c}.icy-snow{fill:#fdfaf1;stroke:#2b3a42;stroke-width:1}
+.icy input[type=range]{display:block;min-height:34px;margin:4px 0 2px}.icy-j{margin:0 0 10px}
+.icy-n{margin:0 0 4px;color:var(--muted)}.icy-n b{color:var(--ink);margin-right:8px}.icy-q{margin:0 0 8px;font-family:var(--f-poster);font-size:1.12rem;line-height:1.45;max-height:11.6em;overflow-y:auto}
+.xs.ic-lit{box-shadow:inset 0 -2px 0 var(--gilt);background:color-mix(in oklab,var(--gilt),transparent 78%)}
+.wm-r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 22px;max-width:980px;margin:10px 0 8px}
+.wm-h{text-align:center;min-width:0}.wm-l{margin:0 0 4px;font-family:var(--f-poster);font-size:1.05rem}.wm-p svg{display:block;width:100%;height:auto}
+.wm-st{fill:#c9bd9f;stroke:#33322e}.wm-sh{fill:#e2d6b7;stroke:#33322e}.wm-in{fill:#2f2c28}.wm-gl{fill:#e8a94a;opacity:.28}.wm-c{fill:#7c2f22;stroke:#1d1a17;stroke-width:1}.wm-bar{fill:none;stroke:#8c8a80;stroke-width:2.4;stroke-linecap:round}
+.wm-fl{transform-origin:60px 108px;transition:transform .5s cubic-bezier(.3,.1,.3,1.3)}.wm-f1{fill:#e4b95c}.wm-f2{fill:#c8552f}
+.wm-p.un{opacity:.55}
+.wm-b{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}.wm-b .btn{min-width:38px;padding-inline:0;justify-content:center;font-size:1.2rem}.wm-b b{min-width:1.4em;font-family:var(--f-poster);font-size:1.35rem}
+.wm-s{margin:6px 0 10px;font-style:italic}.wm-t{border-top:1px solid var(--rule-2);padding-top:14px;max-width:980px}.wm-t .matrix{width:auto;margin:0 0 14px}.wm-t .matrix :is(td,th){text-align:center;padding:5px 14px}.wm-t .matrix tbody th{text-align:left}.wm-t td.far{outline:2px solid var(--red);outline-offset:-2px;font-weight:700}
+.wm-q{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:8px 0 14px}.wm-q .opt[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+@media (max-width:640px){.wm-r{gap:8px}.wm-b{flex-direction:column-reverse;gap:4px}.wm-b .btn{min-height:40px;width:100%}.wm-l{font-size:.95rem}.wm-t .matrix :is(td,th){padding:5px 6px;font-size:.92rem}}
+.fixes .fix{padding:0;box-shadow:none}.fix summary{display:grid;gap:4px;padding:12px 16px;cursor:pointer;list-style:none}.fix summary::-webkit-details-marker{display:none}.fix .fix-wrong{margin:0;text-decoration:none;color:var(--ink);font-family:var(--f-poster);font-size:1.15rem;line-height:1.4}
+.fix-ask{color:var(--red);font-size:.95rem}.fix details[open] .fix-wrong{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red)}.fix details[open] .fix-ask{display:none}.fix .fix-right{padding:0 16px 14px}
+@media (min-width:900px){.fixes{grid-template-columns:1fr 1fr;align-items:start}}
+html[data-calm] :is(.wm-fl,.icy-i){transition:none}
+@media (prefers-reduced-motion:reduce){.wm-fl,.icy-i{transition:none}}
+@media print{.fix details>*{display:block!important}.wm-b .btn,.icy input,.icy-j{display:none}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -7192,6 +7008,9 @@ const DEBATES=[
 
 const FIXES=[
 {wrong:"Scrooge only begins to change at his gravestone.",right:"He regrets the carol singer and wants to speak to Bob in Stave 2, and worries about Tim in Stave 3."},
+{wrong:"The Spirits change Scrooge by magic.",right:"They show him things. Scrooge does the crying, the asking and the promising for himself."},
+{wrong:"Fred can afford to be cheerful, because he is rich.",right:"Scrooge tells him, “You’re poor enough.” Fred is cheerful because he does not measure Christmas in money."},
+{wrong:"The last words of the book are spoken by Tiny Tim.",right:"The narrator says them, and gives Tim the credit: “as Tiny Tim observed”. Tim has said his blessing at dinner in Stave 3."},
 {wrong:"The Cratchits have enough because they are happy.",right:"The dress is remade, the dinner is eked out and Tim may die. Happiness and scarcity are both there."},
 {wrong:"There are only three ghosts in the book.",right:"Three Christmas Spirits, plus Marley and the wandering spirits Scrooge sees from his window."},
 {wrong:"The future proves that Tim dies.",right:"The future is conditional. The narrator tells us in Stave 5 that Tim did not die."},
@@ -11241,6 +11060,16 @@ const CRITICS=[
  use:"Scrooge is “laughing and crying in the same breath”, which might make us doubt him, so Dickens looks ahead: it was “always said of him” that he kept Christmas well."}
 ];
 
+/* How warm is Scrooge? (features/warm.js): for each stave, lines a pupil could use to argue for a number, some for a high one and some for a
+   low one. Word for word in the novella; they need not be in the bank. 25 Dec 2026. */
+const WARM={
+1:["Are there no prisons?","It’s not my business","Speak comfort to me, Jacob!"],
+2:["Poor boy!","I should like to have given him something","say a word or two to my clerk","Haunt me no longer!"],
+3:["tell me if Tiny Tim will live","if you have aught to teach me, let me profit by it","overcome with penitence and grief","Have they no refuge or resource?"],
+4:["Let me see some tenderness connected with a death","I am not the man I was.","I will honour Christmas in my heart, and try to keep it all the year.","Why show me this, if I am past all hope!"],
+5:["I’ll raise your salary, and endeavour to assist your struggling family","he was a second father","A great many back-payments are included in it","Will you let me in, Fred?"]
+};
+
 /* Without the fact, with the fact (Context, one card at a time). For each CONTEXT id: m the moment whose picture stands beside it, line a line from it,
    without: a fair first reading by somebody who does not know the fact (never a silly one). The reading with the fact is the card's own why;
    now is a sentence to put first where why talks about something wider. 25 Dec 2026. */
@@ -12169,7 +11998,7 @@ function cameoPlay(){
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["moments","key"],person:["about","first"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"],extract:["micro","tele"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["moments","key"],person:["about","first"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["warm"],trace:["thread","detail"],extract:["micro","tele"]};
 const PNOTES=typeof PANEL_NOTES!=="undefined"?PANEL_NOTES:{};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
@@ -12481,7 +12310,7 @@ VIEWS.people=()=>{
   ${nextStep([["Play Who said it?","Match the line to the speaker.",`data-go="games.who"`],["Order the story","Put Scrooge’s life in order, then as Dickens tells it.",`data-go="games.order"`]])}`};
 /* the people map at the top of People: tap a figure to see only their ties, then open their page */
 const peopleMapHTML=()=>{const sel=V.mapSel||"scrooge",rels=REL.filter(r=>r.a===sel||r.b===sel);
-  return `<div class="pmap"><div class="map-wrap">${relationMap(sel)}</div><div class="pmap-side" role="status"><p class="kick">Ties</p><h4 class="pmap-name">${esc(whoName(sel))}</h4><ul class="rel-list rl2">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><i class="rl-swatch" aria-hidden="true"></i><span><b>${esc(whoName(r.a===sel?r.b:r.a))}</b><small>${esc(r.label)}</small></span></li>`).join("")||`<li class="note">No ties drawn for ${esc(whoFirst(sel))} yet.</li>`}</ul><p class="row">${PERSON(sel)?goBtn("person."+sel,"Open "+whoFirst(sel)+"’s page","sm pri"):""}${goBtn("arcs","Arcs and the full key","sm")}</p></div></div>`};
+  return `<div class="pmap"><div class="map-wrap">${relationMap(sel)}</div><div class="pmap-side" role="status"><p class="kick">Ties</p><h4 class="pmap-name">${esc(whoName(sel))}</h4><ul class="rel-list rl2">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><i class="rl-swatch" aria-hidden="true"></i><span><b>${esc(whoName(r.a===sel?r.b:r.a))}</b><small>${esc(r.label)}</small></span></li>`).join("")||`<li class="note">No ties drawn for ${esc(whoFirst(sel))} yet.</li>`}</ul><p class="row">${PERSON(sel)?goBtn("person."+sel,"Open "+whoFirst(sel)+"’s page","sm pri"):""}${goBtn("arcs..map","The full map and its key","sm")}</p></div></div>`};
 VIEWS.person=a=>{
   const p=PERSON(a);if(!p)return `${head("Characters","Not found")}${empty("That character is not in this guide yet","Try the list of characters.")}${goBtn("people","Characters")}`;
   const i=PPL.indexOf(p),prev=PPL[i-1],next=PPL[i+1],foil=foilOf(p);
@@ -12565,7 +12394,7 @@ function dykSlip(r){
   const html=`<aside class="dyk-slip" aria-label="Did you know?">${dykSym(d)}<div><p class="dyk-h">Did you know?</p><p>${d.title?`<b>${esc(d.title)}.</b> `:""}${rich(d.text)}</p></div></aside>`;
   const ns=$(".nextstep",m);if(ns)ns.insertAdjacentHTML("beforebegin",html);else m.insertAdjacentHTML("beforeend",html)}
 /* common mix-ups: {wrong, right} */
-const fixHTML=f=>`<li class="fix"><p class="fix-wrong"><span class="badge lab-note">Mix-up</span> ${rich(f.wrong||"")}</p><p class="fix-right"><b>Better:</b> ${cover(rich(f.right||""))}</p></li>`;
+const fixHTML=f=>`<li class="fix"><details><summary><span class="fix-wrong">${rich(f.wrong||"",{plain:true})}</span><span class="fix-ask">What would you say instead?</span></summary><p class="fix-right"><b>Better:</b> ${rich(f.right||"")}</p></details></li>`;
 const ctxCard=c=>`<article class="ctx-card" data-era="${esc(c.era)}">${plateArt("ctx."+c.id,"ctx-plate")}<h4 class="lh">${esc(c.title)} <span class="ao-tag">AO3</span></h4><p class="fact">${rich(c.fact||"")}</p>${c.why?`<p class="why"><b>Why it matters in the novella:</b> ${rich(c.why)}</p>`:""}</article>`;
 /* ---------- Context, as Hereafter's (Daisy, 12 Dec 2026): tabs (Cards, Common mix-ups, Did you know?), a search and one-tap
    era filters, then a list of cards beside one open card (or All cards). Each card: its plate, the facts, “So what? How it
@@ -12603,7 +12432,7 @@ VIEWS.context=()=>{
   const seen=CTX.filter(c=>nb("ctxseen."+c.id)).length,got=CTX.filter(c=>cxMark(c.id)===3).length;
   const tab=(k,l,sub)=>`<button type="button" class="cx-tab" role="tab" data-act="cxTab" data-k="${k}" aria-selected="${V.cx.tab===k}">${l}<small>${sub}</small></button>`;
   let body="";
-  if(V.cx.tab==="fixes")body=FXS.length?`<p class="note">Things pupils often get wrong about the novella, each with a better version. Say the better version before you tap to check it.</p><ul class="list fixes">${FXS.map(fixHTML).join("")}</ul>`:empty("No mix-ups written yet");
+  if(V.cx.tab==="fixes")body=FXS.length?`<p class="note">None of these is right, and all of them turn up in essays. Put each one right in your head, then open it to compare.</p><ul class="list fixes">${FXS.map(fixHTML).join("")}</ul>`:empty("No mix-ups written yet");
   else if(V.cx.tab==="dyk")body=dyk.length?`<ul class="list dyk">${dyk.map(dykHTML).join("")}</ul>`:empty("Nothing here yet");
   else{const L=cxList();let cur=L.find(c=>c.id===V.cx.cur)||L[0];
     const chips=`<div class="cx-filt"><label class="sr" for="cx-q">Search the context cards</label><input class="inp cx-q" id="cx-q" type="search" data-in="cxQ" value="${esc(V.cx.q||"")}" placeholder="Search the cards"><span class="cx-chips" role="group" aria-label="Which context">${[["","All"]].concat(eras.map(([k])=>[k,cxEraLab(k)])).map(([k,l])=>`<button type="button" class="qchipf" data-act="cxEra" data-k="${esc(k)}" aria-pressed="${V.cx.era===k}">${esc(l)}</button>`).join("")}</span>
@@ -13774,7 +13603,8 @@ VIEWS.arcs=()=>{
   const on=isObj(V.arcOn)?V.arcOn:(V.arcOn=Object.fromEntries(ARCS_L.map(a=>[a.who,true])));
   const sel=V.mapSel||"",rels=REL.filter(r=>!sel||r.a===sel||r.b===sel);
   const who=V.arcWho&&ARCS_L.find(a=>a.who===V.arcWho)?V.arcWho:(ARCS_L[0]&&ARCS_L[0].who),A=ARCS_L.find(a=>a.who===who);
-  return `${head(SITE.text,"Arcs and the map","How each character changes, and who is tied to whom. Both are readings: they are ways of seeing the novella, and not measurements of it.")}
+  return `${head(SITE.text,"Arcs and the map","How each character changes, and who is tied to whom. Start with your own view of Scrooge, then compare it.")}
+  ${typeof warmBox==="function"?panel("warm","How warm is Scrooge?",warmBox()):""}
   ${panel("arcs","How far do they care for others?",ARCS_L.length?`<p class="advice-label"><span class="badge lab-note">One reading, not a measurement</span> Zero is caring for no one but yourself. Ten is treating everyone as a fellow-passenger. You are meant to disagree with some of these numbers, and say why.</p>
    <div class="row arc-pick" role="group" aria-label="Who to show">${ARCS_L.map(a=>`<button type="button" class="tog" data-act="arcTog" data-who="${a.who}" aria-pressed="${!!on[a.who]}" data-who-c="${a.who}">${esc(a.label)}</button>`).join("")}</div>
    <div class="arc-two"><div class="arc-wrap">${arcChart(on)}<ol class="arc-key">${ARC_ST.map((s,i)=>`<li><b>${i+1}</b> ${esc(s)}</li>`).join("")}</ol></div>
@@ -14139,14 +13969,14 @@ function xPaper(x,f){const picks=xPicks(x.id),ph=xPhrase(f),P=xPq(f),A=x.pq&&PQ(
    <p class="xp-lead"><b>Read the following extract from Stave ${romanN(+x.n)} of <i>A Christmas Carol</i> and then answer the question that follows.</b></p>
    <p class="xp-ctx"><span class="lab">At this point in the novella</span> ${esc(x.ctx)}</p>
    <div class="xp-cols"><div class="xp-text">${body}</div>${xGloss(x).length?`<details class="xp-gl"${innerWidth>760?" open":""}><summary class="lab">Glossary (${xGloss(x).length})</summary><dl>${xGloss(x).map(([w,m])=>`<div><dt>${esc(w)}</dt><dd>${esc(m)}</dd></div>`).join("")}</dl></details>`:""}</div>
-   <div class="xpq-q">${P?`<p><b>${rich(P.q,{plain:true})}</b></p><p>Write about:</p><ul>${P.bullets.map(b=>`<li>${rich(b,{plain:true})}</li>`).join("")}</ul>`:`<p><b>Starting with this extract, explore how Dickens presents ${esc(ph)} in <i>A Christmas Carol</i>.</b></p><p>Write about:</p><ul><li>how Dickens presents ${esc(ph)} in this extract</li><li>how Dickens presents ${esc(ph)} in the novella as a whole.</li></ul>`}<p class="xp-m">[30 marks]</p></div></div>`}
+   <div class="xpq-q">${P?`<p><b>${rich(P.q,{plain:true})}</b></p><p>Write about:</p><ul>${P.bullets.map(b=>`<li>${rich(b,{plain:true})}</li>`).join("")}</ul>`:`<p><b>Starting with this extract, explore how Dickens presents ${esc(ph)} in <i>A Christmas Carol</i>.</b></p><p>Write about:</p><ul><li>how Dickens presents ${esc(ph)} in this extract</li><li>how Dickens presents ${esc(ph)} in the novel as a whole.</li></ul>`}<p class="xp-m">[30 marks]</p></div></div>`}
 /* the telescope: the thread's moments before and after the extract */
 function xTele(x,f){const [k,id]=xFocusKind(f),steps=traceSteps(k,id).filter(st=>st.part&&st.act!=="p");
   const at=st=>st.act*1e4+st.part.pi,lo=+x.n*1e4+x.from,hi=+x.n*1e4+x.to;
   const before=steps.filter(st=>at(st)<lo).slice(-3),after=steps.filter(st=>at(st)>hi).slice(0,3);
   const li=st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says;return `<li><p class="xt-ref"><b>${esc(st.ref)}</b> ${esc(st.moment)}</p><p class="xt-q">${qchip(st.q)}</p>${says?`<p class="xt-s">${rich(says)}</p>`:""}</li>`};
   const col=(t,l)=>`<div class="xt-col"><p class="lab">${t}</p>${l.length?`<ol class="xt-list">${l.map(li).join("")}</ol>`:`<p class="note">Nothing on this thread ${t==="Before the extract"?"comes before":"comes after"} it. Use the other side, or try another focus.</p>`}</div>`;
-  return `<p class="note">These moments come before and after this extract on the ${esc(xPhrase(f))} thread. Use at least two: one that sets the extract up, one it leads to.</p><div class="xt-cols">${col("Before the extract",before)}${col("After the extract",after)}</div><p class="row">${goBtn("trace."+k+"."+id,"Follow the whole thread in Trace","sm")}</p>`}
+  return `<p class="note">These moments come before and after this extract, and each has something to say about ${esc(xPhrase(f))}. Use at least two: one that sets the extract up, one it leads to.</p><div class="xt-cols">${col("Before the extract",before)}${col("After the extract",after)}</div><p class="row">${goBtn("trace."+k+"."+id,"Follow the whole thread in Trace","sm")}</p>`}
 /* the list: a reader's own extract, the papers, then practice; an old practice extract only where there is work saved on it */
 const xOpts=x=>{const o=(e,t)=>`<option value="${e.id}"${e.id===x.id?" selected":""}>${esc(t)}</option>`,g=(l,L)=>L.length?`<optgroup label="${l}">${L.join("")}</optgroup>`:"";
   return (x.own?o(x,x.title):"")+g("From the exam papers",XTR.filter(e=>e.pq).map(e=>o(e,PQ(e.pq).year+": "+e.title+" (Stave "+e.n+")")))+g("For practice",XTR.filter(e=>!e.pq&&(!e.old||e.id===x.id||nb("ext."+e.id))).map(e=>o(e,"Stave "+e.n+": "+e.title)))};
@@ -14167,6 +13997,7 @@ VIEWS.extract=(a,b)=>{
   ${frAllowed(x.n)?`<div class="xs2" data-side="${V.xside==="w"?"w":"t"}"><div class="xs2-b" role="group" aria-label="Show the extract or your work">${xSideBtn("t","The extract")}${xSideBtn("w",picks.length?`Your work (${picks.length})`:"Your work")}</div>
   <div class="xs2-t" role="region" aria-label="The extract and the question" tabindex="0">${xPaper(x,f)}</div><div class="xs2-w">
   ${panel("micro","Microscope: pick up to three quotations",`<p class="note">Tap sentences in the extract to pick them. Look for a word that carries the idea, a list, an image, a question or a change of mood. Then say what each one shows.</p>${pickedHTML}`)}
+  ${typeof icBox==="function"?panel("shape","Long and short: the shape of its sentences",icBox(x)):""}
   ${panel("tele","Telescope: connect it to the whole novella",xTele(x,f))}
   ${panel("arg","Argument: answer the question in a sentence or two",`<ul class="xa-frames"><li>Dickens presents ${esc(xPhrase(f))} as ___, but ___.</li><li>In this extract ___; across the novella this becomes ___.</li><li>The obvious reading is ___; it is complicated by ___.</li></ul>${ta("notes.ext."+x.id+".arg","My argument…",3,"Your argument")}`)}
   ${panel("write","Write: about 50 minutes in the exam",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Section B has one question; allow about 50 minutes for it, planning first, and protect the same for Shakespeare.</p>${clockHTML("x45",50,"")}${ta("notes.ext."+x.id+".essay","Write your answer here. Start with your argument, not a stock opening.",14,"Your answer")}<p class="note"><span id="x-wc">${wcount(nb("ext."+x.id+".essay"))}</span> words. Kept in this browser only.</p>
@@ -14615,7 +14446,7 @@ VIEW_GAMES.thennow=()=>{
   const st=gstate("thennow",tnStart),rounds=Math.floor(TN_L.length/TN_N);
   if(st.r>=rounds){const b=(nb("play.thennow")||{}).best;return `${gameHead("Then and now","")}<section class="panel flat gend"><p class="big">${st.miss?st.miss+(st.miss===1?" slip":" slips"):"No slips"}</p><p>${TN_L.length} lines from Stave 1, and Stave 5 has an answer to each of them.${b!=null?` Your best is ${b===0?"no slips":b+(b===1?" slip":" slips")}.`:""}</p>
     <label class="lab" for="${fid("notes.thennow_line")}">Which pair would you use in an essay, and why?</label>${ta("notes.thennow_line","I would use … because Dickens …",3,"The pair you would use")}
-    <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="thennow">Play again</button>${goBtn("arcs","See the arcs")}${goBtn("games","All games")}</div></section>`}
+    <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="thennow">Play again</button>${goBtn("arcs..arcs","See the arcs")}${goBtn("games","All games")}</div></section>`}
   const ids=st.list.slice(st.r*TN_N,st.r*TN_N+TN_N),left=ids.filter(id=>!st.done[id]);if(!st.sel||st.done[st.sel])st.sel=left[0]||"";
   const wait=shuffleStable(left,7+st.r);
   return `${gameHead("Then and now",`Stave 5 answers Stave 1. Choose a line from Stave 1, then find the line that answers it. Sheet ${st.r+1} of ${rounds}.`)}
@@ -15650,6 +15481,75 @@ ACT.mwPick=b=>{const T=mwNow();if(T.done!=="")return;T.done=b.dataset.k;T.n++;if
 ACT.mwStep=()=>{const T=mwNow();mwSet(T.i+5);mwDraw(".mw-ch button")};
 /* from a word in the glossary to its scene */
 ACT.mwOpen=b=>{mwSet(mwAll().findIndex(m=>m.id===b.dataset.k),{mode:"watch"});const p=$("#mw").closest("details");if(p)p.open=true;mwDraw('[data-act="mwPlay"]');$("#mw").scrollIntoView({block:"center",behavior:S.calm||matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+/* ================= LONG AND SHORT =================
+   On Extract to essay: every sentence of the extract as an icicle, as long as its number of words. Slide along them (or press one) and the
+   sentence is read out in place and lit in the extract. The longest, the shortest and the sharpest drop from long to short are buttons.
+   All of it is counted from the text, so it works on any extract, a reader's own as well. Nothing is kept: V.ice {id, i}. */
+const icW=s=>(s.match(/[A-Za-z’'-]*[A-Za-z][A-Za-z’'-]*/g)||[]).length;
+const icOf=x=>xSent(x).map(o=>({k:o.k,s:o.s,w:icW(o.s)})).filter(o=>o.w);
+/* the sharpest drop: the pair of neighbours where a short sentence (eight words or fewer) follows the longest one before it */
+const icDrop=L=>{let b=-1,d=14;L.forEach((o,i)=>{if(i&&o.w<=8&&!/:$/.test(o.s)&&L[i-1].w-o.w>d){d=L[i-1].w-o.w;b=i}});return b};
+const icSay=(L,i)=>{const o=L[i],p=L[i-1],av=L.reduce((s,x)=>s+x.w,0)/L.length;
+ if(o.w<=8&&p&&p.w-o.w>14)return "A short sentence after a long one. It is hard to miss: what does Dickens want you to stop and see?";
+ if(o.w<=8)return "Short sentences stand out. What does this one make you notice, or feel?";
+ if(o.w>=40)return "A long sentence can pile up details, follow a thought as it runs on, or keep you waiting. Which is happening here?";
+ return o.w>av?"Longer than most in this extract. What is it busy describing?":"An ordinary length. Slide along to one that stands out."};
+const icPart=(L,i)=>{const o=L[i];return `<p class="icy-n"><b>Sentence ${i+1} of ${L.length}</b> ${o.w} word${o.w===1?"":"s"}</p><blockquote class="icy-q">${esc(o.s)}</blockquote><p>${icSay(L,i)}</p>`};
+function icBox(x){const L=icOf(x);if(L.length<5)return "";
+ const mx=Math.max(...L.map(o=>o.w)),mn=Math.min(...L.map(o=>o.w)),lo=L.findIndex(o=>o.w===mx),sh=L.findIndex(o=>o.w===mn),dr=icDrop(L);
+ if(!V.ice||V.ice.id!==x.id||V.ice.i>=L.length)V.ice={id:x.id,i:dr>0?dr:sh};
+ const W=640,st=W/L.length,w=Math.min(26,st*.86),h=n=>14+(n/mx)*150,f=n=>Math.round(n*10)/10;
+ const ice=L.map((o,i)=>{const X=f(st*(i+.5)),H=f(h(o.w)),a=f(w/2);return `<path class="icy-i${i===V.ice.i?" on":""}" data-act="icAt" data-i="${i}" d="M${f(X-a)} 14H${f(X+a)}Q${f(X+a*.7)} ${f(14+H*.55)} ${X} ${f(14+H)}Q${f(X-a*.7)} ${f(14+H*.55)} ${f(X-a)} 14Z"/>`}).join("");
+ let snow="M0 4";for(let a=0;a<16;a++)snow+=`Q${a*40+20} ${a%2?-3:9} ${a*40+40} 4`;
+ const jump=[[lo,"The longest"],[sh,"The shortest"]].concat(dr>0&&dr!==sh?[[dr,"The sharpest change"]]:[]);
+ return `<div class="icy" id="ic"><p class="note">Every sentence in the extract is an icicle, as long as its number of words. Slide along them.</p>
+  <div class="icy-pic"><svg viewBox="0 0 ${W} 184" aria-hidden="true" focusable="false">${ice}<path class="icy-snow" d="${snow}V20Q${W/2} 14 0 20Z"/></svg></div>
+  <label class="sr" for="ic-r">Choose a sentence</label><input type="range" id="ic-r" data-in="icR" min="1" max="${L.length}" step="1" value="${V.ice.i+1}" aria-valuetext="Sentence ${V.ice.i+1}, ${L[V.ice.i].w} words">
+  <p class="row icy-j">${jump.map(([i,t])=>`<button type="button" class="btn sm" data-act="icAt" data-i="${i}">${t}</button>`).join("")}</p>
+  <div class="icy-t" role="status">${icPart(L,V.ice.i)}</div></div>`}
+const icNow=()=>XT(ROUTE.a)||XT(nb("ext.last"))||XTR[0];
+function icGo(i,from){const x=icNow(),L=icOf(x),b=$("#ic");if(!b||!L[i])return;V.ice={id:x.id,i};
+ $$(".icy-i",b).forEach((p,j)=>p.classList.toggle("on",j===i));$(".icy-t",b).innerHTML=icPart(L,i);
+ const r=$("#ic-r");r.setAttribute("aria-valuetext","Sentence "+(i+1)+", "+L[i].w+" words");if(from!=="r")r.value=i+1;
+ $$("#main .xs.ic-lit").forEach(s=>s.classList.remove("ic-lit"));const s=$(`#main .xs[data-k="${L[i].k}"]`);
+ /* light it in the extract, and bring it into view there when the extract scrolls by itself */
+ if(s){s.classList.add("ic-lit");const t=s.closest(".xs2-t");if(t&&t.scrollHeight>t.clientHeight+4){const a=s.getBoundingClientRect(),c=t.getBoundingClientRect();if(a.top<c.top||a.bottom>c.bottom)t.scrollTop+=a.top-c.top-60}}}
+ACT.icAt=b=>icGo(+b.dataset.i);
+IN.icR=t=>icGo(+t.value-1,"r");
+/* ================= HOW WARM IS SCROOGE? =================
+   At the top of Arcs and the map (#arcs): five hearths, one for the end of each stave. The pupil puts coal on until each fire is as warm as
+   Scrooge is towards other people, from 0 to 10. Only then does this guide's own number show (ARCS), with the stave where the two differ
+   most, a line to choose from it and a sentence to write. Kept under U.notes: warm.v {1..5: n}, warm.line, warm_why. */
+const WM_A=()=>ARCS_L.find(a=>a.who==="scrooge");
+const wmVals=()=>{const o=nb("warm.v")||{};return [1,2,3,4,5].map(n=>o[n]==null?null:+o[n])};
+const WM_SAY=["No fire at all.","A single coal.","A few coals, and no flame.","Smoking, but not out.","A small flame.","Half warm.","Warm if you stand close.","A good fire.","The room is warm.","Warm in every corner.","A mighty blaze."];
+/* one hearth: v coals on the bar, and a flame that grows with them */
+const wmHearth=v=>{const n=v||0,k=n<4?0:.16+n*.087,coal=Array.from({length:n},(_,i)=>{const r=i<4?0:i<7?1:i<9?2:3,c=[0,4,7,9][r],w=[4,3,2,1][r];return `<ellipse cx="${60+(i-c-(w-1)/2)*13}" cy="${107-r*8}" rx="6.600" ry="4.800" class="wm-c"/>`}).join("");
+ return `<svg viewBox="0 0 120 124" aria-hidden="true" focusable="false"><path class="wm-st" d="M8 14H112V122H8Z"/><path class="wm-sh" d="M2 4H118V15H2Z"/><path class="wm-in" d="M22 28H98V122H22Z"/>${n?`<circle class="wm-gl" cx="60" cy="96" r="${10+n*4.6}"/>`:""}
+  <g class="wm-fl" style="transform:scale(${k})"><path class="wm-f1" d="M60 26C68 46 90 56 90 82C90 100 76 108 60 108S30 100 30 82C30 64 42 58 46 44C51 54 52 62 55 66C60 54 56 40 60 26Z"/><path class="wm-f2" d="M60 62C66 72 74 78 74 90C74 100 68 106 60 106S46 100 46 90C46 80 56 74 60 62Z"/></g>${coal}<path class="wm-bar" d="M24 114H96M24 119H96"/></svg>`};
+const wmOne=(n,v)=>`<div class="wm-h" data-n="${n}" role="group" aria-label="The end of Stave ${n}">
+  <p class="wm-l">Stave ${n}</p><div class="wm-p${v==null?" un":""}">${wmHearth(v)}</div>
+  <div class="wm-b"><button type="button" class="btn" data-act="wmCoal" data-n="${n}" data-d="-1" aria-label="Stave ${n}: take a coal off"${!v?" disabled":""}>−</button><b aria-live="polite">${v==null?"?":v}</b><button type="button" class="btn" data-act="wmCoal" data-n="${n}" data-d="1" aria-label="Stave ${n}: put a coal on"${v===10?" disabled":""}>+</button></div></div>`;
+/* the stave to talk about: where the two readings are furthest apart, or, if they nearly agree, where the pupil's own fire grows most */
+const wmTalk=(V_,A)=>{const d=V_.map((v,i)=>Math.abs(v-A.pts[i].v)),m=Math.max(...d);if(m>1)return {n:d.indexOf(m)+1,far:true};
+ const g=V_.map((v,i)=>i?v-V_[i-1]:-1),b=Math.max(...g);return {n:g.indexOf(b)+1,far:false}};
+function wmAfter(v){const A=WM_A(),T=wmTalk(v,A),i=T.n-1,g=A.pts[i],ls=(typeof WARM!=="undefined"&&WARM[T.n])||[],cur=nb("warm.line");
+ const line=ls.includes(cur)?cur:"";
+ return `<div class="wm-t"><table class="matrix"><thead><tr><td></td>${v.map((_,k)=>`<th scope="col">Stave ${k+1}</th>`).join("")}</tr></thead><tbody><tr><th scope="row">You</th>${v.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th scope="row">This guide</th>${A.pts.map((p,k)=>`<td${k===i&&T.far?` class="far"`:""}>${p.v}</td>`).join("")}</tr></tbody></table>
+  <h4 class="lh">${T.far?`You and this guide differ most at the end of Stave ${T.n}`:`You nearly agree. Your fire grows most in Stave ${T.n}`}</h4>
+  <p>${T.far?`You said ${v[i]}, and this guide says ${g.v}. Its reason:`:"This guide’s reason for its number there:"} ${rich(g.why)}</p>
+  <p><b>${T.far?"Which line would you use to argue for your own number?":"Which line proves it best?"}</b></p>
+  <div class="wm-q">${ls.map(q=>`<button type="button" class="opt" data-act="wmLine" data-q="${esc(q)}" aria-pressed="${q===line}">“${esc(q)}”</button>`).join("")}</div>
+  ${line?`<label class="lab" for="wm-w">Now say it as a sentence</label>${ta("notes.warm_why","By the end of Stave "+T.n+", Dickens shows that Scrooge …, because …",3,"Your sentence about how far Scrooge has changed")}<p class="note">Neither number is right or wrong. The reason is what earns marks.</p>`:""}</div>`}
+function warmBox(){const A=WM_A();if(!A||A.pts.length!==5||![1,2,3,4,5].every(frAllowed))return "";const v=wmVals(),left=v.filter(x=>x==null).length,all=!left;
+ return `<div id="wm" class="warm"><p class="note">How warmly does he treat other people at the end of each stave? Put coal on each fire: none for a man who cares only for himself, ten for one who cares for everybody.</p>
+  <div class="wm-r">${v.map((x,i)=>wmOne(i+1,x)).join("")}</div>
+  <div role="status"><p class="wm-s">${esc(wmSay(v))}</p></div>${all&&V.wmShow?wmAfter(v):all?`<p><button type="button" class="btn pri" data-act="wmShow">Compare with this guide</button></p>`:""}</div>`}
+const wmSay=v=>{const n=V.wmN,left=v.filter(x=>x==null).length;return n&&v[n-1]!=null?"Stave "+n+": "+WM_SAY[v[n-1]]+(left?" "+left+" still to light.":""):left===5?"All five fires are out. Start with Stave 1.":left?left+" still to light.":"All five are lit."};
+const wmDraw=sel=>{const b=$("#wm");if(!b)return;b.outerHTML=warmBox();let f=sel&&$("#wm "+sel);if(f&&f.disabled)f=$("#wm "+sel.replace(/data-d="(-?1)"/,(_,d)=>`data-d="${-d}"`));if(f)try{f.focus({preventScroll:true})}catch(e){}};
+ACT.wmCoal=b=>{const n=+b.dataset.n,v=wmVals()[n-1],to=Math.max(0,Math.min(10,(v==null?0:v)+(+b.dataset.d)));nbSet("warm.v."+n,to);saveSoon();V.wmN=n;wmDraw(`[data-act="wmCoal"][data-n="${n}"][data-d="${b.dataset.d}"]`)};
+ACT.wmShow=()=>{V.wmShow=true;wmDraw(".wm-q button")};
+ACT.wmLine=b=>{nbSet("warm.line",b.dataset.q);saveSoon();wmDraw('.wm-q [aria-pressed="true"]')};
 /* ================= A WHOLE LESSON =================
    #lesson            six lessons of fifty minutes, one for each stave and one on answering a question (LESSONS, src/content/lessons.js)
    #lesson.<n>        the plan: what an adult who has never read the novella needs, the six steps, and a page to print
@@ -15801,7 +15701,7 @@ VIEWS.letter=()=>{const G=ltGot(),n=G.length,left=LTR.filter(x=>!G.includes(x));
 const nbPq=id=>PQ(id)?pqName(PQ(id)):"",nbQ=id=>QUOTE(id)?"“"+QUOTE(id).text.slice(0,34)+(QUOTE(id).text.length>34?"…":"")+"”":"";
 /* [path in U.notes, the tool's name, its page, what one key stands for] */
 const NB_FROM=[["plan2","Essay planner","write.plan",nbPq],["openers_text","First sentences","write.open",nbPq],["leap_text","Out of the extract","write.leap",nbPq],["finish","Finish the sentence","people",k=>(PERSON(k)||{}).name||""],["ledger_text","Strike a balance","write.ledger",k=>(BLC.find(x=>x.id===k)||{}).say||""],["slips_text","A paragraph in slips","write.slips",k=>(SLP.find(x=>x.id===k)||{}).next||""],["fade_text","Lose the frame","write.fade",k=>(FDE.find(x=>x.id===String(k).slice(0,-1))||{}).t||""],["drc","Draft and revise","write.drc",nbPq],["worked","Worked examples","write.worked",nbPq],["up_text","Sentence upgrade","write.upgrade",()=>""],["foldin_text","Fold in the context","write.context",()=>""],["aocheck","AO check","write.check",()=>""],
- ["ext","Extract to essay","extract",id=>(EXTRACTS.find(x=>x.id===id)||{}).title||""],["pick","Pick the evidence","games.pick",nbPq],["eight.say","Eight for the tree","games.eight",nbPq],["cards","Postcards","games.cards",nbQ],["ladder","Climb the ladder","games.ladder",()=>""],["thennow_line","Then and now","games.thennow",()=>""],["fifteen_line","Fifteen shillings a week","games.fifteen",()=>""],["blackout_why","Blackout","games.blackout",()=>""],["carol_verse","A verse of your own","games.carol",()=>""],
+ ["warm_why","How warm is Scrooge?","arcs",()=>""],["ext","Extract to essay","extract",id=>(EXTRACTS.find(x=>x.id===id)||{}).title||""],["pick","Pick the evidence","games.pick",nbPq],["eight.say","Eight for the tree","games.eight",nbPq],["cards","Postcards","games.cards",nbQ],["ladder","Climb the ladder","games.ladder",()=>""],["thennow_line","Then and now","games.thennow",()=>""],["fifteen_line","Fifteen shillings a week","games.fifteen",()=>""],["blackout_why","Blackout","games.blackout",()=>""],["carol_verse","A verse of your own","games.carol",()=>""],
  ["elbow_say","At your elbow","games.elbow",()=>""],["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["snr.ans","Test soon: one sentence","soon",nbPq],["snr.plan","Test soon: plan","soon",k=>{const [id,x]=String(k).split("_");return nbPq(id)+", "+({a:"my answer",b:"the extract",c:"another stave",d:"and another"}[x]||"")}],["snr.para","Test soon: paragraph","soon",nbPq],["letter_reply","Reply to Scrooge","letter",()=>""]];
 const nbText=o=>typeof o==="string"?(/\s/.test(o.trim())?[o.trim()]:[]):isObj(o)?Object.values(o).flatMap(nbText):[];
 function nbWritten(){return NB_FROM.flatMap(([path,name,go,key])=>{const o=nb(path);if(!o)return [];

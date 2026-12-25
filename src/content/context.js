@@ -72,6 +72,9 @@ const DEBATES=[
 
 const FIXES=[
 {wrong:"Scrooge only begins to change at his gravestone.",right:"He regrets the carol singer and wants to speak to Bob in Stave 2, and worries about Tim in Stave 3."},
+{wrong:"The Spirits change Scrooge by magic.",right:"They show him things. Scrooge does the crying, the asking and the promising for himself."},
+{wrong:"Fred can afford to be cheerful, because he is rich.",right:"Scrooge tells him, “You’re poor enough.” Fred is cheerful because he does not measure Christmas in money."},
+{wrong:"The last words of the book are spoken by Tiny Tim.",right:"The narrator says them, and gives Tim the credit: “as Tiny Tim observed”. Tim has said his blessing at dinner in Stave 3."},
 {wrong:"The Cratchits have enough because they are happy.",right:"The dress is remade, the dinner is eked out and Tim may die. Happiness and scarcity are both there."},
 {wrong:"There are only three ghosts in the book.",right:"Three Christmas Spirits, plus Marley and the wandering spirits Scrooge sees from his window."},
 {wrong:"The future proves that Tim dies.",right:"The future is conditional. The narrator tells us in Stave 5 that Tim did not die."},

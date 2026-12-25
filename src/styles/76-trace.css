@@ -38,20 +38,16 @@
 .tr-steps{list-style:none;margin:16px 0 0;padding:0;position:relative}
 .tr-steps::before{content:"";position:absolute;left:33px;top:20px;bottom:20px;border-left:2px dotted var(--red)}
 .tr-step{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;padding:14px 0 14px 88px;border-bottom:1px solid var(--rule);min-height:96px}
-.tr-no{position:absolute;left:0;top:50%;transform:translateY(-50%);width:66px;height:66px;border-radius:50%;border:2px solid var(--red);background:var(--paper,var(--card));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.tr-no b{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-weight:500;font-size:.92rem;color:var(--red)}
-.tr-no small{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.78rem);color:var(--muted)}
 .tr-body h5{margin:0 0 4px;font-family:var(--f-head);font-weight:400;font-size:1.2rem;color:var(--ink)}
 .tr-q{margin:0 0 2px;padding:0;border:0;font-family:var(--f-poster);font-style:italic;font-size:1.18rem;line-height:1.35;color:var(--red)}
 .tr-who{margin:0 0 4px;font-family:var(--f-head);font-style:italic;font-size:max(var(--fs-min,0px),.86rem);color:var(--muted)}
 .tr-says{margin:0;max-width:64ch}
-.tr-go{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .tr-essay{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 14px}
 .tr-essay>div{border:1px solid var(--ink);padding:16px 18px;background:var(--card)}
 .tr-essay h4{margin:4px 0 8px;font-family:var(--f-poster);font-weight:400;font-size:1.35rem}
 .tr-essay p{margin:0 0 8px}
 .tr-qn{font-family:var(--f-poster);font-style:italic;font-size:1.08rem}
-@media (max-width:640px){.tr-row{grid-template-columns:1fr}.tr-lab{margin:0}.tr-step{grid-template-columns:1fr;padding-left:72px;align-items:start}.tr-no{width:54px;height:54px;top:16px;transform:none}.tr-steps::before{left:27px}.tr-go{flex-direction:row;flex-wrap:wrap}.tr-essay{grid-template-columns:1fr}.tr-head{flex-wrap:wrap}.tr-count{text-align:left}}
+@media (max-width:640px){.tr-row{grid-template-columns:1fr}.tr-lab{margin:0}.tr-step{grid-template-columns:1fr;padding-left:72px;align-items:start}.tr-steps::before{left:27px}.tr-essay{grid-template-columns:1fr}.tr-head{flex-wrap:wrap}.tr-count{text-align:left}}
 @media print{.tr-scope{display:none}}
 /* Read the novella: the moments as headings in the text, and the line arrived at from Trace */
 .rd-part{margin:26px 0 10px;font-family:var(--f-head);font-weight:400;font-size:1.2rem;color:var(--ink);border-top:1px solid var(--rule);padding-top:12px}

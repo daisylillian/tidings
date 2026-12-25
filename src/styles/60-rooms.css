@@ -19,8 +19,6 @@
 /* context: each era opens with a collage (ART.era); 1912 is a newspaper cutting; 1945 a poster; Priestley a wireless talk; the form a playbill */
 .era-art{position:relative;max-width:470px;margin:2px auto 18px;box-shadow:0 18px 30px -18px rgba(30,10,20,.6),0 0 0 1px var(--rule-2);transform:rotate(calc(var(--tilt) * -.6deg))}
 .era-art::after{content:"";position:absolute;right:18px;top:-9px;width:70px;height:18px;background:color-mix(in oklab,var(--hl),transparent 25%);transform:rotate(5deg)}
-figure.poster-art{max-width:260px;margin:0 auto 18px;box-shadow:0 18px 30px -18px rgba(30,10,20,.6),0 0 0 1px var(--rule-2);transform:rotate(calc(var(--tilt) * 1.2deg))}
-@media (min-width:760px){figure.poster-art{float:right;width:230px;margin:0 0 14px 20px}}
 .ctx-list{display:grid;gap:16px}@media (min-width:760px){.ctx-list{grid-template-columns:1fr 1fr}}
 .ctx-card{position:relative;background:var(--card);border:1px solid var(--rule);padding:14px 16px;box-shadow:var(--lift);border-radius:2px}
 .ctx-card .lh{margin-top:0;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;color:var(--ink)}
@@ -161,7 +159,6 @@ html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,
 .art-peek .pk-jamb{fill:none}.art-peek .pk-cut{fill:var(--cut)}.art-peek .pk-eye{fill:var(--mount)}.art-peek .pk-stem{stroke:var(--sage-ink)}.art-peek .pk-leaf{fill:var(--sage)}.art-peek .pk-berry{fill:var(--mount);stroke:var(--sage-ink);stroke-width:.6}
 /* the telephone rings */
 .phone-ring{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:110;background:var(--ink);color:var(--paper);border:0;border-radius:var(--round);padding:12px 20px 12px 54px;min-height:48px;font-family:var(--f-ui);font-weight:700;box-shadow:0 12px 30px -8px rgba(0,0,0,.55);max-width:calc(100vw - 32px)}
-.phone-ring::after{content:"";position:absolute;left:14px;top:50%;width:30px;height:30px;margin-top:-15px;background:var(--red);-webkit-mask:var(--art-icon-phone) center/contain no-repeat;mask:var(--art-icon-phone) center/contain no-repeat}
 /* Edna's calling card: a found secret slides in at the foot of the page, small, and goes by itself (src/features/secrets.js) */
 .eggcard{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + var(--dock-h,0px));z-index:120;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:start;width:min(380px,calc(100vw - 24px));padding:12px 10px 12px 12px;background:var(--card);color:var(--ink);border-radius:6px;box-shadow:0 0 0 1px var(--rule-2),0 20px 40px -14px rgba(20,6,10,.55);transform:translateY(calc(100% + 30px));opacity:0;transition:transform .6s cubic-bezier(.2,.9,.25,1.05),opacity .4s}
 .eggcard.in{transform:none;opacity:1}

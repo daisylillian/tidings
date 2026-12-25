@@ -36,7 +36,6 @@ details.panel>summary{min-height:48px}
 .pm2 .rel-love,.rl2 [data-kind="love"] .rl-swatch{stroke:var(--red);background:var(--red)}.pm2 .rel-love{stroke-dasharray:2 4;stroke-linecap:round}
 .pm2 .rel-care,.rl2 [data-kind="care"] .rl-swatch{stroke:var(--gilt,#b8923a);background:var(--gilt,#b8923a)}
 .pm2 .map-node>circle{fill:var(--card,#fffaf0);stroke:var(--ink);stroke-width:1.4}
-.pm2 .map-node .mn-in{fill:none;stroke:var(--rule-2);stroke-width:.8}
 .pm2 .map-node.on>circle:first-child{stroke:var(--red);stroke-width:3}
 .pm2 .map-node.faint{opacity:.45}
 .pm2 .map-node text{font-family:var(--f-poster);font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--card,#fffaf0);stroke-width:5px;stroke-linejoin:round}

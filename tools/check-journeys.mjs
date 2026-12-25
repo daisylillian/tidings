@@ -496,7 +496,7 @@ const JOURNEYS = {
     for (const r of ["write.thesis", "write.plan", "write.upgrade", "write.check", "write.drc", "write.timed", "trace", "arcs", "quotes.weigh", "quotes.clinic", "organiser", "organiser.cards", "organiser.hunt"]) {
       await goto(page, r); ok(await noOverflow(page) && !!(await page.textContent("#main")).trim(), r + " draws and fits");
     }
-    await goto(page, "arcs"); await page.locator('#main [data-act="mapPick"]').first().click(); await page.waitForTimeout(100);
+    await goto(page, "arcs"); await page.click('#main summary:has(#pn-map)'); await page.locator('#main [data-act="mapPick"]').first().click(); await page.waitForTimeout(100);
     ok(!/Birling Birling/.test(await page.textContent("#main")), "the people map labels are first names");
     clean(errors); await ctx.close();
   },
@@ -861,6 +861,26 @@ const JOURNEYS = {
     await goto(page, "act.1"); const f0 = await page.$eval("#main .fog", e => +e.style.getPropertyValue("--fog")); await goto(page, "read.1.p1"); await goto(page, "read.1.p2"); await goto(page, "act.1");
     ok(await page.$eval("#main .fog", e => +e.style.getPropertyValue("--fog")) < f0, "the fog is thinner after two moments");
     ok(await noOverflow(page), "no sideways scroll"); clean(errors); await ctx.close();
+  },
+  async "round twelve: How warm is Scrooge?, Long and short, mix-ups that open"() {
+    const { ctx, page, errors } = await fresh(1280);
+    /* the fires: no number from the guide until all five are lit, then the widest gap, a line and a sentence that is kept */
+    await goto(page, "arcs"); const coal = async (n, k) => { for (let i = 0; i < k; i++) await page.click(`#main [data-act=wmCoal][data-n="${n}"][data-d="1"]`); };
+    const G = C.ARCS.find(x => x.who === "scrooge").pts.map(p => p.v), mine = [G[0], G[1], 9, G[3], G[4]];
+    for (let n = 1; n < 5; n++) await coal(n, mine[n - 1]); ok(!(await page.$("#main [data-act=wmShow]")) && !(await page.$("#main .wm-t")), "four fires lit: the guide keeps its numbers to itself");
+    await coal(5, mine[4]); ok(await page.evaluate(() => document.activeElement.dataset.act === "wmCoal"), "a full fire hands the keyboard to the button beside it");
+    await page.click("#main [data-act=wmShow]"); ok((await page.textContent("#main .wm-t")).includes("differ most at the end of Stave 3"), "the widest gap is named");
+    await page.click("#main [data-act=wmLine]"); await page.fill("#main .wm-t textarea", "By the end of Stave 3 he is kind, because he asks about Tim."); await page.waitForTimeout(700); await page.reload(); await page.waitForTimeout(500);
+    const N = JSON.parse(await store(page, "td-u-notes")); ok(N.warm.v["3"] === 9 && N.warm.line === C.WARM[3][0] && /asks about Tim/.test(N.warm_why), "the fires, the line and the sentence are saved");
+    await goto(page, "book"); ok(await page.evaluate(() => /How warm is Scrooge/.test(document.querySelector("#main").textContent)), "and My notebook gathers the sentence");
+    /* the icicles: one for each sentence, and the chosen one is lit in the extract */
+    await goto(page, "extract.q2025"); await page.evaluate(() => { document.querySelector("#pn-shape").closest("details").open = true; });
+    const n = (await page.$$("#ic .icy-i")).length; ok(n > 10 && +(await page.getAttribute("#ic-r", "max")) === n, "an icicle for every sentence (" + n + ")");
+    await page.click("#ic .icy-j button >> nth=0"); const q = await page.textContent("#ic .icy-q"); ok((await page.textContent("#main .xs.ic-lit")) === q, "the longest sentence is lit in the extract");
+    await page.focus("#ic-r"); await page.keyboard.press("Home"); ok((await page.textContent("#ic .icy-n")).startsWith("Sentence 1 of"), "and the slider works from the keyboard");
+    /* mix-ups */
+    await goto(page, "context"); await page.click('#main [data-act="cxTab"][data-k="fixes"]'); ok(!(await page.isVisible("#main .fix-right")), "a mix-up shows only the mistake"); await page.click("#main .fix summary"); ok(await page.isVisible("#main .fix-right"), "and opens on the better version");
+    clean(errors); await ctx.close();
   },
   async "round eleven: a method at work, the bank by scene, a context card in two lights, Ctrl+P"() {
     const { ctx, page, errors } = await fresh(1280);

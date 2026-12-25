@@ -169,7 +169,6 @@ dialog.ex-dlg{max-width:min(1120px,calc(100vw - 24px))}
 .mo-list{list-style:none;margin:0;padding:0;display:grid;gap:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:24px}
 .mo{display:grid;grid-template-columns:48px auto minmax(0,1fr);grid-template-rows:auto auto auto;gap:0 10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule-2);padding:10px 2px 12px;color:var(--ink);cursor:pointer}
 .mo:hover b{color:var(--red)}
-.mo-sym{grid-row:1/span 3;align-self:start;width:46px;height:46px}.mo-sym svg{width:100%;height:100%}
 .mo-n{font-family:var(--f-mono);font-variant-caps:normal;font-size:max(var(--fs-min,0px),.8rem);color:var(--red)}
 .mo b{font-family:var(--f-poster);font-weight:500;font-size:1.08rem}
 .mo-s{grid-column:2/-1;font-size:.92rem;color:var(--muted);line-height:1.45;margin-top:2px}

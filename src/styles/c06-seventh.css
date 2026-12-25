@@ -78,8 +78,6 @@
  .cat{grid-template-columns:1fr 1fr}
  .cat-e{grid-template-columns:30px 1fr;gap:8px;padding:10px 6px 10px 2px;align-items:center}
  .cat-em{width:30px}
- .cat-t b{font-size:1.02rem}
- .cat-t span{display:none}
 }
 
 /* ---------- a stave's hidden scrap sits beside the cover, not on it (the turkey was in the Stave V sky) ---------- */

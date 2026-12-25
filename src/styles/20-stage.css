@@ -10,7 +10,6 @@
 /* the tools strip stays in view while you scroll; on phones the whole masthead scrolls away, so the page gets the screen */
 @media (min-width:641px){html[data-stick] .mast{position:sticky;top:calc(var(--mast-h,0px) * -1)}}
 .mast{--stage-h:clamp(64px,calc(min(100vw,1280px) / 8.6),148px)}
-.proscenium{position:relative;z-index:2;display:block;height:var(--stage-h);max-width:1280px;margin:0 auto;overflow:hidden;background:var(--lp-sky0);outline:1px solid color-mix(in oklab,var(--fringe),transparent 30%);outline-offset:3px}
 .stage-svg{position:absolute;left:50%;bottom:0;height:100%;width:auto;min-width:100%;transform:translateX(-50%);aspect-ratio:1200/170}
 @media (max-width:640px){.stage-svg{width:auto;height:100%;transform:translateX(-41%)}}
 /* the street's inks: night sky, far roofs, near walls, snow, lamplight */
@@ -21,13 +20,10 @@
 .stage-svg .sv-bar{fill:none;stroke:var(--lp-near)}.stage-svg .sv-holly{fill:none;stroke:#2f6650}
 .stage-svg .sv-glow{fill:var(--lp-gold);opacity:.16}
 .stage-svg .sv-sign{font-family:var(--f-head);font-size:11px;font-weight:700;letter-spacing:.16em;fill:var(--lp-gold)}
-.proscenium{pointer-events:none}
 /* the staves warm the street as Scrooge warms */
 .proscenium .stage-svg{filter:saturate(calc(1 - var(--chill) * 1.2))}
-.proscenium::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 -8px 14px -10px rgba(0,0,0,.5)}
 /* in Fog the street all but goes: a bank of fog across it */
 :root:is([data-theme="fog"],[data-theme="dark"]) .proscenium::after{background:linear-gradient(0deg,rgba(120,128,120,.32),rgba(120,128,120,.12) 60%,rgba(120,128,120,.22))}
-@media (prefers-color-scheme:dark){:root:not([data-theme]) .proscenium::after{background:linear-gradient(0deg,rgba(120,128,120,.32),rgba(120,128,120,.12) 60%,rgba(120,128,120,.22))}}
 
 /* the band: crest, bell, wordmark and Menu on one line; cream on green, like the wrapper of a monthly number */
 .bar{position:relative;z-index:20}
@@ -57,7 +53,6 @@
 .ntab small{display:block;color:var(--muted);font-size:.8em;font-weight:400;font-family:var(--f-body);font-style:italic}
 .ntab kbd{display:none}
 .nt-help{font-style:italic}
-.tsep{width:6px;height:6px;background:var(--band-acc);opacity:.6;margin:0 6px;transform:rotate(45deg)}
 /* the tabs in their groups: a small italic bill heading over each, a gilt rule between */
 .tgrp{display:flex;align-items:center;padding:0 8px;position:relative}
 .tgrp+.tgrp::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:1px;background:color-mix(in oklab,var(--band-ink),transparent 62%)}
@@ -90,7 +85,6 @@
 @media (min-width:1240px){.tabs{display:flex}.menu-btn{display:none!important}}
 /* sixteen pages: a tighter row, so the tabs sit on one line; below 1240px the Menu takes over */
 @media (min-width:1240px){.tabs .ntab{font-size:.92rem;padding:6px 4px}.tabs .ntab::after{left:4px;right:4px}.tgrp{padding:0 7px}}
-
 
 /* the tools strip: a slim light strip under the band, stuck to the top while you scroll. On a phone: Show across the
    top, then four small labelled tools in a row (Step by step, How to use, Search, Settings) */

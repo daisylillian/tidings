@@ -117,8 +117,6 @@ header.head{position:relative}
 .scr-orn .qk,.scr-orn .qplat{stroke-width:2.4}
 .scr-star{fill:var(--gilt)}
 .scr-tree.lit .scr-fir{opacity:1}
-.scr-cap{margin:0;font-size:.9rem;line-height:1.4;color:var(--muted)}
-.scr-cap b{color:var(--ink);font-weight:600}
 
 /* ---------- Title page on a phone: the title first, then Start here ---------- */
 @media (max-width:899px){.book .bk-title{order:-1}.book .bk-cover{order:1}}

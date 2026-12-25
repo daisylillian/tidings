@@ -21,7 +21,7 @@
 - ✓ Follow a word: any word through the five staves, or two side by side (version 42)
 - ✓ Another pair of eyes: five moments told by somebody else, partly invented, `#games.eyes` (version 44)
 - ✓ Two-minute recap for a stave: The story in two minutes, `#recap` (version 45)
-- ○ Mistakes shown first, the better version on opening
+- ✓ Mistakes shown first, the better version on opening (version 51)
 
 **Exam**
 - ○ (low: overlaps Guess the grade) Mark it yourself: an answer beside the six levels, choose one, then see why
@@ -72,7 +72,10 @@
 - ✓ Every sheet and long page printed to PDF and looked at; Ctrl+P prints the sheet, or the page with its sections open (version 50)
 - ✓ A method at work: twelve scenes on the Glossary, and Name it (version 50)
 - ✓ Quotes gathered under a picture of their scene; pictures beside past questions; a context card read without the fact, then with it (version 50)
-- ○ Old style files merged where a later one overrides them; dead rules out
+- ✓ Style rules that nothing on the page can match taken out, 21 KB, most of them from the site this one was made from (version 51)
+- ✓ How warm is Scrooge?: five hearths on Arcs and the map (version 51)
+- ✓ Long and short: the sentences of any extract as icicles (version 51)
+- ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
 ## Next up

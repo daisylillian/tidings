@@ -13,7 +13,7 @@ VIEW_GAMES.thennow=()=>{
   const st=gstate("thennow",tnStart),rounds=Math.floor(TN_L.length/TN_N);
   if(st.r>=rounds){const b=(nb("play.thennow")||{}).best;return `${gameHead("Then and now","")}<section class="panel flat gend"><p class="big">${st.miss?st.miss+(st.miss===1?" slip":" slips"):"No slips"}</p><p>${TN_L.length} lines from Stave 1, and Stave 5 has an answer to each of them.${b!=null?` Your best is ${b===0?"no slips":b+(b===1?" slip":" slips")}.`:""}</p>
     <label class="lab" for="${fid("notes.thennow_line")}">Which pair would you use in an essay, and why?</label>${ta("notes.thennow_line","I would use … because Dickens …",3,"The pair you would use")}
-    <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="thennow">Play again</button>${goBtn("arcs","See the arcs")}${goBtn("games","All games")}</div></section>`}
+    <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="thennow">Play again</button>${goBtn("arcs..arcs","See the arcs")}${goBtn("games","All games")}</div></section>`}
   const ids=st.list.slice(st.r*TN_N,st.r*TN_N+TN_N),left=ids.filter(id=>!st.done[id]);if(!st.sel||st.done[st.sel])st.sel=left[0]||"";
   const wait=shuffleStable(left,7+st.r);
   return `${gameHead("Then and now",`Stave 5 answers Stave 1. Choose a line from Stave 1, then find the line that answers it. Sheet ${st.r+1} of ${rounds}.`)}

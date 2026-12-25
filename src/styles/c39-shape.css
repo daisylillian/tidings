@@ -1,0 +1,21 @@
+/* Round twelve: Long and short (features/icicles.js), How warm is Scrooge? (features/warm.js), common mix-ups that open */
+.icy-pic{border:1px solid var(--rule-2);background:linear-gradient(#4d626d,#7d939c);overflow:hidden}.icy svg{display:block;width:100%;height:auto}
+.icy-i{fill:#e6f0f3;stroke:#2b3a42;stroke-width:.8;cursor:pointer;transition:fill .15s}.icy-i:hover{fill:#fff}.icy-i.on{fill:#e4b95c}.icy-snow{fill:#fdfaf1;stroke:#2b3a42;stroke-width:1}
+.icy input[type=range]{display:block;min-height:34px;margin:4px 0 2px}.icy-j{margin:0 0 10px}
+.icy-n{margin:0 0 4px;color:var(--muted)}.icy-n b{color:var(--ink);margin-right:8px}.icy-q{margin:0 0 8px;font-family:var(--f-poster);font-size:1.12rem;line-height:1.45;max-height:11.6em;overflow-y:auto}
+.xs.ic-lit{box-shadow:inset 0 -2px 0 var(--gilt);background:color-mix(in oklab,var(--gilt),transparent 78%)}
+.wm-r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 22px;max-width:980px;margin:10px 0 8px}
+.wm-h{text-align:center;min-width:0}.wm-l{margin:0 0 4px;font-family:var(--f-poster);font-size:1.05rem}.wm-p svg{display:block;width:100%;height:auto}
+.wm-st{fill:#c9bd9f;stroke:#33322e}.wm-sh{fill:#e2d6b7;stroke:#33322e}.wm-in{fill:#2f2c28}.wm-gl{fill:#e8a94a;opacity:.28}.wm-c{fill:#7c2f22;stroke:#1d1a17;stroke-width:1}.wm-bar{fill:none;stroke:#8c8a80;stroke-width:2.4;stroke-linecap:round}
+.wm-fl{transform-origin:60px 108px;transition:transform .5s cubic-bezier(.3,.1,.3,1.3)}.wm-f1{fill:#e4b95c}.wm-f2{fill:#c8552f}
+.wm-p.un{opacity:.55}
+.wm-b{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}.wm-b .btn{min-width:38px;padding-inline:0;justify-content:center;font-size:1.2rem}.wm-b b{min-width:1.4em;font-family:var(--f-poster);font-size:1.35rem}
+.wm-s{margin:6px 0 10px;font-style:italic}.wm-t{border-top:1px solid var(--rule-2);padding-top:14px;max-width:980px}.wm-t .matrix{width:auto;margin:0 0 14px}.wm-t .matrix :is(td,th){text-align:center;padding:5px 14px}.wm-t .matrix tbody th{text-align:left}.wm-t td.far{outline:2px solid var(--red);outline-offset:-2px;font-weight:700}
+.wm-q{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:8px 0 14px}.wm-q .opt[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+@media (max-width:640px){.wm-r{gap:8px}.wm-b{flex-direction:column-reverse;gap:4px}.wm-b .btn{min-height:40px;width:100%}.wm-l{font-size:.95rem}.wm-t .matrix :is(td,th){padding:5px 6px;font-size:.92rem}}
+.fixes .fix{padding:0;box-shadow:none}.fix summary{display:grid;gap:4px;padding:12px 16px;cursor:pointer;list-style:none}.fix summary::-webkit-details-marker{display:none}.fix .fix-wrong{margin:0;text-decoration:none;color:var(--ink);font-family:var(--f-poster);font-size:1.15rem;line-height:1.4}
+.fix-ask{color:var(--red);font-size:.95rem}.fix details[open] .fix-wrong{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red)}.fix details[open] .fix-ask{display:none}.fix .fix-right{padding:0 16px 14px}
+@media (min-width:900px){.fixes{grid-template-columns:1fr 1fr;align-items:start}}
+html[data-calm] :is(.wm-fl,.icy-i){transition:none}
+@media (prefers-reduced-motion:reduce){.wm-fl,.icy-i{transition:none}}
+@media print{.fix details>*{display:block!important}.wm-b .btn,.icy input,.icy-j{display:none}}

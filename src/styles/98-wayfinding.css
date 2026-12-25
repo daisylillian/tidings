@@ -97,8 +97,3 @@ html[data-view="steps"] .bar-in{padding-bottom:10px}
 .ex-set>summary::-webkit-details-marker{display:none}
 .ex-set>summary::before{content:"+";font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--red);width:12px}
 .ex-set[open]>summary::before{content:"−"}
-.ex-set-h{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.78rem);color:var(--ink)}
-.ex-set-now{font-family:var(--f-body);font-style:italic;font-size:.9rem;color:var(--muted)}
-.ex-set[open]>summary .ex-set-now{display:none}
-.ex-set .ex-lvl{margin:2px 0 8px}
-.ex-set .ex-help{margin:0 0 10px}
