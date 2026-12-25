@@ -13,7 +13,7 @@
 - ✓ Who said it?: the blind goes up on the speaker; Order the story with slides
 - ✓ Fill the gap: four words that would all make sense, or type it from memory; 44 lines, each with the reason for Dickens’s word (version 42)
 - ✓ Slides with one small movement each (a flame, a door, snow, a pointing hand), still under calmer motion
-- ○ Stave openings: the stave's slide as a scene across the page
+- ✓ Stave openings: a drawn scene across the top of each stave page, with the moments marked on it (version 43)
 
 **Learning and revising**
 - ✓ Learn it by heart: snow covers a line a few words at a time, with its picture; it comes back the next day (version 42)
@@ -26,19 +26,19 @@
 **Exam**
 - ○ (low: overlaps Guess the grade) Mark it yourself: an answer beside the six levels, choose one, then see why
 - ○ From extract to whole book: a ladder for getting out of the extract
-- ○ Opening sentences: a weak one, a sound one, a strong one, for each past question
+- ✓ First sentences: three ways to begin, for each past question, then your own (version 43)
 - ✓ Fold in the context: one fact, three sentences, then your own (version 42)
 - ✓ Exam room: the paper as a candle clock, the 30 marks as coins, plainer wording (version 42)
 - ○ An argument ledger: claims on one side, evidence on the other, and the balance struck
 
 **Teaching**
-- ○ Five-minute starters by stave, ready for the board
-- ○ A folded teacher's note for each moment: the usual muddle, a good question, a complication
+- ✓ A way to start for each moment, ready for the board (version 43)
+- ✓ A teacher's note for each moment: a question, what a good answer says, the usual muddle (version 43)
 - ✓ Class words: three words on the board give the class the same ten questions (version 42)
 - ○ A cover lesson for each stave that needs no preparation
 
 **Support and stretch**
-- ○ Read with me: a moment in short lines with pictures and key words first
+- ✓ Read with me: a moment a few sentences at a time, with the picture and the hard words first (version 43)
 - ○ Sentence frames that fade over three goes
 - ○ Critics' corner at Stretch: two readings of a scene and a side to take
 - ○ Then and now comprehension: long Dickens sentences, more of them, untangled
