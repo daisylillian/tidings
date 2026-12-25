@@ -70,11 +70,11 @@ VIEW_GAMES.link=()=>{
   const st=gstate("link",()=>({list:lkList(),i:0,score:0,ans:null,log:[]}));
   if(!st.list.length)return gameHead("Link it","")+empty("Nothing here yet");
   if(st.i>=st.list.length)return `${gameHead("Link it","")}${gtEnd({k:"link",st,say:"Any of these pairs could carry a paragraph, because it takes you from one stave to another.",more:goBtn("trace","Trace a thread"),miss:gtMissed(st).map(x=>`<li>${qchip(x.L.a)}${qchip(x.L.b)}<span>${rich(x.L.how||"")}</span></li>`)})}`;
-  const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans;
-  const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${evWho(q)}</span></button>`};
+  const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans,lKey="link."+r.shown+r.want,lOut=outOf(lKey);HQ[lKey]={opts:r.opts,right:r.want};
+  const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):lOut.includes(id)?" out":""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null||lOut.includes(id)?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${evWho(q)}</span></button>`};
   return `${gameHead("Link it","Two lines from different staves belong together. Find the second one, and the thread joins them.")}<section class="panel flat lk lk-g">${gtTop(st)}${gtable(`<div class="lk-two${ans!=null?" on":""}${r.dir==="later"?"":" back"}">${gtSlide(partRef(r.shown),true,gtWhere(r.shown),true)}<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 30C25 4 45 58 62 30S88 14 100 30"/></svg>${gtSlide(partRef(r.want),ans!=null,gtWhere(r.want))}</div>`,`<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(s)}</p></blockquote><figcaption class="pk-who">${evWho(s)}</figcaption></figure>
    <p class="lh lk-ask">${r.dir==="later"?"Which later line does this one set up?":"Which earlier line does this one answer?"}</p>
-   <div class="choices lk-ch" role="group">${r.opts.map(opt).join("")}</div>
+   <div class="choices lk-ch" role="group">${r.opts.map(opt).join("")}</div>${ans==null?ruleBtn(lKey):""}
    ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ans===r.want,r.shown)} <span class="pk-tag pk-best">${esc(r.L.kind||"A link")}</span> ${rich(r.L.how||"")}</p><div class="row">${lensBtn(r.shown)}${lensBtn(r.want)}</div></div>
    ${gtNextBtn(st,"lkNext")}`:""}`)}
   </section>`};
@@ -99,11 +99,12 @@ VIEW_GAMES.ladder=(a,b)=>{
    <div class="row ld-pick" role="group" aria-label="Choose a line">${list.map(l=>`<button type="button" class="btn sm" data-go="games.ladder.${l.id}" aria-pressed="${l.id===cur.id}">${esc(l.focus)}${ldDone().includes(l.id)?" ✓":""}</button>`).join("")}</div>
    ${gtable(ART.ladder(st.done?right:st.pick.length,st.from,st.done&&right===4),`<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote><figcaption class="pk-who">${evWho(q)}</figcaption></figure>${st.done?`<p class="pk-sum" role="status"><b>${right===4?"All four in order, and the lamp is lit.":right+" of 4 in the right place."}</b> Read the ladder from the top. Each step up does more with the same line.</p>${ladder}`
      :`<p class="pk-count" aria-live="polite">${st.pick.length?`${st.pick.length} of 4 placed. Tap a placed sentence to take it back.`:"Tap the simplest sentence first. The lamplighter climbs a rung for each one."}</p><ol class="ld-rungs">${order.map(rung).join("")}</ol>`}
-   <div class="row">${st.done?`<button type="button" class="btn" data-act="ldAgain">Try again</button>${list.length>1?`<button type="button" class="btn pri" data-act="ldNext">Next line</button>`:""}`:`<button type="button" class="btn pri" data-act="ldCheck"${st.pick.length===4?"":" disabled"}>Check my order</button>`}</div>`)}
+   <div class="row">${st.done?`<button type="button" class="btn" data-act="ldAgain">Try again</button>${list.length>1?`<button type="button" class="btn pri" data-act="ldNext">Next line</button>`:""}`:`<button type="button" class="btn pri" data-act="ldCheck"${st.pick.length===4?"":" disabled"}>Check my order</button>`}</div>${!st.done&&st.pick.length<4?helpRow(`<button type="button" class="link" data-act="ldHelp">Place the next one for me</button>`):""}`)}
    ${st.done?`<h4 class="lh">Now climb it yourself</h4><p class="note">Choose another line you know and write it at the top step: connect it to the whole novella and to what Dickens wants.</p>${ta("notes.ladder."+cur.id,"Dickens…",3,"Your top step")}`:""}
    <p class="note">These four steps are teaching illustrations of thinking at different depths, not AQA levels or grades.</p>
   </section>`};
 ACT.ldTap=b=>{const st=V.ld;if(!st||st.done)return;st.from=st.pick.length;const i=+b.dataset.k,at=st.pick.indexOf(i);if(at>=0)st.pick.splice(at,1);else if(st.pick.length<4)st.pick.push(i);rerender()};
+ACT.ldHelp=()=>{const st=V.ld;if(!st||st.done)return;let i=st.pick.findIndex((v,k)=>v!==k);if(i<0)i=st.pick.length;st.from=Math.min(i,st.pick.length);st.pick=st.pick.slice(0,i).concat(i);rerender()};
 ACT.ldCheck=()=>{const st=V.ld;if(!st||st.pick.length!==4)return;st.from=4;st.done=true;
   if(st.pick.every((v,i)=>v===i)){const o=nb("play.ladder")||{};const d=arr(o.done);if(!d.includes(st.id))d.push(st.id);nbSet("play.ladder",{done:d});save()}rerender()};
 ACT.ldAgain=()=>{if(V.ld){V.ld.from=V.ld.pick.length;V.ld.pick=[];V.ld.done=false}rerender()};

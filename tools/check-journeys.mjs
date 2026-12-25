@@ -427,7 +427,7 @@ const JOURNEYS = {
     const { ctx, page, errors } = await fresh();
     await goto(page, "classroom");
     await page.click('[data-act="clsPick"][data-k="timer"]');
-    ok(await page.$$eval("#board .clock", c => c.length) === 4, "the timer board shows four clocks");
+    ok(await page.$$eval("#board .clock", c => c.length) === 1 && await page.$$eval('#board [data-act="bdMin"]', c => c.length) > 5, "the timer board shows one large clock and a choice of minutes");
     await page.click('[data-act="clsPick"][data-k="donow"]');
     ok(await page.$$eval("#board .board-q li", c => c.length) > 0, "the Do Now board has questions");
     await page.click("#t-present");
@@ -946,6 +946,31 @@ const JOURNEYS = {
     /* sections two to a row while closed; an open one takes the width */
     await page.setViewportSize({ width: 1520, height: 650 }); await goto(page, "exam"); const w = await page.$$eval("#main .folds>details", l => l.map(d => [d.open, d.getBoundingClientRect().width])), full = w.find(x => x[0])[1], half = w.find(x => !x[0])[1];
     ok(half < full * .55, "closed sections share a row"); ok(await noOverflow(page), "no sideways scroll"); clean(errors); await ctx.close();
+  },
+  async "round thirteen: the boards from the back of the room, and help inside the games"() {
+    const { ctx, page, errors } = await fresh(1366);
+    await page.setViewportSize({ width: 1366, height: 768 });
+    const pick = k => page.selectOption("#bd-pick", k), size = s => page.$eval(s, e => parseFloat(getComputedStyle(e).fontSize));
+    await goto(page, "classroom"); await page.click('#main [data-act="clsBoardMode"]');
+    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 16, "board mode lists every board");
+    let bad = [];
+    for (const k of all) { await pick(k); await page.waitForTimeout(60); const r = await page.evaluate(() => { const b = document.querySelector("#board"), t = [...b.querySelectorAll("p,h4,button,li,dd")].filter(e => e.offsetParent && e.textContent.trim().length > 14 && !e.closest("svg")); return { fits: b.getBoundingClientRect().height >= innerHeight - 60, side: document.documentElement.scrollWidth <= innerWidth, thin: t.filter(e => e.getBoundingClientRect().width < 70).length }; }); if (!r.fits || !r.side || r.thin) bad.push(k + JSON.stringify(r)); }
+    ok(!bad.length, "every board fills the screen, and nothing on it is squashed" + (bad.length ? ": " + bad.join(" ") : ""));
+    await pick("cold"); await page.fill("#bd-n", "3"); await page.press("#bd-n", "Tab"); const seen = []; for (let i = 0; i < 3; i++) { await page.click("#bd-dip"); seen.push(await page.textContent(".bd-hat text")); }
+    ok([...seen].sort().join() === "1,2,3", "every seat number comes out once before any comes out twice"); ok(await size(".bd-cold .board-big") > 30, "the question is large");
+    await pick("debate"); await page.click("#bdv-0"); await page.click("#bdv-0"); await page.click("#bdv-3"); ok((await page.$$("#board .bd-crowd svg")).length === 3, "a figure stands on the line for every vote");
+    await page.click('#main [data-act="bdAgain"]'); await page.click("#bdv-3"); ok(/1, was 1/.test(await page.textContent("#bdv-3")) && /0, was 2/.test(await page.textContent("#bdv-0")), "the second vote shows who has moved");
+    await page.click('#main [data-act="bdOff"]'); ok(/0, was 1/.test(await page.textContent("#bdv-3")), "and one can be taken off");
+    await pick("hinge"); await page.click("#bdv-2"); await page.click('#main [data-act="bdHinge"]'); const right = await page.textContent("#board .bd-opts .right button span"); ok(C.HINGES.some(h => h.opts[h.right] === right), "the hinge board marks the right answer");
+    await pick("timer"); await page.click('#main [data-act="bdMin"][data-v="1"]'); await page.click('#main [data-act="tStart"]'); await page.waitForTimeout(2300); ok(/^00:5[78]$/.test(await page.textContent("#board .clock")) && +(await page.$eval(".bd-wax", e => e.style.getPropertyValue("--p"))) < 1, "the candle burns down with the clock"); await page.click('#main [data-act="tReset"]');
+    await pick("bingo"); for (const i of [0, 4, 8]) await page.click("#bg-" + i); ok((await page.$$("#board .won")).length === 3, "three in a row is seen"); const cards = await page.$$eval(".bg-c>div", l => l.map(x => x.textContent)); ok(cards.length === 30 && new Set(cards).size === 30, "thirty different cards wait for the printer");
+    await page.click(".board-exit");
+    /* help costs no mark, and a helped line is not moved on in the review */
+    await goto(page, "games.gap"); await page.click('#main [data-act="gtRule"]'); ok((await page.$$("#main .opt.out")).length === 2, "Rule out two greys two answers"); const L = await page.$$eval("#main .opt.out", l => l.map(x => x.dataset.k)), g = C.GAPLINES.filter(x => L.every(w => x.near.map(y => y.toLowerCase()).includes(w.toLowerCase()))); ok(g.length > 0, "and never the right one");
+    await goto(page, "games.who"); await page.click('#main [data-act="gtHard"][data-v="1"]'); await page.click("#main .choices .opt"); ok((await page.$$('#main [data-act="whoWhen"]')).length === 3, "the harder round asks when, with three slides"); await page.click('#main [data-act="whoWhen"]'); ok(!!(await page.$("#main .gfb")) && !!(await page.$("#main [data-next]")), "then says which, and moves on");
+    await goto(page, "games.order"); for (let i = 0; i < 9 && await page.$('#main [data-act="ordHelp"]'); i++) await page.click('#main [data-act="ordHelp"]'); await page.click('#main [data-act="ordCheck"]'); ok(/^(\d+) of \1 /.test((await page.textContent("#main .gfb b"))), "Place the next one builds the right order");
+    await goto(page, "games.prompt"); await page.click('#main [data-act="pcGive"]'); ok((await page.$$("#main .pc-w.given")).length === 1, "First letters gives one word"); await page.click('#main [data-act="gtHard"][data-v="1"]'); ok((await page.$$("#main .pc-hint b")).length === 1, "or only the first letter of the line");
+    clean(errors); await ctx.close();
   },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);

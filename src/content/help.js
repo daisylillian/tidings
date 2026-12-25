@@ -103,7 +103,8 @@ const HELP=[
 {id:"settings",g:"Finding your way, and comfort",title:"Make it comfortable",go:"@settings",body:[
 "Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler, Calmer motion and Word help. Your choices are remembered on this device."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
-"Classroom puts one board on the screen at a time, sized for the back row. Board mode hides everything else; Full screen, Copy text and Print sit beside it.",
+"Classroom puts one board on the screen at a time, sized for the back row. Board mode fills the screen with it, and a list at the top changes the board without leaving. Full screen, Copy text and Print sit beside it.",
+"Cold call asks about a character in five ways, from a plain fact to the writer’s reasons, and draws a seat number out of a hat. On the Debate line and the Hinge question, tap once for each hand; vote again after the discussion to see who has moved. Bingo prints thirty different cards.",
 "Two teams is a quiz for the whole class, Holly against Ivy. Set how far the class has read, and the questions follow."]},
 {id:"present",g:"Teaching with it",title:"Present",body:[
 "Present, in the bar on a computer and in Settings on a phone, makes the text larger for a board."]},

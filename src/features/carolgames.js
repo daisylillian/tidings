@@ -21,11 +21,12 @@ VIEW_GAMES.thennow=()=>{
    ${ids.map(id=>{const t=tnOf(id),d=st.done[id],on=st.sel===id;return `<div class="tn-row${d?" done":on?" on":""}${st.just===id?" just":""}">
      ${d?`<p class="tn-a">“${esc(t.a)}”</p><p class="tn-b">“${esc(t.b)}”</p><p class="tn-why"><b>${esc(t.h)}.</b> ${rich(t.why)}<span class="tn-w" data-d="2"> <i>${rich(t.w)}</i></span></p>`
      :`<button type="button" class="tn-a" data-act="tnSel" data-k="${id}" aria-pressed="${on}">“${esc(t.a)}”</button><span class="tn-b tn-gap">${on?"Which line answers it?":""}</span>`}</div>`}).join("")}</div>
-   ${left.length?`<h3 class="lh">From Stave 5</h3>${st.bad?`<p class="gfb" role="status"><b>Not that one.</b> It answers a different line. Look for the same person, place or thing.</p>`:""}<div class="choices tn-wait" role="group" aria-label="Lines from Stave 5">${wait.map(id=>`<button type="button" class="opt${st.bad===id?" wrong":""}" data-act="tnTry" data-k="${id}">“${esc(tnOf(id).b)}”</button>`).join("")}</div>`
+   ${left.length?`<h3 class="lh">From Stave 5</h3>${st.bad?`<p class="gfb" role="status"><b>Not that one.</b> It answers a different line. Look for the same person, place or thing.</p>`:""}<div class="choices tn-wait" role="group" aria-label="Lines from Stave 5">${wait.map(id=>`<button type="button" class="opt${st.bad===id?" wrong":st.out&&st.out.includes(id)?" out":""}"${st.out&&st.out.includes(id)?" disabled":""} data-act="tnTry" data-k="${id}">“${esc(tnOf(id).b)}”</button>`).join("")}</div>${st.sel&&wait.length>2&&!(st.out||[]).length?helpRow(`<button type="button" class="link" data-act="tnRule">Rule out ${wait.length>3?"two":"one"}</button>`):""}`
    :`<div class="row"><button type="button" class="btn pri" data-act="tnNext">${st.r+1>=rounds?"Finish":"Next sheet"}</button></div>`}
   </section>`};
-ACT.tnSel=b=>{const st=GS.thennow;st.sel=b.dataset.k;st.bad=st.just="";rerender();const n=$(".tn-wait button");if(n)n.focus({preventScroll:true})};
-ACT.tnTry=b=>{const st=GS.thennow;if(!st)return;if(b.dataset.k===st.sel){st.done[st.sel]=true;st.just=st.sel;st.bad="";st.sel=""}else{st.miss++;st.bad=b.dataset.k;st.just=""}
+ACT.tnRule=()=>{const st=GS.thennow,w=$$(".tn-wait button").map(b=>b.dataset.k).filter(k=>k!==st.sel);st.out=shuffle(w).slice(0,w.length>2?2:1);rerender()};
+ACT.tnSel=b=>{const st=GS.thennow;st.out=null;st.sel=b.dataset.k;st.bad=st.just="";rerender();const n=$(".tn-wait button");if(n)n.focus({preventScroll:true})};
+ACT.tnTry=b=>{const st=GS.thennow;if(!st)return;if(b.dataset.k===st.sel){st.done[st.sel]=true;st.just=st.sel;st.out=null;st.bad="";st.sel=""}else{st.miss++;st.bad=b.dataset.k;st.just=""}
   rerender();const n=$(".tn .tn-wait button, .tn [data-act=\"tnNext\"]");if(n)n.focus({preventScroll:true})};
 ACT.tnNext=()=>{const st=GS.thennow;st.r++;st.sel=st.just="";if(st.r>=Math.floor(TN_L.length/TN_N)){const p=nb("play.thennow")||{};nbSet("play.thennow",{best:p.best==null?st.miss:Math.min(p.best,st.miss)});save()}rerender();window.scrollTo(0,0)};
 

@@ -4799,13 +4799,20 @@ html[data-calm] :is(.bd-wax i svg,.bd-card,.bd-crowd svg,.bingo-cell){animation:
 html[data-boardmode] .bd-bar{height:54px;box-sizing:border-box}
 @media (max-width:640px){.bingo-cell{font-size:.8rem;padding:4px 2px}.board .bd-job{font-size:1.1rem}.bd-face{margin:0}}
 /* a whole lesson on the board: the screen is the board, and the writing grows to match */
-html[data-boardmode]:has(#v-lesson) main{max-width:none!important;padding:0!important}html[data-boardmode] #v-lesson{padding:0!important;margin:0}html[data-boardmode] #v-lesson .ls-b{min-height:100vh;box-sizing:border-box;border-width:12px;padding:0 clamp(20px,2.4vw,48px) 20px}html[data-boardmode]:has(#v-lesson) .board-exit{top:18px;right:clamp(28px,3.2vw,62px);background:var(--board);color:var(--board-ink);border-color:color-mix(in oklab,var(--board-ink),transparent 60%)}html[data-boardmode] .ls-c{margin-top:62px}
+html[data-boardmode]:has(#v-lesson) main{max-width:none!important;padding:0!important}html[data-boardmode] #v-lesson{padding:0!important;margin:0}html[data-boardmode] #v-lesson .ls-b{min-height:100vh;box-sizing:border-box;border-width:12px;padding:0 clamp(20px,2.4vw,48px) 20px}html[data-boardmode]:has(#v-lesson) .board-exit{top:18px;right:clamp(28px,3.2vw,62px);background:var(--board);color:var(--board-ink);border-color:color-mix(in oklab,var(--board-ink),transparent 60%)}html[data-boardmode] #v-lesson .ls-b{padding-top:62px}html[data-boardmode] #v-lesson .ls-c{margin-top:0}
 html[data-boardmode] .ls-in{margin-block:auto}html[data-boardmode] .ls-in>:last-child{margin-bottom:0}
 html[data-boardmode] .ls-b{--b1:clamp(1.1rem,2.25cqi,3rem);--b2:clamp(1.4rem,3.5cqi,4.6rem)}html[data-boardmode] .ls-big{font-size:var(--b2)}html[data-boardmode] :is(.ls-v,.ls-b .board-q li){font-size:var(--b1)}html[data-boardmode] .ls-ln{font-size:clamp(1.2rem,2.5cqi,3.2rem)}
 html[data-boardmode] .ls-ways b{font-size:clamp(1.2rem,2.5cqi,3.2rem)}html[data-boardmode] .ls-ways p{font-size:clamp(1.05rem,1.95cqi,2.5rem);line-height:1.36}html[data-boardmode] :is(.ls-say,.ls-nudge,.ls-t summary,.ls-b .lh){font-size:clamp(1.05rem,1.75cqi,2.2rem)}html[data-boardmode] .ls-tx{font-size:clamp(1.1rem,2.05cqi,2.6rem);max-width:none}
 html[data-boardmode] .ls-c{height:clamp(46px,4.2cqi,80px)}html[data-boardmode] .ls-c button b{font-size:clamp(.92rem,1.3cqi,1.6rem)}html[data-boardmode] .ls-c button span{font-size:clamp(.8rem,1.05cqi,1.3rem)}
 @media (min-width:900px){.ls-se .slide,.ls-sp{width:100%}}
 html[data-boardmode] .ls-b>*{flex:none}html[data-boardmode] .ls-b .quote .q-text{font-size:clamp(1.4rem,3cqi,4rem)!important}html[data-boardmode] .ls-b .quote{padding-top:0!important;border:0!important}
+
+/* the games: a hint for anyone stuck, and the harder second step */
+.gt-help{margin:10px 0 0;font-size:.98rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.gt-help .link{min-height:30px;font-size:1em}.gt-help small{font-size:1em}.gt-help:not(:has(button)) span:first-child{display:none}
+.opt.out,.btn.out{opacity:.36!important;text-decoration:line-through;border-style:dashed}.opt.out .opt-f{filter:grayscale(1)}
+.gt-two{margin-top:12px}.gt-when3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gt-when3 .opt{padding:0 0 8px;display:flex;flex-direction:column;gap:6px;overflow:hidden}.gt-when3 .opt span:last-child{padding:0 10px;line-height:1.25}.gt-when3 .slide{border-bottom:1px solid var(--rule-2)}@media (max-width:560px){.gt-when3{grid-template-columns:1fr}.gt-when3 .opt{display:grid;grid-template-columns:44% minmax(0,1fr);align-items:center;padding:0}}
+.gt-when{margin:8px 0 0}.pc-w.given{font-weight:600;color:var(--red)}.pc-no{opacity:.5}
+@media (max-width:560px){.gt .choices.faces,.choices.faces{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -7923,7 +7930,8 @@ const HELP=[
 {id:"settings",g:"Finding your way, and comfort",title:"Make it comfortable",go:"@settings",body:[
 "Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler, Calmer motion and Word help. Your choices are remembered on this device."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
-"Classroom puts one board on the screen at a time, sized for the back row. Board mode hides everything else; Full screen, Copy text and Print sit beside it.",
+"Classroom puts one board on the screen at a time, sized for the back row. Board mode fills the screen with it, and a list at the top changes the board without leaving. Full screen, Copy text and Print sit beside it.",
+"Cold call asks about a character in five ways, from a plain fact to the writer’s reasons, and draws a seat number out of a hat. On the Debate line and the Hinge question, tap once for each hand; vote again after the discussion to see who has moved. Bingo prints thirty different cards.",
 "Two teams is a quiz for the whole class, Holly against Ivy. Set how far the class has read, and the questions follow."]},
 {id:"present",g:"Teaching with it",title:"Present",body:[
 "Present, in the bar on a computer and in Settings on a phone, makes the text larger for a board."]},
@@ -11308,7 +11316,7 @@ function cover(html,label){return S.recall?`<span class="cover" role="button" ta
 function kw(w){return S.recall?`<b class="kw" role="button" tabindex="0" data-act="uncover" aria-label="Hidden key word: tap to show">${esc(w)}</b>`:`<b class="kw">${esc(w)}</b>`}
 /* spaced review (used by the games): items carry their own id; U.rc[id]={b:box,d:due,w:wrong,n:tries} */
 const ITEMS={};
-function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};r.n++;if(ok){r.b=Math.min(r.b+1,4)}else{r.b=0;r.w++}r.d=Date.now()+[0,1,3,7,14][r.b]*DAY;U.rc[id]=r;saveSoon()}
+function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};r.n++;const helped=V.out&&V.out.key===id&&V.out.l.length;if(ok&&helped){r.b=Math.min(r.b,1)}else if(ok){r.b=Math.min(r.b+1,4)}else{r.b=0;r.w++}r.d=Date.now()+[0,1,3,7,14][r.b]*DAY;U.rc[id]=r;saveSoon()}
 const dueItems=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].d<=Date.now()).map(id=>ITEMS[id]);
 const notYet=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].w>0&&U.rc[id].b<=1).map(id=>ITEMS[id]);
 
@@ -13006,7 +13014,20 @@ VIEWS.games=(a,b)=>{
   return `${head(SITE.text,"Games","Each game is short, and each trains something the exam asks for: knowing who says what, and the order of events.")}
   ${panel("games","Choose a game",`<div class="cards games">${gameCards.map(([k,t,d,ok,stat])=>`<button type="button" class="card game-card" data-go="games.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${(()=>{const t=ok()?stat():"Needs more content";return t?`<span class="chip">${esc(t)}</span>`:""})()}</button>`).join("")}</div>`)}`};
 const gameHead=(t,d)=>head("Games",t,d);
-const choices=(opts,chosen,right,act,extra)=>`<div class="choices${opts.some(o=>o[2])?" faces":""}" role="group">${opts.map(([v,l,pic])=>`<button type="button" class="opt${chosen!=null?(v===right?" right":v===chosen?" wrong":""):""}" data-act="${act}" data-k="${esc(v)}"${extra||""}${chosen!=null?" disabled":""}>${pic?`<span class="opt-f" aria-hidden="true">${pic}</span>`:""}<span class="opt-n">${esc(l)}</span></button>`).join("")}</div>`;
+/* ---------- help inside a question, and a harder way to play ----------
+   Every question with several answers takes a key (its review id). While it waits, "Rule out two" greys two wrong answers. It costs no mark,
+   but mark() keeps a helped question in tomorrow's review instead of moving it on. V.out holds the help given to one question at a time.
+   Harder is a switch for each game (U.notes.play.hard): it adds a second step or takes a support away. */
+const HQ={},outOf=key=>V.out&&V.out.key===key?V.out.l:[];
+const isHard=k=>!!(nb("play.hard")||{})[k];
+const hardSeg=(k,a,b)=>`<div class="row"><span class="seg" role="group" aria-label="How to play"><button type="button" data-act="gtHard" data-k="${k}" data-v="" aria-pressed="${!isHard(k)}">${a}</button><button type="button" data-act="gtHard" data-k="${k}" data-v="1" aria-pressed="${isHard(k)}">${b}</button></span></div>`;
+ACT.gtHard=b=>{const o=Object.assign({},nb("play.hard")||{});o[b.dataset.k]=b.dataset.v?1:0;nbSet("play.hard",o);save();const st=GS[b.dataset.k];if(st&&st.log&&!st.log.length&&st.ans==null)delete GS[b.dataset.k];rerender()};
+const helpRow=(btns,note)=>`<p class="gt-help"><span>Stuck?</span> ${btns}${note?` <small>${note}</small>`:""}</p>`;
+const ruleBtn=key=>{const h=HQ[key];if(!h)return "";const n=h.opts.length>3?2:1,used=outOf(key).length;return used?helpRow("",ITEMS[key]?"A right answer still counts. This one will come back sooner in Review today.":"A right answer still counts."):helpRow(`<button type="button" class="link" data-act="gtRule" data-k="${esc(key)}">Rule out ${n===2?"two":"one"}</button>`)};
+ACT.gtRule=b=>{const key=b.dataset.k,h=HQ[key];if(!h)return;V.out={key,l:shuffle(h.opts.filter(v=>v!==h.right)).slice(0,h.opts.length>3?2:1)};rerender();const f=$("#main .choices button:not([disabled]), #main .guess-row button:not([disabled])");if(f)f.focus({preventScroll:true})};
+const choices=(opts,chosen,right,act,extra,key)=>{if(key&&chosen==null)HQ[key]={opts:opts.map(o=>o[0]),right};const out=key&&chosen==null?outOf(key):[];
+  return choicesOf(opts,chosen,right,act,extra,out)+(key&&chosen==null&&opts.length>2?ruleBtn(key):"")};
+const choicesOf=(opts,chosen,right,act,extra,out)=>`<div class="choices${opts.some(o=>o[2])?" faces":""}" role="group">${opts.map(([v,l,pic])=>`<button type="button" class="opt${chosen!=null?(v===right?" right":v===chosen?" wrong":""):out.includes(v)?" out":""}" data-act="${act}" data-k="${esc(v)}"${extra||""}${chosen!=null||out.includes(v)?" disabled":""}>${pic?`<span class="opt-f" aria-hidden="true">${pic}</span>`:""}<span class="opt-n">${esc(l)}</span></button>`).join("")}</div>`;
 /* the portrait on an answer: the same drawing as on the character's own page, without its hidden secret */
 const faceArt=id=>personArt(id).replace(/ data-egg="[^"]*"/,"");
 /* ---------- the game table: a picture beside the question ----------
@@ -13048,18 +13069,25 @@ function whoOptions(id){const q=QUOTE(id);const order=(typeof SITE!=="undefined"
   const others=all.filter(w=>w!==q.who).map(w=>[w,cfHash(h,w)]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>x[0]);
   return [q.who].concat(others).sort((a,b)=>(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99)).map(w=>[w,whoName(w),w==="sd"?"":faceArt(w)])}
 const cfHash=(h,w)=>{let x=h;for(const c of w)x=(x*33+c.charCodeAt(0))>>>0;return (x*2654435761)>>>0};
-function whoQ(id,ans,act,nextHTML,bare){const q=QUOTE(id);
-  return gtable(!bare&&ART.window?ART.window({who:ans==null?"":q.who}):"",`<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>${ans==null&&WHH[id]?`<details class="hint"><summary>A hint</summary><p>${rich(WHH[id])}</p></details>`:""}${choices(whoOptions(id),ans,q.who,act)}
-  ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ans===q.who,id)} ${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}.</p><div class="row">${lensBtn(id)}${keepBtn(id)}</div></div>${nextHTML||""}`:""}`)}
+function whoQ(id,ans,act,nextHTML,bare,step){const q=QUOTE(id);
+  return gtable(!bare&&ART.window?ART.window({who:ans==null?"":q.who}):"",`<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>${ans==null&&WHH[id]?`<details class="hint"><summary>A hint</summary><p>${rich(WHH[id])}</p></details>`:""}${choices(whoOptions(id),ans,q.who,act,"","who."+id)}
+  ${ans!=null&&step?step:ans!=null?`<div class="gfb" role="status"><p>${saySo(ans===q.who,id)} ${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}.</p><div class="row">${lensBtn(id)}${keepBtn(id)}</div></div>${nextHTML||""}`:""}`)}
 const gstate=(k,init)=>GS[k]||(GS[k]=init());
 const VIEW_GAMES={};
 VIEW_GAMES.who=()=>{
   const st=gstate("who",()=>({list:shuffle(gamePool()).slice(0,8),i:0,score:0,ans:null,log:[]}));
   if(st.i>=st.list.length)return `${gameHead("Who said it?","")}${gtEnd({k:"who",st,miss:gtMissed(st).map(missQ)})}`;
-  const id=st.list[st.i];
-  return `${gameHead("Who said it?","Somebody is talking behind the blind. Work out who, and it goes up.")}<section class="panel flat">${gtTop(st)}${whoQ(id,st.ans,"whoAns",gtNextBtn(st,"whoNext"))}</section>`};
-ACT.whoAns=b=>{const st=GS.who;if(!st||st.ans!=null)return;const id=st.list[st.i],ok=b.dataset.k===QUOTE(id).who;st.ans=b.dataset.k;st.log.push(ok);if(gtFirst(st)){if(ok)st.score++;mark("who."+id,ok)}rerender()};
-ACT.whoNext=()=>{const st=GS.who;gtStep(st);if(st.i>=st.list.length){if(st.score===st.list.length&&st.list.length>=8)eggDo("perfect-who");const p=nb("play.who")||{};nbSet("play.who",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
+  const id=st.list[st.i],hard=isHard("who"),step=hard&&st.ans!=null&&st.when==null&&partRef(id)?whoWhenQ(id,st.ans):"";
+  return `${gameHead("Who said it?","Somebody is talking behind the blind. Work out who, and it goes up.")}${hardSeg("who","Who","Who, then when")}<section class="panel flat">${gtTop(st)}${whoQ(id,st.ans,"whoAns",(st.when?`<p class="gt-when">${st.when===partRef(id)?"And you knew the moment.":`The moment was ${gtWhere(id)}. You chose ${esc(whoWhenName(st.when))}.`}</p>`:"")+gtNextBtn(st,"whoNext"),false,step)}</section>`};
+/* the harder second step: three slides, one of them the moment of the line; the others are near it in the book, so that a guess is not enough */
+const whoWhenName=r=>{const [n,k]=r.split("."),P=PRT[n]&&PRT[n].parts[k-1];return actLabel(n)+": "+(P?P.t:"")};
+function whoWhenQ(id,ans){const r=partRef(id),q=QUOTE(id);let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;
+  const all=Object.keys(PRT).filter(n=>frAllowed(n)).flatMap(n=>PRT[n].parts.map((_,i)=>n+"."+(i+1))).filter(x=>x!==r&&slideArt(...x.split("."))),same=all.filter(x=>x.split(".")[0]===r.split(".")[0]),other=all.filter(x=>x.split(".")[0]!==r.split(".")[0]);
+  const by=l=>l.map(x=>[x,cfHash(h,x)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]),pick=by(same).slice(0,1).concat(by(other)).slice(0,2),o=[r].concat(pick).sort((a,b)=>parseFloat(a)*100+ +a.split(".")[1]-parseFloat(b)*100- +b.split(".")[1]);
+  return `<div class="gt-two" role="status"><p><b>${ans===q.who?"Yes":"No"}: ${esc(whoName(q.who,q))}.</b> Now, when? Choose the moment.</p><div class="gt-when3">${o.map(x=>`<button type="button" class="opt" data-act="whoWhen" data-k="${x}">${slideArt(x.split(".")[0],x.split(".")[1])}<span>${esc(whoWhenName(x))}</span></button>`).join("")}</div></div>`}
+ACT.whoWhen=b=>{const st=GS.who;if(!st||st.ans==null||st.when!=null)return;const id=st.list[st.i],who=st.ans===QUOTE(id).who,ok=who&&b.dataset.k===partRef(id);st.when=b.dataset.k;st.log.push(ok);if(gtFirst(st)){if(ok)st.score++;mark("who."+id,who)}rerender();const n=$("#main [data-next]");if(n)n.focus({preventScroll:true})};
+ACT.whoAns=b=>{const st=GS.who;if(!st||st.ans!=null)return;const id=st.list[st.i],ok=b.dataset.k===QUOTE(id).who;st.ans=b.dataset.k;if(isHard("who")&&partRef(id)){rerender();const n=$(".gt-when3 button");if(n)n.focus({preventScroll:true});return}st.log.push(ok);if(gtFirst(st)){if(ok)st.score++;mark("who."+id,ok)}rerender()};
+ACT.whoNext=()=>{const st=GS.who;st.when=null;gtStep(st);if(st.i>=st.list.length){if(st.score===st.list.length&&st.list.length>=8)eggDo("perfect-who");const p=nb("play.who")||{};nbSet("play.who",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 ACT.gameAgain=b=>{delete GS[b.dataset.k];rerender()};
 /* --- Order the story ---
    ORDER {note, happened[ids], revealed[ids], items[{id, label, clue, when, act, qid}], why}. Without ORDER the game is made from CHAIN. */
@@ -13086,13 +13114,15 @@ VIEW_GAMES.order=()=>{
   const slot=(id,i)=>{const c=by(id),ok=st.checked&&right[i].id===id;return `<li class="ord-slot${st.checked?(ok?" right":" wrong"):""}"><button type="button" class="ord-card" data-act="ordRemove" data-n="${esc(id)}"${st.checked?" disabled":""}><span class="ord-no">${i+1}</span>${card(c)}${st.checked?`<span class="ord-v">${ok?"Right":"Belongs at "+(right.findIndex(r=>r.id===id)+1)}</span>`:""}</button></li>`};
   const left=st.pool.filter(id=>!st.seq.includes(id));
   return `${gameHead("Order the story",st.checked?"":"Tap the slides in order. Tap one again to take it back.")}
-  <div class="row"><span class="seg" role="group" aria-label="Which order">${segBtns("ordMode",st.mode,[["happened","As it happened"],["revealed","As Dickens tells it"]])}</span><span class="note">${st.mode==="happened"?"Start with Scrooge as a boy.":"Start with the first page of the book."}</span></div>
+  <div class="row"><span class="seg" role="group" aria-label="Which order">${segBtns("ordMode",st.mode,[["happened","As it happened"],["revealed","As Dickens tells it"]])}</span><span class="note">${st.mode==="happened"?"Start with Scrooge as a boy.":"Start with the first page of the book."}</span></div>${hardSeg("order","With clues","Without")}
   <section class="panel flat"><ol class="ord-strip" aria-label="Your order">${st.seq.map(slot).join("")}${st.checked?"":left.map((_,i)=>`<li class="ord-slot ord-free${i?"":" next"}" aria-hidden="true"><span class="ord-no">${st.seq.length+i+1}</span></li>`).join("")}</ol>
   ${st.checked?`<div class="gfb" role="status"><p><b>${score} of ${items.length} in the right place.</b> ${score===items.length?"The whole story, in order.":"The numbers show where the others belong."}</p></div>
    ${orderGrid(items)}${ORD&&ORD.why?`<h4 class="lh">Why Dickens tells it in this order</h4><p>${rich(ORD.why)}</p>`:""}
    <div class="row"><button type="button" class="btn pri" data-act="ordMode" data-v="${st.mode==="happened"?"revealed":"happened"}">${st.mode==="happened"?"Now as Dickens tells it":"Now as it happened"}</button><button type="button" class="btn" data-act="gameAgain" data-k="order">Try again</button>${goBtn("games","All games")}</div>${nowUse("order")}`
-  :`${left.length?`<ul class="ord-tray" aria-label="Still to place">${left.map(id=>`<li><button type="button" class="ord-card" data-act="ordAdd" data-n="${esc(id)}">${card(by(id))}<small class="ord-clue">${esc(by(id).clue)}</small></button></li>`).join("")}</ul>`:`<p class="note">All placed. Check it, or tap a slide to move it.</p>`}
-  <div class="row"><button type="button" class="btn pri" data-act="ordCheck" ${left.length?"disabled":""}>Check my order</button><button type="button" class="btn" data-act="ordClear"${st.seq.length?"":" disabled"}>Start again</button></div>`}</section>`};
+  :`${left.length?`<ul class="ord-tray" aria-label="Still to place">${left.map(id=>`<li><button type="button" class="ord-card" data-act="ordAdd" data-n="${esc(id)}">${card(by(id))}${isHard("order")?"":`<small class="ord-clue">${esc(by(id).clue)}</small>`}</button></li>`).join("")}</ul>`:`<p class="note">All placed. Check it, or tap a slide to move it.</p>`}
+  <div class="row"><button type="button" class="btn pri" data-act="ordCheck" ${left.length?"disabled":""}>Check my order</button><button type="button" class="btn" data-act="ordClear"${st.seq.length?"":" disabled"}>Start again</button></div>${left.length?helpRow(`<button type="button" class="link" data-act="ordHelp">Place the next one for me</button>`):""}`}</section>`};
+/* the next one: the first place where the row goes wrong is put right, and everything after it goes back to the tray */
+ACT.ordHelp=()=>{const st=GS.order,R=orderRight(orderItems(),st.mode).map(c=>c.id);let i=st.seq.findIndex((id,k)=>id!==R[k]);if(i<0)i=st.seq.length;const moved=i<st.seq.length;st.seq=st.seq.slice(0,i).concat(R[i]);toast(moved?"Number "+(i+1)+" was in the wrong place, so the rest went back":"That is number "+(i+1));rerender();const f=$(".ord-tray button");if(f)f.focus({preventScroll:true})};
 ACT.ordMode=b=>{const items=orderItems();GS.order={mode:b.dataset.v,pool:shuffle(items.map(c=>c.id)),seq:[],checked:false};rerender()};
 ACT.ordAdd=b=>{GS.order.seq.push(b.dataset.n);rerender()};
 ACT.ordRemove=b=>{const st=GS.order;st.seq=st.seq.filter(n=>n!==b.dataset.n);rerender()};
@@ -13100,15 +13130,16 @@ ACT.ordClear=()=>{GS.order.seq=[];rerender()};
 ACT.ordCheck=()=>{const st=GS.order,items=orderItems();st.checked=true;const right=orderRight(items,st.mode);const sc=st.seq.filter((id,i)=>right[i].id===id).length;
   const p=nb("play.order")||{};nbSet("play.order",{best:Math.max(p.best||0,sc),plays:(p.plays||0)+1});save();rerender()};
 /* --- True or false --- */
-function tfQ(x,ans,act,nextHTML,bare){const t=tfOf(x),ok=ans===String(t.a);
-  return gtable(bare?"":gtSlide(x.m,ans!=null,""),`<p class="tf-s">${rich(t.s)}</p>${choices([["true","True"],["false","False: humbug!"]],ans,String(t.a),act)}
-  ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ok,t.s)} It is ${t.a?"true":"false"}. ${rich(t.why)}</p></div>${nextHTML||""}`:""}`)}
+function tfQ(x,ans,act,nextHTML,bare,hard){const t=tfOf(x),ok=ans===String(t.a),key="tf."+TF_L.indexOf(x),seen=outOf(key).length>0,wh=x.m&&PRT[x.m.split(".")[0]]?whoWhenName(x.m):"";
+  return gtable(bare?"":gtSlide(x.m,ans!=null||seen,seen?esc(wh):""),`<p class="tf-s">${rich(t.s)}</p>${choices([["true","True"],["false","False: humbug!"]],ans,String(t.a),act)}${ans==null&&wh?(seen?helpRow("",bare?"It is about "+esc(wh)+".":"The slide shows the moment it is about."):helpRow(`<button type="button" class="link" data-act="tfWhere" data-k="${key}">Which moment is it about?</button>`)):""}
+  ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ok,t.s)} It is ${t.a?"true":"false"}. ${hard?`${t.a?"What proves it?":"What really happens?"} Say it first. ${hold(rich(t.why,{plain:true}))}`:rich(t.why)}</p></div>${nextHTML||""}`:""}`)}
+ACT.tfWhere=b=>{V.out={key:b.dataset.k,l:["m"]};rerender();const f=$("#main .choices button");if(f)f.focus({preventScroll:true})};
 VIEW_GAMES.tf=()=>{
   if(!TF_L.length)return `${gameHead("True or false","")}${empty("No statements yet")}`;
   const st=gstate("tf",()=>({list:shuffle(TF_L.map((_,i)=>i)).filter(i=>!S.first||!TF_L[i].m||frAllowed(TF_L[i].m[0])).slice(0,12),i:0,score:0,ans:null,log:[]}));
   if(st.i>=st.list.length){return `${gameHead("True or false","")}${gtEnd({k:"tf",st,miss:gtMissed(st).map(x=>`<li><b>${rich(tfOf(TF_L[x]).s)}</b><span>${rich(tfOf(TF_L[x]).why)}</span></li>`)})}`}
   const i=st.list[st.i],t=tfOf(TF_L[i]);
-  return `${gameHead("True or false","Did it happen in the novella? If not, say humbug.")}<section class="panel flat">${gtTop(st)}${tfQ(TF_L[i],st.ans,"tfAns",gtNextBtn(st,"tfNext"))}</section>`};
+  return `${gameHead("True or false","Did it happen in the novella? If not, say humbug.")}${hardSeg("tf","True or false","Then say why")}<section class="panel flat">${gtTop(st)}${tfQ(TF_L[i],st.ans,"tfAns",gtNextBtn(st,"tfNext"),false,isHard("tf"))}</section>`};
 ACT.tfAns=b=>{const st=GS.tf;if(st.ans!=null)return;const i=st.list[st.i],ok=b.dataset.k===String(tfOf(TF_L[i]).a);st.ans=b.dataset.k;st.log.push(ok);if(gtFirst(st)){if(ok)st.score++;mark("tf."+i,ok)}rerender()};
 ACT.tfNext=()=>{const st=GS.tf;gtStep(st);if(st.i>=st.list.length){const p=nb("play.tf")||{};nbSet("play.tf",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 /* ================= THE NEWER GAMES =================
@@ -13128,7 +13159,7 @@ function gapQ(qid,ans,act,nextHTML,store,bare,typed){
   const g=gapOf(qid),q=QUOTE(qid),w=gapWord(g),t=q.text,i=t.toLowerCase().indexOf(w.toLowerCase());
   const line=esc(t.slice(0,i))+(ans!=null?`<span class="gap-fill ${ans===w?"right":"wrong"}">${esc(w)}</span>`:`<span class="gap-blank" aria-label="a missing word">_____</span>`)+esc(t.slice(i+w.length));
   return gtable(bare?"":gtSlide(partRef(qid),true,gtWhere(qid),true),`<figure class="quote game-q gap-q"><blockquote class="q-text"><p>${q.sd?"<i>":"“"}${line}${q.sd?"</i>":"”"}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>
-  ${typed&&ans==null?`<form class="gap-t" data-gapt><label for="gap-in">The missing word</label><input class="inp" id="gap-in" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"><button type="submit" class="btn pri">Check</button><button type="button" class="btn" data-act="gapHint">First letter</button></form>`:typed?(ans===w?"":`<p class="note">You wrote: ${esc(ans)}</p>`):choices(gapOptions(g),ans,w,act)}
+  ${typed&&ans==null?`<form class="gap-t" data-gapt><label for="gap-in">The missing word</label><input class="inp" id="gap-in" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"><button type="submit" class="btn pri">Check</button><button type="button" class="btn" data-act="gapHint">First letter</button></form>`:typed?(ans===w?"":`<p class="note">You wrote: ${esc(ans)}</p>`):choices(gapOptions(g),ans,w,act,"","gap."+qid)}
   ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ans===w,qid)} The missing word is <b>${esc(w)}</b>. ${gapWhy(q,w,g)}</p><div class="row">${lensBtn(qid)}${keepBtn(qid)}</div></div>${nextHTML||""}`:""}`)}
 /* the bank's own note on the word, where the missing word is the one it explains */
 const gapWhy=(q,w,g)=>{if(g&&g.why)return rich(g.why);const x=q.ex&&q.ex.w;return x&&String(x.word).toLowerCase()===w.toLowerCase()?rich(x.note):"What does that one word do?"};
@@ -13181,11 +13212,11 @@ VIEW_GAMES.grade=()=>{
   const pool=gradePool();if(pool.length<4)return `${gameHead("Guess the grade","")}${empty("No graded paragraphs yet")}`;
   const st=gstate("grade",()=>({list:shuffle(pool.map((m,i)=>i)).slice(0,6),i:0,score:0,ans:null,log:[]}));
   if(st.i>=st.list.length)return `${gameHead("Guess the grade","")}${gtEnd({k:"grade",log:st.log,say:"To move up a grade, look for a more exact word, a reason, or a second reading. (These paragraphs were written for this guide. They are not AQA-marked scripts.)",more:goBtn("models","Model answers")})}`;
-  const m=pool[st.list[st.i]],A=annotate(m.text,m.ao),pq=PQ(m.qid);
+  const m=pool[st.list[st.i]],A=annotate(m.text,m.ao),pq=PQ(m.qid),gKey="grade."+st.list[st.i],gOut=outOf(gKey);HQ[gKey]={opts:GRADES,right:+m.grade};
   return `${gameHead("Guess the grade","Be the examiner. Read the paragraph, then decide what it is worth.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}
   <div class="gg-g"><article class="model guess"><p class="model-text">${st.ans!=null?A.html:esc(m.text)}</p></article>
   <div class="gg-side"><p class="lh">What is it worth?</p><ul class="gg-look"><li>Is there an answer to the question, or only a fact?</li><li>Does it look closely at a word, or only name a device?</li><li>Does it explain why Dickens might have done it?</li></ul>
-  <div class="guess-row" role="group" aria-label="Which grade?">${GRADES.map(g=>`<button type="button" class="btn sm${st.ans!=null?(g===+m.grade?" right":+st.ans===g?" wrong":""):""}" data-act="gradeAns" data-g="${g}"${st.ans!=null?" disabled":""}>${g}</button>`).join("")}</div>
+  <div class="guess-row" role="group" aria-label="Which grade?">${GRADES.map(g=>`<button type="button" class="btn sm${st.ans==null&&gOut.includes(g)?" out":""}${st.ans!=null?(g===+m.grade?" right":+st.ans===g?" wrong":""):""}" data-act="gradeAns" data-g="${g}"${st.ans!=null||gOut.includes(g)?" disabled":""}>${g}</button>`).join("")}</div>${st.ans==null?ruleBtn(gKey):""}
   ${st.ans!=null?`<div class="gfb" role="status"><p><b>${+st.ans===+m.grade?"Yes":"Not quite"}: this is grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}</p>${A.notes}</div><div class="row"><button type="button" class="btn pri" data-act="gradeNext" data-next>${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`:""}</div></div></section>`};
 ACT.gradeAns=b=>{const st=GS.grade,m=gradePool()[st.list[st.i]];if(st.ans!=null)return;st.ans=+b.dataset.g;const ok=st.ans===+m.grade;st.log.push(ok);if(ok)st.score++;
   const s=nb("play.grade")||{right:0,total:0,best:0,run:0};s.total++;if(ok){s.right++;s.run=(s.run||0)+1;s.best=Math.max(s.best||0,s.run)}else s.run=0;nbSet("play.grade",s);bump("grade");toastQ("grade");rerender()};
@@ -14445,11 +14476,11 @@ VIEW_GAMES.link=()=>{
   const st=gstate("link",()=>({list:lkList(),i:0,score:0,ans:null,log:[]}));
   if(!st.list.length)return gameHead("Link it","")+empty("Nothing here yet");
   if(st.i>=st.list.length)return `${gameHead("Link it","")}${gtEnd({k:"link",st,say:"Any of these pairs could carry a paragraph, because it takes you from one stave to another.",more:goBtn("trace","Trace a thread"),miss:gtMissed(st).map(x=>`<li>${qchip(x.L.a)}${qchip(x.L.b)}<span>${rich(x.L.how||"")}</span></li>`)})}`;
-  const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans;
-  const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${evWho(q)}</span></button>`};
+  const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans,lKey="link."+r.shown+r.want,lOut=outOf(lKey);HQ[lKey]={opts:r.opts,right:r.want};
+  const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):lOut.includes(id)?" out":""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null||lOut.includes(id)?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${evWho(q)}</span></button>`};
   return `${gameHead("Link it","Two lines from different staves belong together. Find the second one, and the thread joins them.")}<section class="panel flat lk lk-g">${gtTop(st)}${gtable(`<div class="lk-two${ans!=null?" on":""}${r.dir==="later"?"":" back"}">${gtSlide(partRef(r.shown),true,gtWhere(r.shown),true)}<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 30C25 4 45 58 62 30S88 14 100 30"/></svg>${gtSlide(partRef(r.want),ans!=null,gtWhere(r.want))}</div>`,`<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(s)}</p></blockquote><figcaption class="pk-who">${evWho(s)}</figcaption></figure>
    <p class="lh lk-ask">${r.dir==="later"?"Which later line does this one set up?":"Which earlier line does this one answer?"}</p>
-   <div class="choices lk-ch" role="group">${r.opts.map(opt).join("")}</div>
+   <div class="choices lk-ch" role="group">${r.opts.map(opt).join("")}</div>${ans==null?ruleBtn(lKey):""}
    ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ans===r.want,r.shown)} <span class="pk-tag pk-best">${esc(r.L.kind||"A link")}</span> ${rich(r.L.how||"")}</p><div class="row">${lensBtn(r.shown)}${lensBtn(r.want)}</div></div>
    ${gtNextBtn(st,"lkNext")}`:""}`)}
   </section>`};
@@ -14474,11 +14505,12 @@ VIEW_GAMES.ladder=(a,b)=>{
    <div class="row ld-pick" role="group" aria-label="Choose a line">${list.map(l=>`<button type="button" class="btn sm" data-go="games.ladder.${l.id}" aria-pressed="${l.id===cur.id}">${esc(l.focus)}${ldDone().includes(l.id)?" ✓":""}</button>`).join("")}</div>
    ${gtable(ART.ladder(st.done?right:st.pick.length,st.from,st.done&&right===4),`<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote><figcaption class="pk-who">${evWho(q)}</figcaption></figure>${st.done?`<p class="pk-sum" role="status"><b>${right===4?"All four in order, and the lamp is lit.":right+" of 4 in the right place."}</b> Read the ladder from the top. Each step up does more with the same line.</p>${ladder}`
      :`<p class="pk-count" aria-live="polite">${st.pick.length?`${st.pick.length} of 4 placed. Tap a placed sentence to take it back.`:"Tap the simplest sentence first. The lamplighter climbs a rung for each one."}</p><ol class="ld-rungs">${order.map(rung).join("")}</ol>`}
-   <div class="row">${st.done?`<button type="button" class="btn" data-act="ldAgain">Try again</button>${list.length>1?`<button type="button" class="btn pri" data-act="ldNext">Next line</button>`:""}`:`<button type="button" class="btn pri" data-act="ldCheck"${st.pick.length===4?"":" disabled"}>Check my order</button>`}</div>`)}
+   <div class="row">${st.done?`<button type="button" class="btn" data-act="ldAgain">Try again</button>${list.length>1?`<button type="button" class="btn pri" data-act="ldNext">Next line</button>`:""}`:`<button type="button" class="btn pri" data-act="ldCheck"${st.pick.length===4?"":" disabled"}>Check my order</button>`}</div>${!st.done&&st.pick.length<4?helpRow(`<button type="button" class="link" data-act="ldHelp">Place the next one for me</button>`):""}`)}
    ${st.done?`<h4 class="lh">Now climb it yourself</h4><p class="note">Choose another line you know and write it at the top step: connect it to the whole novella and to what Dickens wants.</p>${ta("notes.ladder."+cur.id,"Dickens…",3,"Your top step")}`:""}
    <p class="note">These four steps are teaching illustrations of thinking at different depths, not AQA levels or grades.</p>
   </section>`};
 ACT.ldTap=b=>{const st=V.ld;if(!st||st.done)return;st.from=st.pick.length;const i=+b.dataset.k,at=st.pick.indexOf(i);if(at>=0)st.pick.splice(at,1);else if(st.pick.length<4)st.pick.push(i);rerender()};
+ACT.ldHelp=()=>{const st=V.ld;if(!st||st.done)return;let i=st.pick.findIndex((v,k)=>v!==k);if(i<0)i=st.pick.length;st.from=Math.min(i,st.pick.length);st.pick=st.pick.slice(0,i).concat(i);rerender()};
 ACT.ldCheck=()=>{const st=V.ld;if(!st||st.pick.length!==4)return;st.from=4;st.done=true;
   if(st.pick.every((v,i)=>v===i)){const o=nb("play.ladder")||{};const d=arr(o.done);if(!d.includes(st.id))d.push(st.id);nbSet("play.ladder",{done:d});save()}rerender()};
 ACT.ldAgain=()=>{if(V.ld){V.ld.from=V.ld.pick.length;V.ld.pick=[];V.ld.done=false}rerender()};
@@ -14527,11 +14559,12 @@ VIEW_GAMES.thennow=()=>{
    ${ids.map(id=>{const t=tnOf(id),d=st.done[id],on=st.sel===id;return `<div class="tn-row${d?" done":on?" on":""}${st.just===id?" just":""}">
      ${d?`<p class="tn-a">“${esc(t.a)}”</p><p class="tn-b">“${esc(t.b)}”</p><p class="tn-why"><b>${esc(t.h)}.</b> ${rich(t.why)}<span class="tn-w" data-d="2"> <i>${rich(t.w)}</i></span></p>`
      :`<button type="button" class="tn-a" data-act="tnSel" data-k="${id}" aria-pressed="${on}">“${esc(t.a)}”</button><span class="tn-b tn-gap">${on?"Which line answers it?":""}</span>`}</div>`}).join("")}</div>
-   ${left.length?`<h3 class="lh">From Stave 5</h3>${st.bad?`<p class="gfb" role="status"><b>Not that one.</b> It answers a different line. Look for the same person, place or thing.</p>`:""}<div class="choices tn-wait" role="group" aria-label="Lines from Stave 5">${wait.map(id=>`<button type="button" class="opt${st.bad===id?" wrong":""}" data-act="tnTry" data-k="${id}">“${esc(tnOf(id).b)}”</button>`).join("")}</div>`
+   ${left.length?`<h3 class="lh">From Stave 5</h3>${st.bad?`<p class="gfb" role="status"><b>Not that one.</b> It answers a different line. Look for the same person, place or thing.</p>`:""}<div class="choices tn-wait" role="group" aria-label="Lines from Stave 5">${wait.map(id=>`<button type="button" class="opt${st.bad===id?" wrong":st.out&&st.out.includes(id)?" out":""}"${st.out&&st.out.includes(id)?" disabled":""} data-act="tnTry" data-k="${id}">“${esc(tnOf(id).b)}”</button>`).join("")}</div>${st.sel&&wait.length>2&&!(st.out||[]).length?helpRow(`<button type="button" class="link" data-act="tnRule">Rule out ${wait.length>3?"two":"one"}</button>`):""}`
    :`<div class="row"><button type="button" class="btn pri" data-act="tnNext">${st.r+1>=rounds?"Finish":"Next sheet"}</button></div>`}
   </section>`};
-ACT.tnSel=b=>{const st=GS.thennow;st.sel=b.dataset.k;st.bad=st.just="";rerender();const n=$(".tn-wait button");if(n)n.focus({preventScroll:true})};
-ACT.tnTry=b=>{const st=GS.thennow;if(!st)return;if(b.dataset.k===st.sel){st.done[st.sel]=true;st.just=st.sel;st.bad="";st.sel=""}else{st.miss++;st.bad=b.dataset.k;st.just=""}
+ACT.tnRule=()=>{const st=GS.thennow,w=$$(".tn-wait button").map(b=>b.dataset.k).filter(k=>k!==st.sel);st.out=shuffle(w).slice(0,w.length>2?2:1);rerender()};
+ACT.tnSel=b=>{const st=GS.thennow;st.out=null;st.sel=b.dataset.k;st.bad=st.just="";rerender();const n=$(".tn-wait button");if(n)n.focus({preventScroll:true})};
+ACT.tnTry=b=>{const st=GS.thennow;if(!st)return;if(b.dataset.k===st.sel){st.done[st.sel]=true;st.just=st.sel;st.out=null;st.bad="";st.sel=""}else{st.miss++;st.bad=b.dataset.k;st.just=""}
   rerender();const n=$(".tn .tn-wait button, .tn [data-act=\"tnNext\"]");if(n)n.focus({preventScroll:true})};
 ACT.tnNext=()=>{const st=GS.thennow;st.r++;st.sel=st.just="";if(st.r>=Math.floor(TN_L.length/TN_N)){const p=nb("play.thennow")||{};nbSet("play.thennow",{best:p.best==null?st.miss:Math.min(p.best,st.miss)});save()}rerender();window.scrollTo(0,0)};
 
@@ -14833,7 +14866,7 @@ gameCards.push(["carol","The story as a carol","Five verses to sing or learn, on
 const PC_N=6;
 const pcPool=()=>QB.filter(q=>!q.sd&&frAllowed(q.act)&&q.text.split(/\s+/).length>=4&&q.text.split(/\s+/).length<=16).map(q=>q.id);
 /* each word to its first letter, keeping its punctuation: “Ask for the earth” becomes A f t e */
-const pcHint=t=>t.split(/\s+/).map(w=>{const m=w.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}])[\p{L}\p{N}’'-]*(.*)$/u);return m?`<span class="pc-w">${esc(m[1])}<b>${esc(m[2])}</b>${esc(m[3])}</span>`:`<span class="pc-w">${esc(w)}</span>`}).join(" ");
+const pcHint=(t,gave)=>t.split(/\s+/).map((w,i)=>{if(i<gave)return `<span class="pc-w given">${esc(w)}</span>`;if(gave<0&&i)return `<span class="pc-w pc-no" aria-hidden="true">·</span>`;const m=w.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}])[\p{L}\p{N}’'-]*(.*)$/u);return m?`<span class="pc-w">${esc(m[1])}<b>${esc(m[2])}</b>${esc(m[3])}</span>`:`<span class="pc-w">${esc(w)}</span>`}).join(" ");
 const pcWords=t=>String(t||"").toLowerCase().replace(/[‘’]/g,"'").replace(/[^\p{L}\p{N}' ]+/gu," ").split(/\s+/).filter(Boolean);
 /* how many of the line's words the pupil's try has, in order (a longest common run, so a small slip does not lose the rest) */
 function pcMatch(line,tryT){const a=pcWords(line),b=pcWords(tryT);if(!b.length)return null;
@@ -14844,21 +14877,22 @@ VIEW_GAMES.prompt=()=>{
   const pool=pcPool();if(pool.length<4)return `${gameHead("First letters","")}${empty("Not enough lines yet")}`;
   const st=gstate("prompt",()=>({list:shuffle(pool).slice(0,Math.min(PC_N,pool.length)),i:0,score:0,shown:false,tryT:"",res:null,log:[]}));
   if(st.i>=st.list.length)return `${gameHead("First letters","")}${gtEnd({k:"prompt",act:"pcAgain",again:"Six more lines",log:st.log,miss:st.list.filter((x,i)=>!st.log[i]).map(missQ),say:st.score===st.list.length?"Word perfect.":"The lines you missed come back in Review today."})}`;
-  const id=st.list[st.i],q=QUOTE(id),m=st.shown?st.res:null;
-  return `${gameHead("First letters","The slide shows the moment. The letters start each word. Can you say the line?")}
+  const id=st.list[st.i],q=QUOTE(id),m=st.shown?st.res:null,hard=isHard("prompt"),nw=q.text.split(/\s+/).length;
+  return `${gameHead("First letters","The slide shows the moment. The letters start each word. Can you say the line?")}${hardSeg("prompt","First letters","First letter only")}
   <section class="panel flat pc-game">${gtCandles(st.log,st.list.length,false,st.i+1)}${gtable(gtSlide(partRef(id),true,gtWhere(id),true),`<div class="pc-book">
    <p class="pc-cue"><span class="pc-who">${esc(whoName(q.who,q))}</span> <span class="pc-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span></p>
-   <p class="pc-hint" aria-label="The first letter of each word">${pcHint(q.text)}</p>
+   <p class="pc-hint" aria-label="${hard?"The first letter of the line":"The first letter of each word"}">${pcHint(q.text,hard?-1:st.gave||0)}</p>
    ${st.shown?`<figure class="quote game-q pc-line"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>`:""}</div>
    ${st.shown?`<div class="gfb" role="status">${m?`<p>Your try had <b>${m.got} of ${m.of}</b> words in the right order.</p>`:""}<p>Did you have it, word for word?</p>
      <div class="row"><button type="button" class="btn pri" data-act="pcMark" data-k="1">I had it</button><button type="button" class="btn" data-act="pcMark" data-k="0">Not yet</button>${lensBtn(id)}</div></div>`
    :`<p class="note">Say the line aloud, or type it. Then check.</p><label class="sr" for="pc-try">Your try</label><textarea class="inp pc-try" id="pc-try" rows="2" data-in="pcTry" placeholder="Type the line, if you like">${esc(st.tryT)}</textarea>
-     <div class="row"><button type="button" class="btn pri" data-act="pcShow">Check the line</button></div>`}`)}
+     <div class="row"><button type="button" class="btn pri" data-act="pcShow">Check the line</button></div>${!hard&&(st.gave||0)<nw-1?helpRow(`<button type="button" class="link" data-act="pcGive">Give me ${st.gave?"another":"the first"} word</button>`):""}`}`)}
   </section>`};
 IN.pcTry=t=>{const st=GS.prompt;if(st)st.tryT=t.value};
+ACT.pcGive=()=>{const st=GS.prompt;if(!st)return;st.gave=(st.gave||0)+1;rerender()};
 ACT.pcShow=()=>{const st=GS.prompt;if(!st)return;const q=QUOTE(st.list[st.i]);st.res=pcMatch(q.text,st.tryT);st.shown=true;rerender()};
 ACT.pcMark=b=>{const st=GS.prompt;if(!st||!st.shown)return;const id=st.list[st.i],ok=b.dataset.k==="1";st.log.push(ok);if(ok)st.score++;
-  if(ITEMS["who."+id])mark("who."+id,ok);toastQ(ok?"right":"wrong");st.i++;st.shown=false;st.tryT="";st.res=null;
+  if(ITEMS["who."+id])mark("who."+id,ok);toastQ(ok?"right":"wrong");st.i++;st.gave=0;st.shown=false;st.tryT="";st.res=null;
   if(st.i>=st.list.length){const P=nb("play.prompt")||{};if(st.score>(+P.best||0))nbSet("play.prompt",{best:st.score});bump("prompt");save()}rerender()};
 ACT.pcAgain=()=>{delete GS.prompt;rerender()};
 gameCards.push(["prompt","First letters","You get the first letter of each word. Can you say the line?",()=>pcPool().length>3,()=>{const b=best("prompt","best");return b?`Best: ${b}`:""}]);
@@ -15169,9 +15203,9 @@ const BD_MANY=["children","collectors","joe"];
 function coldWays(p){const up=+clsUp()||5,n=p.name.replace(/^The /,"the "),many=BD_MANY.includes(p.id),acts=Object.keys(p.byAct||{}).filter(a=>+a>0&&+a<=up),a=acts[(V.clsCn||0)%Math.max(1,acts.length)],k=arr(p.key).map(QUOTE).filter(q=>q&&actNo(q.act)<=up).slice(0,2),rv=arr(p.readings);
   const W=[["fact","A fact",`Tell me one thing about ${esc(n)}.`,up<5?(p.byAct||{})[acts[0]]||p.tag||"":p.role||p.tag||""]];
   if(a)W.push(["does","What happens",`What ${many?"do":"does"} ${esc(n)} do in ${actLabel(a)}?`,p.byAct[a]]);
-  if(k.length)W.push(["line","A line",`Give me a line that shows what ${esc(n)} ${many?"are":"is"} like.`,k.map(q=>"“"+esc(q.text)+"”").join(" or ")]);
-  if(up>4&&rv[1])W.push(["see","Another view",`${rv[0].text} What might somebody say instead?`,rv[1].text]);
-  if(up>4&&p.stretch)W.push(["why","The writer",p.stretch,p.foil?`Compare ${many?"them":"this character"} with ${esc(whoName(p.foil.id))}. ${p.foil.why}`:""]);
+  if(k.length)W.push(["line","A line",`Give me a line you would use to write about ${esc(n)}.`,k.map(q=>"“"+esc(q.text)+"”").join(" or ")]);
+  if(up>4&&rv[1])W.push(["see","Another view",`${rv[0].text} What else could somebody say?`,rv[1].text]);
+  if(up>4&&p.stretch)W.push(["why","The writer",p.stretch,p.foil?`To help, compare ${many?"them":"this character"} with ${esc(((PERSON(p.foil.id)||{}).name||whoName(p.foil.id)).replace(/^The /,"the "))}. ${p.foil.why}`:""]);
   return W}
 /* a seat number out of a hat: every number comes up once before any comes up twice */
 const bdHat=()=>{const d=V.dip||(V.dip={n:30,left:[],at:0});return `<div class="bd-hat"><svg viewBox="0 0 160 150" role="img" aria-label="${d.at?"Number "+d.at:"A top hat"}"><clipPath id="bdhc"><path d="M0 -20H160V80Q80 98 0 80Z"/></clipPath><ellipse cx="80" cy="78" rx="66" ry="10" fill="#0c0908" stroke="#cdbb95" stroke-width="2"/><g clip-path="url(#bdhc)"><g class="bd-card${d.at?" up":""}"${d.new?' data-new=""':""}><rect x="50" y="6" width="60" height="76" rx="3" fill="#f6ecd4" stroke="#14100c" stroke-width="2"/><text x="80" y="54" text-anchor="middle">${d.at||""}</text></g></g><path d="M14 78Q80 96 146 78Q80 66 14 78Z" fill="none"/><path d="M14 78Q80 100 146 78Q142 90 116 92L110 142Q80 152 50 142L44 92Q18 90 14 78Z" fill="#1b1613" stroke="#cdbb95" stroke-width="2" stroke-linejoin="round"/><path d="M45 97Q80 107 115 97L114 109Q80 119 46 109Z" fill="#a5342f"/></svg><button type="button" class="btn" id="bd-dip" data-act="bdDip">Draw a seat number</button><label for="bd-n">from 1 to <input class="inp" id="bd-n" type="number" min="2" max="40" inputmode="numeric" data-ch="bdN" value="${d.n}"></label></div>`};

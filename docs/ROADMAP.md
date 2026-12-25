@@ -75,6 +75,8 @@
 - ✓ Style rules that nothing on the page can match taken out, 21 KB, most of them from the site this one was made from (version 51)
 - ✓ How warm is Scrooge?: five hearths on Arcs and the map (version 51)
 - ✓ Long and short: the sentences of any extract as icicles (version 51)
+- ✓ Every Classroom board and lesson step read from the back of the room: the board fills the screen and the writing grows with it (version 52)
+- ✓ Help inside a question (rule out two, which moment, the next word, the next piece) and a harder second step (version 52)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
