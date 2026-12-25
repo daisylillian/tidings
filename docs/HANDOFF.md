@@ -170,14 +170,14 @@ Daisy asked for as much improvement as possible on every front, in rounds. The l
 New pieces:
 | Piece | What it holds |
 |---|---|
-| `art/47-slides.js`, `art/48-lantern.js` | `ART.slide["n.k"]`, a drawn lantern slide for each of the 31 moments; the small kit of figures and furniture they are built from; `ART.hearth(o)`, Bob's fire |
+| `art/48-lantern.js`, `art/49-initials.js` | `ART.slide["n.k"]`, a drawn lantern slide for each of the 31 moments, the small kit of figures and furniture they are built from, and `ART.hearth(o)`, Bob’s fire; the engraved stave initials |
 | `features/lantern.js`, `content/lantern.js` | `#lantern.<stave>.<moment>`: Watch, or Tell it yourself. `slideArt(n,k,cls)` draws a slide anywhere |
 | `features/party.js`, `content/party.js` | Fred's party: Yes and No (new each day), Blind man's buff, How When and Where, the alphabet, forfeits |
 | `features/budget.js`, `content/budget.js` | `#games.fifteen`: three weeks of the Cratchits' budget |
 | `features/carol.js`, `content/carol.js` | `#games.carol` (five verses, the tune played with WebAudio, each syllable lit) and `#games.cake` (twelve ten-minute jobs) |
 | `views/16-essays.js`, `content/essays.js` | `#essays.<id>[.side]`: whole answers with notes, or two on the same question side by side |
 | `features/teams.js` | The Two teams board (`V.tq`, never saved) and `#organiser.print` (cards to print) |
-| `styles/c16` to `c22` | One file a set, loaded last. `c21-scale.css` is the desktop scale: from 1101px up, type 15px, nothing under 12.5px (`--fs-min`), page `clamp(1320px,84vw,1520px)`, heading beside its introduction |
+| `styles/c15` to `c22` | One file a set, loaded last. `c21-scale.css` is the desktop scale: from 1101px up, type 15px, nothing under 12.5px (`--fs-min`), page `clamp(1320px,84vw,1520px)`, heading beside its introduction |
 
 Things to know:
 - Any `font-size` under .89rem is written `max(var(--fs-min,0px), X)`; keep to it, so that small labels stay readable on a desktop.
