@@ -59,22 +59,24 @@ VIEWS.ideas=()=>`${head(SITE.text,"Themes","Eight themes run through the novella
 function roomsHTML(i){const r=typeof ROOMS!=="undefined"&&ROOMS[i.id],art=artOf("rooms",i.id);if(!r||!art||(S.first&&![r.a,r.b].every(x=>frAllowed(+x.m[0]))))return "";
   const cap=x=>`<button type="button" class="rm-c" data-go="read.${x.m.replace(".",".p")}"><span>${esc(actLabel(x.m[0]))}</span> ${esc(x.t)}</button>`;
   return `<section class="rm"><div class="rm-pic">${art}</div><div class="rm-caps">${cap(r.a)}${cap(r.b)}</div><div class="rm-q"><p class="rm-ask">${rich(r.q)}</p><p class="note">Say it in one sentence first.</p><details class="fold"><summary>One possible answer</summary><div class="fold-body"><p>${rich(r.say)}</p></div></details></div><div class="rm-t">${para(plainOf("idea",i.id)||i.summary)}${plainNote("idea",i.id)}</div></section>`}
+/* where a practice question starts, taken from its own words */
+const pqStart=p=>String(p.q).replace(/, explore how .*$/,"").replace(/^Starting/,"Starts")+".";
 VIEWS.idea=a=>{
   const i=IDEA(a);if(!i)return `${head("Themes","Not found")}${empty("That theme is not in this guide yet","Try the list of themes.")}${goBtn("ideas","Themes")}`;
   const tagged=QB.filter(q=>arr(q.themes).includes(i.id)).map(q=>q.id);
   const through=arr(i.through).filter(t=>t&&(t.qid||t.moment));
   const more=tagged.filter(id=>!through.some(t=>t.qid===id));   /* the lines above are not shown again */
-  const pqs=arr(i.pastq).map(PQ).filter(Boolean);
+  const pqs=[...arr(i.pastq),...arr(i.pr)].map(PQ).filter(Boolean);
   return `${head("",i.name,i.line)}
   ${navTiles("idea",IDL.map(x=>[x.id,x.name,artOf("idea",x.id)]),i.id)}
   ${roomsHTML(i)||panel("about","What the theme is",plateArt("idea."+i.id,"side")+para(plainOf("idea",i.id)||i.summary)+plainNote("idea",i.id))}
   ${panel("through","Through the novella",through.length?`<ol class="through" style="--r:${Math.ceil(through.length/2)}">${through.map(t=>{const r=t.qid?partRef(t.qid):"",ok=/^\d\.\d$/.test(r)&&frAllowed(+r[0]);return `<li class="through-item">${ok?`<button type="button" class="thr-p" data-go="read.${r[0]}.p${r.slice(2)}" aria-label="Read it in the novella: ${esc(t.moment||"")}">${slideArt(+r[0],+r.slice(2))}</button>`:""}<div><p class="thr-m"><span class="act-no">${esc(actLabel(t.act))}</span> ${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?`<p>${qchip(t.qid)}</p>`:""}</div></li>`}).join("")}</ol>`:"")}
   ${panel("quotes","More lines that carry it",more.length?qcards(more):"",{d:2})}
   ${panel("readings","Readings",readingsHTML(i.readings),{d:2})}
-  ${panel("pastq","Past questions on it",pqs.length?`<ul class="list pastq">${pqs.map(p=>`<li><span class="pq-yr">${esc(p.year||"")}</span> ${rich(p.q)} ${goBtn("steps.essay."+p.id,"Plan it","sm")}</li>`).join("")}</ul>`:"")}
+  ${panel("pastq","Past and practice questions",pqs.length?`<ul class="tpq">${pqs.map(p=>`<li>${p.m?(frAllowed(+p.m[0])?slideArt(p.m[0],p.m.slice(2),"tpq-p"):""):p.x?xtrPic(p.x,"tpq-p"):""}<p class="tpq-t"><span>${esc(p.practice?"Practice":String(p.year||"Specimen paper"))}</span> ${esc(p.practice?p.t:String(p.focus||p.q).replace(/^./,c=>c.toUpperCase()))}</p>${p.ext||p.practice?`<p class="note">${esc(p.ext||pqStart(p))}</p>`:""}<p class="row">${goBtn("steps.essay."+p.id,"Plan it","sm")}${goBtn("decode."+p.id,"Decode it","sm")}</p></li>`).join("")}</ul>`:"")}
   ${panel("stretch","A question to argue",argueQ("idea."+i.id,i.stretch),{d:3})}
   ${panel("wind","Against the wind",windHTML("idea."+i.id),{d:3})}
-  ${nextStep([pqs[0]?["Plan a question on "+i.name.toLowerCase(),"Take it through Step by step.",`data-go="steps.essay.${pqs[0].id}"`]:null,["Look at the quotations","Filter by this theme.",`data-act="qfIdea" data-k="${i.id}"`]])}`};
+  ${nextStep([pqs[0]?["Plan a question on "+midTheme(i.name),"Take it through Step by step.",`data-go="steps.essay.${pqs[0].id}"`]:null,["Look at the quotations","Filter by this theme.",`data-act="qfIdea" data-k="${i.id}"`]])}`};
 ACT.qfIdea=b=>{V.qf.th=b.dataset.k;go("quotes")};
 
 const DOS_WRITER="Dickens";
@@ -93,8 +95,9 @@ const dosPics=(id,k)=>{const L=arr(((typeof WHOPICS!=="undefined"&&WHOPICS[id])|
 function dossierHTML(p,byAct,pl){
   const firstName=dosName(p.id),reads=pl?[]:arr(p.readings).slice(0,2);
   const keyIn=k=>arr(p.key).map(QUOTE).find(q=>q&&String(q.act)===String(k));
-  const steps=arr(byAct).map(([k,t])=>{const q=keyIn(k),w=arr(p.path)[+k-1];
-    return `<li>${dosPics(p.id,k)}<span class="dos-a">${esc(actLabel(k))}</span>${w?`<b class="dos-w">${esc(w.replace(/^./,c=>c.toUpperCase()))}</b>`:""}${q&&!t.includes(q.text)?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:""}<span class="dos-t">${rich(t)}</span></li>`}).join("");
+  const own=k=>(typeof JOURNEY_LINE!=="undefined"&&JOURNEY_LINE[p.id+"."+k])||"";
+  const steps=arr(byAct).map(([k,t])=>{const o=own(k),q=o?(Array.isArray(o)?null:QUOTE(o)):keyIn(k),w=arr(p.path)[+k-1];
+    return `<li>${dosPics(p.id,k)}<span class="dos-a">${esc(actLabel(k))}</span>${w?`<b class="dos-w">${esc(w.replace(/^./,c=>c.toUpperCase()))}</b>`:""}${q&&!t.includes(q.text)?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:Array.isArray(o)&&!t.includes(o[0].slice(1,-1))?`<button type="button" class="dos-q" data-go="${o[1]}">${esc(o[0])}</button>`:""}<span class="dos-t">${rich(t)}</span></li>`}).join("");
   return `<section class="dos" aria-label="${esc(p.name)} at a glance"><div class="dos-main${reads.length||pl?"":" none"}">
     ${reads.length?`<div class="dos-v"><p class="dos-lab">${reads.length>1?"Two ways":"One way"} to read ${esc(firstName)}</p><div class="dos-reads">${reads.map((r,i)=>`<div class="dos-r"><span class="dos-rl">Reading ${"AB"[i]}</span><b>${esc(String(r.label||"").replace(/^(One|Another) reading:\s*/i,"").replace(/^./,c=>c.toUpperCase()))}</b><p>${rich(r.text||"")}</p></div>`).join("")}</div></div>`:""}${pl?finishHTML(p):""}
    </div>${steps?`<div class="dos-j"><p class="dos-lab">${byAct.length>1?"Their journey, stave by stave":"Where they come in"}</p><ol class="${byAct.length>1?"":"one"}" style="--n:${byAct.length}">${steps}</ol></div>`:""}${plainNote("person",p.id)}</section>`}

@@ -73,7 +73,7 @@ const plainNote=(kind,id)=>plainOf(kind,id)?`<p class="note pl-n">This is the sh
 const ACTN=n=>ACTL.find(a=>String(a.n)===String(n));
 const IDEA=id=>IDL.find(i=>i.id===id);
 /* practice questions (PRACTICE.items) are made to look like past questions so Step by step, the decoder and the planner can take them: ids pr-01, pr-02 … */
-const PRL=PRC?arr(PRC.items).filter(x=>x&&x.q).map((x,i)=>({id:"pr-"+String(i+1).padStart(2,"0"),year:"Practice",series:"Practice question "+(i+1),paper:"",n:"",q:x.q,focus:x.g||"",g:x.g||"",m:x.m||"",x:x.x||"",bullets:arr(x.bullets),practice:true,verified:true})):[];
+const PRL=PRC?arr(PRC.items).filter(x=>x&&x.q).map((x,i)=>({id:"pr-"+String(i+1).padStart(2,"0"),t:x.t||"",year:"Practice",series:"Practice question "+(i+1),paper:"",n:"",q:x.q,focus:x.g||"",g:x.g||"",m:x.m||"",x:x.x||"",bullets:arr(x.bullets),practice:true,verified:true})):[];
 const PQ=id=>PQL.find(p=>p.id===id)||PRL.find(p=>p.id===id);
 const TERM=id=>{const t=TRM[id];return t?(typeof t==="string"?{term:id,def:t}:t):null};
 /* who speaks: the people file gives names; this covers the rest */
@@ -82,6 +82,8 @@ const whoName=(id,q)=>{if(q&&q.whoLabel)return q.whoLabel;const p=PERSON(id);ret
 const SUSPECTS=[];
 const actLabel=n=>n==="p"?"The preface":n==="end"?"The end":"Stave "+n;
 const themeName=k=>{const i=IDEA(k);return i?i.name:k};
+/* a theme’s name inside a sentence: only Christmas keeps its capital */
+const midTheme=n=>{n=String(n||"");return /^Christmas/.test(n)?n:n.charAt(0).toLowerCase()+n.slice(1)};
 const themeChips=ks=>arr(ks).map(k=>`<span class="chip th th-${pcls(k)}" title="${esc(themeName(k))}">${esc(themeName(k))}</span>`).join("");
 const lvl=(d,html,cls)=>`<div class="lv${cls?" "+cls:""}" data-d="${d}">${html}</div>`;
 const lvlChip=d=>`<span class="lvl">${SHOWNAME[d]}</span>`;

@@ -19,7 +19,7 @@ function themeWreath(){
    <p class="wt-q">${qchip(x[0])}<span class="note">${esc(whoName(QUOTE(x[0]).who,QUOTE(x[0])))}, ${esc(actLabel(QUOTE(x[0]).act))}</span></p>
    ${both.length?`<div data-d="2"><p class="lab">${both.length===1?"Another line that carries both":"More lines that carry both"}</p><div class="chips">${both.map(qchip).join("")}</div></div>`:""}
    <div data-d="2">${ta("notes.wreath_say."+k,"In A Christmas Carol, … and … meet when …",2,"Now open a paragraph with both of them")}</div>
-   <p class="row"><button type="button" class="btn" data-act="wtNew">${n>=K.length?"Any pair":"A pair I have not found"}</button>${goBtn("idea."+st.b,"More on "+(IDEA(st.b)||{}).name.toLowerCase().replace("christmas","Christmas"),"sm")}</p></div></div>`}
+   <p class="row"><button type="button" class="btn" data-act="wtNew">${n>=K.length?"Any pair":"A pair I have not found"}</button>${goBtn("idea."+st.b,"More on "+midTheme(themeName(st.b)),"sm")}</p></div></div>`}
 const wtShow=(id)=>{const k=wtPair(V.wt.a,V.wt.b),was=wtSeen()[k];V.wt.fresh=was?"":k;V.wt.moved=true;V.wt.held=true;if(!was){nbSet("wreath."+k,1);bump("wreath");saveSoon()}const y=scrollY;rerender();scrollTo(0,y);V.wt.fresh="";V.wt.moved=false;const e=document.getElementById(id);if(e)e.focus({preventScroll:true})};
 ACT.wtTap=b=>{const t=b.dataset.k,W=V.wt||(V.wt={a:"P",b:"G"});if(t===W.b||t===W.a){[W.a,W.b]=[t===W.b?W.a:W.b,t];rerender();const e=document.getElementById("wt-"+t);if(e)e.focus({preventScroll:true});return}W.a=W.b;W.b=t;wtShow("wt-"+t)};
 ACT.wtNew=()=>{const s=wtSeen(),cur=wtPair(V.wt.a,V.wt.b),l=Object.keys(TLK).filter(k=>!s[k]&&k!==cur),p=shuffle(l.length?l:Object.keys(TLK).filter(k=>k!==cur))[0];[V.wt.a,V.wt.b]=[p[0],p[1]];wtShow("wt-"+p[1])};

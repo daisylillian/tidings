@@ -19,7 +19,7 @@ function xFocusList(){return [["Themes",IDL.map(i=>[i.id,i.name])],["Characters"
 /* q-<past question> is the question AQA set on this extract; the thread it follows is the extract’s own focus */
 const xPq=f=>/^q-/.test(f)?PQ(f.slice(2)):null;
 function xFocusKind(f){if(xPq(f))return xFocusKind((XTR.find(x=>x.pq===f.slice(2))||{}).focus||"T");return /^p-/.test(f)?["person",f.slice(2)]:/^m-/.test(f)?["motif",f.slice(2)]:["idea",f]}
-function xPhrase(f){if(xPq(f))return xPq(f).focus;const [k,id]=xFocusKind(f);if(k==="person")return whoName(id);if(k==="motif"){const m=MOTIF(id);return m?m.name.toLowerCase():id}const n=themeName(id);return n.charAt(0).toLowerCase()+n.slice(1)}
+function xPhrase(f){if(xPq(f))return xPq(f).focus;const [k,id]=xFocusKind(f);if(k==="person")return whoName(id);if(k==="motif"){const m=MOTIF(id);return m?m.name.toLowerCase():id}return midTheme(themeName(id))}
 /* the extract's sentences, paragraph by paragraph: a sentence ends at . ! or ? (with any closing quotation mark) before a space and a capital or an opening mark */
 function xParas(x){const T=TXT.find(t=>+t.n===+x.n);if(!T)return [];let k=0;
   /* “Mr.” and the like do not end a sentence. The numbers are saved with a pupil's picks, so a joined sentence keeps its first number and lists the others (also) */

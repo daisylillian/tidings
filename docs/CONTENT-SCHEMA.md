@@ -61,7 +61,7 @@ The route is `#act.<n>`; pupils see “Stave n”. There is no `CHAIN` or `TIMEL
 ```js
 const IDEAS=[{id:"R", name:"Social responsibility", line:"A short line.", summary:"…",
   through:[{act:1, moment:"Where it shows", qid:"q02"}],     // the idea through the novella, stave by stave
-  readings:[{label:"One reading",text:"…"}], stretch:"…", pastq:["pq01"]}];   // past question ids
+  readings:[{label:"One reading",text:"…"}], stretch:"…", pastq:["pq01"], pr:["pr-06"]}];   // past question ids, then practice question ids
 ```
 Lines tagged with the idea’s id in `QUOTES[].themes` appear on the idea’s page.
 

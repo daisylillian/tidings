@@ -276,6 +276,16 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1280, height: 900 }); ok(await seen() === "mifal", "on a laptop all five show at once");
     clean(errors); await ctx.close();
   },
+  async "round sixty: a journey whose lines fit, and past questions as scenes"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "person.bob");
+    ok(await page.$$eval("#main .dos-j .dos-q", l => l.some(x => /I’ll give you Mr. Scrooge/.test(x.textContent)) && !l.some(x => /fifteen copies/.test(x.textContent))), "Bob’s toast stands beside the toast");
+    await goto(page, "idea.G"); await page.evaluate(() => { document.querySelector("#pn-pastq").closest("details").open = true; });
+    ok(await page.$$eval("#main .tpq li", l => l.length === 3 && l.every(x => x.querySelector(".slide") && x.querySelector(".tpq-t").textContent.trim().length > 12)), "three questions, each with its scene and a title");
+    ok(/practice/i.test(await page.textContent("#main .tpq li:last-child .tpq-t span")), "the practice question says that it is one");
+    await page.click('#main .tpq [data-go^="decode."]'); ok(await until(page, () => /^#decode\./.test(location.hash)), "Decode it opens the decoder on that question");
+    clean(errors); await ctx.close();
+  },
   async "round fifty-four: A good fit"() {
     const { ctx, page, errors } = await fresh(390); const txt = s => page.textContent("#main " + s);
     await goto(page, "games.fit"); let first = 0;

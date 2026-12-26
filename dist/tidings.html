@@ -5583,6 +5583,12 @@ html[data-calm] .through-item::after,.view.still .through-item::after{animation:
 .og-box .okg-life{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));counter-reset:okl}.okg-life b{display:block;color:var(--red);font-weight:500}
 }
 @media screen and (max-width:640px){.og-box .okg-life,.og-box .okg-5{grid-template-columns:1fr 1fr;gap:14px}}
+/* the past questions on a theme, each with the scene its extract comes from */
+.tpq{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:22px}
+.tpq li{margin:0;padding:0;display:flex;flex-direction:column}.tpq li::before{display:none}.tpq-p{display:block;border:1px solid var(--rule-2)}.tpq-p svg,.tpq-p .slide{display:block;width:100%;height:auto}
+.tpq-t{font-family:var(--f-poster);font-size:1.16rem;line-height:1.25;margin:8px 0 2px}.tpq-t span{color:var(--red);margin-right:4px}.tpq .note{margin:0 0 8px}.tpq .row{margin:auto 0 0}
+@media (max-width:640px){.tpq li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 14px}.tpq-p{grid-row:1/span 3;align-self:start}.tpq-t{margin-top:0}}
+@media print{.tpq-p{display:none}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -9593,16 +9599,16 @@ const EXPLODE=[
 const PRACTICE={
 note:"Written for this guide in the style of the paper, and worth 30 marks each. Find the extract in the novella, then work outwards.",
 items:[
-{g:"Themes",m:"2.3",q:"Starting with Fan’s arrival at the school in Stave 2, explore how Dickens presents the importance of being welcomed in A Christmas Carol.",bullets:["how Dickens presents being welcomed in this extract","how Dickens presents being welcomed in the novel as a whole."]},
-{g:"Themes",m:"3.6",x:"x7",q:"Starting with the two children under the Spirit’s robe in Stave 3, explore how Dickens makes the consequences of neglect disturbing in A Christmas Carol.",bullets:["how Dickens presents neglect in this extract","how Dickens presents neglect in the novel as a whole."]},
-{g:"Characters",m:"5.5",q:"Starting with Bob arriving late in Stave 5, explore how Dickens uses Scrooge’s relationships at work to show that he has changed in A Christmas Carol.",bullets:["how Dickens presents Scrooge at work in this extract","how Dickens presents Scrooge’s relationships at work in the novel as a whole."]},
-{g:"Characters",m:"1.2",q:"Starting with Fred’s visit to the counting-house in Stave 1, explore how Dickens presents Fred as a contrast to Scrooge in A Christmas Carol.",bullets:["how Dickens presents Fred in this extract","how Dickens uses Fred in the novel as a whole."]},
-{g:"Characters",m:"3.3",x:"x6",q:"Starting with the Cratchits’ Christmas dinner in Stave 3, explore how Dickens uses the Cratchit family to present ideas about poverty in A Christmas Carol.",bullets:["how Dickens presents the Cratchits in this extract","how Dickens uses the Cratchits in the novel as a whole."]},
-{g:"Themes",m:"1.5",x:"q2019",q:"Starting with Marley’s explanation of his chain in Stave 1, explore how Dickens presents responsibility in A Christmas Carol.",bullets:["how Dickens presents responsibility in this extract","how Dickens presents responsibility in the novel as a whole."]},
-{g:"Themes",m:"4.7",x:"x8",q:"Starting with Scrooge in the churchyard in Stave 4, explore how Dickens presents death in A Christmas Carol.",bullets:["how Dickens presents death in this extract","how Dickens presents death in the novel as a whole."]},
-{g:"Characters",m:"2.5",x:"x5",q:"Starting with Belle’s parting from Scrooge in Stave 2, explore how Dickens presents the effects of greed on relationships in A Christmas Carol.",bullets:["how Dickens presents Belle and Scrooge in this extract","how Dickens presents greed and relationships in the novel as a whole."]},
-{g:"Characters",m:"3.1",q:"Starting with the arrival of the Ghost of Christmas Present in Stave 3, explore how Dickens uses the Spirits to change Scrooge in A Christmas Carol.",bullets:["how Dickens presents the Ghost of Christmas Present in this extract","how Dickens uses the Spirits in the novel as a whole."]},
-{g:"Themes",m:"5.1",x:"x9",q:"Starting with Scrooge waking on Christmas morning in Stave 5, explore how Dickens presents the idea of a second chance in A Christmas Carol.",bullets:["how Dickens presents Scrooge in this extract","how Dickens presents second chances in the novel as a whole."]}]};
+{t:"Being welcomed",g:"Themes",m:"2.3",q:"Starting with Fan’s arrival at the school in Stave 2, explore how Dickens presents the importance of being welcomed in A Christmas Carol.",bullets:["how Dickens presents being welcomed in this extract","how Dickens presents being welcomed in the novel as a whole."]},
+{t:"The consequences of neglect",g:"Themes",m:"3.6",x:"x7",q:"Starting with the two children under the Spirit’s robe in Stave 3, explore how Dickens makes the consequences of neglect disturbing in A Christmas Carol.",bullets:["how Dickens presents neglect in this extract","how Dickens presents neglect in the novel as a whole."]},
+{t:"Scrooge’s relationships at work",g:"Characters",m:"5.5",q:"Starting with Bob arriving late in Stave 5, explore how Dickens uses Scrooge’s relationships at work to show that he has changed in A Christmas Carol.",bullets:["how Dickens presents Scrooge at work in this extract","how Dickens presents Scrooge’s relationships at work in the novel as a whole."]},
+{t:"Fred as a contrast to Scrooge",g:"Characters",m:"1.2",q:"Starting with Fred’s visit to the counting-house in Stave 1, explore how Dickens presents Fred as a contrast to Scrooge in A Christmas Carol.",bullets:["how Dickens presents Fred in this extract","how Dickens uses Fred in the novel as a whole."]},
+{t:"The Cratchits and ideas about poverty",g:"Characters",m:"3.3",x:"x6",q:"Starting with the Cratchits’ Christmas dinner in Stave 3, explore how Dickens uses the Cratchit family to present ideas about poverty in A Christmas Carol.",bullets:["how Dickens presents the Cratchits in this extract","how Dickens uses the Cratchits in the novel as a whole."]},
+{t:"Responsibility",g:"Themes",m:"1.5",x:"q2019",q:"Starting with Marley’s explanation of his chain in Stave 1, explore how Dickens presents responsibility in A Christmas Carol.",bullets:["how Dickens presents responsibility in this extract","how Dickens presents responsibility in the novel as a whole."]},
+{t:"Death",g:"Themes",m:"4.7",x:"x8",q:"Starting with Scrooge in the churchyard in Stave 4, explore how Dickens presents death in A Christmas Carol.",bullets:["how Dickens presents death in this extract","how Dickens presents death in the novel as a whole."]},
+{t:"The effects of greed on relationships",g:"Characters",m:"2.5",x:"x5",q:"Starting with Belle’s parting from Scrooge in Stave 2, explore how Dickens presents the effects of greed on relationships in A Christmas Carol.",bullets:["how Dickens presents Belle and Scrooge in this extract","how Dickens presents greed and relationships in the novel as a whole."]},
+{t:"How the Spirits change Scrooge",g:"Characters",m:"3.1",q:"Starting with the arrival of the Ghost of Christmas Present in Stave 3, explore how Dickens uses the Spirits to change Scrooge in A Christmas Carol.",bullets:["how Dickens presents the Ghost of Christmas Present in this extract","how Dickens uses the Spirits in the novel as a whole."]},
+{t:"A second chance",g:"Themes",m:"5.1",x:"x9",q:"Starting with Scrooge waking on Christmas morning in Stave 5, explore how Dickens presents the idea of a second chance in A Christmas Carol.",bullets:["how Dickens presents Scrooge in this extract","how Dickens presents second chances in the novel as a whole."]}]};
 
 const MODEL_NOTE="These were written for this guide to show thinking at different levels. AQA has not marked them, and nobody is given a grade for one paragraph. What improves from one to the next is the reasoning, and how closely the evidence is used.";
 
@@ -10364,7 +10370,7 @@ through:[
 readings:[
 {label:"One reading: a personal duty",text:"The book asks each reader to act like the changed Scrooge: give, employ fairly, notice the people near you."},
 {label:"Another reading: a public duty",text:"Some critics argue that the two children show problems too big for private kindness, so the book also asks for wider change."}],
-stretch:"Does the ending solve the problem the book raises, or only part of it?",pastq:["2017-ss","2020-ss"]},
+stretch:"Does the ending solve the problem the book raises, or only part of it?",pastq:["2017-ss","2020-ss"],pr:["pr-06"]},
 
 {id:"P",name:"Poverty and class",line:"Fifteen copies of his Christian name.",
 summary:"Dickens shows poverty in things we can count and touch: one coal on Bob’s fire, a gown turned twice, a goose that has to be stretched with potatoes. He also lets us hear how rich people talk about the poor. The Cratchits really are happy at Christmas, and they really do not have enough. The book asks us to remember both.",
@@ -10378,7 +10384,7 @@ through:[
 readings:[
 {label:"One reading: the deserving poor",text:"The Cratchits are good, hard-working and grateful, which makes their poverty feel unjust."},
 {label:"Another reading: beyond deserving",text:"Ignorance and Want are not charming at all. Dickens asks for help for the poor whether or not they are likeable."}],
-stretch:"Why does Dickens make the Cratchits so happy?",pastq:["2017-ss","2020-ss"]},
+stretch:"Why does Dickens make the Cratchits so happy?",pastq:["2020-ss","2017-ss"],pr:["pr-05"]},
 
 {id:"G",name:"Greed and fear",line:"The master-passion, Gain.",
 summary:"Belle says that Scrooge’s love of money began with fear: he was afraid of being poor and looked down on. The fear turned into greed, and the greed left him alone. Marley’s chain shows what a life like that weighs. Dickens does not blame business itself. Fezziwig runs a happy one, and Scrooge is still a businessman at the end. He asks how people use their money and power.",
@@ -10392,7 +10398,7 @@ through:[
 readings:[
 {label:"One reading: greed punished",text:"Marley and the vision of Scrooge’s death show where greed leads."},
 {label:"Another reading: greed as fear",text:"Belle sees a frightened young man. Dickens asks readers to understand greed as well as condemn it."}],
-stretch:"Is Scrooge greedy, or afraid?",pastq:["2023-ss"]},
+stretch:"Is Scrooge greedy, or afraid?",pastq:["2023-ss","2018-ss"],pr:["pr-08"]},
 
 {id:"K",name:"Kindness and generosity",line:"A kind, forgiving, charitable, pleasant time.",
 summary:"The book is full of small kindnesses. Fan fetches her brother home, Fezziwig gives a ball, Fred asks his uncle to dinner every single year. Some of them cost money. Others cost time, patience or pride. By the end Scrooge has learnt both sorts: he pays for a turkey and raises Bob’s wages, and he also becomes a friend and a second father.",
@@ -10406,7 +10412,7 @@ through:[
 readings:[
 {label:"One reading: kindness rewards the giver",text:"Scrooge is happiest when he gives. Kindness is good for the giver as well as the receiver."},
 {label:"Another reading: kindness is a duty",text:"Fred and Fezziwig do not give to feel good. Dickens shows kindness as what people owe each other."}],
-stretch:"Which kindness in the book costs nothing, and does it matter more or less than the turkey?",pastq:["2025-ss","2021-ss"]},
+stretch:"Which kindness in the book costs nothing, and does it matter more or less than the turkey?",pastq:["2025-ss","2021-ss"],pr:["pr-01"]},
 
 {id:"I",name:"Isolation and belonging",line:"Solitary as an oyster.",
 summary:"As a boy Scrooge was left alone at school, and as a man he chooses to be alone. Dickens shows where that leads: a body that nobody sits with. The way back is through other people’s doors, and above all through Fred’s. You can be lonely in a crowded city. The lighthouse keepers are miles from anyone, and they are not lonely, because they have each other.",
@@ -10420,7 +10426,7 @@ through:[
 readings:[
 {label:"One reading: chosen isolation",text:"Scrooge pushes people away. His loneliness is his own doing."},
 {label:"Another reading: learnt isolation",text:"The neglected boy learnt to expect nothing from people. Stave 2 asks for sympathy as well as judgement."}],
-stretch:"Is the oyster’s shell protection or a prison?",pastq:["2022-ss"]},
+stretch:"Is the oyster’s shell protection or a prison?",pastq:["2022-ss","spec-ss"],pr:["pr-01"]},
 
 {id:"T",name:"Redemption and change",line:"I am not the man I was.",
 summary:"The whole book is about one man changing, and Dickens makes us believe it by going slowly. Scrooge pities himself as a boy, then regrets sending a carol singer away, then worries about Tim. Fear of the grave gives him the last push. Stave 5 proves the change by what he does, and by the years he goes on doing it.",
@@ -10434,7 +10440,7 @@ through:[
 readings:[
 {label:"One reading: a Christian redemption",text:"Repentance, judgement and a second chance: the book uses the language of salvation."},
 {label:"Another reading: a social reform",text:"The proof of change is wages, coal and care. The book can be read as being about employers and neighbours in this life."}],
-stretch:"Could Scrooge have changed without the Ghost of Christmas Yet to Come?",pastq:["2019-ss","2024-ss","spec-ss"]},
+stretch:"Could Scrooge have changed without the Ghost of Christmas Yet to Come?",pastq:["2019-ss","2024-ss","spec-ss"],pr:["pr-10"]},
 
 {id:"C",name:"Christmas and community",line:"God bless Us, Every One!",
 summary:"Fred says Christmas is the one time of year when people remember that they are all “fellow-passengers”. Dickens shows it being kept in a warehouse, a lighthouse, a ship and a very small house. Some of it is Christian: Marley talks about the Star, and Tim thinks about Jesus healing people. The hard part is keeping it up. Scrooge promises to do it “all the year”.",
@@ -10448,7 +10454,7 @@ through:[
 readings:[
 {label:"One reading: a religious festival",text:"The book roots its kindness in the Nativity and in Christ’s healing."},
 {label:"Another reading: a festival of fellowship",text:"Fred says Christmas would be good even setting aside its sacred meaning. The book is open to both."}],
-stretch:"Why does the Ghost of Christmas Present die at the end of one day, and what does Scrooge’s vow answer?",pastq:["2021-ss","2025-ss"]},
+stretch:"Why does the Ghost of Christmas Present die at the end of one day, and what does Scrooge’s vow answer?",pastq:["2021-ss","2025-ss"],pr:["pr-09"]},
 
 {id:"F",name:"Family and childhood",line:"A solitary child, neglected by his friends.",
 summary:"The story moves from one neglected child, the young Scrooge, to a child who is loved, Tiny Tim, and then to two children nobody looks after. Happiness in this book nearly always means a family round a table. Scrooge ends by joining two families he once turned away from: he is Fred’s uncle again, and a “second father” to Tim.",
@@ -10462,7 +10468,7 @@ through:[
 readings:[
 {label:"One reading: the family as a refuge",text:"Warm families are where the book’s goodness lives."},
 {label:"Another reading: children as a test",text:"Every child in the book, from the boy at school to Want, tests how adults use their power."}],
-stretch:"Why are there so many children in a ghost story about an old man?",pastq:["2022-ss","2020-ss"]}
+stretch:"Why are there so many children in a ghost story about an old man?",pastq:["2022-ss","2020-ss"],pr:["pr-02"]}
 ];
 
 /* The magic lantern (#lantern), Tell it yourself: for each moment, how a sentence might start and three words to use.
@@ -11456,7 +11462,7 @@ const PENCIL=[
 /* The lantern slides each character is in, by stave: WHOPICS[person][stave]=[moments]. Shown along their journey on their page (dosPics in views/06-people-ideas.js).
    Where a character is only spoken of, or missed, the slide is the moment itself (Tiny Tim's empty stool in Stave 4). */
 const WHOPICS={
-scrooge:{1:["1.3"],2:["2.2"],3:["3.6"],4:["4.7"],5:["5.1"]},
+scrooge:{1:["1.3"],2:["2.2"],3:["3.3"],4:["4.1"],5:["5.5"]},
 marley:{1:["1.4","1.5","1.6"]},
 fred:{1:["1.2"],3:["3.5"],5:["5.4"]},
 bob:{1:["1.1"],3:["3.3"],4:["4.6"],5:["5.5"]},
@@ -11472,6 +11478,12 @@ children:{3:["3.6"]},
 collectors:{1:["1.3"],5:["5.3"]},
 joe:{4:["4.3"]}
 };
+/* the line shown at each step of a character's journey, where the first line of that stave in `key` would not fit the word beside it.
+   "id.stave": a bank id, or [the words, the page they are on]. */
+const JOURNEY_LINE={
+"scrooge.1":"q10","scrooge.3":["“tell me if Tiny Tim will live”","read.3.p3"],"scrooge.5":"q75","marley.1":"q15",
+"fred.3":["“I mean to give him the same chance every year”","read.3.p5"],"bob.3":["“I’ll give you Mr. Scrooge, the Founder of the Feast!”","read.3.p3"],
+"mrsc.3":"q40","mrsc.4":["“The colour hurts my eyes”","read.4.p6"],"tim.5":"q77","present.3":"q37"};
 
 /* The characters. Shape: docs/CONTENT-SCHEMA.md. byAct is by stave (1 to 5); a character who is absent from a stave has no entry for it.
    Every quotation in “ ” is found word for word in the novella (TEXT). */
@@ -15048,7 +15060,7 @@ const plainNote=(kind,id)=>plainOf(kind,id)?`<p class="note pl-n">This is the sh
 const ACTN=n=>ACTL.find(a=>String(a.n)===String(n));
 const IDEA=id=>IDL.find(i=>i.id===id);
 /* practice questions (PRACTICE.items) are made to look like past questions so Step by step, the decoder and the planner can take them: ids pr-01, pr-02 … */
-const PRL=PRC?arr(PRC.items).filter(x=>x&&x.q).map((x,i)=>({id:"pr-"+String(i+1).padStart(2,"0"),year:"Practice",series:"Practice question "+(i+1),paper:"",n:"",q:x.q,focus:x.g||"",g:x.g||"",m:x.m||"",x:x.x||"",bullets:arr(x.bullets),practice:true,verified:true})):[];
+const PRL=PRC?arr(PRC.items).filter(x=>x&&x.q).map((x,i)=>({id:"pr-"+String(i+1).padStart(2,"0"),t:x.t||"",year:"Practice",series:"Practice question "+(i+1),paper:"",n:"",q:x.q,focus:x.g||"",g:x.g||"",m:x.m||"",x:x.x||"",bullets:arr(x.bullets),practice:true,verified:true})):[];
 const PQ=id=>PQL.find(p=>p.id===id)||PRL.find(p=>p.id===id);
 const TERM=id=>{const t=TRM[id];return t?(typeof t==="string"?{term:id,def:t}:t):null};
 /* who speaks: the people file gives names; this covers the rest */
@@ -15057,6 +15069,8 @@ const whoName=(id,q)=>{if(q&&q.whoLabel)return q.whoLabel;const p=PERSON(id);ret
 const SUSPECTS=[];
 const actLabel=n=>n==="p"?"The preface":n==="end"?"The end":"Stave "+n;
 const themeName=k=>{const i=IDEA(k);return i?i.name:k};
+/* a theme’s name inside a sentence: only Christmas keeps its capital */
+const midTheme=n=>{n=String(n||"");return /^Christmas/.test(n)?n:n.charAt(0).toLowerCase()+n.slice(1)};
 const themeChips=ks=>arr(ks).map(k=>`<span class="chip th th-${pcls(k)}" title="${esc(themeName(k))}">${esc(themeName(k))}</span>`).join("");
 const lvl=(d,html,cls)=>`<div class="lv${cls?" "+cls:""}" data-d="${d}">${html}</div>`;
 const lvlChip=d=>`<span class="lvl">${SHOWNAME[d]}</span>`;
@@ -15871,22 +15885,24 @@ VIEWS.ideas=()=>`${head(SITE.text,"Themes","Eight themes run through the novella
 function roomsHTML(i){const r=typeof ROOMS!=="undefined"&&ROOMS[i.id],art=artOf("rooms",i.id);if(!r||!art||(S.first&&![r.a,r.b].every(x=>frAllowed(+x.m[0]))))return "";
   const cap=x=>`<button type="button" class="rm-c" data-go="read.${x.m.replace(".",".p")}"><span>${esc(actLabel(x.m[0]))}</span> ${esc(x.t)}</button>`;
   return `<section class="rm"><div class="rm-pic">${art}</div><div class="rm-caps">${cap(r.a)}${cap(r.b)}</div><div class="rm-q"><p class="rm-ask">${rich(r.q)}</p><p class="note">Say it in one sentence first.</p><details class="fold"><summary>One possible answer</summary><div class="fold-body"><p>${rich(r.say)}</p></div></details></div><div class="rm-t">${para(plainOf("idea",i.id)||i.summary)}${plainNote("idea",i.id)}</div></section>`}
+/* where a practice question starts, taken from its own words */
+const pqStart=p=>String(p.q).replace(/, explore how .*$/,"").replace(/^Starting/,"Starts")+".";
 VIEWS.idea=a=>{
   const i=IDEA(a);if(!i)return `${head("Themes","Not found")}${empty("That theme is not in this guide yet","Try the list of themes.")}${goBtn("ideas","Themes")}`;
   const tagged=QB.filter(q=>arr(q.themes).includes(i.id)).map(q=>q.id);
   const through=arr(i.through).filter(t=>t&&(t.qid||t.moment));
   const more=tagged.filter(id=>!through.some(t=>t.qid===id));   /* the lines above are not shown again */
-  const pqs=arr(i.pastq).map(PQ).filter(Boolean);
+  const pqs=[...arr(i.pastq),...arr(i.pr)].map(PQ).filter(Boolean);
   return `${head("",i.name,i.line)}
   ${navTiles("idea",IDL.map(x=>[x.id,x.name,artOf("idea",x.id)]),i.id)}
   ${roomsHTML(i)||panel("about","What the theme is",plateArt("idea."+i.id,"side")+para(plainOf("idea",i.id)||i.summary)+plainNote("idea",i.id))}
   ${panel("through","Through the novella",through.length?`<ol class="through" style="--r:${Math.ceil(through.length/2)}">${through.map(t=>{const r=t.qid?partRef(t.qid):"",ok=/^\d\.\d$/.test(r)&&frAllowed(+r[0]);return `<li class="through-item">${ok?`<button type="button" class="thr-p" data-go="read.${r[0]}.p${r.slice(2)}" aria-label="Read it in the novella: ${esc(t.moment||"")}">${slideArt(+r[0],+r.slice(2))}</button>`:""}<div><p class="thr-m"><span class="act-no">${esc(actLabel(t.act))}</span> ${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?`<p>${qchip(t.qid)}</p>`:""}</div></li>`}).join("")}</ol>`:"")}
   ${panel("quotes","More lines that carry it",more.length?qcards(more):"",{d:2})}
   ${panel("readings","Readings",readingsHTML(i.readings),{d:2})}
-  ${panel("pastq","Past questions on it",pqs.length?`<ul class="list pastq">${pqs.map(p=>`<li><span class="pq-yr">${esc(p.year||"")}</span> ${rich(p.q)} ${goBtn("steps.essay."+p.id,"Plan it","sm")}</li>`).join("")}</ul>`:"")}
+  ${panel("pastq","Past and practice questions",pqs.length?`<ul class="tpq">${pqs.map(p=>`<li>${p.m?(frAllowed(+p.m[0])?slideArt(p.m[0],p.m.slice(2),"tpq-p"):""):p.x?xtrPic(p.x,"tpq-p"):""}<p class="tpq-t"><span>${esc(p.practice?"Practice":String(p.year||"Specimen paper"))}</span> ${esc(p.practice?p.t:String(p.focus||p.q).replace(/^./,c=>c.toUpperCase()))}</p>${p.ext||p.practice?`<p class="note">${esc(p.ext||pqStart(p))}</p>`:""}<p class="row">${goBtn("steps.essay."+p.id,"Plan it","sm")}${goBtn("decode."+p.id,"Decode it","sm")}</p></li>`).join("")}</ul>`:"")}
   ${panel("stretch","A question to argue",argueQ("idea."+i.id,i.stretch),{d:3})}
   ${panel("wind","Against the wind",windHTML("idea."+i.id),{d:3})}
-  ${nextStep([pqs[0]?["Plan a question on "+i.name.toLowerCase(),"Take it through Step by step.",`data-go="steps.essay.${pqs[0].id}"`]:null,["Look at the quotations","Filter by this theme.",`data-act="qfIdea" data-k="${i.id}"`]])}`};
+  ${nextStep([pqs[0]?["Plan a question on "+midTheme(i.name),"Take it through Step by step.",`data-go="steps.essay.${pqs[0].id}"`]:null,["Look at the quotations","Filter by this theme.",`data-act="qfIdea" data-k="${i.id}"`]])}`};
 ACT.qfIdea=b=>{V.qf.th=b.dataset.k;go("quotes")};
 
 const DOS_WRITER="Dickens";
@@ -15905,8 +15921,9 @@ const dosPics=(id,k)=>{const L=arr(((typeof WHOPICS!=="undefined"&&WHOPICS[id])|
 function dossierHTML(p,byAct,pl){
   const firstName=dosName(p.id),reads=pl?[]:arr(p.readings).slice(0,2);
   const keyIn=k=>arr(p.key).map(QUOTE).find(q=>q&&String(q.act)===String(k));
-  const steps=arr(byAct).map(([k,t])=>{const q=keyIn(k),w=arr(p.path)[+k-1];
-    return `<li>${dosPics(p.id,k)}<span class="dos-a">${esc(actLabel(k))}</span>${w?`<b class="dos-w">${esc(w.replace(/^./,c=>c.toUpperCase()))}</b>`:""}${q&&!t.includes(q.text)?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:""}<span class="dos-t">${rich(t)}</span></li>`}).join("");
+  const own=k=>(typeof JOURNEY_LINE!=="undefined"&&JOURNEY_LINE[p.id+"."+k])||"";
+  const steps=arr(byAct).map(([k,t])=>{const o=own(k),q=o?(Array.isArray(o)?null:QUOTE(o)):keyIn(k),w=arr(p.path)[+k-1];
+    return `<li>${dosPics(p.id,k)}<span class="dos-a">${esc(actLabel(k))}</span>${w?`<b class="dos-w">${esc(w.replace(/^./,c=>c.toUpperCase()))}</b>`:""}${q&&!t.includes(q.text)?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:Array.isArray(o)&&!t.includes(o[0].slice(1,-1))?`<button type="button" class="dos-q" data-go="${o[1]}">${esc(o[0])}</button>`:""}<span class="dos-t">${rich(t)}</span></li>`}).join("");
   return `<section class="dos" aria-label="${esc(p.name)} at a glance"><div class="dos-main${reads.length||pl?"":" none"}">
     ${reads.length?`<div class="dos-v"><p class="dos-lab">${reads.length>1?"Two ways":"One way"} to read ${esc(firstName)}</p><div class="dos-reads">${reads.map((r,i)=>`<div class="dos-r"><span class="dos-rl">Reading ${"AB"[i]}</span><b>${esc(String(r.label||"").replace(/^(One|Another) reading:\s*/i,"").replace(/^./,c=>c.toUpperCase()))}</b><p>${rich(r.text||"")}</p></div>`).join("")}</div></div>`:""}${pl?finishHTML(p):""}
    </div>${steps?`<div class="dos-j"><p class="dos-lab">${byAct.length>1?"Their journey, stave by stave":"Where they come in"}</p><ol class="${byAct.length>1?"":"one"}" style="--n:${byAct.length}">${steps}</ol></div>`:""}${plainNote("person",p.id)}</section>`}
@@ -17581,7 +17598,7 @@ function xFocusList(){return [["Themes",IDL.map(i=>[i.id,i.name])],["Characters"
 /* q-<past question> is the question AQA set on this extract; the thread it follows is the extract’s own focus */
 const xPq=f=>/^q-/.test(f)?PQ(f.slice(2)):null;
 function xFocusKind(f){if(xPq(f))return xFocusKind((XTR.find(x=>x.pq===f.slice(2))||{}).focus||"T");return /^p-/.test(f)?["person",f.slice(2)]:/^m-/.test(f)?["motif",f.slice(2)]:["idea",f]}
-function xPhrase(f){if(xPq(f))return xPq(f).focus;const [k,id]=xFocusKind(f);if(k==="person")return whoName(id);if(k==="motif"){const m=MOTIF(id);return m?m.name.toLowerCase():id}const n=themeName(id);return n.charAt(0).toLowerCase()+n.slice(1)}
+function xPhrase(f){if(xPq(f))return xPq(f).focus;const [k,id]=xFocusKind(f);if(k==="person")return whoName(id);if(k==="motif"){const m=MOTIF(id);return m?m.name.toLowerCase():id}return midTheme(themeName(id))}
 /* the extract's sentences, paragraph by paragraph: a sentence ends at . ! or ? (with any closing quotation mark) before a space and a capital or an opening mark */
 function xParas(x){const T=TXT.find(t=>+t.n===+x.n);if(!T)return [];let k=0;
   /* “Mr.” and the like do not end a sentence. The numbers are saved with a pupil's picks, so a joined sentence keeps its first number and lists the others (also) */
@@ -18663,7 +18680,7 @@ function rpTasks(first){const J=(id,t,s,go,pic,m,pr,was)=>({id,t,s,go,pic,m:m||1
   const G={
   story:ACTL.map(a=>J("act."+a.n,"Read "+actLabel(a.n)+" and keep two lines",actLabel(a.n),"act."+a.n,(ART.initial&&ART.initial(a.n,String(a.n)))||sy("book"),10,1.6)).concat([J("recap","The story in two minutes, one stave after another","The whole story","recap",sy("lantern"),10,1)],CTX.length?[J("ctx","Context: three cards, and a line each one explains","Context","context",sy("workhouse"),10,2)]:[],TXT.length?[J("read","Read one stave straight through, and notice the lines you know","Read a stave","read",sy("candle"),25,3)]:[]),
   people:[].concat(P(["scrooge"],"Scrooge","",1.1),P(["marley"],"Marley"),P(["bob","mrsc"],"Bob and Mrs Cratchit","",1.2),P(["fred"]),P(["tim"],"","",1.3),P(["past"],"Christmas Past"),P(["present"],"Christmas Present"),P(["future"],"Yet to Come"),P(["fan","belle"],"Fan and Belle"),P(["fezziwig"],"Fezziwig"),P(["children"],"","",1.2),P(["collectors","joe"],"The collectors, and old Joe","",3)),
-  themes:IDL.map((x,i)=>J("i."+x.id,"The theme of "+x.name.toLowerCase()+": three moments",x.name,"idea."+x.id,artOf("idea",x.id),10,i<4?1.3:2)),
+  themes:IDL.map((x,i)=>J("i."+x.id,"The theme of "+midTheme(x.name)+": three moments",x.name,"idea."+x.id,artOf("idea",x.id),10,i<4?1.3:2)),
   lines:[J("eight","Eight lines that suit most questions: cover them and say them","Eight lines","games.eight",sy("tree"),10,1),J("g.who","Play Who said it?","Who said it?","games.who",sy("ghost"),10,3),J("heart","Learn one line by heart","One by heart","games.heart",sy("flame"),10,2),J("g.order","Order the story, both ways","Order the story","games.order",sy("watch"),10,2)].concat(INT_L.length?[J("g.int","Interrogation: answer, then compare with the model","Interrogation","games.interrogate",sy("quill"),10,3)]:[]),
   exam:(PQL.length?[J("decode","Take a past question apart","Take a question apart","decode",sy("envelope"),10,1),J("plan1","Plan a full question in Step by step","Plan a question","steps",sy("stairs"),15,1)]:[]).concat(MOD.length?[J("models","Read the same question at grades 5, 7 and 9","Three models","models",sy("wreath"),10,2)]:[],
    [J("para","Write one paragraph, then mark it with the AO check","Write a paragraph","write.check",sy("quill"),20,1.1),J("xtr","Pick three quotations from an extract and link them to other staves","Work on an extract","extract",sy("lens"),15,1.1),J("essay","Read a whole essay, and say what each paragraph does","A whole essay","essays",sy("journal"),15,2),J("timed","Write a full answer in fifty minutes","The full 50 minutes","write.timed",sy("lamp"),50,2),J("plan2","Plan a question on a theme you have been avoiding","Plan another","write.plan",sy("paper"),15,2)])};
@@ -19593,7 +19610,7 @@ function themeWreath(){
    <p class="wt-q">${qchip(x[0])}<span class="note">${esc(whoName(QUOTE(x[0]).who,QUOTE(x[0])))}, ${esc(actLabel(QUOTE(x[0]).act))}</span></p>
    ${both.length?`<div data-d="2"><p class="lab">${both.length===1?"Another line that carries both":"More lines that carry both"}</p><div class="chips">${both.map(qchip).join("")}</div></div>`:""}
    <div data-d="2">${ta("notes.wreath_say."+k,"In A Christmas Carol, … and … meet when …",2,"Now open a paragraph with both of them")}</div>
-   <p class="row"><button type="button" class="btn" data-act="wtNew">${n>=K.length?"Any pair":"A pair I have not found"}</button>${goBtn("idea."+st.b,"More on "+(IDEA(st.b)||{}).name.toLowerCase().replace("christmas","Christmas"),"sm")}</p></div></div>`}
+   <p class="row"><button type="button" class="btn" data-act="wtNew">${n>=K.length?"Any pair":"A pair I have not found"}</button>${goBtn("idea."+st.b,"More on "+midTheme(themeName(st.b)),"sm")}</p></div></div>`}
 const wtShow=(id)=>{const k=wtPair(V.wt.a,V.wt.b),was=wtSeen()[k];V.wt.fresh=was?"":k;V.wt.moved=true;V.wt.held=true;if(!was){nbSet("wreath."+k,1);bump("wreath");saveSoon()}const y=scrollY;rerender();scrollTo(0,y);V.wt.fresh="";V.wt.moved=false;const e=document.getElementById(id);if(e)e.focus({preventScroll:true})};
 ACT.wtTap=b=>{const t=b.dataset.k,W=V.wt||(V.wt={a:"P",b:"G"});if(t===W.b||t===W.a){[W.a,W.b]=[t===W.b?W.a:W.b,t];rerender();const e=document.getElementById("wt-"+t);if(e)e.focus({preventScroll:true});return}W.a=W.b;W.b=t;wtShow("wt-"+t)};
 ACT.wtNew=()=>{const s=wtSeen(),cur=wtPair(V.wt.a,V.wt.b),l=Object.keys(TLK).filter(k=>!s[k]&&k!==cur),p=shuffle(l.length?l:Object.keys(TLK).filter(k=>k!==cur))[0];[V.wt.a,V.wt.b]=[p[0],p[1]];wtShow("wt-"+p[1])};

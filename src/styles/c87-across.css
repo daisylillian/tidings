@@ -13,3 +13,9 @@
 .og-box .okg-life{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));counter-reset:okl}.okg-life b{display:block;color:var(--red);font-weight:500}
 }
 @media screen and (max-width:640px){.og-box .okg-life,.og-box .okg-5{grid-template-columns:1fr 1fr;gap:14px}}
+/* the past questions on a theme, each with the scene its extract comes from */
+.tpq{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:22px}
+.tpq li{margin:0;padding:0;display:flex;flex-direction:column}.tpq li::before{display:none}.tpq-p{display:block;border:1px solid var(--rule-2)}.tpq-p svg,.tpq-p .slide{display:block;width:100%;height:auto}
+.tpq-t{font-family:var(--f-poster);font-size:1.16rem;line-height:1.25;margin:8px 0 2px}.tpq-t span{color:var(--red);margin-right:4px}.tpq .note{margin:0 0 8px}.tpq .row{margin:auto 0 0}
+@media (max-width:640px){.tpq li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 14px}.tpq-p{grid-row:1/span 3;align-self:start}.tpq-t{margin-top:0}}
+@media print{.tpq-p{display:none}}
