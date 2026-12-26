@@ -1222,6 +1222,17 @@ const JOURNEYS = {
     await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
     await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
   },
+  async "round thirty: questions to argue, with two sides and an answer"() {
+    const { ctx, page, errors } = await fresh(1280);
+    await goto(page, "write"); await page.click('#main .wcard[data-go="write.argue"]'); await page.waitForSelector("#main .ag");
+    ok(await page.$$eval("#ag-pick option", l => l.length) === 28, "all twenty-eight questions are here");
+    const bad = []; for (const k of await page.$$eval("#ag-pick option", l => l.map(o => o.value))) { await page.selectOption("#ag-pick", k); if ((await page.$$("#main .ag-s li")).length !== 4 || (await page.$$("#main .ag-q, #main .ag-s .qchip")).length !== 4) bad.push(k); } ok(!bad.length, "each has two lines for each side" + (bad.length ? ", but not " + bad.join(", ") : ""));
+    await page.selectOption("#ag-pick", "idea.G"); await page.focus("#main .ag-m input"); await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight"); ok(await page.$eval("#main .ag-m input", e => e.getAttribute("aria-valuetext")) === "All the way over to: Afraid", "the candle moves from the keyboard, and says where it stands");
+    await page.click('#main [data-act="agGood"]'); ok(!(await page.$("#main .ag-good")), "the good answer waits for one of your own");
+    await page.fill("#main .ag textarea", "I would say that he is afraid, because Belle tells him so."); await page.waitForTimeout(450); await page.click('#main [data-act="agGood"]'); ok(!!(await page.$("#main .ag-good")), "and opens when there is one");
+    await goto(page, "idea.G"); await page.click('[data-act="setShow"][data-v="3"]'); ok(await page.$eval("#main .ag textarea", e => e.value).then(v => v.startsWith("I would say that he is afraid")) && await page.$eval("#main .ag-m input", e => e.value) === "4", "the same answer and candle are on the theme page at Stretch");
+    await page.reload(); await page.waitForSelector("#main .ag"); ok(await page.$eval("#main .ag-m input", e => e.value) === "4", "and after a reload"); ok(!errors.length, "no errors"); await ctx.close();
+  },
   async "round twenty-nine: plain facts at Must know, and the hard question at Stretch"() {
     const { ctx, page, errors } = await fresh(1280); const show = v => page.click(`[data-act="setShow"][data-v="${v}"]`), sum = () => page.$eval("#main .cx-sum", e => e.textContent), open = () => page.$$eval("#main details.panel[open] h3", l => l.map(e => e.textContent).join("|"));
     await goto(page, "context"); await show(1); const a = await sum(); await show(2); ok(a.startsWith("Poor people") && (await sum()).startsWith("The Poor Law Amendment Act"), "context: a plain first line at Must know, the full fact from Useful");

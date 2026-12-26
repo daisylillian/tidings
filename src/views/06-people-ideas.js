@@ -6,7 +6,8 @@ const pathHTML=(p,big)=>{const w=arr(p.path).map((x,i)=>[i+1,x]).filter(x=>x[1])
 function personCard(p){
   return `<article class="card person-card" data-p="${p.id}" data-who="${p.id}"><button type="button" class="pc-main" data-go="person.${p.id}">${personArt(p.id)}<b>${esc(p.name)}</b>${p.nick?`<span class="nick">${esc(p.nick)}</span>`:""}<span class="tag">${rich(p.tag||"",{plain:true})}</span><span class="role">${rich(p.role||"",{plain:true})}</span>${pathHTML(p)}${p.arc?`<span class="chip arc arc-${pcls(p.arc)}">${esc(arcLabel[p.arc]||p.arc)}</span>`:""}</button></article>`}
 /* the question to argue, with somewhere to answer it; kept under U.notes.argue */
-const argueQ=(k,q)=>q?`<div class="aq"><p class="xb-q">${rich(q)}</p><p class="aq-way">Take a side in your first sentence. Then give the best line against yourself, and answer it.</p>${ta("notes.argue."+k.replace(/\W/g,"_"),"I would say …",3,"Your answer to the question")}</div>`:"";
+let argueBody=()=>null;   /* features/argue.js gives it two sides and an answer */
+const argueQ=(k,q)=>q?argueBody(k,q)||`<div class="aq"><p class="xb-q">${rich(q)}</p><p class="aq-way">Take a side in your first sentence. Then give the best line against yourself, and answer it.</p>${ta("notes.argue."+k.replace(/\W/g,"_"),"I would say …",3,"Your answer to the question")}</div>`:"";
 const foilPairs=()=>PPL.map(p=>({p,f:foilOf(p)})).filter(x=>x.f);
 VIEWS.people=()=>{
   const groups=["changes","between","unchanged"].map(k=>({k,list:PPL.filter(p=>p.arc===k)})).filter(g=>g.list.length);
