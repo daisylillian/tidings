@@ -23,7 +23,7 @@ const pnFar=m=>m.far&&frAllowed(m.far[0])?`<p class="pnc-far"><b>${esc(actLabel(
 const pnStrip=(p,you)=>`<ul class="pnc-xs">${PNL.map(q=>{const x=pnE(q);if(!frAllowed(+x.n))return "";const n=pnMine(q).length;return `<li><button type="button" data-go="pencil.${q.x}${you?".you":""}"${q===p?` aria-current="true"`:""}>${xtrPic(q.x,"pnc-xp")}<span><b>${esc(x.title)}</b><span class="note">${esc(actLabel(x.n))}${n?`, ${n} of your marks`:""}</span></span></button></li>`}).join("")}</ul>`;
 const pnLine=(p,i)=>`<li><b>${i+1}</b> <span>“${esc(p.marks[i].t)}” <i>${esc(p.marks[i].note)}</i></span></li>`;
 function pnWatch(p,st){const n=st.i,N=p.marks.length,m=p.marks[n];
-  if(n<0)return `<h3 class="h3" id="pnc-h" tabindex="-1">First, the question</h3><p class="pnc-t">${esc(p.first)}</p><p class="row"><button type="button" class="btn pri" data-act="pnNext" data-next>Start reading</button></p>`;
+  if(n<0)return `<h3 class="h3" id="pnc-h" tabindex="-1">First, the question</h3><p class="pnc-q pnc-qs"><b>${pnAsk(p,true)}</b></p><p class="pnc-t">${esc(p.say)}</p><p class="row"><button type="button" class="btn pri" data-act="pnNext" data-next>Start reading</button></p>`;
   if(n<N)return `<p class="count">Mark ${n+1} of ${N}. ${esc(PENCIL_ASK[m.k][0])}</p><h3 class="pnc-n" id="pnc-h" tabindex="-1">${esc(m.note)}</h3><p class="pnc-t">${esc(m.think)}</p>${pnFar(m)}<p class="row"><button type="button" class="btn" data-act="pnBack">Back</button><button type="button" class="btn pri" data-act="pnNext" data-next>${n<N-1?"Next mark":"Choose three"}</button></p>`;
   const done=st.pick.length===3,same=st.pick.filter(i=>p.best.includes(i)).length;
   return `<h3 class="h3" id="pnc-h" tabindex="-1">${st.show?"The three we would write about":"Which three would you write about?"}</h3><p>${st.show?rich(p.why,{plain:true}):"Nobody has time for all six. Choose three that say different things about the question."}</p>
@@ -43,13 +43,16 @@ VIEWS.pencil=(a,b)=>{const L=PNL.filter(q=>frAllowed(+pnE(q).n));if(!L.length)re
   return `${head("","Mark the extract.","What to do with a pencil in the first minutes, before you write a word. Watch somebody else do one, then do it yourself.")}
   <div class="pnc-bar">${pnStrip(p,you)}<div class="seg" role="group" aria-label="Watch or mark"><button type="button" data-go="pencil.${p.x}" aria-pressed="${!you}">Watch</button><button type="button" data-go="pencil.${p.x}.you" aria-pressed="${you}">Your turn</button></div></div>
   ${frAllowed(+x.n)?`<div class="pnc-g${you?" you":""}"><div class="xp-paper pnc-paper">${pnTop(p,you||st.i>=-1)}<div class="xp-text"${you?` id="pnc-tap"`:""}>${you?pnTap(p,st):pnText(p,st.i)}</div>${you?"":`<span class="pnc-pen" aria-hidden="true">${ART.pencil||""}</span>`}</div>
-   <section class="pnc-p" aria-live="polite">${you?pnYou(p,st):pnWatch(p,st)+(st.i>0&&st.i<p.marks.length?`<ol class="pnc-l">${p.marks.slice(0,st.i).map((m,i)=>pnLine(p,i)).join("")}</ol>`:"")}</section></div>`:frLocked(x.n)}
+   ${you&&!st.cmp?`<p class="pnc-tip" aria-hidden="true">${st.from!=null?"Now tap the last word.":pnMine(p).length?`${pnMine(p).length} marked. Your notes are below.`:"Tap the first word of a phrase, then the last."}</p>`:""}
+   <section class="pnc-p${!you&&st.i>=p.marks.length?" end":""}" aria-live="polite">${you?pnYou(p,st):pnWatch(p,st)+(st.i>0&&st.i<p.marks.length?`<ol class="pnc-l">${p.marks.slice(0,st.i).map((m,i)=>pnLine(p,i)).join("")}</ol>`:"")}</section></div>`:frLocked(x.n)}
   <p class="note"><b>Advice, not an AQA rule:</b> five to ten minutes for this is plenty. These are one reader’s marks. Yours can be different and just as good.</p>
   ${nextStep([["Extract to essay","Take your marks through to an answer.",`data-go="extract.${p.x}"`],["Out of the extract","From these lines to the rest of the novella.",`data-go="write.leap"`]])}`};
 /* the pencil goes to the end of the newest mark */
 AFTER.pencil=()=>later(()=>{const pen=$("#main .pnc-pen");if(!pen)return;const m=$("#main .pnc-m.now")||(V.pn&&V.pn.i<0?$("#main .pnc-c:last-of-type"):null);if(!m){pen.hidden=true;return}
   const r=[...m.getClientRects()].pop(),b=pen.parentNode.getBoundingClientRect(),to=`translate(${Math.round(r.right-b.left)}px,${Math.round(r.bottom-b.top)}px)`,was=V.pnAt&&V.pnAt.x===V.pn.x?V.pnAt.to:to;V.pnAt={x:V.pn.x,to};
-  pen.style.transform=was;requestAnimationFrame(()=>requestAnimationFrame(()=>{pen.style.transform=to}))});
+  pen.style.transform=was;requestAnimationFrame(()=>requestAnimationFrame(()=>{pen.style.transform=to}));
+  /* when it has drawn the line it waits at the edge of the paper, off the words; on a phone there is no edge, so it goes */
+  const rest=()=>{if(!pen.isConnected)return;if(innerWidth<1000)pen.style.opacity=0;else pen.style.transform=V.pnAt.to=`translate(${Math.round(b.width-12)}px,${Math.round(r.bottom-b.top)}px)`};if(pnCalm())rest();else setTimeout(rest,1700)});
 const pnCalm=()=>document.documentElement.hasAttribute("data-calm")||matchMedia("(prefers-reduced-motion:reduce)").matches;
 function pnGo(f){const st=V.pn;f(st);const y=scrollY;rerender();scrollTo({top:y,behavior:"instant"});const m=$("#main .pnc-m.now");if(m)m.scrollIntoView({block:innerWidth<1000?"start":"center",behavior:pnCalm()?"auto":"smooth"});const h=$("#pnc-h");if(h)h.focus({preventScroll:true})}
 ACT.pnNext=()=>pnGo(st=>{st.i=Math.min(st.i+1,pnX(st.x).marks.length)});
@@ -64,10 +67,11 @@ function pnAdd(p,a,b){if(a>b)[a,b]=[b,a];const M=pnMine(p).slice();if(b-a>24){to
   M.push([a,b,""]);M.sort((x,y)=>x[0]-y[0]);nbSet("pen."+p.x,M);saveSoon();return true}
 document.addEventListener("click",e=>{const w=e.target.closest&&e.target.closest("#pnc-tap .pnc-w");if(!w||!V.pn||V.pn.cmp)return;const st=V.pn,k=+w.dataset.w,p=pnX(st.x);
   if(st.from==null){if(pnMine(p).some(r=>k>=r[0]&&k<=r[1])){toast("That phrase is marked. Rub it out in the list to change it.");return}st.from=k}else{const f=st.from;st.from=null;pnAdd(p,f,k)}pnRedo()});
-ACT.pnType=()=>{const p=pnX(V.pn.x),t=NORMQ(($("#pnc-type")||{}).value||"").trim();if(!t)return;const W=pnWords(p),flat=s=>NORMQ(s).toLowerCase().replace(/[^\p{L}\p{N}’' -]/gu,"").replace(/[-\s]+/g," ").trim(),T=flat(t);
+ACT.pnType=()=>{const p=pnX(V.pn.x),t=NORMQ(($("#pnc-type")||{}).value||"").trim();if(!t)return;const W=pnWords(p),flat=s=>NORMQ(s).toLowerCase().replace(/['‘]/g,"’").replace(/[^\p{L}\p{N}’' -]/gu,"").replace(/[-\s]+/g," ").trim(),T=flat(t);
   for(const L of W)for(let i=0;i<L.length;i++){let s="";for(let j=i;j<L.length&&s.length<=T.length;j++){s=(s+" "+flat(L[j].w)).trim();if(s===T){if(pnAdd(p,L[i].k,L[j].k))pnRedo();return}}}
   toast("Those words are not in this extract. Check the spelling.")};
-ACT.pnDel=b=>{const p=pnX(V.pn.x),M=pnMine(p).slice(),i=+b.dataset.k,was=M[i];M.splice(i,1);nbSet("pen."+p.x,M);save();pnRedo();toastUndo("Rubbed out.",()=>{const N=pnMine(p).concat([was]).sort((x,y)=>x[0]-y[0]);nbSet("pen."+p.x,N);save();pnRedo()})};
+ACT.pnDel=b=>{const p=pnX(V.pn.x),M=pnMine(p).slice(),i=+b.dataset.k,was=M[i];M.splice(i,1);nbSet("pen."+p.x,M);save();pnRedo();V.pnWas=[p.x,was];toastUndo("Rubbed out.","pnUndo")};
+ACT.pnUndo=()=>{const w=V.pnWas;if(!w)return;V.pnWas=null;nbSet("pen."+w[0],arr(nb("pen."+w[0])).concat([w[1]]).sort((x,y)=>x[0]-y[0]));save();$("#toast").hidden=true;pnRedo()};
 IN.pnNote=t=>{const p=pnX(V.pn.x),M=pnMine(p).map(r=>r.slice()),i=+t.dataset.k;if(!M[i])return;M[i][2]=t.value;nbSet("pen."+p.x,M);saveSoon()};
 ACT.pnCmp=()=>{const st=V.pn;st.cmp=!st.cmp;st.from=null;pnRedo();const h=$("#pnc-h");if(h){h.focus({preventScroll:true});if(innerWidth<1000)h.scrollIntoView({block:"start"})}};
 /* the class board: one paragraph at a time. The sheet: the whole extract, marked */

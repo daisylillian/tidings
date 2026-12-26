@@ -73,6 +73,8 @@ const HELP=[
 "A window can be opened when its month comes. If you cannot wait, choose one that is still dark and press Look ahead."]},
 {id:"carry",g:"Revision and the exam",title:"Carry it on",go:"write.carry",body:[
 "An essay in five sentences for every past question. The opening and the first paragraph are given. You choose how the next two paragraphs begin and how the essay ends, so that each sentence grows out of the one before. Then you write five of your own."]},
+{id:"pencil",g:"Revision and the exam",title:"Mark the extract",go:"pencil",body:[
+"Watch a reader mark an exam extract, one pencil line at a time, and hear what each mark is for. Then press Your turn: tap the first and last word of a phrase to underline it, write a few words in the margin, and compare your marks with ours."]},
 {id:"leap",g:"Revision and the exam",title:"Out of the extract",go:"write.leap",body:[
 "The question asks about the extract and about the whole novella. Start from a line in an extract, choose the best place to go next, and see how one sentence joins the two."]},
 {id:"dark",g:"Revision and the exam",title:"Slides in the dark",go:"games.dark",body:[

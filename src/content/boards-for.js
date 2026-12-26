@@ -9,6 +9,7 @@ const BOARD_FOR=[
 ["sound","Ten seconds of sound from somewhere in the novella. Pupils say where they are, and which of Dickens’s words would make that noise."],
 ["painter","One thing in the picture is wrong. Pupils find it, prove it with a line and say why it matters."],
 ["fit","One line and three words for the character. The class says which would fit anybody, which says too much, and which fits."],
+["pencil","A paragraph from an exam extract. The class says what to underline and why, then sees what one reader marked."],
 ["job","A paragraph, one sentence at a time. The class says what each sentence does, then sees what is missing."],
 ["quote","One short line, very large. Who says it, when, and what does it show?"],
 ["explode","One line taken apart a word at a time, and then set back in the whole novella."],

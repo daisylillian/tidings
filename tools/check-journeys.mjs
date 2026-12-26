@@ -274,6 +274,22 @@ const JOURNEYS = {
     await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="fit"]'); ok(await until(page, () => document.querySelectorAll("#board .bd-ft-w li").length === 3), "the board has three words to sort");
     await goto(page, "games.fit"); ok(await noOverflow(page), "nothing runs off a phone"); clean(errors); await ctx.close();
   },
+  async "round fifty-five: Mark the extract"() {
+    const { ctx, page, errors } = await fresh(390); const txt = s => page.textContent("#main " + s), P = C.PENCIL.find(p => p.x === "q2020");
+    await goto(page, "pencil.q2020"); ok(await page.$$eval("#main .pnc-paper .pnc-c", l => l.length) === P.circ.length, "the question is circled first");
+    for (let i = 0; i < 6; i++) { await page.click('#main [data-act="pnNext"]'); ok((await txt(".pnc-n")).trim() === P.marks[i].note && (await txt(".pnc-m.now")) === P.marks[i].t, "mark " + (i + 1) + ": the line and its note"); }
+    ok(await until(page, () => { const m = document.querySelector("#main .pnc-m.now").getBoundingClientRect(), p = document.querySelector("#main .pnc-p").getBoundingClientRect(); return m.top >= 0 && m.bottom <= p.top + 2; }), "on a phone the mark stays in view above its note");
+    await page.click('#main [data-act="pnNext"]'); ok(await page.$eval('#main [data-act="pnShow"]', b => b.disabled), "three to choose"); for (const k of P.best) await page.click(`#main [data-act="pnPick"][data-k="${k}"]`);
+    await page.click('#main [data-act="pnShow"]'); ok(/the same three/.test(await txt(".pnc-p")), "ours, and what they say together");
+    await goto(page, "pencil.q2020.you"); const at = await page.$$eval("#pnc-tap .pnc-w", l => { const i = l.findIndex(w => w.textContent === "wretched,"); return [l[i].dataset.w, l[i + 1].dataset.w]; });
+    await page.click(`#pnc-tap [data-w="${at[0]}"]`); ok(/last word/.test(await txt(".pnc-p")), "the first word, then the last"); await page.click(`#pnc-tap [data-w="${at[1]}"]`); ok(/wretched, abject/.test(await txt(".pnc-my")), "a phrase is underlined");
+    await page.fill('#main [data-in="pnNote"][data-k="0"]', "sounds sorry for them"); await page.click("#main .pnc-p details:last-of-type summary"); await page.fill("#pnc-type", "They are Man's"); await page.click('#main [data-act="pnType"]'); ok(await page.$$eval("#main .pnc-my li", l => l.length) === 2, "or typed, with a plain apostrophe");
+    await page.click('#main [data-act="pnDel"][data-k="1"]'); await page.click("#toast .t-undo"); ok(await page.$$eval("#main .pnc-my li", l => l.length) === 2, "rubbed out, and put back");
+    await page.click('#main [data-act="pnCmp"]'); ok(/both marked 2 places/.test(await txt("#pnc-h")) && await page.$$eval("#main .pnc-our li", l => l.length) === 6, "compared with ours");
+    await page.waitForTimeout(500); await page.reload(); await page.waitForTimeout(400); ok(await page.$eval('#main [data-in="pnNote"][data-k="0"]', e => e.value) === "sounds sorry for them", "marks and notes are kept"); ok(await noOverflow(page), "nothing runs off a phone");
+    await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="pencil"]'); ok(await until(page, () => /What would you underline/.test(document.querySelector("#board").textContent)), "a paragraph on the board");
+    await goto(page, "sheets.pencil.q2023"); ok(await page.$$eval("#main .sh-pn-n li", l => l.length) === 6, "and a sheet with all six"); clean(errors); await ctx.close();
+  },
   async "step by step: the story, the people and the ideas"() {
     const { ctx, page, errors } = await fresh();
     const S = C.SBS_SPINE || [];
@@ -1020,7 +1036,7 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1366, height: 768 });
     const pick = k => page.selectOption("#bd-pick", k), size = s => page.$eval(s, e => parseFloat(getComputedStyle(e).fontSize));
     await goto(page, "classroom"); await page.click('#main [data-act="clsBoardMode"]');
-    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 26, "board mode lists every board");
+    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 27, "board mode lists every board");
     let bad = [];
     for (const k of all) { await pick(k); await page.waitForTimeout(60); const r = await page.evaluate(() => { const b = document.querySelector("#board"), t = [...b.querySelectorAll("p,h4,button,li,dd")].filter(e => e.offsetParent && e.textContent.trim().length > 14 && !e.closest("svg")); return { fits: b.getBoundingClientRect().height >= innerHeight - 60, side: document.documentElement.scrollWidth <= innerWidth, thin: t.filter(e => e.getBoundingClientRect().width < 70).length }; }); if (!r.fits || !r.side || r.thin) bad.push(k + JSON.stringify(r)); }
     ok(!bad.length, "every board fills the screen, and nothing on it is squashed" + (bad.length ? ": " + bad.join(" ") : ""));

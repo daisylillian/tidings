@@ -5507,6 +5507,32 @@ html[data-calm] .acc-f{animation:none}@media (prefers-reduced-motion:reduce){.ac
 html[data-calm] :is(.cf-tk,.cf-pop){animation:none}@media (prefers-reduced-motion:reduce){.cf-tk,.cf-pop{animation:none}}
 .bd-ft-w{list-style:none;margin:0 0 .8em;padding:0;display:grid;gap:.7em 1.4em;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr))}.bd-ft-w li{margin:0}.bd-ft-w b{display:block;font-family:var(--f-poster);font-weight:500;font-size:var(--b2);line-height:1.3;color:#fff;margin:0 0 .15em}.bd-ft .board-q{margin-bottom:.9em}.bd-ft .row{margin-top:1em}.bd-ft-w em{color:#e9c777;font-style:normal}
 
+/* Round fifty-five: Mark the extract */
+.pnc-bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin:0 0 16px}
+.pnc-xs{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex:1 1 600px;min-width:0}.pnc-xs li{flex:1 1 0;min-width:0;margin:0}
+.pnc-xs button{display:flex;flex-direction:column;gap:6px;width:100%;height:100%;text-align:left;padding:6px 6px 8px;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);font:inherit;line-height:1.3;cursor:pointer}.pnc-xs button:hover{border-color:var(--red)}.pnc-xs button[aria-current]{border-color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
+.pnc-xs button>span:last-child{display:grid}.pnc-xs b{font-family:var(--f-poster);font-weight:500}.pnc-xs .pnc-xp{width:100%;margin:0}
+.pnc-g{display:grid;gap:22px 34px;align-items:start;margin:0 0 14px}@media (min-width:1000px){.pnc-g{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.pnc-p{position:sticky;top:118px;max-height:calc(100vh - 130px);overflow-y:auto;scrollbar-width:thin}}
+.pnc-paper{position:relative}.pnc-q{font-size:1.06rem;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--rule-2)}.pnc-q b{font-weight:600}
+.pnc-c{padding:.05em .3em;margin:0 -.15em;border:2px solid var(--red);border-radius:48% 52% 50% 50%/60% 50% 62% 48%}
+.pnc-paper .xp-text{padding-bottom:20px}
+.pnc-m,.pnc-w.you,.pnc-w.our{--pl:var(--ink);background:linear-gradient(var(--pl),var(--pl)) 0 96%/100% 2px no-repeat,linear-gradient(var(--pl),var(--pl)) 0 calc(96% - 2px)/82% 1px no-repeat;color:inherit;padding-bottom:.1em;scroll-margin:120px 0 50vh}
+.pnc-m.now{--pl:var(--red);animation:pncdraw .9s ease-out .25s backwards}@keyframes pncdraw{from{background-size:0 2px,0 1px}}
+.pnc-s{font-family:var(--f-ui);font-size:max(var(--fs-min,0px),.74rem);font-weight:700;color:var(--red);margin:0 .1em 0 .12em;line-height:0}
+.pnc-pen{position:absolute;left:0;top:0;width:58px;height:75px;pointer-events:none;transition:transform .95s cubic-bezier(.4,.1,.3,1),opacity .4s}.pnc-pen svg{position:absolute;left:-3px;bottom:72px;width:58px;height:75px;overflow:visible}
+html[data-calm] .pnc-pen{transition:none}html[data-calm] .pnc-m.now{animation:none}@media (prefers-reduced-motion:reduce){.pnc-pen{transition:none}.pnc-m.now{animation:none}}
+.pnc-p .count{margin:0 0 4px}.pnc-n{font-family:var(--f-poster);font-style:italic;font-weight:500;font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.2;color:var(--red);margin:0 0 10px}.pnc-p :is(.pnc-n,.h3):focus{outline:none}
+.pnc-t{font-size:1.12rem;line-height:1.6;margin:0 0 12px}.pnc-far{border-top:1px solid var(--rule-2);padding:10px 0 0;margin:0 0 12px}
+.pnc-l{list-style:none;margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--rule-2);display:grid;gap:6px;color:var(--muted)}.pnc-l li{display:flex;gap:10px;margin:0}.pnc-l b{color:var(--red)}.pnc-l i{color:var(--ink);font-family:var(--f-poster)}
+.pnc-pk{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}.pnc-pk li{margin:0}.pnc-pk .opt{display:grid;width:100%;text-align:left;padding:9px 12px;gap:2px}.pnc-pk .opt b{font-family:var(--f-poster);font-weight:500;font-size:1.08rem}.pnc-pk .opt span{color:var(--muted)}.pnc-pk .opt[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.pnc-pk .opt[disabled]{opacity:1}
+#pnc-tap{cursor:pointer;line-height:2;-webkit-tap-highlight-color:transparent}#pnc-tap p{line-height:2}.pnc-w{padding:.25em 0}@media (hover:hover){.pnc-w:hover{background-color:color-mix(in oklab,var(--red),transparent 86%)}}
+.pnc-w.you{--pl:var(--red)}.pnc-w.our{--pl:var(--good)}.pnc-w.you.our{background:linear-gradient(var(--red),var(--red)) 0 88%/100% 2px no-repeat,linear-gradient(var(--good),var(--good)) 0 100%/100% 2px no-repeat}.pnc-w.from{outline:2px solid var(--red);outline-offset:1px;border-radius:3px}.pnc-s.our{color:var(--good)}
+.pnc-my,.pnc-our{margin:0 0 14px;padding-left:1.3em;display:grid;gap:10px}.pnc-my li::marker{color:var(--red);font-weight:700}.pnc-my p{margin:0 0 4px}.pnc-my .in{width:100%}.pnc-our{list-style:lower-alpha}.pnc-our li::marker{color:var(--good);font-weight:700}.pnc-our b{font-family:var(--f-poster);font-weight:500;color:var(--good)}
+.pnc-tip{display:none}.pnc-p .pnc-qs{display:none}.pnc-ask div{margin:0 0 8px}.pnc-ask dt{font-weight:600}.pnc-ask dd{margin:0}
+@media (max-width:999px){.pnc-xs{overflow-x:auto;scrollbar-width:none;flex-basis:100%;overscroll-behavior-x:contain}.pnc-xs li{flex:0 0 132px}.pnc-g:not(.you) .pnc-p:not(.end){position:sticky;bottom:0;background:var(--paper);border-top:2px solid var(--red);padding:12px 2px 6px;margin:0 -2px;max-height:56vh;overflow-y:auto}.pnc-g:not(.you) .pnc-l{display:none}.pnc-t{font-size:1.04rem;line-height:1.5}.pnc-p .pnc-qs{display:block;border:0;padding:0;margin:0 0 8px}.pnc-tip{display:block;position:sticky;bottom:0;z-index:2;background:var(--paper);border-top:2px solid var(--red);padding:10px 2px;margin:-22px 0 0;font-family:var(--f-poster);font-size:1.08rem}}
+.bd-pn-t{margin:.5em 0 .7em;font-family:var(--f-poster);line-height:1.5;color:#fff}.bd-pn-m{margin:0 0 .5em}.bd-pn-m em{color:#e9c777}
+.sh-pn{display:grid;grid-template-columns:1.55fr 1fr;gap:7mm}.sh-pn-t p{margin:0 0 2mm;line-height:1.6}.sh-pn-n{margin:0;padding-left:5mm;font-size:.92em}.sh-pn-n li{margin:0 0 2.5mm}.sh-pn-n b{display:block}.sh .pnc-c{border-color:#111}.sh .pnc-s{color:#111}.sh .pnc-m{--pl:#111;print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -8170,6 +8196,9 @@ if(typeof ART!=="undefined")ART.stopLight=`<svg class="rd-sl" viewBox="0 0 18 26
   ${G("translate(292 284) scale(1.5)",fig(0,0,1,{coat:"#8a6646",hair:["side"],la:st==="fit"?[-9,-18,-60,-22,-74]:[-9,-19,-50,-26,-54],ra:[9,16,-46,8,-38],f:st==="fit"?{grin:1}:st?{sad:1}:{},over:W("#f3ead2","M-9 -52H9V-30H-9Z")+D("M-8 -64Q-14 -48 -9 -34M8 -64Q14 -48 9 -34",2.4,"#e0b04f")}))}</svg>`;
 })();
 
+/* The pencil on Mark the extract. The point is at 0,0; it leans to the right, as a hand would hold it. */
+ART.pencil=`<svg viewBox="-4 -92 74 96" focusable="false"><g transform="rotate(34)" stroke="#1d2420" stroke-width="2" stroke-linejoin="round"><path d="M0 0L-8 -22H8Z" fill="#f0dcb4"/><path d="M0 0L-3 -8H3Z" fill="#26231f"/><path d="M-8 -22V-84H8V-22L4 -26L0 -22L-4 -26Z" fill="#a3262e"/><path d="M-2.7 -25V-84M2.7 -25V-84" stroke-width="1.2" stroke="#6f1a20"/><path d="M-8 -84V-92H8V-84Z" fill="#d1a94a"/><path d="M-8 -92V-98Q0 -104 8 -98V-92Z" fill="#d98f8a"/></g></svg>`;
+
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
@@ -8633,6 +8662,7 @@ const BOARD_FOR=[
 ["sound","Ten seconds of sound from somewhere in the novella. Pupils say where they are, and which of Dickens’s words would make that noise."],
 ["painter","One thing in the picture is wrong. Pupils find it, prove it with a line and say why it matters."],
 ["fit","One line and three words for the character. The class says which would fit anybody, which says too much, and which fits."],
+["pencil","A paragraph from an exam extract. The class says what to underline and why, then sees what one reader marked."],
 ["job","A paragraph, one sentence at a time. The class says what each sentence does, then sees what is missing."],
 ["quote","One short line, very large. Who says it, when, and what does it show?"],
 ["explode","One line taken apart a word at a time, and then set back in the whole novella."],
@@ -10132,6 +10162,8 @@ const HELP=[
 "A window can be opened when its month comes. If you cannot wait, choose one that is still dark and press Look ahead."]},
 {id:"carry",g:"Revision and the exam",title:"Carry it on",go:"write.carry",body:[
 "An essay in five sentences for every past question. The opening and the first paragraph are given. You choose how the next two paragraphs begin and how the essay ends, so that each sentence grows out of the one before. Then you write five of your own."]},
+{id:"pencil",g:"Revision and the exam",title:"Mark the extract",go:"pencil",body:[
+"Watch a reader mark an exam extract, one pencil line at a time, and hear what each mark is for. Then press Your turn: tap the first and last word of a phrase to underline it, write a few words in the margin, and compare your marks with ours."]},
 {id:"leap",g:"Revision and the exam",title:"Out of the extract",go:"write.leap",body:[
 "The question asks about the extract and about the whole novella. Start from a line in an extract, choose the best place to go next, and see how one sentence joins the two."]},
 {id:"dark",g:"Revision and the exam",title:"Slides in the dark",go:"games.dark",body:[
@@ -11312,6 +11344,64 @@ const FORFEITS=[
 {t:"Sum up Dickens’s message to a rich reader in 1843, in one sentence.",
  start:"You have more than you need, so …",
  more:"Now sum it up for a reader who is poor. What changes?"}
+];
+
+/* PENCIL: Mark the extract (#pencil.<x>). x: an EXTRACTS id with a past question; circ: words to circle in the question; say: what circling them tells you.
+   marks, in the order they come: {k: PENCIL_ASK key, t: words from the extract, once only and inside one paragraph; note: what goes in the margin; think: what the reader is thinking; far: [stave, a line from the novella]}.
+   best: the three marks (from 0) we would write about; why: the argument they make together. All of it is one reader's marking, not the only one. */
+const PENCIL_ASK={
+ w:["A word that does a lot","Which word would you miss most if it were taken out?"],
+ l:["A list or a repeat","Where does Dickens pile things up, or say something again?"],
+ p:["A picture in words","What is being compared, and what comes with it?"],
+ t:["A turn","Where does somebody, or the mood, change?"],
+ v:["A voice","Who is speaking, to whom, and how?"],
+ b:["Somewhere else in the novella","Where have you met this before, or where does it come back?"]};
+const PENCIL=[
+{x:"qspec",circ:["outsider","society"],say:"Every mark has to help with ‘outsider’. ‘Society’ helps too: I will look for the people Scrooge is outside of.",
+ marks:[
+ {k:"p",t:"External heat and cold had little influence on Scrooge",note:"Not even weather gets in",think:"The narrator starts with the weather. If heat and cold cannot reach Scrooge, people have no chance."},
+ {k:"l",t:"no falling snow was more intent upon its purpose, no pelting rain less open to entreaty",note:"No, no, no",think:"The sentence keeps saying ‘no’, as Scrooge does. ‘Entreaty’ means begging, so this gets me ready for the men who come to ask for money."},
+ {k:"v",t:"My dear Scrooge, how are you?",note:"What nobody ever says",think:"This is a friendly voice, and it is imaginary. Dickens lets me hear what Scrooge is missing.",far:[5,"My dear sir"]},
+ {k:"l",t:"Even the blind men’s dogs appeared to know him",note:"Beggars, children, now dogs",think:"The list ends with dogs, so I laugh. Then I notice what the joke is about: everybody keeps away from him."},
+ {k:"t",t:"It was the very thing he liked",note:"He chose this!",think:"I was beginning to feel sorry for him. This sentence stops me. He is an outsider because he wants to be.",far:[2,"A solitary child, neglected by his friends"]},
+ {k:"w",t:"To edge his way along the crowded paths of life",note:"‘Edge’ and ‘crowded’",think:"There are people everywhere, and he keeps to the side. He is alone in the middle of a crowd.",far:[1,"fellow-passengers to the grave"]}],
+ best:[2,4,5],why:"Nobody speaks to Scrooge, he likes it that way, and he keeps to the edge of a crowded world. That is an argument: Dickens shows an outsider who has made himself one."},
+{x:"q2025",circ:["importance","kindness"],say:"‘Kindness’ is the idea. ‘Importance’ is the part people forget: I need to say what kindness does, and what happens without it.",
+ marks:[
+ {k:"w",t:"Two tumblers, and a custard-cup without a handle",note:"All the glasses they own",think:"The Cratchits have very little, and they share it. Kindness here does not depend on money."},
+ {k:"p",t:"Bob held his withered little hand in his",note:"He says nothing. He holds on",think:"‘Withered’ is a word for a plant that is dying. Bob’s kindness is a small thing done by hand, and it cannot save his son."},
+ {k:"t",t:"with an interest he had never felt before",note:"Scrooge changes here",think:"‘Never before’. He has begun to care, and it started with watching somebody else be kind.",far:[5,"he was a second father"]},
+ {k:"b",t:"decrease the surplus population",note:"His own words, sent back",think:"In Stave 1 he said this about strangers. Now ‘the surplus’ is a child he can see.",far:[1,"decrease the surplus population"]},
+ {k:"w",t:"more worthless and less fit to live",note:"Worth is not money",think:"The Spirit uses Scrooge’s kind of language, about value, and turns it on him. A rich man can be ‘worthless’."},
+ {k:"v",t:"I’ll give you Mr. Scrooge, the Founder of the Feast!",note:"Bob thanks the man who underpays him",think:"Bob is kind to somebody who has not earned it. That makes Scrooge look worse, and it gives him an example to follow.",far:[5,"I’ll raise your salary"]}],
+ best:[1,2,3],why:"Bob’s hand shows kindness, Scrooge’s new interest shows what kindness can start, and his own words coming back show what a lack of it costs. Together they answer ‘importance’, as well as ‘kindness’."},
+{x:"q2023",circ:["effects","greed"],say:"‘Effects’ is the word to hold on to. I am not proving that Scrooge is greedy. I am looking for what greed does, to him and to Belle.",
+ marks:[
+ {k:"t",t:"had not the harsh and rigid lines of later years",note:"Not yet",think:"Greed works slowly. I know the old face from Stave 1, and here I can see it beginning.",far:[1,"made his eyes red, his thin lips blue"]},
+ {k:"p",t:"the passion that had taken root, and where the shadow of the growing tree would fall",note:"Greed as a tree",think:"Roots, then a tree, then a shadow. A shadow falls on other people, and Belle is sitting beside him."},
+ {k:"w",t:"Another idol has displaced me",note:"Idol = a false god",think:"She could have said ‘money’. ‘Idol’ says that he worships it. ‘Displaced’ says there was only room for one of them."},
+ {k:"p",t:"I have seen your nobler aspirations fall off one by one",note:"Like leaves?",think:"‘One by one’ is slow, and she watched all of it. It could be leaves, which would fit the tree. That is my reading, so I will say ‘perhaps’."},
+ {k:"w",t:"until the master-passion, Gain, engrosses you",note:"Capital G. Gain is the master",think:"The capital letter makes Gain sound like a person, and ‘master’ is what people called an employer. Scrooge works for it."},
+ {k:"t",t:"can release you",note:"The last effect: he is alone",think:"‘Release’ is a gentle word for the end of a contract. She is free, and he goes on to be ‘solitary as an oyster’.",far:[1,"solitary as an oyster"]}],
+ best:[1,2,3],why:"The tree shows greed growing, the idol shows it taking a person’s place, and ‘one by one’ shows what else it cost him. Each is a different effect, so I would not be making the same point three times."},
+{x:"q2020",circ:["suffering","poor"],say:"‘Suffering’ first. Then ‘the poor’: these two are children, and the Spirit says what they stand for, so I can write about more than two people.",
+ marks:[
+ {k:"w",t:"Is it a foot or a claw?",note:"He can’t tell if it is human",think:"Before I see the children, I see what hunger has done to one of them. ‘Claw’ belongs to an animal."},
+ {k:"l",t:"wretched, abject, frightful, hideous, miserable",note:"Five in a row, no ‘and’",think:"With no ‘and’, the list sounds as if it could go on. Some of the words make me pity them, and ‘frightful’ and ‘hideous’ make me want to look away."},
+ {k:"p",t:"had pinched, and twisted them, and pulled them into shreds",note:"Somebody did this",think:"These are things a hand does. The suffering was done to them. It is not their fault."},
+ {k:"t",t:"They are Man’s",note:"Not ‘mine’. Everybody’s",think:"Scrooge hopes they belong to the Spirit. The answer gives them to all of us, and that includes the people reading in 1843."},
+ {k:"v",t:"most of all beware this boy",note:"Ignorance is worse than Want",think:"I expected hunger to come first. Dickens is more afraid of children who are never taught. My context goes here: he visited a ragged school in 1843."},
+ {k:"b",t:"Are there no prisons?",note:"Scrooge said this!",think:"In Stave 1 it was his way of refusing to pay. The Spirit says it back while the children are in front of him.",far:[1,"Are there no prisons?"]}],
+ best:[2,3,5],why:"The suffering was done to them, everybody is responsible, and Scrooge’s old answer is not good enough. That takes me from the children, to society, and back to Stave 1."},
+{x:"q2018",circ:["Scrooge’s fears"],say:"‘Fears’ has an s on the end. If I can find more than one kind of fear, I have more than one paragraph.",
+ marks:[
+ {k:"l",t:"slowly, gravely, silently, approached",note:"I have to wait for the verb",think:"Three words come before ‘approached’, so I wait for the Phantom, as Scrooge does."},
+ {k:"w",t:"left nothing of it visible save one outstretched hand",note:"Fear of what he can’t see",think:"‘Save’ means ‘except’. One hand and no face: his imagination has to do the rest."},
+ {k:"v",t:"the Spirit neither spoke nor moved",note:"No answer. The others talked",think:"The first two Spirits argued with him. This one gives him nothing, so he has to answer his own questions."},
+ {k:"t",t:"his legs trembled beneath him",note:"His body gives him away",think:"Dickens shows the fear, and does not only name it. In Stave 1 he tried to make jokes to a ghost. He makes none now.",far:[1,"There’s more of gravy than of grave about you"]},
+ {k:"t",t:"But as I know your purpose is to do me good",note:"‘But’: afraid, and still going",think:"The ‘but’ changes the speech. He is as frightened as ever, and he trusts the Spirit.",far:[1,"why do you trouble me?"]},
+ {k:"w",t:"as I hope to live to be another man from what I was",note:"What he is really afraid of?",think:"Perhaps he is most afraid of not having time to change. That gives me a second fear, and a better essay than ‘he is scared of ghosts’.",far:[4,"I am not the man I was"]}],
+ best:[1,3,5],why:"He is afraid of what he cannot see, his body shows it, and under that is the fear of not changing in time. The argument moves from an ordinary fear to a more serious one."}
 ];
 
 /* The lantern slides each character is in, by stave: WHOPICS[person][stave]=[moments]. Shown along their journey on their page (dosPics in views/06-people-ideas.js).
@@ -14629,7 +14719,7 @@ const TABS=[
  [["exam","Exam room","Marks, past questions, decoder and models"],["extract","Extract","A real extract, then the essay, against the clock"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
-const TABOF={places:"play",listen:"soon",word:"trace",critics:"ideas",lesson:"classroom",sheets:"classroom",homework:"classroom",parts:"classroom",recap:"play",letter:"book",with:"read",act:"play",lantern:"play",allyear:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon",fireside:"soon"};
+const TABOF={places:"play",listen:"soon",word:"trace",critics:"ideas",lesson:"classroom",sheets:"classroom",homework:"classroom",parts:"classroom",recap:"play",letter:"book",with:"read",act:"play",lantern:"play",allyear:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",pencil:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon",fireside:"soon"};
 const ABOUT_LINKS=[["edna","Topper’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the novella, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -14674,14 +14764,14 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",places:"play",listen:"soon",start:"",critics:"",lesson:"",sheets:"",homework:"",parts:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",allyear:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",clock:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",fireside:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SECTION={home:"",places:"play",listen:"soon",start:"",critics:"",lesson:"",sheets:"",homework:"",parts:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",allyear:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",clock:"exam",extract:"exam",pencil:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",fireside:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"Timeline",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","Timeline"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)]),[["lantern","Magic lantern"]].concat(typeof PLACES!=="undefined"?[["places","The places"]]:[],[["recap","The story in two minutes","Two minutes"]]).concat(typeof ALLYEAR!=="undefined"?[["allyear","All the year"]]:[])),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
  write:()=>[["write","Write"],["write.thesis","Thesis builder","Thesis"],["write.plan","Essay planner","Plan"],["write.ledger","Strike a balance","Balance"],["write.argue","Questions to argue","Argue"],["write.worked","Worked examples","Examples"],["write.slips","A paragraph in slips","Slips"],["write.fade","Lose the frame","Frames"],["write.open","First sentences","Openings"],["write.leap","Out of the extract","Beyond"],["write.carry","Carry it on","Carry"],["write.upgrade","Sentence upgrade","Upgrade"],["write.context","Fold in the context","Context"],["write.check","AO check","Check"],["write.fix","Find and fix","Fix"],["write.twoq","Two questions","Two ways"],["write.drc","Draft and revise","Draft"],["write.timed","50 minutes","Timed"]],
- exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["essays","Whole essays"],["clock","Exam clock"]],
+ exam:()=>[["exam","Exam room"],["pencil","Mark the extract","Mark it"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["essays","Whole essays"],["clock","Exam clock"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]].concat(typeof FIRESIDE!=="undefined"?[["fireside","By the fireside"]]:[]).concat(typeof LISTEN!=="undefined"?[["listen","Listen and answer"]]:[]),
  organiser:()=>ORG_SUB(),
  games:()=>[["games","All games"],["games.review","Review today"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.order","Order the story"],["games.tf","True or false"],["games.grade","Guess the grade"],["games.cards","Postcards"]]
@@ -14691,7 +14781,7 @@ function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/
 /* GOING: this change of page is the guide's own. Any other (Back, Forward, a link) also closes whatever is open on top. */
 let GOING=0;
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else{GOING=1;location.hash=h}}
-const PAGE_TITLES={home:"Title page",places:"The places",listen:"Listen and answer",start:"Find your place",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",homework:"Homework to set",parts:"Read it in parts",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",allyear:"All the year",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",fireside:"By the fireside",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",pencil:"Mark the extract",places:"The places",listen:"Listen and answer",start:"Find your place",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",homework:"Homework to set",parts:"Read it in parts",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",allyear:"All the year",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",fireside:"By the fireside",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="read")return "Read "+actLabel(r.a||1);
@@ -17488,7 +17578,7 @@ function xPlan(x,picks,S_){const L=[];if(xSaid(x,"arg"))L.push(["Your argument",
   return L.length?`<details class="fold xw-plan" open><summary>Your plan</summary><dl class="fold-body">${L.map(([t,h])=>`<div><dt>${t}</dt><dd>${h}</dd></div>`).join("")}</dl></details>`:""}
 function xWork(x,f,picks,S_){const L=xSteps(x),at=xAt(x),i=L.findIndex(s=>s[0]===at),nx=L[i+1],ph=esc(xPhrase(f));
   const B={pick:()=>`<p>Tap a sentence in the extract to pick it. Look for a word that carries the idea, a list, a comparison, or a change of mood.</p>${picks.length?`<ol class="xm-list">${picks.map(k=>{const s=(S_.find(o=>o.k===k)||{}).s||"",bank=QB.filter(q=>q.act==x.n&&s.includes(q.text)).map(q=>q.id);
-      return `<li><blockquote class="xm-q">${esc(s)}</blockquote>${bank.length?`<p class="row">${bank.map(qchip).join("")}</p>`:""}${ta("notes.ext."+x.id+".m"+k,"What does it show about "+xPhrase(f)+"? Pick out one word and say what it does.",2,"Your note on this quotation")}</li>`}).join("")}</ol>`:`<p class="note">No quotations picked yet.</p>`}`,
+      return `<li><blockquote class="xm-q">${esc(s)}</blockquote>${bank.length?`<p class="row">${bank.map(qchip).join("")}</p>`:""}${ta("notes.ext."+x.id+".m"+k,"What does it show about "+xPhrase(f)+"? Pick out one word and say what it does.",2,"Your note on this quotation")}</li>`}).join("")}</ol>`:`<p class="note">No quotations picked yet.</p><p class="row">${typeof PENCIL!=="undefined"?goBtn("pencil"+(PENCIL.some(p=>p.x===x.id)?"."+x.id:""),"Watch somebody mark "+(PENCIL.some(p=>p.x===x.id)?"this one":"an extract"),"sm"):""}</p>`}`,
    shape:()=>icBox(x),
    tele:()=>`${xTele(x,f)}<div class="xw-say"><p class="lh">Which two will you use, and what do they add?</p>${ta("notes.ext."+x.id+".link","Before this, … Later, …",2,"The moments you will use from the rest of the novella")}</div>`,
    arg:()=>`<ul class="xa-frames"><li>Dickens presents ${ph} as ___, because ___.</li><li>In this extract ___; across the novella this becomes ___.</li>${S.show>2?"<li>The obvious reading is ___; it is complicated by ___.</li>":""}</ul>${ta("notes.ext."+x.id+".arg","My argument…",3,"Your argument")}`,
@@ -19646,7 +19736,7 @@ if(CYL.length){BOARDS.push(["next","What comes next?"]);{const g=CLS_GROUPS[1][1
 /* ================= A RUN OF BOARDS =================
    Classroom: line up the boards for a lesson, then run them in Board mode from the arrow keys or a clicker. Forward uncovers the next answer, or shows the answer to a hinge
    question, and then goes to the next board. Back covers an answer up again, or goes back a board. The order is kept in U.notes.cls_run, on this computer. */
-const BR_PIC={donow:"candle",dark:"lantern",moment:"window",cold:"hat",timer:"watch",quote:"quill",explode:"lens",voice:"book",hinge:"key",argue:"scales",debate:"knot",pastq:"paper",model:"ledger",exit:"envelope",teams:"holly",class:"journal",grade:"wreath",bingo:"card",month:"calendar",sound:"nightcap",job:"candle",fit:"scarf",painter:"palette",freeze:"bust",wind:"vane",next:"stairs"};
+const BR_PIC={donow:"candle",dark:"lantern",moment:"window",cold:"hat",timer:"watch",quote:"quill",explode:"lens",voice:"book",hinge:"key",argue:"scales",debate:"knot",pastq:"paper",model:"ledger",exit:"envelope",teams:"holly",class:"journal",grade:"wreath",bingo:"card",month:"calendar",sound:"nightcap",job:"candle",fit:"scarf",pencil:"lens",painter:"palette",freeze:"bust",wind:"vane",next:"stairs"};
 const BR_SETS=[["A first look",["donow","moment","quote","voice","exit"]],["Talk about it",["cold","argue","debate","exit"]],["Exam practice",["donow","pastq","model","grade","timer"]],["Has it gone in?",["donow","hinge","teams","exit"]]];
 const brName=k=>(BOARDS.find(b=>b[0]===k)||[])[1]||"";
 const brRun=()=>arr(nb("cls_run")).filter(brName);
@@ -20204,6 +20294,90 @@ function ftBoard(){const L=FTL.filter(x=>frAllowed(+x.m[0]));if(!L.length)return
    <ol class="bd-ft-w">${o.map(k=>`<li><b>${esc(x[k][0])}</b>${hold(`<em>${ftKind[k]}.</em> ${rich(k==="fit"?x[k][2]:x[k][1],{plain:true})}`)}</li>`).join("")}</ol><dl class="bd-qa"><div><dt>In a sentence</dt><dd>${hold(rich(x.say,{plain:true}))}</dd></div></dl><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="fit">Another line</button></p></div>`}
 if(FTL.length){const _n=ACT.clsNew;ACT.clsNew=b=>{if(b.dataset.k==="fit"){const L=FTL.filter(x=>frAllowed(+x.m[0])&&x.id!==V.clsFt);if(L.length)V.clsFt=shuffle(L)[0].id}_n(b)};
   BOARDS.push(["fit","A good fit"]);CLS_GROUPS[1][1].splice(1,0,"fit");const _b=boardBody;boardBody=function(k){return k==="fit"?ftBoard():_b.apply(this,arguments)}}
+/* ================= MARK THE EXTRACT =================
+   #pencil[.<x>[.you]]: what a reader does with a pencil before writing. Watch: the question is circled, then six marks are made one at a time, each with its margin note and the thought behind it; then the pupil chooses three to write about.
+   You: the pupil underlines the same extract (tap the first word, then the last) and writes notes; Compare lays our marks over theirs.
+   Content: PENCIL and PENCIL_ASK (content/pencil.js), EXTRACTS, PASTQ. Also the class board `pencil` and the sheet `sheets.pencil`.
+   U.notes.pen.<x> is a pupil's marks, [[first word, last word, note], …] by the word's place in the extract. */
+const PNL=typeof PENCIL!=="undefined"?PENCIL:[];
+const pnX=a=>PNL.find(p=>p.x===a)||PNL[0],pnE=p=>XT(p.x),pnQ=p=>PQ(pnE(p).pq);
+const pnSt=p=>V.pn&&V.pn.x===p.x?V.pn:(V.pn={x:p.x,i:-1,pick:[],from:null,cmp:false});
+const pnMine=p=>arr(nb("pen."+p.x));
+const pnMac=p=>TXT.find(t=>+t.n===+pnE(p).n).p.slice(pnE(p).from,pnE(p).to+1);
+/* every word of the extract, with its place in its paragraph, so that a mark made of words and one made of letters can be compared */
+const pnWords=p=>{let k=0;return pnMac(p).map(s=>{const L=[];s.replace(/\S+/g,(w,at)=>{L.push({k:k++,w,a:at,b:at+w.length});return w});return L})};
+const pnRange=(p,m,W)=>{const P=pnMac(p),i=P.findIndex(s=>s.includes(m.t)),a=P[i].indexOf(m.t),b=a+m.t.length,L=(W||pnWords(p))[i].filter(w=>w.b>a&&w.a<b);return [L[0].k,L[L.length-1].k]};
+/* the question, with the words that matter circled */
+const pnAsk=(p,on)=>{let h=esc(pnQ(p).q);if(on)p.circ.forEach(c=>{h=h.replace(esc(c),`<span class="pnc-c">${esc(c)}</span>`)});return h};
+const pnTop=(p,on)=>{const x=pnE(p),Q=pnQ(p);return `<div class="xp-top"><span>Section B · The 19th-century novel</span><span>AQA, ${esc(Q.series)}</span></div><p class="xp-ctx"><span class="lab">At this point in the novella</span> ${esc(x.ctx)}</p><p class="pnc-q"><b>${pnAsk(p,on)}</b></p>`};
+/* watching: the marks made so far, the newest in red */
+function pnText(p,n){return pnMac(p).map(s=>{let h="",at=0;p.marks.forEach((m,i)=>{if(i>n)return;const a=s.indexOf(m.t);if(a<0)return;h+=esc(s.slice(at,a))+`<mark class="pnc-m${i===n?" now":""}" id="pnc-${i}">${esc(m.t)}</mark><sup class="pnc-s">${i+1}</sup>`;at=a+m.t.length});return `<p>${h+esc(s.slice(at))}</p>`}).join("")}
+/* marking: every word can be tapped */
+function pnTap(p,st){const M=pnMine(p),W=pnWords(p),O=st.cmp?p.marks.map(m=>pnRange(p,m,W)):[],inn=(L,k)=>L.findIndex(r=>k>=r[0]&&k<=r[1]);
+  return W.map(L=>`<p>${L.map(w=>{const a=inn(M,w.k),b=inn(O,w.k),c=[a>=0?"you":"",b>=0?"our":"",st.from===w.k?"from":""].filter(Boolean).join(" ");return `<span class="pnc-w${c?" "+c:""}" data-w="${w.k}">${esc(w.w)}</span>${a>=0&&M[a][1]===w.k?`<sup class="pnc-s you">${a+1}</sup>`:""}${b>=0&&O[b][1]===w.k?`<sup class="pnc-s our">${"abcdef"[b]}</sup>`:""}`}).join(" ")}</p>`).join("")}
+const pnFar=m=>m.far&&frAllowed(m.far[0])?`<p class="pnc-far"><b>${esc(actLabel(m.far[0]))}:</b> “${esc(m.far[1])}”</p>`:"";
+const pnStrip=(p,you)=>`<ul class="pnc-xs">${PNL.map(q=>{const x=pnE(q);if(!frAllowed(+x.n))return "";const n=pnMine(q).length;return `<li><button type="button" data-go="pencil.${q.x}${you?".you":""}"${q===p?` aria-current="true"`:""}>${xtrPic(q.x,"pnc-xp")}<span><b>${esc(x.title)}</b><span class="note">${esc(actLabel(x.n))}${n?`, ${n} of your marks`:""}</span></span></button></li>`}).join("")}</ul>`;
+const pnLine=(p,i)=>`<li><b>${i+1}</b> <span>“${esc(p.marks[i].t)}” <i>${esc(p.marks[i].note)}</i></span></li>`;
+function pnWatch(p,st){const n=st.i,N=p.marks.length,m=p.marks[n];
+  if(n<0)return `<h3 class="h3" id="pnc-h" tabindex="-1">First, the question</h3><p class="pnc-q pnc-qs"><b>${pnAsk(p,true)}</b></p><p class="pnc-t">${esc(p.say)}</p><p class="row"><button type="button" class="btn pri" data-act="pnNext" data-next>Start reading</button></p>`;
+  if(n<N)return `<p class="count">Mark ${n+1} of ${N}. ${esc(PENCIL_ASK[m.k][0])}</p><h3 class="pnc-n" id="pnc-h" tabindex="-1">${esc(m.note)}</h3><p class="pnc-t">${esc(m.think)}</p>${pnFar(m)}<p class="row"><button type="button" class="btn" data-act="pnBack">Back</button><button type="button" class="btn pri" data-act="pnNext" data-next>${n<N-1?"Next mark":"Choose three"}</button></p>`;
+  const done=st.pick.length===3,same=st.pick.filter(i=>p.best.includes(i)).length;
+  return `<h3 class="h3" id="pnc-h" tabindex="-1">${st.show?"The three we would write about":"Which three would you write about?"}</h3><p>${st.show?rich(p.why,{plain:true}):"Nobody has time for all six. Choose three that say different things about the question."}</p>
+   <ul class="pnc-pk">${p.marks.map((m,i)=>`<li><button type="button" class="opt${st.show&&p.best.includes(i)?" right":""}" data-act="pnPick" data-k="${i}" aria-pressed="${st.pick.includes(i)}"${st.show?" disabled":""}><b>${esc(m.note)}</b><span>“${esc(m.t)}”</span></button></li>`).join("")}</ul>
+   ${st.show?`<p>${same===3?"You chose the same three.":same?`You chose ${same===1?"one":"two"} of the same.`:"You chose three different ones."} If yours make an argument, they are as good.</p><p class="row">${goBtn("pencil."+p.x+".you","Now mark it yourself","pri")}<button type="button" class="btn" data-act="pnAgain">Watch again</button></p>`:`<p class="row"><button type="button" class="btn" data-act="pnBack">Back</button><button type="button" class="btn pri" data-act="pnShow"${done?"":" disabled"}>See ours</button></p>`}`}
+function pnYou(p,st){const M=pnMine(p),W=pnWords(p).flat(),say=r=>W.slice(r[0],r[1]+1).map(w=>w.w).join(" ").replace(/^[“‘]+|[”’,.;:]+$/g,"");
+  const hit=st.cmp?p.marks.map(m=>pnRange(p,m)).filter(r=>M.some(y=>y[0]<=r[1]&&y[1]>=r[0])).length:0;
+  return `<h3 class="h3" id="pnc-h" tabindex="-1">${st.cmp?`You and we both marked ${hit} place${hit===1?"":"s"}`:"Your pencil"}</h3>
+   <p>${st.cmp?"Yours are red and ours are green. A place that only you marked may be a good one: can you say what it does for the question?":st.from!=null?"Now tap the last word.":M.length?"Tap another phrase, or say what each one does.":"Tap the first word of a phrase, then the last. Four to six short ones are enough."}</p>
+   ${M.length?`<ol class="pnc-my">${M.map((r,i)=>`<li><p>“${esc(say(r))}” <button type="button" class="btn sm" data-act="pnDel" data-k="${i}" aria-label="Rub out mark ${i+1}">Rub out</button></p><input type="text" class="in" data-in="pnNote" data-k="${i}" value="${esc(r[2]||"")}" maxlength="80" placeholder="In the margin: a few words" aria-label="Your margin note for mark ${i+1}"></li>`).join("")}</ol>`:""}
+   ${st.cmp?`<h4 class="lh">Ours</h4><ol class="pnc-our">${p.marks.map(m=>`<li><b>${esc(m.note)}</b> <span>“${esc(m.t)}” ${esc(m.think)}</span></li>`).join("")}</ol>`:""}
+   <details class="fold"${M.length||st.cmp?"":" open"}><summary>What to look for</summary><dl class="fold-body pnc-ask">${Object.values(PENCIL_ASK).map(([t,q])=>`<div><dt>${esc(t)}</dt><dd>${esc(q)}</dd></div>`).join("")}</dl></details>
+   ${st.cmp?"":`<details class="fold"><summary>Type a phrase instead</summary><div class="fold-body"><p class="row"><input type="text" class="in" id="pnc-type" placeholder="Words from the extract" aria-label="Words from the extract"><button type="button" class="btn" data-act="pnType">Underline</button></p></div></details>`}
+   <p class="row">${st.cmp?`<button type="button" class="btn pri" data-act="pnCmp">Hide ours</button>${goBtn("extract."+p.x,"Go on to the essay","")}`:`<button type="button" class="btn pri" data-act="pnCmp"${M.length>1?"":" disabled"}>Compare with ours</button>`}</p>`}
+VIEWS.pencil=(a,b)=>{const L=PNL.filter(q=>frAllowed(+pnE(q).n));if(!L.length)return head("","Mark the extract.","")+empty("Read a stave first");
+  const p=pnX(a),x=pnE(p),st=pnSt(p),you=b==="you";
+  return `${head("","Mark the extract.","What to do with a pencil in the first minutes, before you write a word. Watch somebody else do one, then do it yourself.")}
+  <div class="pnc-bar">${pnStrip(p,you)}<div class="seg" role="group" aria-label="Watch or mark"><button type="button" data-go="pencil.${p.x}" aria-pressed="${!you}">Watch</button><button type="button" data-go="pencil.${p.x}.you" aria-pressed="${you}">Your turn</button></div></div>
+  ${frAllowed(+x.n)?`<div class="pnc-g${you?" you":""}"><div class="xp-paper pnc-paper">${pnTop(p,you||st.i>=-1)}<div class="xp-text"${you?` id="pnc-tap"`:""}>${you?pnTap(p,st):pnText(p,st.i)}</div>${you?"":`<span class="pnc-pen" aria-hidden="true">${ART.pencil||""}</span>`}</div>
+   ${you&&!st.cmp?`<p class="pnc-tip" aria-hidden="true">${st.from!=null?"Now tap the last word.":pnMine(p).length?`${pnMine(p).length} marked. Your notes are below.`:"Tap the first word of a phrase, then the last."}</p>`:""}
+   <section class="pnc-p${!you&&st.i>=p.marks.length?" end":""}" aria-live="polite">${you?pnYou(p,st):pnWatch(p,st)+(st.i>0&&st.i<p.marks.length?`<ol class="pnc-l">${p.marks.slice(0,st.i).map((m,i)=>pnLine(p,i)).join("")}</ol>`:"")}</section></div>`:frLocked(x.n)}
+  <p class="note"><b>Advice, not an AQA rule:</b> five to ten minutes for this is plenty. These are one reader’s marks. Yours can be different and just as good.</p>
+  ${nextStep([["Extract to essay","Take your marks through to an answer.",`data-go="extract.${p.x}"`],["Out of the extract","From these lines to the rest of the novella.",`data-go="write.leap"`]])}`};
+/* the pencil goes to the end of the newest mark */
+AFTER.pencil=()=>later(()=>{const pen=$("#main .pnc-pen");if(!pen)return;const m=$("#main .pnc-m.now")||(V.pn&&V.pn.i<0?$("#main .pnc-c:last-of-type"):null);if(!m){pen.hidden=true;return}
+  const r=[...m.getClientRects()].pop(),b=pen.parentNode.getBoundingClientRect(),to=`translate(${Math.round(r.right-b.left)}px,${Math.round(r.bottom-b.top)}px)`,was=V.pnAt&&V.pnAt.x===V.pn.x?V.pnAt.to:to;V.pnAt={x:V.pn.x,to};
+  pen.style.transform=was;requestAnimationFrame(()=>requestAnimationFrame(()=>{pen.style.transform=to}));
+  /* when it has drawn the line it waits at the edge of the paper, off the words; on a phone there is no edge, so it goes */
+  const rest=()=>{if(!pen.isConnected)return;if(innerWidth<1000)pen.style.opacity=0;else pen.style.transform=V.pnAt.to=`translate(${Math.round(b.width-12)}px,${Math.round(r.bottom-b.top)}px)`};if(pnCalm())rest();else setTimeout(rest,1700)});
+const pnCalm=()=>document.documentElement.hasAttribute("data-calm")||matchMedia("(prefers-reduced-motion:reduce)").matches;
+function pnGo(f){const st=V.pn;f(st);const y=scrollY;rerender();scrollTo({top:y,behavior:"instant"});const m=$("#main .pnc-m.now");if(m)m.scrollIntoView({block:innerWidth<1000?"start":"center",behavior:pnCalm()?"auto":"smooth"});const h=$("#pnc-h");if(h)h.focus({preventScroll:true})}
+ACT.pnNext=()=>pnGo(st=>{st.i=Math.min(st.i+1,pnX(st.x).marks.length)});
+ACT.pnBack=()=>pnGo(st=>{st.i=Math.max(-1,st.i-1)});
+ACT.pnAgain=()=>{pnGo(st=>{st.i=-1;st.pick=[];st.show=false});scrollTo(0,0)};
+ACT.pnPick=b=>{const st=V.pn,k=+b.dataset.k;if(st.pick.includes(k))st.pick=st.pick.filter(i=>i!==k);else if(st.pick.length<3)st.pick.push(k);else{toast("Three is enough. Tap one of yours to let it go.");return}const y=scrollY;rerender();scrollTo(0,y);const e=$(`#main [data-act="pnPick"][data-k="${k}"]`);if(e)e.focus({preventScroll:true})};
+ACT.pnShow=()=>pnGo(st=>{st.show=true});
+/* the pupil's own marks: two taps, or typed words */
+const pnRedo=()=>{const y=scrollY;rerender();scrollTo({top:y,behavior:"instant"})};
+function pnAdd(p,a,b){if(a>b)[a,b]=[b,a];const M=pnMine(p).slice();if(b-a>24){toast("That is a long one. Choose the few words that matter most.");return false}
+  if(M.some(r=>a<=r[1]&&b>=r[0])){toast("You have marked some of those words already.");return false}if(M.length>=8){toast("Eight is plenty. Rub one out to make room.");return false}
+  M.push([a,b,""]);M.sort((x,y)=>x[0]-y[0]);nbSet("pen."+p.x,M);saveSoon();return true}
+document.addEventListener("click",e=>{const w=e.target.closest&&e.target.closest("#pnc-tap .pnc-w");if(!w||!V.pn||V.pn.cmp)return;const st=V.pn,k=+w.dataset.w,p=pnX(st.x);
+  if(st.from==null){if(pnMine(p).some(r=>k>=r[0]&&k<=r[1])){toast("That phrase is marked. Rub it out in the list to change it.");return}st.from=k}else{const f=st.from;st.from=null;pnAdd(p,f,k)}pnRedo()});
+ACT.pnType=()=>{const p=pnX(V.pn.x),t=NORMQ(($("#pnc-type")||{}).value||"").trim();if(!t)return;const W=pnWords(p),flat=s=>NORMQ(s).toLowerCase().replace(/['‘]/g,"’").replace(/[^\p{L}\p{N}’' -]/gu,"").replace(/[-\s]+/g," ").trim(),T=flat(t);
+  for(const L of W)for(let i=0;i<L.length;i++){let s="";for(let j=i;j<L.length&&s.length<=T.length;j++){s=(s+" "+flat(L[j].w)).trim();if(s===T){if(pnAdd(p,L[i].k,L[j].k))pnRedo();return}}}
+  toast("Those words are not in this extract. Check the spelling.")};
+ACT.pnDel=b=>{const p=pnX(V.pn.x),M=pnMine(p).slice(),i=+b.dataset.k,was=M[i];M.splice(i,1);nbSet("pen."+p.x,M);save();pnRedo();V.pnWas=[p.x,was];toastUndo("Rubbed out.","pnUndo")};
+ACT.pnUndo=()=>{const w=V.pnWas;if(!w)return;V.pnWas=null;nbSet("pen."+w[0],arr(nb("pen."+w[0])).concat([w[1]]).sort((x,y)=>x[0]-y[0]));save();$("#toast").hidden=true;pnRedo()};
+IN.pnNote=t=>{const p=pnX(V.pn.x),M=pnMine(p).map(r=>r.slice()),i=+t.dataset.k;if(!M[i])return;M[i][2]=t.value;nbSet("pen."+p.x,M);saveSoon()};
+ACT.pnCmp=()=>{const st=V.pn;st.cmp=!st.cmp;st.from=null;pnRedo();const h=$("#pnc-h");if(h){h.focus({preventScroll:true});if(innerWidth<1000)h.scrollIntoView({block:"start"})}};
+/* the class board: one paragraph at a time. The sheet: the whole extract, marked */
+const pnParas=()=>PNL.filter(p=>frAllowed(+pnE(p).n)).flatMap(p=>pnMac(p).map((s,i)=>({id:p.x+i,p,s,m:p.marks.filter(m=>s.includes(m.t))}))).filter(o=>o.m.length&&o.s.length>60&&o.s.length<900);
+function pnBoard(){const L=pnParas();if(!L.length)return empty("Read a stave first");const o=L.find(o=>o.id===V.clsPn)||L[0];V.clsPn=o.id;const x=pnE(o.p);
+  return `<div class="bd-pn"><p class="note">${esc(actLabel(x.n))}. ${esc(x.ctx)}</p><p class="board-q">The question asks about <b>${esc(pnQ(o.p).focus)}</b>. What would you underline?</p><p class="bd-pn-t">${esc(o.s)}</p>${o.m.map(m=>`<div class="bd-pn-m">${hold(`<b>“${esc(m.t)}”</b> <em>${esc(m.note)}.</em> ${esc(m.think)}`)}</div>`).join("")}<p class="row"><button type="button" class="btn" data-act="clsNew" data-k="pencil">Another paragraph</button></p></div>`}
+if(PNL.length){const _n=ACT.clsNew;ACT.clsNew=b=>{if(b.dataset.k==="pencil"){const L=pnParas(),i=L.findIndex(o=>o.id===V.clsPn);if(L.length)V.clsPn=L[(i+1)%L.length].id}_n(b)};
+  BOARDS.push(["pencil","What would you underline?"]);CLS_GROUPS[1][1].splice(3,0,"pencil");const _b=boardBody;boardBody=function(k){return k==="pencil"?pnBoard():_b.apply(this,arguments)};
+  SHEETS.push(["pencil","An extract, already marked","Six marks, with the thought behind each. To compare with your own.",()=>PNL.map(p=>[p.x,PQ(pnE(p).pq).year+": "+pnE(p).title]),id=>{const p=pnX(id),x=pnE(p);
+    return shTop(esc(x.title),`${esc(actLabel(x.n))}. ${esc(x.ctx)}`)+`<p class="pnc-q"><b>${pnAsk(p,true)}</b></p><div class="sh-pn"><div class="sh-pn-t">${pnText(p,9)}</div><ol class="sh-pn-n">${p.marks.map(m=>`<li><b>${esc(m.note)}</b> ${esc(m.think)}</li>`).join("")}</ol></div><section><h3>Three to write about</h3><p>We would choose ${p.best.map(i=>i+1).join(", ").replace(/, (\d)$/," and $1")}. ${esc(p.why)}</p><p>My three, and what they say together:</p>${shLines(3)}</section>`}])}
 /* ================= THE DESK AT THE TOP OF MY NOTEBOOK =================
    A picture that fills as a pupil works (ART.bureau), a row of what is on it, each one a way to that section, and one suggestion for what to do next. It only counts what is saved already. */
 const buNow=()=>({acts:ACTL.map(a=>!!U.studied["act."+a.n]),kept:U.saved.length,written:nbWritten().length,terms:U.words.length,seals:sealsEarned().length,letter:ltGot().length});

@@ -1,0 +1,2 @@
+/* The pencil on Mark the extract. The point is at 0,0; it leans to the right, as a hand would hold it. */
+ART.pencil=`<svg viewBox="-4 -92 74 96" focusable="false"><g transform="rotate(34)" stroke="#1d2420" stroke-width="2" stroke-linejoin="round"><path d="M0 0L-8 -22H8Z" fill="#f0dcb4"/><path d="M0 0L-3 -8H3Z" fill="#26231f"/><path d="M-8 -22V-84H8V-22L4 -26L0 -22L-4 -26Z" fill="#a3262e"/><path d="M-2.7 -25V-84M2.7 -25V-84" stroke-width="1.2" stroke="#6f1a20"/><path d="M-8 -84V-92H8V-84Z" fill="#d1a94a"/><path d="M-8 -92V-98Q0 -104 8 -98V-92Z" fill="#d98f8a"/></g></svg>`;
