@@ -1,5 +1,5 @@
 /* The crier (features/crier.js): a button at the head of a page, a man with a bell at its foot, and the words lit as they are read */
-.bm-go{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:6px 0 0;padding:4px 14px 4px 10px;font:inherit;font-size:max(var(--fs-min,0px),.92rem);color:var(--ink);background:var(--card);border:1px solid var(--rule-2);border-radius:2px;cursor:pointer}
+.bm-go{display:inline-flex;justify-self:start;align-items:center;gap:8px;min-height:40px;margin:6px 0 0;padding:4px 14px 4px 10px;font:inherit;font-size:max(var(--fs-min,0px),.92rem);color:var(--ink);background:var(--card);border:1px solid var(--rule-2);border-radius:2px;cursor:pointer}
 .bm-go:hover{border-color:var(--red);color:var(--red)}.bm-i{width:17px;height:24px;flex:none}.bm-go:hover .bm-i{animation:bm-ring .5s ease-in-out 2;transform-origin:50% 0}
 @keyframes bm-ring{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}70%{transform:rotate(14deg)}}
 .bm{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:46;display:flex;align-items:flex-end;width:min(560px,calc(100vw - 20px));box-sizing:border-box;padding:9px 12px 9px 104px;background:var(--card);color:var(--ink);border:1px solid var(--ink);outline:1px solid var(--rule-2);outline-offset:-5px;min-height:92px}

@@ -85,6 +85,9 @@
 - ✓ Stretch looked at page by page: the same fact on another line (Context), a place to answer every question to argue, models open on grade 9 (version 56)
 - ✓ Coming back: the door on the title page changes as you read; one picture from last time before anything new; what is due is offered as ten (version 57)
 - ✓ Slides in the dark tried on answers written as pupils write, and taught to forgive a slip in spelling (version 57)
+- ✓ The site for somebody who finds reading hard: 31 summaries in short sentences, a plainer question for each moment at Must know, and the longest sentences on the Organiser, Exam room, Context and stave pages split (version 58)
+- ✓ Read this page to me: the crier reads any page aloud and lights each word (version 58)
+- ✓ New question on a class board never shows the same question twice running (version 58)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
