@@ -125,6 +125,9 @@
 - ✓ True or false: 60 statements, one stave at a time or the whole book, untried ones first (version 72)
 - ✓ Four more claims in Strike a balance (with a scene beside each quotation), four more facts in Fold in the context, three more people in Another pair of eyes (version 72)
 - ✓ Portraits of Dick Wilkins, Martha, the boy in Sunday clothes and Fred’s wife (version 72)
+- ✓ How the themes connect: a wreath with an ornament for each theme, a ribbon between any two, one way they meet and the lines that carry both; a berry for each of the 28 pairs (version 73)
+- ✓ Small parts on Characters: eight minor people, each with a portrait, a scene, a line, what would be lost without them and a way to use them in an essay (version 73)
+- ✓ Theme pictures legible in the dark theme (version 73)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
