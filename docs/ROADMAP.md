@@ -178,6 +178,9 @@
 - ✓ Planner: before there is a date, the snowy walk and the five kinds of job with pictures and rough hours (version 97)
 - ✓ Lesson plans: a clock face with a slice for each step, and a way on to the next lesson and the homework (version 97)
 - ✓ How warm is Scrooge?: the last scene of each stave hangs over its fire; a scene on each fireside choice; Write five across (version 97)
+- ✓ Read the novella on a phone: pages by default, the picture and the words before the choices, and the paragraph number in the first line (version 98)
+- ✓ Practice questions on a phone: a laptop rule had squeezed them into a thin column, so words broke in the middle. Fixed, with a journey that fails if it happens on any main page (version 98)
+- ✓ Sheets to print on a phone: a small page beside each name (version 98)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
