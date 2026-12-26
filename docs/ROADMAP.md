@@ -92,6 +92,9 @@
 - ✓ Pictures along every character’s journey, each opening the novella there; the blank half of those pages on a laptop filled (version 59)
 - ✓ Four party games redrawn: a blindfold that slips with every word, a picture that clears with every answer, Fred’s hat of slips with a way to begin and a harder version, and an alphabet sampler with the faces sewn in (version 60)
 - ✓ Every page, game and writing tool fits a 320px phone with plain lettering, and a journey now checks it; the carol’s squashed buttons repaired (version 60)
+- ✓ Essay planner with a picture and lines for each paragraph, a note on which staves the plan reaches, and Suggest three (version 61)
+- ✓ Draft, revise, compare: each move shown before and after, the two versions side by side with the changes marked; the AO check marks the pupil’s own paragraph and no longer counts ‘Dickens’ or ‘reader’ as context (version 61)
+- ✓ Review today: due from the start of the day, and a question moves up a box only when it was due (version 61)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
