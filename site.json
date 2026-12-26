@@ -9,6 +9,7 @@
   "test": "https://claude.ai/artifact/NrgR34Tvy6xBC86FQFF41B",
   "source": "the whole novella (src/content/text.js) and the QUOTES bank (src/content/quotes.js)",
   "a11y": {
+    "maxPages": 400,
     "small": [
       {
         "sel": ".tl-d",
