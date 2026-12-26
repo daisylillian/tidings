@@ -952,7 +952,7 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1366, height: 768 });
     const pick = k => page.selectOption("#bd-pick", k), size = s => page.$eval(s, e => parseFloat(getComputedStyle(e).fontSize));
     await goto(page, "classroom"); await page.click('#main [data-act="clsBoardMode"]');
-    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 22, "board mode lists every board");
+    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 23, "board mode lists every board");
     let bad = [];
     for (const k of all) { await pick(k); await page.waitForTimeout(60); const r = await page.evaluate(() => { const b = document.querySelector("#board"), t = [...b.querySelectorAll("p,h4,button,li,dd")].filter(e => e.offsetParent && e.textContent.trim().length > 14 && !e.closest("svg")); return { fits: b.getBoundingClientRect().height >= innerHeight - 60, side: document.documentElement.scrollWidth <= innerWidth, thin: t.filter(e => e.getBoundingClientRect().width < 70).length }; }); if (!r.fits || !r.side || r.thin) bad.push(k + JSON.stringify(r)); }
     ok(!bad.length, "every board fills the screen, and nothing on it is squashed" + (bad.length ? ": " + bad.join(" ") : ""));
@@ -1221,6 +1221,20 @@ const JOURNEYS = {
     ok(/1|One idea/.test(await page.textContent("#main #fs-q")) && await n(".fs-look li") >= 3 && await n('.fs-look [data-go^="read.1"]') >= 3, "the end says what to look up, and where");
     await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
     await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
+  },
+  async "round thirty-one: a window for each month of the year"() {
+    const { ctx, page, errors } = await fresh(1280); const at = async d => { await page.clock.setFixedTime(new Date(d)); await page.reload(); await page.waitForTimeout(500); };
+    ok(C.ALLYEAR.length === 12 && C.ALLYEAR.every(x => C.QUOTES.some(q => q.id === x.q) && x.job.length === 3), "twelve months, each with a line and a job");
+    await at("2027-04-10T10:00:00"); await goto(page, "home"); ok(/April in All the year/.test(await page.$eval("#main .td-l", e => e.textContent)), "the title page offers this month");
+    await page.click('#main .td-s [data-go="allyear"]'); await page.waitForSelector("#main .ay-pic svg"); ok(/^April 1844/.test(await page.$eval(".ay-t", e => e.textContent)) && (await page.$$(".ay-w.lit")).length === 1, "April opens, and its window lights");
+    await page.fill("#main .ay textarea", "Because he can never learn his way out."); await page.waitForTimeout(450);
+    await page.click('.ay-w[data-go="allyear.2"]'); await page.waitForTimeout(250); ok((await page.$$(".ay-w.lit")).length === 2, "an earlier month opens at once");
+    await page.click('.ay-w[data-go="allyear.11"]'); await page.waitForTimeout(250); ok(!!(await page.$(".ay-dark")) && !(await page.$(".ay-pic")), "a month that has not come is dark");
+    await page.click('#main [data-act="ayAll"]'); ok(!!(await page.$(".ay-pic")), "unless you look ahead");
+    await at("2027-05-02T10:00:00"); await goto(page, "allyear"); ok(/^May/.test(await page.$eval(".ay-t", e => e.textContent)) && (await page.$$(".ay-w.lit")).length === 4, "next month: May opens, and the others are still lit");
+    await goto(page, "book"); ok(/never learn his way out/.test(await page.$eval("#main", e => e.textContent)), "the answer is in the notebook");
+    await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="month"]'); await page.waitForSelector("#board .ay-b"); ok((await page.$$("#board .cover")).length === 2, "This month on the board, with the answers covered");
+    clean(errors); await ctx.close();
   },
   async "round thirty: questions to argue, with two sides and an answer"() {
     const { ctx, page, errors } = await fresh(1280);

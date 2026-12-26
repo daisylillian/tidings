@@ -66,6 +66,7 @@ src/features/signpost.js
 src/features/dark.js
 src/features/wind.js
 src/features/argue.js
+src/features/allyear.js
 src/features/painter.js
 src/features/carry.js
 src/features/freeze.js

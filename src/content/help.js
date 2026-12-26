@@ -61,6 +61,9 @@ const HELP=[
 {id:"argue",g:"Revision and the exam",title:"Questions to argue",go:"write.argue",body:[
 "Hard questions with more than one good answer. There is one at the end of each stave, character and theme page at Stretch, and all of them are together in Write.",
 "Move the candle to where you stand, open the two lines for each side if you need them, and write. When you have written a sentence, you can compare it with one good answer. That answer is a reading, and you may well beat it."]},
+{id:"allyear",g:"Revision and the exam",title:"All the year",go:"allyear",body:[
+"A house with a window for each month. Each one shows Scrooge keeping his promise through 1844, with what the novella really says, a question and one revision job. The scenes are made up, so do not write about them in the exam.",
+"A window can be opened when its month comes. If you cannot wait, choose one that is still dark and press Look ahead."]},
 {id:"carry",g:"Revision and the exam",title:"Carry it on",go:"write.carry",body:[
 "An essay in five sentences for every past question. The opening and the first paragraph are given. You choose how the next two paragraphs begin and how the essay ends, so that each sentence grows out of the one before. Then you write five of your own."]},
 {id:"leap",g:"Revision and the exam",title:"Out of the extract",go:"write.leap",body:[
