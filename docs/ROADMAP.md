@@ -162,6 +162,7 @@
 - ✓ The places' sounds in the magic lantern (version 87)
 - ✓ The AO check asks what each sentence does, instead of counting words; one thing to do next; quotations checked against the novella (version 88)
 - ✓ Paragraphs to practise on, with our answers to compare (version 88)
+- ✓ What is it doing? as a class board and a printed sheet: the job each sentence does in a paragraph (version 89)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
