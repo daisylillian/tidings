@@ -118,4 +118,5 @@ npm run check          # build, then views, journeys and saved work
 | 96 | 26 Dec 2026 | 1798277628-5c2c | journey lines chosen to fit each stage; past and practice questions on theme pages as scenes |
 | 97 | 26 Dec 2026 | 1798278226-0c38 | the planner shows what goes into it before it has a date; a clock face on every lesson plan; scenes over Scrooge's five fires and on the fireside choices |
 | 98 | 26 Dec 2026 | 1798278820-e9be | on a phone the novella opens as pages to swipe; practice questions have the full width of a phone again; the sheets to print are a short list there |
-| 99 | 26 Dec 2026 | **live** 1798279217-dfd2 | My notebook prints a revision page of the pupil's own: kept lines on a fold, what is still missed, and their own sentences, on one side of A4 |
+| 99 | 26 Dec 2026 | 1798279217-dfd2 | My notebook prints a revision page of the pupil's own: kept lines on a fold, what is still missed, and their own sentences, on one side of A4 |
+| 100 | 26 Dec 2026 | **live** 1798279634-a1e6 | tablet and small laptop sizes: the question in Pick the evidence is no longer squeezed; long rows of sub-pages fit on one line; #timeline, #themes and other plain names find their page |
