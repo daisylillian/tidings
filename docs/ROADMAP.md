@@ -173,6 +173,8 @@
 - ✓ Exam room, sentence frames, examiners’ reports and debates in two columns on a laptop; the line that introduces a character is printed once (version 94)
 - ✓ Accuracy read of every question, answer, model and note written since version 50: ten corrections, one of them a real error (a midnight question had Scrooge in the wrong scene) (version 95)
 - ✓ Explode a line on a phone: five icons and one card, with a mark on the lenses that have a note (version 95)
+- ✓ Character pages: each stage of the journey shows a line that fits it, and Scrooge's five pictures match his five stages (version 96)
+- ✓ Theme pages: past questions as pictures of the scene the extract comes from, a practice question for each theme, and two missing past questions added (version 96)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
