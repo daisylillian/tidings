@@ -6,7 +6,7 @@
    · ART.write    one picture for each writing tool
    · ART.pcard    the picture side of a postcard, one scene for each stave and one for the preface
    The lamplighter's run (three strides, slowing to a stand) is worked out so that his feet do not slide.
-   Motion is in src/styles/99zzzzzzzzzzzzz-scenes.css, and all of it stops under calm motion and reduced motion. */
+   Motion is in src/styles/c13-scenes.css, and all of it stops under calm motion and reduced motion. */
 (()=>{
  if(typeof ART==="undefined"||!ART.kit)return;
  const {P,C,E,R,L,at,f,S,sprig,emb,plate,hl,vl,W,brickOn,snowCap,snow,bareTree}=ART.kit;
@@ -85,12 +85,23 @@
   twoq:W("#efe3c4","M12 8H46L53 15V59H12Z")+W("#ddcb9d","M46 8V15H53Z")+D("M18 38H47M18 44H47M18 50H38M34 26H47M34 32H47",1.7)+W("var(--wa-red)","M18 4H25V32L21.5 27.6L18 32Z")+W("#4f7a5c","M27.6 4H34.6V25L31.1 20.6L27.6 25Z")+hatch("M23 5H25V29L23 27.4Z",.5),
   /* worked examples: a slate whose lines fade */
   worked:W("#b9925e","M7 7H57V49H7Z")+W("#46524c","M12.6 12.6H51.4V43.4H12.6Z")+D("M18 20.4H46",2.4,chalk)+`<path d="M18 28.4H46" style="fill:none;stroke:${chalk};stroke-width:2.2;stroke-linecap:round;stroke-dasharray:5 4;opacity:.85"/><path d="M18 36.4H46" style="fill:none;stroke:${chalk};stroke-width:2;stroke-linecap:round;stroke-dasharray:.1 5.6;opacity:.7"/>`+[[9.8,9.8],[54.2,9.8],[9.8,46.2],[54.2,46.2]].map(([x,y])=>C("qk",x,y,.7)).join("")+limb("M35 57L50 54",3.4,chalk),
+  /* weigh it up: a ledger lying open, a page for each side */
+  ledger:W("#7b4c3a","M3 14H61V56H3Z")+W("#f6eed8","M6 12Q20 7 32 13V52Q20 46 6 51Z")+W("#efe3c4","M58 12Q44 7 32 13V52Q44 46 58 51Z")+D("M10 20q9 -3 17 0M10 26q9 -3 17 0M10 32q9 -3 17 0M37 20q9 -3 17 0M37 26q9 -3 17 0",1.500)+D("M23.500 11.600V47.500M49.500 10.500V46.500",1.100,"#a3242c")+D("M10 43q9 -3 17 0M37 43q9 -3 17 0M10 45.600q9 -3 17 0M37 45.600q9 -3 17 0",.9),
+  /* lose the frame: three picture frames, the last one only a dotted line */
+  fade:W("#b9925e","M4 8H36V42H4Z")+W("#f6eed8","M9 13H31V37H9Z")+D("M13 20H27M13 25H27M13 30H22",1.700)+W("#ddcb9d","M24 18H50V46H24Z")+W("#f6eed8","M27 21H47V43H27Z")+D("M31 28H36M31 34H35",1.700)+`<path d="M40 28H61V58H40Z" style="fill:#fbf6e6;stroke:${INK};stroke-width:1.800;stroke-dasharray:3.200 3.200"/>`+D("M45 37H56M45 43H56M45 49H52",1.700,"#a3242c"),
+  /* a paragraph in slips: three strips of paper, one of them pinned */
+  slips:G("rotate(-5 32 16)",W("#f6eed8","M8 8H56V21H8Z")+D("M13 14.5H44",1.8))+G("rotate(3 32 33)",W("#f6d98a","M6 26H54V39H6Z")+D("M11 32.5H46",1.8))+G("rotate(-3 32 50)",W("#efe3c4","M10 44H58V57H10Z")+D("M15 50.5H48",1.8))+C("qr",50,12,3.2)+C("qr",49,31,3.2),
   /* sentence upgrade: a poor fire made up into a good one */
   upgrade:W("var(--wa-stone)","M9 14H55V58H9Z")+D("M9 24H17M9 34H17M9 44H17M47 24H55M47 34H55M47 44H55",.8)+W("#2f2c28","M17 24H47V58H17Z")+P("qg","M32 27C38 34 43 39 42 47C41 52 37 54 32 54S23 52 22 47C21 41 25 40 25.6 34C28.4 36 29 38 29.4 40C31 36 32.4 32 32 27Z")+P("qr","M33 38C36 42 38 44.6 37.6 48.4C37 51.4 34.6 52.4 32 52.4S27 51.4 26.6 48.6C26.4 46 28.4 45 29 43C30.4 44 30.8 45 31 46C32.4 43.6 33.2 41 33 38Z")+[22,28,34,40].map(x=>C("qk qcoal",x+1,53.4,3)).join("")+D("M18.6 50H45.4M18.6 56H45.4",1.8)+W("#e2d6b7","M5 8H59V15H5Z")+at(32,8,.2,sprig(32,32,1)),
   /* draft, revise, compare: the struck-out page and the fair copy */
   drc:G("rotate(-9 24 34)",W("#ddcb9d","M7 10H39V54H7Z")+D("M12 18H34M12 25H34M12 32H34M12 39H28",1.6)+D("M10.6 21L35 15.6M10.6 35L35 29",2,"#a3242c"))+G("rotate(5 42 36)",W("#f6eed8","M26 14H58V59H26Z")+D("M31 23H53M31 30H53M31 37H53M31 44H46",1.8)+D("M46 51l2.6 3L54 47.6",2.2,"#4f7a5c")),
-  check:S.scales(),fix:S.lens(),timed:S.watch()};
+  /* first sentences: an open door with the light coming out */
+  leap:W(SNOW,"M4 50Q14 44 24 50V60H4ZM40 44Q50 38 60 44V60H40Z")+W("#fbf6e6","M8 24H22V46H8Z")+D("M11 29H19M11 33H19M11 37H17",1.2)+D("M20 24C26 6 40 6 48 26",1.8)+D("M42.500 21.500L48.300 27L51 19.500",1.8)+W("#7b4c3a","M42 30H57V44H42Z")+D("M49.500 30V44M45 33.500H47M52 33.500H54.500",1),
+  open:W("#7b4c3a","M14 6H50V58H14Z")+W("#f6d98a","M18 10H46V58H18Z")+W("#4f7a5c","M18 10L33 15V62L18 58Z")+C("qr",29.4,37,1.7)+D("M36 26H43M36 33H43M36 40H41",2)+W(SNOW,"M7 58Q20 54 32 58T57 58V61H7Z"),
+  context:S.pudding(),check:S.scales(),fix:S.lens(),timed:S.watch()};
  ART.write={};for(const k in WR)ART.write[k]=emb(WR[k],"em-w-"+k);
+ /* and beside the tool’s own heading */
+ if(ART.page)for(const k in WR)ART.page["write."+k]=ART.write[k];
 
  /* ================= THE POSTCARDS: 360 by 190, one for the preface and one for each stave ================= */
  /* a small round face: hair and hats are laid over it */
@@ -100,7 +111,7 @@
  const swag=(x0,x1,y,dip,n)=>{let o=`<path d="M${x0} ${y}Q${(x0+x1)/2} ${y+dip*2} ${x1} ${y}" style="fill:none;stroke:#4f7a5c;stroke-width:3.4"/>`+D(`M${x0} ${y}Q${(x0+x1)/2} ${y+dip*2} ${x1} ${y}`,.5);for(let i=0;i<=n;i++){const t=i/n,X=x0+(x1-x0)*t,Y=y+dip*4*t*(1-t);o+=sprig(f(X),f(Y),.34,(t-.5)*70)}return o};
  const floor=(y,c)=>W(c||"var(--wa-wood)",`M0 ${y}H360V190H0Z`)+hl(2,358,y+6,188,7,.4,.4)+[40,120,210,300,80,170,260,330].map((x,i)=>D(`M${x} ${y+6+(i%4)*7}v7`,.4)).join("");
  const pc=(k,b)=>{const id="pc-c-"+k;return plate(360,190,`<g clip-path="url(#${id})">${b}</g>`+D("M5 5H355V185H5Z",1.3)+D("M8.4 8.4H351.6V181.6H8.4Z",.5),{norule:true,cls:"st-title st-pc"}).replace("<rect",`<defs><clipPath id="${id}"><path d="M10 10H350V180H10Z"/></clipPath></defs><rect`)};
- const candle2=(x,y,h)=>`<circle class="an-gl" cx="${x}" cy="${y-h-8}" r="22" style="fill:${LIT};opacity:.3"/>`+W("#f3edda",`M${x-3.4} ${y}V${y-h}H${x+3.4}V${y}Z`)+P("qg",`M${x} ${y-h-14}C${x+3.6} ${y-h-8} ${x+4} ${y-h-5} ${x+3} ${y-h-3}A3.4 3.4 0 0 1 ${x-3} ${y-h-3}C${x-4} ${y-h-5} ${x-3} ${y-h-9} ${x} ${y-h-14}Z`)+W("var(--wa-brass)",`M${x-8} ${y}H${x+8}L${x+6} ${y+4}H${x-6}Z`);
+ const candle2=(x,y,h)=>`<circle class="an-gl" cx="${x}" cy="${y-h-8}" r="22" style="fill:${LIT};opacity:.3"/>`+W("#f3edda",`M${x-3.4} ${y}V${y-h}H${x+3.4}V${y}Z`)+`<g class="mv-fl">`+P("qg",`M${x} ${y-h-14}C${x+3.6} ${y-h-8} ${x+4} ${y-h-5} ${x+3} ${y-h-3}A3.4 3.4 0 0 1 ${x-3} ${y-h-3}C${x-4} ${y-h-5} ${x-3} ${y-h-9} ${x} ${y-h-14}Z`)+"</g>"+W("var(--wa-brass)",`M${x-8} ${y}H${x+8}L${x+6} ${y+4}H${x-6}Z`);
  ART.pcard={};
  /* the preface: the ghost of an idea getting up out of the book */
  ART.pcard.p=pc("p",W(mix("var(--wa-green)",46),"M0 0H360V134H0Z",";stroke:none")+vl(6,354,0,134,12,.35)
@@ -112,6 +123,9 @@
   +`<g class="pc-gh"><path d="M168 128C160 120 172 112 163 102C150 96 140 80 142 62C144 42 158 31 172 32C188 33 198 46 198 64C198 76 193 84 194 92C196 100 190 106 184 101C180 106 184 116 176 122C172 125 170 127 168 128Z" style="fill:#f7fafa;opacity:.93;stroke:${INK};stroke-width:1.1"/>`+hatch("M186 38C196 46 198 56 198 64C198 76 193 84 194 92C196 100 190 106 184 101C188 84 192 60 186 38Z",.28)
   +E("qi",163,58,2.3,3.2)+E("qi",179,58,2.3,3.2)+`<circle cx="156.6" cy="67" r="3.6" style="fill:#dc7a62;opacity:.4"/><circle cx="185.6" cy="67" r="3.6" style="fill:#dc7a62;opacity:.4"/>`+D("M165 68q6 5.6 12 0",1.4)+`<path d="M143 76C134 74 128 66 124 60C130 58 137 61 143 66Z" style="fill:#f7fafa;stroke:${INK};stroke-width:1.1;stroke-linejoin:round"/>`+sprig(121,57,.42,-30)+"</g>"
   +candle2(60,152,34)+at(286,132,1.1,S.quill()));
+ /* the parts of a slide that a lever moves (src/features/lantern.js, c32-lever.css): lv() names a moving part; lvo() is a part
+    drawn only in the lantern, for how things stood before the lever was pulled */
+ const lv=(c,b)=>`<g class="lv-${c}">${b}</g>`,lvo=(c,b)=>`<g class="lv-only lv-${c}">${b}</g>`;
  /* I: Bob at his desk in the counting-house, and a very small fire */
  ART.pcard[1]=pc("1",W(mix("var(--wa-stone)",70),"M0 0H360V142H0Z",";stroke:none")+vl(0,360,0,142,22,.4)+D("M0 104H360",1)
   +W("var(--wa-wood)","M140 40H248V122H140Z")+W("#aebcc0","M146 46H242V116H146Z")+`<path d="M146 116V88q14 -9 28 -3t30 -4t38 -5V116Z" style="fill:#dfe3dc;opacity:.9"/>`+D("M168 116V72",3,"#6b757a")+`<circle cx="168" cy="67" r="13" style="fill:${LIT};opacity:.5"/><circle cx="168" cy="67" r="5" style="fill:${LIT}"/>`+D("M194 46V116M146 81H242",3)+D("M194 46V116M146 81H242",1.4,"var(--wa-wood)")
@@ -126,19 +140,24 @@
   +W("var(--wa-stone)","M272 82H342V150H272Z")+hatch("M334 82H342V150H334Z",.5)+W("#e2d6b7","M266 74H348V83H266Z")+W("#2f2c28","M284 98H330V150H284Z")+`<circle class="an-gl" cx="307" cy="131" r="15" style="fill:#e8883a;opacity:.24"/>`+P("qk qcoal","M300 133C299 128 303 125 308 125.4C313 126 315.6 129 314.6 133Z")+`<path d="M303 131.4q3 -3.6 8 -1.6" style="fill:none;stroke:#f0a04a;stroke-width:1.8;stroke-linecap:round"/>`+D("M287 134H327M287 140H327M287 146H327M289 131V149M301 134V149M313 134V149M325 131V149",1.6,"#9a978c")+W("#54584f","M282 150H332V153.6H282Z"));
  /* II: the Fezziwigs' ball: the fiddler up on the desk, and the two of them in the middle of the floor */
  const dress=(x,y,c,o)=>W(c,`M${x-9} ${y-46}C${x-6} ${y-52} ${x+6} ${y-52} ${x+9} ${y-46}L${x+7} ${y-32}C${x+22} ${y-24} ${x+27} ${y-10} ${x+28} ${y}H${x-28}C${x-27} ${y-10} ${x-22} ${y-24} ${x-7} ${y-32}Z`)+D(`M${x-14} ${y-20}C${x-18} ${y-12} ${x-19} ${y-6} ${x-19} ${y-1}M${x} ${y-30}V${y-1}M${x+14} ${y-20}C${x+18} ${y-12} ${x+19} ${y-6} ${x+19} ${y-1}M${x-7} ${y-32}H${x+7}`,.7)+W("#f3edda",`M${x-8} ${y-48}Q${x} ${y-40} ${x+8} ${y-48}L${x+5} ${y-51}H${x-5}Z`);
+ const palm=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${SKIN};stroke:${INK};stroke-width:1"/>`;
  ART.pcard[2]=pc("2",W(mix("var(--wa-brick)",50),"M0 0H360V136H0Z",";stroke:none")+brickOn(0,360,0,136)+W("var(--wa-brown)","M0 0H360V15H0Z")+hl(0,360,4,13,4,.4,.4)+[60,180,300].map(x=>W("var(--wa-brown)",`M${x-6} 15H${x+6}V136H${x-6}Z`)+vl(x-3,x+4,15,136,3.5,.35)).join("")
   +swag(10,60,20,10,4)+swag(60,180,20,14,7)+swag(180,300,20,14,7)+swag(300,352,20,10,4)
   +[120,240].map(x=>`<circle class="an-gl" cx="${x}" cy="60" r="34" style="fill:${LIT};opacity:.34"/>`+D(`M${x} 15V44`,1.4)+W("var(--wa-iron)",`M${x-9} 50L${x-4} 44H${x+4}L${x+9} 50Z`)+W(LIT,`M${x-8} 50H${x+8}L${x+5} 68H${x-5}Z`)+W("var(--wa-iron)",`M${x-6} 68H${x+6}V72H${x-6}Z`)).join("")
   +floor(136)
-  /* the desk made into an orchestra, and the fiddler */
-  +W("var(--wa-wood)","M18 112L78 108V118L18 122Z")+W("var(--wa-wood)","M22 121H74V160H22Z")+D("M22 134H74M48 121V160",.9)+limb("M42 110L40 94",5,"#5d5a52")+limb("M52 110L53 94",5,"#5d5a52")+W("#3f5b6b","M36 72C38 66 56 66 58 72L59 97H35Z")+face(47,58,9,{shut:1,grin:1})+W("#4a4a45","M37.6 55C36 46 58 45 56.6 55C52 50 42 50 37.6 55Z")
-  +G("rotate(-16 62 72)",W("#a5673b","M52 68C56 65 60 66 62 69C64 66 69 65 72 68C74 71 73 75 70 76C67 76.6 64 75 62 73.6C60 75.6 56 76.6 54 75.6C51 74 50.6 70 52 68Z")+W("#3d3a35","M71 70.4H88V73H71Z"))+limb("M57 73L70 78L82 70",4.2,"#3f5b6b")+limb("M37 74L30 84L46 82",4.2,"#3f5b6b")+W(SKIN,"M44.6 79.6a2.8 2.8 0 1 1 1 5z")+D("M44 88L68 56",1.4)
-  /* Mrs Fezziwig, one vast substantial smile, and Mr Fezziwig, cutting */
-  +limb("M208 121L191 108L176 88",5,"#a4433f")+dress(214,166,"#a4433f")+limb("M221 121L238 113L247 98",5,"#a4433f")+W(SKIN,"M244.6 98a3 3 0 1 1 5 -1z")+face(214,108,11,{grin:1,look:-2})+W("#f3edda","M202 105C199 92 229 92 226 105C220 100 208 100 202 105Z")+W("var(--wa-red)","M203 101Q214 94 225 101L225.6 104.6Q214 98 202.6 104.6Z")
-  +limb("M156 128L150 146L158 158",5.2,"#f3edda")+limb("M159 160L167 160",4.4,"#3d3a35")+limb("M146 128L132 134L122 146",5.2,"#f3edda")+limb("M121 147L114 142",4.4,"#3d3a35")+W("#7f5e41","M138 126H162L160 137L150 134L140 139Z")+W("#7f5e41","M136 98C138 90 162 90 165 98L168 128C158 131 146 131 134 128Z")+W("#e4b95c","M145 95H157L158 129Q151 131 144 129Z")+D("M151 98V128",.8)+[102,110,118].map(y=>C("qk",153.6,y,.9)).join("")+limb("M163 99L172 92L173 85",5,"#7f5e41")+limb("M138 99L124 94L120 82",5,"#7f5e41")+W(SKIN,"M117.4 82a3 3 0 1 1 5 -2z")+W(SKIN,"M170 86a3.2 3.2 0 1 1 5.4 -1z")
-  +face(151,80,12,{grin:1,shut:1})+W("#e0d0a8","M138.6 80C136 64 166 64 163.4 80C166 84 165 88 161 88C161 82 159 76 157 74Q151 71 145 74C143 76 141 82 141 88C137 88 136 84 138.6 80Z")+D("M140 72q3 -3 5 0M147 69q3 -3 6 0M155 70q3 -2 5 1",.8)
-  /* another pair, further off */
-  +G("translate(66 40) scale(.8)",limb("M270 128L264 146",5,"#5d5a52")+limb("M279 128L290 144",5,"#5d5a52")+W("#4f7a5c","M262 96C264 90 284 90 286 96L287 128H262Z")+limb("M284 98L298 92",4.6,"#4f7a5c")+face(274,83,9.5,{grin:1,look:2})+W("#6f4a33","M264 82C261 69 287 69 284 81C280 76 270 76 264 82Z")+limb("M302 98L294 92",4.4,"#6f8fa0")+dress(310,150,"#6f8fa0")+face(310,92,9,{look:-2})+W("#99724a","M300 90C297 77 323 77 320 90C316 84 306 84 300 90Z")+C("qk",310,79,3))+"");
+  /* the desk made into an orchestra, and the fiddler: one hand holds the neck of the fiddle, the other draws the bow */
+  +W("var(--wa-wood)","M18 112L78 108V118L18 122Z")+W("var(--wa-wood)","M22 121H74V160H22Z")+D("M22 134H74M48 121V160",.9)+limb("M42 108L41 94",5,"#5d5a52")+limb("M52 107L53 94",5,"#5d5a52")+limb("M41 109.4H36.6",4,"#3d3a35")+limb("M53 108.4H57.4",4,"#3d3a35")+W("#3f5b6b","M36 72C38 66 56 66 58 72L59 97H35Z")+D("M47 68V97",.7)+face(47,58,9,{shut:1,grin:1})+W("#4a4a45","M37.6 55C36 46 58 45 56.6 55C52 50 42 50 37.6 55Z")
+  +limb("M56 75L65 82L71 71",4.6,"#3f5b6b")
+  +G("translate(-4.6 1.4) rotate(-16 62 72) translate(8.7 10.1) scale(.86)",W("#a5673b","M52 68C56 65 60 66 62 69C64 66 69 65 72 68C74 71 73 75 70 76C67 76.6 64 75 62 73.6C60 75.6 56 76.6 54 75.6C51 74 50.6 70 52 68Z")+W("#3d3a35","M71 70.4H88V73H71Z")+C("qk",88.4,71.7,1.7))+palm(71.6,69.6,2.5)
+  +D("M40 88.4L65 57.6",1.4)+limb("M38 75L30 84L40.4 86.4",4.6,"#3f5b6b")+palm(42.6,86.2,2.6)
+  /* Mrs Fezziwig, one vast substantial smile, and Mr Fezziwig, cutting: hand in hand, one leg under him and the other kicked out, heel first */
+  +dress(208,166,"#a4433f")+limb("M201 121L194 111.6L186.4 103.6",5,"#a4433f")+limb("M215 121L225 115.4L230 105.6",5,"#a4433f")+palm(231,103.4,2.8)+face(208,108,11,{grin:1,look:-2})+W("#f3edda","M196 105C193 92 223 92 220 105C214 100 202 100 196 105Z")+W("var(--wa-red)","M197 101Q208 94 219 101L219.6 104.6Q208 98 196.6 104.6Z")
+  +lv("fez",lv("lega",limb("M157.4 145L156.6 158",4.8,"#f3edda")+limb("M157 160.4H164.4",4.6,"#3d3a35")+limb("M156.6 130L157.4 144",7.4,"#7f5e41"))+lv("legb",limb("M133.4 138.4L121.6 144.6",4.8,"#f3edda")+limb("M119.6 145L116.2 138.4",4.6,"#3d3a35")+limb("M145.6 130L134.4 137.8",7.4,"#7f5e41"))+W("#7f5e41","M136 98C138 90 162 90 165 98L168 128C158 131 146 131 134 128Z")+W("#e4b95c","M145 95H157L158 129Q151 131 144 129Z")+D("M151 98V128",.8)+[102,110,118].map(y=>C("qk",153.6,y,.9)).join("")+limb("M163 100L174 107L183.4 103",5,"#7f5e41")+limb("M138 100L126 95.6L121 84.6",5,"#7f5e41")+palm(120,82.4,2.9)+palm(185.2,102.6,3.1)
+  +face(151,80,12,{grin:1,shut:1})+W("#e0d0a8","M138.6 80C136 64 166 64 163.4 80C166 84 165 88 161 88C161 82 159 76 157 74Q151 71 145 74C143 76 141 82 141 88C137 88 136 84 138.6 80Z")+D("M140 72q3 -3 5 0M147 69q3 -3 6 0M155 70q3 -2 5 1",.8))+palm(185.2,102.6,3.1)
+  /* another pair, further off, hand in hand */
+  +G("translate(66 40) scale(.8)",limb("M270 126L265 144",5,"#5d5a52")+limb("M279 126L288 142",5,"#5d5a52")+limb("M264 146.4H258.4",4.2,"#3d3a35")+limb("M289.4 144L295 142.4",4.2,"#3d3a35")+W("#4f7a5c","M262 97C264 90 284 90 286 97L287 128H261Z")+D("M274 93V128",.7)+limb("M264.6 100L256 107.4L262.4 115",4.6,"#4f7a5c")+palm(264.2,116.4,2.6)+face(274,83,9.5,{grin:1,look:2})+W("#6f4a33","M264 82C261 69 287 69 284 81C280 76 270 76 264 82Z")
+   +dress(319,150,"#6f8fa0")+limb("M312 105.4L305 104L300.4 95",4.4,"#6f8fa0")+limb("M326 105.4L335.4 111.4L333.4 120",4.4,"#6f8fa0")+palm(333,122.2,2.5)+face(319,92,9,{look:-2})+W("#99724a","M309 90C306 77 332 77 329 90C325 84 315 84 309 90Z")+C("qk",319,79,3)
+   +limb("M283.4 100L291 104.6L297 95.6",4.6,"#4f7a5c")+palm(298.8,93.6,2.8))+"");
  /* III: the Cratchits round the table, the goose, the pudding, and the crutch by the fire */
  ART.pcard[3]=pc("3",W(mix("var(--wa-green)",34),"M0 0H360V146H0Z",";stroke:none")+vl(4,356,0,146,9,.3)+swag(96,226,17,14,8)+swag(226,352,17,14,8)
   +floor(146)
@@ -148,12 +167,12 @@
   /* the family, behind the cloth */
   +W("#6f8fa0","M116 140C116 112 122 106 134 106S152 112 152 140Z")+face(134,92,11,{grin:1})+W("#99724a","M122 92C119 76 149 76 146 92C142 84 126 84 122 92Z")+W("#f3edda","M126 104Q134 110 142 104L145 110Q134 116 123 110Z")
   +W("#8a6646","M210 140C210 108 218 102 232 102S254 108 254 140Z")+face(232,86,12,{grin:1,look:-1})+W("#6f4a33","M219.4 86C216 69 248 69 244.6 86C240 77 224 77 219.4 86Z")+W("#f3edda","M221 98Q232 105 243 98L246 105Q232 112 218 105Z")
-  +W("#4f7a5c","M252 140C252 118 256 112 264 112S277 118 277 140Z")+face(264,101,9,{grin:1})+W("#5b8a53","M254 98C252 86 276 86 274 98Q264 93 254 98Z")+W("#5b8a53","M253 97Q264 91 276 98L278 101Q264 95 252 101Z")+W("#bb4540","M256 110Q264 114 272 110L273 114.6Q264 118 255 114.6Z")
+  +lv("tim",W("#4f7a5c","M252 140C252 118 256 112 264 112S277 118 277 140Z")+face(264,101,9,{grin:1})+W("#5b8a53","M254 98C252 86 276 86 274 98Q264 93 254 98Z")+W("#5b8a53","M253 97Q264 91 276 98L278 101Q264 95 252 101Z")+W("#bb4540","M256 110Q264 114 272 110L273 114.6Q264 118 255 114.6Z")+lv("knife",limb("M273 118L282 126",4,"#4f7a5c")+D("M284 129V108",3.4)+D("M284 128V117",2,"#c19a64")+D("M284 116V108",1.8,"#dfe9ea")+W(SKIN,"M281 124.4a3.2 3.2 0 1 1 6 1.6z")))
   +W("#7d4a55","M164 140C164 108 170 102 182 102S200 108 200 140Z")+face(182,88,11,{grin:1,look:1})+W("#f3edda","M169.6 86C166 71 198 71 194.4 86C190 79 174 79 169.6 86Z")+W("var(--wa-red)","M170 82Q182 74 194 82L194.6 85.6Q182 78 169.4 85.6Z")+W("var(--wa-red)","M170 86L164 104L170 102L174 88ZM194 86L200 104L194 102L190 88Z")
   +W("#3f5b6b","M292 140C292 112 298 106 308 106S324 112 324 140Z")+face(308,93,10,{look:-3})+W("#6f4a33","M298 92C295 78 321 78 318 92C314 85 302 85 298 92Z")+W("#faf6ea","M296 108L304 100H312L320 108L308 114Z")
   +W("#faf6ea","M104 134H342V160Q330 166 318 160T294 160T270 160T246 160T222 160T198 160T174 160T150 160T126 160T104 160Z")+D("M104 140H342",.7)+D("M126 142V158M174 142V158M222 142V158M270 142V158M318 142V158",.5)
   +at(152,125,1.12,S.turkey())+`<g class="ll-fl"><path d="M189 124C184 115 190 111 188 103C195 106 195 99 200 95C202 102 208 98 212 91C216 98 222 98 226 95C227 102 233 101 237 103C235 110 242 115 236 124Z" style="fill:#a9cde0;opacity:.85;stroke:#5a7d92;stroke-width:.9;stroke-linejoin:round"/></g>`+at(213,122,.9,S.pudding())
-  +candle2(286,132,16)+[[112,134],[250,134],[330,134]].map(([x,y])=>W("rgba(215,228,232,.8)",`M${x-5} ${y-13}H${x+5}L${x+4} ${y}H${x-4}Z`)+W("var(--wa-red)",`M${x-4.6} ${y-8}H${x+4.6}L${x+4} ${y}H${x-4}Z`)).join(""));
+  +candle2(306,133,15)+[[112,134],[250,134],[330,134]].map(([x,y])=>W("rgba(215,228,232,.8)",`M${x-5} ${y-13}H${x+5}L${x+4} ${y}H${x-4}Z`)+W("var(--wa-red)",`M${x-4.6} ${y-8}H${x+4.6}L${x+4} ${y}H${x-4}Z`)).join(""));
  /* IV: the churchyard: the Phantom's one outstretched hand, and Scrooge on his knees before the stone */
  const tree=(x,y)=>W("#4a4a42",`M${x-6} ${y}C${x-3} ${y-26} ${x-4} ${y-44} ${x-6} ${y-62}L${x+1} ${y-46}L${x+5} ${y-70}L${x+5} ${y-40}C${x+4} ${y-22} ${x+5} ${y-10} ${x+8} ${y}Z`)+D(`M${x-6} ${y-60}C${x-10} ${y-74} ${x-18} ${y-80} ${x-28} ${y-84}M${x-9} ${y-70}C${x-8} ${y-84} ${x-12} ${y-92} ${x-10} ${y-102}M${x+5} ${y-68}C${x+8} ${y-84} ${x+18} ${y-92} ${x+30} ${y-96}M${x+7} ${y-80}C${x+6} ${y-92} ${x+2} ${y-100} ${x+4} ${y-110}`,2.4)+D(`M${x-18} ${y-80}l-3 -10M${x-24} ${y-82}l-10 2M${x-11} ${y-88}l7 -8M${x+18} ${y-91}l2 -11M${x+25} ${y-94}l10 4M${x+4} ${y-98}l8 -7M${x-28} ${y-84}l-6 -6M${x+30} ${y-96}l7 -6M${x+1} ${y-46}l-14 -6l-8 2M${x+5} ${y-52}l13 -5l7 3`,1.1);
  const stone=(x,y,s,b)=>G(`translate(${x} ${y}) scale(${s})`,W("var(--wa-stone)","M-10 6V-14A10 10 0 0 1 10 -14V6Z")+hatch("M4 -22Q10 -20 10 -14V6H4Z",.5)+(b||D("M-5 -12H5M-5 -7H5",.8))+W(SNOW,"M-10.6 -15Q-8 -25 0 -25T10.6 -15Q6 -20 0 -20T-10.6 -15Z")+W(SNOW,"M-14 7Q-8 2 0 4T14 7Z"));
@@ -167,8 +186,8 @@
   /* the Phantom, shrouded, one hand out */
   +W("#45463f","M150 34C130 34 124 52 124 72C122 104 112 142 100 172Q128 180 154 175T204 171C194 140 184 108 178 74C176 52 170 34 150 34Z")+hatch("M164 38C174 46 176 60 178 74C184 108 194 140 204 171Q190 176 178 175C176 140 172 90 164 38Z",.6)
   +W("#1f211d","M150 46C138 46 134 58 135 70C136 82 142 90 150 90S164 82 165 70C166 58 162 46 150 46Z")+D("M137 98C134 124 128 150 120 172M152 98C152 124 150 150 146 174M166 100C170 126 174 150 180 172",1,"#7d7f74")
-  +W("#54564d","M164 82C180 80 200 82 216 88L222 112C216 108 212 112 208 108C204 114 200 106 196 112C186 112 172 114 166 118Z")+D("M172 90C186 88 200 90 212 95M172 104C184 100 194 100 204 102",.9,"#7d7f74")
-  +W("#e4e0d2","M216 92C222 91 226 92 230 93L243 95.6C245 96.4 244.6 98.8 242.6 98.8L231 98C232 100 231 102 229 102.6C230 104.6 228 106.4 226 106C224 107.6 220 106 218 104Z")+D("M231 98L225 97.4M229 102.6L223.6 101",.7)
+  +lv("arm",W("#54564d","M164 82C180 80 200 82 216 88L222 112C216 108 212 112 208 108C204 114 200 106 196 112C186 112 172 114 166 118Z")+D("M172 90C186 88 200 90 212 95M172 104C184 100 194 100 204 102",.9,"#7d7f74")
+  +W("#e4e0d2","M216 92C222 91 226 92 230 93L243 95.6C245 96.4 244.6 98.8 242.6 98.8L231 98C232 100 231 102 229 102.6C230 104.6 228 106.4 226 106C224 107.6 220 106 218 104Z")+D("M231 98L225 97.4M229 102.6L223.6 101",.7))
   /* Scrooge on his knees in his nightgown */
   +G("translate(222 170)",W("#f3edda","M-18 6C-20 -4 -14 -18 -6 -24C0 -27 8 -24 10 -16C12 -8 12 0 16 6Q0 10 -18 6Z")+hatch("M-18 6C-20 -4 -14 -18 -6 -24C-8 -12 -8 -2 -6 8Z",.45)+D("M-4 -8C-4 -2 -3 2 -2 7M4 -8C5 -2 7 2 8 7",.7)+limb("M4 -16L14 -14L20 -22",4.6,"#f3edda")+W(SKIN,"M17.6 -23a2.8 2.8 0 1 1 4.6 1z")
    +face(3,-34,9.4,{look:3,sad:1})+W("#faf6ea","M-5.6 -36C-9 -32 -8 -27 -5 -26C-5 -30 -5 -33 -3.6 -35Z")+W("#f3edda","M-7 -37C-7 -47 4 -50 11 -44C13 -42 13 -40 12.6 -38Q3 -42 -7 -37ZM-6 -41C-12 -42 -18 -38 -21 -31C-16 -34 -10 -35 -6 -36Z")+D("M-6.6 -38.4Q3 -43.6 12.4 -39.4",.8)+C("qr",-21.6,-29.6,2.8)));
@@ -178,11 +197,13 @@
   +[[132,54,104,"var(--wa-brick)",70],[212,50,112,"var(--wa-stone)",86],[258,56,102,"var(--wa-brick)",80],[310,56,114,"var(--wa-cream)",90]].map(([x,w,t,c,m],i)=>W(mix(c,m),`M${x} 172V${t}L${x+w/2} ${t-20}L${x+w} ${t}V172Z`)+(i%2?hl(x+1,x+w-1,t+6,168,9,.25,.25):brickOn(x,x+w,t+3,170))+W(SNOW,`M${x-4} ${t+3}L${x+w/2} ${t-25}L${x+w+4} ${t+3}Q${x+w} ${t+7} ${x+w-4} ${t+3}L${x+w/2+9} ${t-11}Q${x+w/2+5} ${t-7} ${x+w/2} ${t-13}Q${x+w/2-4} ${t-6} ${x+w/2-9} ${t-10}L${x+5} ${t+3}Q${x} ${t+7} ${x-4} ${t+3}Z`)+win(x+w/2-7,t+8,14,16,0)+(i===3?"":win(x+w/2-18,t+34,13,16,i%2)+win(x+w/2+5,t+34,13,16,(i+1)%2))).join("")
   +`<rect y="168" width="360" height="22" style="fill:${SNOW}"/>`+D("M0 168H360",.9)+D("M130 177q40 -4 90 0t130 -1",.5)
   /* the boy in his Sunday clothes, looking up */
-  +G("translate(166 176) scale(.86)",limb("M-3 -14L-5 -2",4.6,"#5d5a52")+limb("M4 -14L6 -2",4.6,"#5d5a52")+W("#3f5b6b","M-9 -36C-7 -41 7 -41 9 -36L10 -13H-10Z")+limb("M-8 -36L-19 -44",4,"#3f5b6b")+limb("M8 -35L15 -26",4,"#3f5b6b")+W("#faf6ea","M-7 -38L0 -34L7 -38L4 -42H-4Z")+face(0,-50,9,{grin:1,look:-3})+W("#6e8f70","M-10 -53C-10 -64 9 -64 10 -54Q0 -58 -10 -53Z"))
+  +G("translate(166 176) scale(.86)",limb("M-3 -14L-4.4 -3",4.6,"#5d5a52")+limb("M4 -14L5.6 -3",4.6,"#5d5a52")+limb("M-5 -1.6H-8.6",4,"#3d3a35")+limb("M6 -1.6H9.6",4,"#3d3a35")+W("#3f5b6b","M-9 -36C-7 -41 7 -41 9 -36L10 -13H-10Z")+limb("M-7 -35L-16 -38L-20 -49",4,"#3f5b6b")+palm(-20.6,-51,2.5)+limb("M7 -35L13.4 -27L11.6 -18",4,"#3f5b6b")+palm(11.2,-16,2.5)+W("#faf6ea","M-7 -38L0 -34L7 -38L4 -42H-4Z")+face(0,-50,9,{grin:1,look:-3})+W("#6e8f70","M-10 -53C-10 -64 9 -64 10 -54Q0 -58 -10 -53Z"))
   /* the window flung up, and Scrooge as merry as a schoolboy */
   +W(mix("var(--wa-brick)",72),"M0 0H116V190H0Z")+brickOn(0,116,2,190)+hatch("M106 0H116V190H106Z",.5)+W("var(--wa-cream)","M12 22H102V126H12Z")+W("#2f3a40","M20 30H94V120H20Z")+`<path d="M20 30H94V120H20Z" style="fill:${LIT};opacity:.35"/>`+W("#dfe9ea","M20 30H94V58H20Z")+D("M57 30V58M20 44H94",1.6)+D("M20 58H94",3)
   +W("var(--wa-red)","M20 30H32C32 56 28 74 22 92H20Z")+W("var(--wa-red)","M94 30H82C82 56 86 74 92 92H94Z")
-  +limb("M42 104L30 92L16 78",7,"#f3edda")+limb("M74 104L90 94L112 84",7,"#f3edda")+W(SKIN,"M12 80a4 4 0 1 1 6 -3.4z")+W(SKIN,"M111 87.4a4 4 0 1 1 5 -5z")+W("#f3edda","M38 126C38 104 44 98 58 98S78 104 78 126Z")+D("M58 102V124M50 104v20M66 104v20",.6)
-  +face(58,84,13.4,{grin:1,shut:1,look:2})+W("#faf6ea","M44.6 82C40 88 42 94 46 95C45 90 46 86 47 83ZM71.4 82C76 88 74 94 70 95C71 90 70 86 69 83Z")+W("#f3edda","M43 80C43 64 54 58 64 60C76 62 84 70 90 82C82 78 76 74 72.6 80Q58 72 43 80Z")+D("M44 78Q58 70 72.4 78",.8)+C("qr",91,84,3.6)
+  +lv("scr",limb("M42 104L30 92L16 78",7,"#f3edda")+limb("M74 104L90 94L112 84",7,"#f3edda")+W(SKIN,"M12 80a4 4 0 1 1 6 -3.4z")+W(SKIN,"M111 87.4a4 4 0 1 1 5 -5z")+W("#f3edda","M38 126C38 104 44 98 58 98S78 104 78 126Z")+D("M58 102V124M50 104v20M66 104v20",.6)
+  +face(58,84,13.4,{grin:1,shut:1,look:2})+W("#faf6ea","M44.6 82C40 88 42 94 46 95C45 90 46 86 47 83ZM71.4 82C76 88 74 94 70 95C71 90 70 86 69 83Z")+W("#f3edda","M43 80C43 64 54 58 64 60C76 62 84 70 90 82C82 78 76 74 72.6 80Q58 72 43 80Z")+D("M44 78Q58 70 72.4 78",.8)+C("qr",91,84,3.6))+lvo("sash",W("#dfe9ea","M20 58H94V120H20Z")+`<path d="M20 58H94V120H20Z" style="fill:#7e919b;opacity:.35"/>`+D("M57 58V120M20 90H94",1.6)+D("M20 119H94",3)+D("M28 82l12 -14M34 84l8 -10",1,"#fbf9f2"))
   +W("var(--wa-cream)","M6 122H108V132H6Z")+snowCap(6,108,122.6,2.6,8)+swag(14,100,134,6,6));
+ /* the tools of this file, handed on to 48-lantern.js */
+ Object.assign(ART.kit,{INK,SKIN,SNOW,LIT,G,mix,D,hatch,limb,win,door,house,shop,face,swag,floor,pc,candle2,tree,stone,lv,lvo});
 })();

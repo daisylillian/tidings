@@ -33,14 +33,14 @@ VIEW_GAMES.pick=(a,b)=>{
   const sel=`<label class="qf-f" for="pk-q"><span class="lab">Question</span><select id="pk-q" data-ch="pk-q">${list.map(x=>pqOpt(PQ(x.pq),cur.pq)).join("")}</select></label>`;
   return `${gameHead("Pick the evidence","Eight lines from the novella. Choose the three that would carry an answer to this question, then compare with ours.")}
   <section class="panel flat pk">
-   <div class="row">${sel}</div>
+   <div class="pk-g"><div class="pk-ask"><div class="row">${sel}</div>
    ${pqBlock(p)}
    ${done?`<p class="pk-sum" role="status"><b>${good===3?"All three are strong choices.":good?good+" of your three are among the strongest.":"None of your three are among the strongest this time."}</b> ${good<3?"Read why the marked lines work, then try another question.":"Now say how they fit together."}</p>`
          :`<p class="pk-count" aria-live="polite">${chosen.length} of 3 chosen</p>
    <details class="hint"><summary>A hint</summary><p>Look for one line from the extract’s stave, one from earlier in the novella and one from later. A line that names the focus is not always the line that proves it.</p></details>`}
-   <ul class="pk-lines">${shown.map(line).join("")}</ul>
-   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} hidden while First reading is on.</p>`:""}
-   <div class="row">${done?`<button type="button" class="btn" data-act="pkAgain">Choose again</button>`:`<button type="button" class="btn pri" data-act="pkCheck"${chosen.length===3?"":" disabled"}>Compare with ours</button>`}</div>
+   <div class="row pk-do">${done?`<button type="button" class="btn" data-act="pkAgain">Choose again</button>`:`<button type="button" class="btn pri" data-act="pkCheck"${chosen.length===3?"":" disabled"}>Compare with ours</button>`}</div></div>
+   <div><ul class="pk-lines">${shown.map(line).join("")}</ul>
+   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} hidden while First reading is on.</p>`:""}</div></div>
    ${done?`<h4 class="lh">One sentence that links your three lines to the question</h4>${ta("notes.pick."+cur.pq+".line","Dickens presents … from … to …, so that …",2,"Your sentence")}`:""}
   </section>
   ${done?nextStep([["Plan this question","Take your three lines into Step by step.",`data-go="steps.essay.${cur.pq}"`],["Another question","Eight new lines to choose from.",`data-act="pkNext"`]]):""}`};
@@ -67,20 +67,19 @@ function lkRound(L,dir){
 function lkList(){const ok=LK_L.filter(L=>QUOTE(L.a)&&QUOTE(L.b)&&frAllowed(QUOTE(L.a).act)&&frAllowed(QUOTE(L.b).act));
   return shuffle(ok).slice(0,6).map((L,i)=>lkRound(L,i%2?"earlier":"later"))}
 VIEW_GAMES.link=()=>{
-  const st=gstate("link",()=>({list:lkList(),i:0,score:0,ans:null}));
+  const st=gstate("link",()=>({list:lkList(),i:0,score:0,ans:null,log:[]}));
   if(!st.list.length)return gameHead("Link it","")+empty("Nothing here yet");
-  if(st.i>=st.list.length)return `${gameHead("Link it","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Every link found. Two linked lines make a strong paragraph, because together they cover the novella.":"Each pair is worth a paragraph. Play again for different pairs."}</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="link">Play again</button>${goBtn("trace","Trace a thread")}${goBtn("games","All games")}</div></section>`;
-  const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans;
-  const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${evWho(q)}</span></button>`};
-  return `${gameHead("Link it",`Pair ${st.i+1} of ${st.list.length}. Score ${st.score}. Examiners reward links across the novella: find the line this one is tied to.`)}<section class="panel flat lk">
-   <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(s)}</p></blockquote><figcaption class="pk-who">${evWho(s)}</figcaption></figure>
+  if(st.i>=st.list.length)return `${gameHead("Link it","")}${gtEnd({k:"link",st,say:"Any of these pairs could carry a paragraph, because it takes you from one stave to another.",more:goBtn("trace","Trace a thread"),miss:gtMissed(st).map(x=>`<li>${qchip(x.L.a)}${qchip(x.L.b)}<span>${rich(x.L.how||"")}</span></li>`)})}`;
+  const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans,lKey="link."+r.shown+r.want,lOut=outOf(lKey);HQ[lKey]={opts:r.opts,right:r.want};
+  const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):lOut.includes(id)?" out":""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null||lOut.includes(id)?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${evWho(q)}</span></button>`};
+  return `${gameHead("Link it","Two lines from different staves belong together. Find the second one, and the thread joins them.")}<section class="panel flat lk lk-g">${gtTop(st)}${gtable(`<div class="lk-two${ans!=null?" on":""}${r.dir==="later"?"":" back"}">${gtSlide(partRef(r.shown),true,gtWhere(r.shown),true)}<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 30C25 4 45 58 62 30S88 14 100 30"/></svg>${gtSlide(partRef(r.want),ans!=null,gtWhere(r.want))}</div>`,`<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(s)}</p></blockquote><figcaption class="pk-who">${evWho(s)}</figcaption></figure>
    <p class="lh lk-ask">${r.dir==="later"?"Which later line does this one set up?":"Which earlier line does this one answer?"}</p>
-   <div class="choices lk-ch" role="group">${r.opts.map(opt).join("")}</div>
-   ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===r.want?"Yes.":"Not quite."}</b> <span class="pk-tag pk-best">${esc(r.L.kind||"A link")}</span> ${rich(r.L.how||"")}</p><div class="row">${lensBtn(r.shown)}${lensBtn(r.want)}</div></div>
-   <div class="row"><button type="button" class="btn pri" data-act="lkNext">${st.i+1>=st.list.length?"See my score":"Next pair"}</button></div>`:""}
+   <div class="choices lk-ch" role="group">${r.opts.map(opt).join("")}</div>${ans==null?ruleBtn(lKey):""}
+   ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ans===r.want,r.shown)} <span class="pk-tag pk-best">${esc(r.L.kind||"A link")}</span> ${rich(r.L.how||"")}</p><div class="row">${lensBtn(r.shown)}${lensBtn(r.want)}</div></div>
+   ${gtNextBtn(st,"lkNext")}`:""}`)}
   </section>`};
-ACT.lkAns=b=>{const st=GS.link;if(!st||st.ans!=null)return;const r=st.list[st.i];st.ans=b.dataset.k;const ok=st.ans===r.want;if(ok)st.score++;rerender()};
-ACT.lkNext=()=>{const st=GS.link;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.link")||{};nbSet("play.link",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
+ACT.lkAns=b=>{const st=GS.link;if(!st||st.ans!=null)return;const r=st.list[st.i];st.ans=b.dataset.k;const ok=st.ans===r.want;st.log.push(ok);if(ok&&gtFirst(st))st.score++;rerender()};
+ACT.lkNext=()=>{const st=GS.link;gtStep(st);if(st.i>=st.list.length){const p=nb("play.link")||{};nbSet("play.link",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 
 /* ---------- Climb the ladder: four sentences on one line, put in order from a claim to an argument ---------- */
 const ldDone=()=>arr((nb("play.ladder")||{}).done);
@@ -98,17 +97,17 @@ VIEW_GAMES.ladder=(a,b)=>{
   return `${gameHead("Climb the ladder","Four sentences about the same line. Tap them in order, from the simplest to the deepest.")}
   <section class="panel flat ld">
    <div class="row ld-pick" role="group" aria-label="Choose a line">${list.map(l=>`<button type="button" class="btn sm" data-go="games.ladder.${l.id}" aria-pressed="${l.id===cur.id}">${esc(l.focus)}${ldDone().includes(l.id)?" ✓":""}</button>`).join("")}</div>
-   <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote><figcaption class="pk-who">${evWho(q)}</figcaption></figure>
-   ${st.done?`<p class="pk-sum" role="status"><b>${right===4?"All four in order.":right+" of 4 in the right place."}</b> The deeper sentences are not longer for the sake of it: each one does more with the same evidence. Read the ladder from the top.</p>${ladder}`
-     :`<p class="pk-count" aria-live="polite">${st.pick.length?`${st.pick.length} of 4 placed. Tap a placed sentence to take it back.`:"Tap the simplest sentence first."}</p><ol class="ld-rungs">${order.map(rung).join("")}</ol>`}
-   <div class="row">${st.done?`<button type="button" class="btn" data-act="ldAgain">Try again</button>${list.length>1?`<button type="button" class="btn pri" data-act="ldNext">Next line</button>`:""}`:`<button type="button" class="btn pri" data-act="ldCheck"${st.pick.length===4?"":" disabled"}>Check my order</button>`}</div>
+   ${gtable(ART.ladder(st.done?right:st.pick.length,st.from,st.done&&right===4),`<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote><figcaption class="pk-who">${evWho(q)}</figcaption></figure>${st.done?`<p class="pk-sum" role="status"><b>${right===4?"All four in order, and the lamp is lit.":right+" of 4 in the right place."}</b> Read the ladder from the top. Each step up does more with the same line.</p>${ladder}`
+     :`<p class="pk-count" aria-live="polite">${st.pick.length?`${st.pick.length} of 4 placed. Tap a placed sentence to take it back.`:"Tap the simplest sentence first. The lamplighter climbs a rung for each one."}</p><ol class="ld-rungs">${order.map(rung).join("")}</ol>`}
+   <div class="row">${st.done?`<button type="button" class="btn" data-act="ldAgain">Try again</button>${list.length>1?`<button type="button" class="btn pri" data-act="ldNext">Next line</button>`:""}`:`<button type="button" class="btn pri" data-act="ldCheck"${st.pick.length===4?"":" disabled"}>Check my order</button>`}</div>${!st.done&&st.pick.length<4?helpRow(`<button type="button" class="link" data-act="ldHelp">Place the next one for me</button>`):""}`)}
    ${st.done?`<h4 class="lh">Now climb it yourself</h4><p class="note">Choose another line you know and write it at the top step: connect it to the whole novella and to what Dickens wants.</p>${ta("notes.ladder."+cur.id,"Dickens…",3,"Your top step")}`:""}
    <p class="note">These four steps are teaching illustrations of thinking at different depths, not AQA levels or grades.</p>
   </section>`};
-ACT.ldTap=b=>{const st=V.ld;if(!st||st.done)return;const i=+b.dataset.k,at=st.pick.indexOf(i);if(at>=0)st.pick.splice(at,1);else if(st.pick.length<4)st.pick.push(i);rerender()};
-ACT.ldCheck=()=>{const st=V.ld;if(!st||st.pick.length!==4)return;st.done=true;
+ACT.ldTap=b=>{const st=V.ld;if(!st||st.done)return;st.from=st.pick.length;const i=+b.dataset.k,at=st.pick.indexOf(i);if(at>=0)st.pick.splice(at,1);else if(st.pick.length<4)st.pick.push(i);rerender()};
+ACT.ldHelp=()=>{const st=V.ld;if(!st||st.done)return;let i=st.pick.findIndex((v,k)=>v!==k);if(i<0)i=st.pick.length;st.from=Math.min(i,st.pick.length);st.pick=st.pick.slice(0,i).concat(i);rerender()};
+ACT.ldCheck=()=>{const st=V.ld;if(!st||st.pick.length!==4)return;st.from=4;st.done=true;
   if(st.pick.every((v,i)=>v===i)){const o=nb("play.ladder")||{};const d=arr(o.done);if(!d.includes(st.id))d.push(st.id);nbSet("play.ladder",{done:d});save()}rerender()};
-ACT.ldAgain=()=>{if(V.ld){V.ld.pick=[];V.ld.done=false}rerender()};
+ACT.ldAgain=()=>{if(V.ld){V.ld.from=V.ld.pick.length;V.ld.pick=[];V.ld.done=false}rerender()};
 ACT.ldNext=()=>{const list=LD_L.filter(l=>QUOTE(l.qid)&&frAllowed(QUOTE(l.qid).act));const i=list.findIndex(l=>l.id===V.ldq);
   const next=list.slice(i+1).concat(list.slice(0,i+1)).find(l=>!ldDone().includes(l.id))||list[(i+1)%list.length];go("games.ladder."+next.id)};
 
@@ -129,5 +128,5 @@ function hngCard(h){const pick_=V.hng&&V.hng[h.id],done=pick_!=null,order=shuffl
 ACT.hngAns=b=>{V.hng=V.hng||{};const k=b.dataset.k;if(V.hng[k]!=null)return;V.hng[k]=+b.dataset.i;rerender()};
 {const _a=VIEWS.act;VIEWS.act=(a,b)=>{const out=_a(a,b),n=String(a||"1"),hs=hngFor(n);
   if(!hs.length)return out;
-  const box=panel("check","Check yourself",`<p class="note">Quick questions on the mix-ups pupils most often make about this stave. Each wrong answer tells you why.</p><ol class="hngs">${hs.map(hngCard).join("")}</ol>`);
+  const box=panel("check","Check yourself",`<p class="note">Whichever answer you pick, you will see why it is right or wrong.</p><ol class="hngs">${hs.map(hngCard).join("")}</ol>`);
   const at=out.indexOf('<section class="nextstep');return at>=0?out.slice(0,at)+box+out.slice(at):out+box}}

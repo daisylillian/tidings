@@ -1,0 +1,19 @@
+/* Fifteen shillings a week: a household ledger with a purse, and the family's fire */
+.bg{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px 34px;align-items:start}
+.bg>*{grid-column:1}.bg-top p{margin:0 0 4px}.bg-h{margin:0 0 4px;font-family:var(--f-poster);font-weight:500;font-size:1.6rem}
+.bg-purse{grid-column:2!important;grid-row:1/span 3;position:sticky;top:calc(var(--mast-v,46px) + 14px);border:1px solid var(--rule-2);background:var(--card);padding:18px}
+.bg-purse p{margin:0 0 12px;display:grid}.bg-purse p span{color:var(--muted);font-style:italic}.bg-purse p b{font-family:var(--f-poster);font-weight:500;font-size:2.2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.bg-coins{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.bg-coins i{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--muted);background:linear-gradient(to top,#d3d6cf var(--f),transparent var(--f));box-shadow:inset 0 0 0 3px color-mix(in oklab,var(--card),transparent 45%)}
+.bg-t{width:100%;border-collapse:collapse}.bg-t thead th{font-family:var(--f-head);font-style:italic;font-weight:400;color:var(--muted);text-align:left;padding:4px 0;}
+.bg-t :is(th,td){background:none!important;border:0}.bg-t thead th{border-bottom:3px double var(--rule-2)}.bg-t tbody :is(th,td){border-bottom:1px solid var(--rule);padding:8px 0;font-weight:400;text-align:left;vertical-align:middle}
+.bg-t tr>:last-child{text-align:right!important;width:68px;font-variant-numeric:tabular-nums}.bg-t tr>:nth-child(2){width:136px}
+.bg-t th b{display:block;font-family:var(--f-head);font-weight:500;font-size:1.1rem;line-height:1.25}.bg-t th small{color:var(--muted);font-size:.9rem}
+.bg-t tr.ev th b{color:var(--red)}.bg-t tr.ok .bg-st>b{color:var(--port)}
+.bg-st{display:inline-grid;grid-template-columns:40px 36px 40px;align-items:center;text-align:center}.bg-st>b{font-variant-numeric:tabular-nums;font-size:1.15rem}
+.bg-st button{height:40px;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);font-size:1.3rem;line-height:1;border-radius:2px;cursor:pointer}.bg-st button:disabled{opacity:.35;cursor:default}
+.bg-pic{margin:0 0 18px}.bg-pic svg,.bg-three svg{display:block;width:100%;height:auto}.bg-see .bg-pic{max-width:760px}
+.bg-out{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}.bg-out ul{list-style:none;margin:0 0 14px;padding:0}.bg-out li{padding:7px 0;border-bottom:1px solid var(--rule)}.bg-out li b{font-family:var(--f-head);font-weight:500}
+.bg-three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 18px}.bg-three figure{margin:0}.bg-three figcaption{margin-top:8px;line-height:1.35}.bg-three b{display:block;font-family:var(--f-head);font-weight:500}
+@media (max-width:760px){.bg{display:block}.bg-purse{top:var(--mast-v,46px);z-index:2;padding:8px 12px;margin:0 -8px;border-width:0 0 1px}.bg-purse p{display:flex;align-items:baseline;gap:8px;margin:0 0 6px}.bg-purse p b{font-size:1.5rem}.bg-coins{grid-template-columns:repeat(20,1fr);gap:3px}.bg-coins i{border-width:1px;box-shadow:none}
+ .bg-out,.bg-three{grid-template-columns:1fr}}

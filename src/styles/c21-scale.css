@@ -1,0 +1,40 @@
+/* Desktop scale (25 Dec 2026): from 1101px up the type is about an eighth smaller and the page wider, so a laptop shows more of each
+   page at 100% zoom. --fs-min is the smallest any label may be; it is unset on phones, where sizes stay as they were. Present and the
+   board keep their old sizes too. The same numbers as the sister sites. */
+@media screen and (min-width:1101px){
+ :root:not([data-present]):not([data-boardmode]){--fs-min:12.5px;font-size:88.25%}
+ :root:not([data-present]):not([data-boardmode])[data-size="s"]{font-size:79.5%}
+ :root:not([data-present]):not([data-boardmode])[data-size="l"]{font-size:100%}
+ :root:not([data-present]):not([data-boardmode])[data-size="xl"]{font-size:114.7%}
+ :root:not([data-present]){--page:clamp(1320px,84vw,1520px)}
+ :root:not([data-present]) :is(main,.subnav,.crumbs,.bar-in){max-width:var(--page)}
+ :root:not([data-present]) .tools{padding-left:max(var(--gutter),calc(50% - var(--page)/2 + var(--gutter)));padding-right:max(var(--gutter),calc(50% - var(--page)/2 + var(--gutter)))}
+ /* the wordmark and its line side by side, so the header is one row shorter */
+ :root:not([data-present]) .bar-in{padding-top:7px;padding-bottom:0}
+ :root:not([data-present]) .brand-t{display:flex;align-items:baseline;gap:12px}
+ :root:not([data-present]) .crest{width:34px;height:36px}
+ :root:not([data-present]) .tools{column-gap:6px}:root:not([data-present]) .tools :is(.tog,.seg button){padding-left:9px;padding-right:9px}.tools .tog kbd{display:none}
+ .rd-pick{column-gap:12px;flex-wrap:nowrap;justify-content:space-between}.rd-pick button{min-width:28px;padding-left:0;padding-right:0}
+ /* the trail shares the row of the section's views: the last three steps, on the right */
+ :root{--sp:12px}:root.yr-on.yr-on{--sp:34px}
+ .subnav:not([hidden]){padding-top:var(--sp)!important}
+ .crumbs:not([hidden]):has(+.subnav:not([hidden])){position:relative;z-index:2;justify-content:flex-end;align-items:flex-start;box-sizing:border-box;height:var(--sp);margin-bottom:calc(var(--sp)*-1)!important;padding-top:var(--sp)!important;padding-bottom:0;pointer-events:none}
+ .crumbs:has(+.subnav:not([hidden]))>*{pointer-events:auto}.crumbs:has(+.subnav:not([hidden])) :is(.tr-h,li:nth-last-child(n+4)){display:none}
+ .crumbs:has(+.subnav:not([hidden]))>ol{flex:none;margin-left:auto}.crumbs:has(+.subnav:not([hidden]))>.tr-x{margin-left:14px!important}.subnav:has(>button:nth-of-type(9)) button{padding-left:4px!important;padding-right:4px!important;letter-spacing:.01em!important}
+ .crumbs:has(+.subnav:not([hidden])) li:nth-last-child(3)::before{display:none}
+ .crumbs:has(+.subnav:not([hidden])>button:nth-of-type(5)){display:none}
+ /* the heading and what the page is for, side by side */
+ .view>.head:has(>.lede):not(.sbhero){display:grid;grid-template-columns:fit-content(58%) minmax(280px,1fr);column-gap:36px;align-items:end;margin:4px 46px 18px 0}
+ .view>.head:has(>.lede):not(.sbhero)>.kick{grid-column:1/-1;grid-row:1}
+ .view>.head:has(>.lede):not(.sbhero)>.h2{grid-column:1;grid-row:2;max-width:none;font-size:2.9rem}
+ .view>.head:has(>.lede):not(.sbhero)>.lede{grid-column:2;grid-row:2;margin:0 0 .35em;max-width:62ch}
+ .view>.head.has-art:has(>.lede):not(.sbhero){grid-template-columns:fit-content(56%) minmax(280px,1fr) auto}
+ .view>.head.has-art:has(>.lede):not(.sbhero)>.page-art{grid-column:3;grid-row:1/span 2;align-self:center;margin:0}
+ .rd-p{font-size:1.16rem}.xp-text{font-size:1.1em}
+ :is(.q-where,.person-top .lab){font-size:max(12.5px,.95em)}
+}
+/* at laptop widths the toolbar closes up, so How to use stays on the row */
+@media screen and (min-width:1101px) and (max-width:1420px){
+ :root:not([data-present]) .tools{column-gap:5px;gap:5px}:root:not([data-present]) .tools .grp{gap:5px}
+ :root:not([data-present]) .tools :is(.tog,.seg button){padding-left:7px;padding-right:7px;letter-spacing:.03em}
+}

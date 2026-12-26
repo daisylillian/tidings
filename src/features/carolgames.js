@@ -13,7 +13,7 @@ VIEW_GAMES.thennow=()=>{
   const st=gstate("thennow",tnStart),rounds=Math.floor(TN_L.length/TN_N);
   if(st.r>=rounds){const b=(nb("play.thennow")||{}).best;return `${gameHead("Then and now","")}<section class="panel flat gend"><p class="big">${st.miss?st.miss+(st.miss===1?" slip":" slips"):"No slips"}</p><p>${TN_L.length} lines from Stave 1, and Stave 5 has an answer to each of them.${b!=null?` Your best is ${b===0?"no slips":b+(b===1?" slip":" slips")}.`:""}</p>
     <label class="lab" for="${fid("notes.thennow_line")}">Which pair would you use in an essay, and why?</label>${ta("notes.thennow_line","I would use … because Dickens …",3,"The pair you would use")}
-    <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="thennow">Play again</button>${goBtn("arcs","See the arcs")}${goBtn("games","All games")}</div></section>`}
+    <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="thennow">Play again</button>${goBtn("arcs..arcs","See the arcs")}${goBtn("games","All games")}</div></section>`}
   const ids=st.list.slice(st.r*TN_N,st.r*TN_N+TN_N),left=ids.filter(id=>!st.done[id]);if(!st.sel||st.done[st.sel])st.sel=left[0]||"";
   const wait=shuffleStable(left,7+st.r);
   return `${gameHead("Then and now",`Stave 5 answers Stave 1. Choose a line from Stave 1, then find the line that answers it. Sheet ${st.r+1} of ${rounds}.`)}
@@ -21,11 +21,12 @@ VIEW_GAMES.thennow=()=>{
    ${ids.map(id=>{const t=tnOf(id),d=st.done[id],on=st.sel===id;return `<div class="tn-row${d?" done":on?" on":""}${st.just===id?" just":""}">
      ${d?`<p class="tn-a">“${esc(t.a)}”</p><p class="tn-b">“${esc(t.b)}”</p><p class="tn-why"><b>${esc(t.h)}.</b> ${rich(t.why)}<span class="tn-w" data-d="2"> <i>${rich(t.w)}</i></span></p>`
      :`<button type="button" class="tn-a" data-act="tnSel" data-k="${id}" aria-pressed="${on}">“${esc(t.a)}”</button><span class="tn-b tn-gap">${on?"Which line answers it?":""}</span>`}</div>`}).join("")}</div>
-   ${left.length?`<h4 class="lh">From Stave 5</h4>${st.bad?`<p class="gfb" role="status"><b>Not that one.</b> It answers a different line. Look for the same person, place or thing.</p>`:""}<div class="choices tn-wait" role="group" aria-label="Lines from Stave 5">${wait.map(id=>`<button type="button" class="opt${st.bad===id?" wrong":""}" data-act="tnTry" data-k="${id}">“${esc(tnOf(id).b)}”</button>`).join("")}</div>`
+   ${left.length?`<h3 class="lh">From Stave 5</h3>${st.bad?`<p class="gfb" role="status"><b>Not that one.</b> It answers a different line. Look for the same person, place or thing.</p>`:""}<div class="choices tn-wait" role="group" aria-label="Lines from Stave 5">${wait.map(id=>`<button type="button" class="opt${st.bad===id?" wrong":st.out&&st.out.includes(id)?" out":""}"${st.out&&st.out.includes(id)?" disabled":""} data-act="tnTry" data-k="${id}">“${esc(tnOf(id).b)}”</button>`).join("")}</div>${st.sel&&wait.length>2&&!(st.out||[]).length?helpRow(`<button type="button" class="link" data-act="tnRule">Rule out ${wait.length>3?"two":"one"}</button>`):""}`
    :`<div class="row"><button type="button" class="btn pri" data-act="tnNext">${st.r+1>=rounds?"Finish":"Next sheet"}</button></div>`}
   </section>`};
-ACT.tnSel=b=>{const st=GS.thennow;st.sel=b.dataset.k;st.bad=st.just="";rerender();const n=$(".tn-wait button");if(n)n.focus({preventScroll:true})};
-ACT.tnTry=b=>{const st=GS.thennow;if(!st)return;if(b.dataset.k===st.sel){st.done[st.sel]=true;st.just=st.sel;st.bad="";st.sel=""}else{st.miss++;st.bad=b.dataset.k;st.just=""}
+ACT.tnRule=()=>{const st=GS.thennow,w=$$(".tn-wait button").map(b=>b.dataset.k).filter(k=>k!==st.sel);st.out=shuffle(w).slice(0,w.length>2?2:1);rerender()};
+ACT.tnSel=b=>{const st=GS.thennow;st.out=null;st.sel=b.dataset.k;st.bad=st.just="";rerender();const n=$(".tn-wait button");if(n)n.focus({preventScroll:true})};
+ACT.tnTry=b=>{const st=GS.thennow;if(!st)return;if(b.dataset.k===st.sel){st.done[st.sel]=true;st.just=st.sel;st.out=null;st.bad="";st.sel=""}else{st.miss++;st.bad=b.dataset.k;st.just=""}
   rerender();const n=$(".tn .tn-wait button, .tn [data-act=\"tnNext\"]");if(n)n.focus({preventScroll:true})};
 ACT.tnNext=()=>{const st=GS.thennow;st.r++;st.sel=st.just="";if(st.r>=Math.floor(TN_L.length/TN_N)){const p=nb("play.thennow")||{};nbSet("play.thennow",{best:p.best==null?st.miss:Math.min(p.best,st.miss)});save()}rerender();window.scrollTo(0,0)};
 
@@ -49,11 +50,10 @@ VIEW_GAMES.chain=()=>{
     <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="chain">Play again</button>${goBtn("games.review","Review today")}${goBtn("games","All games")}</div></section>${nowUse("who")}`}
   const it=ITEMS[st.q[st.i%st.q.length]];
   return `${gameHead("Break the chain","Marley says that Scrooge has a chain of his own. Each right answer breaks a link. Each wrong one forges another.")}
-  <section class="panel flat lk">${pic}<p class="lk-n" aria-live="polite"><b>${st.links}</b> link${st.links===1?"":"s"} left</p>
-   ${itemHTML(it,st,"lkgAns",`<div class="row"><button type="button" class="btn pri" data-act="lkgNext">${st.links<=0?"Take it off":"Next question"}</button></div>`)}</section>`};
+  <section class="panel flat lk">${gtable(`${pic}<p class="lk-n" aria-live="polite"><b>${st.links}</b> link${st.links===1?"":"s"} left</p>`,`${itemHTML(it,st,"lkgAns",`<div class="row"><button type="button" class="btn pri" data-act="lkgNext">${st.links<=0?"Take it off":"Next question"}</button></div>`,true)}`)}</section>`};
 ACT.lkgAns=b=>{const st=GS.chain;if(!st||st.ans!=null)return;const it=ITEMS[st.q[st.i%st.q.length]],ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;st.ok=ok;st.asked++;
   if(ok){st.links--;st.right++;st.fx="off"}else{st.fx=st.links<CH_MAX?"on":"";st.links=Math.min(CH_MAX,st.links+1);st.q.splice(Math.min(st.q.length,(st.i%st.q.length)+5),0,it.id)}
-  mark(it.id,ok);toastQ(ok?"right":"wrong");rerender();const n=$('[data-act="lkgNext"]');if(n)n.focus({preventScroll:true})};
+  mark(it.id,ok);rerender();const n=$('[data-act="lkgNext"]');if(n)n.focus({preventScroll:true})};
 ACT.lkgNext=()=>{const st=GS.chain;st.fx="";if(st.links<=0){st.over=true;const p=nb("play.chain")||{};nbSet("play.chain",{best:p.best?Math.min(p.best,st.asked):st.asked,plays:(p.plays||0)+1});bump("chain");save();toastQ("done")}
   st.i++;st.ans=null;rerender()};
 gameCards.push(["chain","Break the chain","Ten links to break. Right answers snap one, wrong ones forge another.",()=>chPool().length>=CH_N+4,()=>{const b=best("chain","best");return b?"Best: "+b+" questions":""}],

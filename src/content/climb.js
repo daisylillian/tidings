@@ -1,0 +1,10 @@
+/* The six levels as a flight of steps (Exam room): the same idea about one line, written six times, each a level better. up is what to do to reach the next step.
+   Written for this guide. AQA gives a level to a whole answer, never to one sentence, and the page says so. The words of the levels themselves are in LEVELS (exam.js). */
+const CLIMB=[
+{t:"Scrooge is lonely and he is mean to people.",did:"Simple. It is true, and nothing proves it.",up:"Prove it. Add the words from the novella."},
+{t:"Scrooge is lonely. Dickens uses a simile when he says he is “solitary as an oyster”.",did:"Supported. There is a quotation, and the method has a name.",up:"Say what the words do. ‘This suggests’ and ‘because’ turn a quotation into an explanation."},
+{t:"The simile “solitary as an oyster” suggests that Scrooge has shut himself away, because an oyster lives inside a shell.",did:"Explained. We hear what the comparison means.",up:"Stay with one word, and join it to another moment."},
+{t:"“Solitary” means alone, but the oyster makes it Scrooge’s own doing: he keeps the shell shut. We see it happen when he turns down Fred’s invitation in the same stave.",did:"Clear. One word is looked at closely, and a second moment backs it up.",up:"Ask what else it could suggest. ‘Perhaps’ lets you offer a second idea."},
+{t:"The simile is not as hopeless as it sounds. An oyster can be opened, and may have a pearl inside, so perhaps Dickens is preparing us for a change even while the narrator makes fun of him.",did:"Thoughtful. It finds a second meaning, and one that matters later in the novella.",up:"Say what Dickens is doing with the whole book, and why it mattered in 1843."},
+{t:"Dickens builds Scrooge out of hard, shut things, “flint” and “an oyster”, so that his coldness looks like nature. Then he spends five staves proving that it is only habit. For readers in 1843 that is the point: if a man like this can open, nobody can say that the poor must wait because the rich will never change.",did:"Convincing. One argument runs through the words, the shape of the book and its time.",up:""}
+];

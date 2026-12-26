@@ -1,0 +1,5 @@
+/* Round thirty-eight: the six sentences beside their slides */
+.six-g .six-p svg{display:block;width:100%;height:auto}.six-g .six-p .slide{display:block;border:1px solid var(--rule-2)}
+@media screen and (min-width:760px){.six-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px;max-width:none;padding-left:0}.six-g li{display:block;max-width:none}.six-g .six-p{display:block;margin:0 0 8px}}
+@media screen and (max-width:759px){.six-g .six-p{float:right;width:44%;margin:4px 0 6px 12px}.six-g li::after{content:"";display:block;clear:both}}
+@media print{.six-p{display:none!important}}

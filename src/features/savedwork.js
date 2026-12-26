@@ -79,7 +79,7 @@ function swCount(k,v){if(v==null||v==="")return 0;const kind=swRule(k)[1];
 function swProbe(){try{const L=localStorage;L.setItem("td-sw-probe","1");L.removeItem("td-sw-probe");return "ok"}catch(e){return e&&e.name==="QuotaExceededError"?"full":"blocked"}}
 function swCollect(){const o={};try{const L=localStorage;for(let i=0;i<L.length;i++){const k=L.key(i);if(swAllowed(k)){const v=L.getItem(k);if(v!=null)o[k]=v}}}catch(e){}return o}
 /* the page saves a moment after a change (saveSoon): write anything waiting before reading, importing or undoing */
-function swFlush(){try{clearTimeout(svT);save()}catch(e){}}
+function swFlush(){try{saveStop();save()}catch(e){}}
 const SWS={st:swProbe(),file:null,picks:{},ret:null,dl:null,undoAsk:false,busy:false,failed:false,warnHidden:false};
 if(SWS.st==="full"&&!Object.keys(swCollect()).length)SWS.st="blocked";
 
@@ -182,14 +182,14 @@ function swUndo(){swFlush();const u=swObj(lsGet("td-sw-undo")||"");if(!u||!u.bef
  catch(e){swSay("undo","Sorry, the undo didn’t finish. Try again, or ask your teacher.",true);return}
  swReload("undone",0)}
 /* reload so every part of the page reads the new work (the page must not write its old copy back first); come back to the same place */
-function swReload(m,n){clearTimeout(svT);try{localStorage.setItem("td-sw-return",JSON.stringify({at:Date.now(),h:location.hash||"#home",y:Math.round(scrollY),m,n}))}catch(e){}
+function swReload(m,n){saveStop();svOff=true;try{localStorage.setItem("td-sw-return",JSON.stringify({at:Date.now(),h:location.hash||"#home",y:Math.round(scrollY),m,n}))}catch(e){}
  location.reload();
  setTimeout(()=>{SWS.busy=false;swSay(m==="undone"?"undo":"in","Done. Reload the page to see all of it in place.")},1500)}
 
 /* ---------- the dialogue ---------- */
 const SW_NAMES={"td-set":"Settings","td-u-saved":"Kept lines","td-u-words":"Terms","td-u-eggs":"Secrets found","td-u-studied":"Staves read","td-u-rc":"Review records",
  "td-u-notes":"Your notes and games","td-u-ex":"Notes on quotations","td-u-steps":"Step by step","td-u-plan":"Plans","td-u-bookNotes":"Notes on kept lines","td-u-self":"Self-assessment"};
-const SW_SET={show:"Show level",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",rate:"Reading speed",chosen:"Show chosen",present:"Present",recall:"Recall",sound:"Sound",rung:"Bell rung",lastAct:"Last stave opened",morning:"Morning",year:"Class",timed:"Timed tasks",first:"First reading",cnotes:"Content notes",big:"Bigger buttons",spacing:"Line and letter spacing",contrast:"High contrast",curtainCall:"All the year unlocked",exl:"Quote explosion help"};
+const SW_SET={show:"Show level",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",rate:"Reading speed",chosen:"Show chosen",present:"Present",recall:"Recall",sound:"Sound",rung:"Bell rung",lastAct:"Last stave opened",morning:"Morning",year:"Class",timed:"Timed tasks",first:"First reading",cnotes:"Content notes",big:"Bigger buttons",spacing:"Line and letter spacing",contrast:"High contrast",curtainCall:"All the year unlocked",exl:"Quote explosion help",words:"Word help"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k,path){const base=SW_NAMES[k]||k;path=path||[];if(!path.length)return base;
  if(k==="td-set")return base+" · "+(SW_SET[path[0]]||path[0]);

@@ -1,10 +1,51 @@
-/* Fill the gap: a word to take out of a bank line (the word must be in the quotation). */
+/* Fill the gap: a word to take out of a bank line (the word must be in the quotation), three words that would also make sense there
+   (near), and what Dickens's own word does that they would not (why). */
 const GAPLINES=[
-{qid:"q04",word:"oyster"},{qid:"q07",word:"coal"},{qid:"q11",word:"surplus"},{qid:"q12",word:"cheap"},{qid:"q15",word:"forged"},
-{qid:"q16",word:"business"},{qid:"q22",word:"solitary"},{qid:"q31",word:"golden"},{qid:"q32",word:"Gain"},{qid:"q35",word:"Plenty’s"},
-{qid:"q38",word:"ribbons"},{qid:"q40",word:"Eked"},{qid:"q44",word:"crutch"},{qid:"q47",word:"brightness"},{qid:"q50",word:"Want"},
-{qid:"q54",word:"shrouded"},{qid:"q59",word:"unwept"},{qid:"q61",word:"merciless"},{qid:"q66",word:"courses"},{qid:"q68",word:"honour"},
-{qid:"q70",word:"feather"},{qid:"q74",word:"let"},{qid:"q76",word:"coal-scuttle"},{qid:"q77",word:"second"}];
+{qid:"q03",word:"covetous",near:["jealous", "careful", "grumpy"],why:"Covetous means greedy for what belongs to other people. After five words about gripping, it says what the hands are gripping for."},
+{qid:"q04",word:"oyster",near:["island", "owl", "icicle"],why:"An oyster shuts itself in. The word suggests that Scrooge has closed himself, and that something might still be inside."},
+{qid:"q05",word:"cold",near:["anger", "winter", "darkness"],why:"The cold is within him. Dickens puts the weather inside Scrooge, so no fire can warm him."},
+{qid:"q06",word:"stopped",near:["greeted", "robbed", "noticed"],why:"To stop someone in the street is the smallest kind of friendliness, and nobody offers Scrooge even that."},
+{qid:"q07",word:"coal",near:["candle", "match", "ember"],why:"One coal can be counted. The word makes Bob’s cold something that Scrooge measures out."},
+{qid:"q08",word:"forgiving",near:["cheerful", "festive", "peaceful"],why:"Forgiving matters later. Fred has a good deal to forgive Scrooge, and he does it in Stave 5."},
+{qid:"q09",word:"fellow-passengers",near:["strangers", "neighbours", "travellers"],why:"Passengers share one journey and one end. The word makes rich and poor equal."},
+{qid:"q11",word:"surplus",near:["poorest", "idle", "hungry"],why:"Surplus is a word for goods left over. It turns people into stock in a warehouse."},
+{qid:"q12",word:"cheap",near:["pleasant", "restful", "safe"],why:"Scrooge likes the dark because it costs nothing. One word shows how he values everything."},
+{qid:"q14",word:"heavy",near:["empty", "golden", "broken"],why:"The purses that once made Marley powerful now weigh him down."},
+{qid:"q15",word:"forged",near:["bought", "carried", "earned"],why:"To forge is to make with hammer and fire. Marley made the chain himself, link by link."},
+{qid:"q16",word:"business",near:["burden", "duty", "family"],why:"Marley takes Scrooge’s favourite word and gives it a new meaning: people were the work he should have done."},
+{qid:"q17",word:"poor",near:["holy", "distant", "simple"],why:"The star led to a poor home. Marley could have been led to one too."},
+{qid:"q19",word:"clear",near:["cold", "golden", "sudden"],why:"Clear light lets you see. This Spirit makes Scrooge look at his past as it was."},
+{qid:"q20",word:"worldly",near:["greedy", "careless", "foolish"],why:"Worldly hands care about money and position. The Spirit suggests that this is what puts the light of memory out."},
+{qid:"q22",word:"solitary",near:["sickly", "clever", "sleeping"],why:"Solitary was the word for Scrooge in Stave 1 too: “solitary as an oyster”. The boy helps to explain the man."},
+{qid:"q26",word:"kinder",near:["richer", "happier", "quieter"],why:"Fan’s news is that a hard father has changed. If he can, perhaps his son can."},
+{qid:"q27",word:"heart",near:["family", "smile", "fortune"],why:"Scrooge’s sister had what he has lost. The Spirit says it to the man who has just turned her son away."},
+{qid:"q29",word:"power",near:["money", "duty", "chance"],why:"Scrooge sees that an employer has power over people’s happiness, and he is an employer himself."},
+{qid:"q31",word:"golden",near:["false", "wooden", "heathen"],why:"A golden idol is worshipped for its price. Belle says that money has taken her place."},
+{qid:"q32",word:"Gain",near:["Greed", "Pride", "Fear"],why:"With its capital letter, Gain sounds like a person or a god. It has taken hold of him."},
+{qid:"q35",word:"Plenty’s",near:["Triton’s", "Winter’s", "Mercy’s"],why:"The horn of Plenty is always full. The Spirit’s light comes with enough for everybody."},
+{qid:"q36",word:"rust",near:["time", "age", "moss"],why:"The empty sheath is rusty. There has been peace for so long that nobody has needed a sword."},
+{qid:"q38",word:"brave",near:["bright", "smart", "pretty"],why:"Brave could mean showy when Dickens was writing. A reader now hears courage in it as well, and both suit Mrs Cratchit."},
+{qid:"q40",word:"Eked",near:["Set", "Filled", "Spread"],why:"To eke out is to make a little go a long way. The verb shows the care behind the feast."},
+{qid:"q41",word:"golden",near:["silver", "crystal", "royal"],why:"The Cratchits share two tumblers and a cup without a handle. Gold is what Scrooge loves, and they are happy without it."},
+{qid:"q44",word:"crutch",near:["cradle", "chair", "coat"],why:"The small object stands for the child. We see the crutch without him, and we understand."},
+{qid:"q47",word:"brightness",near:["darkness", "lightning", "moonlight"],why:"Even two men in a lighthouse make a little light for others. Light and kindness go together all through the book."},
+{qid:"q49",word:"wolfish",near:["wicked", "wild", "ghostly"],why:"Hunger has made the children like animals. The word is frightening, and the blame is not theirs."},
+{qid:"q50",word:"Want",near:["Greed", "Crime", "Hunger"],why:"Want means going without what you need. Dickens makes it a girl who can look back at us."},
+{qid:"q51",word:"erased",near:["believed", "copied", "finished"],why:"What is written can still be rubbed out. The warning leaves room for change."},
+{qid:"q53",word:"gravely",near:["swiftly", "kindly", "proudly"],why:"Gravely means seriously, and it has a grave inside it. The visit will end at one."},
+{qid:"q54",word:"shrouded",near:["dressed", "hidden", "folded"],why:"A shroud is the cloth a body is buried in. The word hints at what this Spirit has come to show."},
+{qid:"q57",word:"cheap",near:["quiet", "early", "grand"],why:"Scrooge liked darkness because it was cheap. Now the word is used about his own funeral."},
+{qid:"q59",word:"unwept",near:["unburied", "unknown", "unpaid"],why:"Three words beginning with ‘un’ count what is missing. Nobody cries for this man."},
+{qid:"q61",word:"merciless",near:["careful", "wealthy", "patient"],why:"The word is used about a man who has just died. The couple had asked him for a week more to pay."},
+{qid:"q66",word:"courses",near:["staves", "roads", "habits"],why:"A course is the path a life is following. Leave the path, and the end changes."},
+{qid:"q68",word:"honour",near:["remember", "celebrate", "enjoy"],why:"To honour something is to act by it. Scrooge promises more than a happy day."},
+{qid:"q70",word:"feather",near:["snowflake", "child", "bird"],why:"Marley warned him of a chain as heavy and as long as his own. Now he weighs nothing."},
+{qid:"q74",word:"let",near:["ask", "bring", "invite"],why:"He asks permission. The man who shut everyone out now stands at a door and waits."},
+{qid:"q75",word:"struggling",near:["charming", "hungry", "growing"],why:"Struggling shows that he has noticed how hard the family works to get by. In Stave 1 he spoke of idle people."},
+{qid:"q76",word:"coal-scuttle",near:["inkwell", "candle", "overcoat"],why:"In Stave 1 Scrooge kept the coal-box in his own room. Now he sends Bob to buy a scuttle of his own."},
+{qid:"q77",word:"second",near:["better", "richer", "kinder"],why:"Tiny Tim has a father already. Second says that Scrooge joins the family and does not take Bob’s place."},
+{qid:"q78",word:"laughed",near:["ached", "melted", "sang"],why:"People laughed at the change in him, and he let them. The laughter that matters is inside."}
+];
 
 /* Which character are you? (games.quiz): for fun, not a test. people are the possible results; w weights an answer
    towards them; never is someone who is never a result, with joke shown when a pupil leans that way. */

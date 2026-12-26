@@ -32,7 +32,6 @@ svg.st path{fill-rule:evenodd}
 .sy-ledger,.sy-book,.sy-books,.sy-tree,.sy-wreath{--wash:var(--wa-cloth)}
 .sy-house{--wash:var(--wa-brick)}
 .sy-nightcap,.sy-scarf,.sy-quill,.sy-paper,.sy-envelope,.sy-card,.sy-calendar,.sy-blackout,.sy-review{--wash:var(--wa-cream)}
-.st .qdoor{--wash:#47664f}.st .qpanel{--wash:#56775d}
 /* the plates have no glow behind them; only the stave covers and the title page keep the lamplight */
 .st-plate:not(.st-act):not(.st-cover) .qglo{display:none}
 /* a dusk plate (the stave covers, the title page): a washed winter sky instead of the paper */

@@ -1,0 +1,79 @@
+/* THE BOARD. Sizes follow the width of the board, so a line fills a projector and still fits a phone: --b1 to read, --b2 to ask, --b3 for the line itself. */
+.board{container-type:inline-size;padding:clamp(14px,2vw,30px)}
+.board>*{--b1:clamp(1.08rem,1.95cqi,2.5rem);--b2:clamp(1.35rem,2.9cqi,3.8rem);--b3:clamp(1.5rem,3.7cqi,5rem)}
+.board :is(p,li,dd,.xp-note){line-height:1.38}.board>p,.board-q li,.board dd,.board .xb-rv p,.bd-cold p,.board .tm-s,.board .tm p,.board .tm-t p,.board .model-text{font-size:var(--b1);max-width:none}
+.board .board-big{font-size:var(--b2)!important;line-height:1.26;margin:0 0 .5em;max-width:34em;text-wrap:balance}.board .note{font-size:clamp(1rem,1.5cqi,1.9rem);max-width:none;margin:.6em 0;color:color-mix(in oklab,var(--board-ink),var(--board) 16%)}
+.board .lh{color:#e9c777;font-size:clamp(1.02rem,1.5cqi,1.8rem);margin:0 0 .25em}
+.board-q{padding-left:1.4em;margin:0}.board-q li{margin-bottom:.7em}.board-q li>p{margin:0 0 .2em}
+.board .btn.lens{background:none;border-color:var(--board-ink);color:var(--board-ink)}.board .btn.lens:hover{background:var(--board-ink);color:var(--board)}
+.board .iq{text-decoration-color:color-mix(in oklab,var(--board-ink),transparent 60%)}
+/* a covered answer says so, and its width gives nothing away */
+.board .cover.force:not(.shown){position:relative;min-width:min(100%,15em);min-height:1.6em}.board .cover.force:not(.shown)::before{content:"Tap to show";position:absolute;inset:0;display:grid;place-items:center;font:italic max(13px,.62em)/1 var(--f-hand);color:#4a3a1c}
+.board .xb-rv{gap:12px 40px;margin:14px 0}.board .xb-rv p{margin:0 0 .4em}.board .xb-rv .cover{display:inline-block;margin-bottom:8px}
+/* the line, with its picture */
+.bd-line{display:grid;gap:16px 40px;align-items:center;margin:14px 0}@container (min-width:760px){.bd-line.pic{grid-template-columns:minmax(0,36%) minmax(0,1fr)}}
+.bd-pic{border:5px solid #5b3418}.bd-q{font-family:var(--f-poster);font-size:var(--b3)!important;line-height:1.2!important;margin:0 0 .6em;text-wrap:balance;max-width:none}.bd-q.sm{font-size:var(--b2)!important;margin:0}
+.bd-qa{margin:0;display:grid;gap:12px}.bd-qa dt{color:#e9c777;font-size:clamp(1.02rem,1.5cqi,1.8rem)}.bd-qa dd{margin:2px 0 0}
+.bd-do{list-style:none;padding:0;counter-reset:d}.bd-do li{counter-increment:d}.bd-do li>p:first-child::before{content:counter(d)". ";color:#e9c777}.bd-do li{border-top:1px solid color-mix(in oklab,var(--board-ink),transparent 75%);padding-top:.45em;margin-bottom:.45em}.bd-do li:first-child{border-top:0;padding-top:0}
+@container (min-width:900px){.bd-do li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px 30px;align-items:center}.bd-do li:not(:has(>p+p)){grid-template-columns:1fr}.bd-two{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px}.bd-two li{margin:0}}
+.bd-two .note{margin:.2em 0}
+/* hinge: four tiles, a count of hands, then the reasons */
+.bd-opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}@container (min-width:760px){.bd-opts{grid-template-columns:1fr 1fr}}
+.bd-opts li{display:flex;flex-direction:column}.bd-opts button{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;font-size:var(--b1);line-height:1.3;color:inherit;background:color-mix(in oklab,var(--board),#fff 8%);border:1px solid color-mix(in oklab,var(--board-ink),transparent 55%);padding:.6em .7em;cursor:pointer}.bd-opts button:hover{border-color:var(--board-ink)}
+.bd-opts b{font-family:var(--f-poster);font-weight:500;font-size:1.7em;line-height:1;color:#e9c777}.bd-opts em{font-style:normal;font-family:var(--f-poster);font-size:1.6em;line-height:1;min-width:1.1em;text-align:right}
+.bd-opts .right button{background:#f1e6cf;color:#1b2620;border-color:#f1e6cf}.bd-opts .right b{color:#8c1f27}.bd-opts .wrong button{opacity:.72}.bd-opts li>p{margin:.35em 0 0;font-size:clamp(1rem,1.5cqi,1.8rem)}
+/* the debate line: a rope from end to end, and a figure for everyone who stands on it */
+.bd-deb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:10px 0 6px;position:relative}.bd-deb button{display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(120px,13cqi,250px);font:inherit;color:inherit;background:none;border:0;border-left:1px dashed color-mix(in oklab,var(--board-ink),transparent 70%);padding:6px 4px 4px;cursor:pointer}.bd-deb button:first-child{border-left:0}.bd-deb button:hover{background:color-mix(in oklab,var(--board),#fff 7%)}
+.bd-crowd{display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:0 2px;padding-bottom:0;border-bottom:4px solid #cda25a;margin:0 -4px 6px}.bd-crowd svg{width:clamp(15px,2.5cqi,46px);height:auto;display:block}.bd-crowd svg:last-child{animation:bdin .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bdin{from{transform:translateY(-14px);opacity:0}}
+.bd-deb b{font-weight:500;font-family:var(--f-poster);font-size:clamp(.92rem,1.75cqi,2.1rem);line-height:1.12}.bd-deb small{font-size:clamp(.9rem,1.3cqi,1.5rem);min-height:1.3em}.bd-push{font-family:var(--f-hand);font-style:italic}
+/* cold call: a face, a question in five sizes, and a hat of seat numbers */
+.bd-cold{display:grid;gap:18px 40px;align-items:center}@container (min-width:760px){.bd-cold{grid-template-columns:minmax(0,20cqi) minmax(0,1fr) minmax(0,17cqi)}}
+.bd-face .mount{display:block;width:100%;max-width:300px;margin:0;transform:none}.bd-face svg{width:100%;height:auto;display:block}.bd-name{font-family:var(--f-poster);color:#e9c777;margin:0 0 .3em!important;font-size:var(--b1)}.bd-cold .cover,.bd-cold .cover-in{margin-bottom:0}
+.bd-hat{text-align:center}.bd-hat svg{display:block;width:min(100%,250px);height:auto;margin:0 auto 8px;overflow:visible}.bd-hat text{font-family:var(--f-poster);font-size:46px;fill:#8c1f27}.bd-card{transform:translateY(86px)}.bd-card.up{transform:none}.bd-card[data-new]{animation:bdup .7s cubic-bezier(.3,1.35,.5,1)}@keyframes bdup{from{transform:translateY(86px)}}
+.bd-hat label{display:block;margin-top:8px;color:color-mix(in oklab,var(--board-ink),var(--board) 16%)}.bd-hat .inp{width:4.4em;min-height:32px;padding:2px 6px;display:inline-block}
+/* the timer: a candle as tall as the time left */
+.bd-time{display:grid;gap:14px 40px;grid-template-columns:clamp(54px,11cqi,150px) minmax(0,1fr);align-items:end}.bd-wax{position:relative;height:clamp(220px,34cqi,520px);border-bottom:8px solid #cda25a;margin:36px 0 0;border-radius:0 0 40% 40%/0 0 10px 10px}
+.bd-wax::before{content:"";position:absolute;inset:auto 16% 0;height:calc(var(--p)*88%);background:linear-gradient(90deg,#d9c79b,#f6ecd4 30%,#efe3c2 70%,#cdb98a);border-radius:10px 6px 0 0/8px 10px 0 0;transition:height 1s linear}.bd-wax i{position:absolute;left:50%;bottom:calc(var(--p)*88% - 4px);width:42%;transform:translateX(-50%);transition:bottom 1s linear}.bd-wax i svg{display:block;width:100%;transform-origin:50% 100%;animation:lsfl 2.6s ease-in-out infinite alternate}
+.bd-wax[style*="--p:0.0000"] i,.bd-wax[style*="--p: 0.0000"] i,.bd-wax[style*="--p:0;"] i{opacity:0}
+.bd-clock{font-family:var(--f-poster)!important;font-size:clamp(4.4rem,20cqi,22rem)!important;line-height:1!important;letter-spacing:0!important;font-variant-numeric:tabular-nums;margin:.05em 0 .1em}.bd-clock.low{color:#f0b9a5}.bd-job{width:100%;font-family:var(--f-poster);font-size:var(--b2);background:none!important;border:0!important;border-bottom:1px solid color-mix(in oklab,var(--board-ink),transparent 60%)!important;color:var(--board-ink)!important;padding:4px 0!important}.bd-job::placeholder{color:color-mix(in oklab,var(--board-ink),transparent 45%)}
+/* bingo */
+.bd-bingo{display:grid;gap:18px 40px;align-items:center}@container (min-width:760px){.bd-bingo{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.bingo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#5b3418;padding:5px}.bingo-cell{min-height:clamp(66px,10.5cqi,170px);border:0;background:#f6ecd4;color:#1b2620;font-family:var(--f-poster);font-size:clamp(.95rem,1.75cqi,2.2rem);line-height:1.12;padding:6px;cursor:pointer;position:relative}.bingo-cell:hover{background:#fffaf0}.bingo-cell.on{background:#a5342f;color:#fff6e6}.bingo-cell.won{background:#2f6b48;color:#fff6e6;animation:bdin .4s ease-out}
+.bg-set{display:none}
+/* the others, at the board's sizes */
+.board .xp-core{font-size:clamp(1rem,1.5cqi,1.8rem)}.board .xp-p{display:none}.board .xp-h{font-size:clamp(1.05rem,1.7cqi,2rem)}.board .xp-note{font-size:clamp(1rem,1.5cqi,1.8rem);margin:0}.board-xp .xp-q .board-big{font-family:var(--f-poster);font-style:normal;font-size:var(--b2)!important;margin:0}
+.board .cw-w{font-size:clamp(2.6rem,8.4cqi,9rem)}.board .cw-w li:nth-child(2){color:#e9c777}.board .cw-h{font-size:var(--b1)}.board .tq-w th{font-size:clamp(.92rem,1.7cqi,2rem);color:#e9c777}.board .tq-w button{min-height:clamp(52px,6.6cqi,120px)}.board .tq-br i{width:clamp(12px,1.5cqi,26px);height:clamp(12px,1.5cqi,26px)}
+.board .tm .board-big{max-width:none}.board .pq-focus{margin:10px 0}.board .pq-q{font-size:var(--b1)!important;line-height:1.35}.board .pq-focus.board-big .pq-q{font-size:var(--b2)!important;line-height:1.24}.board .ao-notes{font-size:clamp(1rem,1.45cqi,1.8rem);margin:.7em 0 0}.board .ao-tag{font-size:.72em;color:#e9c777}.board .qchip{font-size:clamp(1rem,1.5cqi,1.8rem)}.board .board-quote .q-text{font-size:var(--b1)!important}
+.board :is(.btn,.seg button,select),.bd-bar :is(select,.btn){font-size:clamp(.95rem,1.12cqi,1.45rem)}.board .bd-job{font-size:var(--b2)}
+/* board mode: the board is the screen. A slim bar on top changes the board without leaving */
+.bd-bar{display:none}html[data-boardmode] .bd-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 14px}.bd-bar label{display:flex;gap:8px;align-items:center}html[data-boardmode] .bd-bar .board-exit{position:static}
+html[data-boardmode][data-view="classroom"] #main{max-width:none!important;padding:0!important;margin:0}html[data-boardmode] #v-classroom{max-width:none;padding:0!important;margin:0}html[data-boardmode] #eggcard{display:none!important}
+html[data-boardmode] #v-classroom .board{min-height:calc(100vh - 54px)}.board>*{flex:none}#board:fullscreen,html[data-boardmode] #v-classroom .board{display:flex;flex-direction:column;justify-content:safe center;border-width:12px}#board:fullscreen{overflow:auto}
+html[data-boardmode] .board>.row:last-child,#board:fullscreen>.row:last-child{margin-top:auto;padding-top:14px}html[data-boardmode] .board>:last-child:not(.row){margin-bottom:auto}html[data-boardmode] .board>:first-child{margin-top:auto}html[data-boardmode] .board>:is(.qf-f,.row):first-child{margin-top:0}html[data-boardmode] .board>:is(.qf-f,.row):first-child+*{margin-top:auto}
+html[data-calm] :is(.bd-wax i svg,.bd-card,.bd-crowd svg,.bingo-cell){animation:none!important}html[data-calm] :is(.bd-wax::before,.bd-wax i){transition:none}
+@media (prefers-reduced-motion:reduce){.bd-wax i svg,.bd-card,.bd-crowd svg,.bingo-cell{animation:none!important}.bd-wax::before,.bd-wax i{transition:none}}
+@media (max-width:640px){.bd-deb b{font-size:.8rem;hyphens:auto}.bd-face .mount{max-width:120px}.bd-face{order:-1}.board{padding:12px}.bd-hat svg{width:150px}}
+@media print{html[data-printing="bingoset"] #board{display:none!important}html[data-printing="bingoset"] .bg-set{display:grid!important;grid-template-columns:1fr 1fr;gap:6mm 6mm}.bg-c{break-inside:avoid;height:84mm;display:flex;flex-direction:column;gap:2mm}.bg-c:nth-child(6n):not(:last-child){break-after:page}.bg-c>b{font:500 11pt var(--f-poster)}.bg-c>div{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);border:1pt solid #000}.bg-c span{display:grid;place-items:center;text-align:center;border:.5pt solid #000;padding:1mm;font-size:10.5pt;line-height:1.15;overflow-wrap:anywhere}}
+/* small screens and dark lighting */
+.bd-cold,.bd-bingo{grid-template-columns:minmax(0,1fr)}.board .seg{flex-wrap:wrap;max-width:100%}.board .seg button{white-space:nowrap}
+@container (min-width:760px){.bd-cold{grid-template-columns:minmax(0,20cqi) minmax(0,1fr) minmax(0,17cqi)}.bd-bingo{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+:root:is([data-theme="fog"],[data-theme="dark"]) .board .cover.force:not(.shown)::before{color:#eadfc6}@media (prefers-color-scheme:dark){:root:not([data-theme]) .board .cover.force:not(.shown)::before{color:#eadfc6}}
+.board .model-text{background-image:none!important;border-top:0;padding-top:0}.board .model::before,.board .model::after{display:none}.bd-opts{align-items:start}
+html[data-boardmode] .bd-bar{height:54px;box-sizing:border-box}
+@media (max-width:640px){.bingo-cell{font-size:.8rem;padding:4px 2px}.board .bd-job{font-size:1.1rem}.bd-face{margin:0}}
+/* a whole lesson on the board: the screen is the board, and the writing grows to match */
+html[data-boardmode][data-view="lesson"] #main{max-width:none!important;padding:0!important}html[data-boardmode] #v-lesson{padding:0!important;margin:0}html[data-boardmode] #v-lesson .ls-b{min-height:100vh;box-sizing:border-box;border-width:12px;padding:0 clamp(20px,2.4vw,48px) 20px}html[data-boardmode][data-view="lesson"] .board-exit{top:18px;right:clamp(28px,3.2vw,62px);background:var(--board);color:var(--board-ink);border-color:color-mix(in oklab,var(--board-ink),transparent 60%)}html[data-boardmode] #v-lesson .ls-b{padding-top:62px}html[data-boardmode] #v-lesson .ls-c{margin-top:0}
+html[data-boardmode] .ls-in{margin-block:auto}html[data-boardmode] .ls-in>:last-child{margin-bottom:0}
+html[data-boardmode] .ls-b{--b1:clamp(1.1rem,2.25cqi,3rem);--b2:clamp(1.4rem,3.5cqi,4.6rem)}html[data-boardmode] .ls-big{font-size:var(--b2)}html[data-boardmode] :is(.ls-v,.ls-b .board-q li){font-size:var(--b1)}html[data-boardmode] .ls-ln{font-size:clamp(1.2rem,2.5cqi,3.2rem)}
+html[data-boardmode] .ls-ways b{font-size:clamp(1.2rem,2.5cqi,3.2rem)}html[data-boardmode] .ls-ways p{font-size:clamp(1.05rem,1.95cqi,2.5rem);line-height:1.36}html[data-boardmode] :is(.ls-say,.ls-nudge,.ls-t summary,.ls-b .lh){font-size:clamp(1.05rem,1.75cqi,2.2rem)}html[data-boardmode] .ls-tx{font-size:clamp(1.1rem,2.05cqi,2.6rem);max-width:none}
+html[data-boardmode] .ls-c{height:clamp(46px,4.2cqi,80px)}html[data-boardmode] .ls-c button b{font-size:clamp(.92rem,1.3cqi,1.6rem)}html[data-boardmode] .ls-c button span{font-size:clamp(.8rem,1.05cqi,1.3rem)}
+@media (min-width:900px){.ls-se .slide,.ls-sp{width:100%}}
+html[data-boardmode] .ls-b>*{flex:none}html[data-boardmode] .ls-b .quote .q-text{font-size:clamp(1.4rem,3cqi,4rem)!important}html[data-boardmode] .ls-b .quote{padding-top:0!important;border:0!important}
+
+/* the games: a hint for anyone stuck, and the harder second step */
+.gt-help{margin:10px 0 0;font-size:.98rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.gt-help .link{min-height:30px;font-size:1em}.gt-help small{font-size:1em}.gt-help:not(:has(button)) span:first-child{display:none}
+.opt.out,.btn.out{opacity:.36!important;text-decoration:line-through;border-style:dashed}.opt.out .opt-f{filter:grayscale(1)}
+.gt-two{margin-top:12px}.gt-when3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gt-when3 .opt{padding:0 0 8px;display:flex;flex-direction:column;gap:6px;overflow:hidden}.gt-when3 .opt span:last-child{padding:0 10px;line-height:1.25}.gt-when3 .slide{border-bottom:1px solid var(--rule-2)}@media (max-width:560px){.gt-when3{grid-template-columns:1fr}.gt-when3 .opt{display:grid;grid-template-columns:44% minmax(0,1fr);align-items:center;padding:0}}
+.gt-when{margin:8px 0 0}.pc-w.given{font-weight:600;color:var(--red)}.pc-no{opacity:.5}
+@media (max-width:560px){.gt .choices.faces,.choices.faces{grid-template-columns:repeat(2,minmax(0,1fr))}}

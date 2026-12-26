@@ -2,7 +2,9 @@
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["-"],act:["moments","key"],person:["about"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"],extract:["micro","tele"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["onstage","key"],person:["about","quotes"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five","matrix"],models:["paras"],write:["tools"],arcs:["warm"],trace:["thread","detail"],extract:["micro","tele"]};
+/* at Stretch the hard question is the section that stands open */
+const FOLD_STRETCH={act:["onstage","stretch"],person:["about","stretch"],idea:["stretch"]};
 const PNOTES=typeof PANEL_NOTES!=="undefined"?PANEL_NOTES:{};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
@@ -17,11 +19,16 @@ function foldPanels(r){
     sum.append(num,head);const note=PNOTES[r.v+"."+id]||PNOTES[id];
     if(note){const n=document.createElement("span");n.className="pn-note";n.textContent=note;sum.append(n)}
     d.append(sum);while(s.firstChild)d.append(s.firstChild);
-    d.open=id in st?st[id]:FOLD_OPEN[r.v]?FOLD_OPEN[r.v].includes(id):i<1;
-    d.addEventListener("toggle",()=>{st[id]=d.open;if(!d.open)d.classList.remove("opening")});
+    d.open=id in st?st[id]:r.v==="act"&&S.show===1?id==="onstage":S.show===3&&FOLD_STRETCH[r.v]?FOLD_STRETCH[r.v].includes(id):FOLD_OPEN[r.v]?FOLD_OPEN[r.v].includes(id):i<1;
+    const first=d.open;   /* only what the pupil opened or closed is remembered, so that changing the Show level can still open the section it is for */
+    d.addEventListener("toggle",()=>{if(id in st||d.open!==first)st[id]=d.open;if(!d.open)d.classList.remove("opening")});
     sum.addEventListener("click",()=>{if(!d.open)d.classList.add("opening")});   /* only a fold the pupil opens fades in */
     s.replaceWith(d);
   });
+  /* a run of four or more stands two to a row on a laptop while closed (c32-lever.css); an open one takes the full width */
+  if(!["act","home","extract"].includes(r.v))$$("#main details.panel").forEach(d=>{if(d.parentElement.classList.contains("folds"))return;
+    const run=[d];let n=d.nextElementSibling;while(n&&n.matches("details.panel")){run.push(n);n=n.nextElementSibling}
+    if(run.length<4)return;const w=document.createElement("div");w.className="folds";d.before(w);w.append(...run)});
   /* On this page: a jump to each section, then Open all and Close all, as in the sister books. The title page writes its own list. */
   const first=$("#main details.panel");
   if(!first||$("#main .pn-all"))return;
@@ -29,6 +36,6 @@ function foldPanels(r){
   const otp=$("#main .otp");
   if(otp){otp.insertAdjacentHTML("beforeend",ctl);return}
   /* Sections, then Open all and Close all, as on Hereafter: the numbered titles already show the shape of the page */
-  first.insertAdjacentHTML("beforebegin",`<div class="otp secbar"><span class="otp-l">Sections</span>${ctl}</div>`);
+  (first.closest(".folds")||first).insertAdjacentHTML("beforebegin",`<div class="otp secbar"><span class="otp-l">Sections</span>${ctl}</div>`);
 }
 ACT.foldAll=b=>{const open=b.dataset.v==="1";$$("#main details.panel").forEach(d=>{d.open=open})};

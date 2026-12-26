@@ -1,0 +1,22 @@
+/* ROUND TWENTY-FIVE: the phone. The top of every page is shorter, so that the page itself begins on the first screen */
+@media (max-width:640px){
+ /* where a page has its own row of tabs, that row is enough: the trail is still in My notebook */
+ .crumbs:has(+.subnav:not([hidden])){display:none!important}.crumbs:has(+.subnav:not([hidden]))+.subnav{padding-top:10px!important}.mast:has(.yr:not([hidden]))~.crumbs:has(+.subnav:not([hidden]))+.subnav{padding-top:26px!important}
+ .subnav{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}.subnav::-webkit-scrollbar{display:none}.subnav button{flex:none;white-space:nowrap}
+ html:not([data-view="home"]):not([data-view="steps"]) main{padding-top:14px!important}
+ .view>.head:not(.sbhead){margin:6px 0 12px!important;padding:0}.view>.head:not(.sbhead)>.h2{padding-right:40px;margin-bottom:0}
+ .view>.head.has-art{display:block}.view>.head.has-art>.page-art{float:right;width:34px!important;margin:4px 44px 0 8px!important}.view>.head.has-art>.h2{padding-right:0}
+ .view>.head>.lede{margin:6px 0 0;font-size:1rem;line-height:1.45;clear:none}
+ .bm-go{min-height:32px;margin:2px 0 0;padding:2px 0;border:0;background:none;text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:.22em}
+ .ribbon-mark{margin-top:6px}
+ /* the small hidden scrap sits after the crier's button, never on top of the words */
+ .view>.head{position:relative}.view>.head:not(.sbhead):has(>.scrap-wrap){padding-bottom:0!important}.view>.head:not(.sbhead)>.scrap-wrap{position:static!important;display:inline-block;margin-left:12px;vertical-align:middle}.view>.head:not(.sbhead) .scrap-note{top:100%;right:0}
+ .rd-pk-n{text-align:center!important;padding-inline:0!important}
+ /* the title page: a smaller door, so that the way in is on the first screen */
+ #v-home .bk-title{padding:32px 14px 18px}#v-home .bk-title .ribbon{width:24px;height:36px;right:18px}#v-home .bk-title .ribbon svg{width:18px;margin:0 auto;display:block}#v-home .bk-title .knock-btn{min-width:26px;min-height:26px}#v-home .bk-title .bk-door{width:120px!important;margin-inline:auto}#v-home .bk-title :is(.tp-prose,.pg-play){display:none}#v-home .bk-title .home-title{font-size:clamp(1.3rem,6.4vw,1.75rem)!important;padding:0;white-space:nowrap;margin-bottom:6px}#v-home .bk-title .tp-by{margin-bottom:10px}#v-home .bk-title .tp-meta{margin:0 44px}#v-home .bk-title .lamp{position:absolute;right:20px;bottom:18px;margin:0}#v-home .bk-title{position:relative}
+}
+/* Search: a small picture where there is one, the words found marked, and somewhere to start */
+.sres .s-i{flex:none;display:grid;place-items:center;width:34px;height:34px}.s-i :is(span,figure,svg),.s-go .s-i :is(span,figure,svg){display:block;width:100%!important;height:100%!important;min-width:0;margin:0}.sres mark{background:none;color:inherit;border-bottom:2px solid var(--gilt);padding:0}
+.sres .k{flex:none;padding-top:2px;width:8.4em}.sres .s-try{margin:4px 0 8px}.sres .s-did{margin:10px 0}.s-go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sres .s-go button{align-items:center;border:1px solid var(--rule-2);border-radius:2px;background:var(--card);padding:8px 10px}@media (max-width:520px){.s-go{grid-template-columns:1fr 1fr}.sres>button{flex-wrap:wrap;column-gap:8px;row-gap:0}.sres>button>.k{width:100%;padding:0}.sres>button>span:last-child{flex:1 1 0;min-width:0}}
+/* the box stays where it is while the list below it grows and shrinks */
+#sdlg[open]{margin-top:min(9vh,72px);max-height:calc(100vh - min(9vh,72px) - 16px)}

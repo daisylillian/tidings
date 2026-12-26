@@ -23,11 +23,11 @@ document.addEventListener("click",e=>{const w=e.target.closest&&e.target.closest
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const o=document.querySelector('.scrap[aria-expanded="true"]');if(!o)return;const back=o.parentNode.contains(document.activeElement);scrapsClose();if(back)o.focus()});
 /* the tree on the title page: twelve hooks, a found scrap on each it has earned, in the order they were listed */
 const SCR_HOOK=[[60,30],[46,48],[74,46],[38,66],[60,62],[84,64],[30,86],[50,82],[72,84],[92,86],[40,104],[80,104]];
-function scrapTree(){if(!SCR.length)return "";const g=scrGot(),n=SCR.filter(s=>g[s.id]).length,all=n===SCR.length;
+/* the inside of the tree's drawing (120 by 130): it stands beside the fire on the title page (ART.hearth) */
+function scrapTreeArt(){if(!SCR.length)return "";const g=scrGot(),n=SCR.filter(s=>g[s.id]).length,all=n===SCR.length;
   const orn=SCR.map((s,i)=>{const [x,y]=SCR_HOOK[i%SCR_HOOK.length];return g[s.id]?`<g class="scr-orn" transform="translate(${x-9} ${y-6}) scale(.28)">${(scrSVG(s.sym).match(/<g class="sy[\s\S]*<\/g>(?=<\/svg>)/)||[""])[0]}</g><path class="scr-hook" d="M${x} ${y-9}V${y-5}"/>`:`<circle class="scr-ring" cx="${x}" cy="${y}" r="2.4"/>`}).join("");
-  return `<div class="scr-tree${all?" lit":""}"><svg class="st" viewBox="0 0 120 130" aria-hidden="true" focusable="false">
+  return `<g class="scr-tree${all?" lit":""}">
    <path class="scr-fir" d="M60 4L74 26H66L84 46H72L94 68H80L104 92H86L112 116H8L34 92H16L40 68H26L48 46H36L54 26H46Z"/>
    <path class="scr-fir-h" d="M60 4L74 26H66L84 46H72L94 68H80L104 92H86L112 116H60Z"/>
    <rect class="scr-pot" x="52" y="116" width="16" height="12" rx="1"/>
-   ${all?`<path class="scr-star" d="M60 0l2.4 5 5.4.6-4 3.7 1.1 5.4L60 12l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>`:""}${orn}</svg>
-   <p class="scr-cap"><b>${n} of ${SCR.length} scraps found.</b> ${n?"":"Twelve small pictures are tucked into the pages. "}Each one you tap hangs here.</p></div>`}
+   ${all?`<path class="scr-star" d="M60 0l2.4 5 5.4.6-4 3.7 1.1 5.4L60 12l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>`:""}${orn}</g>`}

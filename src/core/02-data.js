@@ -66,10 +66,14 @@ const QUOTE=id=>QBY[id];
 const PERSON=id=>PPL.find(p=>p.id===id);
 /* a person's foil is {id, why} (a bare id is also accepted); this returns {id, person, why} or null */
 const foilOf=p=>{const f=p&&p.foil;if(!f)return null;const id=typeof f==="string"?f:f.id,o=PERSON(id);return o?{id,person:o,why:typeof f==="string"?"":f.why||""}:null};
+/* the plain versions (content/plain.js) stand in for the fuller text while Show is on Must know; plainNote() says so, and offers the other */
+const PLN=typeof PLAINLY!=="undefined"?PLAINLY:{},FIN=typeof FINISH!=="undefined"?FINISH:{};
+const plainOf=(kind,id)=>S.show===1&&PLN[kind]&&PLN[kind][id]||null;
+const plainNote=(kind,id)=>plainOf(kind,id)?`<p class="note pl-n">This is the short version, in plain words. <button type="button" class="link" data-act="setShow" data-v="2">Show the fuller one</button></p>`:"";
 const ACTN=n=>ACTL.find(a=>String(a.n)===String(n));
 const IDEA=id=>IDL.find(i=>i.id===id);
 /* practice questions (PRACTICE.items) are made to look like past questions so Step by step, the decoder and the planner can take them: ids pr-01, pr-02 … */
-const PRL=PRC?arr(PRC.items).filter(x=>x&&x.q).map((x,i)=>({id:"pr-"+String(i+1).padStart(2,"0"),year:"Practice",series:"Practice question "+(i+1),paper:"",n:"",q:x.q,focus:x.g||"",g:x.g||"",bullets:arr(x.bullets),practice:true,verified:true})):[];
+const PRL=PRC?arr(PRC.items).filter(x=>x&&x.q).map((x,i)=>({id:"pr-"+String(i+1).padStart(2,"0"),t:x.t||"",year:"Practice",series:"Practice question "+(i+1),paper:"",n:"",q:x.q,focus:x.g||"",g:x.g||"",m:x.m||"",x:x.x||"",bullets:arr(x.bullets),practice:true,verified:true})):[];
 const PQ=id=>PQL.find(p=>p.id===id)||PRL.find(p=>p.id===id);
 const TERM=id=>{const t=TRM[id];return t?(typeof t==="string"?{term:id,def:t}:t):null};
 /* who speaks: the people file gives names; this covers the rest */
@@ -78,6 +82,8 @@ const whoName=(id,q)=>{if(q&&q.whoLabel)return q.whoLabel;const p=PERSON(id);ret
 const SUSPECTS=[];
 const actLabel=n=>n==="p"?"The preface":n==="end"?"The end":"Stave "+n;
 const themeName=k=>{const i=IDEA(k);return i?i.name:k};
+/* a theme’s name inside a sentence: only Christmas keeps its capital */
+const midTheme=n=>{n=String(n||"");return /^Christmas/.test(n)?n:n.charAt(0).toLowerCase()+n.slice(1)};
 const themeChips=ks=>arr(ks).map(k=>`<span class="chip th th-${pcls(k)}" title="${esc(themeName(k))}">${esc(themeName(k))}</span>`).join("");
 const lvl=(d,html,cls)=>`<div class="lv${cls?" "+cls:""}" data-d="${d}">${html}</div>`;
 const lvlChip=d=>`<span class="lvl">${SHOWNAME[d]}</span>`;
@@ -148,10 +154,14 @@ const qcards=(ids,o)=>{o=o||{};ids=arr(ids).filter(i=>QUOTE(i));if(!ids.length)r
 const qMoreBtn=n=>`<button type="button" class="btn sm q-more" data-act="qMore">Show all ${n} lines</button>`;
 
 /* ---------- pages and panels ---------- */
+/* a small label above a heading is left out when the menu or the row of tabs already shows the same words */
+let KICKS=null;const kickNew=k=>{KICKS=KICKS||new Set(TABS.flat().map(t=>t[1]).concat(Object.values(PAGE_TITLES),Object.keys(SUB).flatMap(s=>SUB[s]().flatMap(x=>[x[1],x[2]])),["Themes","Quotes","Games","Write"]));return !KICKS.has(k)&&!/^Paper 1/.test(k)};
 /* a page's title; the look may set a small spot picture beside it (ART.page, by route key, or by view on a view's own page) */
 const pageArt=()=>{const r=typeof ROUTE!=="undefined"&&ROUTE;if(!r)return "";const s=artOf("page",r.key)||(!r.a?artOf("page",r.v):"");return s?`<figure class="page-art" aria-hidden="true">${s}</figure>`:""};
 /* the ring of words that once went round the emblem at the head of a page (not drawn since 6 Dec 2026: the emblem stands alone, as on the other sites) */
-const head=(kick,title,lede)=>{const pa=pageArt();let ph=PHR[title];if(ph){kick=title;title=ph}else if(/[^.]\.$/.test(title||"")&&kick)ph=title;else if(title&&!/[.?!:]$/.test(title)&&kick&&kick!==SITE.text&&kick!==SITE.paper)title+=".";return `<header class="head${pa?" has-art":""}${ph?" has-ph":""}">${pa}${kick&&kick!=="A Christmas Carol"?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${ph?`<span class="ini" aria-hidden="true">${esc(title[0])}</span><span class="sr">${esc(title[0])}</span>${esc(title.slice(1))}`:esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
+/* head(kick,title,lede,n): n, a stave number, gives the heading that stave's engraved initial (ART.initial) */
+const initial=(n,l)=>typeof ART!=="undefined"&&typeof ART.initial==="function"?ART.initial(n,esc(l)):"";
+const head=(kick,title,lede,n)=>{const pa=pageArt();title=String(title||"");let ph=PHR[title];if(ph){kick=title;title=ph}else if(/[^.]\.$/.test(title||"")&&kick)ph=title;else if(title&&!/[.?!:]$/.test(title)&&kick&&kick!==SITE.text&&kick!==SITE.paper)title+=".";return `<header class="head${pa?" has-art":""}${title&&/[A-Z]/.test(title[0])?" has-ph":""}">${pa}${kick&&kick!=="A Christmas Carol"&&kickNew(kick)?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${title&&/[A-Z]/.test(title[0])?`<span class="ini${n?" ini-big":""}" aria-hidden="true">${n?initial(n,title[0]):esc(title[0])}</span><span class="sr">${esc(title[0])}</span>${esc(title.slice(1))}`:esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
 const panel=(id,title,body,o)=>body?`<section class="panel${o&&o.cls?" "+o.cls:""}"${o&&o.d?` data-d="${o.d}"`:""}><h3 class="ph3" id="pn-${id}">${esc(title)}${o&&o.d?` ${lvlChip(o.d)}`:""}</h3>${body}</section>`:"";
 const empty=(t,b)=>`<div class="empty"><b>${esc(t)}</b>${b?esc(b):""}</div>`;
 const goBtn=(go,label,cls)=>`<button type="button" class="btn${cls?" "+cls:""}" data-go="${go}">${esc(label)}</button>`;
@@ -171,17 +181,6 @@ function loose(v,lv){lv=lv||4;if(v==null||v==="")return "";
       else out+=(hk||["items","list","points","steps","body"].includes(k)?"":`<h${lv} class="lh">${esc(niceKey(k))}</h${lv}>`)+loose(x,Math.min(6,lv+1))});
     return out}
   return ""}
-/* chain of events, in the order it happened or in the order Priestley reveals it */
-const chainSorted=mode=>CHN.slice().sort((a,b)=>mode==="revealed"?(+(a.revealOrder??a.n)-+(b.revealOrder??b.n)):(+a.n-+b.n));
-function chainItem(c,i,mode){const who=PERSON(c.who),nm=who?who.name:(WHO_FALLBACK[c.who]||c.who||"");
-  const rv=c.revealed!=null?` <span class="when">Revealed in ${esc(actLabel(c.revealed))}</span>`:"";
-  return `<li class="chain-item" data-n="${esc(c.n)}" data-who="${esc(c.who||"")}"><span class="chain-no">${mode==="revealed"?esc(c.revealOrder??c.n):esc(c.n)}</span><div class="chain-card"><p class="chain-when">${esc(c.when||"")}</p><p class="chain-who">${who?`<button type="button" class="link" data-go="person.${c.who}">${esc(nm)}</button>`:esc(nm)}</p><p>${rich(c.what||"")}</p>${c.qid&&QUOTE(c.qid)?`<p class="chain-q">${qchip(c.qid)}</p>`:""}${rv}</div></li>`}
-function chainHTML(mode,filterAct){mode=mode||V.chain;let list=chainSorted(mode).filter(c=>c.revealed==null||frAllowed(c.revealed));if(filterAct!=null)list=list.filter(c=>String(c.revealed)===String(filterAct));
-  if(!list.length)return empty("The chain is not written yet");
-  return `<ol class="chain ${mode}">${list.map((c,i)=>chainItem(c,i,mode)).join("")}</ol>`}
-const chainToggle=()=>`<div class="chain-toggle" role="group" aria-label="Order of the chain"><span class="lab">Show it in the order it</span><span class="seg">${segBtns("setChain",V.chain,[["happened","Happened"],["revealed","Priestley reveals it"]])}</span></div>`;
-ACT.setChain=b=>{V.chain=b.dataset.v;$$(".chain-wrap").forEach(w=>{w.innerHTML=chainToggle()+`<div class="chain-body">${chainHTML(V.chain,w.dataset.for)}</div>`});};
-const chainWrap=act=>`<div class="chain-wrap"${act!=null?` data-for="${act}"`:""}>${chainToggle()}<div class="chain-body">${chainHTML(V.chain,act)}</div></div>`;
 /* Next step: one suggested move at the foot of a page. opts: [title, text, attrs] */
 function nextStep(opts){opts=opts.filter(Boolean);const [a,b]=opts;if(!a)return "";
   return `<section class="nextstep"><p class="ns-h">Next step</p><div class="ns-row"><button type="button" class="ns-go" ${a[2]}><b>${esc(a[0])}</b><span>${esc(a[1])}</span></button>${b?`<button type="button" class="ns-go ns-2" ${b[2]}><b>Or: ${esc(b[0])}</b><span>${esc(b[1])}</span></button>`:""}</div></section>`}
@@ -194,5 +193,8 @@ function partOf(qid){if(qid in PART_CACHE)return PART_CACHE[qid];const q=QUOTE(q
    const pi=T.p.findIndex(p=>lo(p).includes(t)),st=partStarts(n);let k=0;st.forEach((s,i)=>{if(s>=0&&pi>=s)k=i});
    r={n,k,pi,ref:n+"."+(k+1),t:S.parts[k].t}}}
  return PART_CACHE[qid]=r}
+/* the moment an extract mostly falls in, as "3.6" */
+const xtrRef=x=>{const e=typeof x==="string"?typeof XTR!=="undefined"&&XTR.find(e=>e.id===x):x;if(!e||e.from==null)return "";const mid=(e.from+e.to)/2;let k=0;partStarts(e.n).forEach((s,i)=>{if(s>=0&&s<=mid)k=i});return e.n+"."+(k+1)};
+const xtrPic=(x,cls)=>{const r=xtrRef(x);return r&&frAllowed(+r[0])?slideArt(r[0],r.slice(2),cls):""};
 const partRef=qid=>{const p=partOf(qid);return p?p.ref:""};
 const romanN=n=>["","I","II","III","IV","V","VI"][n]||String(n);

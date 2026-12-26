@@ -29,3 +29,7 @@ const RC_MQ=matchMedia("(max-width:1259px),(max-height:480px)");
  const m0=menu();if(m0)new MutationObserver(()=>setTimeout(()=>{if(m0.hidden){if(from!=null&&back){const y=from;window.scrollTo({top:y,behavior:"instant"});sync();const b=el.querySelector(".rc-menu");if(!el.hidden)b.focus({preventScroll:true})}from=null}soon()},0)).observe(m0,{attributes:true,attributeFilter:["hidden"]})}
 /* how much of the header goes out of sight before it sticks: everything above the tabs (or above the Menu button where the tabs are folded away) */
 function headPin(h){const t=[$("#tabs"),$("#menu-btn")].find(e=>e&&e.getClientRects().length);if(!h||!t)return 0;return Math.max(0,Math.round(t.getBoundingClientRect().top-h.getBoundingClientRect().top)-7)}
+/* printed from Fog, the pale ink of a dark lighting would come out faint: the page borrows the daylight while it prints */
+{let was;const on=()=>{if(was===undefined){was=R.getAttribute("data-theme");R.setAttribute("data-theme","candle")}},off=()=>{if(was===undefined)return;if(was===null)R.removeAttribute("data-theme");else R.setAttribute("data-theme",was);was=undefined};
+ window.addEventListener("beforeprint",on);window.addEventListener("afterprint",off);
+ try{matchMedia("print").addEventListener("change",e=>e.matches?on():off())}catch(_){}}

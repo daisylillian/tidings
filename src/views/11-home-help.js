@@ -1,34 +1,38 @@
 /* ================= VIEWS: title page and How to use ================= */
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
-/* the three doors: Learn the novella, Practise, The exam */
-const DOORS3=()=>{const due={due:typeof dueToday==="function"?dueToday():0};
- return [
- ["learn","Learn the novella","The story, the characters, the themes and the context, stave by stave.",[["play","The novella"],["people","Characters"],["ideas","Themes"],["context","Context"],["quotes","Quotations"],["trace","Trace"]]],
- ["practise","Practise","Games, review questions and writing practice, a little each day.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
- ["exam","The exam","What the marks are for, past questions and model answers.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
-/* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
-const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
- return [["play","play","Begin the novella","Stave by stave: what happens, how Dickens tells it, and the whole text to read"],["people","people","Meet the characters","Scrooge, the spirits, and everyone they show him"],
- ["ideas","ideas","The themes","Responsibility, poverty, greed, kindness, change and Christmas"],["context","context","Context","1843, the Poor Law, Dickens and Christmas"],
- ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to explode"],["trace","trace","Follow a thread","One character or theme, all the way through"],
- ["glossary","glossary","Glossary","The words for the method"],["steps","steps","Step by step","Five short steps, from the story to a paragraph"],
- ["games.review","review","Review today",due.due?due.due+" due today, then something new":"A few questions on what you learnt earlier"],["games","games","Games",ng?ng+" ways to practise, from Who said it? to Postcards":"Ways to practise"],
- ["write","write","Write","A thesis, a plan, a paragraph, then make it better"],["soon","soon","I have a test soon","Ten minutes, thirty, or the night before"],
- ["exam","exam","Exam room",SITE.paper+": what each mark is for"],["pastq","pastq","Past questions","Every question since 2017, and practice ones"],
- ["decode","decode","Question decoder","Take a question apart before you answer it"],["models","models","Model answers","Paragraphs at different grades, explained"],
- ["organiser","organiser","Organiser","The whole novella on one page"],["planner","planner","Planner","Your weeks between now and the exam"],
- ["book","book","My notebook","Kept lines, notes, seals and your trail"],["classroom","classroom","Classroom","Boards for the front of the room"],
- ["edna","edna","Topper’s list",(EGGS.length||0)+" small secrets hidden in the guide"],["help","help","How to use","Every tool, in a few lines"]]};
+/* Three for today: one thing that is slipping, one that is new, one quick game. Worked out from the saved work, so nothing is asked of the pupil */
+const momentSeen=()=>{const o=nb("read.seen");return isObj(o)?o:{}};
+function nextMoment(){const seen=momentSeen();for(const g of TL_GROUPS())if(frAllowed(g.n)&&!U.studied["act."+g.n])for(const m of g.ms)if(!seen[m.n+"."+m.i])return m;return null}
+function threeToday(){const due=dueToday(),lot=lineOfDay(),nx=nextMoment(),out=[];
+  out.push(due?["Go over what is slipping",dueSay(due),`data-go="games.review"`,"review"]
+    :lot?["Look hard at one line","“"+lot.text+"”",`data-act="explode" data-q="${lot.id}"`,"pick"]:null);
+  out.push(nx?["Read something new",nx.n+"."+nx.i+", "+nx.t+". About "+Math.max(1,Math.round(partWords(TXT.find(t=>+t.n===+nx.n),nx.i-1)/180))+" minutes aloud.",`data-go="read.${nx.n}.p${nx.i}"`,"prompt"]
+    :["Follow a thread","You have been through every moment. Trace one character through them all.",`data-go="trace"`,"link"]);
+  const yn=nb("yesno_day"),found=isObj(yn)&&yn.d===dayIndex()&&yn.done,G=[["buff","Blind man’s buff"],["chain","Break the chain"],["how","How, When and Where"],["thennow","Then and now"],["gap","Fill the gap"],["prompt","First letters"]],g=G[dayIndex()%G.length];
+  out.push(!S.first&&!found&&ynIds.length?["Play today’s Yes and No","Fred is thinking of something. Ask, and name it.",`data-go="games.yesno"`,"yesno"]:["Play a quick game",g[1]+", about three minutes.",`data-go="games.${g[0]}"`,g[0]]);
+  return out.filter(Boolean)}
+const lineOfDay=()=>{const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));return pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null};
+/* Bob's fire: a coal for each seal earned, and the scraps on the tree beside it (ART.hearth) */
+function hearthHTML(){const n=sealsEarned().length,tot=SEALS.length,g=scrGot(),k=SCR.filter(s=>g[s.id]).length,next=SEALS.find(s=>!sealsEarned().includes(s[0]));
+  if(typeof ART.hearth!=="function")return "";
+  const say=!n?"Bob’s fire is out. Every seal you earn puts a coal on it.":n===1?"One coal, as in Stave 1.":n<tot/2?n+" coals. It is starting to warm the room.":n<tot?n+" coals, and Bob has taken his hands out of his coat.":"Every coal. “Make up the fires”, says Scrooge at last.";
+  return `<figure class="hth">${ART.hearth({n,tot,tree:scrapTreeArt()})}<figcaption><b>${say}</b> ${next&&n<tot?`Next: ${esc(next[2].replace(/^./,c=>c.toLowerCase()))}. `:""}<span>${n} of ${tot} coals, ${k} of ${SCR.length} scraps on the tree.${k?"":" The scraps are small pictures tucked into the pages: tap one and it hangs here."}</span></figcaption></figure>`}
+const tocArt=v=>artOf("emblem",v)||artOf("emblem",{lesson:"steps",sheets:"organiser",recap:"play",letter:"quotes"}[v])||artOf("symbol",{homework:"envelope",start:"lantern",listen:"hat",places:"house",parts:"bust",allyear:"calendar",extract:"lens",letter:"envelope"}[v]||"lantern");
+/* the contents: every page under its group, with the teacher's pages in a group of their own, below Practise */
+const TOC_MORE=[[["start","Find your place","Ten questions to show you where to begin"],["lantern","Magic lantern","The story in 31 slides"],["places","The places","A map of every setting, in order"],["recap","Two minutes","Each stave again, then six questions"],["allyear","All the year","What Scrooge did next, month by month"]],[],
+  [["pastq","Past questions","Every question since 2017"],["models","Model answers","Paragraphs at different grades"],["essays","Whole essays","Complete answers with notes"]],
+  [["letter","A letter from Scrooge","It grows as you read"],["fireside","By the fireside","Questions for somebody at home to ask you"],["listen","Listen and answer","A quiz to hear, with nothing to press"]]];
+const TOC_CLASS=[["lesson","A whole lesson","Fifty minutes, ready for the board"],["sheets","Sheets to print","Worksheets, extracts and quizzes on A4"],["homework","Homework to set","Eighteen notes to copy or print"],["parts","Read it in parts","Nine scenes for a class to read aloud"]];
+const contentsHTML=()=>{const li=([v,l,t])=>`<li><button type="button" class="cat-e" data-go="${v}" title="${esc(t)}">${tocArt(v)?`<span class="cat-em" aria-hidden="true">${tocArt(v)}</span>`:""}<b>${esc(l)}</b></button></li>`,sec=(n,L)=>`<section><h3>${n}</h3><ul>${L.map(li).join("")}</ul></section>`;
+  const G=TABS.map((g,i)=>[GROUP_NAMES[i],(i===1?[["steps","Step by step","Five short steps, from the story to a paragraph"]]:[]).concat(g.filter(x=>x[0]!=="classroom"),TOC_MORE[i],i===3?ABOUT_LINKS:[])]);
+  G.push(["For a class",TABS[3].filter(x=>x[0]==="classroom").concat(TOC_CLASS)]);return `<nav class="toc" aria-label="Contents">${G.map(x=>sec(...x)).join("")}</nav>`};
 VIEWS.home=()=>{
-  const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));const lot=pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null;
-  const res=resumeTarget();
-  const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length;
-  const P=typeof progressStats==="function"?progressStats():null;
+  const lot=lineOfDay(),res=resumeTarget();
   const due={due:typeof dueToday==="function"?dueToday():0};
   const CAST=["scrooge","marley","bob","fred","collectors","past","fan","fezziwig","belle","present","mrsc","tim","children","future","joe"].map(PERSON).filter(Boolean);
   const cast=(CAST.length?CAST:PPL).map(p=>`<li><button type="button" class="pg-c" data-go="person.${p.id}">${personArt(p.id,"pg-mount")}<span class="pg-cn">${esc(p.name)}</span>${p.nick?`<span class="pg-cr">${esc(p.nick)}</span>`:""}</button></li>`).join("");
-  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,["Begin the novella","play","Five staves, and the whole text to read",!res],
+  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,wayIn(!res),
    due.due?["Review today","games.review",due.due+" due today, then something new"]:null,
    ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","Five short steps, from the story to a paragraph"]].filter(Boolean);
   const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||5;
@@ -44,9 +48,7 @@ VIEWS.home=()=>{
    <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
-   ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} staves and looked closer at ${P.looked} of ${QB.filter(q=>q.ex).length} lines</p>`:""}
-   ${typeof scrapTree==="function"?scrapTree():""}
-   <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
+   <p class="bk-more"><button type="button" class="link" data-go="help">How to use this guide</button> <button type="button" class="link" data-sw-open>Save or move my work</button></p>
   </div>
  </div>
  <div class="bk-title prog-leaf">
@@ -62,13 +64,14 @@ VIEWS.home=()=>{
   <button type="button" class="lamp" data-egg="lamp" aria-label="A candle on the desk" tabindex="-1">${art("lamp")}</button>
  </div>
 </section>
+<section class="today" aria-labelledby="td-h">${hearthHTML()}<div class="td-l">${returnHTML()}<h2 id="td-h">Three for today</h2><ol>${threeToday().map(([t,d,at,g])=>`<li><button type="button" class="td-b" ${at}><span class="td-e" aria-hidden="true">${artOf("game",g)}</span><b>${esc(t)}</b><span>${esc(d)}</span></button></li>`).join("")}</ol>${typeof seasonHTML==="function"?seasonHTML():""}</div></section>
 <section class="cat-sec" aria-labelledby="cat-h">
- <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Everything in this guide, in one list.</p></div>
- <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
+ <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">Contents</h2></div>
+ ${contentsHTML()}
 </section>
   ${lot?panel("lot","Line of the day",`<div class="tp-lot" data-who="${esc(lot.who)}"><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The characters, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};
-ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
+ACT.jump=b=>{const h=document.getElementById("pn-"+b.dataset.k)||document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
 ACT.lotNext=()=>{V.lotN=(V.lotN||0)+1;rerender()};
 /* Whose line is it? The line of the day keeps its speaker back until you name one; the answer is written in on the ticket */
 const lotWhoHTML=lot=>{const a=(V.lotAns||{})[lot.id];
@@ -80,11 +83,18 @@ ACT.lotWho=b=>{const id=b.dataset.q,q=QUOTE(id);if(!q)return;const ok=b.dataset.
 /* ---------- How to use ----------
    HELP[] {id, title, body[]}: each is a heading that opens. ABOUT {title, body[]} closes the page. */
 const KEYS_HELP=[{id:"keys",g:"Shortcuts",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes an explosion, Search and Settings.","In an explosion, the left and right arrow keys move to the previous or next quotation.","[ and ] go to the previous or next page in the same part of the site.","Hold Alt and press H for the title page, S for Step by step, G for Games, W for Write, Q for Quotations, P for the novella, T for Trace, R for Review today, O for the Organiser and B for My notebook. Alt and C turns Recall on or off, and Alt and M opens the Menu."]}];
-/* Each item reads as one numbered line, as in Hereafter's guide: its title in bold, then its text. go opens a page ("@settings" opens Settings). */
-const helpEnd=t=>/[.?!:]$/.test(t)?t:t+".";
-const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);const b=arr(x.body);
-  const go=x.go?(x.go==="@settings"?` <button type="button" class="hp-go" data-act="helpSettings">Open</button>`:` <button type="button" class="hp-go" data-go="${esc(x.go)}">Open</button>`):"";
-  return `<li id="hp-${esc(x.id||i)}"><p><b>${esc(helpEnd(title))}</b> ${b.length?rich(b[0]):""}${b.length<2?go:""}</p>${b.slice(1).map((t,k)=>`<p>${rich(t)}${k===b.length-2?go:""}</p>`).join("")}${b.length?"":loose(x)}</li>`};
+/* Each item is a picture, a title that opens its page (go; "@settings" opens Settings) and a line or two; anything longer waits under More.
+   HP_PIC: a symbol for the items whose page has no picture of its own. HP_AT: the page an item without a go is about, for "On this page". */
+const HP_PIC={what:"book",search:"lens",trail:"lantern",start:"robin",keep:"quill",closer:"lens",quotes:"scales",readings:"specs",text:"books",word:"chain",with:"fiddle",critics:"bust",recap:"watch",cards:"card",return:"lamp",crier:"bells",moment:"board",fireside:"coal",listen:"hat",yourplace:"lantern",classwords:"envelope",soon:"calendar",write:"quill",light:"candle",calm:"bells",secrets:"holly",cracker:"holly",letter:"envelope",year:"calendar",wordhelp:"specs",settings:"sliders",present:"blackout",teachers:"scales",keys:"board"};
+const HP_AT={trace:"trace",games:"games",soon:"soon",write:"write",text:"read",secrets:"edna",closer:"quotes",keep:"book",year:"edna",teachers:"steps"};
+const HP_G={"Start here":"robin","Quotations":"quill","The novella and its people":"books","Revision and the exam":"calendar","Teaching with it":"board","Finding your way, and comfort":"lamp","Shortcuts":"key"};
+const hpPic=x=>{const [v,k]=String(x.go||"").split(".");return (v==="games"&&k&&artOf("game",k))||(v==="write"&&k&&artOf("write",k))||artOf("symbol",HP_PIC[x.id])||tocArt(v||HP_AT[x.id]||"help")||""};
+const helpHTML=(x,i,here)=>{const title=pick(x,"title","h","name")||"Help "+(i+1),b=arr(x.body);
+  const act=here||!x.go?"":x.go==="@settings"?`data-act="helpSettings"`:`data-go="${esc(x.go)}"`;
+  return `<li${here?"":` id="hp-${esc(x.id||i)}"`}><span class="hp-ip" aria-hidden="true">${hpPic(x)}</span><h4>${act?`<button type="button" ${act}>${esc(title)}</button>`:esc(title)}</h4>${b.length?`<p>${rich(b[0])}</p>`:loose(x)}${b.length>1?(here?b.slice(1).map(t=>`<p>${rich(t)}</p>`).join(""):`<details class="hp-more"><summary>More</summary>${b.slice(1).map(t=>`<p>${rich(t)}</p>`).join("")}</details>`):""}</li>`};
+/* the items about the page underneath: its own first, then its section's */
+const helpHere=all=>{const own=ROUTE.v+(ROUTE.a?"."+ROUTE.a:""),at=x=>x.go||HP_AT[x.id];let L=all.filter(x=>at(x)===own);if(!L.length)L=all.filter(x=>at(x)===ROUTE.v);
+  return L.length&&ROUTE.v!=="home"?`<section class="hp-here" aria-labelledby="hp-h"><h3 class="ph3" id="hp-h">The page you are on</h3><ul class="hp-items">${L.slice(0,2).map((x,i)=>helpHTML(x,i,1)).join("")}</ul></section>`:""};
 /* How to use opens over the page you are on (as Hereafter's does): from the bar, the Menu, Search or the ? key; old #help links open it too.
    Items with the same g fold under one heading with a count, in Hereafter's order; any other group follows in the order it first appears. */
 const HELP_ORDER=["Start here","Quotations","The play and its people","The novella and its people","Revision and the exam","Teaching with it","Finding your way, and comfort","Shortcuts"];
@@ -93,25 +103,25 @@ const helpGroups=all=>{const out=[];all.forEach(x=>{const g=x.g||"More";let e=ou
 const helpBody=()=>{
   const list=Array.isArray(HLP)?HLP:HLP?[HLP]:[];
   const all=list.concat(KEYS_HELP);let n=0;
-  return `<div class="dlg-top"><div><p class="mono">A short guide</p><h2 class="h2s" id="hp-title">How to use</h2><p class="note">Three things to do first, then everything else, folded away. Tap a heading to open it.</p></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
-  ${helpStart()}
+  return `<div class="dlg-top"><div><h2 class="h2s" id="hp-title">How to use</h2><p class="note">Three things to do first. Everything else is folded underneath.</p></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
+  ${helpStart()}${helpHere(all)}
   <p class="hp-search"><label class="sr" for="hp-q">Find a feature</label><input class="inp" id="hp-q" type="search" data-in="hpFilter" placeholder="Find a feature, for example Recall, overlay, timer" autocomplete="off"></p><p class="note hp-none" hidden>Nothing matches. Try a shorter word.</p>
   <div id="hp-list">${helpGroups(all).map(([g,xs],gi)=>{const one=xs.length===1&&xs[0].title===g;
-    return `<details class="hp-g"${gi===0?" open":""}><summary><span class="hp-gn">${esc(g)}</span>${one?"":` <span class="hp-c">${xs.length}</span>`}</summary>${one?`<div class="hp-one">${arr(xs[0].body).map(t=>para(t)).join("")}</div>`:`<ol class="hp-items">${xs.map(x=>helpHTML(x,n++)).join("")}</ol>`}</details>`}).join("")||empty("Help is not written yet")}</div>
+    return `<details class="hp-g"${gi===0?" open":""}><summary><span class="hp-gp" aria-hidden="true">${artOf("symbol",HP_G[g]||"book")}</span><span class="hp-gn">${esc(g)}</span>${one?"":` <span class="hp-c">${xs.length}</span>`}</summary>${one?`<div class="hp-one">${arr(xs[0].body).map(t=>para(t)).join("")}</div>`:`<ol class="hp-items">${xs.map(x=>helpHTML(x,n++)).join("")}</ol>`}</details>`}).join("")||empty("Help is not written yet")}</div>
   ${ABT&&(ABT.title||arr(ABT.body).length)?`<section class="panel flat about"><h3 class="ph3">${esc(ABT.title||"About")}</h3>${arr(ABT.body).map(t=>para(t)).join("")}</section>`:""}`};
 function openHelp(){const d=$("#hdlg");if(!d||d.open)return;d.innerHTML=helpBody();try{d.showModal()}catch(e){d.setAttribute("open","")}}
 ACT.closeHelp=()=>{const d=$("#hdlg");if(d&&d.open)d.close()};
 ACT.helpSettings=b=>{ACT.closeHelp();ACT.toggleDisp(b)};
 const helpStart=()=>`<ol class="hp-start">${[
-  ["Choose your year and how much to show.","Year 10 or 11, then <i>Must know</i>, <i>+ Useful</i> or <i>+ Stretch</i>, in the bar at the top (on a phone, your year is in <i>Settings</i>). <i>Must know</i> is the core; the others add more.",""],
-  ["Pick a way in.","Each line of the contents on the title page opens one part of the guide. The tabs along the top (on a phone, <i>Menu</i>) do the same.",`<button type="button" class="btn sm" data-go="home">Title page</button>`],
-  ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, spacing, high contrast and calmer motion.",`<button type="button" class="btn sm" data-act="helpSettings">Open Settings</button>`]
- ].map(([h,t,b],i)=>`<li><span class="hp-n" aria-hidden="true">${i+1}</span><b>${h}</b><span>${t}</span>${b}</li>`).join("")}</ol>`;
+  ["Choose your year and how much to show","Year 10 or 11, then <i>Must know</i>, <i>+ Useful</i> or <i>+ Stretch</i>, in the bar at the top (on a phone, your year is in <i>Settings</i>). <i>Must know</i> is the core; the others add more.",""],
+  ["Pick a way in","Each line of the contents on the title page opens one part of the guide. The tabs along the top (on a phone, <i>Menu</i>) do the same.",`<button type="button" class="btn sm" data-go="home">Title page</button>`],
+  ["Make it comfortable","<i>Settings</i> has quick set-ups, text size, a colour overlay, spacing, high contrast and calmer motion.",`<button type="button" class="btn sm" data-act="helpSettings">Open Settings</button>`]
+ ].map(([h,t,b],i)=>`<li><span class="hp-sp" aria-hidden="true">${artOf("symbol",["calendar","books","sliders"][i])}</span><b>${h}</b><span>${t}</span>${b}</li>`).join("")}</ol>`;
 IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();let any=false;
   $$("#hp-list .hp-g").forEach((d,i)=>{const gm=!!q&&d.querySelector("summary").textContent.toLowerCase().includes(q);let n=0;
     $$(".hp-items > li, .hp-one",d).forEach(li=>{const m=!q||gm||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m)n++});
     d.hidden=!n;d.open=q?n>0:i===0;if(n)any=true});
-  const no=$("#hdlg .hp-none");if(no)no.hidden=any};
+  const hh=$("#hdlg .hp-here");if(hh)hh.hidden=!!q;const no=$("#hdlg .hp-none");if(no)no.hidden=any};
 
 AFTER.home=()=>{setTimeout(()=>{V.progSeen=true},1600)};
 /* the knocker on the title page: Marley’s face for a moment (secret s23, tap:knocker) */

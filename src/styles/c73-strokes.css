@@ -1,0 +1,14 @@
+/* Round forty-three: the twelve strokes */
+.sk{display:grid;gap:20px 40px;align-items:start}@media (min-width:820px){.sk{grid-template-columns:minmax(300px,390px) minmax(0,1fr)}}
+.sk-pic{border:1px solid var(--rule-2);overflow:hidden;line-height:0}.sk-pic svg{display:block;width:100%;aspect-ratio:360/440;max-height:calc(100vh - 250px);min-height:380px}
+@media (max-width:819px){.sk-pic{background:linear-gradient(#1c2a3d,#46566a)}.sk-pic svg{aspect-ratio:360/292;height:200px;width:auto;margin:0 auto;min-height:0}}
+.sk .count{margin:0 0 4px}.sk-q{margin:0 0 10px;font-family:var(--f-poster);font-weight:500;font-size:clamp(1.4rem,2.3vw,2rem);line-height:1.22}:is(.sk-q,#sk-h):focus{outline:none}
+.sk-l{margin:0 0 14px;font-size:clamp(1.12rem,1.6vw,1.34rem);font-style:italic;line-height:1.45;border-block:1px solid var(--rule-2);padding:9px 0}
+.sk-o{display:grid;gap:8px;margin:0 0 14px}@media (min-width:1080px){.sk-o{grid-template-columns:1fr 1fr}}.sk-o .opt{display:flex;gap:10px;align-items:baseline;text-align:left;margin:0;font-size:1.05rem}
+.sk-hp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sk-hp .link{margin-left:6px}.sk-c{display:flex;gap:10px;align-items:center;margin:0 0 12px;font-size:1.08rem}.sk-c span{width:46px;flex:none}.sk-c svg{width:46px;height:auto;display:block}.sk-m li{margin:0 0 8px}
+.bl-h{transform:rotate(var(--b));animation:blh 1s cubic-bezier(.5,0,.3,1.2)}@keyframes blh{from{transform:rotate(var(--a))}}
+.bl-g{opacity:.45}.bl-l.new .bl-g{animation:blg 1.4s ease-out}@keyframes blg{0%{opacity:0}45%{opacity:1}}
+.bl-b{transform-origin:180px 40px}.bl[data-m="right"] .bl-b,.bl[data-m="end"] .bl-b{animation:blb 2.6s ease-in-out}@keyframes blb{15%{transform:rotate(-15deg)}38%{transform:rotate(13deg)}58%{transform:rotate(-8deg)}78%{transform:rotate(4deg)}}
+.bl-r circle{opacity:0;transform-origin:180px 90px;animation:blr 1.8s ease-out}.bl-r circle:nth-child(2){animation-delay:.25s}.bl-r circle:nth-child(3){animation-delay:.5s}@keyframes blr{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.15)}}
+.bl[data-m="wrong"] .bl-f{animation:blf 1.6s ease-in-out}@keyframes blf{0%,100%{transform:none}45%{transform:translateY(-120px) scaleY(2.2)}}
+html[data-calm] :is(.bl-h,.bl-g,.bl-b,.bl-r circle,.bl-f){animation:none!important}@media (prefers-reduced-motion:reduce){:is(.bl-h,.bl-g,.bl-b,.bl-r circle,.bl-f){animation:none!important}}

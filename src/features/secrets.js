@@ -95,7 +95,7 @@ document.addEventListener("keydown",e=>{const k=String(e.key||"").toLowerCase();
   if(KN===KONAMI.length){KN=0;R.dataset.konami="";setTimeout(()=>delete R.dataset.konami,4200);EGGS.filter(x=>x.mech==="konami"&&!eggFound(x.id)).forEach(x=>eggFind(x))}});
 function eggVisit(r){
   EGGS.filter(e=>e.mech==="visit"&&!eggFound(e.id)&&(e.target===r.key||e.target===r.v+(r.a?"."+r.a:""))).forEach(e=>eggFind(e,true));
-  eggCorner()}
+  later(eggCorner)}
 function eggCheckEx(){EGGS.filter(e=>e.mech==="look"&&e.target===V.exId&&!eggFound(e.id)).forEach(e=>eggFind(e,true))}
 function eggTime(){const h=new Date().getHours();EGGS.filter(e=>!eggFound(e.id)&&e.mech==="evening"&&h>=18).forEach(e=>setTimeout(()=>eggFind(e,true),1800))}
 /* Morning: a setting (Settings, How it looks). Switch it on, then off again, and the secret is found. html[data-morning] is the look’s hook. */
@@ -149,8 +149,8 @@ const eggHint=e=>e.hint||EGG_HINTS[e.mech]||"";
 VIEWS.edna=()=>{
   const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length,tot=EGGS.length;
   const found=EGGS.filter(e=>eggFound(e.id)),left=EGGS.filter(e=>!eggFound(e.id));
-  return `${head("At Fred’s party","Topper’s list",`Topper plays blind man’s buff at Fred’s party and somehow always catches the plump sister. He has left a list of small things hidden in this guide, each one about the novella. Solve the riddle, and what it points to is yours to keep.`)}
+  return `${head("At Fred’s party","Topper’s list",`Topper plays blind man’s buff at Fred’s party and somehow always catches the plump sister. He has hidden ${tot} small things in this guide, each one about the novella. Solve a riddle, and what you find goes on the tree.`)}
   <div class="meter" role="img" aria-label="${n} of ${tot} found"><span class="meter-bar"><i style="width:${tot?Math.round(n/tot*100):0}%"></i></span><span class="mono">${n} of ${tot} found</span></div>
   ${!tot?empty("Topper has not written his list yet"):""}
-  ${panel("found","Found",found.length?`<ul class="secrets">${found.map(e=>`<li class="secret found"><p class="riddle">${rich(e.riddle||"")}</p><p class="reveal">${rich(e.reveal||"")}</p>${e.qid&&QUOTE(e.qid)?`<div class="row">${qchip(e.qid)}</div>`:""}</li>`).join("")}</ul>`:(tot?`<p class="note">Nothing yet. Read the riddles below.</p>`:""))}
-  ${panel("left","Still to find",left.length?`<ul class="secrets">${left.map(e=>`<li class="secret"><p class="riddle">${rich(e.riddle||"")}</p><details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details></li>`).join("")}</ul>`:(tot?`<p class="note">That is the whole list. “God bless Us, Every One!”</p>`:""))}`};
+  <details class="fold tt-all"><summary>The whole list</summary><div class="fold-body"><h3 class="ph3">Found</h3>${found.length?`<ul class="secrets">${found.map(e=>`<li class="secret found"><p class="riddle">${rich(e.riddle||"")}</p><p class="reveal">${rich(e.reveal||"")}</p>${e.qid&&QUOTE(e.qid)?`<div class="row">${qchip(e.qid)}</div>`:""}</li>`).join("")}</ul>`:(tot?`<p class="note">Nothing yet. Read the riddles below.</p>`:"")}
+  <h3 class="ph3">Still to find</h3>${left.length?`<ul class="secrets">${left.map(e=>`<li class="secret"><p class="riddle">${rich(e.riddle||"")}</p><details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details></li>`).join("")}</ul>`:(tot?`<p class="note">That is the whole list. “God bless Us, Every One!”</p>`:"")}</div></details>`};

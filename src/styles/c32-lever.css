@@ -1,0 +1,118 @@
+/* THE LEVER SLIDES (src/features/lantern.js; the parts are lv-… groups in src/art/47-scenes.js and 48-lantern.js).
+   A part named here moves only in the lantern. Elsewhere every slide is drawn as it always was. */
+.lv-only{display:none}
+.ln-sheet{position:relative}
+.ln-lever{position:absolute;right:-14px;bottom:26px;display:flex;align-items:center;gap:6px;min-height:46px;padding:4px 16px 4px 8px;border:1px solid #2b1a10;border-radius:2px;background:linear-gradient(#e2bd64,#b98a35);color:#231508;font:600 max(var(--fs-min,0px),1rem)/1.1 var(--f-body,inherit);cursor:pointer;box-shadow:0 2px 0 #2b1a10}
+.ln-lever:hover{background:linear-gradient(#efcf7f,#c89a43)}
+.ln-lever:active{transform:translateY(1px);box-shadow:0 1px 0 #2b1a10}
+.ln-lever svg{width:36px;height:36px;flex:none;overflow:visible}.ln-lever path{fill:#3a2413}.ln-lever circle{fill:#a3242c;stroke:#3a2413;stroke-width:1.4}
+.ln-lh{transform-origin:20px 34px;transform:rotate(-32deg);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.ln-lever[aria-pressed="true"] .ln-lh{transform:rotate(32deg)}
+.ln-lv{border-top:1px solid rgba(201,192,166,.4);padding-top:10px;margin-top:10px}
+.ln .ln-q{font-family:var(--f-poster);font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.3;margin:0 0 6px;color:#f0d48c}
+.ln .ln-n{margin:0;line-height:1.5}
+.ln-d.lev::before{background:#c79a4b;border-color:#c79a4b}
+.ln-d[aria-current="step"]::before{background:#fbf4e2;border:2px solid #e2c26c}
+/* on a laptop the words stand beside the slide, so the line can be read while the drawing moves */
+@media (min-width:1080px){html:not([data-present]) .ln{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:0 34px;align-items:center;padding:20px 26px 14px}
+ html:not([data-present]) :is(.ln-sheet,.ln-cap,.ln-nav){max-width:none;margin-left:0;margin-right:0;width:100%;box-sizing:border-box}
+ html:not([data-present]) .ln-cap{margin-top:0;min-height:0}
+ html:not([data-present]) .ln-nav{grid-column:1/-1;margin-top:14px}
+ html:not([data-present]) .ln-lever{bottom:auto;top:30px}}
+@media (max-width:640px){.ln-sheet{padding-bottom:0}.ln-lever{position:static;width:100%;justify-content:center;margin:7px 0 0;border-width:1px 0 0;box-shadow:none}}
+
+/* how things stood before the lever was pulled */
+.lv .lv-only{display:inline}
+.lv g[class^="lv-"]{transition:transform 1s cubic-bezier(.35,.1,.25,1),opacity .8s}
+[data-lv="1-4"] .lv-face{transform-origin:178px 84px}
+[data-lv="1-4"].on .lv-face{opacity:0;transform:scale(.92);transition-duration:1.8s}
+[data-lv="1-5"] :is(.lv-jaw,.lv-mouth){transform-origin:0 -74px}
+[data-lv="1-5"] .lv-ker{transform-origin:0 -80px}
+[data-lv="1-5"].on .lv-jaw{transform:translateY(9px);transition:transform .35s cubic-bezier(.5,0,.9,.6) .7s}
+[data-lv="1-5"].on .lv-mouth{transform:translateY(5px) scale(1.15,2.7);transition:transform .35s cubic-bezier(.5,0,.9,.6) .7s}
+[data-lv="1-5"].on .lv-ker{transform:translate(-31px,29px) rotate(-30deg) scale(.8);transition-duration:.8s}
+[data-lv="1-6"].on .lv-g1{transform:translate(46px,-20px)}
+[data-lv="1-6"].on .lv-g2{transform:translate(-62px,34px)}
+[data-lv="1-6"].on .lv-g3{transform:translate(-26px,-58px)}
+[data-lv="1-6"].on .lv-g4{transform:translate(72px,26px)}
+[data-lv="2-1"] .lv-cur1{transform-origin:14px 22px}
+[data-lv="2-1"] .lv-cur2{transform-origin:204px 22px}
+[data-lv="2-1"].on :is(.lv-cur1,.lv-cur2){transform:scaleX(.16);opacity:0;transition:transform 1.5s cubic-bezier(.4,0,.3,1),opacity .25s 1.35s}
+[data-lv="2-4"] :is(.lv-lega,.lv-legb){transform-origin:151px 128px}
+[data-lv="2-4"].on .lv-fez{transform:translateY(-6px)}
+[data-lv="2-4"].on .lv-lega{transform:rotate(-38deg)}
+[data-lv="2-4"].on .lv-legb{transform:rotate(-36deg)}
+[data-lv="3-3"] .lv-knife{transform-origin:284px 134px}
+[data-lv="3-3"].on .lv-knife{transform:translateY(6px)}
+[data-lv="3-4"] .lv-ray{opacity:0;transform-origin:110px 110px;transform:scaleX(.1)}
+[data-lv="3-4"].on .lv-ray{opacity:1;transform:none;transition-duration:2s}
+[data-lv="3-6"] .lv-kids{opacity:0;transform:translateY(5px)}
+[data-lv="3-6"].on .lv-kids{opacity:1;transform:none;transition-delay:.5s}
+[data-lv="3-6"] .lv-fl1{transform-origin:125px 180px}
+[data-lv="3-6"] .lv-fl2{transform-origin:227px 180px}
+[data-lv="3-6"].on :is(.lv-fl1,.lv-fl2){transform:scaleX(.12);opacity:0;transition:transform 1.1s cubic-bezier(.4,0,.3,1),opacity .2s .95s}
+[data-lv="4-1"] .lv-ph{transform-origin:160px 178px;transform:translate(-46px,-20px) scale(.5);opacity:.75}
+[data-lv="4-1"].on .lv-ph{transform:none;opacity:1;transition:transform 4.2s linear,opacity 3s}
+[data-lv="4-7"] .lv-arm{transform-origin:168px 98px}
+[data-lv="4-7"].on .lv-arm{transform:rotate(27deg) scaleX(.76)}
+[data-lv="5-1"] .lv-scr{opacity:0;transform:translateY(30px)}
+[data-lv="5-1"].on .lv-scr{opacity:1;transform:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1) .45s,opacity .2s .45s}
+[data-lv="5-1"] .lv-sash{transform-origin:57px 58px}
+[data-lv="5-1"].on .lv-sash{transform:scaleY(.04);opacity:0;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .1s .4s}
+[data-lv="5-5"] .lv-bob{transform-origin:208px 172px}
+[data-lv="5-5"] .lv-poke{opacity:0}
+[data-lv="5-5"].on .lv-dig{transform:translateX(20px);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+[data-lv="5-5"].on .lv-bob{transform:translateX(40px) rotate(13deg);transition:transform .55s cubic-bezier(.3,1.5,.5,1) .2s}
+[data-lv="5-5"].on .lv-poke{opacity:1;transform:translateX(22px);transition:opacity .1s .2s,transform 0s}
+
+/* and the parts that go on moving */
+.ln-pic .pc-bell{transform-box:fill-box;transform-origin:50% 0}
+[data-lv="5-1"].on .pc-bell{animation:lv-bell .9s ease-in-out .5s 12 alternate}
+[data-lv="1-6"].on .lv-g1{animation:lv-w1 7s ease-in-out infinite alternate}
+[data-lv="1-6"].on .lv-g2{animation:lv-w2 9s ease-in-out infinite alternate}
+[data-lv="1-6"].on .lv-g3{animation:lv-w3 6s ease-in-out infinite alternate}
+[data-lv="1-6"].on .lv-g4{animation:lv-w4 8s ease-in-out infinite alternate}
+[data-lv="2-4"].on .lv-fez{animation:lv-jump .62s cubic-bezier(.3,0,.6,1) 6 alternate}
+[data-lv="2-4"].on .lv-lega{animation:lv-la .155s linear 24 alternate}
+[data-lv="2-4"].on .lv-legb{animation:lv-lb .155s linear 24 alternate}
+[data-lv="3-3"].on .lv-tim{animation:lv-hop .48s ease-in-out 7 alternate}
+[data-lv="3-3"].on .lv-knife{animation:lv-beat .24s ease-in 14 alternate}
+[data-lv="3-4"] .lv-ship{transform-origin:268px 150px;animation:lv-ship 4s ease-in-out infinite alternate}
+[data-lv="4-7"].on .lv-arm{animation:lv-arm 3.4s cubic-bezier(.5,0,.4,1) 2 both}
+@keyframes lv-bell{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes lv-w1{0%{transform:none}50%{transform:translate(64px,-14px)}100%{transform:translate(24px,-26px)}}
+@keyframes lv-w2{0%{transform:none}50%{transform:translate(-50px,-20px)}100%{transform:translate(-78px,40px)}}
+@keyframes lv-w3{0%{transform:none}40%{transform:translate(-30px,-60px)}100%{transform:translate(18px,-40px)}}
+@keyframes lv-w4{0%{transform:none}60%{transform:translate(90px,-6px)}100%{transform:translate(60px,40px)}}
+@keyframes lv-jump{0%,10%{transform:none}100%{transform:translateY(-8px)}}
+@keyframes lv-la{from{transform:none}to{transform:rotate(-38deg)}}
+@keyframes lv-lb{from{transform:none}to{transform:rotate(-36deg)}}
+@keyframes lv-beat{from{transform:translateY(-9px)}to{transform:translateY(6px)}}
+@keyframes lv-hop{from{transform:none}to{transform:translateY(-4px)}}
+@keyframes lv-ship{from{transform:rotate(-3deg)}to{transform:translateY(3px) rotate(3deg)}}
+@keyframes lv-arm{0%,12%{transform:none}42%,60%{transform:rotate(27deg) scaleX(.76)}90%,100%{transform:none}}
+html[data-calm] .ln-pic g,html[data-calm] .ln-lh{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.ln-pic g,.ln-lh{animation:none!important;transition:none!important}}
+
+/* CLOSED SECTIONS, TWO TO A ROW on a laptop (features/fold.js): a run of four or more. An open one takes the whole width. */
+@media (min-width:1000px){html:not([data-present]) .folds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;align-items:start}
+ html:not([data-present]) .folds>details[open]{grid-column:1/-1}}
+@media print{.folds{display:block}}
+
+/* OLDER GAMES, SIDE BY SIDE: on a laptop the thing to look at and the thing to do stand next to each other, so no answer is below the screen */
+.gg-look{margin:0 0 12px;padding-left:1.1em}.gg-look li{margin:0 0 5px;line-height:1.4;max-width:none}
+.gg-side .guess-row{display:flex;gap:8px;margin:0 0 12px}.gg-side .guess-row .btn{flex:1 1 0;min-height:54px;font-family:var(--f-poster);font-size:1.45rem;justify-content:center;padding:4px}
+.gg-side>.lh{margin-top:0}
+.bo-poem{margin:10px 0 0;padding:20px 22px;background:#1b1a16;color:#fbf4e2;font-family:var(--f-poster);font-size:clamp(1.2rem,1.9vw,1.55rem);line-height:1.4;max-width:none}
+.bo-poem span{display:block}
+.bo-side .bo-left{margin-top:0}.bo-side .bo-left p{max-width:none}
+.lk-g .gt-pic .lk-two{max-width:none;grid-template-columns:minmax(0,1fr) clamp(26px,3vw,46px) minmax(0,1fr);margin:0}
+.lk-g .lk-ask{margin-top:6px}
+@media (min-width:900px){.gg-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:0 36px;align-items:start}.gg-g .model-text{max-width:none}
+ .bo-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:0 32px;align-items:start}.bo-page .bo-line{max-width:none}.bo-side{position:sticky;top:150px}
+ .pk-g{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.9fr);gap:0 34px;align-items:start}.pk-ask{position:sticky;top:150px}.pk-g .pk-lines{margin-top:0}
+ .lk-g .gt{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}}
+@media print{.bo-g{display:block}.bo-poem{background:none;color:#000;border:1px solid #000}}
+.bo-who{width:fit-content;max-width:100%}
+@media (max-width:899px){.pk-g{display:flex;flex-direction:column}.pk-ask{display:contents}.pk-g>div:last-child{order:1}.pk-do{order:2}}
+@media (max-width:560px){.lk .gt-pic{max-width:none}.lk .choices.faces{grid-template-columns:1fr 1fr!important}}

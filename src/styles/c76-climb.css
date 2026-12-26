@@ -1,0 +1,8 @@
+/* Round forty-six: the levels as a flight of steps, and practice questions beside the past ones */
+.clm{margin:12px 0 6px;max-width:900px}.clm-p{border:1px solid var(--rule-2);line-height:0;overflow:hidden}.clm-p svg{display:block;width:100%;height:auto}
+.cl-b{transform:translate(calc((var(--n) - 1)*104px),calc((var(--n) - 1)*-22px));transition:transform .8s cubic-bezier(.4,.1,.3,1)}.cl-g{opacity:0;transition:opacity .5s .3s}.cl-gs{fill:#4b565c;transition:fill .5s .3s}.cl-l.on .cl-g{opacity:.4}.cl-l.on .cl-gs{fill:#fbe08d}
+.clm-n{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:2px solid var(--ink);margin:0 15.3% 14px 2.6%}.clm-n button{background:none;border:0;border-bottom:4px solid transparent;margin:0 0 -2px;padding:8px 2px;font:inherit;color:var(--muted);cursor:pointer;min-height:44px;line-height:1.2}.clm-n small{display:block;font-size:max(var(--fs-min,0px),.84rem)}.clm-n [aria-pressed="true"]{color:var(--ink);border-color:var(--red);font-weight:600}
+.clm-t{margin:0 0 10px;font-family:var(--f-poster);font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.42;max-width:62ch}.clm-g{display:grid;gap:8px 34px}@media (min-width:760px){.clm-g{grid-template-columns:1fr 1fr}}.clm-g p{margin:0;max-width:52ch}.clm-g b{color:var(--red);font-weight:600}
+@media (max-width:640px){.clm-n small{display:none}}
+html[data-calm] :is(.cl-b,.cl-g,.cl-gs){transition:none}@media (prefers-reduced-motion:reduce){:is(.cl-b,.cl-g,.cl-gs){transition:none}}
+.pq-sw{margin:0 0 14px}.pqy.prac{grid-template-columns:124px minmax(0,1fr)}

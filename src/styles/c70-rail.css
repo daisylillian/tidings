@@ -1,0 +1,11 @@
+/* Round forty: the Classroom's boards stand in a rail beside the board, each with what it is for */
+.cls-i{display:none}.cls-for{margin:0 0 10px;font-size:1.08rem;max-width:90ch}html[data-boardmode] .cls-for{display:none}@media print{.cls-for{display:none}}
+@media (min-width:1060px){html:not([data-boardmode]) .on#v-classroom,html:not([data-boardmode]) #v-classroom:not([hidden]){display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:repeat(6,auto) 1fr;column-gap:26px;align-content:start}
+ html:not([data-boardmode]) #v-classroom>*{grid-column:1/-1;min-width:0}html:not([data-boardmode]) #v-classroom>:is(.cls-tools,.cls-set,.br,.cls-for,.board){grid-column:2}
+ #v-classroom>.head{grid-row:1}#v-classroom>.ls-way{grid-row:2}#v-classroom>.cls-pick{grid-column:1!important;grid-row:3/span 5;margin:0;padding:0;border:0}
+ #v-classroom>.cls-tools{grid-row:3}#v-classroom>.cls-set{grid-row:4}#v-classroom>.br{grid-row:5}#v-classroom>.cls-for{grid-row:6}#v-classroom>.board{grid-row:7;align-self:start}#v-classroom>.nextstep{grid-row:8}
+ .cls-pick>.row{display:block!important;margin:0 0 10px!important}.cls-pick .lab{display:block;margin:0 0 3px;font-family:var(--f-poster);font-weight:500;font-size:1.08rem;color:var(--ink)}
+ .cls-set{gap:6px 24px!important;display:flex!important;flex-wrap:wrap}.cls-set>.row{display:flex!important;flex-wrap:nowrap;gap:0 9px!important;margin:0!important}.cls-set .lab{white-space:nowrap}.cls-set .seg button{padding-inline:9px}
+ .cls-bs{display:block}.cls-bs .tog{display:flex;width:100%;gap:9px;align-items:center;min-height:30px;padding:2px 8px 2px 6px;text-align:left;border:0;border-top:1px solid var(--rule);background:none;line-height:1.1}
+ .cls-bs .tog:hover{background:var(--card)}.cls-bs .tog[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink)}.cls-i{display:block;flex:none;width:24px;height:24px}.cls-i svg{display:block;width:100%;height:100%}.cls-bs .tog[aria-pressed="true"] .cls-i{background:var(--card);border-radius:50%}}
+@media (max-width:640px){.cls-bs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-12px;padding-right:12px}.cls-bs::-webkit-scrollbar{display:none}.cls-bs .tog{flex:none}}

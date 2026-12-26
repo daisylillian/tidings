@@ -1,0 +1,17 @@
+/* The careless painter (features/painter.js): a lantern slide with a mistake laid over it, and the man who made it */
+.pnt-g{display:grid;gap:16px}.pnt-pic{position:relative;border:7px solid #5a3621;border-radius:5px;background:#f3ead6;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.pnt-pic[data-act]{cursor:crosshair}.pnt-pic .slide,.pnt-pic .slide svg,.pnt-w,.pnt-w svg{display:block;width:100%;height:auto}.pnt-w{position:absolute;inset:0;pointer-events:none}
+.pnt-pic.fixed .pnt-w{visibility:hidden}.pnt-pic.fixed.fresh .pnt-w{visibility:visible;animation:pnt-wipe 1.1s ease-in-out .25s both}
+@keyframes pnt-wipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+.pnt-x{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid #fffaf0;border-radius:50%;outline:1px solid #1d1a16;pointer-events:none;opacity:.35}.fresh .pnt-x{animation:pnt-miss .5s ease-out 2}@keyframes pnt-miss{from{opacity:1;transform:scale(1.35)}}
+.pnt-o{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border:3px dashed #a8323a;border-radius:50%;pointer-events:none;opacity:0;animation:pnt-ring 1.6s ease-out}@keyframes pnt-ring{0%,70%{opacity:1}}
+.pnt-m{display:flex;align-items:flex-end;gap:10px;margin-top:8px}.pnt-m .pnt-man{width:104px!important;height:auto;flex:none;margin:0}.pnt-m p{position:relative;margin:0 0 26px;padding:8px 13px;background:var(--card);border:1px solid var(--rule-2);font-family:var(--f-poster);font-size:1.1rem;line-height:1.3}
+.pnt-m p::before{content:"";position:absolute;left:-7px;bottom:10px;width:11px;height:11px;background:inherit;border:solid var(--rule-2);border-width:0 0 1px 1px;transform:rotate(45deg)}
+.pnt-b>:first-child{margin-top:0}.pnt-b .h3:focus{outline:0}.pnt-q.choices{grid-template-columns:1fr!important}.pnt-l{font-family:var(--f-poster);font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.3;color:var(--red)}
+.pnt-end{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.pnt-end .pnt-pic{border-width:5px}.pnt-end b{display:block;margin-top:6px;font-weight:600;font-size:.95rem}.pnt-end p{margin:2px 0 0;font-size:.95rem}
+@media (min-width:900px){.pnt-g{grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:28px;align-items:start}}
+@media (max-width:640px){.pnt-m .pnt-man{width:78px!important}.pnt-m p{font-size:1rem;margin-bottom:14px;padding:6px 10px}}
+.bd-pt{display:grid;gap:22px}@media (min-width:860px){.bd-pt{grid-template-columns:minmax(0,56fr) minmax(0,44fr);align-items:start}}
+html[data-calm] :is(.pnt-w,.pnt-x,.pnt-o){animation:none!important}html[data-calm] .pnt-pic.fixed .pnt-w{visibility:hidden!important}
+@media (prefers-reduced-motion:reduce){.pnt-w,.pnt-x,.pnt-o{animation:none!important}.pnt-pic.fixed .pnt-w{visibility:hidden!important}}
+.pnt .gfb:empty{display:none}.pnt-b .choices:not(.pnt-q){grid-template-columns:repeat(2,minmax(0,1fr))!important}.pnt-b .pnt-m{margin-top:22px}

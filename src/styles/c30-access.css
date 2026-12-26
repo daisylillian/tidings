@@ -1,0 +1,11 @@
+/* Right and wrong are marked as well as coloured */
+.opt.right::after,.opt.wrong::after{content:"\2713";margin-left:auto;padding-left:.5em;color:var(--good);font-weight:700}.opt.wrong::after{content:"\2717";color:var(--bad)}
+/* Windows high contrast: the system replaces our colours, so what is chosen, right or wrong is drawn another way */
+@media (forced-colors:active){
+ [aria-pressed="true"],[aria-current]:not([aria-current="false"]),[aria-selected="true"]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
+ [aria-pressed="true"] *,[aria-current]:not([aria-current="false"]) :not(path,g,svg,circle){color:HighlightText!important}
+ .opt.right{outline:3px solid Highlight;outline-offset:2px}.opt.wrong{outline:2px dashed CanvasText;outline-offset:2px}
+ .rc-bar i,.meter-bar i{forced-color-adjust:none}.cover.force .cover-in{visibility:hidden}.cover.force:not(.shown):not(.open){outline:1px solid CanvasText}
+}
+/* any page printed from the browser: the work, without the controls */
+@media print{#main :is(.btn,.seg,.link[data-act]){display:none!important}#reach{display:none!important}h2,h3,h4{break-after:avoid}}

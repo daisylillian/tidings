@@ -1,0 +1,21 @@
+/* ROUND TWENTY-THREE: the question decoder (views/08-exam.js): the question on its paper, and a card for each phrase of it */
+.dq{display:grid;gap:20px;margin:14px 0 26px}@media (min-width:900px){.dq{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:44px;align-items:start}.dq-paper{position:sticky;top:18px}}
+.dq-paper{background:#fffdf4;color:#1c2a26;border:1px solid var(--rule);padding:24px 28px 18px;box-shadow:3px 4px 0 color-mix(in srgb,var(--ink) 12%,transparent)}.dq-paper .pq-meta,.dq-paper .note{color:#5c6358}.dq-paper .pq-wa{margin:14px 0 4px}
+.dq-q{font-family:var(--f-poster);font-size:clamp(1.3rem,2vw,1.72rem);line-height:1.75;margin:10px 0 0;max-width:none}
+.dq-b{display:inline;padding:2px 4px 3px;margin:0 -2px;min-height:28px;border:0;border-bottom:2px solid #a3242c;background:none;color:inherit;font:inherit;line-height:1.3;text-align:left;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dq-b sup{font:600 .62em/1 var(--f-head);color:#a3242c;margin-right:3px}.dq-b:hover{background:#f7ecd0}.dq-b[aria-pressed="true"]{background:#a3242c;color:#fff}.dq-b[aria-pressed="true"] sup{color:#f6d98f}
+.dq-b.done:not([aria-pressed="true"]){border-bottom-color:#2f5a44}.dq-b.done:not([aria-pressed="true"]) sup{color:#2f5a44}.dq-b.done sup::after{content:" ✓"}
+.dq-w{margin:0;padding-left:1.2em}.dq-w li{margin:8px 0;max-width:none}
+.dq-card{position:relative;padding:4px 0 0 64px;scroll-margin-top:60px}.dq-n{position:absolute;left:0;top:0;display:grid;place-items:center;width:44px;height:44px;margin:0;border-radius:50%;background:#a3242c;color:#fff;font:500 1.5rem/1 var(--f-poster)}
+.dq-card .h3{margin:6px 0 12px}.dq-card .ta{margin:4px 0 12px}
+@media (min-width:900px){.dq-n::before{content:"";position:absolute;right:100%;top:50%;width:44px;border-top:2px solid #a3242c;transform-origin:100% 0;animation:dq-in .45s ease-out both}@keyframes dq-in{from{transform:scaleX(0)}}}
+.dq-pic,.dq-card>.slide{display:block;float:right;width:min(46%,250px);margin:0 0 12px 20px;overflow:hidden;border:6px solid #5a3621;border-radius:4px;background:#f3ead6}
+.dq-strip{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px}.dq-strip p{margin:0;flex:1 1 180px}
+.dq-plain{font-family:var(--f-poster);font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.3;margin:0 0 14px}
+.dq-verbs{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-poster);font-size:1.12rem;color:var(--port)}.dq-slip{clear:both}
+.dq-l{list-style:none;margin:0;padding:0}.dq-l li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;padding:8px 0;max-width:none}.dq-l li+li{border-top:1px solid var(--rule)}.dq-l p{margin:0 0 4px}.dq-l .slide{border:4px solid #5a3621;border-radius:3px;overflow:hidden}
+@media (max-width:640px){.dq-paper{padding:18px 16px 12px}.dq-card{padding-left:0}.dq-n{position:static;margin:0 0 6px;width:36px;height:36px;font-size:1.25rem}.dq-l li{grid-template-columns:96px minmax(0,1fr)}.dq-pic,.dq-card>.slide{float:none;width:100%;margin:0 0 12px}}
+html[data-calm] .dq-n::before{animation:none}@media (prefers-reduced-motion:reduce){.dq-n::before{animation:none!important}}
+/* Model answers on a wide screen: the paragraph on the left, its notes beside it, so an underlined phrase and its note are both in view */
+@media (min-width:1000px){.model[data-grade]:has(>.ao-notes){display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:0 40px;align-items:start}
+.model[data-grade]:has(>.ao-notes)>:is(.model-top,.mod-from){grid-column:1/-1}.model[data-grade]:has(>.ao-notes)>.model-text{grid-column:1;grid-row:3/span 2;max-width:none;margin:0}.model[data-grade]:has(>.ao-notes)>.ao-notes{grid-column:2;grid-row:3;margin:10px 0 0}.model[data-grade]:has(>.ao-notes)>.lift{grid-column:2;grid-row:4;margin:12px 0 0}}

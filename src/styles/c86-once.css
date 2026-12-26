@@ -1,0 +1,13 @@
+/* Round fifty-seven: the stave and theme pages tell their story once, with its pictures, across the page */
+.mo-list .mo-s{margin:6px 0 0;font-size:1rem;line-height:1.5;color:var(--ink)}.mo-list li{display:flex;flex-direction:column}
+@media (min-width:1000px){.mo-list.mo-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 30px}}
+@media (max-width:640px){.mo-list .mo:has(.slide){align-items:center}.mo-list .mo .slide{margin:0}.mo-list .mo-s{margin:4px 0 6px}}
+.two-up{display:grid;gap:6px 40px}@media (min-width:900px){.two-up{grid-template-columns:1fr 1fr}#main details:has(>summary #pn-stagecraft) .plist,#main details:has(>summary #pn-irony) .plist{columns:2;column-gap:40px;max-width:none}.plist li{break-inside:avoid}}
+.through{display:grid;gap:0 34px;max-width:none}.through::before{display:none}
+.through-item{display:grid;grid-template-columns:168px minmax(0,1fr);gap:0 16px;align-items:start;padding:0 0 20px 34px}.through-item::before{display:none}
+.through-item::after{content:"";position:absolute;left:0;top:0;bottom:0;width:24px;background:var(--red);opacity:.85;-webkit-mask:var(--art-thread) 0 0/24px 96px no-repeat round;mask:var(--art-thread) 0 0/24px 96px no-repeat round;animation:td-thread 1.4s cubic-bezier(.4,0,.2,1) both}
+html[data-calm] .through-item::after,.view.still .through-item::after{animation:none}@media (prefers-reduced-motion:reduce){.through-item::after{animation:none}}
+.thr-p{display:block;width:100%;padding:0;border:1px solid var(--rule-2);background:none;cursor:pointer}.thr-p:hover{border-color:var(--red)}.thr-p svg,.thr-p .slide{display:block;width:100%;height:auto;margin:0}
+.thr-m{margin:0 0 6px;font-family:var(--f-poster);font-size:1.1rem;line-height:1.35}.thr-m .act-no{display:block;font-family:var(--f-ui);font-size:.92rem;color:var(--red)}
+@media (min-width:1000px){.through{grid-template-rows:repeat(var(--r),auto);grid-auto-flow:column;grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.through-item{grid-template-columns:104px minmax(0,1fr);gap:0 12px}}

@@ -1,0 +1,35 @@
+/* The question decoder (#decode): what each past question means, one entry per question id.
+   plain the question in everyday words; idea three things its key words could cover; slip the easy mistake with this one.
+   Written for this guide, not by AQA. */
+const DECODED={
+"2025-ss":{plain:"How does Dickens show that being kind matters?",
+ idea:["What counts as kindness here: money, time, forgiveness, a welcome?","Who is kind although they have very little?","What does Scrooge lose by being unkind, and what does he gain in Stave 5?"],
+ slip:"Listing the kind people. Say why each of them matters to your argument."},
+"2024-ss":{plain:"What does Scrooge find out about how to live, and how does Dickens teach it to him?",
+ idea:["Which lesson: about other people, about money, about time, or about himself?","Who teaches it: a Spirit, a memory, or his own words coming back?","When does he know it, and when does he act on it?"],
+ slip:"Retelling the visits of the Spirits. Name the lesson first, then the moment."},
+"2023-ss":{plain:"What does wanting money too much do to people in this story?",
+ idea:["What it has cost Scrooge: Belle, his nephew’s company, any warmth at home.","What it costs other people: Bob, Tiny Tim, everyone who is refused help.","What Dickens sets against it: Fezziwig, Fred, the Cratchits."],
+ slip:"Calling Scrooge greedy and stopping there. The question asks about effects."},
+"2022-ss":{plain:"What does being alone and cut off do to people in this story?",
+ idea:["Is he alone by choice, or left alone by other people?","What did it do to the child, and what has it done to the man?","Who is poor in this story, and never alone?"],
+ slip:"Writing only about the school. The man in Stave 1 is part of the question."},
+"2021-ss":{plain:"What makes people happy in this story, and what is Dickens saying about it?",
+ idea:["Where is happiness found, and who makes it?","What does it cost?","When does Scrooge first feel it, and when does he pass it on?"],
+ slip:"Writing that money can’t buy happiness, with nothing to prove it. Show how Dickens makes us believe it."},
+"2020-ss":{plain:"How does Dickens make us see what poor people have to go through?",
+ idea:["Hunger, cold, illness, and being talked about as a number.","The Cratchits, Ignorance and Want, the people who sell to old Joe.","Whose fault does Dickens say it is?"],
+ slip:"Writing down everything you know about workhouses. Use the one fact that explains a line."},
+"2019-ss":{plain:"What does each ghost do to Scrooge, and how does it change the way he thinks and acts?",
+ idea:["Marley warns him. Each of the Spirits teaches in a different way.","Attitudes are what he thinks. Behaviour is what he does.","The order the ghosts come in is Dickens’s choice."],
+ slip:"Describing what a ghost looks like and moving on. Say what the sight of it does to Scrooge."},
+"2018-ss":{plain:"What is Scrooge afraid of, and what does that tell us about him?",
+ idea:["Being poor, being alone, being forgotten, being too late.","How the fear shows: what he says, what his body does, what he will not ask.","Which fear changes him?"],
+ slip:"Writing only about being scared of ghosts. He was afraid of things long before Marley came."},
+"2017-ss":{plain:"How does Dickens use one family to show what life was like for poor people?",
+ idea:["What they go without, and how they hide it.","What they have that Scrooge has not.","How much of what happens to them depends on him?"],
+ slip:"Feeling sorry for them and stopping there. Ask what Dickens wants his readers to do."},
+"spec-ss":{plain:"How does Dickens show that Scrooge does not belong with other people?",
+ idea:["Is he shut out, or does he shut other people out?","Who else might be called an outsider in this story?","How does he come back in?"],
+ slip:"Writing that he is lonely. This question is about his place among other people, not only his feelings."}
+};

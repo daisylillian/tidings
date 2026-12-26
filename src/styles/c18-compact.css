@@ -1,0 +1,18 @@
+/* Shorter pages: a dictionary for the Glossary, one-line choosers on a phone, and the exam extract's glossary folded there */
+.glossary{column-width:360px;column-gap:40px;margin:0}
+.gl-item{break-inside:avoid;border-bottom:1px solid var(--rule)}
+.gl-item>summary{display:block;position:relative;padding:10px 26px 10px 0;cursor:pointer;list-style:none;line-height:1.45;min-height:44px}
+.gl-item>summary::-webkit-details-marker{display:none}
+.gl-item>summary::after{content:"+";position:absolute;right:4px;top:8px;font-family:var(--f-head);font-size:1.2rem;color:var(--red)}.gl-item[open]>summary::after{content:"−"}
+.gl-item>summary b{font-family:var(--f-head);font-weight:500;font-size:1.12rem;color:var(--red);margin-right:6px}
+.gl-in{padding:0 0 12px}.gl-in p{margin:0 0 8px}.gl-in .lab{display:block;font-family:var(--f-head);font-style:italic;color:var(--muted);font-size:.95rem}
+.mg-pick{margin:0 0 14px}.mg-pick .lab{font-family:var(--f-head);font-style:italic;color:var(--muted)}
+.xp-gl>summary{cursor:pointer;list-style:none}.xp-gl>summary::-webkit-details-marker{display:none}
+.xp-gl:not([open])>summary::after{content:" +"}.xp-gl[open]>summary{margin-bottom:8px}
+@media (max-width:760px){.xp-gl>summary{min-height:36px;display:flex;align-items:center;gap:6px;margin:0}}
+@media (max-width:640px){
+ .tr-row{gap:4px}.tr-lab em{display:none}
+ .tr-opts,.cls-up .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-right:-12px;padding:2px 12px 2px 0}
+ .tr-opts::-webkit-scrollbar,.cls-up .seg::-webkit-scrollbar{display:none}.tr-opts .tog{flex:none}
+ .cls-up{max-width:100%}.cls-up .seg{max-width:100%}.cls-up .seg button{flex:none}
+}

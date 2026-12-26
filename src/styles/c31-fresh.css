@@ -1,0 +1,57 @@
+/* ================= ROUND EIGHT: older pages looked at afresh ================= */
+/* labels above headings: plain words, never spaced capitals */
+.kick,.head>.kick{font-variant:normal!important;letter-spacing:0!important;font-style:italic!important}
+.empty+.btn{margin-top:12px}
+.matrix-wrap+p{margin-top:14px}
+/* Trace: stave by stave, each line beside its picture */
+.tr-steps::before{left:39px;top:8px;bottom:60px}
+.tr-st{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 22px;padding:16px 0;border-top:1px solid var(--rule)}
+.tr-st:first-child{border-top:0}
+.tr-sn{position:relative;margin:0;width:80px;text-align:center}
+.tr-sn b{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 4px;border:2px solid var(--red);border-radius:50%;background:var(--paper);color:var(--red);font-family:var(--f-poster);font-weight:400;font-size:1.35rem}
+.tr-sn span{display:inline-block;padding:2px 4px;background:var(--paper);font-family:var(--f-head);font-style:italic;font-size:max(var(--fs-min,0px),.88rem);color:var(--muted)}
+.tr-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:20px 30px}
+.tr-m{display:grid;grid-template-columns:168px minmax(0,1fr);gap:0 18px;align-items:start}
+.tr-m.bare{grid-template-columns:minmax(0,1fr)}
+.tr-ls{list-style:none;margin:0;padding:0}
+.tr-step{display:block;padding:0 0 12px;border:0;min-height:0}
+.tr-step+.tr-step{border-top:1px dotted var(--rule-2);padding-top:10px}
+.tr-pic{position:relative;display:block;width:100%;padding:0;border:1px solid var(--rule-2);background:none;cursor:pointer}
+.tr-pic:hover{border-color:var(--red)}
+.tr-pic .slide{display:block}
+.tr-pic b{position:absolute;left:0;bottom:0;padding:1px 7px;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-weight:500;font-size:max(var(--fs-min,0px),.8rem)}
+.tr-body h5{margin:0 0 2px;font-size:1rem;color:var(--muted)}
+.tr-q{font-size:1.12rem;line-height:1.32}
+.tr-says{margin:0 0 7px;font-size:.98rem;line-height:1.42}
+@media (max-width:720px){.tr-steps::before{display:none}.tr-st{grid-template-columns:minmax(0,1fr);gap:12px 0}.tr-sn{display:flex;align-items:center;gap:10px;width:auto;text-align:left}.tr-sn b{width:40px;height:40px;margin:0;font-size:1.05rem}.tr-m{grid-template-columns:104px minmax(0,1fr);gap:0 13px}}
+/* the open moment on the Timeline: story and picture, then its lines across the page */
+@media (min-width:901px){.tl-mo{grid-template-columns:minmax(0,1fr)}.tl-mo .tl-pic{width:min(46%,500px)}.tl-side{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;border:0;border-top:1px solid var(--rule-2);margin-top:20px;padding:14px 0 0}.tl-side .tl-lab{margin-top:0}}
+.tl-lines{clear:both;padding-top:4px}
+/* the map of ties, with its key beside it */
+@media (min-width:1001px){.map-two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 40px;align-items:center;margin-top:10px}.map-two .rel-list{gap:0;margin:0}.map-two .rel-item{padding:7px 0;border-bottom:1px solid var(--rule);font-size:.98rem;line-height:1.42}}
+/* Step by step: the same card as everywhere else */
+.sbbox{background:var(--card)}
+/* Through the year, as a row of charms */
+.yr-ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px 26px;margin-top:12px}
+.yr-li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;align-content:center;border:0;border-top:1px solid var(--rule);padding:12px 0 4px}
+.yr-li-a{grid-row:1/3;display:grid;place-items:center;height:46px;opacity:.42}.yr-li-a svg{max-width:44px;max-height:42px;display:block}.yr-li.got .yr-li-a{opacity:1}
+/* Word help: a dotted line under a hard word, and a gift tag with its meaning */
+.whw{cursor:help;text-decoration:underline dotted color-mix(in oklab,var(--muted),transparent 20%);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.whw:hover,.whw[aria-expanded="true"]{color:var(--red);text-decoration-color:var(--red)}
+.whp{position:fixed;z-index:90;box-sizing:border-box;width:min(350px,calc(100vw - 20px));padding:14px 18px 14px 46px;background:var(--card);color:var(--ink);border:1.5px solid var(--gilt,#b8923a);border-radius:26px 4px 4px 26px;font:400 1.02rem/1.45 var(--f-body);text-align:left}
+.whp::before{content:"";position:absolute;left:15px;top:50%;width:11px;height:11px;margin-top:-7px;border:2px solid var(--red);border-radius:50%;background:var(--paper)}
+.whp p{margin:0 0 9px}.whp p:last-child{margin:0}.whp b{display:block;font-family:var(--f-head);font-size:1.2rem;color:var(--red)}.whp .row{gap:7px}
+@media print{.whw{text-decoration:none!important}.whp{display:none!important}}
+/* Stave 1: fog over the street, thinner with each moment read, and the bell that begins to swing */
+.fog{position:absolute;inset:5px 5px 33px;overflow:hidden;pointer-events:none;opacity:var(--fog,1);transition:opacity .8s}
+.fog i{position:absolute;inset:0 -30%;background:radial-gradient(28% 46% at 14% 62%,#e9ead9e6,transparent 72%),radial-gradient(24% 40% at 40% 78%,#dfe1d2e6,transparent 72%),radial-gradient(30% 44% at 66% 60%,#e9ead9e0,transparent 72%),radial-gradient(24% 42% at 90% 76%,#dfe1d2e6,transparent 72%);animation:fog 38s ease-in-out infinite alternate}
+.fog i:nth-child(2){inset:18% -30% -10%;animation-duration:54s;animation-direction:alternate-reverse;opacity:.85}
+.fog i:nth-child(3){inset:46% -10% -20%;background:linear-gradient(transparent,#e6e8d9f0 55%);animation:none}
+@keyframes fog{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+.fz-w:hover .fog{opacity:calc(var(--fog,1)*.45)}
+.fog-n{margin:-6px 0 14px;font-size:max(var(--fs-min,0px),.92rem);color:var(--muted)}
+@keyframes swing1{0%,100%{transform:rotate(0)}8%{transform:rotate(3deg)}22%{transform:rotate(-7deg)}38%{transform:rotate(13deg)}54%{transform:rotate(-13deg)}68%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}91%{transform:rotate(2deg)}}
+[data-swing] .bell .ic{transform-origin:50% 8%;animation:swing1 3.6s ease-in-out 1}
+html[data-calm] .fog i,html[data-calm][data-swing] .bell .ic{animation:none}
+@media (prefers-reduced-motion:reduce){.fog i,[data-swing] .bell .ic{animation:none}}
+@media (max-width:760px){.fog{inset:5px}}

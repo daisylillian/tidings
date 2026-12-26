@@ -59,18 +59,11 @@
  --th-R:#8f1f27;--th-P:#4f4a3a;--th-G:#74550f;--th-K:#2b6a40;--th-I:#2a3c5a;--th-T:#1f4d3a;--th-C:#a3242c;--th-F:#5b2b45;
  /* each character's colour: the thread on Trace, the tabs on quotations */
  --w-scrooge:#1b2620;--w-marley:#4a5a62;--w-fred:#a3242c;--w-bob:#2b5d57;--w-mrsc:#7a3d2a;--w-tim:#3f7230;--w-fan:#8a3a5a;--w-fezziwig:#86621c;
- --w-belle:#5b2b45;--w-past:#9c7425;--w-present:#1f4d3a;--w-future:#2a2a33;--w-children:#5a4a3a;--w-collectors:#2a3c5a;--w-joe:#6b5a3a;--w-narrator:#525c50;--w-sd:#525c50;
- --lift:none;
- --tilt:1;--orn:1;--radius:2px;--round:3px;
+ --w-belle:#5b2b45;--w-past:#9c7425;--w-present:#1f4d3a;--w-future:#2a2a33;--w-children:#5a4a3a;--w-collectors:#2a3c5a;--w-joe:#6b5a3a;--w-narrator:#525c50;--w-sd:#525c50;--orn:1;--radius:2px;--round:3px;
  --chill:0%;--pf:.85;
- /* type, one job each: Abril Fatface for the wordmark and big titles (an 1840s fat face, as on a part-issue wrapper),
-    Old Standard TT for heads, figures and the italic notes, Libre Caslon Text for reading, Libre Franklin for controls */
- --f-poster:"Playfair Display","Didot",Georgia,serif;--w-poster:400;
  --f-head:"Old Standard TT","Didot",Georgia,serif;
  --f-bill:"Libre Franklin","Franklin Gothic Medium",system-ui,sans-serif;
- --f-ui:"Libre Franklin","Franklin Gothic Medium",system-ui,sans-serif;
  --f-body:"Libre Caslon Text",Georgia,"Times New Roman",serif;
- --f-type:"Libre Franklin","Franklin Gothic Medium",system-ui,sans-serif;
  --f-hand:"Old Standard TT",Georgia,serif;
  --gutter:clamp(16px,3vw,38px);--stage-h:88px;--u:calc(var(--stage-h) / 170);
  --paper:color-mix(in oklab,var(--paper-0),var(--cold) var(--chill));
@@ -100,16 +93,15 @@
 /* Fog: a black-fog night in the City. Deep green-black, candle-cream type, the red lifted to read. */
 :root:is([data-theme="fog"],[data-theme="dark"]){
  --paper-0:#101614;--card-0:#18201d;--cold:#0c1418;--paper-2:#151c19;
- --ink:#ede5d3;--muted:#b7b29f;--port:#9fd0b4;--blush:#2c2a22;--gilt:#d8b462;--gilt-ink:#e2c27a;--sage:#9db495;--sage-ink:#b5caae;--red:#ff7a6e;
+ --ink:#ede5d3;--muted:#b7b29f;--port:#9fd0b4;--blush:#2c2a22;--gilt:#d8b462;--gilt-ink:#e2c27a;--sage:#9db495;--sage-ink:#b5caae;
  --teal:#86c4bb;--ochre:#e0b060;--plum:#d6a3c4;--poster-blue:#9db8f0;--poster-cream:#18201d;
- --rule:#34403a;--rule-2:#56635b;--shadow:rgba(0,0,0,.6);
- --pri:#ff7a6e;--pri-ink:#1a0d0c;--focus:#ffcf5a;--good:#7fd09a;--bad:#ff7a6e;--cover:#3c4640;--hl:#4a3e1e;--pencil:#cfc8b8;
- --cut:#080b0a;--mount:#e9dfcb;--album:#22281f;--photo:#262d28;--photo-in:#323a33;--string:#ff7a6e;--album-2:#36402f;--album-ink:#eadcc0;--sepia:#a0825a;
+ --rule:#34403a;--rule-2:#56635b;--shadow:rgba(0,0,0,.6);--focus:#ffcf5a;--good:#7fd09a;--cover:#3c4640;--hl:#4a3e1e;--pencil:#cfc8b8;
+ --cut:#080b0a;--mount:#e9dfcb;--album:#22281f;--photo:#262d28;--photo-in:#323a33;--album-2:#36402f;--album-ink:#eadcc0;--sepia:#a0825a;
  --band:#070a09;--band-2:#040605;--band-ink:#ede5d3;--band-muted:#b7b29f;--band-acc:#e2c26c;
  --frame:#040605;--wall:#141c24;--wall-2:#10171e;--wainscot:#0c1210;--sky-1:#0b1220;--sky-2:#1d2a3c;--view:#e9dfcb;
  --glow:rgba(255,200,120,.12);--doorlight:#5a4a24;--set:#040605;
  --velvet:#13291f;--velvet-d:#0a160f;--velvet-l:#1f3d2e;--fringe:#a8873f;
- --folder:#26291c;--folder-2:#36392a;--index:#1b221f;--index-rule:#2e3833;--index-top:#ff7a6e;
+ --folder:#26291c;--folder-2:#36392a;--index:#1b221f;--index-rule:#2e3833;
  --note-bg:#e9dfcb;--note-ink:#1a1a14;--note-muted:#4e4a38;--note-acc:#8f1f27;
  --ticket-1:#3a2a2a;--ticket-2:#3a3324;--ticket-3:#24303b;--ticket-e:#e9dfcb;--ticket-e-ink:#1a1a14;
  --board:#0f1a14;--board-ink:#f1ece0;
@@ -122,16 +114,15 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme]){
  --paper-0:#101614;--card-0:#18201d;--cold:#0c1418;--paper-2:#151c19;
- --ink:#ede5d3;--muted:#b7b29f;--port:#9fd0b4;--blush:#2c2a22;--gilt:#d8b462;--gilt-ink:#e2c27a;--sage:#9db495;--sage-ink:#b5caae;--red:#ff7a6e;
+ --ink:#ede5d3;--muted:#b7b29f;--port:#9fd0b4;--blush:#2c2a22;--gilt:#d8b462;--gilt-ink:#e2c27a;--sage:#9db495;--sage-ink:#b5caae;
  --teal:#86c4bb;--ochre:#e0b060;--plum:#d6a3c4;--poster-blue:#9db8f0;--poster-cream:#18201d;
- --rule:#34403a;--rule-2:#56635b;--shadow:rgba(0,0,0,.6);
- --pri:#ff7a6e;--pri-ink:#1a0d0c;--focus:#ffcf5a;--good:#7fd09a;--bad:#ff7a6e;--cover:#3c4640;--hl:#4a3e1e;--pencil:#cfc8b8;
- --cut:#080b0a;--mount:#e9dfcb;--album:#22281f;--photo:#262d28;--photo-in:#323a33;--string:#ff7a6e;--album-2:#36402f;--album-ink:#eadcc0;--sepia:#a0825a;
+ --rule:#34403a;--rule-2:#56635b;--shadow:rgba(0,0,0,.6);--focus:#ffcf5a;--good:#7fd09a;--cover:#3c4640;--hl:#4a3e1e;--pencil:#cfc8b8;
+ --cut:#080b0a;--mount:#e9dfcb;--album:#22281f;--photo:#262d28;--photo-in:#323a33;--album-2:#36402f;--album-ink:#eadcc0;--sepia:#a0825a;
  --band:#070a09;--band-2:#040605;--band-ink:#ede5d3;--band-muted:#b7b29f;--band-acc:#e2c26c;
  --frame:#040605;--wall:#141c24;--wall-2:#10171e;--wainscot:#0c1210;--sky-1:#0b1220;--sky-2:#1d2a3c;--view:#e9dfcb;
  --glow:rgba(255,200,120,.12);--doorlight:#5a4a24;--set:#040605;
  --velvet:#13291f;--velvet-d:#0a160f;--velvet-l:#1f3d2e;--fringe:#a8873f;
- --folder:#26291c;--folder-2:#36392a;--index:#1b221f;--index-rule:#2e3833;--index-top:#ff7a6e;
+ --folder:#26291c;--folder-2:#36392a;--index:#1b221f;--index-rule:#2e3833;
  --note-bg:#e9dfcb;--note-ink:#1a1a14;--note-muted:#4e4a38;--note-acc:#8f1f27;
  --ticket-1:#3a2a2a;--ticket-2:#3a3324;--ticket-3:#24303b;--ticket-e:#e9dfcb;--ticket-e-ink:#1a1a14;
  --board:#0f1a14;--board-ink:#f1ece0;
@@ -156,7 +147,7 @@
  color-scheme:light;
 }
 /* Clear reading: one plain, very legible face everywhere */
-html[data-read="clear"]{--f-poster:"Atkinson Hyperlegible",system-ui,sans-serif;--f-head:"Atkinson Hyperlegible",system-ui,sans-serif;--f-bill:"Atkinson Hyperlegible",system-ui,sans-serif;--w-poster:700;--f-ui:"Atkinson Hyperlegible",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible",system-ui,sans-serif;--f-type:"Atkinson Hyperlegible",system-ui,sans-serif;--f-hand:"Atkinson Hyperlegible",system-ui,sans-serif;--tilt:0;--grain:none}
+html[data-read="clear"]{--f-poster:"Atkinson Hyperlegible",system-ui,sans-serif;--f-head:"Atkinson Hyperlegible",system-ui,sans-serif;--f-bill:"Atkinson Hyperlegible",system-ui,sans-serif;--w-poster:700;--f-ui:"Atkinson Hyperlegible",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible",system-ui,sans-serif;--f-hand:"Atkinson Hyperlegible",system-ui,sans-serif;--tilt:0;--grain:none}
 /* each character's colour, wherever data-who is set */
 [data-who="scrooge"]{--who-c:var(--w-scrooge)}[data-who="marley"]{--who-c:var(--w-marley)}[data-who="fred"]{--who-c:var(--w-fred)}[data-who="bob"]{--who-c:var(--w-bob)}[data-who="mrsc"]{--who-c:var(--w-mrsc)}[data-who="tim"]{--who-c:var(--w-tim)}[data-who="fan"]{--who-c:var(--w-fan)}[data-who="fezziwig"]{--who-c:var(--w-fezziwig)}[data-who="belle"]{--who-c:var(--w-belle)}[data-who="past"]{--who-c:var(--w-past)}[data-who="present"]{--who-c:var(--w-present)}[data-who="future"]{--who-c:var(--w-future)}[data-who="children"]{--who-c:var(--w-children)}[data-who="collectors"]{--who-c:var(--w-collectors)}[data-who="joe"]{--who-c:var(--w-joe)}[data-who="narrator"]{--who-c:var(--w-narrator)}[data-who="sd"]{--who-c:var(--w-sd)}
 /* names the engine's working defaults read, mapped onto this look's tokens */

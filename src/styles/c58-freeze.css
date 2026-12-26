@@ -1,0 +1,11 @@
+/* two class boards: Freeze frame, and What comes next? */
+.frz{display:grid;gap:22px}@container (min-width:900px){.frz{grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:34px;align-items:start}}
+.board .frz-at{margin:0 0 .3em}.board .frz-q{font-family:var(--f-poster);font-style:italic;font-size:var(--b1)}.frz-w{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:12px}
+.board .frz-w li{display:grid;grid-template-columns:clamp(40px,4.6cqi,84px) 1fr;gap:14px;align-items:center;font-size:var(--b1);line-height:1.32}.frz-w b{color:#e9c777;font-weight:600}.frz-f{display:block;aspect-ratio:1}.frz-f>*{display:block;width:100%;height:100%}.frz-f.none{border:2px dashed #cdbb95;border-radius:50%;opacity:.6}
+.nx-l{font-size:var(--b1);line-height:1.4}.nx-l span{font-family:var(--f-poster);font-style:italic}.nx-o{list-style:none;margin:14px 0;padding:0;display:grid;gap:14px}.board .nx-o li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;font-size:var(--b1);margin:0}.nx-o p{margin:0 0 .25em}
+.nx-v{font:inherit;display:grid;justify-items:center;min-width:58px;min-height:52px;padding:6px 10px;background:none;color:#f6ecd4;border:2px solid #cdbb95;border-radius:3px;cursor:pointer}.nx-v b{font-size:1.2em;color:#e9c777}.nx-v:hover{background:rgba(246,236,212,.12)}.nx-r b{color:#e9c777}
+/* features/boardfit.js finds --bfz, the largest size at which the whole board is on the screen */
+html[data-boardmode] #v-classroom .board>*,#board:fullscreen>*{zoom:var(--bfz,1)}
+/* pointing at a quotation on a board used to turn it cream on cream */
+:is(.board,.ls-b) .iq:is(:hover,:focus-visible){background:color-mix(in oklab,var(--board-ink),transparent 84%);color:inherit}
+p.board-q{padding-left:0}.bingo-cell{overflow-wrap:break-word;hyphens:manual;font-size:clamp(.8rem,1.5cqi,1.95rem)}

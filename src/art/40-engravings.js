@@ -34,7 +34,7 @@
   const d="M"+pts.map(([u,v])=>f(x+u*co-v*si)+" "+f(y+u*si+v*co)).join("L")+"Z";
   return P(c||"ql",d)+L("qsp",`M${f(x+l*.08*co)} ${f(y+l*.08*si)}L${f(x+l*.9*co)} ${f(y+l*.9*si)}`,Math.max(.6,l*.03))};
  const berries=(x,y,s)=>C("qr",x,y,3.2*s)+C("qr",x+5*s,y+2*s,3*s)+C("qr",x+1.6*s,y+5.6*s,2.9*s)+C("qp",x-1*s,y-1*s,.8*s);
- const sprig=(x,y,s,a)=>G(`translate(${x} ${y}) rotate(${a||0}) scale(${s})`,leaf(0,0,26,-150)+leaf(0,0,26,-30)+leaf(0,0,22,-95)+berries(-2,-2,1));
+ const SPRIG=leaf(0,0,26,-150)+leaf(0,0,26,-30)+leaf(0,0,22,-95)+berries(-2,-2,1),sprig=(x,y,s,a)=>G(`translate(${x} ${y}) rotate(${a||0}) scale(${s})`,SPRIG);
  const links=(x0,y0,x1,y1,n,c)=>{let o="";const dx=(x1-x0)/n,dy=(y1-y0)/n,a=Math.atan2(dy,dx)*180/Math.PI,len=Math.hypot(dx,dy);
   for(let i=0;i<n;i++){const cx=x0+dx*(i+.5),cy=y0+dy*(i+.5);o+=i%2?`<rect class="${c||"qs"}" x="${f(cx-len*.62)}" y="${f(cy-1.3)}" width="${f(len*1.24)}" height="2.6" rx="1.3" transform="rotate(${f(a)} ${f(cx)} ${f(cy)})" style="stroke-width:2.2"/>`
    :`<rect class="${c||"qs"}" x="${f(cx-len*.62)}" y="${f(cy-len*.34)}" width="${f(len*1.24)}" height="${f(len*.68)}" rx="${f(len*.34)}" transform="rotate(${f(a)} ${f(cx)} ${f(cy)})" style="stroke-width:2.6"/>`}return o};
@@ -60,6 +60,8 @@
   pudding:()=>E("qk",32,54,24,5)+E("qp",32,53,18,2.6)+P("qk","M10 50C10 34 20 24 32 24S54 34 54 50Z")+P("qh","M40 28C48 33 52 40 52 49H44Z")+P("qp","M14 37C18 29 25 25 32 25S46 29 50 37C47 40 45 36 43 40C41 43 39 38 36 41C34 43 32 38 29 41C26 44 24 38 21 41C18 43 17 37 14 37Z")+[[22,46],[30,44],[38,47],[46,44],[26,50]].map(([x,y])=>C("qp",x,y,1)).join("")+sprig(32,22,.5),
   /* a top hat */
   hat:()=>P("qk","M19 8H45L43 41H21Z")+P("qh","M37 9H44L42.4 40H36Z")+R("qg",20.6,32,22.8,5)+P("qk","M6 44C12 39 52 39 58 44C56 49 8 49 6 44Z"),
+  /* the gruff old bell in its Gothic window */
+  belfry:()=>P("qk","M11 60V28C11 14 24 7 32 4C40 7 53 14 53 28V60Z")+C("qr",32,51,4)+P("qg","M32 13C40 13 42 21 43 31C44 39 46 43 49 47H15C18 43 20 39 21 31C22 21 24 13 32 13Z")+C("qk",28,33,1.8)+C("qk",38,33,1.8)+L("qs","M27 40Q34 44 39 38"),
   /* a nightcap with its tassel */
   nightcap:()=>P("qk","M12 46C12 30 22 18 36 16C46 15 54 22 56 34C52 30 48 28 44 30C40 24 32 26 30 34C26 42 24 46 12 46Z")+P("qh","M30 34C32 26 40 24 44 30C40 32 36 36 34 44H28Z")+C("qr",56,36,4)+R("qk",10,44,36,7,3)+L("qsp","M12 47.5H44",1),
   /* Marley's chain: links, a padlock and a cash-box */
@@ -149,7 +151,13 @@
   stairs:()=>P("qk","M6 58V48H18V38H30V28H42V18H58V58Z")+P("qh","M42 18H58V58H42Z")+R("qp",50,6,3,8)+P("qg","M51.5 0C53 2.4 53.6 3.6 53.6 4.4A2 2 0 0 1 49.4 4.4C49.4 3.6 50 2.4 51.5 0Z"),
   /* a reading glass */
   lens:()=>`<circle class="qs" cx="26" cy="26" r="15" style="stroke-width:6"/>`+P("qk","M36.5 40.5L40.5 36.5L56 52Q57 56 52 56Z")+L("qs","M17 22A10 10 0 0 1 24 15",2.4),
+  /* a pair of round spectacles, a candle flame in one glass */
+  specs:()=>C("qp",17,36,12)+C("qp",47,36,12)+`<circle class="qs" cx="17" cy="36" r="12" style="stroke-width:3.4"/><circle class="qs" cx="47" cy="36" r="12" style="stroke-width:3.4"/>`+L("qs","M28 33Q32 28 36 33",3)+L("qs","M6 32L2 22M58 32L62 22",2.6)+P("qg","M47 27C50 32 52 35 52 38A5 5 0 0 1 42 38C42 35 44 32 47 27Z")+L("qs","M10 34A8 8 0 0 1 15 29",1.6),
+  /* a ball of thread, one end pulled straight */
+  knot:()=>C("qr",27,30,19)+L("qsp","M10 24C20 14 36 14 44 24M9 32C18 20 38 20 45 33M12 41C20 30 36 30 43 41M18 14C14 26 16 40 24 48M32 12C40 22 40 38 32 48",1.6)+L("qsr","M38 45C44 52 50 46 46 42C42 38 38 46 46 52C50 55 56 55 62 55",2.6),
   /* a robin on a twig (fifth pass): the bird of the Victorian Christmas card */
+  palette:()=>P("qg","M6 34C4 18 20 8 36 9C52 10 62 22 60 34C58 44 46 38 42 44C38 52 48 58 34 60C18 61 7 50 6 34Z")+C("qp",42,48,3)+C("qr",18,26,4.6)+C("qk",32,18,4.4)+C("qp",46,22,4.2)+C("qr",17,42,4)+C("qk",27,51,3.6),
+  vane:()=>R("qk",30.6,34,2.8,24,1)+C("qg",32,60,3)+R("qg",10,38,42,3,1.5)+P("qg","M12 32L2 39.5L12 47Z")+P("qg","M50 33H61L56 39.5L61 46H50Z")+P("qk","M16 16C16 11 22 9 25 12C27 15 28 20 33 21C39 21 42 17 42 12C43 6 51 3 58 6C53 8 53 10 54 12C58 12 60 15 60 18C56 17 53 18 51 21C48 30 41 34 35 34V38H29V33C21 31 17 25 16 16Z")+P("qr","M17 10C15 6 18 4 20 6C21 3 24 4 24 7C26 6 28 8 26 11L22 9Z")+P("qg","M16 14L10 17L17 19Z")+C("qp",21,14,1.5),
   robin:()=>L("qs","M4 55C20 53 40 55 60 51",2.2)+L("qs","M48 53L54 47M52 50L58 49",1.2)+P("qk","M17 33L3 24L5 31L13 40Z")+E("qk",30,37,16,12)+C("qk",44,26,8.5)+P("qh","M18 40C24 47 36 49 44 44C38 50 26 50 18 40Z")+P("qr","M40 30C47 31 50 40 44 46C38 49 33 45 33 40C34 35 36 32 40 30Z")+P("qh","M19 32C25 27 33 29 36 37C30 42 22 40 19 32Z")+L("qs","M21 34C26 33 30 35 33 38M22 37C26 37 29 38 31 40",.8)+C("qp",46.6,24.2,1.7)+C("qk",47,24.2,.85)+P("qk","M52 25L58 26.4L52 28.4Z")+L("qs","M27 48L25 54M34 48L35 54",1.3),
   /* a character: a Victorian head in profile, in a top hat */
   bust:()=>E("qk qplat",32,56,22,10)+P("qk qplat","M22 44C22 38 26 35 32 35C38 35 42 38 42 44V50H22Z")+P("qk","M25 20H39C40.4 24 40.8 27.6 40 31C39 34 36 36.4 32 36.4C28 36.4 25 34 24 31C23.2 27.6 23.6 24 25 20Z").replace('class="qk"','class="qk qplat"')+P("qh","M35 21H39C40.4 24 40.8 27.6 40 31C39 34 37 35.6 35 36Z")+L("qs","M28.4 27.6H30.6M33.4 27.6H35.6M32 28.4L31 31.6H33M29.6 33.4Q32 34.6 34.4 33.4",.8)+P("qk","M24 4H40L39 18H25Z")+P("qk","M19 19C23 17 41 17 45 19V21.4H19Z")+R("qr",25,15,14,2.4)+P("qk qplat","M28 36.4L32 42L36 36.4L36 44L32 48L28 44Z")+P("qr","M30 37.6H34L32 41Z")+L("qs","M23 50L20 58M41 50L44 58",.6)
@@ -161,12 +169,12 @@
  /* ================= EMBLEMS: one symbol on no ground ================= */
  const emb=(b,cls)=>`<svg ${NS} class="st st-emb${cls?" "+cls:""}" viewBox="-2 -2 68 68" aria-hidden="true" focusable="false">${b}</svg>`;
  const EM={play:"book",read:"candle",act:"book",people:"hat",ideas:"holly",context:"workhouse",quotes:"quill",glossary:"books",games:"pudding",write:"quill",soon:"watch",planner:"calendar",
-  exam:"paper",pastq:"envelope",decode:"key",models:"wreath",organiser:"ledger",book:"journal",classroom:"board",teachers:"board",help:"lantern",edna:"hat",
-  steps:"stairs",trace:"chain",chain:"chain",learn:"book",practise:"pudding",examroom:"paper",notebook:"journal",search:"lens",settings:"sliders",home:"knocker",review:"review",arcs:"candle"};
+  exam:"paper",pastq:"envelope",decode:"key",models:"wreath",essays:"paper",organiser:"ledger",book:"journal",classroom:"board",teachers:"board",help:"lantern",edna:"hat",
+  steps:"stairs",trace:"chain",chain:"chain",learn:"book",practise:"pudding",examroom:"paper",notebook:"journal",search:"lens",settings:"sliders",home:"knocker",review:"review",arcs:"candle",fireside:"candle"};
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={review:"review",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope"};
+ const GM={fit:"scarf",shut:"nightcap",strokes:"belfry",resolve:"calendar",review:"review",eight:"tree",elbow:"candle",desk:"book",painter:"palette",wind:"vane",dark:"lantern",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */

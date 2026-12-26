@@ -6,6 +6,8 @@
 /* ---------- quips: a line in character for the small moments (never the only feedback) ---------- */
 function quip(kind,fallback){const l=arr(QPS[kind]).filter(Boolean);return l.length?l[Math.floor(Math.random()*l.length)]:(fallback||"")}
 const toastQ=(kind,fallback)=>toast(quip(kind,fallback));
+/* the same lines beside an answer, where they cover nothing: which one depends on the question, so it stays put when the page is redrawn */
+const saySo=(ok,key)=>{const l=arr(QPS[ok?"right":"wrong"]);let h=0;for(const c of String(key))h=(h*31+c.charCodeAt(0))>>>0;return `<b>${esc(l.length?l[h%l.length]:ok?"Yes.":"Not quite.")}</b>`};
 
 /* ---------- Your trail (Hereafter's): the places opened in this visit, newest last, up to six. Going back to one
    drops the places after it and restores where you were on that page. Memory only: nothing is saved, no key. ---------- */
@@ -16,22 +18,24 @@ function crumbs(r){
   const at=TRAIL.findIndex(x=>x.key===r.key);
   if(r.v==="home")TRAIL.length=0;
   else if(at>=0)TRAIL.length=at+1;
+  else if(cur&&cur.t===routeTitle(r))cur.key=r.key;   /* another side of the same page: the step moves on, and is not repeated */
   else{TRAIL.push({key:r.key,t:routeTitle(r),y:0});if(TRAIL.length>6)TRAIL.shift()}
   if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
-  n.innerHTML=`<span class="tr-h">Your trail</span><ol>${TRAIL.map((x,i)=>i===TRAIL.length-1?`<li><span class="crumb-here" aria-current="page">${esc(x.t)}</span></li>`:`<li><button type="button" class="link" data-act="trailGo" data-k="${i}">${esc(x.t)}</button></li>`).join("")}</ol><button type="button" class="tr-x" data-act="trailClear" title="Clear the trail">Clear</button>`;{const o=n.querySelector("ol");o.scrollLeft=o.scrollWidth}}
+  n.innerHTML=`<span class="tr-h">Your trail</span><ol>${TRAIL.map((x,i)=>i===TRAIL.length-1?`<li><span class="crumb-here" aria-current="page">${esc(x.t)}</span></li>`:`<li><button type="button" class="link" data-act="trailGo" data-k="${i}">${esc(x.t)}</button></li>`).join("")}</ol><button type="button" class="tr-x" data-act="trailClear" title="Clear the trail">Clear</button>`;later(()=>{const o=n.querySelector("ol");if(o)o.scrollLeft=o.scrollWidth})}
 ACT.trailGo=b=>{const x=TRAIL[+b.dataset.k];if(!x)return;TRAIL_Y=x.y||0;go(x.key)};
 ACT.trailClear=()=>{TRAIL.splice(0,TRAIL.length-1);crumbs(ROUTE)};
 addEventListener("scroll",()=>{V.lastY=window.scrollY},{passive:true});
 
 /* ---------- arriving on a page: focus goes to the heading, and a live region says where you are ---------- */
-function arrive(r){
+const arriveAt=()=>$("#main .h2")||$("#main .home-title");
+function arriveSay(r){
   if(!V.booted)return;
-  const h=$("#main .h2")||$("#main .home-title");
+  const h=arriveAt();if(h)h.setAttribute("tabindex","-1");
   const live=$("#announce");if(live)live.textContent=routeTitle(r)+" page";
   document.title=(r.v==="home"?"Tidings":routeTitle(r)+" · Tidings");
-  if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}}
 }
+function arrive(){const h=V.booted&&arriveAt();if(h)try{h.focus({preventScroll:true})}catch(e){}}
 
 /* ---------- the ribbon bookmark: mark a page, and the title page offers it back ---------- */
 const bookmark=()=>{const b=nb("bookmark");return isObj(b)&&b.key?b:null};
@@ -60,6 +64,7 @@ const NEXT_DEFAULT={
  soon:[["Review today","A few questions, then done.",go_("games.review")],["Make a plan","More than a week to go?",go_("planner")]],
  "games.review":[["Fill the gap","Finish the line from memory.",go_("games.gap")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
  "write.worked":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Step by step","Five short steps, from the story to a paragraph.",go_("steps")]],
+ "write.slips":[["Draft, revise, compare","Write a paragraph of your own and improve it.",go_("write.drc")],["Lose the frame","One move at a time, with less help each time.",go_("write.fade")]],
  "write.thesis":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Sentence upgrade","Sharpen the verbs.",go_("write.upgrade")]],
  "write.plan":[["Draft, revise, compare","Write one paragraph, then improve it.",go_("write.drc")],["50-minute practice","Plan, write, check.",go_("write.timed")]],
  "write.upgrade":[["AO check","Check a paragraph of your own.",go_("write.check")],["Draft, revise, compare","One paragraph, three goes.",go_("write.drc")]],
@@ -67,10 +72,14 @@ const NEXT_DEFAULT={
  "write.drc":[["AO check","Count what your paragraph does.",go_("write.check")],["50-minute practice","Try the whole thing against the clock.",go_("write.timed")]],
  "write.timed":[["AO check","Check the paragraph you wrote.",go_("write.check")],["Model answers","Compare with a model.",go_("models")]]};
 function autoNext(r){
-  const m=$("#main .view");if(!m||r.v==="home"||$(".nextstep",m)||(r.v==="steps"&&r.a))return;   /* inside Step by step the next step is the one the step itself gives */
+  const m=$("#main .view");if(!m||r.v==="home"||$(".nextstep",m)||(r.v==="steps"&&r.a)||(r.v==="soon"&&r.a))return;   /* inside Step by step the next step is the one the step itself gives */
   const key=r.v+(r.a&&SUBROUTES.includes(r.v)?"."+r.a:"");
+  const g=typeof NEXT_GAME!=="undefined"&&r.v==="games"&&NEXT_GAME[r.a];
+  if(g)return m.insertAdjacentHTML("beforeend",whereNext(g));
   const o=NEXT_DEFAULT[key]||NEXT_DEFAULT[r.v];if(!o)return;
   m.insertAdjacentHTML("beforeend",nextStep(o))}
+/* after a game: a page that helps, and one that goes further */
+const whereNext=([h,e])=>`<section class="nextstep ns-two"><p class="ns-h">Where next?</p><div class="ns-row">${[["If that was hard",h],["If that was easy",e]].map(([w,x])=>`<button type="button" class="ns-go" data-go="${x[0]}"><em>${w}</em><b>${esc(x[1])}</b><span>${esc(x[2])}</span></button>`).join("")}</div></section>`;
 
 /* ---------- First reading: later staves stay hidden until the one before is marked as read ---------- */
 const actNo=n=>n==="end"?4:+n||0;

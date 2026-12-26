@@ -27,7 +27,10 @@ Hand-coloured line engravings, after the 1843 hand-coloured plates and the Victo
 ## Contract with the engine
 `ART.emblem`, `page`, `game`, `symbol`, `sbs`, `sbm`, `idea`, `plate`, `cover`, `era`, `headpiece`, `sbhero`, `write` (keyed by the tool, as in `#write.<tool>`), `pcard` (`p` for the preface, `1` to `5`), `person` (with `_` for anyone else), `stage`, `lamp`, `bell`, `seal`, `ribbon`, `calling`, `peek`, plus `lens`, `lens5`, `lensIcon`, `pin`, `pinned`, `stairs` from `00-art.js`. `ART.kit` hands the drawing tools of `40-engravings.js` to later art files. A missing key draws nothing.
 
-On a dark page an emblem’s ink turns cream (`--st-ink`). A symbol whose lines are drawn on its own cream paper needs its ink kept dark there, as the envelope’s is in `99zzzzzzzzzzzzz-scenes.css`.
+On a dark page an emblem’s ink turns cream (`--st-ink`). A symbol whose lines are drawn on its own cream paper needs its ink kept dark there, as the envelope’s is in `c13-scenes.css`.
 
 ## Movement
 - **Anything that walks** (24 Dec 2026) is jointed at hip and knee, and the foot on the ground must not slide. Work out the stride from the distance, then the keyframes. End on a standing pose.
+
+## Lantern slides (25 Dec 2026)
+`ART.slide["n.k"]` is a scene 360 by 190 in the engraved manner, built from the kit at the top of `48-lantern.js`: `fig()` is the face-on toy-theatre figure (one plain shape for a head, dots for eyes, joints for arms), with `bob`, `tim`, `fred`, `girl`, `child` and the rest made from it; `at(x,y,s,svg)` places a symbol. One light source to a slide, in `LIT`. Give a slide one thing to look at. The room behind is laid in with ruled lines (`hl`). `ART.hearth(o)` uses the same kit and grows from one coal to a full grate.

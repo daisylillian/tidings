@@ -20,17 +20,24 @@ function load(){
   Object.keys(U_FIELDS).forEach(f=>{const v=lsJSON("td-u-"+f);if(v!==undefined&&Array.isArray(v)===Array.isArray(U_FIELDS[f]))o.U[f]=v});
   return o}
 const STORED=load();
-const S_DEFAULTS={show:1,size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",chosen:false,present:false,recall:false,sound:false,morning:false,rung:false,lastAct:"1",rate:0.95,year:"11",timed:"auto",first:false,cnotes:false,big:false,spacing:"normal",contrast:false,curtainCall:false,exl:1};
+const S_DEFAULTS={show:1,size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",chosen:false,present:false,recall:false,sound:false,morning:false,rung:false,lastAct:"1",rate:0.95,year:"11",timed:"auto",first:false,cnotes:false,big:false,spacing:"normal",contrast:false,curtainCall:false,exl:1,words:true};
 const S=Object.assign({},S_DEFAULTS,STORED.S||{});
 /* settings are only ever short words, numbers or true/false: anything else (say, from an edited file) falls back to its default */
 Object.keys(S).forEach(k=>{const v=S[k];if(v!=null&&typeof v==="object"||typeof v==="string"&&!/^[\w.:-]{0,40}$/.test(v))S[k]=k in S_DEFAULTS?S_DEFAULTS[k]:null});
 const U=Object.assign(JSON.parse(JSON.stringify(U_FIELDS)),STORED.U||{});
 Object.keys(U_FIELDS).forEach(f=>{if(!U[f]||typeof U[f]!=="object")U[f]=JSON.parse(JSON.stringify(U_FIELDS[f]))});
 const SAVED_AS={};   /* what each key last held, so only changed keys are written */
-function save(){
+let svT=0,svOff=false;
+function save(){if(svOff)return;
   const w=(k,v)=>{const s=JSON.stringify(v);if(SAVED_AS[k]!==s){if(lsSet(k,s))SAVED_AS[k]=s}};
   w("td-set",S);Object.keys(U_FIELDS).forEach(f=>w("td-u-"+f,U[f]))}
-let svT=0;function saveSoon(){clearTimeout(svT);svT=setTimeout(save,300)}
+/* typing is saved 0.3 seconds after the last key, and at once if the page is closed or hidden first. svOff: work has just been brought in or undone,
+   and this page's old copy must never be written over it (swReload, src/features/savedwork.js) */
+function saveSoon(){if(svOff)return;clearTimeout(svT);svT=setTimeout(saveWaiting,300)}
+function saveStop(){clearTimeout(svT);svT=0}
+function saveWaiting(){if(!svT||svOff)return;saveStop();save()}
+addEventListener("pagehide",saveWaiting);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveWaiting()});
 function getPath(path){return path.split(".").reduce((o,k)=>o==null?o:o[k],U)}
 function setPath(path,val){const ks=path.split(".");let o=U;for(let i=0;i<ks.length-1;i++){if(!o[ks[i]]||typeof o[ks[i]]!=="object")o[ks[i]]={};o=o[ks[i]]}o[ks[ks.length-1]]=val;saveSoon()}
 const fid=path=>"f-"+path.replace(/[^\w-]/g,"-");
@@ -62,7 +69,7 @@ function clockHTML(id,mins,label){
   const run=T&&T.id===id;const left=run?T.left:mins*60;
   return `<div class="row clockrow"><span class="clock${left<60&&run?" low":""}" data-clock="${id}">${fmt(left)}</span><button type="button" class="btn sm" data-act="tStart" data-id="${id}" data-m="${mins}">${run&&T.running?"Pause":(run?"Resume":"Start")} timer</button><button type="button" class="btn sm" data-act="tReset" data-id="${id}" data-m="${mins}">Reset</button>${label?`<span class="note">${esc(label)}</span>`:""}</div>`;
 }
-setInterval(()=>{if(!T||!T.running)return;T.left--;$$(`[data-clock="${T.id}"]`).forEach(c=>{c.textContent=fmt(T.left);c.classList.toggle("low",T.left<60)});if(T.left<=0){T.running=false;try{clockStrike();toast(quip("strike","Time"));if(T.id==="timed45")bump("timed")}catch(e){toast("Time")}$$(`[data-act="tStart"][data-id="${T.id}"]`).forEach(b=>b.textContent="Start timer")}},1000);
+setInterval(()=>{if(!T||!T.running)return;T.left--;$$(`[data-clock="${T.id}"]`).forEach(c=>{c.textContent=fmt(T.left);c.classList.toggle("low",T.left<60)});$$(`[data-wax="${T.id}"]`).forEach(c=>c.style.setProperty("--p",(T.left/T.tot).toFixed(4)));if(T.left<=0){T.running=false;try{clockStrike();toast(quip("strike","Time"));if(T.id==="timed45")bump("timed")}catch(e){toast("Time")}$$(`[data-act="tStart"][data-id="${T.id}"]`).forEach(b=>b.textContent="Start timer")}},1000);
 
 /* ---------- recall (the cover) ----------
    Recall hides answers and key words until tapped. cover(html) wraps an answer; kw(word) a key word. Both do nothing when Recall is off. */
@@ -71,7 +78,11 @@ function cover(html,label){return S.recall?`<span class="cover" role="button" ta
 function kw(w){return S.recall?`<b class="kw" role="button" tabindex="0" data-act="uncover" aria-label="Hidden key word: tap to show">${esc(w)}</b>`:`<b class="kw">${esc(w)}</b>`}
 /* spaced review (used by the games): items carry their own id; U.rc[id]={b:box,d:due,w:wrong,n:tries} */
 const ITEMS={};
-function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};r.n++;if(ok){r.b=Math.min(r.b+1,4)}else{r.b=0;r.w++}r.d=Date.now()+[0,1,3,7,14][r.b]*DAY;U.rc[id]=r;saveSoon()}
+function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};r.n++;const helped=V.out&&V.out.key===id&&V.out.l.length;
+  /* right again before it is due: nothing new has been remembered yet, so it stays where it is */
+  if(!ok||r.d<=Date.now()){if(ok&&helped){r.b=Math.min(r.b,1)}else if(ok){r.b=Math.min(r.b+1,4)}else{r.b=0;r.w++}r.d=dayFrom([0,1,3,7,14][r.b])}U.rc[id]=r;saveSoon()}
+/* the start of the day n days from now, so what was answered at five on Monday is waiting all day on Tuesday */
+const dayFrom=n=>{const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()+n);return t.getTime()};
 const dueItems=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].d<=Date.now()).map(id=>ITEMS[id]);
 const notYet=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].w>0&&U.rc[id].b<=1).map(id=>ITEMS[id]);
 
@@ -146,7 +157,7 @@ const TABS=[
  [["exam","Exam room","Marks, past questions, decoder and models"],["extract","Extract","A real extract, then the essay, against the clock"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
-const TABOF={act:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
+const TABOF={places:"play",listen:"soon",word:"trace",critics:"ideas",lesson:"classroom",sheets:"classroom",homework:"classroom",parts:"classroom",recap:"play",letter:"book",with:"read",act:"play",lantern:"play",allyear:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",pencil:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon",fireside:"soon"};
 const ABOUT_LINKS=[["edna","Topper’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the novella, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -179,7 +190,7 @@ function dispPanel(){
    <div class="dp-tg">
      ${tgBtn("tglS","present","Present",S.present,"Larger text for the board")}${tgBtn("tglS","big","Bigger buttons",S.big,"Larger tap targets")}${tgBtn("tglS","contrast","High contrast",S.contrast,"Black and white, stronger colours, no paper texture")}
      ${tgBtn("tglS","clear","Clear reading",S.clear,"Plainer font, larger text")}${tgBtn("tglS","ruler","Reading ruler",S.ruler,"A band that follows your pointer")}
-     ${tgBtn("tglS","calm","Calmer motion",S.calm,"Turn off animation")}${tgBtn("tglS","sound","Sound",S.sound,"The bells and the clock make a sound")}
+     ${tgBtn("tglS","calm","Calmer motion",S.calm,"Turn off animation")}${tgBtn("tglS","words","Word help",S.words!==false,"A dotted line under hard words. Press one for its meaning")}${tgBtn("tglS","sound","Sound",S.sound,"The bells and the clock make a sound")}
      ${tgBtn("tglS","morning","Morning",S.morning,"Bright Christmas-morning light, as when Scrooge throws open the window")}</div>
    </div>
    <div class="dp-g"><span class="dp-h">Your work</span><div class="row"><button type="button" class="btn sm" data-sw-open>Save or move my work</button></div><p class="note">Your work stays in this browser. Save it to a file to take it to another computer.</p></div>
@@ -191,22 +202,24 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SECTION={home:"",places:"play",listen:"soon",start:"",critics:"",lesson:"",sheets:"",homework:"",parts:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",allyear:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",clock:"exam",extract:"exam",pencil:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",fireside:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"Timeline",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
- play:()=>[["play","Timeline"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)])),
+ play:()=>[["play","Timeline"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,actLabel(a.n)]),[["lantern","Magic lantern"]].concat(typeof PLACES!=="undefined"?[["places","The places"]]:[],[["recap","The story in two minutes","Two minutes"]]).concat(typeof ALLYEAR!=="undefined"?[["allyear","All the year"]]:[])),
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
- write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.fix","Find and fix"],["write.twoq","Two questions"],["write.drc","Draft and revise"],["write.timed","50 minutes"]],
- exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
- soon:()=>[["soon","Test soon"],["planner","Planner"]],
+ write:()=>[["write","Write"],["write.thesis","Thesis builder","Thesis"],["write.plan","Essay planner","Plan"],["write.ledger","Strike a balance","Balance"],["write.argue","Questions to argue","Argue"],["write.worked","Worked examples","Examples"],["write.slips","A paragraph in slips","Slips"],["write.fade","Lose the frame","Frames"],["write.open","First sentences","Openings"],["write.leap","Out of the extract","Beyond"],["write.carry","Carry it on","Carry"],["write.upgrade","Sentence upgrade","Upgrade"],["write.context","Fold in the context","Context"],["write.check","AO check","Check"],["write.fix","Find and fix","Fix"],["write.twoq","Two questions","Two ways"],["write.drc","Draft and revise","Draft"],["write.timed","50 minutes","Timed"]],
+ exam:()=>[["exam","Exam room"],["pencil","Mark the extract","Mark it"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["essays","Whole essays"],["clock","Exam clock"]],
+ soon:()=>[["soon","Test soon"],["planner","Planner"]].concat(typeof FIRESIDE!=="undefined"?[["fireside","By the fireside"]]:[]).concat(typeof LISTEN!=="undefined"?[["listen","Listen and answer"]]:[]),
  organiser:()=>ORG_SUB(),
  games:()=>[["games","All games"],["games.review","Review today"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.order","Order the story"],["games.tf","True or false"],["games.grade","Guess the grade"],["games.cards","Postcards"]]
 };
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
-function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",play:"Timeline",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+/* GOING: this change of page is the guide's own. Any other (Back, Forward, a link) also closes whatever is open on top. */
+let GOING=0;
+function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else{GOING=1;location.hash=h}}
+const PAGE_TITLES={home:"Title page",pencil:"Mark the extract",places:"The places",listen:"Listen and answer",start:"Find your place",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",homework:"Homework to set",parts:"Read it in parts",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",allyear:"All the year",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",fireside:"By the fireside",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="read")return "Read "+actLabel(r.a||1);
@@ -221,19 +234,35 @@ function routeTitle(r){
 function trailAdd(r){if(r.v==="home"||r.v==="book")return;const t=U.notes.trail=Array.isArray(U.notes.trail)?U.notes.trail:[];const key=r.key;if(t[0]&&t[0].split("\t")[0]===key)return;
   U.notes.trail=[key+"\t"+routeTitle(r)+"\t"+new Date().toISOString()].concat(t.filter(x=>x.split("\t")[0]!==key)).slice(0,30);saveSoon()}
 let RENDERS=0;
+/* a redraw replaces the page's HTML, which would drop the keyboard back to the top: remember the control that was in use, and return to it
+   (or to its neighbour of the same kind, or to the page's heading) unless the action has already moved the focus somewhere better */
+const fAttrs=el=>[...el.attributes].filter(a=>/^data-/.test(a.name)).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join("");
+function focusWas(){const e=document.activeElement,m=$("#main");if(!e||e===document.body||!m||!m.contains(e))return null;const t=e.tagName.toLowerCase(),d=fAttrs(e),act=e.dataset.act?`${t}[data-act="${CSS.escape(e.dataset.act)}"]`:"",of=s=>[...m.querySelectorAll(s)].indexOf(e);
+  let c=null;try{c=/^(textarea|input)$/.test(t)?[e.selectionStart,e.selectionEnd]:null}catch(x){}
+  return {id:e.id,sel:d?t+d:"",at:d?of(t+d):0,act,actAt:act?of(act):0,c}}
+function focusBack(k){if(!k||document.activeElement&&document.activeElement!==document.body)return;const m=$("#main"),ok=x=>x&&x.isConnected&&!x.disabled&&x.getClientRects().length?x:null,nth=(s,i)=>{if(!s)return null;const L=[...m.querySelectorAll(s)];return ok(L[i])||ok(L[0])};
+  const e=ok(k.id&&document.getElementById(k.id))||nth(k.sel,k.at)||nth(k.act,k.actAt);if(e){e.focus({preventScroll:true});if(k.c&&k.c[0]!==null)try{e.setSelectionRange(k.c[0],k.c[1])}catch(x){}return}
+  const h=ok($("#main [data-next]"))||ok($("#main .h2"))||m;if(h){if(!h.hasAttribute("tabindex")&&!/^(BUTTON|INPUT|TEXTAREA|A)$/.test(h.tagName))h.tabIndex=-1;h.focus({preventScroll:true})}}
+/* One page is worked out once. A write to <html> restyles everything, and a measurement (offsetTop, scrollWidth) makes the browser do it there and then;
+   mixing the two did it five times for each page. So: write to the root only when something has changed, and keep the measuring for the end (later). */
+const rootVar=(k,v)=>{if(R.style.getPropertyValue(k)!==v)R.style.setProperty(k,v)};
+const rootData=(k,v)=>{if(R.dataset[k]!==v)R.dataset[k]=v};
+let LATER=null;const later=f=>LATER?LATER.push(f):f();
+const laterRun=()=>{const l=LATER;LATER=null;(l||[]).forEach(f=>{try{f()}catch(e){console.error(e)}})};
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY,within=!same&&ROUTE&&ROUTE.v===r.v;const y=window.scrollY;
   if(!same&&T&&!keep&&ROUTE.v!==r.v){T.running=false}
-  ROUTE=r;LASTKEY=r.key;R.dataset.view=r.v;
+  ROUTE=r;LASTKEY=r.key;const wasSteps=document.documentElement.dataset.view==="steps";rootData("view",r.v);LATER=[];if(wasSteps&&r.v!=="steps")later(fitHint);
   if(r.v!=="steps")V.fullKey=r.key;
   let html="";try{html=VIEWS[r.v](r.a,r.b)}catch(e){console.error(e);html='<div class="empty"><b>Something went wrong</b>This page could not be drawn. Try the title page.</div>'}
   try{html=cnoteInto(r,html)}catch(e){console.error(e)}
   if(S.recall&&!["classroom","help"].includes(r.v))html=RECALL_BAN+html;
   let rib="";try{rib=ribbonHTML(r)}catch(e){console.error(e)}
+  const fw=keep||same?focusWas():null;
   $("#main").innerHTML=`<div class="view${keep||same?" still":within?" within":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
   if(r.v==="act"&&r.a&&S.lastAct!==String(r.a)){S.lastAct=String(r.a);saveSoon()}
-  R.dataset.act=r.v==="act"&&r.a?String(r.a):(S.lastAct||"1");
+  rootData("act",r.v==="act"&&r.a?String(r.a):String(S.lastAct||"1"));
   subnav(r);syncTabs(r);closeMenu();
   try{crumbs(r)}catch(e){console.error(e)}
   try{foldPanels(r)}catch(e){console.error(e)}
@@ -241,17 +270,20 @@ function render(keep){
   try{autoNext(r)}catch(e){console.error(e)}
   try{dykSlip(r)}catch(e){console.error(e)}
   try{eggTag()}catch(e){console.error(e)}
+  try{whClose();wordHelp($("#main"))}catch(e){console.error(e)}
   try{if(typeof scrapsPlace==="function")scrapsPlace(r)}catch(e){console.error(e)}
   try{cameoPlay()}catch(e){console.error(e)}
   if(!same){RENDERS++;try{if(Date.now()-EGGAT>1200)ACT.closeE();trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
   try{setTimeout(checkSeals,80)}catch(e){}
   const st=$("#t-steps");if(st){const on=r.v==="steps";st.setAttribute("aria-pressed",String(on));st.title=on?"Back to the full guide, where you were":"Five short steps through the novella";const sl=$("span",st);if(sl)sl.textContent=on?"Full site":"Step by step"}
-  setStick();
+  if(!keep&&!same){try{arriveSay(r)}catch(e){console.error(e)}}
+  setStick();laterRun();
   if(keep||same)window.scrollTo(0,y);
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);
   if(TRAIL_Y!==null&&!keep&&!same){const ty=TRAIL_Y;requestAnimationFrame(()=>window.scrollTo(0,ty))}TRAIL_Y=null;
-  if(!keep&&!same){try{arrive(r)}catch(e){console.error(e)}}
+  focusBack(fw);
+  if(!keep&&!same){try{arrive()}catch(e){console.error(e)}}
 }
 const rerender=()=>render(true);
 function subnav(r){
@@ -259,8 +291,13 @@ function subnav(r){
   if(!SUB[sec]){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
   const cur=r.v+(r.a&&SUBROUTES.concat(["act"]).includes(r.v)?"."+r.a:"");
-  n.innerHTML=`<span class="sr">${esc(SUB_LABEL[sec]||"Views")}: views</span>`+SUB[sec]().map(([v,l])=>`<button type="button" data-go="${v}" aria-current="${v===cur||(v==="play"&&r.v==="play")}">${l}</button>`).join("");
-  subStrip(n,true);
+  /* Write has seventeen tools: show the three stages, and the tools of the stage you are in (26 Dec 2026) */
+  const grp=sec==="write"&&typeof WRITE_GROUPS!=="undefined"?WRITE_GROUPS:null,on=grp&&(grp.find(g=>g[2].includes(r.a))||["","",[]]);
+  if(grp){const L=SUB.write(),b=([v,l,short])=>`<button type="button" data-go="${v}" aria-current="${v===cur}">${short||l}</button>`;n.dataset.sec="write";
+    n.innerHTML=`<span class="sr">Write: views</span>`+b(L[0])+grp.map(g=>`<button type="button" class="sub-g" data-go="write.${g===on?r.a:g[2][0]}" aria-expanded="${g===on}">${g[0]}</button>`+(g===on?L.filter(x=>g[2].includes(x[0].slice(6))).map(b).join(""):"")).join("");later(()=>subStrip(n,true));return}
+  delete n.dataset.sec;
+  n.innerHTML=`<span class="sr">${esc(SUB_LABEL[sec]||"Views")}: views</span>`+SUB[sec]().map(([v,l,short])=>`<button type="button" data-go="${v}" aria-current="${v===cur||(v===r.v&&(v==="play"||v==="lantern"))}">${short||l}</button>`).join("");
+  later(()=>subStrip(n,true));
 }
 /* on a phone five or more views run on one line that slides sideways (look: .subnav in the shared styles); the current one
    starts in the middle, and data-more says which edge has more to come, so that edge fades */
@@ -273,13 +310,13 @@ addEventListener("resize",()=>{const n=$("#subnav");if(n&&!n.hidden)subStrip(n)}
 /* --mast-h: the masthead's height above the tabs, so the look can stick the masthead with the tabs and tools showing (--mast-v is what stays)
    (html[data-stick] .mast{position:sticky;top:calc(var(--mast-h) * -1)}). Kept up to date by a ResizeObserver, resize and setting changes. */
 /* a tab group that wraps to a new row drops its dividing rule (.row-start) */
-function tabRows(){let top=null;$$("#tabs .tgrp").forEach(g=>{g.classList.toggle("row-start",top!==null&&g.offsetTop>top+4);top=g.offsetTop})}
-function setMastH(){try{tabRows()}catch(e){}const m=$("#mast");if(!m)return;const h=headPin(m),st=getComputedStyle(m).position==="sticky";R.style.setProperty("--mast-h",h+"px");R.style.setProperty("--mast-v",(st?m.offsetHeight-h:46)+"px");R.dataset.stick=""}
+function tabRows(){const g=$$("#tabs .tgrp"),y=g.map(e=>e.offsetTop);g.forEach((e,i)=>{const on=i>0&&y[i]>y[i-1]+4;if(e.classList.contains("row-start")!==on)e.classList.toggle("row-start",on)})}
+function setMastH(){try{tabRows()}catch(e){}const m=$("#mast");if(!m)return;const h=headPin(m),st=getComputedStyle(m).position==="sticky",v=st?m.offsetHeight-h:46;rootVar("--mast-h",h+"px");rootVar("--mast-v",v+"px");rootData("stick","")}
 try{const m=document.getElementById("mast");if(m&&window.ResizeObserver)new ResizeObserver(()=>setMastH()).observe(m)}catch(e){}
 try{document.fonts&&document.fonts.ready.then(()=>tabRows());addEventListener("resize",()=>tabRows(),{passive:true})}catch(e){}
-function setStick(){setMastH();const b=$(".bar");if(!b)return;const st=getComputedStyle(b).position==="sticky";R.style.setProperty("--stick",(st?b.offsetHeight+14:14)+"px")}
+function setStick(){const b=$(".bar"),v=b&&(getComputedStyle(b).position==="sticky"?b.offsetHeight+14:14);setMastH();if(b)rootVar("--stick",v+"px")}
 window.addEventListener("resize",setStick);
-window.addEventListener("hashchange",()=>render(false));
+window.addEventListener("hashchange",()=>{if(!GOING)$$("dialog[open]").forEach(d=>d.close());GOING=0;render(false)});
 
 /* ---------- events ---------- */
 const ACT={},IN={},CH={};
@@ -315,15 +352,14 @@ ACT.setSpacing=b=>{S.spacing=b.dataset.v;applySettings();setStick()};
 ACT.setOv=b=>{S.ov=b.dataset.v;applySettings()};
 IN.ovStr=t=>{S.ovA=+t.value;const o=$("#overlay");o.style.setProperty("--ov-a",String(S.ovA/100));t.nextElementSibling.textContent=S.ovA+"%";saveSoon()};
 ACT.setTheme=b=>{S.theme=b.dataset.v;applySettings();if(S.theme==="allyear")try{curtainRise()}catch(e){}};
-ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(["recall","first","cnotes","big"].includes(b.dataset.k))rerender();if(b.dataset.k==="morning")try{eggMorning(S.morning)}catch(e){console.error(e)}};
+ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(["recall","first","cnotes","big","words"].includes(b.dataset.k))rerender();if(b.dataset.k==="morning")try{eggMorning(S.morning)}catch(e){console.error(e)}};
 ACT.tglTimed=()=>{S.timed=timedOn()?"off":"on";applySettings();rerender()};
 ACT.setYear=b=>{S.year=b.dataset.v;S.timed="auto";S.chosen=true;applySettings();rerender()};
 ACT.stepsBtn=()=>{if(ROUTE.v==="steps")go(V.fullKey&&V.fullKey!=="steps"?V.fullKey:"home");else go("steps")};
 ACT.setRecall=()=>{S.recall=!S.recall;applySettings();rerender();if($("#dlg").open)exRedraw()};
 ACT.uncover=b=>{b.classList.toggle("shown")};
-ACT.tStart=b=>{const id=b.dataset.id,m=+b.dataset.m;if(T&&T.id===id){T.running=!T.running}else{T={id,left:m*60,running:true}}$$(`[data-act="tStart"][data-id="${id}"]`).forEach(x=>x.textContent=(T.running?"Pause":"Resume")+" timer")};
-ACT.tReset=b=>{const id=b.dataset.id,m=+b.dataset.m;T={id,left:m*60,running:false};$$(`[data-clock="${id}"]`).forEach(c=>{c.textContent=fmt(T.left);c.classList.remove("low")});$$(`[data-act="tStart"][data-id="${id}"]`).forEach(x=>x.textContent="Start timer")};
+ACT.tStart=b=>{const id=b.dataset.id,m=+b.dataset.m;if(T&&T.id===id){T.running=!T.running}else{T={id,left:m*60,tot:m*60,running:true}}$$(`[data-act="tStart"][data-id="${id}"]`).forEach(x=>x.textContent=(T.running?"Pause":"Resume")+" timer")};
+ACT.tReset=b=>{const id=b.dataset.id,m=+b.dataset.m;T={id,left:m*60,tot:m*60,running:false};$$(`[data-wax="${id}"]`).forEach(c=>c.style.setProperty("--p",1));$$(`[data-clock="${id}"]`).forEach(c=>{c.textContent=fmt(T.left);c.classList.remove("low")});$$(`[data-act="tStart"][data-id="${id}"]`).forEach(x=>x.textContent="Start timer")};
 ACT.closeDlg=()=>{$("#dlg").close()};
 ACT.copy=b=>{copyText(b.dataset.t||b.textContent.trim())};
 ACT.markStudied=b=>{const id=b.dataset.p;U.studied[id]=!U.studied[id];save();if(U.studied[id])toastQ("read");rerender()};
-ACT.jump=b=>{const el=document.getElementById("pn-"+b.dataset.k);if(el){const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({behavior:S.calm?"auto":"smooth"})}};

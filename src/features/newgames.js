@@ -7,16 +7,18 @@ const qOK=id=>{const q=QUOTE(id);return !!q&&frAllowed(q.act)};
 const gapPool=()=>GAPS.filter(g=>qOK(g.qid)&&QUOTE(g.qid).text.toLowerCase().includes(String(g.word).toLowerCase()));
 const gapWord=g=>{const t=QUOTE(g.qid).text,i=t.toLowerCase().indexOf(String(g.word).toLowerCase());return t.slice(i,i+g.word.length)};
 const gapOf=qid=>gapPool().find(g=>g.qid===qid)||GAPS.find(g=>g.qid===qid);
-function gapOptions(g,store){const k=g.qid;if(store&&store[k])return store[k];
-  const w=gapWord(g),others=shuffle(GAPS.filter(x=>x.qid!==k&&QUOTE(x.qid)&&x.word.toLowerCase()!==w.toLowerCase()&&QUOTE(x.qid).text.toLowerCase().includes(x.word.toLowerCase())).map(gapWord));
-  const seen=new Set([w.toLowerCase()]),d=[];others.forEach(x=>{const l=x.toLowerCase();if(d.length<3&&!seen.has(l)){seen.add(l);d.push(x)}});
-  const o=shuffle([w].concat(d)).map(x=>[x,x]);if(store)store[k]=o;return o}
-function gapQ(qid,ans,act,nextHTML,store){
+/* the word and three others that would make sense in its place, in the same order for everybody on the same day */
+const gapSeed=id=>[...id].reduce((n,c)=>n*31+c.charCodeAt(0),dayIndex())%9973;
+function gapOptions(g){const w=gapWord(g),cap=/^[A-Z]/.test(w);
+  return shuffleStable([w].concat(arr(g.near).map(x=>cap?x[0].toUpperCase()+x.slice(1):x)),gapSeed(g.qid)).map(x=>[x,x])}
+function gapQ(qid,ans,act,nextHTML,store,bare,typed){
   const g=gapOf(qid),q=QUOTE(qid),w=gapWord(g),t=q.text,i=t.toLowerCase().indexOf(w.toLowerCase());
   const line=esc(t.slice(0,i))+(ans!=null?`<span class="gap-fill ${ans===w?"right":"wrong"}">${esc(w)}</span>`:`<span class="gap-blank" aria-label="a missing word">_____</span>`)+esc(t.slice(i+w.length));
-  return `<figure class="quote game-q gap-q"><blockquote class="q-text"><p>${q.sd?"<i>":"“"}${line}${q.sd?"</i>":"”"}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>
-  ${choices(gapOptions(g,store),ans,w,act)}
-  ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===w?"Yes.":"Not quite."}</b> The missing word is <b>${esc(w)}</b>. ${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}. What does that one word do?</p><div class="row">${lensBtn(qid)}${keepBtn(qid)}</div></div>${nextHTML||""}`:""}`}
+  return gtable(bare?"":gtSlide(partRef(qid),true,gtWhere(qid),true),`<figure class="quote game-q gap-q"><blockquote class="q-text"><p>${q.sd?"<i>":"“"}${line}${q.sd?"</i>":"”"}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who,q))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>
+  ${typed&&ans==null?`<form class="gap-t" data-gapt><label for="gap-in">The missing word</label><input class="inp" id="gap-in" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"><button type="submit" class="btn pri">Check</button><button type="button" class="btn" data-act="gapHint">First letter</button></form>`:typed?(ans===w?"":`<p class="note">You wrote: ${esc(ans)}</p>`):choices(gapOptions(g),ans,w,act,"","gap."+qid)}
+  ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ans===w,qid)} The missing word is <b>${esc(w)}</b>. ${gapWhy(q,w,g)}</p><div class="row">${lensBtn(qid)}${keepBtn(qid)}</div></div>${nextHTML||""}`:""}`)}
+/* the bank's own note on the word, where the missing word is the one it explains */
+const gapWhy=(q,w,g)=>{if(g&&g.why)return rich(g.why);const x=q.ex&&q.ex.w;return x&&String(x.word).toLowerCase()===w.toLowerCase()?rich(x.note):"What does that one word do?"};
 /* ---------- Review today: what is due first, then a few new things, ten at most ---------- */
 const REVIEW_MAX=10,REVIEW_NEW=5;
 function newItemPool(){return Object.keys(ITEMS).filter(id=>!U.rc[id]&&ITEMS[id]&&itemOK(ITEMS[id]))}
@@ -24,50 +26,55 @@ function itemOK(it){if(it.type==="who"||it.type==="gap"||false)return qOK(it.q);
 function revBuild(){
   const due=shuffle(dueItems().filter(itemOK)).slice(0,REVIEW_MAX).map(x=>x.id);
   const fresh=shuffle(newItemPool()).slice(0,Math.max(0,Math.min(REVIEW_NEW,REVIEW_MAX-due.length))).map(x=>x);
-  return {list:due.concat(fresh),dueN:due.length,i:0,score:0,ans:null,opts:{},wrong:[]}}
+  return {list:due.concat(fresh),dueN:due.length,i:0,score:0,ans:null,opts:{},wrong:[],log:[]}}
 function itemRight(it){
   if(it.type==="who")return QUOTE(it.q).who;
   if(it.type==="tf")return String(tfOf(TF_L[it.i]).a);
   if(it.type==="gap")return gapWord(gapOf(it.q));
   return ""}
-function itemHTML(it,st,act,nextHTML){
-  if(it.type==="who")return whoQ(it.q,st.ans,act,nextHTML);
-  if(it.type==="gap")return gapQ(it.q,st.ans,act,nextHTML,st.opts);
-  const t=tfOf(TF_L[it.i]);return `<p class="tf-s">${rich(t.s)}</p>${choices([["true","True"],["false","False"]],st.ans,String(t.a),act)}${st.ans!=null?`<div class="gfb"><p><b>${st.ans===String(t.a)?"Yes.":"Not quite."}</b> ${rich(t.why)}</p></div>${nextHTML||""}`:""}`}
+function itemHTML(it,st,act,nextHTML,bare){
+  if(it.type==="who")return whoQ(it.q,st.ans,act,nextHTML,bare);
+  if(it.type==="gap")return gapQ(it.q,st.ans,act,nextHTML,st.opts,bare);
+  return tfQ(TF_L[it.i],st.ans,act,nextHTML,bare)}
 VIEW_GAMES.review=()=>{
   const st=gstate("rev",()=>revBuild());
   if(!st.list.length)return `${gameHead("Review today","Questions you miss come back after a day, then three, then a week.")}<section class="panel flat">${empty("Nothing is due, and nothing new is open","Play Who said it? or Fill the gap, and anything you miss will wait here.")}</section>`;
   if(st.i>=st.list.length){
-    return `${gameHead("Review today","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.wrong.length?`${st.wrong.length} will be back tomorrow, while they are still fresh.`:"Every one. Come back tomorrow and the hard ones will be waiting."}</p>
-    <div class="row"><button type="button" class="btn pri" data-act="revAgain">Another round</button>${goBtn("games","All games")}${goBtn("book","My notebook")}</div></section>${nowUse("review")}`}
+    return `${gameHead("Review today","")}${gtEnd({k:"review",act:"revAgain",again:"Another round",st,miss:st.wrong.map(id=>{const x=ITEMS[id];return x.type==="tf"?`<li><b>${rich(tfOf(TF_L[x.i]).s)}</b><span>${rich(tfOf(TF_L[x.i]).why)}</span></li>`:missQ(x.q)}),say:st.wrong.length?`${st.wrong.length===1?"One question comes":st.wrong.length+" questions come"} back tomorrow.`:"Every one right. The harder ones will be back in a few days."})}`}
   const it=ITEMS[st.list[st.i]];
-  return `${gameHead("Review today",`Question ${st.i+1} of ${st.list.length}. ${st.dueN>st.i?"Due today.":"New today."}`)}<section class="panel flat">${itemHTML(it,st,"revAns",`<div class="row"><button type="button" class="btn pri" data-act="revNext">${st.i+1>=st.list.length?"See how it went":"Next"}</button></div>`)}</section>`};
-ACT.revAns=b=>{const st=GS.rev;if(!st||st.ans!=null)return;const it=ITEMS[st.list[st.i]];const ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;if(ok)st.score++;else st.wrong.push(it.id);mark(it.id,ok);toastQ(ok?"right":"wrong");rerender()};
-ACT.revNext=()=>{const st=GS.rev;st.i++;st.ans=null;if(st.i>=st.list.length){bump("review");save();toastQ("review")}rerender()};
+  return `${gameHead("Review today",!gtFirst(st)?"":st.dueN>st.i?"This one is due today.":"This one is new.")}<section class="panel flat">${gtTop(st)}${itemHTML(it,st,"revAns",gtNextBtn(st,"revNext","See how it went"))}</section>`};
+ACT.revAns=b=>{const st=GS.rev;if(!st||st.ans!=null)return;const it=ITEMS[st.list[st.i]];const ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;st.log.push(ok);if(gtFirst(st)){if(ok)st.score++;else st.wrong.push(it.id);mark(it.id,ok)}rerender()};
+ACT.revNext=()=>{const st=GS.rev;gtStep(st);if(st.i>=st.list.length){bump("review");save();toastQ("review")}rerender()};
 ACT.revAgain=()=>{delete GS.rev;rerender()};
 
 /* ---------- Fill the gap ---------- */
 VIEW_GAMES.gap=()=>{
   const pool=gapPool();if(pool.length<4)return `${gameHead("Fill the gap","")}${empty("Not enough lines yet")}`;
-  const st=gstate("gap",()=>({list:shuffle(pool).slice(0,8).map(g=>g.qid),i:0,score:0,ans:null,opts:{}}));
-  if(st.i>=st.list.length){const p=nb("play.gap")||{};return `${gameHead("Fill the gap","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${p.best?`Your best is ${p.best}. `:""}One word can carry a whole idea: look back at the ones you missed.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="gap">Play again</button>${goBtn("games","All games")}</div></section>${nowUse("gap")}`}
+  const st=gstate("gap",()=>({list:shuffle(pool).slice(0,8).map(g=>g.qid),i:0,score:0,ans:null,opts:{},log:[]}));
+  if(st.i>=st.list.length)return `${gameHead("Fill the gap","")}${gtEnd({k:"gap",st,miss:gtMissed(st).map(missQ)})}`;
   const id=st.list[st.i];
-  return `${gameHead("Fill the gap",`Line ${st.i+1} of ${st.list.length}. Score ${st.score}. Pick the word that has been taken out.`)}<section class="panel flat">${gapQ(id,st.ans,"gapAns",`<div class="row"><button type="button" class="btn pri" data-act="gapNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`,st.opts)}</section>`};
-ACT.gapAns=b=>{const st=GS.gap;if(!st||st.ans!=null)return;const g=gapOf(st.list[st.i]),ok=b.dataset.k===gapWord(g);st.ans=b.dataset.k;if(ok)st.score++;mark("gap."+g.qid,ok);bump("gap");toastQ(ok?"right":"wrong");rerender()};
-ACT.gapNext=()=>{const st=GS.gap;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.gap")||{};nbSet("play.gap",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
+  const ty=!!nb("play.gapType");
+  return `${gameHead("Fill the gap",ty?"One word has been taken out of each line. Type it from memory.":"One word has been taken out of each line. All four would make sense. Which did Dickens choose?")}<div class="row"><span class="seg" role="group" aria-label="How to answer"><button type="button" data-act="gapType" data-v="" aria-pressed="${!ty}">Choose the word</button><button type="button" data-act="gapType" data-v="1" aria-pressed="${ty}">Type it</button></span></div><section class="panel flat">${gtTop(st)}${gapQ(id,st.ans,"gapAns",gtNextBtn(st,"gapNext"),st.opts,false,ty)}</section>`};
+ACT.gapType=b=>{nbSet("play.gapType",b.dataset.v?1:0);save();rerender()};
+ACT.gapHint=()=>{const g=gapOf(GS.gap.list[GS.gap.i]),i=$("#gap-in");if(!i)return;const w=gapWord(g);if(!i.value.toLowerCase().startsWith(w[0].toLowerCase()))i.value=w[0];i.focus()};
+document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closest("[data-gapt]");if(!f)return;e.preventDefault();const t=$("#gap-in").value.trim().replace(/'/g,"’");if(!t||!GS.gap)return;const w=gapWord(gapOf(GS.gap.list[GS.gap.i])),same=x=>x.toLowerCase().replace(/[^\p{L}]/gu,"");
+  ACT.gapAns({dataset:{k:same(t)===same(w)?w:t}})});
+ACT.gapAns=b=>{const st=GS.gap;if(!st||st.ans!=null)return;const g=gapOf(st.list[st.i]),ok=b.dataset.k===gapWord(g);st.ans=b.dataset.k;st.log.push(ok);if(gtFirst(st)){if(ok)st.score++;mark("gap."+g.qid,ok);bump("gap")}rerender()};
+ACT.gapNext=()=>{const st=GS.gap;gtStep(st);if(st.i>=st.list.length){const p=nb("play.gap")||{};nbSet("play.gap",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 
 /* ---------- Guess the grade: paragraphs from the models, grades 4, 6, 8 and 9 ---------- */
 const gradePool=()=>MOD.filter(m=>!isEssay(m)&&m.text&&GRADES.includes(+m.grade));
 VIEW_GAMES.grade=()=>{
   const pool=gradePool();if(pool.length<4)return `${gameHead("Guess the grade","")}${empty("No graded paragraphs yet")}`;
-  const st=gstate("grade",()=>({list:shuffle(pool.map((m,i)=>i)).slice(0,6),i:0,score:0,ans:null}));
-  if(st.i>=st.list.length)return `${gameHead("Guess the grade","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p class="note">These are teaching illustrations, not AQA-marked scripts. Look for what lifts one grade to the next: more precise words, a reason, and a reading.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="grade">Play again</button>${goBtn("games","All games")}${goBtn("models","Model answers")}</div></section>${nowUse("grade")}`;
-  const m=pool[st.list[st.i]],A=annotate(m.text,m.ao),pq=PQ(m.qid);
-  return `${gameHead("Guess the grade",`Paragraph ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}<section class="panel flat">${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}
-  <article class="model guess"><p class="model-text">${st.ans!=null?A.html:esc(m.text)}</p></article>
-  <div class="guess-row" role="group" aria-label="Which grade?">${GRADES.map(g=>`<button type="button" class="btn sm${st.ans!=null?(g===+m.grade?" right":+st.ans===g?" wrong":""):""}" data-act="gradeAns" data-g="${g}"${st.ans!=null?" disabled":""}>${g}</button>`).join("")}</div>
-  ${st.ans!=null?`<div class="gfb" role="status"><p><b>${+st.ans===+m.grade?"Yes":"Not quite"}: this is grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}</p>${A.notes}</div><div class="row"><button type="button" class="btn pri" data-act="gradeNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`:""}</section>`};
-ACT.gradeAns=b=>{const st=GS.grade,m=gradePool()[st.list[st.i]];if(st.ans!=null)return;st.ans=+b.dataset.g;const ok=st.ans===+m.grade;if(ok)st.score++;
+  const st=gstate("grade",()=>({list:shuffle(pool.map((m,i)=>i)).slice(0,6),i:0,score:0,ans:null,log:[]}));
+  if(st.i>=st.list.length)return `${gameHead("Guess the grade","")}${gtEnd({k:"grade",log:st.log,say:"To move up a grade, look for a more exact word, a reason, or a second reading. (These paragraphs were written for this guide. They are not AQA-marked scripts.)",more:goBtn("models","Model answers")})}`;
+  const m=pool[st.list[st.i]],A=annotate(m.text,m.ao),pq=PQ(m.qid),gKey="grade."+st.list[st.i],gOut=outOf(gKey);HQ[gKey]={opts:GRADES,right:+m.grade};
+  return `${gameHead("Guess the grade","Be the examiner. Read the paragraph, then decide what it is worth.")}<section class="panel flat">${gtCandles(st.log,st.list.length,false,st.i+1)}${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}
+  <div class="gg-g"><article class="model guess"><p class="model-text">${st.ans!=null?A.html:esc(m.text)}</p></article>
+  <div class="gg-side"><p class="lh">What is it worth?</p><ul class="gg-look"><li>Is there an answer to the question, or only a fact?</li><li>Does it look closely at a word, or only name a device?</li><li>Does it explain why Dickens might have done it?</li></ul>
+  <div class="guess-row" role="group" aria-label="Which grade?">${GRADES.map(g=>`<button type="button" class="btn sm${st.ans==null&&gOut.includes(g)?" out":""}${st.ans!=null?(g===+m.grade?" right":+st.ans===g?" wrong":""):""}" data-act="gradeAns" data-g="${g}"${st.ans!=null||gOut.includes(g)?" disabled":""}>${g}</button>`).join("")}</div>${st.ans==null?ruleBtn(gKey):""}
+  ${st.ans!=null?`<div class="gfb" role="status"><p><b>${+st.ans===+m.grade?"Yes":"Not quite"}: this is grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}</p>${A.notes}</div><div class="row"><button type="button" class="btn pri" data-act="gradeNext" data-next>${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`:""}</div></div></section>`};
+ACT.gradeAns=b=>{const st=GS.grade,m=gradePool()[st.list[st.i]];if(st.ans!=null)return;st.ans=+b.dataset.g;const ok=st.ans===+m.grade;st.log.push(ok);if(ok)st.score++;
   const s=nb("play.grade")||{right:0,total:0,best:0,run:0};s.total++;if(ok){s.right++;s.run=(s.run||0)+1;s.best=Math.max(s.best||0,s.run)}else s.run=0;nbSet("play.grade",s);bump("grade");toastQ("grade");rerender()};
 ACT.gradeNext=()=>{GS.grade.i++;GS.grade.ans=null;rerender()};
 
@@ -85,7 +92,7 @@ VIEW_GAMES.quiz=()=>{
     <p class="note">Runner-up: <b>${esc(whoName(run))}</b>. This is for fun: it is not a test, and nobody in the novella is only one thing.</p>
     <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="quiz">Try again</button>${goBtn("person."+who,"Read about "+whoName(who))}${goBtn("games","All games")}</div></section>${nowUse("quiz")}`}
   const q=Q[st.i];
-  return `${gameHead("Which character are you?",st.i===0?WAI.intro||"":`Question ${st.i+1} of ${Q.length}.`)}<section class="panel flat"><p class="tf-s">${esc(q.q)}</p><div class="choices" role="group" aria-label="Answers">${q.a.map((o,i)=>`<button type="button" class="opt" data-act="quizAns" data-i="${i}">${esc(o.t)}</button>`).join("")}</div>${st.i>0?`<p class="row"><button type="button" class="btn sm" data-act="quizBack">← Back</button></p>`:""}</section>`};
+  return `${gameHead("Which character are you?",st.i===0?WAI.intro||"":`Question ${st.i+1} of ${Q.length}.`)}<section class="panel flat"><p class="tf-s">${esc(q.q)}</p><div class="choices" role="group" aria-label="Answers">${q.a.map((o,i)=>`<button type="button" class="opt" data-act="quizAns" data-i="${i}">${esc(o.t)}</button>`).join("")}</div>${(()=>{const sc=quizScores(st.ans),mx=Math.max(1,...WAI.people.map(p=>sc[p]||0));return `<ul class="qz-g" aria-hidden="true">${WAI.people.map(p=>`<li style="--k:${st.i?((sc[p]||0)/mx).toFixed(2):.5}">${faceArt(p)}</li>`).join("")}</ul>`})()}${st.i>0?`<p class="row"><button type="button" class="btn sm" data-act="quizBack">Back</button></p>`:""}</section>`};
 ACT.quizAns=b=>{const st=GS.quiz;st.ans[st.i]=+b.dataset.i;st.i++;if(st.i>=WAI.questions.length){bump("quiz");const sc=quizScores(st.ans);if(WAI.never&&(sc[WAI.never]||0)>=5)eggDo("quiz-ins")}rerender()};
 ACT.quizBack=()=>{const st=GS.quiz;if(st.i>0)st.i--;rerender()};
 
@@ -110,4 +117,12 @@ CH.pcTh=t=>{V.pcTh=t.value;V.pcI=0;V.pcFlip=false;rerender()};
 ACT.pcMove=b=>{V.pcI=(V.pcI||0)+ +b.dataset.d;V.pcFlip=false;rerender()};
 ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("flip",V.pcFlip);const b=$('[data-act="pcFlip"]');if(b)b.textContent=V.pcFlip?"Turn to the front":"Turn it over";if(V.pcFlip)setTimeout(()=>{const t=$(".pc-back textarea");t&&t.focus({preventScroll:true})},450)}};
 /* printing: html[data-printing=<what>] shows only what is marked data-print=<what> (src/styles/00-engine.css) */
-ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";save();setTimeout(()=>{try{window.print()}catch(e){toast("Printing is not available here. Use your browser’s print option.")}setTimeout(()=>{delete R.dataset.printing},500)},50)};
+/* the mark comes off when the browser says that it has finished: on an iPad print() comes back at once, before the page is drawn for paper */
+let PRT_T=0;const prtOff=()=>{clearTimeout(PRT_T);delete R.dataset.printing};
+ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";for(let d=$(`#main [data-print="${R.dataset.printing}"]`);d;d=d.parentElement)if(d.tagName==="DETAILS")d.open=true;save();clearTimeout(PRT_T);PRT_T=setTimeout(prtOff,60000);setTimeout(()=>{try{window.print()}catch(e){prtOff();toast("Printing is not available here. Use your browser’s print option.")}},50)};
+/* Ctrl+P on a page with one thing to print does what its Print button does */
+window.addEventListener("beforeprint",()=>{if(R.dataset.printing)return;const w=[...new Set($$('#main [data-act="printPage"][data-what]').map(b=>b.dataset.what))];
+  if(w.length===1&&$(`#main .view>[data-print="${w[0]}"]`))R.dataset.printing=w[0];
+  /* any other page prints with its sections open, and closes them again afterwards */
+  else $$("#main details.panel:not([open])").forEach(d=>{d.open=true;d.dataset.shut="1"})});
+window.addEventListener("afterprint",()=>{prtOff();$$('#main details[data-shut="1"]').forEach(d=>{d.open=false;d.dataset.shut=""})});

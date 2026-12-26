@@ -1,7 +1,7 @@
 /* ================= VIEW: Write =================
    #write (hub) · write.thesis · write.plan · write.upgrade · write.check · write.drc · write.timed
    Content: THESIS, UPGRADES, REVISE_TASKS, AOCHECK (src/content/write.js). Work saves under U.notes (thesis_text, plan2, up, aocheck, drc, timed).
-   Shapes and timings are labelled advice: they are not AQA rules. The scan in AO check looks for evidence of each objective; it is not a mark. */
+   Shapes and timings are labelled advice: they are not AQA rules. The AO check (features/aocheck.js) asks the pupil what each sentence does; it is not a mark. */
 const wqid=()=>{const q=V.wq||nb("wq")||nb("stepsQ")||(PQL[0]&&PQL[0].id)||(PRL[0]&&PRL[0].id)||"";return PQ(q)?q:((PQL[0]||PRL[0]||{}).id||"")};
 const keepFocus=id=>{rerender();const e=document.getElementById(id);if(e)try{e.focus({preventScroll:true})}catch(x){}};
 /* a question is named by its focus: "2025: the importance of kindness" */
@@ -12,12 +12,12 @@ CH.wqSet=t=>{V.wq=t.value;nbSet("wq",t.value);keepFocus(t.id)};
 const qBlock=()=>{const p=PQ(wqid());return p?`<blockquote class="pq-focus"><p class="pq-q">${rich(p.q)}</p></blockquote>`:""};
 const wcount=s=>{s=String(s||"").trim();return s?s.split(/\s+/).length:0};
 const WRITE_CARDS=[["thesis","Thesis builder","Build one sentence that answers the question.",()=>!!THS],["plan","Essay planner","A stance, three paragraphs and a rival reading, for one question.",()=>true],
- ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
+ ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["open","First sentences","Three ways to begin an answer. Choose the one with somewhere to go.",()=>typeof OPENERS!=="undefined"&&OPENERS.length>0],["leap","Out of the extract","Where to go next in the novella, and how to join the two.",()=>typeof LEAPS!=="undefined"&&LEAPS.length>0],["context","Fold in the context","One fact, three sentences. Which one uses it?",()=>typeof FOLDIN!=="undefined"&&FOLDIN.length>0],["check","AO check","Say what each sentence of your paragraph does. See what is missing.",()=>true],
  ["fix","Find and fix","An answer with mistakes that examiners often report. Find each one, say what is wrong and fix it.",()=>typeof FIXIT!=="undefined"&&FIXIT.length>0],["twoq","Two questions, one extract","The same lines, chosen for two different questions.",()=>typeof TWOQ!=="undefined"&&TWOQ.length>0],
  ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","50-minute practice","Plan, write and check against the clock.",()=>true]];
-const WRITE_GROUPS=[["Plan it","Decide what you think, then choose the moments that prove it.",["thesis","plan","twoq"]],["Write it","See how a paragraph is made, then make your own better.",["worked","upgrade","drc"]],["Check it","Find what is missing while there is still time to fix it.",["check","fix","timed"]]];
+const WRITE_GROUPS=[["Plan it","Decide what you think, then choose the moments that prove it.",["thesis","plan","twoq"]],["Write it","See how a paragraph is made, then make your own better.",["worked","open","leap","context","upgrade","drc"]],["Check it","Find what is missing while there is still time to fix it.",["check","fix","timed"]]];
 /* has this tool anything saved in it? */
-const wrBegun=k=>{const v=nb({thesis:"thesis_text",plan:"plan2",worked:"worked",upgrade:"up_text",drc:"drc",check:"aocheck",fix:"fix",timed:"timed"}[k]||"none"),some=x=>x&&typeof x==="object"?Object.values(x).some(some):typeof x==="string"?x.trim()!=="":false;return some(v)};
+const wrBegun=k=>{const v=nb({thesis:"thesis_text",plan:"plan2",worked:"worked",upgrade:"up_text",drc:"drc",check:"aocheck",fix:"fix",timed:"timed",context:"foldin_text",open:"openers_text",leap:"leap_text",carry:"carry_text",ledger:"ledger",argue:"argue",fade:"fade_text",slips:"slips_text"}[k]||"none"),some=x=>x&&typeof x==="object"?Object.values(x).some(some):typeof x==="string"?x.trim()!=="":false;return some(v)};
 VIEWS.write=(a)=>{
   const f=WRITE_VIEWS[a];if(f)return f();
   const card=([k,t,d,ok])=>`<button type="button" class="wcard" data-go="write.${k}"${ok()?"":" disabled"}>${artOf("write",k)?`<span class="wc-pic" aria-hidden="true">${artOf("write",k)}</span>`:""}<span class="wc-t"><b>${esc(t)}</b><span>${esc(d)}</span>${k==="timed"&&!timedOn()?`<small>Off for now</small>`:wrBegun(k)?`<small>Begun. Carry on.</small>`:""}</span></button>`;
@@ -37,7 +37,7 @@ function thSentence(){
   const role=s.kind==="person"?((THS.personRoles&&p&&THS.personRoles[p.id])||THS.roles[p&&p.arc]||THS.roles.between):(THS.ideaRoles[i&&i.id]||"something the novella puts on trial");
   const purp=arr(THS.purposes[i&&i.id]);const pu=purp[Math.min(s.pi,purp.length-1)]||"that the novella asks us to look at how we treat each other";
   const m=(TERM(s.method)||{}).term||s.method;
-  return F.t.replace("{focus}",focus).replace("{role}",role).replace("{method}",m.toLowerCase()).replace("{purpose}",pu)}
+  return F.t.replace("{focus}",focus).replace("{role}",role).replace("{method}",(THS.how&&THS.how[s.method])||m.toLowerCase()).replace("{purpose}",pu)}
 WRITE_VIEWS.thesis=()=>{
   if(!THS)return `${head("Write","Thesis builder","")}${empty("The thesis builder is not written yet")}`;
   const s=thState(),sent=thSentence(),qid=wqid(),path="notes.thesis_text."+qid;
@@ -50,7 +50,7 @@ WRITE_VIEWS.thesis=()=>{
     ${s.kind==="person"?`<label class="qf-f" for="th-idea"><span class="lab">Idea it carries</span><select id="th-idea" data-ch="thIdea">${IDL.map(x=>`<option value="${x.id}"${s.idea===x.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:""}
     <label class="qf-f" for="th-method"><span class="lab">Method</span><select id="th-method" data-ch="thMethod">${thMethods().map(m=>`<option value="${esc(m.id)}"${s.method===m.id?" selected":""}>${esc(m.t)}</option>`).join("")}</select></label></div>
    <div class="row" role="group" aria-label="What it argues">${arr(THS.purposes[s.kind==="person"?s.idea:s.focus]).map((t,i)=>`<button type="button" class="tog" data-act="thSet" data-k="pi" data-v="${i}" aria-pressed="${s.pi===i}">${esc(t)}</button>`).join("")}</div>
-   <p class="thesis-out" aria-live="polite">${rich(sent)}</p><div class="row"><button type="button" class="btn sm" data-act="copy" data-t="${esc(sent)}">Copy the sentence</button></div>
+   <div class="th-out">${(a=>a?`<span class="th-f" aria-hidden="true">${a}</span>`:"")(s.kind==="person"?artOf("person",s.focus)&&faceArt(s.focus):artOf("idea",s.focus))}<p class="thesis-out" aria-live="polite">${rich(sent)}</p></div><div class="row"><button type="button" class="btn sm" data-act="copy" data-t="${esc(sent)}">Copy the sentence</button></div>
    <label class="lab" for="${fid(path)}">Make it yours</label>${ta(path,"Rewrite it in your own words, with a tentative verb (suggests, may show) and one idea only.",3,"Your thesis")}
   </section>`};
 ACT.thSet=b=>{const s=thState();s[b.dataset.k]=b.dataset.k==="pi"?+b.dataset.v:b.dataset.v;rerender()};
@@ -58,15 +58,15 @@ ACT.thKind=b=>{const s=thState();s.kind=b.dataset.v;s.focus=s.kind==="person"?(t
 CH.thFocus=t=>{const s=thState();s.focus=t.value;s.pi=0;keepFocus(t.id)};CH.thIdea=t=>{const s=thState();s.idea=t.value;s.pi=0;keepFocus(t.id)};CH.thMethod=t=>{thState().method=t.value;keepFocus(t.id)};
 
 /* ---------- Essay planner ---------- */
-const PLAN_BOXES=[["stance","Stance","One sentence that answers the question (your thesis)."],["p1","Paragraph 1: a moment and a line","Which moment, which short quotation, and what idea does it prove?"],["p2","Paragraph 2: a different moment","Choose a moment from a different stave, so the essay covers the novella."],["p3","Paragraph 3: a third moment or the ending","What changes, or what does not?"],["rival","A rival reading","What would someone who disagreed say, and what do they notice?"],["end","Last sentence","Where your argument ends up. Do not retell the story."]];
+const PLAN_BOXES=[["stance","Stance","One sentence that answers the question (your thesis)."],["p1","Paragraph 1: a moment and a line","What does this moment prove? Add a short quotation."],["p2","Paragraph 2: a different moment","What does this one add that the first did not?"],["p3","Paragraph 3: a third moment or the ending","What changes, or what does not?"],["rival","A rival reading","What would someone who disagreed say, and what do they notice?"],["end","Last sentence","Where your argument ends up. Do not retell the story."]];
 WRITE_VIEWS.plan=()=>{
   const qid=wqid();
   return `${head("Write","Essay planner","Six boxes for one question: a stance, three moments, a rival reading and a last sentence. It saves as you type.")}
   <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Three moments from different parts of the novella is a sound shape, and so are other shapes. Plan for five minutes, not fifteen.</p>
-  <section class="panel flat plan2" data-print="plan"><div class="row no-print">${questionPick("pl-q")}</div>${qBlock()}
-   ${PLAN_BOXES.map(([k,h,p])=>`<div class="plan-box" data-box="${k}"><label class="lab" for="${fid("notes.plan2."+qid+"."+k)}">${esc(h)}</label>${ta("notes.plan2."+qid+"."+k,p,3,h)}</div>`).join("")}
+  <section class="panel flat plan2" data-print="plan"><div class="row no-print">${questionPick("pl-q")}</div>${qBlock()}${pmReach(qid)}
+   ${PLAN_BOXES.map(([k,h,p])=>`<div class="plan-box" data-box="${k}"><label class="lab" for="${fid("notes.plan2."+qid+"."+k)}">${esc(h)}</label>${/^p\d/.test(k)?pmBox(qid,k):""}${ta("notes.plan2."+qid+"."+k,p,3,h)}</div>`).join("")}
    <div class="row no-print"><button type="button" class="btn" data-act="planCopy">Copy my plan</button><button type="button" class="btn" data-act="printPage" data-what="plan">Print</button>${goBtn("write.thesis","Build a thesis first","sm")}${goBtn("trace","Trace a person for evidence","sm")}</div></section>`};
-ACT.planCopy=()=>{const q=wqid(),o=nb("plan2."+q)||{};const p=PQ(q);copyText((p?p.q+"\n\n":"")+PLAN_BOXES.map(([k,h])=>h+"\n"+(o[k]||"")).join("\n\n"))};
+ACT.planCopy=()=>{const q=wqid(),o=nb("plan2."+q)||{};const p=PQ(q);copyText((p?p.q+"\n\n":"")+PLAN_BOXES.map(([k,h])=>{const v=/^p\d/.test(k)&&pmGet(q,k);return h+"\n"+(v?"("+actLabel(+v[0])+": "+pmName(v)+") ":"")+(o[k]||"")}).join("\n\n"))};
 
 /* ---------- Worked examples: the six jobs of an essay, worked through, with the example fading (all of it, half of it, mine first) ---------- */
 const WX_FADES=[["full","Worked"],["half","Half covered"],["own","Mine first"]];
@@ -76,9 +76,9 @@ function wxLine(l,cov){l=String(l);const m=l.match(/^([^:“”«».]{1,30}):\s+
 function wxExample(s,fade){const ex=s.example;if(!isObj(ex))return "";
   const pq=s.n===STP[0].n&&ex.pq&&PQ(ex.pq),lines=arr(ex.lines),mom=arr(ex.moments).filter(m=>m&&QUOTE(m.q)&&frAllowed(QUOTE(m.q).act)),one=ex.q&&QUOTE(ex.q)&&frAllowed(QUOTE(ex.q).act);
   const setup=!!one||mom.length>0,parts=[];
-  if(pq)parts.push(`<h4 class="lh">The question in the example</h4>`+pqBlock(pq)+(pq.x&&typeof XTR!=="undefined"&&XTR.some(e=>e.id===pq.x)?`<p class="row">${goBtn("extract."+pq.x,"Read the extract","sm")}</p>`:""));
-  if(one)parts.push(`<h4 class="lh">The line</h4>${qcard(ex.q,{themes:false})}`);
-  if(mom.length)parts.push(`<h4 class="lh">The three moments</h4><ol class="moments">${mom.map(m=>`<li class="moment">${qcard(m.q,{themes:false})}<p class="moment-why">${wxLine(m.why||"",fade==="full"?true:2)}</p></li>`).join("")}</ol>`);
+  if(pq)parts.push(`<h3 class="lh">The question in the example</h3>`+pqBlock(pq)+(pq.x&&typeof XTR!=="undefined"&&XTR.some(e=>e.id===pq.x)?`<p class="row">${goBtn("extract."+pq.x,"Read the extract","sm")}</p>`:""));
+  if(one)parts.push(`<h3 class="lh">The line</h3>${qcard(ex.q,{themes:false})}`);
+  if(mom.length)parts.push(`<h3 class="lh">The three moments</h3><ol class="moments">${mom.map(m=>`<li class="moment">${qcard(m.q,{themes:false})}<p class="moment-why">${wxLine(m.why||"",fade==="full"?true:2)}</p></li>`).join("")}</ol>`);
   if(lines.length)parts.push(`<ul class="list ex-lines">${lines.map((l,i)=>`<li>${wxLine(l,fade==="full"?(i>0||setup):(fade==="own"||i>0||setup?2:false))}</li>`).join("")}</ul>`);
   return parts.join("")}
 WRITE_VIEWS.worked=()=>{
@@ -95,52 +95,33 @@ WRITE_VIEWS.upgrade=()=>{
   if(!UPG.length)return `${head("Write","Sentence upgrade","")}${empty("No sentences yet")}`;
   const st=gstate("upg",()=>({i:0}));st.i=Math.max(0,Math.min(st.i,UPG.length-1));const u=UPG[st.i],shown=nb("up."+u.id),stage=+shown||0;
   return `${head("Write","Sentence upgrade","Take a weak sentence and make it better in two steps: first add a quotation, then say what it does.")}
-  <section class="panel flat upgrade"><p class="count">Sentence ${st.i+1} of ${UPG.length}</p><p class="up-weak"><span class="badge lab-note">The sentence</span> ${esc(u.weak)}</p>
+  <section class="panel flat upgrade">${gtable(u.m?gtSlide(u.m,true,"",true):"",`<p class="count">Sentence ${st.i+1} of ${UPG.length}</p><p class="up-weak"><span class="badge lab-note">The sentence</span> ${esc(u.weak)}</p>
    <label class="lab" for="${fid("notes.up_text."+u.id)}">Your upgrade</label>${ta("notes.up_text."+u.id,"Add a short quotation, then say what it does.",3,"Your upgrade")}
    <div class="row"><button type="button" class="btn${stage<1?" pri":""}" data-act="upShow" data-s="1" aria-pressed="${stage>=1}">${stage>=1?"Hide":"Show"} step one: a quotation</button><button type="button" class="btn${stage===1?" pri":""}" data-act="upShow" data-s="2" aria-pressed="${stage>=2}"${stage<1?" disabled":""}>${stage>=2?"Hide":"Show"} step two: what it does</button></div>
    ${stage>=1?`<div class="gfb"><p class="lab">Better</p><p>${rich(u.better.t)}</p><p class="note">${arr(u.better.moves).map(esc).join(" · ")}</p></div>`:""}
    ${stage>=2?`<div class="gfb"><p class="lab">Best: one possible version, not the only one</p><p>${rich(u.best.t)}</p><p class="note">${arr(u.best.moves).map(esc).join(" · ")}${arr(u.best.ao).length?" · "+arr(u.best.ao).map(a=>`<span class="ao-tag">${esc(a)}</span>`).join(" "):""}</p></div>`:""}
-   <div class="row">${st.i>0?`<button type="button" class="btn" data-act="upGo" data-d="-1">← Previous</button>`:""}${st.i<UPG.length-1?`<button type="button" class="btn" data-act="upGo" data-d="1">Next →</button>`:""}</div></section>${stage>=2&&st.i===UPG.length-1?nowUse("upgrade"):""}`};
+   <div class="row">${st.i>0?`<button type="button" class="btn" data-act="upGo" data-d="-1">← Previous</button>`:""}${st.i<UPG.length-1?`<button type="button" class="btn" data-act="upGo" data-d="1">Next →</button>`:""}</div>`)}</section>${stage>=2&&st.i===UPG.length-1?nowUse("upgrade"):""}`};
 ACT.upShow=b=>{const u=UPG[GS.upg.i],cur=+nb("up."+u.id)||0,s=+b.dataset.s;nbSet("up."+u.id,cur>=s?s-1:s);save();rerender()};
 ACT.upGo=b=>{GS.upg.i+=+b.dataset.d;rerender()};
 
-/* ---------- AO check: a scan for evidence of each objective, not a mark ---------- */
+/* ---------- counts in a paragraph, for Draft, revise, compare and the AO check (features/aocheck.js). Never a judgement ---------- */
 function aoScan(text){
-  const t=String(text||""),low=t.toLowerCase(),words=wcount(t),sents=t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
-  const quotes=[...t.matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].map(m=>m[1]);
-  const has=l=>arr(l).filter(w=>new RegExp("(^|[^a-z])"+w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low));
-  const terms=termList().map(x=>x.term).filter(x=>x&&new RegExp("(^|[^a-z])"+x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low));
-  const long=sents.filter(x=>wcount(x)>40).length,lower=sents.filter(x=>/^[a-z]/.test(x)).length;
-  return {words,sents:sents.length,quotes,inBank:quotes.filter(q=>!!bankFind(q)||inText(q)).length,hedge:has(AOC.hedge),effect:has(AOC.effect),ctx:has(AOC.context),link:has(AOC.link),terms,long,lower}}
-WRITE_VIEWS.check=()=>{
-  if(!AOC)return `${head("Write","AO check","")}${empty("The AO check is not written yet")}`;
-  const text=nb("aocheck.text")||"",r=V.aoScan?aoScan(text):null;
-  const row=(ao,label,ok,say,fix)=>`<li class="ao-row ${ok?"yes":"not-yet"}"><span class="ao-tag">${ao}</span> <b>${esc(label)}</b>: ${ok?say:fix}</li>`;
-  return `${head("Write","AO check","Paste or type a paragraph and press Scan. It looks for evidence of each objective in your words. It does not give a mark, and it cannot read your ideas.")}
-  <section class="panel flat aocheck"><label class="lab" for="${fid("notes.aocheck.text")}">Your paragraph</label>${ta("notes.aocheck.text","Type or paste a paragraph from your own writing.",8,"Your paragraph")}
-   <div class="row"><button type="button" class="btn pri" data-act="aoScan">Scan it</button>${goBtn("write.drc","Draft, revise, compare","sm")}</div>
-   ${r?(r.words<8?`<p class="note">That is a little short to scan.</p>`:`<div class="gfb" role="status"><p><b>${r.words} words in ${r.sents} sentence${r.sents===1?"":"s"}.</b> A scan for evidence of each objective, not a mark.</p><ul class="ao-list">
-    ${row("AO1","An argument and evidence",r.quotes.length>0&&r.hedge.length>0,`${r.quotes.length} quotation${r.quotes.length===1?"":"s"}${r.inBank?` (${r.inBank} found in the novella)`:""} and a tentative word (${esc(r.hedge.slice(0,3).join(", "))}).`,`${r.quotes.length?"":"No short quotation found in quotation marks. "}${r.hedge.length?"":"No tentative word found (may, suggests, perhaps). "}Both help an examiner see your own argument.`)}
-    ${row("AO2","What the language does",r.effect.length>0&&r.terms.length>0,`${esc(r.effect.slice(0,3).join(", "))} and a named method (${esc(r.terms.slice(0,3).join(", "))}).`,`${r.effect.length?"":"No verb that says what the writing does (suggests, exposes, undercuts). "}${r.terms.length?"":"No method named. A term helps only when it explains an effect."}`)}
-    ${row("AO3","Context that changes the reading",r.ctx.length>0,`context words found (${esc(r.ctx.slice(0,3).join(", "))}). Check each one changes how a line reads.`,"No context found. Ask: what did readers in 1843 know about the poor, the workhouse and Christmas?")}
-    ${row("Link","A link to the whole novella",r.link.length>0,`a linking word (${esc(r.link.slice(0,3).join(", "))}).`,"No link to an earlier or later moment found.")}
-    ${row(aoRows().some(r=>String(r.ao).toUpperCase()==="AO4")?"AO4":"Clear","Accurate writing",r.long===0&&r.lower===0,"no very long sentences and every sentence starts with a capital.",`${r.long?r.long+" sentence"+(r.long===1?"":"s")+" over 40 words. ":""}${r.lower?r.lower+" sentence"+(r.lower===1?"":"s")+" starting with a small letter.":""}`)}</ul>
-    ${r.quotes.length&&r.quotes.length>r.inBank?`<p class="note">${r.quotes.length-r.inBank} quotation${r.quotes.length-r.inBank===1?"":"s"} not found in the novella. Check them against the text.</p>`:""}</div>${nowUse("check")}`):""}</section>`};
-ACT.aoScan=()=>{V.aoScan=true;rerender()};
+  const t=String(text||""),sents=t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
+  return {words:wcount(t),quotes:[...t.matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].map(m=>m[1]),long:sents.filter(x=>wcount(x)>40).length,lower:sents.filter(x=>/^[a-z]/.test(x)).length}}
 
 /* ---------- Draft, revise, compare ---------- */
 WRITE_VIEWS.drc=()=>{
   const qid=wqid(),o=nb("drc."+qid)||{},mv=RVT.find(x=>x.k===o.move);
   const a=o.v1||"",b=o.v2||"";
-  const stat=s=>{const q=[...String(s).matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].length;const sc=aoScan(s);return `${wcount(s)} words · ${q} quotation${q===1?"":"s"} · ${sc.hedge.length} tentative word${sc.hedge.length===1?"":"s"} · ${sc.ctx.length} context word${sc.ctx.length===1?"":"s"}`};
+  const stat=s=>{const q=[...String(s).matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].length;return `${wcount(s)} words · ${q} quotation${q===1?"":"s"}`};
   return `${head("Write","Draft, revise, compare","Write one paragraph. Make it better with one move. Then compare the two, and say what changed.")}
   <section class="panel flat drc"><div class="row">${questionPick("dr-q")}</div>${qBlock()}
-   <div class="drc-step"><h3 class="lh">1. Draft</h3><label class="lab" for="${fid("notes.drc."+qid+".v1")}">Your first go</label>${ta("notes.drc."+qid+".v1","One paragraph, in about ten minutes.",6,"Your draft")}</div>
-   <div class="drc-step"><h3 class="lh">2. Revise with one move</h3><div class="row" role="group" aria-label="A move">${RVT.map(m=>`<button type="button" class="tog" data-act="drcMove" data-k="${m.k}" aria-pressed="${o.move===m.k}">${esc(m.h)}</button>`).join("")}</div>${mv?`<p class="note"><b>${esc(mv.h)}:</b> ${rich(mv.t)}</p>`:`<p class="note">Choose one move and do it properly.</p>`}
-    <label class="lab" for="${fid("notes.drc."+qid+".v2")}">Your rewritten paragraph</label>${ta("notes.drc."+qid+".v2","Write it again with the move.",6,"Your rewritten paragraph")}</div>
-   <div class="drc-step"><h3 class="lh">3. Compare</h3>${a&&b?`<div class="drc-compare"><div><p class="mono">Draft</p><p>${esc(a)}</p><p class="note">${stat(a)}</p></div><div><p class="mono">Rewritten</p><p>${esc(b)}</p><p class="note">${stat(b)}</p></div></div>`:`<p class="note">Write both versions and they will sit side by side here.</p>`}
+   <div class="dc-two"><div class="drc-step"><h3 class="lh">1. Draft</h3><label class="lab" for="${fid("notes.drc."+qid+".v1")}">Your first go</label>${ta("notes.drc."+qid+".v1","One paragraph, in about ten minutes.",6,"Your draft")}</div>
+   <div class="drc-step"><h3 class="lh">2. Revise with one move</h3><div class="row" role="group" aria-label="A move">${RVT.map(m=>`<button type="button" class="tog" data-act="drcMove" data-k="${m.k}" aria-pressed="${o.move===m.k}">${esc(m.h)}</button>`).join("")}</div>${mv?`<p><b>${esc(mv.h)}.</b> ${rich(mv.t)}</p>${dcMove(mv)}`:`<p class="note">Choose one move and do it properly.</p>`}
+    <label class="lab" for="${fid("notes.drc."+qid+".v2")}">Your rewritten paragraph</label>${ta("notes.drc."+qid+".v2","Write it again with the move.",6,"Your rewritten paragraph")}</div></div>
+   <div class="drc-step"><h3 class="lh">3. Compare</h3>${a&&b?(D=>`<div class="drc-compare"><div><p class="lab">Draft</p><p class="dc-p">${D.a}</p><p class="note">${stat(a)}</p></div><div><p class="lab">Rewritten</p><p class="dc-p">${D.b}</p><p class="note">${stat(b)}</p></div></div><p class="dc-sum" role="status">${D.add||D.cut?`You added or changed <b>${D.add} word${D.add===1?"":"s"}</b> and took out <b>${D.cut}</b>.`:"The two are the same so far."}</p>`)(dcDiff(a,b)):`<p class="note">Write both versions and they will sit side by side here, with what you changed marked.</p>`}
     <label class="lab" for="${fid("notes.drc."+qid+".why")}">What changed, and is it better?</label>${ta("notes.drc."+qid+".why","One or two sentences.",3,"What changed")}
-    <div class="row">${goBtn("write.check","Scan the rewritten paragraph","sm")}</div></div></section>${a&&b&&String(o.why||"").trim()?nowUse("drc"):""}`};
+    <div class="row">${goBtn("write.check","Go through the new one","sm")}</div></div></section>${a&&b&&String(o.why||"").trim()?nowUse("drc"):""}`};
 ACT.drcMove=b=>{nbSet("drc."+wqid()+".move",b.dataset.k);rerender()};
 
 /* ---------- 50-minute practice (Paper 1: two essays in 1 hour 45; the clock id stays timed45): plan, write, check against the clock (timed tasks) ---------- */
@@ -148,15 +129,16 @@ WRITE_VIEWS.timed=()=>{
   if(!timedOn())return `${head("Write","50-minute practice","")}<section class="panel flat">${empty("Timed tasks are off","Year 10 meets timed writing later. Switch it on when you are ready.")}<div class="row"><button type="button" class="btn pri" data-act="tglTimed">Turn timed tasks on</button>${goBtn("write.plan","Plan an essay instead")}</div></section>`;
   const qid=wqid(),path="notes.timed."+qid+".text",txt=nb("timed."+qid+".text")||"";
   return `${head("Write","50-minute practice","One question and 50 minutes, as in Section B. Plan, write, then check.")}
-  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> About seven minutes to read and plan, forty to write and three to check is one way to spend fifty minutes. Use what suits you.</p>
+  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> The candle shows one way to divide fifty minutes. Use what suits you.</p>
   <section class="panel flat timed"><div class="row">${questionPick("tm-q")}</div>${qBlock()}
-   <div class="row clockrow">${clockHTML("timed45",50,"50 minutes")}</div>
-   <p class="timed-stage" id="timed-stage" role="status" aria-live="polite">${timedStageText()}</p>
+   <div class="tc" id="timed-tc" data-stage="${timedStage()}"><div class="tc-wax" data-wax="timed45" style="--p:${T&&T.id==="timed45"?(T.left/T.tot).toFixed(4):1}" aria-hidden="true"><i></i><b></b></div><ol class="tc-l">${[["Read and plan","7 minutes"],["Write","40 minutes"],["Check","3 minutes"]].map(([h,m])=>`<li><b>${h}</b> <span>${m}</span></li>`).join("")}</ol></div>
+   <div class="tc-row">${clockHTML("timed45",50)}<p class="timed-stage" id="timed-stage" role="status" aria-live="polite">${timedStageText()}</p></div>
    <label class="lab" for="${fid(path)}">Your essay</label>${ta(path,"Plan in the margin or on paper, then write.",18,"Your essay")}
-   <p class="note"><span id="timed-wc">${wcount(txt)}</span> words</p><div class="row">${goBtn("write.check","Scan a paragraph","sm")}${goBtn("write.plan","Open the planner","sm")}</div></section>`};
+   <p class="note"><span id="timed-wc">${wcount(txt)}</span> words</p><div class="row">${goBtn("write.check","Go through one paragraph","sm")}${goBtn("write.plan","Open the planner","sm")}</div></section>`};
+const timedStage=()=>{if(!T||T.id!=="timed45"||T.left<=0)return 0;const m=(T.tot-T.left)/60;return m<7?1:m<47?2:3};
 function timedStageText(){if(!T||T.id!=="timed45")return "Press Start when you are ready. Plan first.";const used=50*60-T.left,m=used/60;
   return T.left<=0?"Time. Put your pen down.":m<7?"Read and plan (first seven minutes).":m<47?"Write (until about forty-seven minutes).":"Check: spelling, punctuation and one sentence you could sharpen."}
-setInterval(()=>{const s=document.getElementById("timed-stage");if(s)s.textContent=timedStageText()},1000);
+setInterval(()=>{const s=document.getElementById("timed-stage");if(!s)return;const t=timedStageText(),c=document.getElementById("timed-tc");if(s.textContent!==t)s.textContent=t;if(c)c.dataset.stage=timedStage()},1000);
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("textarea.ta[data-store$='.text']")&&e.target.dataset.store.indexOf("notes.timed.")===0){const w=document.getElementById("timed-wc");if(w)w.textContent=wcount(e.target.value)}});
 
 /* ---------- Find and fix (FIXIT, FIX_TYPES, fixit.js; fifth pass, 9 Dec 2026), after Hereafter's Find and fix ----------
@@ -219,3 +201,51 @@ ACT.tqPick=b=>{V.tq={i:+b.dataset.i,pick:{},checked:false};rerender()};
 ACT.tqSet=b=>{const T=tqS();T.pick[+b.dataset.l]=+b.dataset.v;rerender();const f=document.querySelector(`[data-act="tqSet"][data-l="${b.dataset.l}"][data-v="${b.dataset.v}"]`);if(f)f.focus()};
 ACT.tqCheck=()=>{tqS().checked=true;rerender()};
 ACT.tqAgain=()=>{const T=tqS();V.tq={i:T.i,pick:{},checked:false};rerender()};
+
+/* ---------- Fold in the context: which version of a sentence uses its fact? ---------- */
+const FDL=typeof FOLDIN!=="undefined"?FOLDIN:[];
+/* three versions of one sentence to choose from; once one is chosen, each says what it is and why */
+const wayCards=(ways,pick,good,names,act,label)=>`<div class="fd-w" role="group" aria-label="${esc(label)}">${ways.map((w,k)=>`<button type="button" class="opt fd-o${pick!==""?(w.k===good?" right":+pick===k?" wrong":""):""}" data-act="${act}" data-k="${k}"${pick!==""?" disabled":""}>${pick!==""?`<b>${names[w.k]}</b>`:""}<span>${rich(w.t,{plain:true})}</span>${pick!==""?`<small>${rich(w.why,{plain:true})}</small>`:""}</button>`).join("")}</div>`;
+const FD_K={fold:"Folded in",bolt:"Stuck on the end",vague:"Too general"};
+const fdS=()=>V.fd||(V.fd={i:Math.max(0,FDL.findIndex(x=>!(nb("foldin")||{})[x.id])),pick:""});
+WRITE_VIEWS.context=()=>{if(!FDL.length)return `${head("Write","Fold in the context","")}${empty("Not written yet")}`;
+  const T=fdS(),x=FDL[T.i],done=nb("foldin")||{},c=CTX.find(y=>y.id===x.ctx),pic=gtSlide(x.m,true,"",true);
+  return `${head("Write","Fold in the context","Context earns marks (AO3) when it helps to explain something in the text. One fact, three sentences: choose the one that uses it.")}
+  <div class="qfc">${qfcRow("Point",FDL.map((y,k)=>[String(k),y.focus+(done[y.id]?" ✓":"")]),String(T.i),"fdGo")}</div>
+  <section class="panel flat">${gtable(pic,`<div class="fd-f"><h3 class="lh">The fact</h3><p>${rich(x.fact)}</p></div>
+   ${wayCards(x.ways,T.pick,"fold",FD_K,"fdPick","Three ways to use it")}`)}
+   ${T.pick!==""?`<div class="fd-n"><h3 class="lh">Now you</h3><p>${rich(x.now)}</p>${ta("notes.foldin_text."+x.id,"Dickens … because …",3,"Your sentence with the context folded in")}<p class="note">Read it back without the fact. If the point is weaker, the fact is doing its job.</p><div class="row">${T.i<FDL.length-1?`<button type="button" class="btn pri" data-act="fdGo" data-k="${T.i+1}">Next point</button>`:""}${c?goBtn("context","Find another fact","sm"):""}</div></div>`:""}</section>
+  ${nextStep([["Sentence upgrade","Make a weak sentence stronger, two steps at a time.",`data-go="write.upgrade"`],["Past questions","Try it on a real question.",`data-go="pastq"`]])}`};
+ACT.fdGo=b=>{V.fd={i:+b.dataset.k,pick:""};rerender();window.scrollTo(0,0)};
+ACT.fdPick=b=>{const T=fdS(),x=FDL[T.i],ok=x.ways[+b.dataset.k].k==="fold";T.pick=b.dataset.k;if(ok){nbSet("foldin."+x.id,1);save()}const y=scrollY;rerender();scrollTo(0,y)};
+
+/* ---------- First sentences: three openings for each past question ---------- */
+const OPN=typeof OPENERS!=="undefined"?OPENERS.filter(x=>PQ(x.pq)):[];
+const OP_K={argue:"This one argues",answer:"True, and it stops there",off:"This one tells or drifts"};
+WRITE_VIEWS.open=()=>{if(!OPN.length)return `${head("Write","First sentences","")}${empty("Not written yet")}`;
+  const T=V.op||(V.op={i:Math.max(0,OPN.findIndex(x=>x.pq===wqid())),pick:""}),x=OPN[T.i],p=PQ(x.pq);
+  return `${head("Write","First sentences","Three ways to begin the same answer. A strong first sentence says something that the rest of the essay has to prove. Which one is it?")}
+  <div class="row"><label class="qf-f" for="op-q"><span class="lab">Question</span><select id="op-q" data-ch="opQ">${OPN.map((y,k)=>`<option value="${k}"${k===T.i?" selected":""}>${esc(pqName(PQ(y.pq))+": "+pqText(PQ(y.pq),84))}</option>`).join("")}</select></label></div>
+  <section class="panel flat">${gtable(gtSlide(x.m,true,"",true),`<div class="fd-f"><h3 class="lh">The question</h3><p>${rich(p.q)}</p></div>
+   ${wayCards(x.ways,T.pick,"argue",OP_K,"opPick","Three first sentences")}`)}
+   ${T.pick!==""?`<div class="fd-n"><h3 class="lh">Now you</h3><p>Write a first sentence for this question that somebody could disagree with. Yours can be better than all three.</p>${ta("notes.openers_text."+x.pq,"Dickens suggests that …",3,"Your first sentence")}<p class="note">Advice: AQA sets no form for an opening. One or two sentences are enough, and then begin.</p><div class="row">${T.i<OPN.length-1?`<button type="button" class="btn pri" data-act="opGo" data-k="${T.i+1}">Next question</button>`:""}${goBtn("steps.essay."+x.pq,"Plan this question","sm")}</div></div>`:""}</section>
+  ${nextStep([["Thesis builder","Put a one-sentence answer together from its parts.",`data-go="write.thesis"`],["Whole essays","See where a strong first sentence can go.",`data-go="essays"`]])}`};
+ACT.opPick=b=>{V.op.pick=b.dataset.k;const y=scrollY;rerender();scrollTo(0,y)};
+ACT.opGo=b=>{V.op={i:+b.dataset.k,pick:""};rerender();scrollTo(0,0)};CH.opQ=t=>{V.op={i:+t.value,pick:""};keepFocus("op-q")};
+
+/* ---------- Out of the extract: from the printed passage to the rest of the novella ---------- */
+const LPS=typeof LEAPS!=="undefined"?LEAPS.filter(x=>PQ(x.pq)):[];
+const LP_K={best:"The strongest join",also:"This works too",hard:"Possible, but harder"};
+const lpAt=ref=>{const [n,k]=ref.split("."),P=PRT[n]&&PRT[n].parts[k-1];return actLabel(n)+(P?": "+P.t:"")};
+WRITE_VIEWS.leap=()=>{if(!LPS.length)return `${head("Write","Out of the extract","")}${empty("Not written yet")}`;
+  const T=V.lp||(V.lp={i:Math.max(0,LPS.findIndex(x=>x.pq===wqid())),pick:""}),x=LPS[T.i],p=PQ(x.pq),on=T.pick!=="",order=shuffleStable([0,1,2],pkSeed(x.pq)+5);
+  return `${head("Write","Out of the extract","The question asks about the extract and the whole novella. Start from a line you have been given, choose where to go next, and say what joins the two.")}
+  <div class="row"><label class="qf-f" for="lp-q"><span class="lab">Question</span><select id="lp-q" data-ch="lpQ">${LPS.map((y,k)=>`<option value="${k}"${k===T.i?" selected":""}>${esc(pqName(PQ(y.pq))+": "+pqText(PQ(y.pq),84))}</option>`).join("")}</select></label></div>
+  <section class="panel flat lp"><div class="lp-from">${gtSlide(x.m,true,esc(lpAt(x.m)),true)}<div><p class="lp-pq">${rich(p.q)}</p><h3 class="lh">In the extract</h3><blockquote class="lp-q">“${esc(x.from)}”</blockquote><p>${rich(x.see)}</p></div></div>
+   <h3 class="lh lp-ask">Where would you go next?</h3>
+   <div class="choices lp-to" role="group" aria-label="Three places to go next">${order.map(k=>{const o=x.to[k];return `<button type="button" class="opt lp-o${on?(o.k==="best"?" right":""):""}${+T.pick===k&&on?" mine":""}" data-act="lpPick" data-k="${k}"${on?" disabled":""}><span class="lp-pic" aria-hidden="true">${slideArt(...o.m.split("."))}</span><span class="lp-t"><small>${esc(lpAt(o.m))}</small><span class="lp-l">“${esc(o.q)}”</span>${on?`<b>${LP_K[o.k]}${+T.pick===k?" (your choice)":""}</b><span>${rich(o.t,{plain:true})}</span>`:""}</span></button>`}).join("")}</div>
+   ${on?`<div class="lp-br" role="status"><h3 class="lh">How the two join</h3><p>${rich(x.bridge[0])} <span class="lp-j">${rich(x.bridge[1])}</span> ${rich(x.bridge[2])}</p><p class="note">The underlined words are the join. They say what has changed, or what has stayed the same, between the two moments.</p></div>
+   <div class="fd-n"><h3 class="lh">Now you</h3><p>Join the extract to the place you chose, or to one of your own.</p>${ta("notes.leap_text."+x.pq,"In the extract … By Stave … this has …",3,"Your sentence that joins the extract to the rest of the novella")}<p class="note">Advice: AQA sets no ratio of extract to whole text. Going out and coming back several times often reads better than doing one and then the other.</p><div class="row">${T.i<LPS.length-1?`<button type="button" class="btn pri" data-act="lpGo" data-k="${T.i+1}">Next question</button>`:""}<button type="button" class="btn" data-go="read.${x.m.split(".")[0]}.p${x.m.split(".")[1]}">Read this moment</button></div></div>`:""}</section>
+  ${nextStep([["Link it","Match lines from different staves.",`data-go="games.link"`],["Extract to essay","Take one extract all the way to an answer.",`data-go="extract"`]])}`};
+ACT.lpPick=b=>{V.lp.pick=b.dataset.k;const y=scrollY;rerender();scrollTo(0,y)};
+ACT.lpGo=b=>{V.lp={i:+b.dataset.k,pick:""};rerender();scrollTo(0,0)};CH.lpQ=t=>{V.lp={i:+t.value,pick:""};keepFocus("lp-q")};

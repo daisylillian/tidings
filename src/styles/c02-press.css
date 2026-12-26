@@ -1,0 +1,76 @@
+/* THE PRESS (third pass, 9 Dec 2026): Tidings set like an 1840s Christmas book rather than a screen.
+   Fraunces, soft and a little wonky, for titles, tabs and chips: inky Victorian display type of its own, not Hereafter's
+   Fell, Commonplace's Garamond or Reckoning's Bodoni. Caslon stays for reading. Large type takes a slight ink-spread. */
+:root{--f-poster:"Fraunces","Old Standard TT",Georgia,serif;--w-poster:500;--f-ui:"Fraunces","Old Standard TT",Georgia,serif}
+:is(.h2,.home-title,.brand .wm,.h2s,.h3,.tr-name,.ns-h,.col-fin,.tp-being,.ph3,.ntab,.btn,.chip,.qchip,.lede,.card b){font-variation-settings:"SOFT" 100,"WONK" 1}
+.h2{font-weight:500;letter-spacing:-.01em;font-variation-settings:"opsz" 96,"SOFT" 100,"WONK" 1}
+.home-title{font-weight:600!important;font-variation-settings:"opsz" 120,"SOFT" 60,"WONK" 0!important}
+.brand .wm{font-weight:500;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 1}
+/* letterpress: big type takes a little ink-spread at the edges (off for Clear reading) */
+:is(.head .h2,.home-title,.brand .wm,.tp-being,.col-fin span){filter:url(#td-ink)}
+html[data-read="clear"] :is(.head .h2,.home-title,.brand .wm,.tp-being,.col-fin span){filter:none}
+.ntab{font-weight:400;font-variation-settings:"opsz" 20,"SOFT" 100}
+
+.head.has-ph .h2::after{display:none}
+/* the tabs fit one row from 1260px; below that, Menu (as on the sister guides) */
+@media (min-width:900px) and (max-width:1259px){.tabs{display:none!important}.menu-btn{display:inline-flex!important}}
+/* paper: laid lines and chain lines, as in a hand-made sheet, and a little foxing; the cloth: a fine woven grain */
+:root{--laid:repeating-linear-gradient(0deg,color-mix(in srgb,var(--ink) 3.2%,transparent) 0 1px,transparent 1px 7px),
+ repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 4.5%,transparent) 0 1px,transparent 1px 96px);
+ --fox:radial-gradient(circle at 18% 22%,color-mix(in srgb,#8a5a2a 9%,transparent) 0 3px,transparent 7px),radial-gradient(circle at 71% 64%,color-mix(in srgb,#8a5a2a 7%,transparent) 0 2px,transparent 6px),radial-gradient(circle at 43% 87%,color-mix(in srgb,#8a5a2a 6%,transparent) 0 4px,transparent 10px),radial-gradient(circle at 88% 12%,color-mix(in srgb,#8a5a2a 6%,transparent) 0 2px,transparent 5px)}
+body{background:var(--grain),var(--fox),var(--laid),var(--paper);background-size:auto,620px 540px,auto,auto}
+html[data-read="clear"] body{background:var(--paper)}
+.mast{background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),radial-gradient(120% 140% at 30% 0,rgba(255,255,255,.06),transparent 60%),var(--band)}
+:where(.card,.panel,.ex-box,.chain-card){background-image:var(--laid)}
+/* less scrolling: a smaller page head, a closer lede, tighter folds */
+.head .h2{font-size:clamp(2rem,4.8vw,3.15rem)}
+
+.head .lede{margin-top:6px;font-size:1.06rem}
+.otp{margin-bottom:10px}
+
+/* the people map: rings with emblems, names beneath, ties coloured by kind, the chosen person's ties drawn strong */
+.pmap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:22px;align-items:start}
+.pm2 .rel{stroke-width:2;stroke-opacity:.5}.pm2 .rel.lit{stroke-width:3;stroke-opacity:.95}.pm2 .rel.dim{stroke-opacity:.12}
+.pm2 .rel-family,.rl2 [data-kind="family"] .rl-swatch{stroke:var(--ink);background:var(--ink)}
+.pm2 .rel-work,.rl2 [data-kind="work"] .rl-swatch{stroke:var(--port);background:var(--port)}.pm2 .rel-work{stroke-dasharray:7 4}
+.pm2 .rel-love,.rl2 [data-kind="love"] .rl-swatch{stroke:var(--red);background:var(--red)}.pm2 .rel-love{stroke-dasharray:2 4;stroke-linecap:round}
+.pm2 .rel-care,.rl2 [data-kind="care"] .rl-swatch{stroke:var(--gilt,#b8923a);background:var(--gilt,#b8923a)}
+.pm2 .map-node>circle{fill:var(--card,#fffaf0);stroke:var(--ink);stroke-width:1.4}
+.pm2 .map-node.on>circle:first-child{stroke:var(--red);stroke-width:3}
+.pm2 .map-node.faint{opacity:.45}
+.pm2 .map-node text{font-family:var(--f-poster);font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--card,#fffaf0);stroke-width:5px;stroke-linejoin:round}
+.pm2 .map-node.on text{fill:var(--red)}
+.pm2 .map-node:hover>circle:first-child{stroke:var(--red)}
+.pmap-side .kick{margin:0}.pmap-name{font-family:var(--f-poster);font-size:1.7rem;font-weight:500;margin:0 0 8px;line-height:1.1}
+.rl2{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.rl2 .rel-item{display:flex;gap:10px;align-items:flex-start;padding:0;border:0}
+.rl2 .rl-swatch{flex:none;width:22px;height:3px;margin-top:.7em}
+.rl2 b{display:block;font-family:var(--f-poster);font-weight:500;font-size:1.05rem}.rl2 small{display:block;color:var(--muted);font-size:.92rem}
+@media (max-width:720px){.pmap{grid-template-columns:1fr}.pm2 .map-node text{font-size:19px}}
+/* Extract to essay */
+.x-controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 16px}
+.x-controls select{min-width:min(300px,80vw)}
+.x-wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:start;margin:0 0 18px}
+.x-wrap>figure.cover-art{order:2;width:150px;margin:0;float:none}
+.xp-paper{background:var(--card,#fffaf0);background-image:var(--laid);border:1px solid var(--ink);box-shadow:inset 0 0 0 4px var(--card,#fffaf0),inset 0 0 0 5px var(--rule-2);padding:22px clamp(16px,3vw,40px) 18px}
+.xp-top{justify-content:space-between;flex-wrap:wrap;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.92rem);color:var(--muted);padding-bottom:8px;border-bottom:3px double var(--ink);margin-bottom:14px}
+.xp-lead{margin:0 0 6px}.xp-ctx{font-style:italic;color:var(--muted);margin:0 0 14px}.xp-ctx .lab{font-style:normal;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.90rem);color:var(--red);margin-right:6px}
+.xp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,250px);gap:26px}
+.xp-text p{margin:0 0 .8em;line-height:1.75;text-indent:1.4em}.xp-text p:first-child{text-indent:0}
+.xs{cursor:pointer;border-radius:2px;transition:background .2s}
+.xs:hover{background:color-mix(in srgb,var(--gilt,#b8923a) 18%,transparent)}
+.xs.on{background:color-mix(in srgb,var(--gilt,#b8923a) 34%,transparent);box-shadow:inset 0 -2px 0 var(--red)}
+.xs:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.xp-gl{border-left:1px solid var(--rule-2);padding-left:16px;font-size:.92rem}
+.xp-gl .lab,.x-aos .lab,.xt-col>.lab{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.90rem);color:var(--red);margin:0 0 8px}
+.xp-gl dl{margin:0}.xp-gl div{margin:0 0 9px}.xp-gl dt{font-weight:700;color:var(--red);font-family:var(--f-body)}.xp-gl dd{margin:0;color:var(--muted)}
+.xpq-q{border-top:3px double var(--ink);margin-top:16px;padding-top:12px}.xpq-q p{margin:0 0 6px}.xpq-q ul{margin:0 0 6px}.xp-m{text-align:right;font-weight:700}
+.xm-list{padding-left:1.3em;display:grid;gap:14px}.xm-q{margin:0 0 6px;font-style:italic;border-left:2px solid var(--red);padding-left:10px}
+.xt-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.xt-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.xt-list li{border-top:1px solid var(--rule);padding-top:8px}.xt-ref{margin:0;font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.94rem);color:var(--muted)}.xt-ref b{color:var(--red)}
+.xt-q{margin:4px 0}.xt-s{margin:0;font-size:.95rem;color:var(--muted)}
+.xa-frames{color:var(--muted);font-style:italic}
+.x-ticks{list-style:none;padding:0;display:grid;gap:4px;margin:10px 0}
+.x-aos{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px dashed var(--rule-2);padding:8px 10px}
+@media (max-width:760px){.xp-cols,.xt-cols{grid-template-columns:1fr}.xp-gl{border-left:0;border-top:1px solid var(--rule-2);padding:10px 0 0}.x-wrap>figure.cover-art{display:none}}
+@media (max-width:760px){.x-wrap{grid-template-columns:minmax(0,1fr)}.x-controls>label{flex:1 1 100%}.x-controls select{min-width:0;width:100%}}

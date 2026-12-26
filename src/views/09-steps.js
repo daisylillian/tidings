@@ -40,8 +40,8 @@ function sbGaps(text){const t="\u0001";let i=0;const words=[];
 const sbPlainGap=text=>String(text).replace(/\[\[(.+?)\]\]/g,"$1");
 ACT.sbGap=b=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));b.textContent=on?b.dataset.w:"______";b.classList.toggle("shown",on);b.setAttribute("aria-label",on?"Word shown. Tap to hide it.":"Blank. Tap to show the word.")};
 /* Quick check: a multiple choice kept in memory. */
-function sbMC(key,ask,opts,ans,why){const p=V.sb.mc[key],id="sbmc-"+key.replace(/[^\w-]/g,"-");
-  return `<div class="sbmc" role="group" aria-labelledby="${id}"><p class="lab" id="${id}">Quick check</p><p class="sbmq">${ask}</p><div class="choices">${opts.map((o,j)=>`<button type="button" class="opt${p!=null?(j===ans?" right":j===p?" wrong":""):""}" data-act="sbPick" data-k="${esc(key)}" data-j="${j}"${p!=null?" disabled":""}>${esc(o)}</button>`).join("")}</div>${p!=null?`<div class="gfb" role="status" tabindex="-1" id="${id}-fb"><p>${p===ans?"<b>Yes.</b> ":"<b>Not quite.</b> "}${rich(why)}</p>${p===ans?"":`<button type="button" class="btn sm" data-act="sbRetry" data-k="${esc(key)}">Try again</button>`}</div>`:""}</div>`}
+function sbMC(key,ask,opts,ans,why,pics){const p=V.sb.mc[key],id="sbmc-"+key.replace(/[^\w-]/g,"-");
+  return `<div class="sbmc" role="group" aria-labelledby="${id}"><p class="lab" id="${id}">Quick check</p><p class="sbmq">${ask}</p><div class="choices${pics?" sbmc-p":""}">${opts.map((o,j)=>`<button type="button" class="opt${p!=null?(j===ans?" right":j===p?" wrong":""):""}" data-act="sbPick" data-k="${esc(key)}" data-j="${j}"${p!=null?" disabled":""}>${pics?pics[j]:""}${esc(o)}</button>`).join("")}</div>${p!=null?`<div class="gfb" role="status" tabindex="-1" id="${id}-fb"><p>${p===ans?"<b>Yes.</b> ":"<b>Not quite.</b> "}${rich(why)}</p>${p===ans?"":`<button type="button" class="btn sm" data-act="sbRetry" data-k="${esc(key)}">Try again</button>`}</div>`:""}</div>`}
 ACT.sbPick=b=>{V.sb.mc[b.dataset.k]=+b.dataset.j;const id="#sbmc-"+b.dataset.k.replace(/[^\w-]/g,"-")+"-fb";rerender();sbRefocus(id)};
 ACT.sbRetry=b=>{delete V.sb.mc[b.dataset.k];rerender()};
 /* the frame every page shares: the five dots, the Teachers switch, the header with three short lines, the ticks and the next button */
@@ -72,7 +72,7 @@ function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last
   const ao=arr(EXM.aos),ep=QUOTE("q21");
   return `<header class="sbhero head"><div class="sbhero-t"><p class="sbkick">For grades 3 to 5</p><h2 class="h2" id="sb-h" tabindex="-1">Step by step</h2>
    ${ep?`<blockquote class="sbepi"><p>“${esc(ep.text)}”</p><cite>${esc(whoName(ep.who,ep))}, ${esc(actLabel(ep.act))}</cite></blockquote>`:""}
-   <p class="lede">This route takes the novella in small pieces: the story, the characters, the themes and the quotations, then one paragraph of your own.</p></div>
+   <p class="lede">This route takes the novella in small pieces. You do the story first, then the characters, the themes and the quotations. You finish with one paragraph of your own.</p></div>
    ${artOf("sbhero")?`<figure class="sbhero-art${SBST.filter(s=>sbDone(s.id)===3).map(s=>" k-"+s.id).join("")}${nextStep?" n-"+nextStep.id:""}" aria-hidden="true">${artOf("sbhero")}</figure>`:""}</header>
   <div class="sbshort sbthree"><p class="lab">In short</p><p class="sbsl"><span>This is a calmer way through A Christmas Carol.</span> <span>There are five steps.</span> <span>Each step has a few things to learn, and three ticks to keep it.</span></p>${sbSay("This is a calmer way through A Christmas Carol. There are five steps. Each step has a few things to learn, and three ticks to keep it.")}</div>
   <section class="sbsec" aria-labelledby="sb-path"><h3 class="ph3" id="sb-path">Your five steps</h3><p class="note">Do them in order. Tick the boxes at the end of each step.</p>
@@ -82,14 +82,29 @@ function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last
    <div class="row" role="group" aria-labelledby="sb-aim">${aim.map(([v,g,t,d,s])=>`<button type="button" class="sbaimc${S.show===v?" on":""}" data-act="setShow" data-v="${v}" aria-pressed="${S.show===v}"><span class="sbg" aria-hidden="true">${g}</span><b>${t}</b><span>${d}</span><small>${s}</small></button>`).join("")}</div>
    <p class="note">This sets Show at the top of the page. You can change it any time.</p></section>
   <div class="sbtwo">
-   <section class="sbbox sbao" aria-labelledby="sb-ao"><p class="lab">What the examiner wants</p><h3 class="h3" id="sb-ao">${["","One thing","Two things","Three things","Four things"][ao.length]||"The objectives"}</h3>
-    <ul class="sbaol">${ao.map(a=>{const m=String(a.means||"").split(":");const t=m.length>1?m.slice(1).join(":").trim():String(a.means||"");return `<li><span class="ao-tag">${esc(a.ao)}</span> <span><b>${esc(m.length>1?m[0]:"")}.</b> ${esc(t.charAt(0).toUpperCase()+t.slice(1))} <span class="sbaom">${esc(a.marks)} marks</span></span></li>`}).join("")}</ul>
+   <section class="sbbox sbao" aria-labelledby="sb-ao"><h3 class="h3" id="sb-ao">What the examiner wants</h3>
+    <ul class="sbaol">${ao.map(a=>{const m=String(a.means||"").split(":");const t=m.length>1?m.slice(1).join(":").trim():String(a.means||"");return `<li><span class="ao-tag">${esc(a.ao)}</span> <span>${m.length>1?`<b>${esc(m[0])}.</b> `:""}${esc(t.charAt(0).toUpperCase()+t.slice(1))} <span class="sbaom">${esc(a.marks)} marks</span></span></li>`}).join("")}</ul>
     <p class="row">${goBtn("exam","What each one looks like →","sm")}</p></section>
-   <section class="sbbox sblev" aria-labelledby="sb-lev"><p class="lab">How Show works</p><h3 class="h3" id="sb-lev">What to learn first</h3>
+   <section class="sbbox sblev" aria-labelledby="sb-lev"><h3 class="h3" id="sb-lev">What to learn first</h3>
     <ul class="sblevs">${SB_LEVELS.map(([t,d])=>`<li>${sbTierBadge(t)}<span>${d}</span></li>`).join("")}</ul>
     <p class="note">Use Show at the top of the page to choose how much you see.</p></section>
   </div>
   <section class="sbbox sbtcta"><span class="sbtc-em" aria-hidden="true">${artOf("emblem","classroom")}</span><div><h3 class="ph3">Teacher notes</h3><p>A note for each step, a quick diagnosis table and a plan for six sessions, behind the Teachers switch.</p><div class="row"><button type="button" class="tog sbteach" data-act="sbTeach" aria-pressed="${sbTeachOn()}">Teachers</button>${sbTeachOn()?goBtn("steps.teachers","Open the teacher notes","sm"):""}</div></div></section>`}
+
+/* the picture for each of the ten moments: a lantern slide, by stave and part */
+const SB_PIC={office:"1.1",collectors:"1.3",marley:"1.5",school:"2.2",fezziwig:"2.4",cratchits:"3.3",children:"3.6",death:"4.4",grave:"4.7",morning:"5.1"};
+const sbPic=(id,cls)=>{const r=SB_PIC[id];return r?slideArt(r[0],r.slice(2),cls):""};
+const sbLinePic=(qid,cls)=>{const r=partRef(qid);return r?slideArt(r.split(".")[0],r.split(".")[1],cls):""};
+/* all ten in pictures: to look at, or to put in order (tick one of this step). The order is kept only while the page is open */
+function sbTen(){const o=V.sb.ord,tile=(x,k,on,act)=>`<li><button type="button" class="sbten-b${on?" on":""}${o&&o.bad===x.id?" bad":""}" ${act} aria-label="${esc(x.t)}${on?", number "+(k+1):""}">${sbPic(x.id,"sbten-p")}<span class="n">${on?k+1:"?"}</span><span class="t">${on||S.show===1?esc(x.t):"&nbsp;"}</span></button></li>`;
+  const n=o?o.n:0,done=o&&n===SBSP.length,say=!o?"Tap a picture to go to that moment.":done?(o.slips?`All ten, with ${o.slips} slip${o.slips===1?"":"s"}. Try once more, and see if you can do it with none.`:"All ten in order, without a slip. You can tick the first box below."):o.bad?`Not yet. ${n?`What happens after ‘${esc(SBSP[n-1].t)}’?`:"The story begins on Christmas Eve, before any ghost."}`:n?`${n} placed. What happens next?`:"Which picture comes first?";
+  const L=o&&!done?o.L.map(id=>SBSP.find(x=>x.id===id)):SBSP;
+  return `<section class="sbsec sbten" id="sb-ten" aria-labelledby="sb-tenh"><div class="sbten-h"><h3 class="ph3" id="sb-tenh">${o?"Put the ten in order":"All ten in pictures"}</h3>${o?`<span class="row"><button type="button" class="btn sm" data-act="sbTenNew">Mix them again</button><button type="button" class="btn sm" data-act="sbTenEnd">Back to the pictures</button></span>`:`<button type="button" class="btn pri" data-act="sbTenNew">Put them in order</button>`}</div>
+   <p class="note" role="status">${say}</p><ol class="sbten-l">${L.map(x=>{const k=SBSP.indexOf(x);return !o||done?tile(x,k,true,`data-go="steps.story.${k+1}"`):tile(x,k,k<n,`data-act="sbTenGo" data-k="${x.id}"${k<n?" disabled":""}`)}).join("")}</ol></section>`}
+const sbTenDraw=f=>{const y=scrollY;rerender();scrollTo(0,y);if(f)sbRefocus(f)};
+ACT.sbTenNew=()=>{let L;do{L=shuffle(SBSP.map(x=>x.id))}while(L[0]===SBSP[0].id);V.sb.ord={L,n:0,slips:0,bad:""};sbTenDraw(".sbten-b")};
+ACT.sbTenEnd=()=>{V.sb.ord=null;sbTenDraw('[data-act="sbTenNew"]')};
+ACT.sbTenGo=b=>{const o=V.sb.ord,id=b.dataset.k;if(!o)return;if(SBSP[o.n].id===id){o.n++;o.bad=""}else{if(o.bad!==id)o.slips++;o.bad=id}sbTenDraw(o.n===SBSP.length?'[data-act="sbTenNew"]':o.bad?`.sbten-b[data-k="${id}"]`:".sbten-b:not([disabled])")};
 
 /* ---------- step 1: the story, ten moments, one on screen ---------- */
 function sbStory(b){const n=Math.min(SBSP.length,Math.max(1,parseInt(b,10)||1)),i=n-1,m=SBSP[i];if(!m)return empty("The story is not written yet");
@@ -100,11 +115,11 @@ function sbStory(b){const n=Math.min(SBSP.length,Math.max(1,parseInt(b,10)||1)),
   const dots=`<ol class="sbspine" aria-label="The ten moments">${SBSP.map((x,k)=>`<li${k&&x.act!==SBSP[k-1].act?` class="newact"`:""}><button type="button" data-go="steps.story.${k+1}" class="sbsp${k===i?" cur":""}" aria-current="${k===i}" aria-label="Moment ${k+1}: ${esc(x.t)}">${artOf("sbm",x.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbm",x.id)}</span>`:""}<span class="n">${k+1}</span><span class="t">${esc(x.t)}</span></button></li>`).join("")}</ol>`;
   return sbHead(st)+`<section class="sbsec sbmoment" aria-labelledby="sb-m" data-act-n="${esc(m.act)}">${dots}
    <article class="sbcard"><p class="sbmk">Moment ${n} of ${SBSP.length} · ${esc(act)}</p><h3 class="h3" id="sb-m">${esc(m.t)}</h3>
-   <p class="sbmounts" aria-hidden="true">${arr(m.people).map(sbMount).join("")}</p>
-   <dl class="sbfour"><div><dt>What happens</dt><dd>${cover(rich(m.ev))}${sbSay(m.ev)}</dd></div><div><dt>How the people are</dt><dd>${cover(esc(m.who))}</dd></div><div><dt>Big ideas</dt><dd>${arr(m.idea).map(k=>`<button type="button" class="link sb-idealink" data-go="steps.ideas.${k}">${sbIdeaChip(k)}</button>`).join(" ")}</dd></div><div><dt>One phrase</dt><dd>${QUOTE(m.qid)&&QUOTE(m.qid).ex?`<button type="button" class="iq sbphrase" data-act="explode" data-q="${m.qid}" title="Explode this line">“${esc(m.quote)}”</button>`:`<span class="iq">“${esc(m.quote)}”</span>`} <span class="note">${esc(whoName(QUOTE(m.qid).who))}</span>${SBQ.some(q=>q.qid===m.qid)?` ${goBtn("steps.quotes."+m.qid,"Explode it","sm")}`:""}</dd></div></dl>
+   <div class="sbmg"><div>${sbPic(m.id,"sbm-p")}<p class="sbmounts" aria-hidden="true">${arr(m.people).map(sbMount).join("")}</p></div>
+   <dl class="sbfour"><div><dt>What happens</dt><dd>${cover(rich(m.ev))}${sbSay(m.ev)}</dd></div><div><dt>How the people are</dt><dd>${cover(esc(m.who))}</dd></div><div><dt>Big ideas</dt><dd>${arr(m.idea).map(k=>`<button type="button" class="link sb-idealink" data-go="steps.ideas.${k}">${sbIdeaChip(k)}</button>`).join(" ")}</dd></div><div><dt>One phrase</dt><dd>${QUOTE(m.qid)&&QUOTE(m.qid).ex?`<button type="button" class="iq sbphrase" data-act="explode" data-q="${m.qid}" title="Explode this line">“${esc(m.quote)}”</button>`:`<span class="iq">“${esc(m.quote)}”</span>`} <span class="note">${esc(whoName(QUOTE(m.qid).who))}</span>${SBQ.some(q=>q.qid===m.qid)?` ${goBtn("steps.quotes."+m.qid,"Explode it","sm")}`:""}</dd></div></dl></div>
    <div class="row sbmnav">${prev?goBtn("steps.story."+(n-1),"← "+prev.t,"sm"):""}${next?goBtn("steps.story."+(n+1),next.t+" →","sm pri"):""}</div></article>
-   ${sbMC("story"+n,ask,opts,opts.indexOf(next?next.t:prev.t),next?`After ‘${esc(m.t)}’ comes ‘${esc(next.t)}’.`:`The story ends after ‘${esc(prev.t)}’.`)}</section>
-  ${fold("All ten at a glance",`<ol class="sbglance">${SBSP.map((x,k)=>`<li><button type="button" class="link" data-go="steps.story.${k+1}"><b>${k+1}. ${esc(x.t)}</b></button> ${esc(x.ev.split(/(?<=\.)\s/)[0])}</li>`).join("")}</ol>`,{cls:"sbfold"})}
+   ${sbMC("story"+n,ask,opts,opts.indexOf(next?next.t:prev.t),next?`After ‘${esc(m.t)}’ comes ‘${esc(next.t)}’.`:`The story ends after ‘${esc(prev.t)}’.`,opts.map(t=>sbPic(SBSP.find(x=>x.t===t).id,"sbmc-i")))}</section>
+  ${sbTen()}
   ${sbWords(st)}${sbFoot(st)}`}
 /* the same options in the same order every time the page is drawn (so a rerender does not shuffle them) */
 function shuffleStable(a,seed){a=a.slice();for(let k=a.length-1;k>0;k--){const j=(seed*7+k*5+3)%(k+1);[a[k],a[j]]=[a[j],a[k]]}return a}
@@ -137,7 +152,7 @@ function sbIdeas(b){const st=sbStep("ideas"),cur=SBID.find(x=>x.id===b)||SBID[0]
    <article class="sbcard th-${pcls(cur.id)}"><div class="sbit"><span class="sb-sym big" aria-hidden="true">${artOf("idea",cur.id)}</span><h3 class="h3" id="sb-i">${esc(sbIdeaName(cur.id))}</h3></div>
     <p class="sbone">${esc(cur.one)}</p>${sbSay(cur.one)}<p>${cover(esc(cur.more))}</p>
     <p class="sbask"><span class="lab">Ask yourself</span> ${esc(cur.ask)}</p>
-    <h4 class="lh">Where you see it</h4><ul class="sbsee">${cur.see.map(id=>{const k=SBSP.findIndex(x=>x.id===id),m=SBSP[k];return m?`<li><button type="button" class="link" data-go="steps.story.${k+1}">${k+1}. ${esc(m.t)}</button></li>`:""}).join("")}</ul>
+    <h4 class="lh">Where you see it</h4><ul class="sbsee">${cur.see.map(id=>{const k=SBSP.findIndex(x=>x.id===id),m=SBSP[k];return m?`<li><button type="button" class="link" data-go="steps.story.${k+1}">${sbPic(m.id,"sbsee-p")}${k+1}. ${esc(m.t)}</button></li>`:""}).join("")}</ul>
     <p class="sbmounts">${cur.who.map(id=>`<button type="button" class="sbmb" data-go="steps.people.${id}" aria-label="${esc(whoName(id))}">${sbMount(id)}</button>`).join("")}</p>
     <h4 class="lh">Lines that carry it</h4><p>${cur.qids.map(id=>SBQ.some(q=>q.qid===id)?`<button type="button" class="qchip" data-go="steps.quotes.${id}">“${esc(((sbBy(id)||{}).learn)||QUOTE(id).text)}”</button>`:qchip(id)).join(" ")}</p>
     ${cur.words?`<dl class="sbwords">${cur.words.map(w=>`<div><dt>${esc(w[0])}</dt><dd>${esc(w[1])}</dd></div>`).join("")}</dl>`:""}
@@ -146,16 +161,29 @@ function sbIdeas(b){const st=sbStep("ideas"),cur=SBID.find(x=>x.id===b)||SBID[0]
   ${sbWords(st)}${sbFoot(st)}`}
 
 /* ---------- step 4: the quotations ---------- */
+/* Cover the lines: each picture stays, and its line is said aloud before it is shown. First letters are the help in between. For this visit only (V.sbCv: {id: "l" letters, "s" shown, "y" had it, "n" not yet}) */
+const sbCvd=id=>!!V.sbCv&&(!V.sbCv[id]||V.sbCv[id]==="l");
+const sbCvHTML=(Q,id)=>{const l=V.sbCv[id]==="l";return `<p class="sbcv${l?" l":""}" id="sbcv-${id}" tabindex="-1">${l?esc(Q.text).replace(/[A-Za-z’'-]+/g,w=>`<span>${w[0]}<i></i></span>`):Q.text.split(/\s+/).map(()=>"<i></i>").join(" ")}<span class="sr">${l?"":"The line is covered. Say it aloud."}</span></p>
+   <div class="row">${l?"":`<button type="button" class="btn sm" data-act="sbCvL" data-q="${id}">First letters</button>`}<button type="button" class="btn sm pri" data-act="sbCvS" data-q="${id}">Show me</button></div>`};
+const sbCvAsk=id=>!V.sbCv?"":V.sbCv[id]==="s"?`<div class="row sbcv-a" role="group" aria-label="Did you have it?"><b>Did you have it?</b><button type="button" class="btn sm" data-act="sbCvM" data-q="${id}" data-v="y">Yes</button><button type="button" class="btn sm" data-act="sbCvM" data-q="${id}" data-v="n">Not yet</button></div>`:`<p class="sbcv-m">${V.sbCv[id]==="y"?"You had it.":"Not yet. Read it aloud twice, looking at the picture."}</p>`;
+const sbCvTop=()=>{const c=V.sbCv,ids=SBQ.filter(q=>sbTierOK(q.tier)).map(q=>q.qid),y=c?ids.filter(i=>c[i]==="y").length:0,n=c?ids.filter(i=>c[i]==="n").length:0;
+  return `<div class="row sbcv-t"><button type="button" class="btn sm" data-act="sbCv" aria-pressed="${!!c}">${c?"Uncover the lines":"Cover the lines"}</button><span class="note" role="status">${!c?"Look at the picture and say the line. Then check.":y+n<ids.length?`${y+n} of ${ids.length} said.`:n?`You had ${y} of ${ids.length}. Say the others twice, then cover them again.`:"You had every one. Come back tomorrow and see if you still do."}</span>${c&&n?`<button type="button" class="btn sm" data-act="sbCvN">Try ${n===1?"it":"them"} again</button>`:""}</div>`};
+const sbCvRe=id=>{const y=scrollY;rerender();scrollTo(0,y);const e=id&&$(id);if(e)e.focus({preventScroll:true})};
+ACT.sbCv=()=>{V.sbCv=V.sbCv?null:{};sbCvRe('[data-act="sbCv"]')};
+ACT.sbCvL=b=>{V.sbCv[b.dataset.q]="l";sbCvRe(`[data-act="sbCvS"][data-q="${b.dataset.q}"]`)};
+ACT.sbCvS=b=>{V.sbCv[b.dataset.q]="s";sbCvRe(`[data-act="sbCvM"][data-q="${b.dataset.q}"]`)};
+ACT.sbCvM=b=>{V.sbCv[b.dataset.q]=b.dataset.v;sbCvRe('[data-act="sbCvL"]');if(!$('[data-act="sbCvL"]')){const e=$('[data-act="sbCvN"]')||$('[data-act="sbCv"]');if(e)e.focus()}};
+ACT.sbCvN=()=>{const c=V.sbCv;Object.keys(c).forEach(k=>{if(c[k]==="n")delete c[k]});sbCvRe('[data-act="sbCvL"]')};
 function sbQCard(q){const Q=QUOTE(q.qid),d=sbQDone(q.qid);
-  return `<li class="sbqc" data-who="${esc(Q.who)}" data-q="${q.qid}"><blockquote class="q-text"><p>${Q.sd?`<i>${esc(Q.text)}</i>`:`“${esc(Q.text)}”`}</p></blockquote><p class="q-meta"><span class="q-who">${esc(whoName(Q.who))}</span> <span class="q-where">${esc(actLabel(Q.act))}</span></p><p class="sbqsay">${cover(esc(q.say))}</p>
+  return `<li class="sbqc" data-who="${esc(Q.who)}" data-q="${q.qid}">${sbLinePic(q.qid,"sbq-p")}<div>${sbCvd(q.qid)?sbCvHTML(Q,q.qid):`<blockquote class="q-text"><p>${Q.sd?`<i>${esc(Q.text)}</i>`:`“${esc(Q.text)}”`}</p></blockquote>`}<p class="q-meta"><span class="q-who">${esc(whoName(Q.who))}</span> <span class="q-where">${esc(actLabel(Q.act))}</span></p>${V.sbCv&&!V.sbCv[q.qid]?"":`<p class="sbqsay">${cover(esc(q.say))}</p>`}
    <p class="sbuse"><span class="lab">Use it for</span> ${q.use.map(u=>sbIdeaChip(u[0])).join(" ")}</p>
-   <div class="row"><button type="button" class="btn pri sm" data-go="steps.quotes.${q.qid}">Explode it</button>${sbSay(Q.text)}<span class="sbqd" aria-label="${d} of 3 ticks">${d===3?"Kept":d?d+" of 3":""}</span></div></li>`}
+   ${sbCvd(q.qid)?"":sbCvAsk(q.qid)}<div class="row"${sbCvd(q.qid)?" hidden":""}><button type="button" class="btn pri sm" data-go="steps.quotes.${q.qid}">Explode it</button>${sbSay(Q.text)}<span class="sbqd" aria-label="${d} of 3 ticks">${d===3?"Kept":d?d+" of 3":""}</span></div></div></li>`}
 function sbQuotes(b){const st=sbStep("quotes");if(b&&sbBy(b))return sbQuote(sbBy(b));
   const grp=t=>SBQ.filter(q=>q.tier===t);
   const how=[["Say it","Read it aloud three times."],["Mean it","Say it in plain English."],["See it","Picture it. What do you see?"],["Place it","Who says it? In which stave?"],["Use it","Write one sentence about it."]];
   return sbHead(st)+`<section class="sbsec" aria-labelledby="sb-qh"><h3 class="ph3" id="sb-qh">How to learn a quotation</h3><ol class="sbhow">${how.map((h,i)=>`<li><span class="n">${i+1}</span><b>${h[0]}</b><span>${h[1]}</span></li>`).join("")}</ol>
    <div class="sbforget"><p class="lab">If you forget a quotation</p><p>Do not freeze. Describe the moment instead: ‘When the two gentlemen ask for money for the poor, Scrooge asks if the prisons and workhouses are still open.’ Then explain it. It still counts as evidence.</p></div></section>
-  <section class="sbsec" aria-labelledby="sb-m6"><h3 class="ph3" id="sb-m6">${sbTierBadge("m")} The ${grp("m").length} to know</h3><p class="note">Learn these first. Each has five questions to answer and a sentence to build.</p><ul class="sbquotes">${grp("m").map(sbQCard).join("")}</ul></section>
+  <section class="sbsec" aria-labelledby="sb-m6"><h3 class="ph3" id="sb-m6">${sbTierBadge("m")} The ${grp("m").length} to know</h3><p class="note">Learn these first. Each has five questions to answer and a sentence to build.</p>${sbCvTop()}<ul class="sbquotes">${grp("m").map(sbQCard).join("")}</ul></section>
   ${lvl(2,`<section class="sbsec" aria-labelledby="sb-mu"><h3 class="ph3" id="sb-mu">${sbTierBadge("u")} ${grp("u").length} more</h3><p class="note">Learn these when the first set feels easy.</p><ul class="sbquotes">${grp("u").map(sbQCard).join("")}</ul></section>`)}
   ${lvl(3,`<section class="sbsec" aria-labelledby="sb-mx"><h3 class="ph3" id="sb-mx">${sbTierBadge("x")} ${grp("x").length} for stretch</h3><p class="note">For when you want more to say.</p><ul class="sbquotes">${grp("x").map(sbQCard).join("")}</ul></section>`)}
   <p class="note">There are more lines in the full bank. ${goBtn("quotes","Open every quotation","sm")} ${goBtn("games.who","Play Who said it?","sm")} ${goBtn("games.gap","Play Fill the gap","sm")}</p>
@@ -176,7 +204,7 @@ function sbQuote(q){const Q=QUOTE(q.qid),list=SBQ.filter(x=>sbTierOK(x.tier)||x=
   const first=learn.split(/\s+/).map(w=>w.replace(/^(\W*\w).*$/,"$1")+"…").join(" ");
   return `<div class="sbcrumb"><button type="button" class="btn sm" data-go="steps.quotes">← All quotations</button><span class="mono">${i+1} of ${list.length}</span><button type="button" class="btn sm" data-go="steps.quotes.${prev.qid}">← Previous</button><button type="button" class="btn sm" data-go="steps.quotes.${next.qid}">Next →</button></div>
   <header class="sbhead head"><div class="sbht"><p class="sbkick">${sbTierBadge(q.tier)} Step 4 · quotations</p><h2 class="h2" id="sb-h" tabindex="-1">Explode the quotation</h2><p class="lede">Five questions. Say your idea aloud before you write it. You do not need all five every time.</p></div></header>
-  <section class="sbsec sbexpl" aria-labelledby="sb-h" data-who="${esc(Q.who)}"><div class="sbexp"><div class="sbexq"><blockquote class="ex-q"><p>${Q.sd?`<i>${esc(Q.text)}</i>`:`“${esc(Q.text)}”`}</p></blockquote><p class="q-meta"><span class="q-who">${esc(whoName(Q.who))}</span> <span class="q-where">${esc(actLabel(Q.act))}${Q.moment?" · "+esc(Q.moment):""}</span></p><div class="row">${sbSay(Q.text)}${keepBtn(q.qid)}${lvl(2,lensBtn(q.qid)?`<span class="sbfull">${lensBtn(q.qid)}</span>`:"")}</div></div><div class="sbexs" role="group" aria-label="The five lenses">${tabs}</div></div></section>
+  <section class="sbsec sbexpl" aria-labelledby="sb-h" data-who="${esc(Q.who)}">${sbLinePic(q.qid,"sbx-p")}<div class="sbexp"><div class="sbexq"><blockquote class="ex-q"><p>${Q.sd?`<i>${esc(Q.text)}</i>`:`“${esc(Q.text)}”`}</p></blockquote><p class="q-meta"><span class="q-who">${esc(whoName(Q.who))}</span> <span class="q-where">${esc(actLabel(Q.act))}${Q.moment?" · "+esc(Q.moment):""}</span></p><div class="row">${sbSay(Q.text)}${keepBtn(q.qid)}${lvl(2,lensBtn(q.qid)?`<span class="sbfull">${lensBtn(q.qid)}</span>`:"")}</div></div><div class="sbexs" role="group" aria-label="The five lenses">${tabs}</div></div></section>
   <section class="sbsec" aria-labelledby="sb-say"><h3 class="ph3" id="sb-say">Say it. Mean it.</h3><p class="sbplain"><span class="lab">In plain English</span> ${cover(esc(q.say))}</p>${sbSay(q.say)}
    <dl class="sbwords">${q.k.map(w=>`<div><dt>${kw(w[0])}</dt><dd>${esc(w[1])}</dd></div>`).join("")}</dl></section>
   <section class="sbsec" aria-labelledby="sb-lens"><h3 class="ph3" id="sb-lens">Five questions</h3><div id="sblensbox">${sbLensPanel(q)}</div><p class="note">These are suggested readings. A different reading is fine if you can back it up with the words.</p></section>
@@ -203,11 +231,13 @@ const sbEQ=()=>{const q=nb("wq");return PQ(q)?q:""};
 const sbEP=(id,p)=>"essay."+id+"."+p;
 const sbEF=(id,p)=>"notes.sbs."+sbEP(id,p);
 const sbESTAGES=[["read","Read it"],["pick","Pick three"],["write","Write"],["check","Check"]];
+const sbETile=p=>`<li><button type="button" class="xq-t" data-go="steps.essay.${esc(p.id)}"${sbEQ()===p.id?` aria-current="true"`:""}>${p.x?xtrPic(p.x,"xq-tp"):""}<span class="xq-ty">${esc(p.practice?p.g:String(p.year))}</span><b>${esc(pqText(p,84).replace(/^./,c=>c.toUpperCase()))}</b></button></li>`;
 function sbEssayChoose(){const st=sbStep("essay"),all=PQL.concat(PRL),cur=sbEQ();
   return sbHead(st)+`<section class="sbsec" aria-labelledby="sb-eq"><h3 class="ph3" id="sb-eq">Choose a question</h3><p class="note">Pick a past question or a practice question. Your choice is shared with the Write section.</p>
    <label class="qf-f" for="sb-qsel"><span class="lab">Question</span><select id="sb-qsel" data-ch="sbQ"><option value="">Choose one…</option>${PQL.length?`<optgroup label="Past papers">${PQL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}${PRL.length?`<optgroup label="Practice questions (not AQA)">${PRL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}</select></label>
    ${cur?`<p class="row">${goBtn("steps.essay."+cur,"Start with this question","pri")}</p>`:""}</section>
-  ${fold("Past questions by year",`<ul class="pastqs">${PQL.slice(0,6).map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Start this one","sm pri"))).join("")}</ul><p class="note">${goBtn("pastq","See every past question","sm")}</p>`,{cls:"sbfold"})}
+  <section class="sbsec" aria-labelledby="sb-ep"><h3 class="ph3" id="sb-ep">Or choose by the picture</h3><p class="note">Each picture shows where the extract comes from.</p><ul class="xq-l">${PQL.map(sbETile).join("")}</ul>
+   ${PRL.length?fold("Practice questions (not AQA)",`<ul class="xq-l">${PRL.map(sbETile).join("")}</ul>`,{cls:"sbfold"}):""}</section>
   ${sbWords(st)}${sbFoot(st)}`}
 CH.sbQ=t=>{if(!t.value)return;nbSet("wq",t.value);go("steps.essay."+t.value)};
 function sbEssay(b){const st=sbStep("essay"),p=PQ(b);if(!p)return sbEssayChoose();

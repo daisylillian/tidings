@@ -1,0 +1,13 @@
+/* Where next?: two ways on from a game or a writing tool */
+.ns-two .ns-go em{font-family:var(--f-ui);font-style:normal;font-size:max(var(--fs-min,0px),.82rem);font-weight:400;color:var(--ink)}
+.ns-two .ns-go b{color:var(--port)}
+/* past questions: the part of the question that changes is the part to see */
+.pqr .pq-stem{display:block;font-size:max(var(--fs-min,0px),.92rem);color:var(--muted);line-height:1.35}.pqr .pq-foc{display:block;font-size:1.14em;line-height:1.25}
+@media (max-width:640px){
+ .toc section:last-child:nth-child(even){grid-column:1/-1}.toc section:last-child:nth-child(even) ul{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ .fw-door .fw-row{grid-template-columns:62px minmax(0,1fr)}.fw-door .fw-row .fw-n{grid-column:1}.fw-door .fw-row .fw-g{grid-column:2;grid-row:1}
+ .tr-step .btn.lens{border-color:transparent;background:none;padding:0;min-height:30px;margin:0}.tr-step{padding-bottom:8px}
+}
+@media (min-width:900px){.pqr .row{gap:0 8px}.pqr .row .btn:not(.link),.pqr .row .link{min-height:32px;padding-block:3px}}
+/* one context card at a time on a phone: the row of cards is the way to find one, so search and the filters wait for All cards */
+@media (max-width:640px){.cx-filt:has([data-k="all"][aria-pressed="false"]) :is(.cx-q,.cx-chips){display:none}}

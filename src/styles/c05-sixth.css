@@ -1,0 +1,67 @@
+/* ================= SIXTH PASS (9 Dec 2026): closer to Hereafter and Commonplace =================
+   Daisy: quote explosions in Hereafter's style with its icons and animation; the flip and unfold that replayed on every
+   click were distracting; the navbar set out like the other sites; the advent and secret cards laid out like theirs. */
+
+/* ---------- the quote explosion: Hereafter's burst ----------
+   The quotation lands, then the five lenses fly out from it, one after another. A redraw of the same quotation (a new help
+   level, Show, Recall) adds .ex-still and nothing moves. Calmer motion and reduced motion stop it in 00-engine.css. */
+@keyframes td-burst{from{opacity:0;transform:translate(var(--fx,0),var(--fy,0)) scale(.72)}to{opacity:1;transform:none}}
+@keyframes td-thump{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:none}}
+.ex-dlg .xp-q{animation:td-thump .45s ease-out both}
+.ex-dlg .xp-l{animation:td-burst .55s cubic-bezier(.2,1.3,.4,1) both}
+.ex-dlg .xp-l[data-lens="m"]{--fx:90px;--fy:60px;animation-delay:.12s}
+.ex-dlg .xp-l[data-lens="i"]{--fx:-90px;--fy:60px;animation-delay:.2s}
+.ex-dlg .xp-l[data-lens="f"]{--fx:90px;--fy:-60px;animation-delay:.28s}
+.ex-dlg .xp-l[data-lens="a"]{--fx:-90px;--fy:-60px;animation-delay:.36s}
+.ex-dlg .xp-l[data-lens="l"]{--fy:-70px;animation-delay:.44s}
+@media (max-width:819px){.ex-dlg .xp-l{--fx:0!important;--fy:-24px!important}}
+.ex-dlg.ex-still :is(.xp-q,.xp-l){animation:none}
+/* Hereafter's five icons: a question mark in the display face, then line drawings, in a ring of the lens colour */
+.ic-q{font-family:var(--f-poster);font-weight:700;font-size:1.25rem;line-height:1}
+.ex-dlg .xp-l .xp-ic,.lens-strip .xp-ic{border-width:2px}
+.ex-dlg .xp-l .xp-ic svg{width:20px;height:20px}
+.ex-dlg .xp-h{font-family:var(--f-mono);font-variant-caps:normal;text-transform:uppercase;letter-spacing:.12em;font-weight:500;font-size:max(var(--fs-min,0px),.74rem)}
+.ex-dlg .xp-q .ex-q p{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2}
+/* the Explode button carries Hereafter's burst */
+.btn.lens .ic-burst{width:15px;height:15px}
+.btn.lens{color:var(--red);border-color:var(--red)}
+.btn.lens:hover{background:var(--red);color:var(--card,#fffaf0)}
+
+/* ---------- motion that does not repeat itself ----------
+   A page fades in once when you arrive (as in Hereafter); when the same page is redrawn by a click it stays still.
+   The rotating flip is gone; a fold you open yourself fades in, and only then. */
+.view{animation:td-arrive .24s ease-out}
+@keyframes td-arrive{from{opacity:.25}to{opacity:1}}
+.view.still{animation:none}
+details.panel[open]>:not(summary){animation:none}
+details.panel.opening[open]>:not(summary){animation:td-arrive .24s ease-out}
+.prog:not(.seen) .prog-leaf{animation:td-arrive .4s ease-out both}
+.view.still :is(.pg-cast li,.pg-c,.chain-item,.lot-said),.view.still :is(.chain,.through)::before{animation:none!important}
+
+/* ---------- the navbar: one line of plain text links, groups parted by a thin gilt rule, as in Hereafter and Commonplace ---------- */
+.tabs{flex-wrap:wrap!important;column-gap:13px!important;row-gap:0!important;align-items:center}
+.tabs .tgrp,.tabs .tg-b{display:contents}
+.tabs .tgrp+.tgrp::before{content:"";position:static;display:block;flex:none;width:1px;height:1.1em;align-self:center;background:linear-gradient(transparent,var(--band-acc) 25% 75%,transparent);opacity:.75}
+.tabs .tgrp.row-start::before{display:block}
+.tabs .ntab{font-family:var(--f-body);font-weight:400!important;font-size:1.02rem!important;letter-spacing:0!important;white-space:nowrap;padding:4px 0!important;min-height:36px;font-variation-settings:normal!important}
+.tabs .ntab::after{left:0!important;right:0!important;bottom:3px!important}
+html[data-read="clear"] .tabs .ntab{font-family:var(--f-ui)}
+
+/* ---------- the advent and secret cards, laid out as in Hereafter and Commonplace ----------
+   Bottom left, framed with a double rule on the cover cloth: a small label line, a heading, the line, then what to do. */
+.eggcard{left:max(16px,env(safe-area-inset-left))!important;right:auto!important;width:min(440px,calc(100vw - 32px))!important;grid-template-columns:52px minmax(0,1fr)!important;gap:14px!important;
+ padding:18px 44px 18px 18px!important;font-size:1rem!important;background:var(--band);color:var(--band-ink);border:1px solid var(--band-acc);outline:1px solid color-mix(in oklab,var(--band-acc),transparent 35%);outline-offset:-6px;border-radius:0!important;box-shadow:0 12px 34px rgba(0,0,0,.28)!important}
+.eggcard .ec-art svg{width:52px!important;height:auto}
+.eggcard .ec-top{margin:0 0 4px;font-family:var(--f-mono);font-style:normal;font-variant-caps:normal;letter-spacing:0;font-size:max(var(--fs-min,0px),.86rem);color:var(--band-acc)}
+.eggcard .ec-top b{font:inherit;color:inherit;margin:0}
+.eggcard .ec-h{margin:0 0 8px;font-family:var(--f-poster);font-weight:500;font-size:1.45rem;line-height:1.12;color:var(--band-ink)}
+.eggcard .ec-q{margin:0 0 8px;padding:0 0 0 12px;border-left:3px solid color-mix(in oklab,var(--red),#fff 30%);font-family:var(--f-body);font-style:italic;font-size:1.08rem;line-height:1.35;color:var(--band-ink)}
+.eggcard .ec-t{display:block!important;-webkit-line-clamp:unset!important;max-height:40vh!important;overflow:auto!important;margin:0 0 10px!important;font-size:.98rem!important;line-height:1.45;color:var(--band-ink)}
+.eggcard .yr-which summary{font-family:var(--f-body);font-style:italic;font-size:.98rem;color:color-mix(in oklab,var(--red),#fff 38%);margin:0 0 8px}
+.eggcard .yr-who{font-family:var(--f-mono);font-size:max(var(--fs-min,0px),.78rem);text-transform:uppercase;letter-spacing:.1em;color:var(--band-muted)}
+.eggcard .ec-row{gap:8px}
+.eggcard .btn{background:transparent!important;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 25%)!important;box-shadow:none!important}
+.eggcard .btn:hover{border-color:var(--band-acc)!important;color:var(--band-acc)!important}
+.eggcard .ec-x{position:absolute;top:8px;right:8px;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 50%)!important;min-height:28px!important;padding:0 8px!important;font-size:1rem!important}
+.eggcard .iq{color:inherit}
+@media (max-width:640px){.eggcard{grid-template-columns:40px minmax(0,1fr)!important;padding:14px 40px 14px 14px!important}.eggcard .ec-art svg{width:40px!important}.eggcard .ec-h{font-size:1.25rem}}

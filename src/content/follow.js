@@ -1,0 +1,35 @@
+/* FOLLOW: words to follow through the whole text (#word.<id>). forms: every form that counts. see: what the count shows, with {1} to {5}
+   for the number in that stave and {all} for the total, filled in from the text itself so that a number here can never be wrong.
+   with: a second word worth setting beside it. ask: the question to answer from the pattern. */
+const FOLLOW=[
+{id:"cold",forms:"cold|colder|coldest",with:"fire",ask:"The weather is still cold on Christmas morning. What has changed, then?",
+ see:"The cold is Scrooge’s own weather in Stave 1, which has the word {1} times. In Stave 5 it is still there: “cold; cold, piping for the blood to dance to”. The day is as cold as ever, but now it makes people want to dance."},
+{id:"fire",forms:"fire|fires|fireplace|fireside",with:"cold",ask:"Who has a good fire in each stave, and who controls it?",
+ see:"In Stave 1 a fire is something Scrooge rations. Stave 3 has {3}: the Cratchits, the miners, the lighthouse keepers and Fred’s guests all gather round one. The last of all is an order from Scrooge: “Make up the fires”."},
+{id:"dark",forms:"dark|darkness|darker|darkest",with:"light",ask:"Why does Dickens let this word drop out of the last stave?",
+ see:"The word is in four staves, and then it stops: Stave 5 has {5}. In Stave 1 we are told “Darkness is cheap, and Scrooge liked it.”"},
+{id:"light",forms:"light|lights|lighted",with:"dark",ask:"Which meaning of ‘light’ matters most at the end: not dark, or not heavy?",
+ see:"Stave 2 has the most, {2}, because the first Spirit is made of light. The only one in Stave 5 has a new meaning. “I am as light as a feather,” says Scrooge, who was told in Stave 1 that he wears a heavy chain."},
+{id:"merry",forms:"merry|merrier|merriment|merrily",with:"humbug",ask:"Who says ‘merry’ in Stave 1, and what do they mean by it? Who says it in Stave 5?",
+ see:"Stave 1 has {1}, and Scrooge says many of them himself, to mock the word. Stave 4 has {4}. In Stave 5 he takes it for his own: “I am as merry as a schoolboy.”"},
+{id:"humbug",forms:"humbug",with:"merry",ask:"What is Scrooge afraid of when he calls something humbug?",
+ see:"It is Scrooge’s word, and Stave 1 has {1} of the {all}. By the end of that stave he tries to say it and stops “at the first syllable”. The one in Stave 3 is Fred’s, telling the story against him."},
+{id:"laugh",forms:"laugh|laughs|laughed|laughing|laughter",with:"dead",ask:"Compare the laughter in Stave 4 with the laughter in Stave 3. What is each group laughing at?",
+ see:"Nobody laughs in Stave 1. In Stave 2 Fan does, and then Fezziwig, and Stave 3 is full of it. In Stave 4 the laughter is ugly: people are laughing about a man’s death. In Stave 5 it is Scrooge’s own, “The father of a long, long line of brilliant laughs!”"},
+{id:"dead",forms:"dead|death|deaths|die|dies|died|dying",with:"child",ask:"What does Dickens gain by using this word once, and only once, in Stave 5?",
+ see:"Stave 1 has {1} and Stave 4 has {4}, so the book begins and nearly ends with a death. Stave 5 has {5}, and it is about Tiny Tim, “who did not die”."},
+{id:"poor",forms:"poor|poorer|poorest",with:"good",ask:"Is ‘poor’ about money or about pity? Find one of each.",
+ see:"In Stave 1 ‘the Poor’ are mostly a group that somebody else should pay for. In Staves 2 and 4 the word is nearly always pity for one person: “Poor boy!”, “poor Tiny Tim”. Stave 5 has {5}."},
+{id:"chain",forms:"chain|chains|chained",with:"business",ask:"Why does the chain almost disappear from the book after Stave 1?",
+ see:"Stave 1 has {1} of the {all}, nearly all of them Marley’s. The only one in Stave 3 is a necklace, at Fred’s party. In Stave 4, in Old Joe’s shop, chains lie in a heap with “rusty keys, nails”."},
+{id:"point",forms:"point|points|pointed|pointing",with:"hand",ask:"What is more frightening: a Spirit that explains, or one that only points?",
+ see:"Stave 4 has {4} of the {all}. The last Spirit does not speak, so its hand does the work: “The Spirit answered not, but pointed onward with its hand.”"},
+{id:"child",forms:"child|children",with:"poor",ask:"How does Scrooge behave towards children at the start, and at the end?",
+ see:"Stave 1 has {1}: “no children asked him what it was o’clock”. Stave 5 has {5}, and it answers the first: he “patted children on the head”. In between, the Spirits show him child after child."},
+{id:"good",forms:"good",with:"poor",ask:"How does Dickens change what ‘good’ means between Stave 1 and Stave 5?",
+ see:"Stave 1 has {1}, which looks generous until you read them. Scrooge says “Good afternoon!” again and again to make people go away. In Stave 5 it describes him: “as good a friend, as good a master, and as good a man”."},
+{id:"home",forms:"home",with:"alone",ask:"Whose homes does Scrooge see, and what does each one have that his own does not?",
+ see:"Stave 2 has {2} of the {all}, because of Fan: “To bring you home, home, home!” It is the word the boy at the school has been waiting for."},
+{id:"door",forms:"door|doors",with:"home",ask:"Find a door that keeps somebody out and a door that lets somebody in.",
+ see:"Stave 1 has {1}. Scrooge keeps his office door open to watch his clerk, and double-locks himself in at night. In Stave 5 he passes Fred’s door “a dozen times, before he had the courage to go up and knock”."}
+];
