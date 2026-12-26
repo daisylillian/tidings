@@ -123,7 +123,7 @@ const TRUEFALSE=[
 {s:"Fred has decided to give up on Scrooge.",a:false,why:"“I mean to give him the same chance every year, whether he likes it or not, for I pity him.”",m:"3.5"},
 {s:"The Ghost of Christmas Present lives for one night only.",a:true,why:"“My life upon this globe, is very brief,” it says. “It ends to-night.” Its hair has turned grey.",m:"3.6"},
 {s:"Scrooge is afraid of the last Spirit, and thanks it as well.",a:true,why:"“I know your purpose is to do me good,” he says, and he goes “with a thankful heart”.",m:"4.1"},
-{s:"Scrooge knows at once that the dead man is himself.",a:false,why:"Beside the bed he says, “The case of this unhappy man might be my own.” He is sure only when he reads the name on the stone.",m:"4.2"},
+{s:"Scrooge knows at once that the dead man is himself.",a:false,why:"In old Joe’s shop he says, “The case of this unhappy man might be my own.” He is sure only when he reads the name on the stone.",m:"4.3"},
 {s:"Three people bring the dead man’s things to old Joe’s shop.",a:true,why:"They are the charwoman, the laundress and the undertaker’s man, and they laugh when they find each other there.",m:"4.3"},
 {s:"The gravestone tells Scrooge when he is going to die.",a:false,why:"It has only his name, “Ebenezer Scrooge”. He does not know how long he has.",m:"4.7"},
 {s:"The Spirits visit Scrooge on three nights, but he wakes and finds that only one has passed.",a:true,why:"“The Spirits have done it all in one night. They can do anything they like.”",m:"5.1"},
