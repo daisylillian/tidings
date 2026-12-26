@@ -150,6 +150,7 @@
 - ✓ Addresses: `#plan` finds `write.plan`, `#who` finds `games.who`; one that is nowhere says so (version 81)
 - ✓ Extract to essay: choose by picture, six steps one at a time, and the plan carried above the writing (version 82)
 - ✓ Exam room: one idea written six times, a level better each time; practice questions beside the past ones, with pictures (version 82)
+- ✓ The places (`#places`): a map of every setting, how Dickens makes each one feel, and another to set beside it (version 83)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
