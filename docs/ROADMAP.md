@@ -142,6 +142,10 @@
 - ✓ Classroom: the 23 boards in a rail beside the board, with one line on what each is for (version 78)
 - ✓ Find your place (`#start`): two questions on each of five parts, not sure is an answer, and a page to go to for each part (version 79)
 - ✓ Write: the 18 tabs sorted into Plan it, Write it and Check it (version 79)
+- ✓ Listen and answer (`#listen`): ten questions said aloud, time to think, then the answer, on a horse omnibus with ten lamps (version 80)
+- ✓ The twelve strokes (`games.strokes`): twelve questions, each harder than the last, with a bell tower that lights a lamp for each (version 80)
+- ✓ Characters and themes: a row of faces or pictures at the top of every page to move between them (version 80)
+- ✓ Do Now and Test soon: thirty more questions; a class part way through is asked only about what it has read (version 80)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
