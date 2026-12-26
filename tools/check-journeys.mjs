@@ -849,10 +849,10 @@ const JOURNEYS = {
     let real = 0; for (const p of C.PASTQ) { await goto(page, "extract." + p.x); const t = await page.textContent("#main .xpq-q").catch(() => ""); if (t.includes(p.q)) real++; }
     ok(real === C.PASTQ.length, "all ten AQA extracts print the question AQA set (" + real + ")");
     /* a retired practice extract is listed only when there is work on it */
-    const old = C.EXTRACTS.find(x => x.old); await goto(page, "extract"); ok(!(await page.$(`#main option[value="${old.id}"]`)), "an older practice extract is out of the list");
+    const old = C.EXTRACTS.find(x => x.old); await goto(page, "extract"); await page.click('#main [data-act="xOpen"]'); ok(!!(await page.$("#main .xq-t")) && !(await page.$(`#main .xq-t[data-k="${old.id}"]`)), "an older practice extract is out of the list");
     await page.waitForTimeout(700); /* let the page finish its own save first, or it writes over the one made here */
     await page.evaluate(id => { const n = JSON.parse(localStorage.getItem("td-u-notes") || "{}"); n.ext = { [id]: { picks: [1], m1: "Kept" } }; localStorage.setItem("td-u-notes", JSON.stringify(n)); }, old.id);
-    await page.reload(); await page.waitForTimeout(500); await goto(page, "extract"); ok(!!(await page.$(`#main option[value="${old.id}"]`)), "and comes back for somebody with work on it");
+    await page.reload(); await page.waitForTimeout(500); await goto(page, "extract"); await page.click('#main [data-act="xOpen"]'); ok(!!(await page.$(`#main .xq-t[data-k="${old.id}"]`)), "and comes back for somebody with work on it");
     await goto(page, "decode.2019-ss"); const h = await page.$$eval("#main .dq-b", l => l.map(x => x.textContent)); ok(/uses/.test(h[1]) && /ghosts/.test(h[2]), "the decoder is headed with the words of the question");
     await goto(page, "trace.person.fred"); await page.click('#main [data-act="twAll"][data-v="1"]'); ok((await page.$$("#main .tr-st")).length >= 2 && (await page.$$("#main .tr-pic svg")).length >= 2, "a thread runs by stave, with pictures");
     /* a hard word: its tag, kept, closed with Escape; and Settings turns the lines off */
