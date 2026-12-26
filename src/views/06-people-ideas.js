@@ -21,9 +21,13 @@ VIEWS.people=()=>{
 /* the people map at the top of People: tap a figure to see only their ties, then open their page */
 const peopleMapHTML=()=>{const sel=V.mapSel||"scrooge",rels=REL.filter(r=>r.a===sel||r.b===sel);
   return `<div class="pmap"><div class="map-wrap">${relationMap(sel)}</div><div class="pmap-side" role="status"><p class="kick">Ties</p><h4 class="pmap-name">${esc(whoName(sel))}</h4><ul class="rel-list rl2">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><i class="rl-swatch" aria-hidden="true"></i><span><b>${esc(whoName(r.a===sel?r.b:r.a))}</b><small>${esc(r.label)}</small></span></li>`).join("")||`<li class="note">No ties drawn for ${esc(whoFirst(sel))} yet.</li>`}</ul><p class="row">${PERSON(sel)?goBtn("person."+sel,"Open "+whoFirst(sel)+"’s page","sm pri"):""}${goBtn("arcs..map","The full map and its key","sm")}</p></div></div>`};
+/* a row of faces, or of themes, to move between pages of one kind */
+const navTiles=(v,L,on)=>`<nav class="nv-t" data-kd="${v}" aria-label="${v==="person"?"Characters":"Themes"}">${L.map(([k,l,pic])=>`<button type="button" class="tr-tile" data-go="${v}.${k}"${k===on?` aria-current="page"`:""}><span class="tr-tp" aria-hidden="true">${pic}</span><span>${esc(l)}</span></button>`).join("")}</nav>`;
+/* on a phone the row scrolls sideways, so bring the page we are on into sight */
+const navAt=()=>later(()=>{const n=$("#main .nv-t"),b=n&&$("[aria-current]",n);if(b)n.scrollLeft=b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2});
 VIEWS.person=a=>{
   const p=PERSON(a);if(!p)return `${head("Characters","Not found")}${empty("That character is not in this guide yet","Try the list of characters.")}${goBtn("people","Characters")}`;
-  const i=PPL.indexOf(p),prev=PPL[i-1],next=PPL[i+1],foil=foilOf(p);
+  const foil=foilOf(p);
   const pl=plainOf("person",p.id),acts=pl&&pl.acts||p.byAct;
   const byAct=acts&&(Array.isArray(acts)?acts.map((t,k)=>[k+1,t]):Object.keys(acts).map(k=>[k,acts[k]])).filter(([k])=>frAllowed(k));
   const themes=[...new Set(arr(p.key).flatMap(id=>QUOTE(id)?arr(QUOTE(id).themes):[]))];
@@ -31,8 +35,9 @@ VIEWS.person=a=>{
   /* the top of the page already prints the first two sentences of the summary and two readings, so the folds carry on from there */
   const more=pl?"":String(p.summary||"").slice(sentences(p.summary,2).length).trim();
   return `${head("Characters",p.name,p.tag)}
+  ${navTiles("person",PPL.map(x=>[x.id,whoFirst(x.id),faceArt(x.id)]),p.id)}
   <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(pl?pl.who:p.role||"")}</p>${p.also&&p.also!==p.nick&&!String(p.role).toLowerCase().includes(p.also.toLowerCase())?`<p class="note" data-d="2">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">Look out for:</span> ${rich(p.prop)}</p>`:""}</div>${dosUse(p,pl)}</div>
-  <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}${p.id==="bob"?goBtn("games.fifteen","Try living on his wage","sm"):""}</div>
+  ${p.id==="bob"?`<div class="row act-bar">${goBtn("games.fifteen","Try living on his wage","sm")}</div>`:""}
   ${dossierHTML(p,byAct,pl)}
   ${pl?"":finishHTML(p)}
   ${panel(more?"about":"first",more?"More about them":"How Dickens first presents them",(more?spoilGate(para(more),"This may give away what happens later."):"")+(first?`${more?`<h4 class="lh">How Dickens first presents them</h4>`:""}${qcard(first.id)}`:""))}
@@ -58,8 +63,8 @@ VIEWS.idea=a=>{
   const tagged=QB.filter(q=>arr(q.themes).includes(i.id)).map(q=>q.id);
   const through=arr(i.through).filter(t=>t&&(t.qid||t.moment));
   const pqs=arr(i.pastq).map(PQ).filter(Boolean);
-  return `${head("Theme",i.name,i.line)}
-  <div class="row act-bar">${IDL.map(x=>`<button type="button" class="btn sm${x.id===i.id?" pri":""}" data-go="idea.${x.id}">${esc(x.name)}</button>`).join("")}</div>
+  return `${head("",i.name,i.line)}
+  ${navTiles("idea",IDL.map(x=>[x.id,x.name,artOf("idea",x.id)]),i.id)}
   ${roomsHTML(i)||panel("about","What the theme is",plateArt("idea."+i.id,"side")+para(plainOf("idea",i.id)||i.summary)+plainNote("idea",i.id))}
   ${panel("through","Through the novella",through.length?`<ol class="through">${through.map(t=>`<li class="through-item"><span class="act-no">${esc(actLabel(t.act))}</span><div><p>${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?qcard(t.qid,{themes:false}):""}</div></li>`).join("")}</ol>`:"")}
   ${panel("quotes","Every line that carries it",tagged.length?qcards(tagged):"",{d:2})}

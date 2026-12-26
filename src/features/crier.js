@@ -71,7 +71,7 @@ ACT.rwSay=()=>bmStart("#main .rw-x");
 {const _say=ACT.sbSay;ACT.sbSay=b=>{if(BM.on)bmStop();_say(b)};
  /* leaving the page stops him; the same page drawn again does not */
  const _cr=crumbs;crumbs=function(r){_cr(r);if(BM.on&&BM.key!==r.key)bmStop();
-  if(!bmCan()||/^(home|read|with|classroom|lantern|help)$/.test(r.v))return;const h=$("#main .head")||($("#main .h2")||0).parentElement;if(!h||h.querySelector(".bm-go"))return;
+  if(!bmCan()||/^(home|read|with|classroom|lantern|help|listen)$/.test(r.v))return;const h=$("#main .head")||($("#main .h2")||0).parentElement;if(!h||h.querySelector(".bm-go"))return;
   const b=document.createElement("button");b.type="button";b.className="bm-go";b.dataset.act="bmGo";b.innerHTML=(ART.crierbell||"")+"<span>Read this page to me</span>";(h.querySelector(".lede")||h.querySelector(".h2")||h.lastElementChild).after(b)};
  ["wheel","touchmove"].forEach(k=>addEventListener(k,()=>{BM.hand=Date.now()},{passive:true}));
  addEventListener("pagehide",()=>{if(BM.on)bmStop()});

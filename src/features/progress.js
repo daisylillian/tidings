@@ -56,4 +56,4 @@ function curtainCallCheck(){
   if(S.curtainCall||!EGGS.length||!EGGS.every(e=>eggFound(e.id)))return;
   S.curtainCall=true;save();drawTools();
   setTimeout(()=>toast("That is the whole list. All the year is now in Settings, under Lighting."),400)}
-AFTER.person=a=>{};
+AFTER.person=AFTER.idea=()=>navAt();
