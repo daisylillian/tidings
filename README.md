@@ -120,4 +120,5 @@ npm run check          # build, then views, journeys and saved work
 | 98 | 26 Dec 2026 | 1798278820-e9be | on a phone the novella opens as pages to swipe; practice questions have the full width of a phone again; the sheets to print are a short list there |
 | 99 | 26 Dec 2026 | 1798279217-dfd2 | My notebook prints a revision page of the pupil's own: kept lines on a fold, what is still missed, and their own sentences, on one side of A4 |
 | 100 | 26 Dec 2026 | 1798279634-a1e6 | tablet and small laptop sizes: the question in Pick the evidence is no longer squeezed; long rows of sub-pages fit on one line; #timeline, #themes and other plain names find their page |
-| 101 | 26 Dec 2026 | **live** 1798280248-9b33 | Step by step can cover its quotations, so pupils say each one from its picture; the older content and all 80 quotation notes read against the novella, with nine corrections |
+| 101 | 26 Dec 2026 | 1798280248-9b33 | Step by step can cover its quotations, so pupils say each one from its picture; the older content and all 80 quotation notes read against the novella, with nine corrections |
+| 102 | 26 Dec 2026 | **live** 1798288662-9b56 | Typing is saved even if the tab is closed at once; the dancers at Fezziwig’s ball redrawn with arms and legs in proportion; the first letter of every heading level with the rest |

@@ -186,6 +186,8 @@
 - ✓ Plain names in an address (`#timeline`, `#characters`, `#themes`, `#teachers`) find their page (version 100)
 - ✓ Step by step, Step 4: cover the lines, say each from its picture, take first letters as help, go back to the ones missed (version 101)
 - ✓ Accuracy read of the older content (context, staves, characters, themes, exam, Step by step, the plain versions, all 80 quotation notes): nine small corrections (version 101)
+- ✓ Fezziwig’s ball: Mrs Fezziwig’s arms, Fezziwig’s legs, the fiddler’s hands and the young couple redrawn, and the lever now makes a jig; the boy and the turkey in Stave Five put right (Daisy) (version 102)
+- ✓ The boxed first letter of each heading stands on the same line as the rest of the word, with a journey that checks it (Daisy) (version 102)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
