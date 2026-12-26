@@ -217,6 +217,7 @@ Twelve pairs: `a` a line from Stave 1, `b` the line in Stave 5 that answers it, 
 - `decoder.js`: `DECODED`, by question id: `plain` (the question in everyday words), `idea` (three prompts), `slip` (the easy mistake with this question).
 - `models.js`: `MODELS`, each `{qid, grade, text, ao:[{span, ao, note}], lift}`; `span` is word for word from `text`, and `lift` is what the next grade then does.
 - `resolve.js`: `RESOLVE.cards` `{id, who, name?, also[3], t, keep, st, line, not[2], why}`, invented resolutions with a line from the novella as proof; `RESOLVE.mine` `{id, t, go, b}`.
+- `fireside.js`: `FIRESIDE.q` `{id, s (0 the whole story), from? (opens after this stave), ask, hear[], stuck, more, listen, line, at}`; `FIRESIDE.swap` `[question, options[], right, why]`.
 - `signpost.js`: `SIGNPOST.games` and `.write` {ask, arms:[{id, t (what a pupil would say), go:[[route, name, why]]}]}: two or three places, the best first.
 - A debate in `context.js` may have `go:[route, label]`, a button under it.
 
