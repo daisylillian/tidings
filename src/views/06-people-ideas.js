@@ -63,12 +63,13 @@ VIEWS.idea=a=>{
   const i=IDEA(a);if(!i)return `${head("Themes","Not found")}${empty("That theme is not in this guide yet","Try the list of themes.")}${goBtn("ideas","Themes")}`;
   const tagged=QB.filter(q=>arr(q.themes).includes(i.id)).map(q=>q.id);
   const through=arr(i.through).filter(t=>t&&(t.qid||t.moment));
+  const more=tagged.filter(id=>!through.some(t=>t.qid===id));   /* the lines above are not shown again */
   const pqs=arr(i.pastq).map(PQ).filter(Boolean);
   return `${head("",i.name,i.line)}
   ${navTiles("idea",IDL.map(x=>[x.id,x.name,artOf("idea",x.id)]),i.id)}
   ${roomsHTML(i)||panel("about","What the theme is",plateArt("idea."+i.id,"side")+para(plainOf("idea",i.id)||i.summary)+plainNote("idea",i.id))}
-  ${panel("through","Through the novella",through.length?`<ol class="through">${through.map(t=>`<li class="through-item"><span class="act-no">${esc(actLabel(t.act))}</span><div><p>${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?qcard(t.qid,{themes:false}):""}</div></li>`).join("")}</ol>`:"")}
-  ${panel("quotes","Every line that carries it",tagged.length?qcards(tagged):"",{d:2})}
+  ${panel("through","Through the novella",through.length?`<ol class="through" style="--r:${Math.ceil(through.length/2)}">${through.map(t=>{const r=t.qid?partRef(t.qid):"",ok=/^\d\.\d$/.test(r)&&frAllowed(+r[0]);return `<li class="through-item">${ok?`<button type="button" class="thr-p" data-go="read.${r[0]}.p${r.slice(2)}" aria-label="Read it in the novella: ${esc(t.moment||"")}">${slideArt(+r[0],+r.slice(2))}</button>`:""}<div><p class="thr-m"><span class="act-no">${esc(actLabel(t.act))}</span> ${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?`<p>${qchip(t.qid)}</p>`:""}</div></li>`}).join("")}</ol>`:"")}
+  ${panel("quotes","More lines that carry it",more.length?qcards(more):"",{d:2})}
   ${panel("readings","Readings",readingsHTML(i.readings),{d:2})}
   ${panel("pastq","Past questions on it",pqs.length?`<ul class="list pastq">${pqs.map(p=>`<li><span class="pq-yr">${esc(p.year||"")}</span> ${rich(p.q)} ${goBtn("steps.essay."+p.id,"Plan it","sm")}</li>`).join("")}</ul>`:"")}
   ${panel("stretch","A question to argue",argueQ("idea."+i.id,i.stretch),{d:3})}

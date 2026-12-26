@@ -220,6 +220,7 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
   // the places and their sounds: every line is word for word in the novella, and every id is a place
   const whole = (C.TEXT.staves || C.TEXT).flatMap(t => t.p).join("\n"), spots = new Set((C.PLACES || []).map(p => p.id));
   (C.PLACES || []).forEach(p => { if (!whole.includes(p.line)) bad(`PLACES.${p.id}: the line is not in the novella`); if (!spots.has(p.set)) bad(`PLACES.${p.id}: nothing called ${p.set}`); });
+  (C.ACTS || []).forEach(x => { const P = (C.PARTS || {})[x.n]; if (P && P.parts && x.onstage.length !== P.parts.length) bad(`ACTS.${x.n}.onstage: ${x.onstage.length} entries for ${P.parts.length} moments`); });
   // Mark the extract: each mark is in its extract once, inside one paragraph and in order; each line from elsewhere is in its stave
   (C.PENCIL || []).forEach(p => { const x = C.EXTRACTS.find(e => e.id === p.x), T = x && C.TEXT.find(t => +t.n === +x.n), Q = x && C.PASTQ.find(q => q.id === x.pq); if (!T || !Q) return bad(`PENCIL.${p.x}: no such exam extract`);
     const ps = T.p.slice(x.from, x.to + 1); let last = -1; p.circ.forEach(w => { if (!Q.q.includes(w)) bad(`PENCIL.${p.x}: “${w}” is not in the question`); });

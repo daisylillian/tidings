@@ -5542,6 +5542,20 @@ html[data-calm] .pnc-pen{transition:none}html[data-calm] .pnc-m.now{animation:no
 .ex-dlg .xpqs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}.ex-dlg .xpqs .lab{flex-basis:100%}.ex-dlg .xpqs small{color:var(--muted)}
 @media (max-width:640px){.ex-dlg .xb-lk:has(.xb-pic),.ex-dlg .xb-here{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 12px;align-items:start}.ex-dlg .xb-here .mono{grid-column:1/-1}.ex-dlg .xb-lk .xb-pic,.ex-dlg .xb-here .xb-pic{grid-row:1/3;margin:0}.ex-dlg .xb-here .xb-pic{grid-row:2}}
 
+/* Round fifty-seven: the stave and theme pages tell their story once, with its pictures, across the page */
+.mo-list .mo-s{margin:6px 0 0;font-size:1rem;line-height:1.5;color:var(--ink)}.mo-list li{display:flex;flex-direction:column}
+@media (min-width:1000px){.mo-list.mo-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 30px}}
+@media (max-width:640px){.mo-list .mo:has(.slide){align-items:center}.mo-list .mo .slide{margin:0}.mo-list .mo-s{margin:4px 0 6px}}
+.two-up{display:grid;gap:6px 40px}@media (min-width:900px){.two-up{grid-template-columns:1fr 1fr}#main details:has(>summary #pn-stagecraft) .plist,#main details:has(>summary #pn-irony) .plist{columns:2;column-gap:40px;max-width:none}.plist li{break-inside:avoid}}
+.through{display:grid;gap:0 34px;max-width:none}.through::before{display:none}
+.through-item{display:grid;grid-template-columns:168px minmax(0,1fr);gap:0 16px;align-items:start;padding:0 0 20px 34px}.through-item::before{display:none}
+.through-item::after{content:"";position:absolute;left:0;top:0;bottom:0;width:24px;background:var(--red);opacity:.85;-webkit-mask:var(--art-thread) 0 0/24px 96px no-repeat round;mask:var(--art-thread) 0 0/24px 96px no-repeat round;animation:td-thread 1.4s cubic-bezier(.4,0,.2,1) both}
+html[data-calm] .through-item::after,.view.still .through-item::after{animation:none}@media (prefers-reduced-motion:reduce){.through-item::after{animation:none}}
+.thr-p{display:block;width:100%;padding:0;border:1px solid var(--rule-2);background:none;cursor:pointer}.thr-p:hover{border-color:var(--red)}.thr-p svg,.thr-p .slide{display:block;width:100%;height:auto;margin:0}
+.thr-m{margin:0 0 6px;font-family:var(--f-poster);font-size:1.1rem;line-height:1.35}.thr-m .act-no{display:block;font-family:var(--f-ui);font-size:.92rem;color:var(--red)}
+@media (min-width:1000px){.through{grid-template-rows:repeat(var(--r),auto);grid-auto-flow:column;grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.through-item{grid-template-columns:104px minmax(0,1fr);gap:0 12px}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -8208,19 +8222,18 @@ if(typeof ART!=="undefined")ART.stopLight=`<svg class="rd-sl" viewBox="0 0 18 26
 /* The pencil on Mark the extract. The point is at 0,0; it leans to the right, as a hand would hold it. */
 ART.pencil=`<svg viewBox="-4 -92 74 96" focusable="false"><g transform="rotate(34)" stroke="#1d2420" stroke-width="2" stroke-linejoin="round"><path d="M0 0L-8 -22H8Z" fill="#f0dcb4"/><path d="M0 0L-3 -8H3Z" fill="#26231f"/><path d="M-8 -22V-84H8V-22L4 -26L0 -22L-4 -26Z" fill="#a3262e"/><path d="M-2.7 -25V-84M2.7 -25V-84" stroke-width="1.2" stroke="#6f1a20"/><path d="M-8 -84V-92H8V-84Z" fill="#d1a94a"/><path d="M-8 -92V-98Q0 -104 8 -98V-92Z" fill="#d98f8a"/></g></svg>`;
 
-/* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
+/* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens, one entry for each moment in PARTS; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
 {n:1,title:"Marley’s Ghost",
 summary:"Christmas Eve in a cold, foggy City. We see how Scrooge treats everyone who comes to his door. Then his dead partner comes through it.",
 onstage:[
-{t:"The narrator insists that Marley was dead, seven years ago, and introduces his surviving partner: a “squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!”",q:"q03"},
-{t:"In the counting-house Bob Cratchit works by a fire so small it “looked like one coal”, because Scrooge keeps the coal-box in his own room.",q:"q07"},
+{t:"The narrator insists that Marley was dead, seven years ago, and introduces his surviving partner: a “squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!” Bob Cratchit’s fire is so small it “looked like one coal”, because Scrooge keeps the coal-box in his own room.",q:"q03"},
 {t:"Fred bursts in with Christmas greetings and defends the season as a time when people see each other as “fellow-passengers to the grave”. Scrooge refuses his invitation.",q:"q09"},
-{t:"Two gentlemen collect for the poor. Scrooge asks “Are there no prisons?” and says the poor had better die and “decrease the surplus population.”",q:"q11"},
-"Scrooge drives a carol singer from his keyhole, grudgingly gives Bob Christmas Day, eats alone and goes home to his dark chambers.",
-{t:"Marley’s face appears in the door-knocker. Later his ghost comes through the locked door, wearing the chain he forged in life.",q:"q15"},
-{t:"Marley says “Mankind was my business”, shows Scrooge the wandering spirits outside, and promises three more visitors.",q:"q16"}],
+{t:"Two gentlemen collect for the poor. Scrooge asks “Are there no prisons?” and says the poor had better die and “decrease the surplus population.” He drives a carol singer from his keyhole, and grudgingly gives Bob Christmas Day.",q:"q11"},
+{t:"Scrooge eats alone and goes home to his dark chambers: “Darkness is cheap, and Scrooge liked it.” Marley’s face appears in the door-knocker.",q:"q12"},
+{t:"Marley’s Ghost comes through the locked door, wearing the chain he forged in life. “Mankind was my business,” he says, and he promises three more visitors.",q:"q16"},
+"From the window Scrooge sees the air full of phantoms. They want to help the living, and “had lost the power for ever”."],
 reveals:"Scrooge’s isolation is a choice he makes again and again: with Fred, the collectors, Bob and the carol singer. Marley shows him where those choices lead and gives him a chance of escape.",
 turning:"Marley’s entrance: Scrooge has double-locked his door against the world, and the Ghost walks straight through it.",
 stage:[
@@ -8259,10 +8272,9 @@ summary:"The Ghost of Christmas Present shows Scrooge how other people keep Chri
 onstage:[
 {t:"Scrooge’s room is transformed into a feast, with “a mighty blaze” in the hearth and a jolly giant on a throne of food.",q:"q34"},
 "The Spirit sprinkles blessing from its torch on the poor dinners carried through the snowy streets.",
-{t:"The Cratchits make the most of very little: a “twice-turned gown”, a small goose “Eked out by apple-sauce and mashed potatoes”, and a pudding.",q:"q40"},
-{t:"Tiny Tim says “God bless us every one!” Scrooge asks if he will live, and the Spirit sees “a crutch without an owner, carefully preserved.”",q:"q44"},
-{t:"The Spirit throws back Scrooge’s words about decreasing “the surplus population.” Mrs Cratchit refuses, then agrees, to toast “The Founder of the Feast”.",q:"q45"},
-{t:"Christmas in a miners’ hut, a lighthouse that throws “a ray of brightness on the awful sea”, and a ship. Then Fred’s party, where Scrooge is the answer to a game.",q:"q47"},
+{t:"The Cratchits make the most of a small goose, “Eked out by apple-sauce and mashed potatoes”. Scrooge asks if Tiny Tim will live. The Spirit sees “a crutch without an owner, carefully preserved”, and throws back Scrooge’s words about “the surplus population.” Bob still toasts “the Founder of the Feast”.",q:"q44"},
+{t:"Christmas in a miners’ hut, in a lighthouse that throws “a ray of brightness on the awful sea”, and on a ship. Far from home, people keep it all the same.",q:"q47"},
+"At Fred’s party the guests laugh about Scrooge. Fred is sorry for him: “his offences carry their own punishment”. Scrooge joins in the games, though nobody can see or hear him, and turns out to be the answer to one.",
 {t:"Under its robe the ageing Spirit shows two wretched children: “This boy is Ignorance. This girl is Want.” Scrooge asks if they have no refuge, and is answered “Are there no workhouses?”",q:"q50"}],
 reveals:"People Scrooge has never bothered to see become real, and his own words sound different when they are about a child he cares about.",
 turning:"“Tell me if Tiny Tim will live.” Scrooge asks a question about someone else’s welfare for the first time.",
@@ -12820,8 +12832,7 @@ const PANEL_NOTES={
 "play.whole":"Every stave on one line, so you can see the shape.",
 "play.stagecraft":"How the narrator, the ghosts and the weather make meaning.",
 "play.irony":"Moments that answer each other across the book.",
-"act.onstage":"The whole stave in a few sentences.",
-"act.moments":"The same story in pictures. Open any one to read it.",
+"act.onstage":"The stave in pictures. Press one to read it in Dickens’s words.",
 "act.learn":"How far Scrooge has come by the end of the stave.",
 "act.stagecraft":"The narrator’s voice, the setting and the pattern of events.",
 "act.irony":"Lines here that come back later, or that answer an earlier one.",
@@ -15461,9 +15472,9 @@ function cameoPlay(){
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["moments","key"],person:["about","first"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five","matrix"],models:["paras"],write:["tools"],arcs:["warm"],trace:["thread","detail"],extract:["micro","tele"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["onstage","key"],person:["about","first"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five","matrix"],models:["paras"],write:["tools"],arcs:["warm"],trace:["thread","detail"],extract:["micro","tele"]};
 /* at Stretch the hard question is the section that stands open */
-const FOLD_STRETCH={act:["moments","stretch"],person:["about","stretch"],idea:["stretch"]};
+const FOLD_STRETCH={act:["onstage","stretch"],person:["about","stretch"],idea:["stretch"]};
 const PNOTES=typeof PANEL_NOTES!=="undefined"?PANEL_NOTES:{};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
@@ -15478,7 +15489,7 @@ function foldPanels(r){
     sum.append(num,head);const note=PNOTES[r.v+"."+id]||PNOTES[id];
     if(note){const n=document.createElement("span");n.className="pn-note";n.textContent=note;sum.append(n)}
     d.append(sum);while(s.firstChild)d.append(s.firstChild);
-    d.open=id in st?st[id]:r.v==="act"&&S.show===1?(innerWidth<700?["onstage"]:["onstage","moments"]).includes(id):S.show===3&&FOLD_STRETCH[r.v]?FOLD_STRETCH[r.v].includes(id):FOLD_OPEN[r.v]?FOLD_OPEN[r.v].includes(id):i<1;
+    d.open=id in st?st[id]:r.v==="act"&&S.show===1?id==="onstage":S.show===3&&FOLD_STRETCH[r.v]?FOLD_STRETCH[r.v].includes(id):FOLD_OPEN[r.v]?FOLD_OPEN[r.v].includes(id):i<1;
     const first=d.open;   /* only what the pupil opened or closed is remembered, so that changing the Show level can still open the section it is for */
     d.addEventListener("toggle",()=>{if(id in st||d.open!==first)st[id]=d.open;if(!d.open)d.classList.remove("opening")});
     sum.addEventListener("click",()=>{if(!d.open)d.classList.add("opening")});   /* only a fold the pupil opens fades in */
@@ -15623,18 +15634,20 @@ VIEWS.play=(a,b)=>{
   ${panel("stagecraft","How Dickens tells it: the narrator, the ghosts, the cold",stage.length?stage.map(x=>`<div class="stage-block"><h4 class="lh">${esc(actLabel(x.n))}</h4>${plist(x.stage)}</div>`).join(""):"",{})}
   ${panel("irony","Echoes across the book",irony.length?irony.map(x=>`<div class="stage-block"><h4 class="lh">${esc(actLabel(x.n))}</h4>${plist(x.irony)}</div>`).join(""):"",{d:2})}
   ${nextStep([ACTL[0]&&["Start with "+actLabel(ACTL[0].n),"What happens, how it is told, and the lines to know.",`data-go="act.${ACTL[0].n}"`],["Meet the characters","Who they are, and who changes.",`data-go="people"`]])}`};
+/* the stave told once: a picture for each moment, with what happens under it. In plain words at Must know (READING), with the lines themselves above that (onstage, one entry for each moment) */
+const moHTML=x=>{const P=PRT[x.n],on=arr(x.onstage);if(!P)return `<ol class="beats">${on.map(b=>`<li class="beat">${richBeat(b)}</li>`).join("")}</ol>`;
+  return `<ol class="mo-list">${P.parts.map((m,i)=>{const R=(typeof READING!=="undefined"&&READING[x.n+"."+(i+1)])||{};return `<li><button type="button" class="mo" data-go="read.${x.n}.p${i+1}">${slideArt(x.n,i+1)}<span class="mo-n">${x.n}.${i+1}</span><b>${esc(m.t)}</b><span class="mo-go">Read it →</span></button><p class="mo-s">${S.show>1&&on[i]?richBeat(on[i]):esc(R.sum||"")}</p></li>`}).join("")}</ol>`};
 VIEWS.act=a=>{
   const x=ACTN(a);if(!x)return `${head("The novella",actLabel(a||""))}${empty("This stave is not written yet","Try the list of staves.")}${goBtn("play","The novella")}`;
   if(!frAllowed(x.n))return `${head(actLabel(x.n),x.title||actLabel(x.n),"")}${frLocked(x.n)}`;
   const i=ACTL.indexOf(x),prev=ACTL[i-1],next=ACTL[i+1],done=!!U.studied["act."+x.n];
-  const pl=plainOf("act",x.n),beats=arr(pl?pl.what:x.onstage),reveals=pl?pl.change:x.reveals,turning=pl?pl.turn:x.turning;
+  const pl=plainOf("act",x.n),reveals=pl?pl.change:x.reveals,turning=pl?pl.turn:x.turning;
   const kq=arr(x.key).filter(q=>QUOTE(q));
   const hasText=TXT.some(t=>String(t.n)===String(x.n));
   return `${ART.frieze&&ART.frieze[actNo(x.n)]?`<div class="fz-w">${ART.frieze[actNo(x.n)]}<div class="fz-at">${arr(ART.friezeAt[actNo(x.n)]).map(([m,at])=>{const t=PRT[x.n]&&PRT[x.n].parts[m-1];return t?`<button type="button" style="left:${at}%" data-go="read.${x.n}.p${m}" aria-label="${esc(x.n+"."+m+" "+t.t)}"><b>${x.n}.${m}</b><span>${esc(t.t)}</span></button>`:""}).join("")}</div></div>`:""}${head(actLabel(x.n),x.title||actLabel(x.n),pick(x,"summary","lede")||"",x.n)}
   <div class="row act-bar"><button type="button" class="btn sm" data-act="markStudied" data-p="act.${x.n}" aria-pressed="${done}">${done?"Marked as read":"Mark as read"}</button>${hasText?goBtn("read."+x.n,"Read the stave","sm")+goBtn("with."+x.n+".1","Read with me","sm"):""}${prev?goBtn("act."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("act."+next.n,actLabel(next.n)+" →","sm"):""}</div>
-  ${panel("onstage","What happens",beats.length?`<ol class="beats">${beats.map(b=>`<li class="beat">${richBeat(b)}</li>`).join("")}</ol>${plainNote("act",x.n)}`:"")}
-  ${hasText&&PRT[x.n]?panel("moments","The moments, one by one",`<ol class="mo-list">${PRT[x.n].parts.map((m,i)=>{const R=(typeof READING!=="undefined"&&READING[x.n+"."+(i+1)])||{};return `<li><button type="button" class="mo" data-go="read.${x.n}.p${i+1}">${slideArt(x.n,i+1)}<span class="mo-n">${x.n}.${i+1}</span><b>${esc(m.t)}</b>${R.sum?`<span class="mo-s">${esc(R.sum)}</span>`:""}<span class="mo-go">Read it →</span></button></li>`}).join("")}</ol>`):""}
-  ${panel("learn","What changes, and the turning point",(reveals?`<h4 class="lh">What changes</h4><p>${cover(rich(reveals))}</p>`:"")+(turning?`<h4 class="lh">The turning point</h4><p>${cover(rich(turning))}</p>`:""))}
+  ${panel("onstage","What happens",moHTML(x)+plainNote("act",x.n))}
+  ${panel("learn","What changes, and the turning point",`<div class="two-up">${reveals?`<div><h4 class="lh">What changes</h4><p>${cover(rich(reveals))}</p></div>`:""}${turning?`<div><h4 class="lh">The turning point</h4><p>${cover(rich(turning))}</p></div>`:""}</div>`)}
   ${panel("stagecraft","How Dickens tells it",plist(pl?pl.how:x.stage,"stage")+(VIEW_GAMES.elbow?`<p class="row">${goBtn("games.elbow","Find the narrator","sm")} ${goBtn("games.desk","How is it said?","sm")}</p>`:""))}
   ${panel("irony","Echoes across the book",plist(x.irony),{d:2})}
   ${panel("key","The lines to know",kq.length?qcards(kq):"")}
@@ -15829,12 +15842,13 @@ VIEWS.idea=a=>{
   const i=IDEA(a);if(!i)return `${head("Themes","Not found")}${empty("That theme is not in this guide yet","Try the list of themes.")}${goBtn("ideas","Themes")}`;
   const tagged=QB.filter(q=>arr(q.themes).includes(i.id)).map(q=>q.id);
   const through=arr(i.through).filter(t=>t&&(t.qid||t.moment));
+  const more=tagged.filter(id=>!through.some(t=>t.qid===id));   /* the lines above are not shown again */
   const pqs=arr(i.pastq).map(PQ).filter(Boolean);
   return `${head("",i.name,i.line)}
   ${navTiles("idea",IDL.map(x=>[x.id,x.name,artOf("idea",x.id)]),i.id)}
   ${roomsHTML(i)||panel("about","What the theme is",plateArt("idea."+i.id,"side")+para(plainOf("idea",i.id)||i.summary)+plainNote("idea",i.id))}
-  ${panel("through","Through the novella",through.length?`<ol class="through">${through.map(t=>`<li class="through-item"><span class="act-no">${esc(actLabel(t.act))}</span><div><p>${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?qcard(t.qid,{themes:false}):""}</div></li>`).join("")}</ol>`:"")}
-  ${panel("quotes","Every line that carries it",tagged.length?qcards(tagged):"",{d:2})}
+  ${panel("through","Through the novella",through.length?`<ol class="through" style="--r:${Math.ceil(through.length/2)}">${through.map(t=>{const r=t.qid?partRef(t.qid):"",ok=/^\d\.\d$/.test(r)&&frAllowed(+r[0]);return `<li class="through-item">${ok?`<button type="button" class="thr-p" data-go="read.${r[0]}.p${r.slice(2)}" aria-label="Read it in the novella: ${esc(t.moment||"")}">${slideArt(+r[0],+r.slice(2))}</button>`:""}<div><p class="thr-m"><span class="act-no">${esc(actLabel(t.act))}</span> ${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?`<p>${qchip(t.qid)}</p>`:""}</div></li>`}).join("")}</ol>`:"")}
+  ${panel("quotes","More lines that carry it",more.length?qcards(more):"",{d:2})}
   ${panel("readings","Readings",readingsHTML(i.readings),{d:2})}
   ${panel("pastq","Past questions on it",pqs.length?`<ul class="list pastq">${pqs.map(p=>`<li><span class="pq-yr">${esc(p.year||"")}</span> ${rich(p.q)} ${goBtn("steps.essay."+p.id,"Plan it","sm")}</li>`).join("")}</ul>`:"")}
   ${panel("stretch","A question to argue",argueQ("idea."+i.id,i.stretch),{d:3})}

@@ -2,9 +2,9 @@
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["moments","key"],person:["about","first"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five","matrix"],models:["paras"],write:["tools"],arcs:["warm"],trace:["thread","detail"],extract:["micro","tele"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["onstage","key"],person:["about","first"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five","matrix"],models:["paras"],write:["tools"],arcs:["warm"],trace:["thread","detail"],extract:["micro","tele"]};
 /* at Stretch the hard question is the section that stands open */
-const FOLD_STRETCH={act:["moments","stretch"],person:["about","stretch"],idea:["stretch"]};
+const FOLD_STRETCH={act:["onstage","stretch"],person:["about","stretch"],idea:["stretch"]};
 const PNOTES=typeof PANEL_NOTES!=="undefined"?PANEL_NOTES:{};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
@@ -19,7 +19,7 @@ function foldPanels(r){
     sum.append(num,head);const note=PNOTES[r.v+"."+id]||PNOTES[id];
     if(note){const n=document.createElement("span");n.className="pn-note";n.textContent=note;sum.append(n)}
     d.append(sum);while(s.firstChild)d.append(s.firstChild);
-    d.open=id in st?st[id]:r.v==="act"&&S.show===1?(innerWidth<700?["onstage"]:["onstage","moments"]).includes(id):S.show===3&&FOLD_STRETCH[r.v]?FOLD_STRETCH[r.v].includes(id):FOLD_OPEN[r.v]?FOLD_OPEN[r.v].includes(id):i<1;
+    d.open=id in st?st[id]:r.v==="act"&&S.show===1?id==="onstage":S.show===3&&FOLD_STRETCH[r.v]?FOLD_STRETCH[r.v].includes(id):FOLD_OPEN[r.v]?FOLD_OPEN[r.v].includes(id):i<1;
     const first=d.open;   /* only what the pupil opened or closed is remembered, so that changing the Show level can still open the section it is for */
     d.addEventListener("toggle",()=>{if(id in st||d.open!==first)st[id]=d.open;if(!d.open)d.classList.remove("opening")});
     sum.addEventListener("click",()=>{if(!d.open)d.classList.add("opening")});   /* only a fold the pupil opens fades in */

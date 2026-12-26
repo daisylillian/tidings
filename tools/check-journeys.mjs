@@ -52,6 +52,7 @@ const JOURNEYS = {
     ok(await until(page, () => /^#act\./.test(location.hash)), "the timeline opens the act page");
     await page.waitForTimeout(250);
     ok(await page.$eval("details:has(> summary #pn-onstage)", d => d.open), "at Must know the story is open first");
+    ok(await page.$$eval("#main .mo-list .slide", l => l.length) === 6 && await page.$$eval("#main .mo-list .mo-s", l => l.every(p => p.textContent.length > 40)), "told once: a picture for each moment, with what happens");
     await page.click("summary:has(#pn-key)"); await page.waitForTimeout(150);
     ok(await page.$$eval("#main .quote", q => q.length) > 0, "the act shows its key quotations");
     await page.click('#main .quote [data-act="explode"]');
@@ -1161,12 +1162,12 @@ const JOURNEYS = {
     const said = () => page.evaluate(() => window.__u ? window.__u.text.trim() : null), next = () => page.evaluate(() => window.__u.onend());
     await goto(page, "act.1"); await page.click("#main .bm-go"); ok(/^Marley’s Ghost/.test(await said()), "he begins at the heading, big first letter and all: " + await said());
     const all = []; while (await said() && all.length < 200) { all.push(await said()); await next(); }
-    const t = all.join(" "); ok(t.includes("Marley is dead.") && !t.includes("undefined") && all.length > 20, all.length + " sentences, to the end of the page"); ok(await page.evaluate(() => document.getElementById("bm").hidden), "and then he goes");
+    const t = all.join(" "); ok(t.includes("the narrator is very sure of that") && !t.includes("undefined") && all.length > 20, all.length + " sentences, to the end of the page"); ok(await page.evaluate(() => document.getElementById("bm").hidden), "and then he goes");
     await page.click("#main .bm-go"); await next(); await page.evaluate(() => window.__u.onboundary({ name: "word", charIndex: 0 }));
     ok(await page.evaluate(() => !CSS.highlights || CSS.highlights.has("bm-s") && CSS.highlights.has("bm-w")), "the sentence and the word are lit");
     await page.click('#bm [data-bm="play"]'); ok(await said() === null && /Go on/.test(await page.textContent("#bm")), "Pause"); await page.click('#bm [data-bm="play"]'); ok(await said(), "Go on");
     await page.click('#bm [data-bm="rate"]'); ok(await page.evaluate(() => window.__u.rate) > 1.1, "the pace changes, and he goes on");
-    await page.locator("#main li", { hasText: "Scrooge goes home." }).first().click(); { const w = await said(); ok(/^Scrooge goes home/.test(w), "tap a paragraph, and he reads that one: " + w); };
+    await page.locator("#main .mo-s", { hasText: "Scrooge goes home" }).first().click(); { const w = await said(); ok(/^Scrooge goes home/.test(w), "tap a paragraph, and he reads that one: " + w); };
     await goto(page, "people"); ok(await said() === null && await page.evaluate(() => document.getElementById("bm").hidden), "another page: he stops");
     await goto(page, "read.3.p3"); await page.click('#main [data-act="rdAloud"]'); ok(await said() && await page.evaluate(() => document.querySelector("#main .rd-p").textContent.replace(/\s+/g, " ").includes(window.__u.text.trim().slice(0, 30))), "in the novella he starts at the text"); await page.click('#main [data-act="rdAloud"]'); ok(await said() === null, "Stop reading");
     await goto(page, "with.1.1"); await page.click("#rw-next"); await page.click('#main [data-act="rwSay"]'); const a1 = await said(); await page.click("#rw-next"); ok(await said() && await said() !== a1, "Read with me: turn the card and he reads the new one");

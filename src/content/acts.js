@@ -1,16 +1,15 @@
-/* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
+/* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens, one entry for each moment in PARTS; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
 {n:1,title:"Marley’s Ghost",
 summary:"Christmas Eve in a cold, foggy City. We see how Scrooge treats everyone who comes to his door. Then his dead partner comes through it.",
 onstage:[
-{t:"The narrator insists that Marley was dead, seven years ago, and introduces his surviving partner: a “squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!”",q:"q03"},
-{t:"In the counting-house Bob Cratchit works by a fire so small it “looked like one coal”, because Scrooge keeps the coal-box in his own room.",q:"q07"},
+{t:"The narrator insists that Marley was dead, seven years ago, and introduces his surviving partner: a “squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!” Bob Cratchit’s fire is so small it “looked like one coal”, because Scrooge keeps the coal-box in his own room.",q:"q03"},
 {t:"Fred bursts in with Christmas greetings and defends the season as a time when people see each other as “fellow-passengers to the grave”. Scrooge refuses his invitation.",q:"q09"},
-{t:"Two gentlemen collect for the poor. Scrooge asks “Are there no prisons?” and says the poor had better die and “decrease the surplus population.”",q:"q11"},
-"Scrooge drives a carol singer from his keyhole, grudgingly gives Bob Christmas Day, eats alone and goes home to his dark chambers.",
-{t:"Marley’s face appears in the door-knocker. Later his ghost comes through the locked door, wearing the chain he forged in life.",q:"q15"},
-{t:"Marley says “Mankind was my business”, shows Scrooge the wandering spirits outside, and promises three more visitors.",q:"q16"}],
+{t:"Two gentlemen collect for the poor. Scrooge asks “Are there no prisons?” and says the poor had better die and “decrease the surplus population.” He drives a carol singer from his keyhole, and grudgingly gives Bob Christmas Day.",q:"q11"},
+{t:"Scrooge eats alone and goes home to his dark chambers: “Darkness is cheap, and Scrooge liked it.” Marley’s face appears in the door-knocker.",q:"q12"},
+{t:"Marley’s Ghost comes through the locked door, wearing the chain he forged in life. “Mankind was my business,” he says, and he promises three more visitors.",q:"q16"},
+"From the window Scrooge sees the air full of phantoms. They want to help the living, and “had lost the power for ever”."],
 reveals:"Scrooge’s isolation is a choice he makes again and again: with Fred, the collectors, Bob and the carol singer. Marley shows him where those choices lead and gives him a chance of escape.",
 turning:"Marley’s entrance: Scrooge has double-locked his door against the world, and the Ghost walks straight through it.",
 stage:[
@@ -49,10 +48,9 @@ summary:"The Ghost of Christmas Present shows Scrooge how other people keep Chri
 onstage:[
 {t:"Scrooge’s room is transformed into a feast, with “a mighty blaze” in the hearth and a jolly giant on a throne of food.",q:"q34"},
 "The Spirit sprinkles blessing from its torch on the poor dinners carried through the snowy streets.",
-{t:"The Cratchits make the most of very little: a “twice-turned gown”, a small goose “Eked out by apple-sauce and mashed potatoes”, and a pudding.",q:"q40"},
-{t:"Tiny Tim says “God bless us every one!” Scrooge asks if he will live, and the Spirit sees “a crutch without an owner, carefully preserved.”",q:"q44"},
-{t:"The Spirit throws back Scrooge’s words about decreasing “the surplus population.” Mrs Cratchit refuses, then agrees, to toast “The Founder of the Feast”.",q:"q45"},
-{t:"Christmas in a miners’ hut, a lighthouse that throws “a ray of brightness on the awful sea”, and a ship. Then Fred’s party, where Scrooge is the answer to a game.",q:"q47"},
+{t:"The Cratchits make the most of a small goose, “Eked out by apple-sauce and mashed potatoes”. Scrooge asks if Tiny Tim will live. The Spirit sees “a crutch without an owner, carefully preserved”, and throws back Scrooge’s words about “the surplus population.” Bob still toasts “the Founder of the Feast”.",q:"q44"},
+{t:"Christmas in a miners’ hut, in a lighthouse that throws “a ray of brightness on the awful sea”, and on a ship. Far from home, people keep it all the same.",q:"q47"},
+"At Fred’s party the guests laugh about Scrooge. Fred is sorry for him: “his offences carry their own punishment”. Scrooge joins in the games, though nobody can see or hear him, and turns out to be the answer to one.",
 {t:"Under its robe the ageing Spirit shows two wretched children: “This boy is Ignorance. This girl is Want.” Scrooge asks if they have no refuge, and is answered “Are there no workhouses?”",q:"q50"}],
 reveals:"People Scrooge has never bothered to see become real, and his own words sound different when they are about a child he cares about.",
 turning:"“Tell me if Tiny Tim will live.” Scrooge asks a question about someone else’s welfare for the first time.",

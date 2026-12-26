@@ -50,7 +50,7 @@ Ids: scrooge, marley, fred, bob, mrsc, tim, fan, fezziwig, belle, past, present,
 ## `acts.js`: `ACTS` (the staves)
 ```js
 const ACTS=[{n:1, title:"Marley’s Ghost", summary:"…",
-  onstage:["A beat.", {t:"A beat with a line.", q:"q02"}],   // what happens: strings, or {t, q}
+  onstage:["A beat.", {t:"A beat with a line.", q:"q02"}],   // what happens, one entry for each moment in PARTS: strings, or {t, q}
   reveals:"What changes in Scrooge or the reader (covered in Recall).",
   turning:"The turning point.", stage:["How Dickens tells it (narrative methods)."],
   key:["q02","q03"], irony:["Echoes across the book."], stretch:"A question to argue."}];
