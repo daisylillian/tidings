@@ -92,22 +92,28 @@ function qfBody(){const l=qfList();return `<p class="qf-count" id="qf-count" rol
 ACT.qfEvery=()=>{V.qf.core=false;V.qfAll=true;const y=scrollY;rerender();scrollTo(0,y);const c=$("#qf-count");if(c){c.tabIndex=-1;c.focus({preventScroll:true})}};
 /* Show all: the rest of a long list of quotation cards; the first card it shows takes the focus. The bank remembers it while you filter. */
 ACT.qMore=b=>{const g=b.previousElementSibling;if(!g)return;if(b.closest("#qf-body"))V.qfAll=true;g.classList.remove("q-few");const f=g.querySelector(".q-x button");b.remove();if(f)try{f.focus()}catch(e){}};
-/* One-tap filters, Hereafter's way: a row of chips for who, act and idea, then words and Kept only. */
-const qfChip=(f,cur)=>([v,l])=>`<button type="button" class="qchipf" data-act="qfSet" data-f="${f}" data-k="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`;
-/* more: options folded behind Others (open if one of them is chosen), as Hereafter keeps its row of speakers short */
-const qfRow=(f,label,all,cur,opts,more)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${[["",all]].concat(opts).map(qfChip(f,cur)).join("")}${more&&more.length?`<details class="qfc-more"${more.some(([v])=>String(v)===String(cur))?" open":""}><summary class="qchipf">Others</summary>${more.map(qfChip(f,cur)).join("")}</details>`:""}</span></div>`;
+/* What a pupil knows of a line: right once in a game lights its window (1), right again once it was due keeps it lit (2). Read from the review boxes. */
+const lineLit=id=>{const b=Math.max(...["who.","gap."].map(k=>{const r=U.rc[k+id];return r?r.b:0}));return b>=2?2:b?1:0};
+/* A window for every line: a house for each stave, which is also the stave filter (art/70-street.js). Lines that another filter leaves out go dark. */
+const stMatch=q=>{const f=V.qf,s=(f.q||"").trim().toLowerCase();return !(f.ch||f.th||f.kept||s)?null:(!f.ch||q.who===f.ch)&&(!f.th||arr(q.themes).includes(f.th))&&(!f.kept||isKept(q.id))&&(!s||q.text.toLowerCase().includes(s))};
+function streetInner(){const acts=["p","1","2","3","4","5"].filter(n=>QB.some(q=>String(q.act)===n)),lit=QB.filter(q=>lineLit(q.id)).length;
+  return `<div class="stn">${acts.map(n=>{const l=QB.filter(q=>String(q.act)===n),ok=n==="p"||frAllowed(n),k=l.filter(q=>lineLit(q.id)).length,on=String(V.qf.act)===n,m=l.filter(q=>stMatch(q)).length,any=stMatch(l[0])!=null,nm=n==="p"?"Preface":actLabel(n);
+   return `<button type="button" class="stn-h stn-${n}" id="st-${n}" data-act="qfStave" data-k="${n}" aria-pressed="${on}" aria-label="${esc(n==="p"?"The preface":nm)}: ${l.length} ${l.length===1?"line":"lines"}, ${k} lit${any?`, ${m} that match`:""}"${ok?"":" disabled"}>${ART.street[n](l.map(q=>({s:lineLit(q.id),m:stMatch(q)})))}<span class="stn-n">${esc(nm)}<small>${any?m+" of "+l.length:k?k+" lit":l.length===1?"1 line":l.length+" lines"}</small></span></button>`}).join("")}</div>
+  <p class="stn-t note">${lit?`<b>${lit} of ${QB.length} windows lit.</b> Get a line right again another day and it burns brighter.`:"There is a window for every line. Get the line right in a game and it lights."} <button type="button" class="link" data-go="games.${lit?"review":"gap"}">${lit?"Light some more":"Light the first"}</button></p>`}
+const qfPick=(f,label,all,cur,opts)=>`<label class="qfs"><span>${esc(label)}</span><select data-ch="qfPick" data-f="${f}">${[["",all]].concat(opts).map(([v,l])=>`<option value="${esc(v)}"${String(cur||"")===String(v)?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
 VIEWS.quotes=()=>{
-  const WO=SITE.speakers||[],whos=[...new Set(QB.map(q=>q.who))].sort((a,b)=>(WO.indexOf(a)+1||50)-(WO.indexOf(b)+1||50));const acts=[...new Set(QB.map(q=>String(q.act)))].sort();
+  const WO=SITE.speakers||[],whos=[...new Set(QB.map(q=>q.who))].sort((a,b)=>(WO.indexOf(a)+1||50)-(WO.indexOf(b)+1||50));
   return `${head("","Quotes","Short lines from the novella, in order. Explode takes a line apart, Read it shows it in the novella, and Keep puts it in your notebook. ❦ marks the core lines: they answer the most questions.")}
-  ${S.show===1&&!qfAny()&&V.qf.core==null?`<details class="qfc-f"><summary>Choose by speaker, stave, theme or word</summary>`:`<div>`}<div class="qfc" role="search" aria-label="Filter the quotations">
-   ${(()=>{const n=w=>QB.filter(q=>q.who===w).length,top=whos.filter(w=>n(w)>=3),rest=whos.filter(w=>n(w)<3);return qfRow("ch","Who says it","Everyone",V.qf.ch,top.map(w=>[w,whoName(w)]),rest.map(w=>[w,whoName(w)]))})()}
-   ${qfRow("act","Stave","Whole novella",V.qf.act,acts.map(a=>[a,actLabel(a)]))}
-   ${qfRow("th","Theme","Any theme",V.qf.th,IDL.map(i=>[i.id,i.name]))}
-   <div class="qfc-r qfc-w"><label class="qfc-l" for="qf-q">Words</label><span class="qfc-o"><input class="inp" id="qf-q" type="search" data-in="qfQ" value="${esc(V.qf.q||"")}" placeholder="Search the lines"><button type="button" class="qchipf" data-act="qfCore" aria-pressed="${qfCoreOn()}" title="The lines that work for the most questions">❦ Core lines only</button><button type="button" class="qchipf" data-act="qfKept" aria-pressed="${!!V.qf.kept}">Kept only</button><button type="button" class="link" data-act="qfClear">Clear filters</button></span></div>
-  </div>${S.show===1&&!qfAny()&&V.qf.core==null?"</details>":"</div>"}
+  <div class="qfs-top">${ART.street?`<section class="stn-w" id="qf-street" aria-label="Choose a stave">${streetInner()}</section>`:""}
+  ${innerWidth<700&&!qfAny()?'<details class="qfc-f"><summary>Choose by speaker, theme or word</summary>':"<div>"}<div class="qfs-r" role="search" aria-label="Filter the quotations">
+   ${qfPick("ch","Who says it","Everyone",V.qf.ch,whos.map(w=>[w,whoName(w)]))}${qfPick("th","Theme","Any theme",V.qf.th,IDL.map(i=>[i.id,i.name]))}
+   <label class="qfs qfs-w"><span>Words</span><input class="inp" id="qf-q" type="search" data-in="qfQ" value="${esc(V.qf.q||"")}" placeholder="Search the lines"></label>
+   <span class="qfs-b"><button type="button" class="qchipf" data-act="qfCore" aria-pressed="${qfCoreOn()}" title="The lines that work for the most questions">❦ Core lines only</button><button type="button" class="qchipf" data-act="qfKept" aria-pressed="${!!V.qf.kept}">Kept only</button><button type="button" class="link" data-act="qfClear">Clear filters</button></span></div>${innerWidth<700&&!qfAny()?"</details>":"</div>"}</div>
   <div id="qf-body">${qfBody()}</div>`};
-const qfRedraw=()=>{const b=$("#qf-body");if(b)b.innerHTML=qfBody()};
-ACT.qfSet=b=>{const f=b.dataset.f;if(!(f in V.qf))return;V.qf[f]=b.dataset.k;$$(`#main [data-act="qfSet"][data-f="${f}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));qfRedraw()};
+const qfRedraw=()=>{const b=$("#qf-body"),st=$("#qf-street"),at=document.activeElement&&st&&st.contains(document.activeElement)?document.activeElement.id:"";if(b)b.innerHTML=qfBody();if(st){st.innerHTML=streetInner();const e=at&&document.getElementById(at);if(e)e.focus({preventScroll:true})}const c=$('#main [data-act="qfCore"]');if(c)c.setAttribute("aria-pressed",String(qfCoreOn()))};
+/* a house chooses its stave; the same house again goes back to the whole street */
+ACT.qfStave=b=>{const k=b.dataset.k;V.qf.act=String(V.qf.act)===k?"":k;qfRedraw()};
+CH.qfPick=t=>{const f=t.dataset.f;if(f in V.qf){V.qf[f]=t.value;qfRedraw()}};
 IN.qfQ=t=>{V.qf.q=t.value;qfRedraw()};
 ACT.qfCore=b=>{V.qf.core=!qfCoreOn();b.setAttribute("aria-pressed",String(V.qf.core));qfRedraw()};
 ACT.qfKept=b=>{V.qf.kept=!V.qf.kept;b.setAttribute("aria-pressed",String(V.qf.kept));qfRedraw()};

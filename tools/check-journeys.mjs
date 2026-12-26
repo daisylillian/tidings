@@ -1222,6 +1222,17 @@ const JOURNEYS = {
     await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
     await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
   },
+  async "round thirty-five: a window for every line"() {
+    const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), txt = q => page.textContent("#main " + q);
+    await page.click('#tools [data-act="setShow"][data-v="2"]'); await goto(page, "quotes");
+    ok(await n(".stn .stw") === C.QUOTES.length, "one window for each line in the bank (" + await n(".stn .stw") + ")"); ok(await n(".stw-1, .stw-2") === 0, "all dark at first");
+    await page.click("#st-4"); ok(await n("#qf-body [data-act=explode]") === C.QUOTES.filter(q => String(q.act) === "4").length && await page.evaluate(() => document.activeElement.id) === "st-4", "a house shows its stave, and keeps the focus");
+    await page.selectOption('#main select[data-f="th"]', "K"); const m = C.QUOTES.filter(q => q.themes.includes("K")); ok(await n(".stw.in") === m.length, "a theme picks out its windows along the street"); ok(await n("#qf-body [data-act=explode]") === m.filter(q => String(q.act) === "4").length, "and the two choices work together");
+    await page.click("#st-4"); ok((await txt("#qf-count")).includes("Showing " + m.length + " of"), "the same house again: the whole street"); await page.click('#main [data-act="qfClear"]'); ok(await n(".stw.in") === 0, "clear puts it all back");
+    await page.evaluate(() => localStorage.setItem("td-u-rc", JSON.stringify({ "who.q02": { b: 1, d: 0, w: 0, n: 1 }, "gap.q15": { b: 2, d: 0, w: 0, n: 2 }, "who.q15": { b: 0, d: 0, w: 1, n: 1 }, "tf.3": { b: 3, d: 0, w: 0, n: 3 } }))); await page.reload(); await page.waitForTimeout(500);
+    ok(await n(".stw-1") === 1 && await n(".stw-2") === 1 && /2 of 80 windows lit/.test(await txt(".stn-t")), "right once lights it, right again keeps it bright"); clean(errors); await ctx.close();
+    const ph = await fresh(390); await goto(ph.page, "quotes"); ok(await ph.page.$$eval("#main .qfc-f", l => l.length) === 1 && await ph.page.evaluate(() => document.querySelector("#main .qg").getBoundingClientRect().top + scrollY) < 860, "on a phone the filters fold, and the lines are not far down"); clean(ph.errors); await ph.ctx.close();
+  },
   async "round thirty-four: two themes tied together, and the small parts"() {
     const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), txt = q => page.textContent("#main " + q);
     const K = Object.keys(C.THEME_LINKS), L = "RPGKITCF"; ok(K.length === 28 && K.every(k => L.indexOf(k[0]) >= 0 && L.indexOf(k[0]) < L.indexOf(k[1]) && C.QUOTES.some(q => q.id === C.THEME_LINKS[k][0])), "every pair of themes has a link and a line");
