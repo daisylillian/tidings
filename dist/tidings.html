@@ -5617,6 +5617,10 @@ html[data-calm] .through-item::after,.view.still .through-item::after{animation:
 @media (min-width:1280px){.wgroup{grid-template-columns:160px minmax(0,1fr);gap:0 22px}.wgroup .wcards{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}}
 /* Read the novella on a phone: pages by default, so the text has the full width and the paragraph number sits in its first line */
 @media (max-width:640px){.rd-pages{height:clamp(380px,calc(100dvh - 168px),720px)}.rd-pages .rd-row{padding-left:0}.rd-pages .rd-n{position:static;float:left;width:auto;min-width:26px;min-height:26px;margin:0 6px 0 0;text-align:left}.rd-pages .rd-stop{margin-left:0}.rd-book{padding-bottom:0}.rd-book .pg-f{display:none}.pg-bar~.rd-tools{margin:12px 0 0;padding-bottom:12px}}
+/* Practice questions on a phone: the name of the group stands above its questions, and each question has the full width */
+@media (max-width:760px){.pqy.prac{grid-template-columns:minmax(0,1fr)}.pqr.pic{grid-template-columns:92px minmax(0,1fr)}}
+/* Sheets to print on a phone: a small page beside its name, so all the sheets fit on two screens */
+@media (max-width:640px){.sh-g{gap:8px}.sh-c{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px;padding:8px 14px 8px 8px}.sh-c .sh-pv{grid-row:1/span 2;height:104px;margin:0}.sh-pv .sh{transform:scale(.115)}.sh-c b{align-self:end;margin-top:14px}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>

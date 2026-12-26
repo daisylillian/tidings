@@ -287,6 +287,14 @@ const JOURNEYS = {
     await goto(page, "arcs"); ok(await page.$$eval("#main .wm-h .wm-sc svg", l => l.length) === 5, "a scene over each fire");
     clean(errors); await ctx.close();
   },
+  async "no words are squeezed into a thin column on a phone"() {
+    const { ctx, page, errors } = await fresh(390);
+    /* a paragraph of five words or more, in a column under 122px, running to six lines: nothing overflows, so no other check sees it */
+    const thin = () => page.evaluate(() => [...document.querySelectorAll("#main :is(p,li,span,b,dd,td,button)")].filter(e => e.offsetParent && !e.closest("svg,.sh,[aria-hidden=true]")).filter(e => { const w = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(" ").trim().split(/\s+/).length, r = e.getBoundingClientRect(); return w >= 5 && r.width < 122 && r.height >= 6 * (parseFloat(getComputedStyle(e).lineHeight) || 20) - 4; }).map(e => e.textContent.slice(0, 40)));
+    const bad = []; for (const r of ["pastq", "pastq.practice", "exam", "models", "decode", "essays", "extract", "person.bob", "idea.G", "act.3", "context", "quotes", "trace", "arcs", "write", "write.plan", "write.fix", "games", "games.eight", "games.pick", "book", "soon", "planner", "classroom", "sheets", "lesson.2", "homework", "fireside", "help", "organiser", "glossary", "critics"]) { await goto(page, r); const l = await thin(); if (l.length) bad.push(r + ": " + l[0]); }
+    ok(!bad.length, "thirty-two pages read across, not down " + bad.join("; "));
+    await goto(page, "pastq.practice"); await page.addStyleTag({ content: ".pqy.prac{grid-template-columns:124px minmax(0,1fr)!important}" }); ok((await thin()).length > 0, "and the check does see a thin one"); clean(errors); await ctx.close();
+  },
   async "round sixty-three: the novella in pages on a phone"() {
     const { ctx, page, errors } = await fresh(390);
     await goto(page, "read.3.p3"); const say = () => page.textContent("#main .pg-n");
