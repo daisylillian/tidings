@@ -113,4 +113,5 @@ npm run check          # build, then views, journeys and saved work
 | 91 | 26 Dec 2026 | 1798275797-4241 | Mark the extract: watch a reader mark one of AQA's extracts with a pencil, choose three marks to write about, then mark it yourself and compare |
 | 92 | 26 Dec 2026 | 1798276126-7a81 | Explode a line: the scene in the middle, the key word marked, the past questions it could help with, and nothing said twice |
 | 93 | 26 Dec 2026 | 1798276467-ffc4 | stave pages and theme pages tell their story once, in pictures |
-| 94 | 26 Dec 2026 | **live** 1798276862-034c | the knowledge organiser in pictures; the exam room and debates use the whole width; character pages print a line once |
+| 94 | 26 Dec 2026 | 1798276862-034c | the knowledge organiser in pictures; the exam room and debates use the whole width; character pages print a line once |
+| 95 | 26 Dec 2026 | **live** 1798277372-d15d | an accuracy read of everything new since version 50; one lens at a time when a line is exploded on a phone |

@@ -171,6 +171,8 @@
 - ✓ Stave pages: one “What happens”, a picture for each scene, plain words at Must know. Theme pages: each line beside its scene, and no quotation listed twice (version 93)
 - ✓ Knowledge organiser: portraits, theme pictures, Scrooge’s life in nine scenes and the five lines beside theirs (the printed sheets stay plain) (version 94)
 - ✓ Exam room, sentence frames, examiners’ reports and debates in two columns on a laptop; the line that introduces a character is printed once (version 94)
+- ✓ Accuracy read of every question, answer, model and note written since version 50: ten corrections, one of them a real error (a midnight question had Scrooge in the wrong scene) (version 95)
+- ✓ Explode a line on a phone: five icons and one card, with a mark on the lenses that have a note (version 95)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
