@@ -505,7 +505,7 @@ const JOURNEYS = {
     await goto(page, "trace");
     await page.click('#main [data-go="trace.person.scrooge"]');
     ok(await until(page, () => location.hash === "#trace.person.scrooge"), "a person opens their thread");
-    ok(await until(page, () => document.querySelectorAll("#main .tr-step").length >= 3), "the thread lists their lines, step by step");
+    await page.click('#main [data-act="twAll"][data-v="1"]'); ok(await until(page, () => document.querySelectorAll("#main .tr-step").length >= 3), "the thread lists their lines, step by step");
     ok(await until(page, () => document.querySelectorAll("#main .tr-wide .tr-dot").length >= 3), "their lines light up on the whole novella");
     await page.locator('#main .tr-step [data-act="explode"]').first().click();
     ok(await page.isVisible("#dlg"), "Look closer opens from a step");
@@ -851,7 +851,7 @@ const JOURNEYS = {
     await page.evaluate(id => { const n = JSON.parse(localStorage.getItem("td-u-notes") || "{}"); n.ext = { [id]: { picks: [1], m1: "Kept" } }; localStorage.setItem("td-u-notes", JSON.stringify(n)); }, old.id);
     await page.reload(); await page.waitForTimeout(500); await goto(page, "extract"); ok(!!(await page.$(`#main option[value="${old.id}"]`)), "and comes back for somebody with work on it");
     await goto(page, "decode.2019-ss"); const h = await page.$$eval("#main .dq-b", l => l.map(x => x.textContent)); ok(/uses/.test(h[1]) && /ghosts/.test(h[2]), "the decoder is headed with the words of the question");
-    await goto(page, "trace.person.fred"); ok((await page.$$("#main .tr-st")).length >= 2 && (await page.$$("#main .tr-pic svg")).length >= 2, "a thread runs by stave, with pictures");
+    await goto(page, "trace.person.fred"); await page.click('#main [data-act="twAll"][data-v="1"]'); ok((await page.$$("#main .tr-st")).length >= 2 && (await page.$$("#main .tr-pic svg")).length >= 2, "a thread runs by stave, with pictures");
     /* a hard word: its tag, kept, closed with Escape; and Settings turns the lines off */
     await goto(page, "person.scrooge"); await page.locator("#main .whw").first().focus(); await page.keyboard.press("Enter"); ok(!!(await page.$("#whp")), "a hard word opens from the keyboard");
     await page.click('#whp [data-act="whKeep"]'); ok(!(await page.$("#whp")) && JSON.parse(await store(page, "td-u-words")).length === 1, "Keep it puts the word in My notebook");
@@ -1238,6 +1238,18 @@ const JOURNEYS = {
     await goto(page, "read.3.80"); await page.waitForTimeout(400); ok(await page.evaluate(() => { const r = document.getElementById("rd-3-80").getClientRects()[0], b = document.querySelector("#main .rd-pages").getBoundingClientRect(); return r.right > b.left + 5 && r.left < b.right - 5; }), "a link to a paragraph opens at its page");
     await page.click('#main [data-act="rdPg"][data-v="scroll"]'); ok(await n(".rd-book") === 0 && await n(".rd-foot") === 1, "Scroll is still there"); await page.reload(); await page.waitForTimeout(400); ok(await n(".rd-book") === 0, "and the choice is kept");
     clean(errors); await ctx.close();
+  },
+  async "round forty: walk a thread, and the boards in a rail"() {
+    const { ctx, page, errors } = await fresh(1366); const t = q => page.textContent("#main " + q), n = q => page.$$eval("#main " + q, l => l.length);
+    await goto(page, "trace"); ok(await n(".tr-tile svg") >= await n(".tr-tile") && await n(".tr-tile") >= 10, "a face for every character");
+    await page.click('#main [data-act="trKind"][data-v="motif"]'); await page.click('#main [data-go="trace.motif.cold"]'); await page.waitForTimeout(300); ok(await n(".tr-tile svg") === C.MOTIFS.length && await n("#tw .tr-pic svg") === 1, "motifs have pictures, and the thread shows one moment");
+    const k = await n(".tr-knots button"); await page.click('#tw [data-n="1"]'); ok(/2 of/.test(await t(".tw-c")) && /Look back/.test(await t(".tw-ask")) && await page.$eval("#main .tr-knots button:nth-child(2)", b => b.getAttribute("aria-current") === "step"), "the next moment looks back at the last, and the long line follows");
+    await page.keyboard.press("ArrowLeft"); ok(/1 of/.test(await t(".tw-c")), "the arrow keys work too"); await page.click(`#main .tr-knots button:nth-child(${k})`); await page.click('#tw [data-n="1"]'); ok(await page.evaluate(() => document.activeElement.tagName) === "TEXTAREA", "a knot opens its moment, and the last one leads to How it changes");
+    /* every thread, every step: never an empty card */
+    for (const x of C.PEOPLE.map(p => "person." + p.id).concat(C.IDEAS.map(i => "idea." + i.id), C.MOTIFS.map(m => "motif." + m.id))) { await goto(page, "trace." + x); for (let i = 0; i < 20; i++) { if (!await n("#tw .tr-q")) throw new Error("empty step on " + x); if (/How it/.test(await t('#tw [data-n="1"]'))) break; await page.click('#tw [data-n="1"]'); } }
+    await goto(page, "classroom"); const ids = await page.$$eval("#main .cls-pick [data-k]", l => l.map(b => b.dataset.k)); ok(ids.length >= 20 && ids.length === C.BOARD_FOR.length && C.BOARD_FOR.every(x => ids.includes(x[0]) && x[1]), "every board says what it is for");
+    ok(await page.evaluate(() => { const a = document.querySelector("#main .cls-pick").getBoundingClientRect(), b = document.querySelector("#board").getBoundingClientRect(); return a.right <= b.left && b.top + scrollY < 620; }), "the boards stand beside the board, which is near the top"); ok(await noOverflow(page), "no sideways scroll on a laptop");
+    await page.setViewportSize({ width: 390, height: 844 }); await goto(page, "trace.idea.C"); const a = await noOverflow(page); await goto(page, "classroom"); ok(a && await noOverflow(page), "or on a phone"); clean(errors); await ctx.close();
   },
   async "round thirty-nine: read it in parts"() {
     const { ctx, page, errors } = await fresh(1280); const t = q => page.textContent("#main " + q), T = Object.fromEntries(C.TEXT.map(x => [x.n, x.p]));

@@ -45,7 +45,7 @@ const HELP=[
 {id:"recap",g:"The novella and its people",title:"The story in two minutes",go:"recap",body:[
 "One stave at a time: its pictures with a sentence each, then six quick questions. The questions change every day."]},
 {id:"trace",g:"The novella and its people",title:"Trace",body:[
-"Trace lays out the whole book as one line of dots, one dot for each quotation in the bank. Choose a character or a theme and their dots light up, with arcs between linked lines. Then follow the thread step by step."]},
+"Trace lays out the whole book as one line of dots, one dot for each moment. Choose a character, a theme or a motif by its picture and its dots light up. Then walk the thread one moment at a time, with the buttons or the arrow keys. Each moment asks you to look back at the one before, which is how you find a change to write about. All at once shows the whole thread on one page."]},
 {id:"lantern",g:"The novella and its people",title:"Magic lantern",go:"lantern",body:[
 "The whole story in thirty-one drawn slides. Watch them with their captions, or choose Tell it yourself: you get the first words of a sentence and a few words to use, and the caption appears when you have had a go."]},
 {id:"essays",g:"Revision and the exam",title:"Whole essays",go:"essays",body:[

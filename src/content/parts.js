@@ -42,15 +42,15 @@ const PARTS={
 /* MOTIFS: images and words that return, traced through the novella like Hereafter's motifs.
    qids in story order; line: one line under the name; change: how it changes (Trace's closing box). */
 const MOTIFS=[
-{id:"cold",name:"Cold and warmth",line:"From a frozen face to a roaring fire, then a coal-scuttle for Bob.",qids:["q05","q07","q34","q76","q78"],
+{id:"cold",pic:"coal",name:"Cold and warmth",line:"From a frozen face to a roaring fire, then a coal-scuttle for Bob.",qids:["q05","q07","q34","q76","q78"],
  change:"Cold is Scrooge’s own weather in Stave 1; warmth is something the Spirits show him and he finally gives away."},
-{id:"light",name:"Light and darkness",line:"Darkness is cheap; the Spirits bring light that cannot be put out.",qids:["q12","q19","q20","q35","q47","q54"],
+{id:"light",pic:"candle",name:"Light and darkness",line:"Darkness is cheap; the Spirits bring light that cannot be put out.",qids:["q12","q19","q20","q35","q47","q54"],
  change:"Light stands for memory, truth and generosity. Scrooge first tries to snuff it out, then learns to carry it."},
-{id:"chains",name:"Chains and weight",line:"Link by link, then light as a feather.",qids:["q14","q15","q66","q70"],
+{id:"chains",pic:"chain",name:"Chains and weight",line:"Link by link, then light as a feather.",qids:["q14","q15","q66","q70"],
  change:"Marley’s chain is made of business; Scrooge’s change is felt as the weight coming off."},
-{id:"money",name:"Gold and money",line:"An idol, a golden goblet, then back-payments.",qids:["q03","q31","q32","q41","q61","q73"],
+{id:"money",pic:"coin",name:"Gold and money",line:"An idol, a golden goblet, then back-payments.",qids:["q03","q31","q32","q41","q61","q73"],
  change:"Gold begins as the thing Scrooge worships and ends as something he spends on other people."},
-{id:"food",name:"Food and feasts",line:"A goose eked out, a turkey twice the size of Tiny Tim.",qids:["q35","q40","q41","q72"],
+{id:"food",pic:"turkey",name:"Food and feasts",line:"A goose eked out, a turkey twice the size of Tiny Tim.",qids:["q35","q40","q41","q72"],
  change:"Food measures plenty and want: the Cratchits make a small meal a feast, and Scrooge’s turkey shows a change of heart."},
-{id:"time",name:"Time and the future",line:"Shadows of what May be, and the Time before him his own.",qids:["q02","q53","q65","q66","q69"],
+{id:"time",pic:"watch",name:"Time and the future",line:"Shadows of what May be, and the Time before him his own.",qids:["q02","q53","q65","q66","q69"],
  change:"The novella turns time from a sentence into a chance: the future is open while there is time to make amends."}];
