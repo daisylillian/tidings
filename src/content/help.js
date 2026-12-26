@@ -49,7 +49,10 @@ const HELP=[
 {id:"lantern",g:"The novella and its people",title:"Magic lantern",go:"lantern",body:[
 "The whole story in thirty-one drawn slides. Watch them with their captions, or choose Tell it yourself: you get the first words of a sentence and a few words to use, and the caption appears when you have had a go."]},
 {id:"places",g:"The novella and its people",title:"The places",go:"places",body:[
-"A drawn map of every setting, in the order Scrooge sees them. Each stop has its picture, one line from the novella, how Dickens makes the place feel cold or warm, and another place to set beside it. Use Back and Next place, or tap a number on the map."]},
+"A drawn map of every setting, in the order Scrooge sees them. Each stop has its picture, one line from the novella, how Dickens makes the place feel cold or warm, and another place to set beside it. Use Back and Next place, or tap a number on the map.",
+"Press Hear it for what you would hear in that place, with the words that make the sound. The sounds are made up from the words, so your own idea of them may be better."]},
+{id:"shut",g:"The novella and its people",title:"Eyes shut",go:"games.shut",body:[
+"Listen to a place from the novella and say where you are. Afterwards you see the line that made the sound, and what it does. If you can’t play sound, or would rather not, choose Tell me the sound in words. A class can play it with their eyes really shut."]},
 {id:"essays",g:"Revision and the exam",title:"Whole essays",go:"essays",body:[
 "Three complete answers with notes on what each paragraph does and why it earns its marks. Two of them answer the same question, and Side by side sets them next to each other so you can see what the stronger one adds. The notes and suggested levels are this guide’s own, not AQA’s."]},
 {id:"cards",g:"Revision and the exam",title:"Cards to print",go:"organiser.print",body:[

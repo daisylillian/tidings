@@ -244,7 +244,7 @@ function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY,within=!same&&ROUTE&&ROUTE.v===r.v;const y=window.scrollY;
   if(!same&&T&&!keep&&ROUTE.v!==r.v){T.running=false}
-  ROUTE=r;LASTKEY=r.key;rootData("view",r.v);LATER=[];
+  ROUTE=r;LASTKEY=r.key;const wasSteps=document.documentElement.dataset.view==="steps";rootData("view",r.v);LATER=[];if(wasSteps&&r.v!=="steps")later(fitHint);
   if(r.v!=="steps")V.fullKey=r.key;
   let html="";try{html=VIEWS[r.v](r.a,r.b)}catch(e){console.error(e);html='<div class="empty"><b>Something went wrong</b>This page could not be drawn. Try the title page.</div>'}
   try{html=cnoteInto(r,html)}catch(e){console.error(e)}

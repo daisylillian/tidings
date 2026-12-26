@@ -6,6 +6,7 @@ const BOARD_FOR=[
 ["cold","One character and questions that get harder. Draw a seat number so that nobody knows who is next."],
 ["timer","A candle that burns down, with the job written beside it."],
 ["month","A made-up scene for the time of year, and the line from the novella behind it."],
+["sound","Ten seconds of sound from somewhere in the novella. Pupils say where they are, and which of Dickens’s words would make that noise."],
 ["painter","One thing in the picture is wrong. Pupils find it, prove it with a line and say why it matters."],
 ["quote","One short line, very large. Who says it, when, and what does it show?"],
 ["explode","One line taken apart a word at a time, and then set back in the whole novella."],

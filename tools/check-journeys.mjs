@@ -955,7 +955,7 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1366, height: 768 });
     const pick = k => page.selectOption("#bd-pick", k), size = s => page.$eval(s, e => parseFloat(getComputedStyle(e).fontSize));
     await goto(page, "classroom"); await page.click('#main [data-act="clsBoardMode"]');
-    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 23, "board mode lists every board");
+    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 24, "board mode lists every board");
     let bad = [];
     for (const k of all) { await pick(k); await page.waitForTimeout(60); const r = await page.evaluate(() => { const b = document.querySelector("#board"), t = [...b.querySelectorAll("p,h4,button,li,dd")].filter(e => e.offsetParent && e.textContent.trim().length > 14 && !e.closest("svg")); return { fits: b.getBoundingClientRect().height >= innerHeight - 60, side: document.documentElement.scrollWidth <= innerWidth, thin: t.filter(e => e.getBoundingClientRect().width < 70).length }; }); if (!r.fits || !r.side || r.thin) bad.push(k + JSON.stringify(r)); }
     ok(!bad.length, "every board fills the screen, and nothing on it is squashed" + (bad.length ? ": " + bad.join(" ") : ""));
@@ -1478,6 +1478,28 @@ const JOURNEYS = {
       await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" })); await page.waitForTimeout(200);
       ok(await page.evaluate(() => { const r = document.getElementById("tabs").getBoundingClientRect(); return r.top >= 0 && r.bottom < 80; }), "1280px: the tabs stay in view");
       ok(!errors.length, "no errors"); await ctx.close(); }
+  },
+  "round forty-eight: what you would hear, and Eyes shut": async () => {
+    const { ctx, page, errors } = await fresh(1280); const t = q => page.textContent("#main " + q);
+    ok(Object.keys(C.SOUNDS).length === C.PLACES.length && C.PLACES.every(p => C.SOUNDS[p.id]), "every place has a sound");
+    await goto(page, "places.2"); ok((await t(".snd")).includes("dragging a heavy chain"), "the words that make the sound are beside the button");
+    await page.click("#main .snd .snd-b"); ok((await t(".snd .snd-b")) === "Stop" && await page.$eval("#main .snd", e => e.classList.contains("on")), "Hear it plays, and can be stopped");
+    await page.click("#main .plc-nav .btn.pri"); ok((await t(".snd .snd-b")) === "Hear it", "walking on stops the sound");
+    await goto(page, "games.shut"); const name = {}; C.PLACES.forEach(p => { name[p.t] = p.id; }); const words = Object.fromEntries(Object.entries(C.SOUNDS).map(([k, s]) => [s.said, k])), T = Object.fromEntries(C.PLACES.map(p => [p.id, p.t]));
+    let seen = 0;
+    for (let i = 0; i < 5; i++) {
+      await page.click('#main [data-act="shuHear"]'); await page.click('#main [data-act="shuWords"]');
+      const id = words[await t(".shu-w")]; if (!id) throw new Error("no such sound"); seen++;
+      const pickId = i === 4 ? await page.$$eval("#main .shu .opt", (l, id) => l.map(b => b.dataset.k).find(k => k !== id), id) : id;
+      await page.click(`#main .shu .opt[data-k="${pickId}"]`);
+      ok((await t("#shu-h")) === T[id] && (await t(".gfb")).includes(C.SOUNDS[id].line), `${T[id]}: ${i === 4 ? "a wrong answer still shows" : "right, with"} the line`);
+      await page.click('#main [data-act="shuNext"]');
+    }
+    ok(seen === 5 && (await t("#shu-h")) === "4 of 5", "four of five at the end"); ok(/"shut":4/.test((await store(page, "td-u-notes")) || ""), "the best score is kept");
+    await goto(page, "classroom"); await page.click('#main [data-act="setCls"][data-k="sound"], #main .cls-pick [data-k="sound"]'); ok((await t("#board")).includes("Where are we"), "a board for the class");
+    clean(errors); await ctx.close();
+    { const { ctx, page, errors } = await fresh(1280); await goto(page, "steps"); await page.reload(); await page.waitForTimeout(400); await goto(page, "write"); await page.waitForTimeout(300);
+      ok(await noOverflow(page), "after opening Step by step first, the bar at the top still fits"); clean(errors); await ctx.close(); }
   },
   "round forty-seven: the places": async () => {
     const { ctx, page, errors } = await fresh(1280);
