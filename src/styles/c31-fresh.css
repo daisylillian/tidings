@@ -29,15 +29,12 @@
 .tl-lines{clear:both;padding-top:4px}
 /* the map of ties, with its key beside it */
 @media (min-width:1001px){.map-two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 40px;align-items:center;margin-top:10px}.map-two .rel-list{gap:0;margin:0}.map-two .rel-item{padding:7px 0;border-bottom:1px solid var(--rule);font-size:.98rem;line-height:1.42}}
-/* the decoder: two by two on a wide screen */
-@media (min-width:1001px){.decode{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.decode-step{margin:0;display:flex;flex-direction:column}.decode-step>:is(textarea,.ta,label){margin-top:auto}}
 /* Step by step: the same card as everywhere else */
 .sbbox{background:var(--card)}
 /* Through the year, as a row of charms */
 .yr-ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px 26px;margin-top:12px}
 .yr-li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;align-content:center;border:0;border-top:1px solid var(--rule);padding:12px 0 4px}
 .yr-li-a{grid-row:1/3;display:grid;place-items:center;height:46px;opacity:.42}.yr-li-a svg{max-width:44px;max-height:42px;display:block}.yr-li.got .yr-li-a{opacity:1}
-.decode-step .note:last-child{margin-top:8px}
 /* Word help: a dotted line under a hard word, and a gift tag with its meaning */
 .whw{cursor:help;text-decoration:underline dotted color-mix(in oklab,var(--muted),transparent 20%);text-decoration-thickness:1.5px;text-underline-offset:.22em}
 .whw:hover,.whw[aria-expanded="true"]{color:var(--red);text-decoration-color:var(--red)}

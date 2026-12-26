@@ -61,10 +61,10 @@ const PASTQ=[
 {id:"spec-ss",year:"Specimen",series:"Specimen paper",paper:"8702/1 specimen",n:"08",q:"Starting with this extract, how does Dickens present Scrooge as an outsider to society?",bullets:["how Dickens presents Scrooge in this extract","how Dickens presents Scrooge as an outsider to society in the novel as a whole."],focus:"Scrooge as an outsider",ext:"Stave 1: Scrooge’s reputation in the City, where nobody ever stops him in the street.",x:"qspec",verified:true}];
 
 const DECODE=[
-{n:1,part:"Starting with this extract…",means:"Use the printed extract for close analysis, then range across the novella. Both are required; AQA sets no order or ratio.",ask:"Who speaks in the extract, what happens, and where does it fall in Scrooge’s change?",slip:"Writing only about the extract, or ignoring it after the first paragraph."},
-{n:2,part:"explore how Dickens presents…",means:"The question is about Dickens’s choices and purposes. Keep him in your sentences: Dickens shows, contrasts, repeats, withholds.",ask:"What does Dickens want the reader to think or feel about this, and by what means?",slip:"Retelling the plot, or writing about Scrooge as if he were a real man."},
+{n:1,part:"Starting with this extract…",means:"Look closely at the words of the printed extract, and write about the rest of the novella too. You need both. AQA does not say which comes first, or how much of each.",ask:"Who speaks in the extract, what happens, and where does it fall in Scrooge’s change?",slip:"Writing only about the extract, or ignoring it after the first paragraph."},
+{n:2,part:"explore how Dickens presents…",means:"The question is about Dickens, and what he chose to do. Keep his name in your sentences.",ask:"What does Dickens want the reader to think or feel about this, and by what means?",slip:"Retelling the plot, or writing about Scrooge as if he were a real man."},
 {n:3,part:"…the importance of kindness / the effects of greed / Scrooge’s isolation",means:"This is the idea you have to argue about. Decide what it means in this book, then choose the moments that prove your view of it.",ask:"What is my one-sentence answer, and which two or three moments across the staves prove it?",slip:"Turning every question into ‘How does Scrooge change?’"},
-{n:4,part:"…in A Christmas Carol",means:"Go beyond the extract. Look for what causes this moment, what follows from it, a character who is the opposite, or an image that comes back.",ask:"Which moment before the extract sets this up, and which after it pays it off?",slip:"Listing every stave instead of selecting."}];
+{n:4,part:"…in A Christmas Carol",means:"Look for what causes this moment, what follows from it, a character who is the opposite, or an image that comes back.",ask:"Which moment prepares for this one, or answers it later?",slip:"Listing every stave instead of selecting."}];
 
 const EXAMINER=[
 {year:"2025",says:"On kindness, examiners credited arguments about emotional wealth. They credited answers that saw how Scrooge himself had been treated unkindly, and moral or religious readings that kept to the question. Some compared Fred and Fezziwig or used the contrast between cold and warmth. Labels such as ‘Dickens is a socialist’, with nothing to explain them, were too vague. So were general messages about being kind.",use:"Define kindness for this question, then follow it from neglect to practical choices about welcome, attention and wages."},
@@ -99,39 +99,4 @@ items:[
 {g:"Characters",q:"Starting with the arrival of the Ghost of Christmas Present in Stave 3, explore how Dickens uses the Spirits to change Scrooge in A Christmas Carol.",bullets:["how Dickens presents the Ghost of Christmas Present in this extract","how Dickens uses the Spirits in the novel as a whole."]},
 {g:"Themes",q:"Starting with Scrooge waking on Christmas morning in Stave 5, explore how Dickens presents the idea of a second chance in A Christmas Carol.",bullets:["how Dickens presents Scrooge in this extract","how Dickens presents second chances in the novel as a whole."]}]};
 
-const MODEL_NOTE="These paragraphs are teaching illustrations of thinking at different levels. They are not AQA-marked scripts or grade awards, and a GCSE grade comes from your whole qualification, not one paragraph. The advance from one to the next is stronger reasoning and control of evidence, not longer sentences.";
-const MODELS=[
-{qid:"2023-ss",grade:3,
-text:"Scrooge is greedy. He says the poor should die and “decrease the surplus population” so he does not care about them. Dickens shows that greed is bad.",
-ao:[
-{span:"Scrooge is greedy.",ao:"AO1",note:"A relevant assertion, but it is not yet an argument about the effects of greed."},
-{span:"“decrease the surplus population”",ao:"AO1",note:"An accurate, relevant quotation."},
-{span:"Dickens shows that greed is bad.",ao:"AO1",note:"Vague: what effect, on whom?"}],
-lift:"Say what greed does here. Who is harmed, and how do Scrooge’s words show it?"},
-{qid:"2023-ss",grade:5,
-text:"Dickens shows that greed makes Scrooge value money above people, because he calls those who need help the “surplus population”. This shows he thinks of the poor as numbers he does not have to pay for, which is why he refuses the collectors.",
-ao:[
-{span:"greed makes Scrooge value money above people",ao:"AO1",note:"A clear point about an effect of greed."},
-{span:"thinks of the poor as numbers he does not have to pay for",ao:"AO2",note:"Begins to explain what the phrase does."}],
-lift:"Zoom on one word, “surplus”, and say what Dickens exposes by giving Scrooge this vocabulary."},
-{qid:"2023-ss",grade:7,
-text:"Dickens shows that greed numbs compassion. When Scrooge says the poor had better die and “decrease the surplus population”, the word “surplus” makes people sound like unwanted excess stock. The detached, almost official register lets a violent idea sound tidy, and in a decade of arguments about population and the deterrent workhouse it echoes a way of calculating human value that removes any need to feel. Dickens makes the reader hear how comfortable that language is for the man who uses it.",
-ao:[
-{span:"greed numbs compassion",ao:"AO1",note:"A conceptual claim about an effect of greed."},
-{span:"the word “surplus” makes people sound like unwanted excess stock",ao:"AO2",note:"Precise analysis of one word."},
-{span:"in a decade of arguments about population and the deterrent workhouse",ao:"AO3",note:"Context that explains why the language carries force."}],
-lift:"Test the argument against the later stave: how does Dickens challenge the defence the phrase provides?"},
-{qid:"2023-ss",grade:9,
-text:"The phrase “surplus population” can be read as Scrooge’s defence against moral involvement: if the poor are an excess, their suffering is somebody else’s problem, and greed never has to look at its consequences. Dickens refuses him that comfort. In Stave 3 the Ghost lends the same words to Tiny Tim’s empty place, so the abstraction is forced to wear a face Scrooge has begun to care about, and his own policy becomes a sentence passed on a child. The structure, not only the vocabulary, carries the argument: greed’s worst effect is that it lets a man stop seeing, and the book is built to make him see.",
-ao:[
-{span:"Scrooge’s defence against moral involvement",ao:"AO1",note:"An exploratory interpretation of how greed works."},
-{span:"In Stave 3 the Ghost lends the same words to Tiny Tim’s empty place",ao:"AO2",note:"Structure: the repetition across staves is analysed as a method."},
-{span:"greed’s worst effect is that it lets a man stop seeing",ao:"AO1",note:"A convincing overall judgement that answers the question."}],
-lift:"Keep the argument; now let one complication sharpen it, such as Fezziwig, who shows wealth used differently."},
-{qid:"pr-06",grade:6,
-text:"Dickens makes responsibility personal when the Ghost of Christmas Present shows Scrooge “a crutch without an owner”. The crutch is a small object the family has “carefully preserved”, which suggests how much the child would be missed, and that changes the meaning of Scrooge’s earlier phrase “surplus population”. Scrooge could use those words while he thought of the poor as a distant group; once the Ghost applies them to a child he wants to live, he has to face the harm his attitude allows. In Stave 5 Dickens shows him acting on the lesson when he raises Bob’s salary and helps Tim.",
-ao:[
-{span:"Dickens makes responsibility personal",ao:"AO1",note:"A clear argument about how responsibility is presented."},
-{span:"a small object the family has “carefully preserved”",ao:"AO2",note:"Close reading of the detail and its effect."},
-{span:"In Stave 5 Dickens shows him acting on the lesson",ao:"AO1",note:"Follows the idea through to Stave 5."}],
-lift:"This paragraph never uses the extract. Link the crutch back to Marley’s chain: whose choices made each of them?"}];
+const MODEL_NOTE="These were written for this guide to show thinking at different levels. AQA has not marked them, and nobody is given a grade for one paragraph. What improves from one to the next is the reasoning, and how closely the evidence is used.";

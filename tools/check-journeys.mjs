@@ -850,7 +850,7 @@ const JOURNEYS = {
     await page.waitForTimeout(700); /* let the page finish its own save first, or it writes over the one made here */
     await page.evaluate(id => { const n = JSON.parse(localStorage.getItem("td-u-notes") || "{}"); n.ext = { [id]: { picks: [1], m1: "Kept" } }; localStorage.setItem("td-u-notes", JSON.stringify(n)); }, old.id);
     await page.reload(); await page.waitForTimeout(500); await goto(page, "extract"); ok(!!(await page.$(`#main option[value="${old.id}"]`)), "and comes back for somebody with work on it");
-    await goto(page, "decode.2019-ss"); const h = await page.$$eval("#main .decode-step h4", l => l.map(x => x.textContent)); ok(/uses/.test(h[1]) && /ghosts/.test(h[2]), "the decoder is headed with the words of the question");
+    await goto(page, "decode.2019-ss"); const h = await page.$$eval("#main .dq-b", l => l.map(x => x.textContent)); ok(/uses/.test(h[1]) && /ghosts/.test(h[2]), "the decoder is headed with the words of the question");
     await goto(page, "trace.person.fred"); ok((await page.$$("#main .tr-st")).length >= 2 && (await page.$$("#main .tr-pic svg")).length >= 2, "a thread runs by stave, with pictures");
     /* a hard word: its tag, kept, closed with Escape; and Settings turns the lines off */
     await goto(page, "person.scrooge"); await page.locator("#main .whw").first().focus(); await page.keyboard.press("Enter"); ok(!!(await page.$("#whp")), "a hard word opens from the keyboard");
@@ -1150,6 +1150,22 @@ const JOURNEYS = {
     await seed({ b: 1, d: day(1), w: 0, n: 1 }); await at("2027-01-11T18:00:00"); const b = await right(); ok(b.b === 1 && b.d === day(1), "right again the same evening: still due on Tuesday");
     await at("2027-01-12T08:00:00"); await seed({ b: 1, d: day(1), w: 0, n: 1 }); await at("2027-01-12T08:00:00"); const c = await right(); ok(c.b === 2 && c.d === day(4), "right at eight on Tuesday: it was due, so it comes back in three days");
     clean(errors); await ctx.close();
+  },
+  async "round twenty-three: the question taken apart, and a model at every grade"() {
+    const { ctx, page, errors } = await fresh(1280); const n = s => page.$$eval("#main " + s, l => l.length);
+    await goto(page, "decode.2018-ss"); ok(await n(".dq-b") === 4 && await n(".dq-pic svg, .dq-card > .slide svg") === 1, "four parts to tap, and the extract's picture");
+    await page.click('#main .dq-card [data-act="dqGo"][data-n="2"]'); await page.click('#main .dq-b[data-n="3"]');
+    ok(/afraid of/.test(await page.textContent("#main .dq-plain")), "the idea in plain words");
+    await page.fill("#main .dq-card textarea", "He is afraid of being alone"); await page.click('#main .dq-b[data-n="4"]'); await page.waitForTimeout(600);
+    ok(await n('.dq-b[data-n="3"].done') === 1, "a part with an answer is ticked");
+    ok(!(await page.isVisible("#main .dq-l")), "the moments wait to be asked for"); await page.click("#main .dq-card summary"); ok(await n(".dq-l .slide svg") >= 3, "and come with their pictures");
+    await page.reload(); await page.waitForTimeout(400); await page.click('#main .dq-b[data-n="3"]'); ok(await page.inputValue("#main .dq-card textarea") === "He is afraid of being alone", "the answer is still there");
+    const ids = await page.$$eval("#dec-q option", l => l.map(o => o.value)), bad = [];
+    for (const id of ids) { await goto(page, "decode." + id); for (const k of [1, 2, 3, 4]) { const b = await page.$(`#main .dq-b[data-n="${k}"]`); if (!b) { bad.push(id + " " + k); continue; } await b.click(); if (/undefined|null|NaN/.test(await page.textContent("#main .dq"))) bad.push(id + " text " + k); } }
+    ok(!bad.length && ids.length >= 20, ids.length + " questions come apart in four" + (bad.length ? ": " + bad.join(", ") : ""));
+    await goto(page, "models"); const qs = await page.$$eval("#mod-q option", l => l.map(o => o.value).filter(v => !v.startsWith("pr-"))), few = [];
+    for (const id of qs) { await goto(page, "models." + id); const g = await page.$$eval('#main [data-act="setGrade"]', l => l.map(b => b.dataset.v)); if (!["5", "7", "9"].every(x => g.includes(x))) few.push(id + " " + g.join("/")); }
+    ok(qs.length >= 10 && !few.length, qs.length + " past questions with models at 5, 7 and 9" + (few.length ? ": not " + few.join(", ") : "")); clean(errors); await ctx.close();
   },
   async "nothing is wider than the narrowest phone"() {
     const { ctx, page, errors } = await fresh(320); const wide = [];

@@ -43,9 +43,6 @@
 .pq-meta{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.88rem);color:var(--muted);margin:0 0 6px}
 .pq-q{font-size:1.12rem;margin:0 0 8px;font-weight:500}
 .pq-focus{margin:0 0 14px;padding:10px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
-.decode{list-style:none;padding:0;counter-reset:dec}
-.decode-step{counter-increment:dec;position:relative;padding:10px 12px 10px 52px;margin-bottom:10px;background:var(--card);border:1px solid var(--rule);border-radius:2px}
-.decode-step::before{content:counter(dec);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:var(--pri-ink);font-family:var(--f-poster);font-size:.9rem}
 /* models: written on ruled exam paper, the marks in coloured pencil */
 .model{position:relative;border:1px solid var(--rule);border-radius:2px;padding:14px 16px;margin:0 0 14px;background-color:var(--index);box-shadow:var(--lift)}
 .model-text{line-height:1.9;font-size:1.04rem;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(1.9em - 1px),var(--index-rule) calc(1.9em - 1px) 1.9em)}
