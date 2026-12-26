@@ -58,7 +58,9 @@ function readPara(p,marks,seen){const hits=[],gl=rdSet("gl")||"tap",hl=rdSet("hl
 const openingLetter=(h,n)=>{const m=h.match(/^((?:<[^>]+>|[“‘])*)([A-Z])/),s=m&&initial(n,m[2]);return s?`<span class="rd-ini" aria-hidden="true">${s}</span>${m[1]}<span class="rd-l">${m[2]}</span>${h.slice(m[0].length)}`:h};
 function readPartHTML(t,k,hit){const R=partRanges(t.n),[a,b]=R[k]||R[0],marks=readMarks(t.n),seen=new Set(),gl=rdSet("gl")||"tap";
   return t.p.slice(a,b+1).map((p,j)=>{const n=a+j+1,P=readPara(p,marks,seen);if(!k&&!j)P.html=openingLetter(P.html,t.n);
-    return `<div class="rd-row${hit===n?" rd-hit":""}" id="rd-${t.n}-${n}"><button type="button" class="rd-n" data-act="rdPara" data-n="${t.n}" data-p="${n}" aria-label="Paragraph ${n}: make it an extract" title="Make this an extract">${n}</button><p class="rd-p">${P.html}</p>${gl==="margin"&&P.side.length?`<aside class="rd-mg">${P.side.map(g=>`<p><b>${esc(g.w)}</b> ${esc(g.m)}</p>`).join("")}</aside>`:""}</div>`}).join("")}
+    return `<div class="rd-row${hit===n?" rd-hit":""}" id="rd-${t.n}-${n}"><button type="button" class="rd-n" data-act="rdPara" data-n="${t.n}" data-p="${n}" aria-label="Paragraph ${n}: make it an extract" title="Make this an extract">${n}</button><p class="rd-p">${P.html}</p>${gl==="margin"&&P.side.length?`<aside class="rd-mg">${P.side.map(g=>`<p><b>${esc(g.w)}</b> ${esc(g.m)}</p>`).join("")}</aside>`:""}</div>${stopAfter(t.n+"."+(k+1),p)}`}).join("")}
+/* a question after its paragraph (STOPS, stops.js) */
+const stopAfter=(ref,p)=>rdSet("st")==="off"||typeof STOPS==="undefined"?"":(STOPS[ref]||[]).filter(s=>p.includes(s[0])).map(s=>`<details class="rd-stop"><summary>${ART.stopLight||""}<span>${rich(s[1],{plain:true})}</span></summary><p>${rich(s[2],{plain:true})}</p></details>`).join("");
 const partWords=(t,k)=>{const [a,b]=partRanges(t.n)[k]||[0,0];return t.p.slice(a,b+1).join(" ").split(/\s+/).filter(Boolean).length};
 VIEWS.read=(a,b)=>{
   const t=TXT.find(x=>String(x.n)===String(a))||TXT[0];if(!t)return `${head("The novella","Read the novella")}${empty("The text is not here yet")}`;
@@ -74,19 +76,23 @@ VIEWS.read=(a,b)=>{
   const w=partWords(t,k),gl=rdSet("gl")||"tap",hl=rdSet("hl")||"bank";
   if(hit)setTimeout(()=>{const e=document.getElementById("rd-"+t.n+"-"+hit);if(e)e.scrollIntoView({block:"center"})},60);
   const pre=k===0&&+t.n===1&&typeof TEXT_PREFACE!=="undefined"?`<div class="rd-pre"><p class="lab">Preface</p><p>${readPara(TEXT_PREFACE,readMarks("p"),new Set()).html}</p><p class="rd-sig">Their faithful Friend and Servant,<br><span data-egg="sig">C. D.</span><br>December, 1843.</p></div>`:"";
-  return `${head("Read the novella","Every word, as Dickens wrote it.","One moment at a time. Tap an underlined word for its meaning, a marked line to explode it, or a paragraph number to make an extract of it.")}
+  const pg=rdPaged(),hd=`<header class="rd-head">${slideArt(t.n,k+1,"rd-slide")}<div><p class="lab">${esc(actLabel(t.n))} · ${esc(t.title)} · ${esc(ref)}</p><h3 class="rd-h" id="rd-h">${esc(pt)}</h3>${RD.sum?`<p class="rd-sum">${rich(RD.sum)}</p>`:""}</div></header>`;
+  return `${head("Read the novella","Every word, as Dickens wrote it.","Tap an underlined word for its meaning, a marked line to explode it, or a paragraph number to make an extract of it.")}
   ${picker}
   <div class="rd-wrap">
    <article class="rd-page" aria-labelledby="rd-h">
-    <header class="rd-head">${slideArt(t.n,k+1,"rd-slide")}<div><p class="lab">${esc(actLabel(t.n))} · ${esc(t.title)} · ${esc(ref)}</p><h3 class="rd-h" id="rd-h">${esc(pt)}</h3>${RD.sum?`<p class="rd-sum">${rich(RD.sum)}</p>`:""}</div></header>
+    ${pg?"":hd}
     <div class="rd-tools">
-     <span class="lab" id="rd-gl">Glosses</span><span class="seg" role="group" aria-labelledby="rd-gl">${segBtns("rdGl",gl,[["tap","Tap"],["margin","Margin"],["off","Off"]])}</span>
-     <span class="lab" id="rd-hl">Mark</span><span class="seg" role="group" aria-labelledby="rd-hl">${segBtns("rdHl",hl,[["bank","Lines to know"],["speech","Speech"]])}</span>
+     <span class="seg" role="group" aria-label="How the text is laid out">${segBtns("rdPg",pg?"pages":"scroll",[["pages","Pages"],["scroll","Scroll"]])}</span>
      ${"speechSynthesis" in window?`<button type="button" class="tog" data-act="rdAloud" data-egg="aloud" aria-pressed="false">Read aloud</button>`:""}
      <button type="button" class="tog" data-go="with.${t.n}.${k+1}">Read with me</button>
+     <details class="rd-opt"${V.rdOpt?" open":""}><summary>Options</summary><div>
+      <span class="lab" id="rd-gl">Hard words</span><span class="seg" role="group" aria-labelledby="rd-gl">${segBtns("rdGl",gl,[["tap","Tap"],["margin","Beside"],["off","Off"]])}</span>
+      <span class="lab" id="rd-hl">Mark</span><span class="seg" role="group" aria-labelledby="rd-hl">${segBtns("rdHl",hl,[["bank","Lines to know"],["speech","Speech"]])}</span>
+      <span class="lab" id="rd-st">Questions</span><span class="seg" role="group" aria-labelledby="rd-st">${segBtns("rdSt",rdSet("st")||"on",[["on","On"],["off","Off"]])}</span></div></details>
     </div>
-    ${utBox(t.n,pa,pb)}
-    <div class="reader rd-text${hl==="speech"?" rd-speech":""}${gl==="margin"?" rd-margin":""}">${pre}${readPartHTML(t,k,hit)}</div>
+    ${pg?"":utBox(t.n,pa,pb)}
+    ${pg?`<div class="rd-book" data-ref="${ref}"${next?` data-nx="${next[0]}.${next[1]+1}" data-nt="${esc(pname(next))}"`:""}><i class="pg-f" aria-hidden="true"></i><i class="pg-f r" aria-hidden="true"></i>`:""}<div class="reader rd-text${pg?" rd-pages":""}${hl==="speech"?" rd-speech":""}${gl==="margin"?" rd-margin":""}"${pg?` tabindex="0" role="group" aria-label="The text, in pages"`:""}>${pg?hd:""}${pre}${readPartHTML(t,k,hit)}${pg?`<p class="rd-endm" aria-hidden="true">❧</p>`:""}</div>${pg?`</div>${pgBar(next&&pname(next),prev&&pname(prev))}${utBox(t.n,pa,pb)}`:""}
     <footer class="rd-foot">${prev?`<button type="button" class="btn sm" data-go="read.${prev[0]}.p${prev[1]+1}">← ${esc(pname(prev))}</button>`:"<span></span>"}${next?`<button type="button" class="btn sm pri" data-go="read.${next[0]}.p${next[1]+1}">${esc(pname(next))} →</button>`:goBtn("act."+t.n,"About this stave","sm pri")}</footer>
    </article>
    <aside class="rd-side" aria-label="About this moment">${tmSide(ref)}
@@ -100,6 +106,7 @@ VIEWS.read=(a,b)=>{
 AFTER.read=(a,b)=>{const c=$('.rd-pick button[aria-current="true"]');const m=c&&/^read\.(\d)\.p(\d+)$/.exec(c.dataset.go);if(!m)return;const o=momentSeen(),k=m[1]+"."+m[2];if(!o[k]){o[k]=1;nbSet("read.seen",o)}};
 ACT.rdGloss=b=>{const m=b.nextElementSibling;if(!m)return;const on=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",on);m.hidden=!on};
 ACT.rdGl=b=>{nbSet("read.gl",b.dataset.v);save();rerender()};
+ACT.rdSt=b=>{nbSet("read.st",b.dataset.v);save();rerender()};
 ACT.rdHl=b=>{nbSet("read.hl",b.dataset.v);save();rerender()};
 ACT.rdPara=b=>{const n=+b.dataset.n,p=+b.dataset.p,len=(TXT.find(t=>+t.n===n)||{p:[]}).p.length,to=Math.min(p+3,len)-1;go("extract.c"+n+"-"+(p-1)+"-"+to)};
 /* ---------- Untangle a sentence (UNTANGLE, untangle.js), after Hereafter's Way in (fifth pass, 9 Dec 2026) ----------
@@ -143,4 +150,4 @@ ACT.utShow=b=>{const o=utBoxOf(b);if(!o)return;utS(o.key).shown=true;utS(o.key).
 ACT.utNext=b=>{const o=utBoxOf(b);if(!o)return;const s=utS(o.key);Object.assign(s,{i:s.i+1,step:0,miss:"",shown:false,txt:""});utRedraw(o,".ut-t")};
 ACT.utCopy=b=>{const o=utBoxOf(b);if(!o)return;const v=(o.box.querySelector("textarea")||{}).value||"";if(v.trim())copyText(v.trim());else{const ta=o.box.querySelector("textarea");if(ta)ta.focus()}};
 IN.utTxt=t=>{const o=utBoxOf(t);if(o)utS(o.key).txt=t.value};
-document.addEventListener("toggle",e=>{const d=e.target;if(d instanceof HTMLDetailsElement&&d.classList.contains("rd-ut"))V.utOpen=d.open?d.dataset.ut:null},true);
+document.addEventListener("toggle",e=>{const d=e.target;if(d instanceof HTMLDetailsElement&&d.classList.contains("rd-opt"))V.rdOpt=d.open;if(d instanceof HTMLDetailsElement&&d.classList.contains("rd-ut"))V.utOpen=d.open?d.dataset.ut:null},true);

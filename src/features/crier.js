@@ -40,7 +40,7 @@ function bmSay(){
   bmHush();const L=bmGather();if(!L.length)return bmStop();
   const i=bmFind(L),g=L[i],ss=bmSents(g.text),tok=BM.tok;BM.cur={el:g.el,text:g.text,i};BM.s=Math.min(BM.s,ss.length-1);bmBar(i,L.length);
   const s=ss[BM.s];bmDark();const r=bmLit("bm-s",g,s.a,s.a+s.t.trimEnd().length);if(!r)g.el.classList.add("bm-on");
-  if(Date.now()-BM.hand>3500){const q=(r&&r.getBoundingClientRect?r:g.el).getBoundingClientRect();if(q.top<90||q.bottom>innerHeight-130)scrollTo({top:scrollY+q.top-innerHeight*.3,behavior:S.calm||matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+  if(Date.now()-BM.hand>3500){pgShow(r&&r.getBoundingClientRect?r:g.el);const q=(r&&r.getBoundingClientRect?r:g.el).getBoundingClientRect();if(q.top<90||q.bottom>innerHeight-130)scrollTo({top:scrollY+q.top-innerHeight*.3,behavior:S.calm||matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
   if(!BM.play)return;
   const u=new SpeechSynthesisUtterance(s.t.replace(/_{2,}/g,m=>"blank".padEnd(m.length)).replace(/[·›→✓✗]/g,","));u.lang="en-GB";u.rate=+S.rate||.95;
   u.onboundary=e=>{if(tok!==BM.tok||e.name&&e.name!=="word")return;const w=/^\S+/.exec(s.t.slice(e.charIndex));if(w)bmLit("bm-w",g,s.a+e.charIndex,s.a+e.charIndex+(e.charLength||w[0].length))};

@@ -1,0 +1,2 @@
+/* the candle beside a question in the novella (18 by 26) */
+if(typeof ART!=="undefined")ART.stopLight=`<svg class="rd-sl" viewBox="0 0 18 26" aria-hidden="true" focusable="false"><path d="M9 1Q14 7 9 12Q4 7 9 1Z" fill="#e8a33a" stroke="#1d1a14" stroke-width=".9"/><path d="M6 12H12V22H6Z" fill="#fffaf0" stroke="#1d1a14" stroke-width=".9"/><path d="M2 22H16Q15 25 9 25Q3 25 2 22Z" fill="#b8892f" stroke="#1d1a14" stroke-width=".9"/></svg>`;

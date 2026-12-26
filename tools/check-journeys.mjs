@@ -524,11 +524,11 @@ const JOURNEYS = {
     ok(n > 5 && n < 40, "only this moment's paragraphs show");
     await page.click("#main .rd-g >> nth=0");
     ok(await page.$eval("#main .rd-gm", m => !m.hidden), "tapping an underlined word shows its meaning");
-    await page.click('#main [data-act="rdHl"][data-v="speech"]');
+    await page.click("#main .rd-opt summary"); await page.click('#main [data-act="rdHl"][data-v="speech"]');
     ok(await until(page, () => document.querySelectorAll("#main .rd-sp").length > 0), "Speech marks what the characters say");
     await page.click('#main [data-act="rdGl"][data-v="margin"]');
     ok(await until(page, () => document.querySelectorAll("#main .rd-mg").length > 0), "Margin sets the meanings beside the text");
-    await page.click('#main .rd-foot .btn.pri');
+    await page.click('#main [data-act="rdPg"][data-v="scroll"]'); await page.click('#main .rd-foot .btn.pri');
     ok(await until(page, () => /#read\.2\.p5/.test(location.hash)), "the next moment follows");
     await page.click("#main .rd-n >> nth=2");
     ok(await until(page, () => /^#extract\.c2-/.test(location.hash)), "a paragraph number makes an extract");
@@ -1221,6 +1221,23 @@ const JOURNEYS = {
     ok(/1|One idea/.test(await page.textContent("#main #fs-q")) && await n(".fs-look li") >= 3 && await n('.fs-look [data-go^="read.1"]') >= 3, "the end says what to look up, and where");
     await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
     await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
+  },
+  async "round thirty-seven: the novella as an open book, and questions along the way"() {
+    const { ctx, page, errors } = await fresh(1366); const n = q => page.$$eval("#main " + q, l => l.length), at = () => page.$eval("#main .rd-pages", e => e.scrollLeft), say = () => page.textContent("#main .pg-n");
+    const T = Object.fromEntries(C.TEXT.map(t => [t.n, t.p])), start = (s, k) => k ? T[s].findIndex(p => p.includes(C.PARTS[s].parts[k].find)) : 0;
+    const lost = Object.entries(C.STOPS).flatMap(([r, L]) => { const [s, i] = r.split(".").map(Number), a = start(s, i - 1), b = C.PARTS[s].parts[i] ? start(s, i) : T[s].length; return L.filter(x => T[s].filter(p => p.includes(x[0])).length !== 1 || !T[s].slice(a, b).some(p => p.includes(x[0]))).map(x => x[0]); });
+    ok(!lost.length && Object.keys(C.STOPS).length === 31, "every question stands after its own paragraph, in its own moment " + lost.join("; "));
+    await goto(page, "read.3.p3"); ok(await n(".rd-book") === 1 && /Pages 1 and 2 of/.test(await say()), "a wide screen opens it as a book");
+    const inside = await page.$eval("#main .rd-pages", e => { const w = e.scrollWidth; return [...e.querySelectorAll(".rd-row")].every(r => r.getBoundingClientRect().bottom <= e.getBoundingClientRect().bottom + 2) && w > e.clientWidth * 3; }); ok(inside, "no line runs off the foot of a page");
+    await page.click('#main .pg-bar .pri'); ok(await until(page, () => /Pages 3 and 4/.test(document.querySelector("#main .pg-n").textContent)) && await at() > 500, "the page turns"); await page.waitForTimeout(1300); ok(await n(".pg-turn") === 0, "and the turning leaf is cleared away");
+    await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(100); ok(/Pages 1 and 2/.test(await say()) && await at() < 2, "the arrow keys turn it too");
+    await page.evaluate(() => { document.querySelector("#main .rd-pages .rd-stop summary").click(); }); await page.waitForTimeout(200); ok(await n(".rd-stop[open]") === 1, "a question opens its answer");
+    for (let i = 0; i < 40 && !/3\.4/.test(await page.textContent("#main .pg-bar .pri")); i++) { await page.keyboard.press("ArrowRight"); await page.waitForTimeout(40); }
+    ok(await page.$eval("#main .rd-pages", e => { const l = [...e.querySelectorAll(".rd-row")].pop().getBoundingClientRect(), b = e.getBoundingClientRect(); return l.right > b.left && l.left < b.right; }), "the last page holds the last paragraph");
+    await page.click("#main .pg-bar .pri"); ok(await until(page, () => location.hash === "#read.3.p4"), "then comes the next moment"); await page.click("#main .pg-bar .btn"); ok(await until(page, () => location.hash === "#read.3.p3") && !/ 1 and 2 /.test(await say()), "and going back opens the last page of the one before");
+    await goto(page, "read.3.80"); await page.waitForTimeout(400); ok(await page.evaluate(() => { const r = document.getElementById("rd-3-80").getClientRects()[0], b = document.querySelector("#main .rd-pages").getBoundingClientRect(); return r.right > b.left + 5 && r.left < b.right - 5; }), "a link to a paragraph opens at its page");
+    await page.click('#main [data-act="rdPg"][data-v="scroll"]'); ok(await n(".rd-book") === 0 && await n(".rd-foot") === 1, "Scroll is still there"); await page.reload(); await page.waitForTimeout(400); ok(await n(".rd-book") === 0, "and the choice is kept");
+    clean(errors); await ctx.close();
   },
   async "round thirty-six: homework to set"() {
     const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), txt = q => page.textContent("#main " + q);
