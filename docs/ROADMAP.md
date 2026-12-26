@@ -105,6 +105,8 @@
 - ✓ AO check: whole words with their usual endings, so ‘may’ is not found in ‘Mayor’ (version 64)
 - ✓ By the fireside, `#fireside`: somebody who has not read it asks, taps the ideas they hear and is told what to listen for; then the chairs swap; also a printed sheet (version 65)
 - ✓ Answer buttons no longer lift under the pointer, which made them tremble when it rested on the lower edge (version 65)
+- ✓ Carry it on, `#write.carry`: choose how each paragraph begins and how the essay ends, so that it reads as an argument; then five sentences of your own; at Stretch, write yours before seeing three (version 66)
+- ✱ Typing in the last third of a second before the tab closes is saved: on the test link, waiting for Daisy’s yes (`/mnt/project-files/patches/tidings-save-on-close.patch`) (version 66)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
