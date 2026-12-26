@@ -952,7 +952,7 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1366, height: 768 });
     const pick = k => page.selectOption("#bd-pick", k), size = s => page.$eval(s, e => parseFloat(getComputedStyle(e).fontSize));
     await goto(page, "classroom"); await page.click('#main [data-act="clsBoardMode"]');
-    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 20, "board mode lists every board");
+    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 22, "board mode lists every board");
     let bad = [];
     for (const k of all) { await pick(k); await page.waitForTimeout(60); const r = await page.evaluate(() => { const b = document.querySelector("#board"), t = [...b.querySelectorAll("p,h4,button,li,dd")].filter(e => e.offsetParent && e.textContent.trim().length > 14 && !e.closest("svg")); return { fits: b.getBoundingClientRect().height >= innerHeight - 60, side: document.documentElement.scrollWidth <= innerWidth, thin: t.filter(e => e.getBoundingClientRect().width < 70).length }; }); if (!r.fits || !r.side || r.thin) bad.push(k + JSON.stringify(r)); }
     ok(!bad.length, "every board fills the screen, and nothing on it is squashed" + (bad.length ? ": " + bad.join(" ") : ""));
@@ -1221,6 +1221,20 @@ const JOURNEYS = {
     ok(/1|One idea/.test(await page.textContent("#main #fs-q")) && await n(".fs-look li") >= 3 && await n('.fs-look [data-go^="read.1"]') >= 3, "the end says what to look up, and where");
     await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
     await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
+  },
+  async "round twenty-eight: freeze frame and what comes next, for the class"() {
+    const { ctx, page, errors } = await fresh(1280); const t = s => page.$eval("#board " + s, e => e.textContent);
+    await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="freeze"]'); await page.waitForSelector("#board .frz");
+    const a = await t(".frz-at"); ok((await page.$$("#board .frz-w li")).length >= 3 && (await page.$$("#board .cover")).length === 4, "a part for everybody, and the questions covered");
+    await page.click('#board [data-act="clsNew"]'); ok(await t(".frz-at") !== a, "another moment");
+    await page.click('#main [data-act="clsUp"][data-v="1"]'); const seen = new Set(); for (let i = 0; i < 5; i++) { seen.add((await t(".board-sm")).slice(0, 7)); await page.click('#board [data-act="clsNew"]'); } ok([...seen].join() === "Stave 1", "read up to Stave 1: nothing later is shown");
+    await page.click('#main [data-act="clsUp"][data-v=""]'); await page.click('#main [data-act="clsPick"][data-k="next"]'); await page.waitForSelector("#board .nx");
+    await page.click('#board .nx-v[data-p="1"]'); await page.click('#board .nx-v[data-p="1"]'); ok(await t('.nx-v[data-p="1"] span') === "2", "a show of hands is counted");
+    await page.click('#board [data-act="bdOff"]'); ok(await t('.nx-v[data-p="1"] span') === "1", "one taken off");
+    ok((await page.$$("#board .nx-r .cover")).length === 3, "the reasons are covered until they are tapped");
+    await page.setViewportSize({ width: 1366, height: 768 }); await page.click('#main .cls-tools [data-act="clsBoardMode"]'); const over = () => page.evaluate(() => document.querySelector("#board").getBoundingClientRect().bottom + scrollY - innerHeight);
+    const big = []; for (let i = 0; i < 21; i++) { const o = await over(); if (o > 2) big.push(await page.$eval("#board", e => e.dataset.board) + " " + Math.round(o)); const nx = await page.$('#main [data-act="brMove"][data-v="1"]:not([disabled])'); if (!nx) break; await nx.click(); }
+    ok(!big.length, "in Board mode every board fits a laptop screen" + (big.length ? ": " + big.join(", ") : "")); await page.keyboard.press("Escape"); ok(!errors.length, "no errors"); await ctx.close();
   },
   async "round twenty-seven: carry it on, an essay in five sentences"() {
     const { ctx, page, errors } = await fresh(1280); const n = s => page.$$eval("#main " + s, l => l.length); const ans = k => page.click(`#main [data-act="cyPick"][data-k="${k}"]`);

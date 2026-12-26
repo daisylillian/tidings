@@ -75,6 +75,7 @@ const HELP=[
 {id:"crier",g:"Finding your way",title:"Read this page to me",go:"act.1",body:[
 "Near the top of most pages there is a button with a bell on it. Press it, and the crier reads the page aloud. Each word lights up as he says it, so you can follow with your eyes. Pause him, send him back a paragraph, or slow him down. Tap any paragraph to hear that one. He leaves out closed sections and covered answers, so open what you want to hear. The voice comes from your own browser, and in Read he does the same with the novella."]},
 {id:"moment",g:"Teaching with it",title:"A moment on the board",go:"classroom",body:[
+"In Classroom, Freeze frame gives a group one second of the story to build with their bodies: a part for everybody, a question for whoever is tapped on the shoulder, and one thing to change. What comes next? puts a step of an essay on the board for a show of hands.",
 "In Classroom, A moment gives you a slide, a starter that needs nothing but the room, and one question worth the time, for each of the thirty-one moments. The answer and the usual muddle stay covered. Switch on Teacher notes in Step by step and the same notes stand beside the text."]},
 {id:"lesson",g:"Teaching with it",title:"A whole lesson",go:"lesson",body:[
 "Six lessons of fifty minutes, one for each stave and one on answering a question. Each has six steps on the board, and the words to read aloud are there too. An adult who has never read the novella can teach from it: the plan begins with what they need to know.",
@@ -120,7 +121,7 @@ const HELP=[
 {id:"settings",g:"Finding your way, and comfort",title:"Make it comfortable",go:"@settings",body:[
 "Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler, Calmer motion and Word help. Your choices are remembered on this device."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
-"Classroom puts one board on the screen at a time, sized for the back row. Board mode fills the screen with it, and a list at the top changes the board without leaving. Full screen, Copy text and Print sit beside it.",
+"Classroom puts one board on the screen at a time, sized for the back row. Board mode fills the screen, draws the board as large as will fit, and has a list at the top for changing it. Full screen, Copy text and Print sit beside it.",
 "Cold call asks about a character in five ways, from a plain fact to the writer’s reasons, and draws a seat number out of a hat. On the Debate line and the Hinge question, tap once for each hand; vote again after the discussion to see who has moved. Bingo prints thirty different cards.",
 "Line up a lesson puts boards in the order you want. In Board mode the arrow keys, or a clicker, uncover each answer and then move to the next board. After a Hinge question, each wrong answer has a line to say to whoever chose it, a moment to go back to and a second question.",
 "Two teams is a quiz for the whole class, Holly against Ivy. Set how far the class has read, and the questions follow."]},

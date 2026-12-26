@@ -5130,6 +5130,18 @@ html[data-calm] :is(.rs-slip,.rs-who){animation:none!important}@media (prefers-r
 .cy-w dt{font-weight:600}.cy-w dd{margin:0 0 .6em}
 @media (max-width:560px){.cy-s li{grid-template-columns:1fr;gap:1px}.cy-ask{grid-template-columns:96px 1fr;gap:12px}.cy-pic{margin-inline:-6px}}
 
+/* two class boards: Freeze frame, and What comes next? */
+.frz{display:grid;gap:22px}@container (min-width:900px){.frz{grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:34px;align-items:start}}
+.board .frz-at{margin:0 0 .3em}.board .frz-q{font-family:var(--f-poster);font-style:italic;font-size:var(--b1)}.frz-w{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:12px}
+.board .frz-w li{display:grid;grid-template-columns:clamp(40px,4.6cqi,84px) 1fr;gap:14px;align-items:center;font-size:var(--b1);line-height:1.32}.frz-w b{color:#e9c777;font-weight:600}.frz-f{display:block;aspect-ratio:1}.frz-f>*{display:block;width:100%;height:100%}.frz-f.none{border:2px dashed #cdbb95;border-radius:50%;opacity:.6}
+.nx-l{font-size:var(--b1);line-height:1.4}.nx-l span{font-family:var(--f-poster);font-style:italic}.nx-o{list-style:none;margin:14px 0;padding:0;display:grid;gap:14px}.board .nx-o li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;font-size:var(--b1);margin:0}.nx-o p{margin:0 0 .25em}
+.nx-v{font:inherit;display:grid;justify-items:center;min-width:58px;min-height:52px;padding:6px 10px;background:none;color:#f6ecd4;border:2px solid #cdbb95;border-radius:3px;cursor:pointer}.nx-v b{font-size:1.2em;color:#e9c777}.nx-v:hover{background:rgba(246,236,212,.12)}.nx-r b{color:#e9c777}
+/* features/boardfit.js finds --bfz, the largest size at which the whole board is on the screen */
+html[data-boardmode] #v-classroom .board>*,#board:fullscreen>*{zoom:var(--bfz,1)}
+/* pointing at a quotation on a board used to turn it cream on cream */
+:is(.board,.ls-b) .iq:is(:hover,:focus-visible){background:color-mix(in oklab,var(--board-ink),transparent 84%);color:inherit}
+p.board-q{padding-left:0}.bingo-cell{overflow-wrap:break-word;hyphens:manual;font-size:clamp(.8rem,1.5cqi,1.95rem)}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -8599,6 +8611,23 @@ const FOLLOW=[
  see:"Stave 1 has {1}. Scrooge keeps his office door open to watch his clerk, and double-locks himself in at night. In Stave 5 he passes Fred’s door “a dozen times, before he had the courage to go up and knock”."}
 ];
 
+/* FREEZE FRAME (Classroom, features/freeze.js): one second of the story for a group to build with their bodies. m the moment; at, the second to stop on;
+   who: [a character's id or "" for somebody else, the name, how they stand]; extra, an object for one more person to be, and what to ask it; tap, a question
+   for the person whose shoulder is tapped; change, one thing to alter and what a good answer notices; line, a bank quotation to read over the picture. */
+const FREEZE=[
+{m:"1.1",at:"Bob holds his hands to the candle, and Scrooge looks up.",who:[["scrooge","Scrooge","At his desk. The door is open so that he can watch his clerk."],["bob","Bob Cratchit","At a high desk in the next room, cold, trying not to be noticed."]],extra:["The coal-box","Scrooge keeps you in his room. What have you heard Bob say about you?"],tap:"What do you want to say, and why don’t you say it?",change:["Move Scrooge one step nearer to Bob. What happens to the picture?","Bob seems smaller. Dickens keeps an open door between them, so Bob can be watched without being spoken to."],line:"q07"},
+{m:"1.3",at:"One visitor holds out a pen, and Scrooge does not take it.",who:[["scrooge","Scrooge","Turning back to his work. Where are his hands?"],["collectors","The first visitor","Holding out the pen and the list. Still polite."],["collectors","The second visitor","Has just understood what sort of man this is."],["bob","Bob Cratchit","Listening through the open door."]],extra:["The list of names","Who has signed you so far, and what did they give?"],tap:"What did you expect him to say?",change:["Let Scrooge look one visitor in the eye. Is it harder to refuse?","In the novella he talks about prisons and workhouses, so that he never has to talk about people."],line:"q10"},
+{m:"1.5",at:"Scrooge drops to his knees in front of the Ghost.",who:[["marley","Marley’s Ghost","Weighed down. Which part of him does the chain pull on?"],["scrooge","Scrooge","On his knees, hands clasped in front of his face."]],extra:["The chain","As many people as you like. Each of you is one thing on it. Which thing, and what were you used for?"],tap:"What are you most afraid of at this second?",change:["Make Marley angry, then make him sorry. Which one is more frightening?","He has come to help. The pity in the scene comes from a ghost who knows it is too late for himself."],line:"q15"},
+{m:"2.2",at:"The Spirit touches Scrooge’s arm and points to the boy.",who:[["scrooge","The boy","Reading, close to a feeble fire. He cannot see anybody else."],["scrooge","Old Scrooge","Watching himself. How near does he dare to stand?"],["past","The Ghost of Christmas Past","One hand on Scrooge’s arm, one hand pointing."]],extra:["The book","Who is inside you, and why does the boy need them?"],tap:"What would you say to the boy, if he could hear you?",change:["Let old Scrooge kneel beside the boy. What do we see now?","They have the same face and the same loneliness. He is crying for the child, and for himself."],line:"q22"},
+{m:"2.4",at:"Fezziwig and Mrs Fezziwig lead the last dance.",who:[["fezziwig","Fezziwig","In the middle of a jump."],["","Mrs Fezziwig","His match in every way."],["scrooge","Young Scrooge","An apprentice, happy, in the middle of the crowd."],["scrooge","Old Scrooge","At the edge. His feet want to join in."]],extra:["The fiddler","You can see everybody. Who is having the best time?"],tap:"What would you do to keep this evening?",change:["Take Fezziwig out of the picture. What is left?","A warehouse with some people in it. One employer has made the difference."],line:"q29"},
+{m:"2.5",at:"Belle has finished speaking, and young Scrooge has not answered.",who:[["belle","Belle","In a mourning-dress. Still gentle, and quite sure."],["scrooge","Young Scrooge","Is he looking at her, or past her?"],["scrooge","Old Scrooge","He knows what is coming and cannot stop it."]],extra:["The golden idol","Belle says that you have taken her place. Whom are you standing next to?"],tap:"What is the one thing you nearly said?",change:["Turn young Scrooge to face the other way. Who has left whom?","She is the one who lets him go. The picture shows that he went first."],line:"q32"},
+{m:"3.3",at:"Bob lifts his glass to Mr Scrooge.",who:[["bob","Bob Cratchit","Glass up. He means it."],["mrsc","Mrs Cratchit","Her glass is lower than his."],["tim","Tiny Tim","Close to his father’s side, on a little stool."],["scrooge","Scrooge","In the room, and nobody can see him."]],extra:["The cup without a handle","You are one of the best things they own. What have you seen tonight?"],tap:"Say one word about Mr Scrooge.",change:["Put Scrooge in Mrs Cratchit’s eyeline. What would she do?","She says that she would give him a piece of her mind. Dickens lets Scrooge hear it, when he has no way to answer."],line:"q46"},
+{m:"3.6",at:"The Spirit opens his robe, and Scrooge steps back.",who:[["present","The Ghost of Christmas Present","Holding the robe open. Older than he was this morning."],["","Ignorance","The boy. Kneeling, holding on to the robe, scowling."],["","Want","The girl. Thin and ragged, and holding on just as hard."],["scrooge","Scrooge","He has started back. What are his hands doing?"]],extra:["The city","Stand behind them, with your back turned. What would make you look round?"],tap:"Who do you belong to?",change:["Make the children smile and hold out their hands. Why is it less powerful?","It would be easier to pity them and walk away. Dickens wants us to feel pity and fear together."],line:"q50"},
+{m:"4.3",at:"Joe undoes the bundle and finds the bed-curtains.",who:[["joe","Old Joe","On his knees, pulling out something large and dark."],["","The charwoman","Arms folded. Proud of herself."],["","The laundress","She has already sold her bundle. Now she wants to see this one."],["scrooge","Scrooge","Watching with disgust. He has not yet asked whose curtains they are."]],extra:["The bed-curtains","Where were you last night, and who was behind you?"],tap:"What did he ever do for you?",change:["Let one person look ashamed. Whose story does it become?","Nobody does. In this room it is only business, which is what Scrooge used to say."],line:"q58"},
+{m:"4.7",at:"Scrooge catches hold of the Spirit’s hand.",who:[["future","The Phantom","One hand pointing to the grave. No face, and no sound."],["scrooge","Scrooge","On his knees, holding on to that hand."]],extra:["The gravestone","Whose name is on you, and who has been to see you?"],tap:"Say the first word of a promise.",change:["Let the Phantom lower its hand. What has Scrooge won?","Nothing is certain. Dickens makes the hand tremble, and leaves Scrooge to hope."],line:"q67"},
+{m:"5.4",at:"Scrooge puts his face round the dining-room door.",who:[["scrooge","Scrooge","Only his head is in the room."],["fred","Fred","Half out of his chair."],["","Fred’s wife","In the corner. She has just had a shock."]],extra:["The empty chair","How many Christmases have you been kept for him?"],tap:"What do you hope will happen next?",change:["Shut the door again. How long is it before somebody opens it?","Fred means to ask him every year. All Scrooge ever had to do was come in."],line:"q74"},
+{m:"5.5",at:"Scrooge has just said that he is about to raise Bob’s salary.",who:[["scrooge","Scrooge","Off his stool, trying to keep a straight face."],["bob","Bob Cratchit","Backing away, and nearer to the ruler than he was."]],extra:["The ruler","What did Bob think of doing with you?"],tap:"What do you think is going to happen in the next five seconds?",change:["Hide Scrooge’s face from the class. Is it still funny?","We are in on the joke and Bob is not. His fear tells us what the last few years have been like."],line:"q75"}];
+
 /* Games content. WHOSAID: quote ids for Who said it? (speakers only, not the narrator). ORDER: Order the story, in the order it happened
    in Scrooge’s life and the order Dickens tells it. TRUEFALSE: claims with the reason. */
 const WHOSAID=["q08","q09","q10","q11","q13","q15","q16","q17","q20","q21","q22","q23","q24","q25","q26","q27","q28","q29","q30","q31","q32","q33","q37","q42","q44","q45","q46","q50","q51","q52","q55","q57","q58","q61","q62","q63","q64","q65","q66","q67","q68","q70","q71","q72","q73","q74","q75","q76"];
@@ -8816,6 +8845,7 @@ const HELP=[
 {id:"crier",g:"Finding your way",title:"Read this page to me",go:"act.1",body:[
 "Near the top of most pages there is a button with a bell on it. Press it, and the crier reads the page aloud. Each word lights up as he says it, so you can follow with your eyes. Pause him, send him back a paragraph, or slow him down. Tap any paragraph to hear that one. He leaves out closed sections and covered answers, so open what you want to hear. The voice comes from your own browser, and in Read he does the same with the novella."]},
 {id:"moment",g:"Teaching with it",title:"A moment on the board",go:"classroom",body:[
+"In Classroom, Freeze frame gives a group one second of the story to build with their bodies: a part for everybody, a question for whoever is tapped on the shoulder, and one thing to change. What comes next? puts a step of an essay on the board for a show of hands.",
 "In Classroom, A moment gives you a slide, a starter that needs nothing but the room, and one question worth the time, for each of the thirty-one moments. The answer and the usual muddle stay covered. Switch on Teacher notes in Step by step and the same notes stand beside the text."]},
 {id:"lesson",g:"Teaching with it",title:"A whole lesson",go:"lesson",body:[
 "Six lessons of fifty minutes, one for each stave and one on answering a question. Each has six steps on the board, and the words to read aloud are there too. An adult who has never read the novella can teach from it: the plan begins with what they need to know.",
@@ -8861,7 +8891,7 @@ const HELP=[
 {id:"settings",g:"Finding your way, and comfort",title:"Make it comfortable",go:"@settings",body:[
 "Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler, Calmer motion and Word help. Your choices are remembered on this device."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
-"Classroom puts one board on the screen at a time, sized for the back row. Board mode fills the screen with it, and a list at the top changes the board without leaving. Full screen, Copy text and Print sit beside it.",
+"Classroom puts one board on the screen at a time, sized for the back row. Board mode fills the screen, draws the board as large as will fit, and has a list at the top for changing it. Full screen, Copy text and Print sit beside it.",
 "Cold call asks about a character in five ways, from a plain fact to the writer’s reasons, and draws a seat number out of a hat. On the Debate line and the Hinge question, tap once for each hand; vote again after the discussion to see who has moved. Bingo prints thirty different cards.",
 "Line up a lesson puts boards in the order you want. In Board mode the arrow keys, or a clicker, uncover each answer and then move to the next board. After a Hinge question, each wrong answer has a line to say to whoever chose it, a moment to go back to and a second question.",
 "Two teams is a quiz for the whole class, Holly against Ivy. Set how far the class has read, and the questions follow."]},
@@ -17566,6 +17596,63 @@ ACT.ptBd=()=>{if(!V.clsPt)return;V.clsPt.on=V.clsPt.on?0:1;V.ptNew=1;bdRedraw();
 {const _n=ACT.clsNew;ACT.clsNew=b=>{if(b.dataset.k==="painter"){const L=ptAll(),i=V.clsPt?L.indexOf(V.clsPt.m):-1;V.clsPt={m:L[(i+1)%L.length],on:0}}_n(b)}}
 BOARDS.push(["painter","What is wrong here?"]);CLS_GROUPS[0][1].splice(3,0,"painter");
 {const _b=boardBody;boardBody=function(k){return k==="painter"?ptBoard():_b.apply(this,arguments)}}
+/* ================= CARRY IT ON =================
+   #write.carry: an essay in five sentences. The opening and the first paragraph are given; the pupil chooses how the next two paragraphs begin, and how the
+   essay ends, then reads the five together. CARRY and CARRY_WORDS in src/content/carry.js; the opening comes from OPENERS. A lamp is lit for each sentence
+   (ART.carry). Kept: notes.carry_text.<question>, the pupil’s own five sentences, and notes.carry_try.<question>.<step> at Stretch. */
+const CYL=typeof CARRY!=="undefined"?CARRY.filter(x=>PQ(x.pq)&&OPN.some(o=>o.pq===x.pq)):[];
+const CY_K=[["on","Carries the argument on"],["list","Starts a new list"],["off","Leaves the question"]],CY_E=[["on","Finishes the argument"],["list","Says the question again"],["off","Brings in something new"]];
+const CY_ASK=["How should the second paragraph begin?","How should the third paragraph begin?","How should the essay end?"],CY_L=["Opening","Paragraph 1","Paragraph 2","Paragraph 3","Ending"];
+const cyJ=t=>rich(t,{plain:true}).replace(/\{/g,'<span class="lp-j">').replace(/\}/g,"</span>");
+const cySt=()=>V.cy||(V.cy={i:Math.max(0,CYL.findIndex(x=>x.pq===wqid())),got:[],pick:null,show:{}});
+const cyOpen=x=>OPN.find(o=>o.pq===x.pq).ways.find(w=>w.k==="argue").t;
+WRITE_VIEWS.carry=()=>{if(!CYL.length)return `${head("Write","Carry it on","")}${empty("Not written yet")}`;
+  const T=cySt(),x=CYL[T.i],p=PQ(x.pq),n=T.got.length,end=n>=3,step=x.next[Math.min(n,2)],ord=shuffleStable([0,1,2],pkSeed(x.pq)+n*7),K=n===2?CY_E:CY_K,picked=T.pick!=null;
+  const lit=[1,1].concat(T.got.map(g=>g===0?1:.5));if(picked)lit.push(T.pick===0?1:.5);while(lit.length<5)lit.push(0);
+  const said=[cyOpen(x),x.p1].concat(x.next.slice(0,n).map(s=>s.o[0][0])),wait=S.show===3&&!picked&&!T.show[n]&&!end;
+  return `${head("Write","Carry it on","A list says ‘another example is …’. An argument uses the last paragraph to begin the next one. Build an essay in five sentences, and light the street as you go.")}
+  <div class="row"><label class="qf-f" for="cy-q"><span class="lab">Question</span><select id="cy-q" data-ch="cyQ">${CYL.map((y,k)=>`<option value="${k}"${k===T.i?" selected":""}>${esc(pqName(PQ(y.pq))+": "+pqText(PQ(y.pq),84))}</option>`).join("")}</select></label></div>
+  <section class="panel flat cy"><div class="cy-top"><div class="cy-pic">${ART.carry?ART.carry(lit,Math.min(4,end?4:n+(picked?2:1))):""}</div><p class="lp-pq">${rich(p.q)}</p></div>
+   <ol class="cy-s">${said.map((t,k)=>`<li><b>${CY_L[k]}</b><span>${cyJ(t)}</span></li>`).join("")}</ol>
+   ${end?`<div role="status"><h3 class="h3" id="cy-h" tabindex="-1">Read the five sentences aloud, one after another</h3><p>They make sense on their own, before a single quotation has been added. ${T.got.every(g=>g===0)?"You chose every join.":`You chose ${T.got.filter(g=>g===0).length} of the 3 joins.`} The underlined words are the ones that carry the argument.</p></div>
+    <div class="fd-n"><h3 class="lh">Now you</h3><p>Write five sentences of your own for this question, or for another. You may keep the opening and change the rest.</p>${ta("notes.carry_text."+x.pq,"Dickens suggests that …",7,"Your five sentences")}
+     ${fold("Words that carry an argument",`<dl class="cy-w">${CARRY_WORDS.map(([h,t])=>`<dt>${esc(h)}</dt><dd>${esc(t)}</dd>`).join("")}</dl>`)}<p class="note">Advice: AQA sets no form for an essay, and three paragraphs are only one way to do it.</p>
+     <div class="row">${T.i<CYL.length-1?`<button type="button" class="btn pri" data-act="cyGo" data-k="${T.i+1}">Next question</button>`:""}<button type="button" class="btn" data-act="cyGo" data-k="${T.i}">Start this one again</button>${goBtn("steps.essay."+x.pq,"Plan this question","sm")}</div></div>`
+   :`<div class="cy-ask">${slideArt(...step.m.split("."))}<div><h3 class="lh" id="cy-h" tabindex="-1">${CY_ASK[n]}</h3><p>You are going to <b>${esc(lpAt(step.m))}</b>.</p></div></div>
+    ${S.show===3?`<label class="lab" for="${fid("notes.carry_try."+x.pq+"."+n)}">Write yours first</label>${ta("notes.carry_try."+x.pq+"."+n,"Use the last sentence to begin this one.",2,"Your sentence")}`:""}
+    ${wait?`<div class="row"><button type="button" class="btn pri" data-act="cyShow">Show me three</button></div>`:`<div class="fd-w" role="group" aria-label="${CY_ASK[n]}">${ord.map(k=>{const [t,why]=step.o[k];return `<button type="button" class="opt fd-o${picked?(k===0?" right":T.pick===k?" wrong":""):""}" data-act="cyPick" data-k="${k}"${picked?" disabled":""}>${picked?`<b>${K[k][1]}</b>`:""}<span>${picked?cyJ(t):rich(t.replace(/[{}]/g,""),{plain:true})}</span>${picked?`<small>${rich(why,{plain:true})}</small>`:""}</button>`}).join("")}</div>`}
+    ${picked?`<div class="row" role="status"><button type="button" class="btn pri" data-act="cyOn" data-next>${n===2?"Read all five":"Carry on"}</button></div>`:""}`}</section>
+  ${nextStep([["Out of the extract","Find the next moment, and join it to this one.",`data-go="write.leap"`],["Whole essays","See the joins in a complete answer.",`data-go="essays"`]])}`};
+const cyRe=(sel,jump)=>{const y=scrollY;rerender();scrollTo(0,y);const e=$(sel);if(e){e.focus({preventScroll:true});const r=e.getBoundingClientRect();if(jump&&(r.top<70||r.bottom>innerHeight-40))e.scrollIntoView({block:"center"})}};
+ACT.cyPick=b=>{const T=cySt();if(T.pick!=null)return;T.pick=+b.dataset.k;toastQ(T.pick===0?"right":"wrong");cyRe('[data-act="cyOn"]')};
+ACT.cyOn=()=>{const T=cySt();T.got.push(T.pick);T.pick=null;cyRe("#cy-h",true)};
+ACT.cyShow=()=>{const T=cySt();T.show[T.got.length]=true;cyRe(".cy .fd-w .opt")};
+ACT.cyGo=b=>{V.cy={i:+b.dataset.k,got:[],pick:null,show:{}};rerender();scrollTo(0,0)};CH.cyQ=t=>{V.cy={i:+t.value,got:[],pick:null,show:{}};keepFocus("cy-q")};
+if(CYL.length){WRITE_CARDS.splice(WRITE_CARDS.findIndex(c=>c[0]==="leap")+1,0,["carry","Carry it on","How one paragraph leads to the next, so that an essay is not a list.",()=>true]);const g=WRITE_GROUPS[1][2];g.splice(g.indexOf("leap")+1,0,"carry")}
+/* ================= FREEZE FRAME, and WHAT COMES NEXT? =================
+   Two class boards. Freeze frame (FREEZE, src/content/freeze.js): one second of the story for a group to build, a part for everybody, a thought from whoever
+   is tapped on the shoulder, and one thing to change. What comes next? puts one step of Carry it on (CARRY) on the board for a show of hands. */
+const FZL=typeof FREEZE!=="undefined"?FREEZE:[];
+const frList=()=>{const f=clsFocus(),up=FZL.filter(x=>upOk({act:x.m.split(".")[0]})),l=up.filter(x=>f.k==="all"||(f.k==="person"?x.who.some(w=>w[0]===f.id):x.m[0]===String(f.id)));return l.length?l:up};
+function frBoard(){const L=frList();if(!L.length)return empty("Nothing to act yet");const x=L.find(y=>y.m===V.clsFr)||L[0];V.clsFr=x.m;const q=QUOTE(x.line),[n,k]=x.m.split(".");
+  return `<div class="frz"><div class="frz-l">${slideArt(n,k,"bd-pic")}<p class="board-sm">${esc(actLabel(n))}: ${esc(PRT[n].parts[k-1].t)}</p>${q?`<p class="frz-q">“${esc(q.text)}”</p>`:""}<p class="frz-t">A minute to build it</p>${clockHTML("frz",1)}<p class="row"><button type="button" class="btn" data-act="clsNew" data-k="freeze">Another moment</button></p></div>
+   <div><h3 class="board-big frz-at">${esc(x.at)}</h3><p>Build this second with your bodies. No talking once it is still.</p>
+   <ul class="frz-w">${x.who.map(([id,name,how])=>`<li>${id&&faceArt(id)?`<span class="frz-f" aria-hidden="true">${faceArt(id)}</span>`:`<span class="frz-f none" aria-hidden="true"></span>`}<div><b>${esc(name)}</b> ${esc(how)}</div></li>`).join("")}<li class="frz-x"><span class="frz-f none" aria-hidden="true"></span><div><b>${esc(x.extra[0])}</b> One more in your group? ${hold(esc(x.extra[1]))}</div></li></ul>
+   <dl class="bd-qa"><div><dt>Tap a shoulder, and ask</dt><dd>${hold(esc(x.tap))}</dd></div><div><dt>Now change one thing</dt><dd>${hold(esc(x.change[0]))}</dd></div><div><dt>What it shows</dt><dd>${hold(rich(x.change[1],{plain:true}))}</dd></div></dl></div></div>`}
+/* one join from an essay in five sentences: three ways on, a show of hands, then the reasons */
+const nxAll=()=>CYL.flatMap((x,i)=>x.next.map((s,j)=>[i,j]).filter(([,j])=>upOk({act:x.next[j].m.split(".")[0]})&&upOk({act:OPN.find(o=>o.pq===x.pq).m.split(".")[0]})));
+function nxBoard(){const A=nxAll();if(!A.length)return empty("Read on a little first");const at=A.find(a=>V.clsNx&&a[0]===V.clsNx[0]&&a[1]===V.clsNx[1])||A[0];V.clsNx=at;
+  const [i,j]=at,x=CYL[i],s=x.next[j],ord=shuffleStable([0,1,2],pkSeed(x.pq)+j*7+3),K=j===2?CY_E:CY_K,last=j===0?x.p1:x.next[j-1].o[0][0],key="nx."+i+"."+j,v=bdVotes(key,3);
+  return `<div class="nx"><p class="board-sm">${rich(PQ(x.pq).q)}</p><p class="nx-l">${j===0?"Paragraph 1 begins:":j===1?"Paragraph 2 begins:":"Paragraph 3 begins:"} <span>${rich(last.replace(/[{}]/g,""),{plain:true})}</span></p>
+   <h3 class="board-big">${j===2?"Which ending finishes the argument?":"Which sentence should come next?"}</h3>
+   <ol class="nx-o">${ord.map((o,p)=>`<li><button type="button" class="nx-v" data-act="nxVote" data-k="${key}" data-p="${p}" aria-label="One more hand for ${"ABC"[p]}"><b>${"ABC"[p]}</b><span>${v.n[p]||""}</span></button><div><p>${rich(s.o[o][0].replace(/[{}]/g,""),{plain:true})}</p><p class="nx-r">${hold(`<b>${K[o][1]}.</b> ${rich(s.o[o][1],{plain:true})}`)}</p></div></li>`).join("")}</ol>
+   <p class="row"><button type="button" class="btn pri" data-act="clsNew" data-k="next">Another one</button>${bdUndo(key,v)}${goBtn("write.carry","Carry it on")}</p><p class="note">Tap a letter once for each hand. Then uncover the reasons.</p></div>`}
+ACT.nxVote=b=>{const v=bdVotes(b.dataset.k,3),p=+b.dataset.p;v.n[p]++;v.log.push(p);const y=scrollY;rerender();scrollTo(0,y);const e=$(`.nx-v[data-p="${p}"]`);if(e)e.focus({preventScroll:true})};
+{const _n=ACT.clsNew;ACT.clsNew=b=>{const k=b.dataset.k;if(k==="freeze"){const L=frList(),i=L.findIndex(x=>x.m===V.clsFr);V.clsFr=(L[(i+1)%L.length]||{}).m}
+  if(k==="next"){const A=nxAll(),i=A.findIndex(a=>V.clsNx&&a[0]===V.clsNx[0]&&a[1]===V.clsNx[1]);V.clsNx=A[(i+4)%A.length]}_n(b)}}
+if(FZL.length){BOARDS.push(["freeze","Freeze frame"]);{const g=CLS_GROUPS[1][1];g.splice(g.indexOf("voice")+1,0,"freeze")}}
+if(CYL.length){BOARDS.push(["next","What comes next?"]);{const g=CLS_GROUPS[1][1];g.splice(g.indexOf("pastq")+1,0,"next")}}
+{const _b=boardBody;boardBody=function(k){return k==="freeze"?frBoard():k==="next"?nxBoard():_b.apply(this,arguments)}}
 /* ================= A RUN OF BOARDS =================
    Classroom: line up the boards for a lesson, then run them in Board mode from the arrow keys or a clicker. Forward uncovers the next answer, or shows the answer to a hinge
    question, and then goes to the next board. Back covers an answer up again, or goes back a board. The order is kept in U.notes.cls_run, on this computer. */
@@ -17594,6 +17681,21 @@ function brStep(d){const q=brSeq(),i=q.indexOf(V.cls),C=$$("#board .cover");
   else{const c=C.filter(x=>x.classList.contains("shown")).pop();if(c){c.classList.remove("shown");return}if(i>0)brTo(q[i-1])}}
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="classroom"||R.dataset.boardmode===undefined||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
   const d=e.key==="ArrowRight"||e.key==="PageDown"?1:e.key==="ArrowLeft"||e.key==="PageUp"?-1:0;if(d){e.preventDefault();brStep(d)}});
+/* ================= THE BOARD FILLS THE SCREEN =================
+   In Board mode and Full screen, each class board is drawn at the largest size that fits without scrolling. It only changes size for a new board, or when something no longer fits,
+   so the writing does not jump about as answers are given. Below the smallest size the board scrolls, because words nobody can read are no use at the back. */
+const BF_MIN=.8,BF_MAX=1.6;let bfNow=null;
+const bfOn=()=>ROUTE.v==="classroom"&&(R.dataset.boardmode!==undefined||!!(document.fullscreenElement&&document.fullscreenElement.id==="board"));
+function boardFit(fresh){const b=$("#board");if(!b)return;if(!bfOn()){b.style.removeProperty("--bfz");bfNow=null;return}
+  const full=document.fullscreenElement===b,H=full?innerHeight:innerHeight-54,set=z=>b.style.setProperty("--bfz",z.toFixed(3));
+  const fits=z=>{set(z);return b.offsetHeight<=H+1&&b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1};
+  const key=V.cls+"."+innerWidth+"."+innerHeight+"."+full;if(!fresh&&bfNow&&bfNow.key===key&&fits(bfNow.z))return;
+  let lo=BF_MIN,hi=!fresh&&bfNow&&bfNow.key===key?bfNow.z:BF_MAX;if(fits(hi))lo=hi;else for(let i=0;i<6;i++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}set(lo);bfNow={key,z:lo}}
+{const _a=AFTER.classroom;AFTER.classroom=(a,b)=>{if(_a)_a(a,b);boardFit()}}
+{const _m=ACT.clsBoardMode;ACT.clsBoardMode=b=>{_m(b);boardFit(1)}}
+{const _n=ACT.clsNew;ACT.clsNew=b=>{bfNow=null;_n(b)}}
+addEventListener("resize",()=>boardFit());document.addEventListener("fullscreenchange",()=>boardFit(1));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setTimeout(()=>boardFit(1))});
 /* ================= A WHOLE LESSON =================
    #lesson            six lessons of fifty minutes, one for each stave and one on answering a question (LESSONS, src/content/lessons.js)
    #lesson.<n>        the plan: what an adult who has never read the novella needs, the six steps, and a page to print
@@ -17696,39 +17798,6 @@ AFTER.sheets=shFit;window.addEventListener("resize",()=>{if(ROUTE.v==="sheets")s
 CH.shW=t=>{const k=ROUTE.a;go("sheets."+k+(t.value?"."+t.value:""));setTimeout(()=>{const e=$("#sh-w");if(e)e.focus({preventScroll:true})},40)};
 ACT.shNew=()=>{V.shSeed=1+Math.floor(Math.random()*9999);rerender()};
 {const _c=VIEWS.classroom;VIEWS.classroom=(a,b)=>_c(a,b).replace("</div></div><div class=\"row cls-tools\">",()=>`${goBtn("sheets","Sheets to print","sm")}</div></div><div class="row cls-tools">`)}
-/* ================= CARRY IT ON =================
-   #write.carry: an essay in five sentences. The opening and the first paragraph are given; the pupil chooses how the next two paragraphs begin, and how the
-   essay ends, then reads the five together. CARRY and CARRY_WORDS in src/content/carry.js; the opening comes from OPENERS. A lamp is lit for each sentence
-   (ART.carry). Kept: notes.carry_text.<question>, the pupil’s own five sentences, and notes.carry_try.<question>.<step> at Stretch. */
-const CYL=typeof CARRY!=="undefined"?CARRY.filter(x=>PQ(x.pq)&&OPN.some(o=>o.pq===x.pq)):[];
-const CY_K=[["on","Carries the argument on"],["list","Starts a new list"],["off","Leaves the question"]],CY_E=[["on","Finishes the argument"],["list","Says the question again"],["off","Brings in something new"]];
-const CY_ASK=["How should the second paragraph begin?","How should the third paragraph begin?","How should the essay end?"],CY_L=["Opening","Paragraph 1","Paragraph 2","Paragraph 3","Ending"];
-const cyJ=t=>rich(t,{plain:true}).replace(/\{/g,'<span class="lp-j">').replace(/\}/g,"</span>");
-const cySt=()=>V.cy||(V.cy={i:Math.max(0,CYL.findIndex(x=>x.pq===wqid())),got:[],pick:null,show:{}});
-const cyOpen=x=>OPN.find(o=>o.pq===x.pq).ways.find(w=>w.k==="argue").t;
-WRITE_VIEWS.carry=()=>{if(!CYL.length)return `${head("Write","Carry it on","")}${empty("Not written yet")}`;
-  const T=cySt(),x=CYL[T.i],p=PQ(x.pq),n=T.got.length,end=n>=3,step=x.next[Math.min(n,2)],ord=shuffleStable([0,1,2],pkSeed(x.pq)+n*7),K=n===2?CY_E:CY_K,picked=T.pick!=null;
-  const lit=[1,1].concat(T.got.map(g=>g===0?1:.5));if(picked)lit.push(T.pick===0?1:.5);while(lit.length<5)lit.push(0);
-  const said=[cyOpen(x),x.p1].concat(x.next.slice(0,n).map(s=>s.o[0][0])),wait=S.show===3&&!picked&&!T.show[n]&&!end;
-  return `${head("Write","Carry it on","A list says ‘another example is …’. An argument uses the last paragraph to begin the next one. Build an essay in five sentences, and light the street as you go.")}
-  <div class="row"><label class="qf-f" for="cy-q"><span class="lab">Question</span><select id="cy-q" data-ch="cyQ">${CYL.map((y,k)=>`<option value="${k}"${k===T.i?" selected":""}>${esc(pqName(PQ(y.pq))+": "+pqText(PQ(y.pq),84))}</option>`).join("")}</select></label></div>
-  <section class="panel flat cy"><div class="cy-top"><div class="cy-pic">${ART.carry?ART.carry(lit,Math.min(4,end?4:n+(picked?2:1))):""}</div><p class="lp-pq">${rich(p.q)}</p></div>
-   <ol class="cy-s">${said.map((t,k)=>`<li><b>${CY_L[k]}</b><span>${cyJ(t)}</span></li>`).join("")}</ol>
-   ${end?`<div role="status"><h3 class="h3" id="cy-h" tabindex="-1">Read the five sentences aloud, one after another</h3><p>They make sense on their own, before a single quotation has been added. ${T.got.every(g=>g===0)?"You chose every join.":`You chose ${T.got.filter(g=>g===0).length} of the 3 joins.`} The underlined words are the ones that carry the argument.</p></div>
-    <div class="fd-n"><h3 class="lh">Now you</h3><p>Write five sentences of your own for this question, or for another. You may keep the opening and change the rest.</p>${ta("notes.carry_text."+x.pq,"Dickens suggests that …",7,"Your five sentences")}
-     ${fold("Words that carry an argument",`<dl class="cy-w">${CARRY_WORDS.map(([h,t])=>`<dt>${esc(h)}</dt><dd>${esc(t)}</dd>`).join("")}</dl>`)}<p class="note">Advice: AQA sets no form for an essay, and three paragraphs are only one way to do it.</p>
-     <div class="row">${T.i<CYL.length-1?`<button type="button" class="btn pri" data-act="cyGo" data-k="${T.i+1}">Next question</button>`:""}<button type="button" class="btn" data-act="cyGo" data-k="${T.i}">Start this one again</button>${goBtn("steps.essay."+x.pq,"Plan this question","sm")}</div></div>`
-   :`<div class="cy-ask">${slideArt(...step.m.split("."))}<div><h3 class="lh" id="cy-h" tabindex="-1">${CY_ASK[n]}</h3><p>You are going to <b>${esc(lpAt(step.m))}</b>.</p></div></div>
-    ${S.show===3?`<label class="lab" for="${fid("notes.carry_try."+x.pq+"."+n)}">Write yours first</label>${ta("notes.carry_try."+x.pq+"."+n,"Use the last sentence to begin this one.",2,"Your sentence")}`:""}
-    ${wait?`<div class="row"><button type="button" class="btn pri" data-act="cyShow">Show me three</button></div>`:`<div class="fd-w" role="group" aria-label="${CY_ASK[n]}">${ord.map(k=>{const [t,why]=step.o[k];return `<button type="button" class="opt fd-o${picked?(k===0?" right":T.pick===k?" wrong":""):""}" data-act="cyPick" data-k="${k}"${picked?" disabled":""}>${picked?`<b>${K[k][1]}</b>`:""}<span>${picked?cyJ(t):rich(t.replace(/[{}]/g,""),{plain:true})}</span>${picked?`<small>${rich(why,{plain:true})}</small>`:""}</button>`}).join("")}</div>`}
-    ${picked?`<div class="row" role="status"><button type="button" class="btn pri" data-act="cyOn" data-next>${n===2?"Read all five":"Carry on"}</button></div>`:""}`}</section>
-  ${nextStep([["Out of the extract","Find the next moment, and join it to this one.",`data-go="write.leap"`],["Whole essays","See the joins in a complete answer.",`data-go="essays"`]])}`};
-const cyRe=(sel,jump)=>{const y=scrollY;rerender();scrollTo(0,y);const e=$(sel);if(e){e.focus({preventScroll:true});const r=e.getBoundingClientRect();if(jump&&(r.top<70||r.bottom>innerHeight-40))e.scrollIntoView({block:"center"})}};
-ACT.cyPick=b=>{const T=cySt();if(T.pick!=null)return;T.pick=+b.dataset.k;toastQ(T.pick===0?"right":"wrong");cyRe('[data-act="cyOn"]')};
-ACT.cyOn=()=>{const T=cySt();T.got.push(T.pick);T.pick=null;cyRe("#cy-h",true)};
-ACT.cyShow=()=>{const T=cySt();T.show[T.got.length]=true;cyRe(".cy .fd-w .opt")};
-ACT.cyGo=b=>{V.cy={i:+b.dataset.k,got:[],pick:null,show:{}};rerender();scrollTo(0,0)};CH.cyQ=t=>{V.cy={i:+t.value,got:[],pick:null,show:{}};keepFocus("cy-q")};
-if(CYL.length){WRITE_CARDS.splice(WRITE_CARDS.findIndex(c=>c[0]==="leap")+1,0,["carry","Carry it on","How one paragraph leads to the next, so that an essay is not a list.",()=>true]);const g=WRITE_GROUPS[1][2];g.splice(g.indexOf("leap")+1,0,"carry")}
 /* ================= THE STORY IN TWO MINUTES =================
    #recap.<stave>: a stave again before a lesson, a test or the next stave. Its slides with one sentence each; then three of its lines with a word
    missing (GAPLINES), one Who said it?, one Which came first? and one True or false. Made from what is already here, a new set every day.
