@@ -92,7 +92,7 @@ mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m)
 .lens-key li{display:inline-flex;align-items:center;gap:6px}
 .ic-lens5{width:1.2em;height:1.2em;vertical-align:-.22em}
 /* search: a typed index */
-#sdlg .inp{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:1.1rem}
+#sdlg .inp{font-size:1.1rem}
 .sres{display:grid;gap:2px;margin-top:10px}.sres button{display:flex;gap:10px;text-align:left;background:none;border:0;border-bottom:1px dotted var(--rule-2);padding:9px 2px;min-height:44px;color:var(--ink)}
 .sres button:hover{background:var(--hl)}
 .sres .k{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.8rem);color:var(--port);min-width:5.5em}.sres .s{display:block;color:var(--muted);font-size:max(var(--fs-min,0px),.86rem)}

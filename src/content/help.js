@@ -6,7 +6,7 @@ const HELP=[
 {id:"steps",g:"Start here",title:"Go step by step",go:"steps",body:[
 "A calmer route through the novella for grades 4 and 5: five short steps from the story to a paragraph, in plain English, with sentence starters, Hear it and three ticks to keep each step. The stairs button in the bar opens it; press it again to return to the full guide."]},
 {id:"search",g:"Start here",title:"Find anything",body:[
-"Search (or the / key) finds any quotation, person, term or page in this guide. Press Enter to open the top result."]},
+"Search (or the / key) finds any quotation, person, term, game or page in this guide, and it can cope with a spelling that is a letter or two out. Press Enter to open the top result."]},
 {id:"trail",g:"Start here",title:"Retrace your steps",body:[
 "The row at the top of each page, Your trail, lists the pages you have just opened. Tap one to go back to the same place on that page. It lasts until you close the tab."]},
 {id:"start",g:"Start here",title:"Three first moves",body:[

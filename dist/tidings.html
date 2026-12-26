@@ -826,7 +826,7 @@ mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m)
 .lens-key li{display:inline-flex;align-items:center;gap:6px}
 .ic-lens5{width:1.2em;height:1.2em;vertical-align:-.22em}
 /* search: a typed index */
-#sdlg .inp{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:1.1rem}
+#sdlg .inp{font-size:1.1rem}
 .sres{display:grid;gap:2px;margin-top:10px}.sres button{display:flex;gap:10px;text-align:left;background:none;border:0;border-bottom:1px dotted var(--rule-2);padding:9px 2px;min-height:44px;color:var(--ink)}
 .sres button:hover{background:var(--hl)}
 .sres .k{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.8rem);color:var(--port);min-width:5.5em}.sres .s{display:block;color:var(--muted);font-size:max(var(--fs-min,0px),.86rem)}
@@ -5084,6 +5084,29 @@ html[data-calm] :is(.rs-slip,.rs-who){animation:none!important}@media (prefers-r
 .rs-mine{list-style:none;margin:10px auto 18px;padding:0;display:grid;gap:8px;max-width:720px}.rs-mine li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;max-width:none}.rs-mine .opt{flex:1 1 320px;text-align:left}.rs-mine .on .opt{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 @media (max-width:640px){.rs-t{padding:12px 14px}}
 
+/* ROUND TWENTY-FIVE: the phone. The top of every page is shorter, so that the page itself begins on the first screen */
+@media (max-width:640px){
+ /* where a page has its own row of tabs, that row is enough: the trail is still in My notebook */
+ .crumbs:has(+.subnav:not([hidden])){display:none!important}.crumbs:has(+.subnav:not([hidden]))+.subnav{padding-top:10px!important}.mast:has(.yr:not([hidden]))~.crumbs:has(+.subnav:not([hidden]))+.subnav{padding-top:26px!important}
+ .subnav{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}.subnav::-webkit-scrollbar{display:none}.subnav button{flex:none;white-space:nowrap}
+ html:not([data-view="home"]):not([data-view="steps"]) main{padding-top:14px!important}
+ .view>.head:not(.sbhead){margin:6px 0 12px!important;padding:0}.view>.head:not(.sbhead)>.h2{padding-right:40px;margin-bottom:0}
+ .view>.head.has-art{display:block}.view>.head.has-art>.page-art{float:right;width:34px!important;margin:4px 44px 0 8px!important}.view>.head.has-art>.h2{padding-right:0}
+ .view>.head>.lede{margin:6px 0 0;font-size:1rem;line-height:1.45;clear:none}
+ .bm-go{min-height:32px;margin:2px 0 0;padding:2px 0;border:0;background:none;text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:.22em}
+ .ribbon-mark{margin-top:6px}
+ /* the small hidden scrap sits after the crier's button, never on top of the words */
+ .view>.head{position:relative}.view>.head:not(.sbhead):has(>.scrap-wrap){padding-bottom:0!important}.view>.head:not(.sbhead)>.scrap-wrap{position:static!important;display:inline-block;margin-left:12px;vertical-align:middle}.view>.head:not(.sbhead) .scrap-note{top:100%;right:0}
+ .rd-pk-n{text-align:center!important;padding-inline:0!important}
+ /* the title page: a smaller door, so that the way in is on the first screen */
+ #v-home .bk-title{padding:32px 14px 18px}#v-home .bk-title .ribbon{width:24px;height:36px;right:18px}#v-home .bk-title .ribbon svg{width:18px;margin:0 auto;display:block}#v-home .bk-title .knock-btn{min-width:26px;min-height:26px}#v-home .bk-title .bk-door{width:120px!important;margin-inline:auto}#v-home .bk-title :is(.tp-prose,.pg-play){display:none}#v-home .bk-title .home-title{font-size:clamp(1.3rem,6.4vw,1.75rem)!important;padding:0;white-space:nowrap;margin-bottom:6px}#v-home .bk-title .tp-by{margin-bottom:10px}#v-home .bk-title .tp-meta{margin:0 44px}#v-home .bk-title .lamp{position:absolute;right:20px;bottom:18px;margin:0}#v-home .bk-title{position:relative}
+}
+/* Search: a small picture where there is one, the words found marked, and somewhere to start */
+.sres .s-i{flex:none;display:grid;place-items:center;width:34px;height:34px}.s-i :is(span,figure,svg),.s-go .s-i :is(span,figure,svg){display:block;width:100%!important;height:100%!important;min-width:0;margin:0}.sres mark{background:none;color:inherit;border-bottom:2px solid var(--gilt);padding:0}
+.sres .k{flex:none;padding-top:2px;width:8.4em}.sres .s-try{margin:4px 0 8px}.sres .s-did{margin:10px 0}.s-go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sres .s-go button{align-items:center;border:1px solid var(--rule-2);border-radius:2px;background:var(--card);padding:8px 10px}@media (max-width:520px){.s-go{grid-template-columns:1fr 1fr}.sres>button{flex-wrap:wrap;column-gap:8px;row-gap:0}.sres>button>.k{width:100%;padding:0}.sres>button>span:last-child{flex:1 1 0;min-width:0}}
+/* the box stays where it is while the list below it grows and shrinks */
+#sdlg[open]{margin-top:min(9vh,72px);max-height:calc(100vh - min(9vh,72px) - 16px)}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -8491,7 +8514,7 @@ const HELP=[
 {id:"steps",g:"Start here",title:"Go step by step",go:"steps",body:[
 "A calmer route through the novella for grades 4 and 5: five short steps from the story to a paragraph, in plain English, with sentence starters, Hear it and three ticks to keep each step. The stairs button in the bar opens it; press it again to return to the full guide."]},
 {id:"search",g:"Start here",title:"Find anything",body:[
-"Search (or the / key) finds any quotation, person, term or page in this guide. Press Enter to open the top result."]},
+"Search (or the / key) finds any quotation, person, term, game or page in this guide, and it can cope with a spelling that is a letter or two out. Press Enter to open the top result."]},
 {id:"trail",g:"Start here",title:"Retrace your steps",body:[
 "The row at the top of each page, Your trail, lists the pages you have just opened. Tap one to go back to the same place on that page. It lasts until you close the tab."]},
 {id:"start",g:"Start here",title:"Three first moves",body:[
@@ -13083,6 +13106,8 @@ document.addEventListener("keydown",e=>{const d=$("#dlg");if(!d||!d.open||/input
   d.addEventListener("click",e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
   d.addEventListener("close",()=>{if(id==="dlg"){V.exId=null;const o=V.exOpener;V.exOpener=null;if(o&&o.isConnected&&o.getClientRects().length)try{o.focus()}catch(e){}}})});
 /* ================= SEARCH ================= */
+/* Every page, person, line, moment, method, game and tool, and the whole text of the novella. The best fit comes first; a word that is not found
+   is tried again with one or two letters put right. */
 let INDEX=[];
 function buildIndex(){
   INDEX=[];
@@ -13106,19 +13131,53 @@ function buildIndex(){
   SBQ.forEach(q=>INDEX.push({k:"Step",t:"Quotation: "+String(q.quote||"").slice(0,60),s:String(q.say||"").slice(0,120),go:"steps.quotes."+q.qid}));
   TXT.forEach(t=>t.p.forEach((p,k)=>INDEX.push({k:"In the text",t:"",h:p,s:actLabel(t.n)+", "+t.title,go:"read."+t.n,a:t.n})));
   SBPE.forEach(p=>INDEX.push({k:"Step",t:"Character: "+whoName(p.id),s:String(p.who||"").slice(0,120),go:"steps.people."+p.id}));
+  indexTools();SWORDS=null;
 }
-ACT.openSearch=()=>{const d=$("#sdlg");d.innerHTML=`<div class="dlg-top"><h2 class="h2s">Search</h2><button type="button" class="x" data-act="closeS">Close</button></div><input class="inp" id="s-in" data-in="search" placeholder="A character, a line, a method…" autocomplete="off" aria-label="Search" style="margin-top:12px"><div class="sres" id="s-res" role="list"></div>`;openDlg(d);setTimeout(()=>{const i=$("#s-in");i&&i.focus()},20)};
+/* the games, the writing tools and the pieces that have a page but no tab of their own; they are listed by files that load after this one, so
+   they are read when the index is built */
+function indexTools(){const add=(k,t,s,go,pic)=>{const was=INDEX.find(x=>x.go===go&&x.t===t);if(was)Object.assign(was,{k,s,pic});else INDEX.push({k,t,s,go,pic})};
+  gameCards.forEach(([k,t,d,ok])=>{let on=false;try{on=ok()}catch(e){}if(on)add("Game",t,d,"games."+k,["game",k])});
+  if(typeof WRITE_CARDS!=="undefined")WRITE_CARDS.forEach(([k,t,d,ok])=>{if(ok())add("Writing",t,d,"write."+k,["write",k])});
+  Object.keys(PRT).forEach(n=>arr(PRT[n].parts).forEach((m,i)=>INDEX.push({k:"Moment",t:m.t,s:actLabel(n)+", part "+(i+1),go:"read."+n+".p"+(i+1),a:+n})));
+  if(typeof HELP!=="undefined")HELP.forEach(h=>INDEX.push({k:"Help",t:h.title,s:arr(h.body).join(" ").replace(/<[^>]+>/g,"").slice(0,150),go:h.go||"help"}));
+  if(typeof BOARDS!=="undefined"){const c=INDEX.find(x=>x.go==="classroom");if(c)c.s="Boards for the front of the room: "+BOARDS.map(b=>b[1]).join(", ")}
+  INDEX.forEach(x=>{const go=String(x.go||""),m=/^(person|idea)\.(\w+)$/.exec(go);if(m)x.pic=[m[1]==="person"?"face":"idea",m[2]];x.n=sNorm(x.t);x.m=sNorm(x.s+" "+(x.h||""))})}
+/* capitals, accents and the two kinds of apostrophe make no difference */
+const sNorm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘']/g,"").replace(/[^a-z0-9]+/g," ").trim();
+/* how well an entry fits: the whole title, its beginning, a word in it, then what is said about it; the text of the novella comes last */
+function sScore(x,q,words){const W=" "+x.n,all=words.every(w=>W.includes(" "+w)||x.n.includes(w));let v=x.n===q?100:x.n.startsWith(q)?80:(W+" ").includes(" "+q)?66:all?50:words.every(w=>(x.n+" "+x.m).includes(w))?24:0;
+  if(!v)return 0;return v+({Page:9,Character:16,Theme:8,Game:7,Writing:7,Tool:6,Quotation:5,Moment:5,Context:4,Term:4}[x.k]||(x.h?-14:0))}
+/* one letter wrong, missing, extra or swapped counts as one step */
+function sSteps(a,b){if(Math.abs(a.length-b.length)>2)return 9;const D=[];for(let i=0;i<=a.length;i++){D[i]=[i];for(let j=1;j<=b.length;j++)D[i][j]=i?Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1),i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]?D[i-2][j-2]+1:99):j}return D[a.length][b.length]}
+let SWORDS=null;
+function sGuess(words){if(!SWORDS){const c={};INDEX.forEach(x=>(x.n+" "+(x.h?"":x.m)).split(" ").forEach(w=>{if(w.length>3)c[w]=(c[w]||0)+(x.h?1:4)}));INDEX.forEach(x=>{if(x.h)x.m.split(" ").forEach(w=>{if(w.length>3)c[w]=(c[w]||0)+1})});SWORDS=c}
+  let far=false;const out=words.map(w=>{if(w.length<4||SWORDS[w]||Object.keys(SWORDS).some(k=>k.startsWith(w)))return w;let b="",bs=9;const lim=w.length>6?2:1;for(const k in SWORDS){const d=sSteps(w,k);if(d<=lim&&(d<bs||(d===bs&&SWORDS[k]>(SWORDS[b]||0)))){b=k;bs=d}}if(b){far=true;return b}return w});return far?out.join(" "):""}
+/* a guess is written as the guide writes it, capitals and all */
+const sSpell=g=>{for(const x of INDEX){if(x.h||!(" "+x.n+" ").includes(" "+g+" "))continue;const m=new RegExp("(^|[^A-Za-z])("+g.split("").join("[’‘']?").replace(/ /g,"[^A-Za-z]+")+")(?![a-z])","i").exec(x.t);if(m)return m[2]}return g};
+const sPic=x=>{const p=x.pic;if(!p)return "";const a=p[0]==="face"?faceArt(p[1]):artOf(p[0],p[1]);return a?`<span class="s-i" aria-hidden="true">${a}</span>`:""};
+/* the words that were typed, marked where they are found */
+const sMark=(t,words)=>{let o=esc(t);if(!words.length)return o;const r=words.filter(w=>w.length>1).map(w=>w.split("").join("[’‘']?")).join("|");return r?o.replace(new RegExp("("+r+")(?![^&<]*;)","gi"),"<mark>$1</mark>"):o};
+function sFind(raw){const q=sNorm(raw),words=q.split(" ").filter(Boolean);if(!words.length)return {l:[],words};
+  const l=INDEX.filter(x=>x.a==null||frAllowed(x.a)).map(x=>[sScore(x,q,words),x]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]),seen=new Set(),out=[];
+  for(const [,x] of l){const k=(x.go||x.q)+"|"+x.n;if(seen.has(k))continue;seen.add(k);out.push(x);if(out.length>=30)break}return {l:out,words}}
+const sRow=(x,words)=>{let t=x.t;if(x.h){const i=Math.max(0,x.h.toLowerCase().search(new RegExp(words[0].split("").join("[’‘']?"))));const b=Math.max(0,i-40);t=(b?"…":"")+x.h.slice(b,b+110)+(b+110<x.h.length?"…":"")}
+  return `<button type="button" ${x.q?`data-act="searchQuote" data-q="${x.q}"`:`data-go="${x.go}"`} role="listitem"><span class="k">${esc(x.k)}</span>${sPic(x)}<span><span class="t">${sMark(t,words)}</span><span class="s">${sMark(x.s||"",words)}</span></span></button>`};
+/* before anything is typed: a few good places to go */
+const sStart=()=>{const pick=[["pastq","Past questions",["symbol","envelope"]],["games","Games",["game","quiz"]],["people","Characters",["symbol","hat"]],["ideas","Themes",["symbol","holly"]],["quotes","Quotations",["symbol","quill"]],["planner","Revision planner",["symbol","calendar"]]];
+  return `<p class="note s-try">Try a name (Fred), a line (prisons), a method (simile), a game or a page.</p><div class="s-go">${pick.map(([go,t,pic])=>`<button type="button" data-go="${go}">${sPic({pic})}<b>${t}</b></button>`).join("")}</div>`};
+ACT.openSearch=()=>{const d=$("#sdlg");d.innerHTML=`<div class="dlg-top"><h2 class="h2s">Search</h2><button type="button" class="x" data-act="closeS">Close</button></div><input class="inp" id="s-in" data-in="search" placeholder="A character, a line, a method, a game…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search" style="margin-top:12px"><p class="sr" role="status" id="s-n"></p><div class="sres" id="s-res" role="list">${sStart()}</div>`;openDlg(d);setTimeout(()=>{const i=$("#s-in");i&&i.focus()},20)};
 ACT.closeS=()=>$("#sdlg").close();
 ACT.searchQuote=b=>{$("#sdlg").close();openExplode(b.dataset.q)};
-IN.search=t=>{const q=t.value.trim().toLowerCase();const r=$("#s-res");if(!q){r.innerHTML="";return}
-  const words=q.split(/\s+/);const res=INDEX.filter(x=>{const h=(x.t+" "+x.s+" "+(x.h||"")).toLowerCase();return words.every(w=>h.includes(w))&&(x.a==null||frAllowed(x.a))}).slice(0,30).map(x=>{if(!x.h)return x;const i=x.h.toLowerCase().indexOf(words[0]),b=Math.max(0,i-40);return Object.assign({},x,{t:(b?"…":"")+x.h.slice(b,b+110)+(b+110<x.h.length?"…":"")})});
-  r.innerHTML=res.map(x=>`<button type="button" ${x.q?`data-act="searchQuote" data-q="${x.q}"`:`data-go="${x.go}"`} role="listitem"><span class="k">${esc(x.k)}</span><span><span class="t">${esc(x.t)}</span><span class="s">${esc(x.s)}</span></span></button>`).join("")||`<p class="note" style="padding:10px 0">No matches.</p>`};
+IN.search=t=>{const r=$("#s-res"),say=$("#s-n");if(!sNorm(t.value)){r.innerHTML=sStart();say.textContent="";return}
+  let f=sFind(t.value),note="";if(!f.l.length){const g=sGuess(f.words);if(g){f=sFind(g);if(f.l.length)note=`<p class="note s-did">Nothing for “${esc(t.value.trim())}”. Here is <b>${esc(sSpell(g))}</b>.</p>`}}
+  say.textContent=f.l.length?f.l.length+(f.l.length===30?" or more":"")+" found":"No matches";
+  r.innerHTML=note+(f.l.map(x=>sRow(x,f.words)).join("")||`<p class="note s-did">No matches. Try one word, or the beginning of it.</p>`)};
 /* Enter in the search box: a typed secret is checked (secrets.js), then the first result opens */
 document.addEventListener("keydown",e=>{
   if(e.key!=="Enter"||!e.target||e.target.id!=="s-in")return;
   const v=e.target.value;let hit=false;try{hit=eggType(v,true)}catch(x){console.error(x)}
   if(hit){e.preventDefault();$("#sdlg").close();return}
-  const f=$("#s-res button");if(f){e.preventDefault();f.click()}
+  const f=$("#s-res>button");if(f){e.preventDefault();f.click()}
 });
 /* ================= SHELL =================
    The small things every page shares: Your trail, the ribbon bookmark, focus and the live announcement when a page opens,
@@ -15091,11 +15150,13 @@ ACT.upShow=b=>{const u=UPG[GS.upg.i],cur=+nb("up."+u.id)||0,s=+b.dataset.s;nbSet
 ACT.upGo=b=>{GS.upg.i+=+b.dataset.d;rerender()};
 
 /* ---------- AO check: a scan for evidence of each objective, not a mark ---------- */
+/* a word may take a usual ending, but ‘may’ is not found in ‘Mayor’ */
+const AO_END="(?:s|es|d|ed|ing|al|ally|ly|ian|ians|n|ns|[’']s)?(?![a-z])";
 function aoScan(text){
   const t=String(text||""),low=t.toLowerCase(),words=wcount(t),sents=t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
   const quotes=[...t.matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].map(m=>m[1]);
-  const has=l=>arr(l).filter(w=>new RegExp("(^|[^a-z])"+w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low));
-  const terms=termList().map(x=>x.term).filter(x=>x&&!/^(novella|stave|extract|narrative|text)$/i.test(x)&&new RegExp("(^|[^a-z])"+x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low));
+  const has=l=>arr(l).filter(w=>new RegExp("(^|[^a-z])"+w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+AO_END,"i").test(low));
+  const terms=termList().map(x=>x.term).filter(x=>x&&!/^(novella|stave|extract|narrative|text)$/i.test(x)&&new RegExp("(^|[^a-z])"+x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+AO_END,"i").test(low));
   const long=sents.filter(x=>wcount(x)>40).length,lower=sents.filter(x=>/^[a-z]/.test(x)).length;
   return {words,sents:sents.length,quotes,inBank:quotes.filter(q=>!!bankFind(q)||inText(q)).length,hedge:has(AOC.hedge),effect:has(AOC.effect),ctx:has(AOC.context),link:has(AOC.link),terms,long,lower}}
 WRITE_VIEWS.check=()=>{
@@ -16848,7 +16909,7 @@ const dcMove=mv=>mv&&mv.now?`<div class="dc-eg"><p><b>Before</b> ${rich(mv.was)}
 const AW_K={q:"Quotation",h:"Tentative word",e:"What it does",t:"Method",c:"Context",l:"Link"};
 function awMarks(text,r){const t=String(text),hit=[],esc1=w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   for(const m of t.matchAll(/[“"«][^”"»]{2,}[”"»]/g))hit.push([m.index,m.index+m[0].length,"q"]);
-  [["h",r.hedge],["t",r.terms],["e",r.effect],["c",r.ctx],["l",r.link]].forEach(([k,l])=>l.forEach(w=>{for(const m of t.matchAll(new RegExp("(^|[^a-z])("+esc1(w)+"[a-z]*)","gi"))){const s=m.index+m[1].length;hit.push([s,s+m[2].length,k])}}));
+  [["h",r.hedge],["t",r.terms],["e",r.effect],["c",r.ctx],["l",r.link]].forEach(([k,l])=>l.forEach(w=>{for(const m of t.matchAll(new RegExp("(^|[^a-z])("+esc1(w)+AO_END+")","gi"))){const s=m.index+m[1].length;hit.push([s,s+m[2].length,k])}}));
   hit.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);let o="",at=0;const used=new Set();
   hit.forEach(([s,e,k])=>{if(s<at)return;o+=esc(t.slice(at,s))+`<mark class="aw-${k}">${esc(t.slice(s,e))}</mark>`;used.add(k);at=e});
   return `<div class="aw"><p class="aw-p">${o+esc(t.slice(at))}</p><p class="aw-key">${Object.keys(AW_K).filter(k=>used.has(k)).map(k=>`<mark class="aw-${k}">${AW_K[k]}</mark>`).join(" ")}</p></div>`}

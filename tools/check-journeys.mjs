@@ -1184,6 +1184,30 @@ const JOURNEYS = {
     ok(await n(".gend") === 1 && await n(".rs-mine .opt") === 5, "six resolutions, then one of your own"); await page.locator("#main .rs-mine .opt").nth(1).click(); await page.waitForTimeout(400);
     ok(JSON.parse(await store(page, "td-u-notes")).resolve_mine.k === "read", "and it is kept"); clean(errors); await ctx.close();
   },
+  async "round twenty-five: on a phone the page begins on the first screen"() {
+    const { ctx, page, errors } = await fresh(390); const late = [];
+    ok(await page.evaluate(() => [...document.querySelectorAll("#main .bk-btn, #main button")].find(b => /Begin the novella/i.test(b.textContent)).getBoundingClientRect().bottom + scrollY) < 800, "Begin the novella is on the first screen");
+    for (const r of ["people", "ideas", "context", "quotes", "glossary", "arcs", "write", "games", "soon", "exam", "extract", "pastq", "decode", "models", "organiser", "book", "planner"]) { await goto(page, r);
+      const y = await page.evaluate(() => { const h = document.querySelector("#main .view > .head"); let n = h && h.nextElementSibling; while (n && !n.getBoundingClientRect().height) n = n.nextElementSibling; return n ? Math.round(n.getBoundingClientRect().top + scrollY) : 9999; }); if (y > 510) late.push(r + " " + y); }
+    ok(!late.length, "the page itself starts by 510px" + (late.length ? ": not " + late.join(", ") : ""));
+    await goto(page, "act.1"); ok(await page.evaluate(() => { const s = document.querySelector("#main .scrap").getBoundingClientRect(), t = document.querySelector("#main .head .h2").getBoundingClientRect(); return s.top >= t.bottom - 2; }), "the hidden scrap is clear of the title");
+    await page.click("#main .scrap"); ok(await page.evaluate(() => { const n = document.querySelector("#main .scrap-note").getBoundingClientRect(); return n.left >= 0 && n.right <= innerWidth; }), "and its note fits the screen"); clean(errors); await ctx.close();
+  },
+  async "round twenty-five: Search finds every game and tool, and forgives a spelling"() {
+    const { ctx, page, errors } = await fresh(1280); const lost = [];
+    const cards = r => page.$$eval(`#main [data-go^="${r}."]`, l => l.map(e => [e.dataset.go, (e.querySelector("b,h3,.gt") || e).textContent.trim()]));
+    await goto(page, "games"); const all = await cards("games"); await goto(page, "write"); all.push(...await cards("write"));
+    for (let i = all.length; i--;) if (/\..*\./.test(all[i][0]) || all[i][1] === "Play") all.splice(i, 1); /* today’s own puzzle has a button, not a card */
+    await page.keyboard.press("/"); await page.waitForSelector("#s-in"); ok(await page.$$eval("#s-res .s-go button", l => l.length) === 6, "an empty search offers six places to go");
+    for (const [go, name] of all) { await page.fill("#s-in", name); if (!await page.$(`#s-res [data-go="${go}"]`)) lost.push(go + " " + name); }
+    ok(all.length > 40 && !lost.length, all.length + " games and tools found by name" + (lost.length ? ": not " + lost.join(", ") : ""));
+    const first = async q => { await page.fill("#s-in", q); return page.$eval("#s-res>button .t", e => e.textContent); };
+    ok(/Scrooge/.test(await first("scrooge")) && /^Character/i.test(await page.$eval("#s-res>button .k", e => e.textContent)), "a name finds the person first");
+    ok(/Cratchit/.test(await first("crachit")) && /Here is Cratchit/.test(await page.textContent(".s-did")), "a misspelt name is put right, and it says so");
+    ok(/Are there no prisons/.test(await first("are there no prisons")), "a line without its marks finds the quotation");
+    await page.fill("#s-in", "<img src=x>"); ok(!await page.$("#s-res img"), "nothing typed becomes part of the page");
+    await goto(page, "write.check"); await page.evaluate(() => { const d = document.getElementById("sdlg"); if (d.open) d.close(); }); clean(errors); await ctx.close();
+  },
   async "nothing is wider than the narrowest phone"() {
     const { ctx, page, errors } = await fresh(320); const wide = [];
     await goto(page, "games"); const games = await page.$$eval('#main [data-go^="games."]', l => l.map(e => e.dataset.go)); await goto(page, "write"); const write = await page.$$eval('#main [data-go^="write."]', l => l.map(e => e.dataset.go));

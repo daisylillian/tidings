@@ -48,7 +48,7 @@ const dcMove=mv=>mv&&mv.now?`<div class="dc-eg"><p><b>Before</b> ${rich(mv.was)}
 const AW_K={q:"Quotation",h:"Tentative word",e:"What it does",t:"Method",c:"Context",l:"Link"};
 function awMarks(text,r){const t=String(text),hit=[],esc1=w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   for(const m of t.matchAll(/[“"«][^”"»]{2,}[”"»]/g))hit.push([m.index,m.index+m[0].length,"q"]);
-  [["h",r.hedge],["t",r.terms],["e",r.effect],["c",r.ctx],["l",r.link]].forEach(([k,l])=>l.forEach(w=>{for(const m of t.matchAll(new RegExp("(^|[^a-z])("+esc1(w)+"[a-z]*)","gi"))){const s=m.index+m[1].length;hit.push([s,s+m[2].length,k])}}));
+  [["h",r.hedge],["t",r.terms],["e",r.effect],["c",r.ctx],["l",r.link]].forEach(([k,l])=>l.forEach(w=>{for(const m of t.matchAll(new RegExp("(^|[^a-z])("+esc1(w)+AO_END+")","gi"))){const s=m.index+m[1].length;hit.push([s,s+m[2].length,k])}}));
   hit.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);let o="",at=0;const used=new Set();
   hit.forEach(([s,e,k])=>{if(s<at)return;o+=esc(t.slice(at,s))+`<mark class="aw-${k}">${esc(t.slice(s,e))}</mark>`;used.add(k);at=e});
   return `<div class="aw"><p class="aw-p">${o+esc(t.slice(at))}</p><p class="aw-key">${Object.keys(AW_K).filter(k=>used.has(k)).map(k=>`<mark class="aw-${k}">${AW_K[k]}</mark>`).join(" ")}</p></div>`}
