@@ -132,6 +132,10 @@
 - ✓ The filters of the quotation bank in one row beside the street, folded on a phone (version 74)
 - ✓ Homework to set (`#homework`): a note to copy or print four to a page, links to the places it names, and a check question with its answer (version 75)
 - ✓ True or false opens on one stave from a link (`#games.tf.3`) (version 75)
+- ✓ Read the novella in pages: two at a time on a wide screen, turned by button, arrow key or swipe; Scroll is still there (version 76)
+- ✓ 54 questions beside the text (STOPS), each after its own paragraph, and an Options fold for the reader’s tools (version 76)
+- ✓ What readers have said: one reader at a time at a long table, with a candle for each one answered (version 76)
+- ✓ The six sentences beside six slides; a Contents group for a class; signposts no longer slide when pointed at (version 76)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 

@@ -94,4 +94,5 @@ npm run check          # build, then views, journeys and saved work
 | 72 | 26 Dec 2026 | 1798260984-6413 | More to play: 32 more True or false statements, one stave at a time if you like, with new sets for Strike a balance, Fold in the context and Another pair of eyes, and four new portraits |
 | 73 | 26 Dec 2026 | 1798261421-9dbc | A wreath of the eight themes: tie any two together and see how they meet. Small parts: eight people who are there for a page, and what the novella would lose without them |
 | 74 | 26 Dec 2026 | 1798261693-1353 | A window for every line: a street at night on Quotes, a house for each stave, and a window that lights when a line is learnt. The filters take one row |
-| 75 | 26 Dec 2026 | **live** 1798262000-bce4 | Homework to set: eighteen notes to copy or print (10, 20 or 30 minutes for each stave and for the exam question), each with a one-minute check for the next lesson |
+| 75 | 26 Dec 2026 | 1798262000-bce4 | Homework to set: eighteen notes to copy or print (10, 20 or 30 minutes for each stave and for the exam question), each with a one-minute check for the next lesson |
+| 76 | 26 Dec 2026 | **live** 1798267087-a41f | The novella as an open book with pages that turn, 54 questions to stop at along the way, and What readers have said as five readers at one table |
