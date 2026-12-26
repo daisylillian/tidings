@@ -118,6 +118,9 @@
 - ✓ Questions to argue: each of the 28 hard questions at the end of a stave, character or theme now has two sides, two lines from the novella for each, and one good answer to compare with (version 69)
 - ✓ A mantelpiece with a candle the pupil moves to where they stand (version 69)
 - ✓ All 28 in one place in Write, kept in the notebook (version 69)
+- ✓ All the year (`#allyear`): twelve made-up scenes, one for each month of 1844, each with what the novella really says, a question, one way to think about it and one revision job that suits the month (version 70)
+- ✓ A window opens when its month comes, or at once with Look ahead; the title page offers this month's (version 70)
+- ✓ This month, a board for the class (version 70)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 

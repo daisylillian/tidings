@@ -88,4 +88,5 @@ npm run check          # build, then views, journeys and saved work
 | 66 | 26 Dec 2026 | 1798256512-982a | Carry it on, a writing tool for the step from one paragraph to the next: an essay in five sentences for all ten past questions, with a street of lamps |
 | 67 | 26 Dec 2026 | 1798257207-ca87 | Two class boards, Freeze frame and What comes next?, and Board mode draws every board as large as will fit |
 | 68 | 26 Dec 2026 | 1798258642-4782 | Every game ends with an easier page and a harder one; plain first lines on the context cards; past questions that show the part that changes; the hard question open at Stretch |
-| 69 | 26 Dec 2026 | **live** 1798259044-be22 | Questions to argue: two sides, two lines for each, a candle to move and one good answer for all 28 hard questions |
+| 69 | 26 Dec 2026 | 1798259044-be22 | Questions to argue: two sides, two lines for each, a candle to move and one good answer for all 28 hard questions |
+| 70 | 26 Dec 2026 | **live** 1798259814-af04 | All the year: a house with a window for each month of 1844, twelve drawn scenes of Scrooge keeping his promise, each with a question and one revision job |

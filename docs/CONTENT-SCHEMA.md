@@ -223,6 +223,7 @@ Twelve pairs: `a` a line from Stave 1, `b` the line in Stave 5 that answers it, 
 - `nextgame.js`: `NEXT_GAME` `{game: [[route, title, why] if it was hard, the same if it was easy]}`.
 - `contextplain.js`: `CTX_PLAIN` `{context id: one plain sentence or two}`.
 - `argue.js`: `ARGUE` `{"act.1" | "person.fred" | "idea.guilt": {a:[claim, [qid or “quotation”, why], [the same]], b:[the same], good}}`. The good answer is a reading, written by Claude.
+- `allyear.js`: `ALLYEAR`, twelve of `{m, t, s (the made-up scene), q (bank id), from (what the novella says), fact (true, from the time), ask, think, job:[route, title, why]}`.
 - `signpost.js`: `SIGNPOST.games` and `.write` {ask, arms:[{id, t (what a pupil would say), go:[[route, name, why]]}]}: two or three places, the best first.
 - A debate in `context.js` may have `go:[route, label]`, a button under it.
 
