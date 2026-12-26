@@ -1106,6 +1106,30 @@ const JOURNEYS = {
     await page.click("#main .dos-p"); ok(await page.evaluate(() => /^#read\./.test(location.hash)), "each character has pictures along their journey, and a picture opens the novella there");
     clean(errors); await ctx.close();
   },
+  async "round twenty-one: Fred's party games, each with a picture"() {
+    const { ctx, page, errors } = await fresh(1280); const n = s => page.$$eval(s, l => l.length), txt = s => page.textContent("#main " + s);
+    await goto(page, "games.buff"); const hidden = await n("#main .bf-off");
+    await page.click('#main [data-act="bfMore"]'); ok(await n("#main .bf-off") === hidden - 1, "Blind man's buff: another word comes back");
+    ok(await page.evaluate(() => +document.querySelector("#main .bf-pic").style.getPropertyValue("--up") > 0), "and the blindfold slips");
+    await page.click("#main .bf .opt"); ok(await page.$("#main .bf-see") && await n("#main .bf-off") === 0, "an answer takes it off and shows the whole line");
+    for (let i = 1; i < 6; i++) { await page.click('#main [data-act="bfNext"]'); await page.click("#main .bf .opt"); } await page.click('#main [data-act="bfNext"]'); ok(await n("#main .gend .gc") === 6, "six candles at the end");
+    await goto(page, "games.how"); for (let i = 0; i < 3; i++) { ok(await page.getAttribute("#main .hw-pic", "data-s") === String(i), "How, When and Where: question " + (i + 1)); await page.click("#main .hw .opt"); }
+    ok(await n("#main .hw-steps .done") === 3 && await page.$('#main [data-act="hwNext"]'), "three answers bring the picture into focus");
+    await goto(page, "games.forfeits"); ok(/24 slips/.test(await txt(".ff-pic")), "Forfeits: a full hat"); const seen = new Set();
+    for (let i = 0; i < C.FORFEITS.length; i++) { await page.click('#main [data-act="ffDraw"]'); seen.add(await txt(".ff-t")); }
+    ok(seen.size === C.FORFEITS.length && /hat is empty/.test(await txt(".ff-pic")), "every slip comes out once before the hat fills again"); ok(await page.$("#main .ff-start"), "at Must know each slip has a way to begin");
+    await goto(page, "games.alphabet.G"); for (const [act, right] of [["alWho", C.ALPHA.G.p], ["alQ", C.ALPHA.G.q]]) await page.click(`#main [data-act="${act}"][data-k="${right}"]`);
+    ok(await n("#main .al-samp .al-t.got i") === 1, "I love my love: a finished letter has its face sewn in");
+    await goto(page, "games.carol"); ok(await page.evaluate(() => { const r = s => document.querySelector("#main " + s).getBoundingClientRect(); return r(".cr-bar").bottom <= r(".cr-sheet").top && r(".cr-bar").width > 600; }), "the carol's buttons sit above the verse, full width");
+    clean(errors); await ctx.close();
+  },
+  async "nothing is wider than the narrowest phone"() {
+    const { ctx, page, errors } = await fresh(320); const wide = [];
+    await goto(page, "games"); const games = await page.$$eval('#main [data-go^="games."]', l => l.map(e => e.dataset.go)); await goto(page, "write"); const write = await page.$$eval('#main [data-go^="write."]', l => l.map(e => e.dataset.go));
+    const list = [...new Set(["home", "timeline", "act.1", "people", "person.scrooge", "ideas", "idea.C", "context", "quotes", "trace", "glossary", "arcs", "critics", "lantern", "recap", "read.3.p3", "with.3.3", "soon", "planner", "exam", "extract", "pastq", "decode", "models", "essays", "organiser", "book", "letter", "classroom", "steps.1", "steps.3", "sheets", "weigh", "clinic", ...games, ...write])];
+    for (const r of list) { await goto(page, r); const w = await page.evaluate(() => document.documentElement.scrollWidth); if (w > 321) wide.push(r + " " + w); }
+    ok(!wide.length && list.length > 70, list.length + " pages at 320px with plain lettering" + (wide.length ? ": too wide " + wide.join(", ") : "")); clean(errors); await ctx.close();
+  },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);

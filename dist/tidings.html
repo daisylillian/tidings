@@ -4184,13 +4184,13 @@ html[data-calm] .lp-j{animation:none!important}@media (prefers-reduced-motion:re
 .ey-w{margin:-3px 0 9px;padding:0 10px;font-size:.96rem;line-height:1.42;color:var(--ink-2,var(--ink))}.ey-l .true .ey-w b{color:var(--good)}
 
 /* What readers have said */
-.cr-l{list-style:none;margin:18px 0 0;padding:0}.cr{padding:20px 0;border-top:1px solid var(--rule-2)}
-.cr>.cr-cut{float:left;width:68px;height:auto;margin:0 14px 8px 0}.cr-b>.h3{margin:0}.cr-m{margin:0 0 8px;color:var(--muted)}
+.cr-l{list-style:none;margin:18px 0 0;padding:0}.crw{padding:20px 0;border-top:1px solid var(--rule-2)}
+.crw>.cr-cut{float:left;width:68px;height:auto;margin:0 14px 8px 0}.cr-b>.h3{margin:0}.cr-m{margin:0 0 8px;color:var(--muted)}
 .cr-q{margin:0 0 8px;padding:0;border:0;font-family:var(--f-poster);font-size:clamp(1.3rem,2.1vw,1.7rem);line-height:1.28}
 .cr-two{clear:both;display:grid;gap:10px 28px;margin:12px 0}.cr-side{border-top:1.5px solid var(--red);padding-top:8px}.cr-side:last-child{border-color:var(--ink)}.cr-side p{margin:0 0 4px}.cr-ln{font-family:var(--f-poster);font-size:1.08rem;line-height:1.35}
-.cr-n{margin-top:10px}.cr-end{border-top:1px solid var(--rule-2);padding-top:14px}
+.crw-n{margin-top:10px}.cr-end{border-top:1px solid var(--rule-2);padding-top:14px}
 .cr-way{margin:18px 0}.cr-go{display:flex;gap:18px;align-items:center;width:100%;padding:12px 18px;border:1px solid var(--rule);background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}.cr-go:hover{border-color:var(--ink)}.cr-go .cr-cut{width:52px;flex:0 0 52px}.cr-go b{display:block;font-family:var(--f-poster);font-weight:500;font-size:1.25rem}.cr-go span span{color:var(--muted)}
-@media (min-width:700px){.cr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 26px}.cr>.cr-cut{float:none;margin:0;width:120px}.cr-two{grid-template-columns:1fr 1fr}}
+@media (min-width:700px){.crw{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 26px}.crw>.cr-cut{float:none;margin:0;width:120px}.cr-two{grid-template-columns:1fr 1fr}}
 
 /* an advice line is one sentence: let it run on rather than drop its last word */
 @media (min-width:900px){.advice-label{max-width:none}}
@@ -4965,6 +4965,59 @@ html[data-calm] :is(.pnt-w,.pnt-x,.pnt-o){animation:none!important}html[data-cal
 html[data-calm] .dos-p .slide svg{transition:none!important}@media (prefers-reduced-motion:reduce){.dos-p .slide svg{transition:none!important}}
 @media (max-width:820px){.dos-j ol:not(.one) li .dos-ps{align-self:start}}
 @media (min-width:1000px){#v-trace>.bm-go{float:right;margin:0 44px 0 12px}}
+
+/* The narrowest phones, and pages enlarged to 400%: nothing wider than the screen (26 Dec 2026) */
+@media (max-width:899px){.book{grid-template-columns:minmax(0,1fr)}.bk-cover{grid-template-columns:30px minmax(0,1fr)}}
+.aokey>span{white-space:normal!important}
+@media (max-width:640px){.qz-g{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.qz-g li{margin:0!important;min-width:0}.qz-g .mount{width:100%!important}}
+@media (max-width:379px){
+ .tools .seg button{padding-left:3px!important;padding-right:3px!important;letter-spacing:0!important}
+ .bk-card{margin-left:8px;padding-left:10px;padding-right:10px}.bk-card .seg{display:flex;width:100%}.bk-card .seg button{flex:1 1 auto;padding-left:4px;padding-right:4px;letter-spacing:0;min-width:0}
+}
+.bm-go{text-align:left}@media (max-width:359px){.bk-title h1,.bk-title .home-title{font-size:1.72rem!important}}
+
+/* ROUND TWENTY-ONE: Fred's party games with a picture each (art: 63-party.js) */
+/* Blind man's buff: the cloth rides up the slide with every word, and is gone once you have answered */
+.bf-pic,.hw-pic,.ff-pic{margin:0;min-width:0}.bf-pic{position:relative}
+.bf-pic .slide,.hw-pic .slide{overflow:hidden;border:7px solid #5a3621;border-radius:5px;background:#f3ead6}
+.bf-pic figcaption,.ff-pic figcaption{margin-top:6px;font-size:.92rem;color:var(--muted);text-align:center;min-height:1.4em}
+.bf-pic{overflow:hidden}.bf-cloth{position:absolute;left:0;right:0;top:0;aspect-ratio:360/196;transform:translateY(calc(var(--up)*-42%));transition:transform .7s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+.bf-cloth svg{display:block;width:100%;height:100%}.bf-see .bf-cloth{transform:translateY(-112%);transition:transform .8s ease-in}
+.bf-new{animation:bf-in .45s ease-out both}@keyframes bf-in{from{opacity:0;transform:translateY(.3em)}}.bf-w{display:inline-block}
+.bf-worth{display:inline-flex;gap:4px;margin-left:4px}.bf-worth i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--red)}.bf-worth i.on{background:var(--red)}
+/* How, When and Where: three steps into focus */
+.hw-pic .slide svg{transform-origin:50% 50%;transition:filter .8s,transform .8s}.hw-pic[data-s="0"] .slide svg{filter:blur(11px) saturate(.5) brightness(.85);transform:scale(1.07)}
+.hw-pic[data-s="1"] .slide svg{filter:blur(6px) saturate(.75);transform:scale(1.04)}.hw-pic[data-s="2"] .slide svg{filter:blur(1.2px)}
+.hw-steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;border-block:1px solid var(--rule-2)}
+.hw-steps span{display:flex;gap:7px;align-items:center;justify-content:center;padding:7px 4px;font-family:var(--f-head);color:var(--muted)}.hw-steps span+span{border-left:1px solid var(--rule)}
+.hw-steps .now{color:var(--red);font-weight:600}.hw-steps .done{color:var(--good)}
+.hw-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.hw .gap-line{font-family:var(--f-poster);font-size:clamp(1.35rem,2.5vw,1.9rem);line-height:1.28;margin:0 0 12px}
+.hw .choices:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:480px){.hw .choices:has(>:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* I love my love: a sampler on linen, with a cross-stitch border */
+.al-two{display:grid;gap:22px;align-items:start}@media (min-width:960px){.al-two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px}}
+.al-samp{--st:#a3242c;--lin:#efe5cc;padding:26px 24px 14px;border:10px solid #5a3621;border-radius:3px;background:
+ linear-gradient(var(--lin),var(--lin)) 14px 14px/calc(100% - 28px) calc(100% - 28px) no-repeat,
+ conic-gradient(from 45deg,var(--st) 25%,transparent 0 50%,var(--st) 0 75%,transparent 0) 0 0/8px 8px,var(--lin)}
+.al-samp .al-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0}
+.al-samp .al-t{position:relative;border:0;box-shadow:none;min-height:0;aspect-ratio:1;overflow:hidden;color:#a3242c;background:repeating-linear-gradient(0deg,rgba(90,60,20,.10) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(90,60,20,.10) 0 1px,transparent 1px 4px);outline-offset:-2px}
+.al-samp .al-t:nth-child(3n+2){color:#2f5a44}.al-samp .al-t:nth-child(3n){color:#38506b}.al-samp .al-t:hover:not(:disabled){background-color:#fbf4df}
+.al-samp .al-t[aria-current="true"]{outline:2.5px dashed #a3242c;background-color:#fbf4df}
+.al-samp .al-t.got>span{position:absolute;left:4px;top:3px;font-size:1rem;z-index:2}.al-t>i{display:block}.al-t>i .mount,.al-t>i svg{display:block;width:100%;margin:0;box-shadow:none;filter:none;border:0}
+.al-t>i{position:absolute;inset:8% 6% 0 14%}.al-sig{margin:10px 0 0;text-align:center;font-family:var(--f-poster);font-style:italic;color:#5d4a2a;font-size:.96rem;max-width:none}
+.al-side .panel{margin-top:0}
+/* Forfeits: Fred holds the hat, and the slip opens beside it */
+.ff{text-align:left}.ff .row,.ff .clockrow{justify-content:flex-start}.ff p{margin-inline:0}
+.ff-pic svg{display:block;width:100%;height:auto}
+.ff-slip{position:static;width:auto;height:auto;margin:0 0 16px;padding:20px 22px;background:#fffdf4;color:#1c2a26;border:1px solid var(--rule);border-left:0;border-right:0;transform:none;transform-origin:50% 0;animation:ff-open .55s cubic-bezier(.2,.8,.3,1.1) both;clip-path:polygon(0 0,2% 4%,0 9%,2% 15%,0 22%,2% 30%,0 38%,2% 47%,0 55%,2% 63%,0 71%,2% 79%,0 87%,2% 94%,0 100%,100% 100%,98% 95%,100% 88%,98% 80%,100% 72%,98% 64%,100% 56%,98% 48%,100% 39%,98% 31%,100% 23%,98% 16%,100% 9%,98% 4%,100% 0)}
+.ff-slip .ff-t{margin:0 8px;max-width:36ch}.ff-blank{animation:none;color:#6d6450}.ff-blank .ff-t{font-style:italic}
+@keyframes ff-open{from{transform:scaleY(.08) translateY(30px);opacity:.3}}
+.ff-out .ff-hand{animation:ff-dip .7s ease-in-out both}@keyframes ff-dip{0%{transform:translate(0,0)}45%{transform:translate(-24px,12px)}100%{transform:none}}
+.ff-p{animation:ff-riffle 3.4s calc(var(--i)*.13s) ease-in-out infinite}@keyframes ff-riffle{0%,80%,100%{transform:none}88%{transform:translateY(-2.5px)}}
+html[data-calm] :is(.ff-slip,.ff-hand,.ff-p,.bf-new){animation:none}html[data-calm] :is(.bf-cloth,.hw-pic .slide svg){transition:none}
+@media (prefers-reduced-motion:reduce){:is(.ff-slip,.ff-hand,.ff-p,.bf-new){animation:none!important}:is(.bf-cloth,.hw-pic .slide svg){transition:none!important}}
+.al-x{grid-column:span 2;align-self:end;width:100%;height:auto;stroke-width:1.1;stroke-linecap:round;padding:0 4px}.bf .choices+.row,.hw .hw-l+p{margin-top:14px}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -6928,6 +6981,38 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
  const man=(o)=>`<svg viewBox="-52 -118 104 122" class="st pnt-man" aria-hidden="true" focusable="false">${fig(0,0,1.04,{w:14,hem:-22,coat:"#8fa3ad",hair:["short",HAIR],legs:"#5d5a52",still:1,f:o.f||{grin:0},over:D("M-9 -50H9M-9 -46H9",.6)+W(RED,"M0 -60l-8 -5v10zM0 -60l8 -5v10z")+C("qg",-5,-34,2.4)+`<circle cx="6" cy="-30" r="3" style="fill:#bb4540"/><circle cx="1" cy="-26" r="2" style="fill:#5c7f9a"/>`,la:o.la,ra:o.ra,hx:o.hx||0,top:W("#5b3a4a","M-14 -5C-18 -18 8 -24 17 -13C18 -8 10 -5 -14 -5Z")+(o.top||"")})}${o.b}</svg>`;
  const pal=(x,y)=>G(`translate(${x} ${y})`,W("#c19a64","M-14 0C-14 -10 12 -12 15 -2C16 6 6 5 4 8C0 12 -14 10 -14 0Z")+[[-8,-3,"#bb4540"],[-1,-6,"#4f7a5c"],[7,-5,"#5c7f9a"],[-8,4,"#e4b95c"]].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="2.800" style="fill:${c}"/>`).join("")),brush=(x,y,r)=>G(`translate(${x} ${y}) rotate(${r})`,D("M0 0V-22",2.6)+D("M0 0V-22",1.4,"#c19a64")+W("#bb4540","M-3 -22Q-4 -29 0 -34Q4 -29 3 -22Z"));
  ART.painter={proud:man({la:[-11,-24,-50,-30,-42],ra:[11,24,-60,30,-76],b:pal(-31,-40)+brush(31,-78,12)}),sorry:man({hx:-2,la:[-11,-24,-46,-28,-34],ra:[11,23,-62,8,-76],f:{sad:1},top:D("M-7.500 -4L-2.500 -6M7.500 -4L2.500 -6",1.3)+W("#8fc3dc","M12 -4q-3 5 0 6.400q3 -1.400 0 -6.400z"),b:pal(-29,-30)+brush(12,-80,38)})};
+})();
+
+/* FRED'S PARTY, the furniture of its games (features/party.js): ART.blindfold is the red cloth over a slide in Blind man's buff, ART.askhow the three
+   small signs in How, When and Where, ART.forfeit(n) Fred with the hat and n slips still in it, and a hand reaching in. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit||!ART.kit.fig||!ART.kit.wall)return;
+ const {W,D,C,G,at,fig,fred,swag,floor,wall,stripes,glow,buttons,collar,hand,hatch,f,S,INK,SKIN}=ART.kit,RED="#a8323a",DK="#7d2028",WHT="#fbf6e6";
+ /* a folded kerchief, 360 by 190 and a hem that hangs unevenly: deep folds, a pale stripe woven near the edge */
+ ART.blindfold=`<svg viewBox="0 0 360 200" preserveAspectRatio="none" class="st" focusable="false"><defs><pattern id="bf-wv" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1.500H6M1.500 0V6" style="stroke:#5f1016;stroke-width:.7;opacity:.34"/></pattern></defs>`
+  +`<path d="M0 0H360V182Q318 194 270 186T180 190T86 187T0 181Z" style="fill:${RED};stroke:${INK};stroke-width:1.400"/><path d="M0 0H360V182Q318 194 270 186T180 190T86 187T0 181Z" style="fill:url(#bf-wv)"/>`
+  +`<path d="M0 168Q86 175 180 177T270 173T360 169V174Q318 182 270 178T180 182T86 179T0 173Z" style="fill:#f0dcb0;opacity:.8"/>`
+  +["M0 34Q90 52 190 40T360 56V64Q280 50 190 50T0 44Z","M0 78Q110 96 210 82T360 98V108Q270 92 200 94T0 90Z","M0 122Q80 138 180 128T360 140V149Q270 136 180 139T0 133Z"].map(d=>`<path d="${d}" style="fill:${DK};opacity:.62"/>`).join("")
+  +["M0 30Q90 47 190 36T360 51","M0 74Q110 91 210 78T360 93","M0 118Q80 133 180 124T360 135"].map(d=>`<path d="${d}" style="fill:none;stroke:#d4777a;stroke-width:1.500;opacity:.8"/>`).join("")+`</svg>`;
+ const sign=b=>`<svg viewBox="0 0 24 24" class="hw-i" aria-hidden="true" focusable="false">${b}</svg>`;
+ ART.askhow=[
+  sign(`<circle cx="12" cy="12" r="9"/><path d="M12 6.500V12L16 14.500"/>`),
+  sign(`<path d="M4 21V10L12 3.500L20 10V21ZM9.500 21V14H14.500V21"/>`),
+  sign(`<path d="M4 20L6 14L16.500 3.500L20.500 7.500L10 18ZM14 6L18 10"/>`)];
+ const hatUp=n=>{const k=Math.min(9,n),o=[];for(let i=0;i<k;i++){const t=k===1?0:i/(k-1)*2-1,x=t*15,h=17+((i*7)%5)*2.200;o.push(G(`translate(${f(x)} -31) rotate(${f(t*24+(i%2?5:-4))})`,`<g class="ff-p" style="--i:${i}">`+W(i%3===1?"#f3e6c4":WHT,`M-4.500 4V${-h}L4.500 ${-h+1.500}V4Z`)+D(`M-2.500 ${-h+5}H2.500M-2.500 ${-h+8.500}H2`,.7)+"</g>"))}
+  return W("#2b2925","M-24 -30Q0 -38 24 -30Q0 -23 -24 -30Z")+o.join("")+W("#4a4a45","M-17 -28.500Q0 -23 17 -28.500L14 0Q0 4 -14 0Z")+W(RED,"M-16.300 -24Q0 -18.500 16.300 -24L15.600 -17Q0 -11.500 -15.600 -17Z")+`<path d="M-24 -30Q0 -22 24 -30Q21 -23 0 -21.500T-24 -30Z" style="fill:#4a4a45;stroke:${INK};stroke-width:1.100"/>`};
+ ART.forfeit=n=>ART.kit.pc("ff",wall("var(--wa-red)",148,40)+stripes(148,9)+swag(0,120,14,14,7)+swag(120,240,14,14,7)+swag(240,360,14,14,7)+floor(148)
+  +[[52,62],[308,62]].map(([x,y])=>glow(x,y-6,24,.4)+D(`M${x-10} ${y}H${x+10}M${x} ${y}v8`,2.400)+[-9,0,9].map(d=>W(WHT,`M${x+d-1.600} ${y}v-8h3.200v8Z`)+at(x+d,y-9,.36,S.flame())).join("")).join("")
+  +fig(52,172,.98,{kind:"dress",w:13,coat:"#c98a8a",hair:["bun","#6f4a33"],still:1,la:[-9,-19,-50,-12,-40],ra:[9,19,-52,8,-66],over:W("#faf6ea","M-10 -62Q0 -54 10 -62L12 -56Q0 -47 -12 -56Z"),f:{grin:1,look:3}})
+  +fig(98,170,.92,{kind:"dress",coat:"#6f8fa0",hair:["long","#b98a4c"],still:1,over:collar,f:{grin:1,shut:1},la:[-8,-14,-46,-4,-40],ra:[8,14,-46,4,-40]})
+  +fig(318,172,1,{coat:"#4a4a45",hair:["short","#4a3c30"],still:1,over:collar+buttons,f:{grin:1,look:-3},la:[-9,-19,-50,-12,-40],ra:[9,18,-46,12,-36]})
+  +fred(182,176,1.180,{still:1,la:[-9,-20,-48,-15,-33],ra:[9,20,-48,15,-33],f:{grin:1}})
+  +G("translate(182 158) scale(1.250)",hatUp(n))+hand(160,136)+hand(204,136)
+  /* the next player's hand, coming in from the side */
+  +`<g class="ff-hand">${G("translate(262 178) rotate(-52)",W("#7f5e41","M-9 30L-8 -22H8L9 30Z")+hatch("M3 -22H8L9 30H4Z",.45)+W("#fbf6e6","M-9.500 -29H9.500V-20H-9.500Z")+W(SKIN,"M-7 -29C-9 -36 -9 -42 -8 -47C-7 -50 -4 -50 -4 -46L-3.500 -40L-3 -53C-2.600 -56 .6 -56 .8 -53L1 -41L3 -52C3.600 -55 6.600 -54 6.400 -51L5.400 -39L8.600 -46C10 -48.500 12.600 -47 11.800 -44.500C10.600 -40 9 -34 7 -29Z")+D("M-4 -38V-34M1 -39V-34",.7))}</g>`);
+ /* a stitched house and tree for the end of the alphabet sampler: every X is one square of an 18 by 9 grid */
+ const X=(rows,c)=>rows.map((r,y)=>[...r].map((k,x)=>c[k]?`<path d="M${x*4+.6} ${y*4+.6}l2.800 2.800m0 -2.800l-2.800 2.800" style="stroke:${c[k]}"/>`:"").join("")).join("");
+ ART.stitch=`<svg viewBox="0 0 72 36" class="al-x" aria-hidden="true" focusable="false">${X(["....r.........g...","...rrr.......ggg..","..rrrrr......ggg..",".rrrrrrr....ggggg.","..bbbbb.....ggggg.","..bybyb....ggggggg","..bbbbb.......w...","..bbrbb.......w...","gggggggggggggggggg"],{r:"#a3242c",b:"#38506b",g:"#2f5a44",y:"#c08a2a",w:"#6b4a34"})}</svg>`;
 })();
 
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
@@ -8944,7 +9029,7 @@ const MOTIFS=[
    n its name, st the stave where we first meet it, sym its symbol or p its person, why what Dickens uses it for, q a line.
    Every pair of answers must differ in at least one question (npm run check:quotes does not know this; the games journey does).
    ALPHA: an alphabet of words to describe characters: w the word, d its meaning, p the person, q the line that proves it, s how to say it.
-   FORFEITS: one-minute tasks drawn from a hat. */
+   FORFEITS: one-minute tasks drawn from a hat: t the task, start a way to begin, more a harder version (shown at Stretch). */
 const YESNO={
  ask:[
   ["person","Is it a person? (Ghosts and Spirits do not count.)",["fred","bob","collectors","fan","fezziwig","belle","mrsc","tim","topper","joe","boy"]],
@@ -9024,30 +9109,78 @@ Y:{w:"youthful",d:"having the look or feeling of someone young",p:"past",q:"q18"
 Z:{w:"zealous",d:"full of energy for something you believe in",p:"scrooge",q:"q68"}
 };
 const FORFEITS=[
-"Tell the whole of Stave 1 in four sentences. No names allowed: only ‘he’, ‘they’ and ‘it’.",
-"Be the door-knocker. Tell us what you saw on Christmas Eve.",
-"Argue for one minute that Scrooge is right to refuse the collectors. Then say, in one sentence, why Dickens disagrees.",
-"Say one line from the novella as Scrooge in Stave 1, and again as Scrooge in Stave 5.",
-"Describe Tiny Tim without using the words poor, ill, crutch or small.",
-"Give three reasons why Fred keeps coming back every year.",
-"Explain what a workhouse was to somebody who has never heard the word.",
-"Finish this in three different ways: Dickens uses Marley’s chain to …",
-"Say who has the most power in the novella, and prove it with one quotation.",
-"Explain the ending to a friend who left at the end of Stave 4.",
-"Name five things that are cold in Stave 1. The weather counts once.",
-"Be Belle, twenty years on. What do you think when you hear Scrooge’s name?",
-"Give one way Scrooge has changed by Stave 3, before the last Spirit comes.",
-"Choose the best quotation in the novella about money. Say what one word in it does.",
-"Describe the Ghost of Christmas Yet to Come to a police artist.",
-"Tell us what Bob says to his wife on the evening of 26 December.",
-"Say why Dickens gives Ignorance and Want to us as children.",
-"Make a link between Fezziwig and Bob in one sentence, using the word employer.",
-"Defend Mrs Cratchit for not wanting to drink Scrooge’s health.",
-"Explain why the novella is divided into staves and not chapters.",
-"Give Scrooge one piece of advice from each Spirit, in four words or fewer.",
-"Turn “solitary as an oyster” into two sentences about Scrooge: one about his shell, one about what might be inside.",
-"Say what we would lose if Stave 4 were cut.",
-"Sum up Dickens’s message to a rich reader in 1843, in one sentence."
+{t:"Tell the whole of Stave 1 in four sentences. No names allowed: only ‘he’, ‘they’ and ‘it’.",
+ start:"On Christmas Eve he is still at work, and he …",
+ more:"Make your last sentence a question."},
+{t:"Be the door-knocker. Tell us what you saw on Christmas Eve.",
+ start:"I was an ordinary knocker for years, until …",
+ more:"Say what you saw in his face when he looked at you."},
+{t:"Argue for one minute that Scrooge is right to refuse the collectors. Then say, in one sentence, why Dickens disagrees.",
+ start:"He already pays for the prisons and the workhouses, so …",
+ more:"Make the argument sound reasonable. That is what makes it dangerous."},
+{t:"Say one line from the novella as Scrooge in Stave 1, and again as Scrooge in Stave 5.",
+ start:"Choose a short one. For Stave 1, keep your mouth nearly shut. For Stave 5, take a breath first.",
+ more:"Say which word you leaned on each time, and why."},
+{t:"Describe Tiny Tim without using the words poor, ill, crutch or small.",
+ start:"Start with what he says and what he hopes for.",
+ more:"Do not use the word ‘good’ either."},
+{t:"Give three reasons why Fred keeps coming back every year.",
+ start:"He is sorry for Scrooge, for a start. He also …",
+ more:"One of your reasons must be about Fan, his mother."},
+{t:"Explain what a workhouse was to somebody who has never heard the word.",
+ start:"It was a building where people with no money …",
+ more:"Say why some people would do almost anything to stay out of one."},
+{t:"Finish this in three different ways: Dickens uses Marley’s chain to …",
+ start:"… to warn Scrooge that …",
+ more:"One of the three must begin ‘to make the reader …’"},
+{t:"Say who has the most power in the novella, and prove it with one quotation.",
+ start:"At first it looks like Scrooge, because …",
+ more:"Choose somebody who has no money at all."},
+{t:"Explain the ending to a friend who left at the end of Stave 4.",
+ start:"He wakes up in his own bed, and it is still …",
+ more:"Do it in three sentences, and leave out the turkey."},
+{t:"Name five things that are cold in Stave 1. The weather counts once.",
+ start:"Start outside, with the fog. Then go into the office and look at the fire.",
+ more:"One of your five must be a person."},
+{t:"Be Belle, twenty years on. What do you think when you hear Scrooge’s name?",
+ start:"I remember him before the money. He was …",
+ more:"Decide whether you are sorry for him or relieved, and let us hear it."},
+{t:"Give one way Scrooge has changed by Stave 3, before the last Spirit comes.",
+ start:"In Stave 2 he wishes he had given something to …",
+ more:"Say what the last Spirit still has to do."},
+{t:"Choose the best quotation in the novella about money. Say what one word in it does.",
+ start:"“Another idol has displaced me” is about money. The word ‘idol’ …",
+ more:"Change that word for an ordinary one. Say what the line loses."},
+{t:"Describe the Ghost of Christmas Yet to Come to a police artist.",
+ start:"Tall, all in black, and you never see its …",
+ more:"Say what its silence does to Scrooge."},
+{t:"Tell us what Bob says to his wife on the evening of 26 December.",
+ start:"You will never guess what happened at work today. I was late, and he …",
+ more:"Now be Mrs Cratchit. Do you believe him?"},
+{t:"Say why Dickens gives Ignorance and Want to us as children.",
+ start:"Children did not choose to be poor, so …",
+ more:"Use the word ‘responsible’."},
+{t:"Make a link between Fezziwig and Bob in one sentence, using the word employer.",
+ start:"As an employer, Fezziwig …, but Bob’s employer …",
+ more:"Do it without the words ‘kind’ and ‘mean’."},
+{t:"Defend Mrs Cratchit for not wanting to drink Scrooge’s health.",
+ start:"She sees what the family goes without, so …",
+ more:"Say why Dickens lets one person in that house be angry."},
+{t:"Explain why the novella is divided into staves and not chapters.",
+ start:"A stave is a verse of a song, and this story …",
+ more:"Say what the last verse does that the first one could not."},
+{t:"Give Scrooge one piece of advice from each Spirit, in four words or fewer.",
+ start:"From the Ghost of Christmas Past: ‘Remember who you were.’",
+ more:"Now do it in two words each."},
+{t:"Turn “solitary as an oyster” into two sentences about Scrooge: one about his shell, one about what might be inside.",
+ start:"The shell is hard and shut, so Scrooge …",
+ more:"Say whether Dickens thinks the pearl was there all along."},
+{t:"Say what we would lose if Stave 4 were cut.",
+ start:"We would never see what people say about him once he is …",
+ more:"Say what the change in Stave 5 would look like without it."},
+{t:"Sum up Dickens’s message to a rich reader in 1843, in one sentence.",
+ start:"You have more than you need, so …",
+ more:"Now sum it up for a reader who is poor. What changes?"}
 ];
 
 /* The lantern slides each character is in, by stave: WHOPICS[person][stave]=[moments]. Shown along their journey on their page (dosPics in views/06-people-ideas.js).
@@ -15338,18 +15471,21 @@ const momentOpts=id=>{const m=momentOf(id),near=allMoments().filter(x=>x.ref!==m
 VIEW_GAMES.buff=()=>{
   const pool=QB.filter(q=>frAllowed(q.act)&&q.act!=="p"&&momentOf(q.id)&&q.text.split(/\s+/).length>=5).map(q=>q.id);
   if(pool.length<BF_N)return `${gameHead("Blind man’s buff","")}${empty("Not enough lines yet","Mark a stave as read to open more.")}`;
-  const st=gstate("buff",()=>({l:shuffle(pool).slice(0,BF_N),i:0,up:1,score:0,o:{},ans:null}));
-  if(st.i>=st.l.length)return `${gameHead("Blind man’s buff","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.l.length*5}</p><p>Five for a line you knew from its first words, one for a line you had to see whole. Your best is ${best("buff","best")}.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="buff">Play again</button>${goBtn("games.prompt","First letters")}${goBtn("games","All games")}</div></section>${nowUse("buff")}`;
+  const st=gstate("buff",()=>({l:shuffle(pool).slice(0,BF_N),i:0,up:1,score:0,log:[],o:{},ans:null}));
+  if(st.i>=st.l.length)return `${gameHead("Blind man’s buff","")}<section class="panel flat gend">${gtCandles(st.log||[],st.l.length,true)}<p class="big">${st.score} of ${st.l.length*5}</p><p>Five for a line you knew from its first words, one for a line you had to see whole. Your best is ${best("buff","best")}.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="buff">Play again</button>${goBtn("games.prompt","First letters")}${goBtn("games","All games")}</div></section>${nowUse("buff")}`;
   const id=st.l[st.i],W=QUOTE(id).text.split(/\s+/),n=W.length,done=st.ans!=null,m=momentOf(id);st.up=Math.min(st.up,n);
   const worth=bfWorth(st.up,n),opts=st.o[id]||(st.o[id]=momentOpts(id));
-  return `${gameHead("Blind man’s buff",`The line comes back a word at a time. Say where it is from while you are still in the dark. Line ${st.i+1} of ${st.l.length}, ${st.score} points.`)}
-  <section class="panel flat bf"><p class="bf-line" aria-label="${done?esc(QUOTE(id).text):"The line so far: "+esc(W.slice(0,st.up).join(" "))}">${W.map((w,j)=>done||j<st.up?`<span class="bf-w">${esc(w)}</span>`:`<span class="bf-w bf-off" style="--c:${w.length}"></span>`).join(" ")}</p>
-   ${done?`<div class="gfb" role="status"><p><b>${st.ans===m.ref?"Yes, for "+st.got+(st.got===1?" point":" points")+".":"No, it is from "+m.ref+", "+esc(m.t)+"."}</b> ${esc(whoName(QUOTE(id).who,QUOTE(id)))}, ${esc(actLabel(QUOTE(id).act))}.</p></div>`:`<p class="row"><button type="button" class="btn" data-act="bfMore"${st.up>=n?" disabled":""}>Another word</button><span class="note">Worth ${worth} now</span></p>`}
+  /* the blindfold covers the slide of the moment. It slips a little with every word, and falls when the answer is given */
+  const W0=W.map((w,j)=>done||j<st.up?`<span class="bf-w${j===st.up-1&&!done?" bf-new":""}">${esc(w)}</span>`:`<span class="bf-w bf-off" style="--c:${w.length}"></span>`).join(" "),s0=slideArt(m.n,m.k+1);
+  const pic=s0?`<figure class="bf-pic${done?" bf-see":""}" style="--up:${n>1?((st.up-1)/(n-1)).toFixed(2):0}">${s0}${ART.blindfold?`<span class="bf-cloth" aria-hidden="true">${ART.blindfold}</span>`:""}<figcaption>${done?esc(m.t):"It slips a little with every word."}</figcaption></figure>`:"";
+  return `${gameHead("Blind man’s buff",`You are in the dark, and the line comes back one word at a time. Say where it is from as soon as you know. ${st.score} ${st.score===1?"point":"points"} so far.`)}
+  <section class="panel flat bf">${gtCandles(st.log||[],st.l.length,false,st.i+1)}${gtable(pic,`<p class="bf-line" aria-label="${done?esc(QUOTE(id).text):"The line so far: "+esc(W.slice(0,st.up).join(" "))}">${W0}</p>
+   ${done?`<div class="gfb" role="status"><p><b>${st.ans===m.ref?"Yes, for "+st.got+(st.got===1?" point":" points")+".":"No, it is from "+m.ref+", "+esc(m.t)+"."}</b> ${esc(whoName(QUOTE(id).who,QUOTE(id)))}, ${esc(actLabel(QUOTE(id).act))}.</p></div>`:`<p class="row"><button type="button" class="btn" data-act="bfMore"${st.up>=n?" disabled":""}>Another word</button><span class="bf-worth" role="img" aria-label="Worth ${worth} now">${[1,2,3,4,5].map(k=>`<i class="${k<=worth?"on":""}"></i>`).join("")}</span><span class="note" aria-hidden="true">Worth ${worth} now</span></p>`}
    <h3 class="lh">Where is it from?</h3>${choices(opts,st.ans,m.ref,"bfAns")}
-   ${done?`<div class="row"><button type="button" class="btn pri" data-act="bfNext">${st.i+1>=st.l.length?"See my score":"Next line"}</button>${lensBtn(id)}</div>`:""}</section>`};
+   ${done?`<div class="row"><button type="button" class="btn pri" data-act="bfNext">${st.i+1>=st.l.length?"See my score":"Next line"}</button>${lensBtn(id)}</div>`:""}`)}</section>`};
 const bfWorth=(up,n)=>Math.max(1,5-Math.floor((up-1)/Math.max(1,n-1)*4.01));
 ACT.bfMore=()=>{GS.buff.up++;rerender();const b=$('[data-act="bfMore"]');if(b&&!b.disabled)b.focus({preventScroll:true})};
-ACT.bfAns=b=>{const st=GS.buff;if(!st||st.ans!=null)return;const id=st.l[st.i],n=QUOTE(id).text.split(/\s+/).length;st.ans=b.dataset.k;st.got=st.ans===momentOf(id).ref?bfWorth(st.up,n):0;st.score+=st.got;rerender();const e=$('[data-act="bfNext"]');if(e)e.focus({preventScroll:true})};
+ACT.bfAns=b=>{const st=GS.buff;if(!st||st.ans!=null)return;const id=st.l[st.i],n=QUOTE(id).text.split(/\s+/).length;st.ans=b.dataset.k;st.got=st.ans===momentOf(id).ref?bfWorth(st.up,n):0;st.score+=st.got;(st.log=st.log||[]).push(st.got>0);rerender();const e=$('[data-act="bfNext"]');if(e)e.focus({preventScroll:true})};
 ACT.bfNext=()=>{const st=GS.buff;st.i++;st.up=1;st.ans=null;if(st.i>=st.l.length)gameDone("buff",st.score);rerender();window.scrollTo(0,0)};
 const gameDone=(k,score)=>{const p=nb("play."+k)||{};nbSet("play."+k,{best:Math.max(p.best||0,score),plays:(p.plays||0)+1});bump(k);save()};
 
@@ -15361,10 +15497,12 @@ VIEW_GAMES.how=()=>{
   const st=gstate("how",()=>({l:shuffle(pool).slice(0,HW_N),i:0,s:0,score:0,a:[],o:{}}));
   if(st.i>=st.l.length)return `${gameHead("How, When and Where","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.l.length*3}</p><p>Your best is ${best("how","best")}. Knowing where a line falls is what lets you write about the whole novella, beyond the extract.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="how">Play again</button>${goBtn("trace","Trace a character")}${goBtn("games","All games")}</div></section>${nowUse("how")}`;
   const id=st.l[st.i],q=QUOTE(id),m=momentOf(id),done=st.s>=3,Q=hwQs(st,id);
-  return `${gameHead("How, When and Where",`The game Fred’s wife was very great at. One line, three questions. Line ${st.i+1} of ${st.l.length}, ${st.score} right.`)}
-  <section class="panel flat hw"><p class="gap-line">“${esc(q.text)}”</p>
+  return `${gameHead("How, When and Where",`Fred’s wife was very good at this one. Answer three questions about one line, and the picture clears a little each time. Line ${st.i+1} of ${st.l.length}, ${st.score} right so far.`)}
+  <section class="panel flat hw">${gtable(hwPic(m,st.s),`<p class="gap-line">“${esc(q.text)}”</p>
    <ol class="hw-l">${Q.map(([h,ask,opts,right,say],k)=>k>st.s?"":`<li class="hw-q"><h3 class="lh">${h}</h3>${k===st.s&&!done?`<p>${ask}</p>${choices(opts,null,right,"hwAns")}`:`<p class="${st.a[k]===right?"hw-y":"hw-n"}"><b>${st.a[k]===right?"Yes.":"Not quite."}</b> ${say}</p>`}</li>`).join("")}</ol>
-   ${done?`<p>${rich((q.ex||{}).how||(q.ex||{}).says||"")}</p><div class="row"><button type="button" class="btn pri" data-act="hwNext">${st.i+1>=st.l.length?"See my score":"Next line"}</button>${lensBtn(id)}</div>`:""}</section>`};
+   ${done?`<p>${rich((q.ex||{}).how||(q.ex||{}).says||"")}</p><p data-d="3"><b>And why there?</b> Say in one sentence what would be lost if this line came in a different stave.</p><div class="row"><button type="button" class="btn pri" data-act="hwNext">${st.i+1>=st.l.length?"See my score":"Next line"}</button>${lensBtn(id)}</div>`:""}`)}</section>`};
+/* the slide of the moment, a third clearer after each answer, and which of the three questions is being asked */
+function hwPic(m,s){const a=slideArt(m.n,m.k+1);return a?`<figure class="hw-pic" data-s="${s}">${a}<figcaption class="hw-steps">${["When","Where","How"].map((w,i)=>`<span class="${i<s?"done":i===s?"now":""}">${ART.askhow?ART.askhow[i]:""}${w}</span>`).join("")}</figcaption></figure>`:""}
 function hwQs(st,id){if(st.o[id])return st.o[id];const q=QUOTE(id),m=momentOf(id),mine=arr(q.ex.method).filter(x=>TERM(x)),r=mine[0],t=TERM(r);
   const others=shuffle(Object.keys(TRM).filter(k=>!mine.includes(k)&&TERM(k)&&/Language|Imagery|Structure/i.test(TRM[k].g||""))).slice(0,3);
   const here=PRT[m.n].parts.map((p,k)=>({ref:m.n+"."+(k+1),t:p.t})),away=shuffle(here.filter(x=>x.ref!==m.ref)).slice(0,3);
@@ -15381,7 +15519,7 @@ const alfOK=k=>QUOTE(ALF[k].q)&&frAllowed(QUOTE(ALF[k].q).act);
 VIEW_GAMES.alphabet=(a,b)=>{
   const L=Object.keys(ALF);if(!L.length)return `${gameHead("I love my love","")}${empty("Nothing here yet")}`;
   const got=alfGot(),n=L.filter(k=>got[k]).length,k=ALF[b]&&alfOK(b)?b:"";
-  const grid=`<div class="al-grid" role="group" aria-label="The alphabet">${L.map(x=>`<button type="button" class="al-t${got[x]?" got":""}" data-go="games.alphabet.${x}"${alfOK(x)?"":" disabled"}${x===k?' aria-current="true"':""} aria-label="${x}${got[x]?", "+esc(ALF[x].w):""}">${x}</button>`).join("")}</div>`;
+  const grid=`<div class="al-grid" role="group" aria-label="The alphabet">${L.map(x=>`<button type="button" class="al-t${got[x]?" got":""}" data-go="games.alphabet.${x}"${alfOK(x)?"":" disabled"}${x===k?' aria-current="true"':""} aria-label="${x}${got[x]?", "+esc(ALF[x].w):""}"><span>${x}</span>${got[x]&&artOf("person",ALF[x].p)?`<i aria-hidden="true">${faceArt(ALF[x].p)}</i>`:""}</button>`).join("")}${ART.stitch||""}</div>`;
   let card="";
   if(k){const t=ALF[k],st=gstate("alphabet",()=>({})),o=st[k]||(st[k]={s:got[k]?2:0,bad:"",who:shuffle([t.p].concat(shuffle(Object.keys(alfHe).filter(p=>p!==t.p&&PERSON(p)&&!alfAlso(k,p))).slice(0,3))),qs:shuffle([t.q].concat(shuffle(QB.filter(q=>q.id!==t.q&&frAllowed(q.act)&&!arr(PERSON(t.p).key).includes(q.id)&&q.who!==t.p).map(q=>q.id)).slice(0,2)))}),he=alfHe[t.p]||"they",p=PERSON(t.p);
    card=`<section class="panel flat al-card"><p class="al-w"><b>${esc(t.w)}</b> <span>${esc(t.d)}</span></p>
@@ -15389,7 +15527,9 @@ VIEW_GAMES.alphabet=(a,b)=>{
     :o.s===1?`<p class="al-s">“I know ${esc(whoFirst(t.p))} by ${/[AEFHILMNORSX]/.test(k)?"an":"a"} ${k}, because ${he} ${he==="they"?"are":"is"} <b>${esc(t.w)}</b>.”</p><h3 class="lh">Which line proves it?</h3>${o.bad?`<p class="gfb" role="status">That line is about somebody or something else.</p>`:""}${choices(o.qs.map(q=>[q,"“"+QUOTE(q).text+"”"]),null,t.q,"alQ")}`
     :`<div class="al-done">${artOf("person",t.p)?`<span class="al-f" aria-hidden="true">${faceArt(t.p)}</span>`:""}<div><p class="al-s">“I know ${esc(whoFirst(t.p))} by ${/[AEFHILMNORSX]/.test(k)?"an":"a"} ${k}, because ${he} ${he==="they"?"are":"is"} <b>${esc(t.w)}</b>.”</p><p>${qchip(t.q)}</p><p class="row">${(()=>{const nx=L.find(x=>!got[x]&&alfOK(x)&&x!==k);return nx?goBtn("games.alphabet."+nx,"Next letter: "+nx,"pri"):goBtn("games.alphabet","See the whole alphabet","pri")})()}</p></div></div>`}</section>`}
   const list=n&&!k?panel("alf","Your alphabet so far",`<ul class="al-list">${L.filter(x=>got[x]).map(x=>`<li><b>${x}</b> <span><i>${esc(ALF[x].w)}</i>: ${esc(ALF[x].d)}. ${esc((p=>p?p.name:"")(PERSON(ALF[x].p)))}.</span></li>`).join("")}</ul><p class="row no-print"><button type="button" class="btn sm" data-act="printPage">Print it</button></p>`):"";
-  return `${gameHead("I love my love with an A",`An alphabet of words for describing characters. Each letter needs the right person and a line that proves it. ${n} of ${L.length} done.`)}${grid}${card||(n?"":`<p>${goBtn("games.alphabet.A","Start with A","pri")}</p>`)}${list}${n===L.length&&!k?nowUse("alphabet"):""}`};
+  return `${gameHead("I love my love with an A",`A sampler of words for describing characters. Give each letter the right person and a line that proves it, and their face is sewn in. ${n} of ${L.length} done.`)}<div class="al-two${k?" al-open":""}"><div class="al-samp">${grid}<p class="al-sig" aria-hidden="true">${n===L.length?"Finished":n?n+" sewn, "+(L.length-n)+" to go":"Begun at Christmas"}</p></div><div class="al-side">${card||alfStart(got,L,n)}</div></div>${list}${n===L.length&&!k?nowUse("alphabet"):""}`};
+/* before a letter is chosen: how the game goes, in Dickens’s own version of it, and the next letter to do */
+const alfStart=(got,L,n)=>{const nx=L.find(x=>!got[x]&&alfOK(x));return `<section class="panel flat al-how"><h3 class="lh">How it goes</h3><p>Victorian players went round the room, one letter each: ‘I love my love with an A, because she is …’ Then they had to find a word.</p><p>Here the words are for people in the novella. ${n?"Tap a face to see its word again.":"Each one is a word you can use in an essay."}</p>${nx?`<p>${goBtn("games.alphabet."+nx,n?"Next letter: "+nx:"Start with "+nx,"pri")}</p>`:""}</section>`};
 /* other people a word could fairly describe are never offered as wrong answers */
 const ALF_ALSO={A:["children"],B:["fred","present","fan","bob"],C:["bob","fan","tim","present","belle","fezziwig"],D:["bob","tim","mrsc"],E:["tim","mrsc","children"],F:["bob","tim","present","fan"],G:["fezziwig","fred","bob"],H:["fred","bob","fan","mrsc"],I:["marley","children"],J:["fred","fezziwig","fan","present","tim","bob"],K:["fred","bob","tim","fezziwig","present","belle","mrsc"],L:["mrsc","fan","fred","tim","belle"],M:["marley"],N:["children","tim","bob"],O:["marley","past"],P:["marley"],Q:["fred","past","present"],R:["marley"],S:["bob","tim","belle"],T:["scrooge","children"],U:["marley"],V:["children","bob","fan"],W:["fred","past","present","tim","fezziwig"],X:["marley","future","past"],Y:["fan","fred","tim","children"],Z:["fred","marley","present"]};
 const alfAlso=(k,p)=>(ALF_ALSO[k]||[]).includes(p);
@@ -15399,11 +15539,12 @@ ACT.alQ=b=>{const c=alCur();if(!c)return;if(b.dataset.k===c.t.q){c.o.s=2;c.o.bad
 
 /* ---------- Forfeits ---------- */
 VIEW_GAMES.forfeits=()=>{if(!FFT.length)return `${gameHead("Forfeits","")}${empty("Nothing here yet")}`;
-  const st=gstate("forfeits",()=>({l:shuffle(FFT),i:-1}));const t=st.i>=0?st.l[st.i%st.l.length]:"";
-  return `${gameHead("Forfeits","Draw a slip from the hat and do what it says, aloud or on paper. One minute each.")}
-  <section class="panel flat ff"><div class="ff-hat${t?" ff-out":""}" aria-hidden="true">${t?`<i class="ff-slip"></i>`:""}${artOf("symbol","hat")}</div>
-   ${t?`<p class="ff-t" role="status">${rich(t)}</p>${clockHTML("forfeit",1)}`:`<p>${st.l.length} slips in the hat.</p>`}
-   <div class="row"><button type="button" class="btn pri" data-act="ffDraw">${t?"Draw another":"Draw a slip"}</button>${goBtn("games","All games")}</div></section>`};
+  const st=gstate("forfeits",()=>({l:shuffle(FFT),i:-1})),t=st.i>=0?st.l[st.i%st.l.length]:null,left=st.l.length-(st.i<0?0:st.i%st.l.length+1);
+  const pic=ART.forfeit?`<figure class="ff-pic${t?" ff-out":""}">${ART.forfeit(left)}<figcaption>${left===0?"The hat is empty. The next draw fills it again.":left===1?"One slip left in the hat.":left+" slips in the hat."}</figcaption></figure>`:"";
+  return `${gameHead("Forfeits","Draw a slip from the hat and do what it says, aloud or on paper. You have one minute.")}
+  <section class="panel flat ff">${gtable(pic,`${t?`<div class="ff-slip" role="status"><p class="ff-t">${rich(t.t)}</p></div>
+    ${S.show===1?`<p class="ff-start"><b>A way to begin:</b> ${rich(t.start)}</p>`:fold("A way to begin",`<p>${rich(t.start)}</p>`)}<p class="ff-more" data-d="3"><b>Make it harder:</b> ${rich(t.more)}</p>${clockHTML("forfeit",1)}`:`<div class="ff-slip ff-blank"><p class="ff-t">What will you have to do?</p></div><p>Play it alone, round a table or in front of the class. If a slip beats you, put it back and draw again.</p>`}
+   <div class="row"><button type="button" class="btn pri" data-act="ffDraw">${t?"Draw another":"Draw a slip"}</button>${goBtn("games","All games")}</div>`)}</section>`};
 ACT.ffDraw=()=>{const st=GS.forfeits;st.i++;if(T&&T.id==="forfeit")T=null;bump("forfeits");save();rerender();const b=$('[data-act="ffDraw"]');if(b)b.focus({preventScroll:true})};
 
 /* ---------- on the Games page: a group of their own, and today's Yes and No above everything ---------- */
@@ -16235,10 +16376,10 @@ VIEWS.critics=()=>{if(!CRIT.length)return `${head("Themes","What readers have sa
   const side=(l,o)=>`<div class="cr-side"><h4 class="lh">${l}</h4><p class="cr-ln">“${esc(o.q)}”</p><p>${rich(o.t)}</p></div>`;
   return `${head("Themes","What readers have said","People have been arguing about this book since the winter it came out. Read each view, weigh a line on each side, and say what you think.")}
   <p class="advice-label"><span class="badge lab-note">Not needed for the exam</span> AQA does not ask you to quote critics. Use them to test your own opinion.</p>
-  <ol class="cr-l">${CRIT.map(c=>{const t=took[c.id];return `<li class="cr" id="cr-${c.id}">${crCut(c)}<div class="cr-b"><h3 class="h3">${esc(c.name)}</h3><p class="cr-m">${esc(c.what)}. ${esc(c.where)}, ${esc(c.year)}.</p><blockquote class="cr-q">‘${esc(c.said)}’</blockquote><p><b>In other words:</b> ${rich(c.plain)}</p>
+  <ol class="cr-l">${CRIT.map(c=>{const t=took[c.id];return `<li class="crw" id="cr-${c.id}">${crCut(c)}<div class="cr-b"><h3 class="h3">${esc(c.name)}</h3><p class="cr-m">${esc(c.what)}. ${esc(c.where)}, ${esc(c.year)}.</p><blockquote class="cr-q">‘${esc(c.said)}’</blockquote><p><b>In other words:</b> ${rich(c.plain)}</p>
     <div class="cr-two">${side("A line on this side",c.on)}${side("A line that argues back",c.against)}</div>
     <div class="row"><span class="seg" role="group" aria-label="What you think of ${esc(c.name)}’s view">${CR_SIDES.map(([k,l])=>`<button type="button" id="cr-${c.id}-${k}" data-act="crTake" data-c="${c.id}" data-k="${k}" aria-pressed="${t===k}">${l}</button>`).join("")}</span></div>
-    ${t?`<div class="cr-n"><p class="note"><b>A sentence that weighs it:</b> ${rich(c.use)}</p>${ta("notes.critics_say."+c.id,t==="yes"?"This is right, because …":t==="no"?"This misses …":"This is true of …, but …",2,"What you think, with a line to prove it")}</div>`:""}</div></li>`}).join("")}</ol>
+    ${t?`<div class="crw-n"><p class="note"><b>A sentence that weighs it:</b> ${rich(c.use)}</p>${ta("notes.critics_say."+c.id,t==="yes"?"This is right, because …":t==="no"?"This misses …":"This is true of …, but …",2,"What you think, with a line to prove it")}</div>`:""}</div></li>`}).join("")}</ol>
   ${n===CRIT.length?`<p class="cr-end"><b>You have answered all ${n}.</b> The view you found hardest to answer will probably make your best paragraph.</p>`:""}
   ${nextStep([["Rival readings","Two readings of one question, with lines to sort.",`data-go="ideas..rivals"`],["Whole essays","See an argument carried all the way through.",`data-go="essays"`]])}`};
 ACT.crTake=b=>{const c=b.dataset.c,k=b.dataset.k;nbSet("critics."+c,(nb("critics")||{})[c]===k?"":k);save();const y=scrollY;rerender();scrollTo(0,y);const e=document.getElementById("cr-"+c+"-"+k);if(e)e.focus({preventScroll:true})};

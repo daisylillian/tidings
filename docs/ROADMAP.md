@@ -90,6 +90,8 @@
 - ✓ New question on a class board never shows the same question twice running (version 58)
 - ✓ The careless painter: find what is painted wrong on a lantern slide, choose the line that proves it, and see why the detail matters; also a class board, What is wrong here? (version 59)
 - ✓ Pictures along every character’s journey, each opening the novella there; the blank half of those pages on a laptop filled (version 59)
+- ✓ Four party games redrawn: a blindfold that slips with every word, a picture that clears with every answer, Fred’s hat of slips with a way to begin and a harder version, and an alphabet sampler with the faces sewn in (version 60)
+- ✓ Every page, game and writing tool fits a 320px phone with plain lettering, and a journey now checks it; the carol’s squashed buttons repaired (version 60)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 

@@ -1,0 +1,9 @@
+/* The narrowest phones, and pages enlarged to 400%: nothing wider than the screen (26 Dec 2026) */
+@media (max-width:899px){.book{grid-template-columns:minmax(0,1fr)}.bk-cover{grid-template-columns:30px minmax(0,1fr)}}
+.aokey>span{white-space:normal!important}
+@media (max-width:640px){.qz-g{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.qz-g li{margin:0!important;min-width:0}.qz-g .mount{width:100%!important}}
+@media (max-width:379px){
+ .tools .seg button{padding-left:3px!important;padding-right:3px!important;letter-spacing:0!important}
+ .bk-card{margin-left:8px;padding-left:10px;padding-right:10px}.bk-card .seg{display:flex;width:100%}.bk-card .seg button{flex:1 1 auto;padding-left:4px;padding-right:4px;letter-spacing:0;min-width:0}
+}
+.bm-go{text-align:left}@media (max-width:359px){.bk-title h1,.bk-title .home-title{font-size:1.72rem!important}}
