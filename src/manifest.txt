@@ -87,6 +87,7 @@ src/features/aocheck.js
 src/features/fits.js
 src/features/pencil.js
 src/features/bureau.js
+src/features/mypage.js
 src/features/secrettree.js
 src/features/cracker.js
 src/views/11-home-help.js

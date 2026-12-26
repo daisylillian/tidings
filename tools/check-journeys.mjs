@@ -287,6 +287,17 @@ const JOURNEYS = {
     await goto(page, "arcs"); ok(await page.$$eval("#main .wm-h .wm-sc svg", l => l.length) === 5, "a scene over each fire");
     clean(errors); await ctx.close();
   },
+  async "round sixty-five: a revision page of your own"() {
+    const { ctx, page, errors } = await fresh(1280); const tx = q => page.textContent("#main " + q), n = q => page.$$eval("#main " + q, l => l.length);
+    await goto(page, "sheets.mine"); ok(await n(".mp-l li") === 6 && /Six lines worth knowing/.test(await tx(".sh-h")), "an empty notebook still prints six good lines");
+    await goto(page, "quotes"); for (let i = 0; i < 3; i++) await page.click('#main [data-act="keep"][aria-pressed="false"]'); const mine = await page.$$eval('#main .quote.kept .q-text', l => l.map(e => e.textContent.trim().replace(/[“”]/g, "")));
+    await goto(page, "games.tf"); for (let i = 0; i < 6; i++) { await page.click("#main .choices .opt >> nth=0"); await page.click("#main [data-act=tfNext]"); await page.waitForTimeout(60); }
+    await goto(page, "trace.person.scrooge"); await page.fill("#main textarea", "Dickens shows that Scrooge has shut himself away, but that he can be reached."); await page.waitForTimeout(700);
+    await goto(page, "book"); ok(/made from this notebook/.test(await tx(".mp-go")), "the notebook offers it"); await page.click('#main .mp-go [data-go="sheets.mine"]'); await page.waitForTimeout(250);
+    const got = await tx(".mp-l"); ok(mine.length >= 3 && mine.every(t => got.includes(t)), "the lines that were kept are on it " + mine.length); ok(await n(".mp-l li") === 6 && /worth adding/.test(got), "and the empty places are filled, and say so");
+    ok(await n(".mp-m li") >= 1 && /True\.|False\./.test(await tx(".mp-m")), "what was missed, with the answer"); ok(/he can be reached/.test(await tx(".mp-w")), "the pupil's own sentence");
+    ok(await page.$eval("#main .sh", e => e.scrollHeight) <= 1125, "all on one side of A4"); clean(errors); await ctx.close();
+  },
   async "no words are squeezed into a thin column on a phone"() {
     const { ctx, page, errors } = await fresh(390);
     /* a paragraph of five words or more, in a column under 122px, running to six lines: nothing overflows, so no other check sees it */
@@ -906,7 +917,7 @@ const JOURNEYS = {
     /* every sheet draws, for the choices in its list, and the quiz can be changed */
     const thin = await page.evaluate(async () => {
       const out = [], wait = ms => new Promise(r => setTimeout(r, ms));
-      for (const k of ["lesson", "stave", "extract", "plan", "line", "quiz", "eight", "faces"]) {
+      for (const k of ["mine", "lesson", "stave", "extract", "plan", "line", "quiz", "eight", "faces"]) {
         location.hash = "sheets." + k; await wait(90);
         const L = [...(document.querySelector("#sh-w") || { options: [] }).options].map(o => o.value);
         for (const v of L.length > 24 ? L.filter((_, i) => i % 6 === 0) : L) {

@@ -13,6 +13,7 @@ const HELP=[
 "Not sure where to begin? Read a stave summary in The novella, then try Step by step, five short steps from the story to a paragraph, then play Review today in Games for five minutes."]},
 {id:"keep",g:"Start here",title:"Keep a line, and save your work",body:[
 "Tap Keep beside a quotation to save it to My notebook.",
+"Print my revision page, in My notebook, puts the lines you kept, the questions you missed and your own sentences on one side of A4. Fold it down the middle to test yourself.",
 "Your notebook lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Save or move my work in Settings. The file is called tidings-my-work followed by the date, and you can load it on another device.",
 "If you clear your browser data, your work goes too, so save a copy now and then."]},
 {id:"closer",g:"Quotations",title:"Explode a quotation",body:[
