@@ -5019,6 +5019,40 @@ html[data-calm] :is(.ff-slip,.ff-hand,.ff-p,.bf-new){animation:none}html[data-ca
 @media (prefers-reduced-motion:reduce){:is(.ff-slip,.ff-hand,.ff-p,.bf-new){animation:none!important}:is(.bf-cloth,.hw-pic .slide svg){transition:none!important}}
 .al-x{grid-column:span 2;align-self:end;width:100%;height:auto;stroke-width:1.1;stroke-linecap:round;padding:0 4px}.bf .choices+.row,.hw .hw-l+p{margin-top:14px}
 
+/* ROUND TWENTY-TWO: the writing tools (features/planpics.js, views/13-write.js) */
+/* the planner: a slide at the head of each middle paragraph, and the lines that go with it */
+.pm{margin:0 0 8px}.pm-pic .slide{overflow:hidden;border:6px solid #5a3621;border-radius:4px;background:#f3ead6}.pm-cap{display:none}.pm-pic .slide{display:block;margin-bottom:6px}
+.pm-no{display:grid;place-items:center;aspect-ratio:360/190;border:2px dashed var(--rule-2);border-radius:4px;margin-bottom:6px}.pm-no span{font-family:var(--f-poster);font-size:2.6rem;color:var(--rule-2)}
+.pm-sel{width:100%}.pm-l{margin:8px 0 0;border-block:1px solid var(--rule)}.pm-l summary{padding:9px 2px;min-height:40px;cursor:pointer;font-family:var(--f-head);color:var(--port)}.pm-l ul{list-style:none;margin:0;padding:0 0 8px}
+.pm-l li{padding:5px 0;max-width:none}.pm-l li+li{border-top:1px dotted var(--rule-2)}.pm-q{display:block;width:100%;min-height:32px;padding:4px 2px;border:0;background:none;color:var(--ink);font-family:var(--f-poster);font-size:1.05rem;line-height:1.3;text-align:left;cursor:pointer}.pm-q:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.pm-l li>span{display:block;padding:0 2px;font-size:.95rem;line-height:1.4;color:var(--muted)}
+.pm-reach{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 16px;padding:10px 0;border-block:1px solid var(--rule-2)}.pm-reach p{margin:0;flex:1 1 260px;max-width:60ch}
+.pm-st{display:inline-flex;gap:5px}.pm-st i{display:grid;place-items:center;width:30px;height:38px;border:1.5px solid var(--ink);border-radius:15px 15px 2px 2px;font:500 1rem/1 var(--f-poster);background:var(--card);color:var(--muted)}
+.pm-st .on{background:#f2c14e;color:#2a2210;box-shadow:inset 0 0 0 3px #f9df9a}.pm-st .x{border-color:var(--red);border-style:dashed;border-width:2px}
+@media (min-width:900px){.plan2>.pm-reach{margin:0}}
+/* Draft, revise, compare: draft and rewrite beside each other, then the two versions with the changes marked */
+.dc-two,.drc-compare{display:grid;gap:18px 34px}@media (min-width:900px){.dc-two,.drc-compare{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-two{align-items:start}}
+.dc-eg{border-block:1px solid var(--rule-2);padding:8px 0;margin:0 0 12px}.dc-eg p{margin:4px 0;max-width:none;line-height:1.5}.dc-eg p>b{display:inline-block;min-width:4em;color:var(--port)}
+.drc ins{text-decoration:none;background:color-mix(in srgb,var(--good) 17%,transparent);border-bottom:2px solid var(--good);padding:0 1px}.drc del{color:var(--red);text-decoration-thickness:1.5px}
+.drc-compare>div{border:1px solid var(--rule);background:var(--card);padding:12px 18px}.dc-p{white-space:pre-line;max-width:none}.dc-sum{margin:12px 0 16px}
+/* the AO check: the pupil's paragraph, marked. Each kind has its own line as well as its own colour */
+.aw{border:1px solid var(--rule);background:var(--card);padding:16px 20px;margin:0 0 16px}.aw-p{white-space:pre-line;font-size:1.1rem;line-height:1.85;max-width:72ch;margin:0 0 10px}.aw-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;font-size:.98rem;max-width:none}
+.aw mark{background:none;color:inherit;padding:0 1px;border-bottom:2.5px solid var(--k)}.aw .aw-q{--k:#c08a2a;background:color-mix(in srgb,#c08a2a 16%,transparent)}.aw .aw-h{--k:#4a7fa8;border-bottom-style:dotted}.aw .aw-e{--k:var(--good)}.aw .aw-t{--k:#8a5a9a;border-bottom:4px double var(--k)}.aw .aw-c{--k:var(--red);border-bottom-style:dashed}.aw .aw-l{--k:var(--ink);border-bottom-width:1.5px}
+/* a timed essay: the fifty minutes as one candle on its side */
+.tc{margin:14px 0 6px;padding-top:22px}.tc-wax{position:relative;height:26px;border-bottom:2px solid #8d6a22}
+.tc-wax>i{position:absolute;inset:0;border:1.5px solid #1f2622;border-radius:3px;background:linear-gradient(0deg,rgba(31,38,34,.22),transparent 45%),linear-gradient(90deg,#efe3c4 0 14%,#a3242c 0 94%,#d9c48c 0);clip-path:inset(0 0 0 calc((1 - var(--p,1))*100%))}
+.tc-wax>b{position:absolute;left:calc((1 - var(--p,1))*100% - 4px);top:-21px;width:15px;height:25px;background:radial-gradient(ellipse at 50% 74%,#fff3c4 0 22%,#f6b73c 44%,#e07b23 100%);clip-path:path("M7.5 0C11 7 15 11 15 17C15 22 11.5 25 7.5 25S0 22 0 17C0 11 5 8 7.5 0Z");transform-origin:50% 100%;animation:tk-fl 2.6s ease-in-out infinite}
+.tc-l{display:grid;grid-template-columns:14fr 72fr 14fr;list-style:none;margin:6px 0 0;padding:0}.tc-l li{max-width:none;line-height:1.3;color:var(--muted);white-space:nowrap}.tc-l span{display:block;font-size:.92rem}.tc-l li:last-child{text-align:right}
+.tc[data-stage="1"] li:nth-child(1),.tc[data-stage="2"] li:nth-child(2),.tc[data-stage="3"] li:nth-child(3){color:var(--red)}
+@media (max-width:640px){.tc-l{grid-template-columns:repeat(3,auto);justify-content:space-between}}
+.tc-row{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;margin:0 0 10px}.tc-row p,.tc-row .clockrow{margin:0}
+/* the thesis builder: who or what the sentence is about, beside it */
+.th-out{display:flex;gap:18px;align-items:center;margin:14px 0 10px}.th-out .thesis-out{flex:1;margin:0}.th-f{flex:0 0 84px}.th-f :is(.mount,svg){display:block;width:100%;height:auto;margin:0;box-shadow:none}
+@media (max-width:480px){.th-f{flex-basis:56px}}
+html[data-calm] .tc-wax>b{animation:none}@media (prefers-reduced-motion:reduce){.tc-wax>b{animation:none!important}}
+@media print{.pm-cap{display:block!important;margin:4px 0}.pm-no{display:none!important}.pm-st .on{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:640px){.pm-no{display:none}.plan2>.plan-box{margin-top:16px}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -12016,17 +12050,31 @@ const UPGRADES=[
  better:{t:"Fred is kind and calls Christmas “a kind, forgiving, charitable, pleasant time”.",moves:["Add a quotation"]},
  best:{t:"Dickens makes Fred a foil to his uncle: the easy list “kind, forgiving, charitable, pleasant” offers everything Scrooge refuses, and Fred’s refusal to quarrel puts that forgiveness into practice.",moves:["Name the method","Say what it does"],ao:["AO1","AO2"]}}];
 const REVISE_TASKS=[
-{k:"zoom",h:"Zoom in",t:"Choose one word in your quotation and give it a sentence of its own: what does that word suggest, and why that word and not another?"},
-{k:"second",h:"A second reading",t:"Add a sentence that offers a different reading of the same line, then say which has more evidence."},
-{k:"verbs",h:"Sharper verbs",t:"Swap every ‘shows’ for a more exact verb: suggests, exposes, undercuts, softens, insists, hints."},
-{k:"context",h:"Context that matters",t:"Add one piece of context that changes how a line reads. Ask: so what does that make the line mean?"},
-{k:"link",h:"Link to the whole novella",t:"Add a sentence that links this moment to an earlier or later stave, with a short quotation from it."},
-{k:"cut",h:"Cut it down",t:"Cut ten words that do nothing. Look first at sentences that retell the story."}];
+{k:"zoom",h:"Zoom in",t:"Choose one word in your quotation and give it a sentence of its own: what does that word suggest, and why that word and not another?",
+ was:"Bob’s fire is so small that “it looked like one coal”. This shows Scrooge is mean.",
+ now:"Bob’s fire is so small that “it looked like one coal”. [[The word ‘one’ suggests that Scrooge counts everything, even the warmth he allows another person.]]"},
+{k:"second",h:"A second reading",t:"Add a sentence that offers a different reading of the same line, then say which has more evidence.",
+ was:"Bob’s fire is so small that “it looked like one coal”. This shows Scrooge is mean to his clerk.",
+ now:"Bob’s fire is so small that “it looked like one coal”. This shows Scrooge is mean to his clerk. [[It may also show that he treats himself no better, because his own is “a very small fire”. That reading explains more of his life.]]"},
+{k:"verbs",h:"Sharper verbs",t:"Swap every ‘shows’ for a more exact verb: suggests, exposes, undercuts, softens, insists, hints.",
+ was:"The single coal shows Scrooge’s power over Bob and shows how little he cares.",
+ now:"The single coal [[exposes]] Scrooge’s power over Bob and [[hints]] at how little he cares."},
+{k:"context",h:"Context that matters",t:"Add one piece of context that changes how a line reads. Ask: so what does that make the line mean?",
+ was:"Bob’s fire is so small that “it looked like one coal”. Bob is cold but he does not complain.",
+ now:"Bob’s fire is so small that “it looked like one coal”. [[In 1843 there was no unemployment pay for a clerk who lost his place, and after that came the workhouse.]] So Bob’s silence [[is not weakness. He cannot afford to complain.]]"},
+{k:"link",h:"Link to the whole novella",t:"Add a sentence that links this moment to an earlier or later stave, with a short quotation from it.",
+ was:"Bob’s fire is so small that “it looked like one coal”. This shows how mean Scrooge is in Stave 1.",
+ now:"Bob’s fire is so small that “it looked like one coal”. [[By the end of Stave 5 he is telling Bob to “buy another coal-scuttle”, so the fire measures how far he has changed.]]"},
+{k:"cut",h:"Cut it down",t:"Cut ten words that do nothing. Look first at sentences that retell the story.",
+ was:"In this part of the story Scrooge is in his office and Bob is in the next room and he is cold because the fire is very small, and this shows that Scrooge is mean.",
+ now:"Bob’s tiny fire shows how mean Scrooge is."}];
 /* the scan words (AO check): a scan for evidence of each objective, not a mark */
 const AOCHECK={
+ /* a fair paragraph with one thing missing (context), to try the scan on */
+ example:"Dickens presents Scrooge as a man who measures out warmth. Bob’s fire is so small that “it looked like one coal”, and the word “one” suggests that Scrooge has counted it. The narrative voice may make the reader laugh first and feel uncomfortable afterwards. By the end of the novella Scrooge tells Bob to “buy another coal-scuttle”, so the same object shows how far he has changed.",
  hedge:["may","might","could","suggests","suggest","perhaps","possibly","seems","one reading","arguably","implies","appears"],
  effect:["suggests","shows","makes","implies","conveys","creates","emphasises","presents","reveals","hints","exposes","undercuts"],
- context:["1843","Victorian","Dickens","reader","Poor Law","workhouse","Malthus","Christian","charity","poverty","society","ragged school","child labour"],
+ context:["1843","1840s","Victorian","readers in","Poor Law","workhouse","Malthus","Christian","charity","poverty","society","ragged school","child labour"],
  link:["later","earlier","whereas","similarly","in contrast","however","by the end","at the start","compare","echoes","stave"]
 };
 
@@ -12120,7 +12168,11 @@ function cover(html,label){return S.recall?`<span class="cover" role="button" ta
 function kw(w){return S.recall?`<b class="kw" role="button" tabindex="0" data-act="uncover" aria-label="Hidden key word: tap to show">${esc(w)}</b>`:`<b class="kw">${esc(w)}</b>`}
 /* spaced review (used by the games): items carry their own id; U.rc[id]={b:box,d:due,w:wrong,n:tries} */
 const ITEMS={};
-function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};r.n++;const helped=V.out&&V.out.key===id&&V.out.l.length;if(ok&&helped){r.b=Math.min(r.b,1)}else if(ok){r.b=Math.min(r.b+1,4)}else{r.b=0;r.w++}r.d=Date.now()+[0,1,3,7,14][r.b]*DAY;U.rc[id]=r;saveSoon()}
+function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};r.n++;const helped=V.out&&V.out.key===id&&V.out.l.length;
+  /* right again before it is due: nothing new has been remembered yet, so it stays where it is */
+  if(!ok||r.d<=Date.now()){if(ok&&helped){r.b=Math.min(r.b,1)}else if(ok){r.b=Math.min(r.b+1,4)}else{r.b=0;r.w++}r.d=dayFrom([0,1,3,7,14][r.b])}U.rc[id]=r;saveSoon()}
+/* the start of the day n days from now, so what was answered at five on Monday is waiting all day on Tuesday */
+const dayFrom=n=>{const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()+n);return t.getTime()};
 const dueItems=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].d<=Date.now()).map(id=>ITEMS[id]);
 const notYet=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].w>0&&U.rc[id].b<=1).map(id=>ITEMS[id]);
 
@@ -12569,17 +12621,6 @@ function loose(v,lv){lv=lv||4;if(v==null||v==="")return "";
       else out+=(hk||["items","list","points","steps","body"].includes(k)?"":`<h${lv} class="lh">${esc(niceKey(k))}</h${lv}>`)+loose(x,Math.min(6,lv+1))});
     return out}
   return ""}
-/* chain of events, in the order it happened or in the order Priestley reveals it */
-const chainSorted=mode=>CHN.slice().sort((a,b)=>mode==="revealed"?(+(a.revealOrder??a.n)-+(b.revealOrder??b.n)):(+a.n-+b.n));
-function chainItem(c,i,mode){const who=PERSON(c.who),nm=who?who.name:(WHO_FALLBACK[c.who]||c.who||"");
-  const rv=c.revealed!=null?` <span class="when">Revealed in ${esc(actLabel(c.revealed))}</span>`:"";
-  return `<li class="chain-item" data-n="${esc(c.n)}" data-who="${esc(c.who||"")}"><span class="chain-no">${mode==="revealed"?esc(c.revealOrder??c.n):esc(c.n)}</span><div class="chain-card"><p class="chain-when">${esc(c.when||"")}</p><p class="chain-who">${who?`<button type="button" class="link" data-go="person.${c.who}">${esc(nm)}</button>`:esc(nm)}</p><p>${rich(c.what||"")}</p>${c.qid&&QUOTE(c.qid)?`<p class="chain-q">${qchip(c.qid)}</p>`:""}${rv}</div></li>`}
-function chainHTML(mode,filterAct){mode=mode||V.chain;let list=chainSorted(mode).filter(c=>c.revealed==null||frAllowed(c.revealed));if(filterAct!=null)list=list.filter(c=>String(c.revealed)===String(filterAct));
-  if(!list.length)return empty("The chain is not written yet");
-  return `<ol class="chain ${mode}">${list.map((c,i)=>chainItem(c,i,mode)).join("")}</ol>`}
-const chainToggle=()=>`<div class="chain-toggle" role="group" aria-label="Order of the chain"><span class="lab">Show it in the order it</span><span class="seg">${segBtns("setChain",V.chain,[["happened","Happened"],["revealed","Priestley reveals it"]])}</span></div>`;
-ACT.setChain=b=>{V.chain=b.dataset.v;$$(".chain-wrap").forEach(w=>{w.innerHTML=chainToggle()+`<div class="chain-body">${chainHTML(V.chain,w.dataset.for)}</div>`});};
-const chainWrap=act=>`<div class="chain-wrap"${act!=null?` data-for="${act}"`:""}>${chainToggle()}<div class="chain-body">${chainHTML(V.chain,act)}</div></div>`;
 /* Next step: one suggested move at the foot of a page. opts: [title, text, attrs] */
 function nextStep(opts){opts=opts.filter(Boolean);const [a,b]=opts;if(!a)return "";
   return `<section class="nextstep"><p class="ns-h">Next step</p><div class="ns-row"><button type="button" class="ns-go" ${a[2]}><b>${esc(a[0])}</b><span>${esc(a[1])}</span></button>${b?`<button type="button" class="ns-go ns-2" ${b[2]}><b>Or: ${esc(b[0])}</b><span>${esc(b[1])}</span></button>`:""}</div></section>`}
@@ -14631,7 +14672,7 @@ WRITE_VIEWS.thesis=()=>{
     ${s.kind==="person"?`<label class="qf-f" for="th-idea"><span class="lab">Idea it carries</span><select id="th-idea" data-ch="thIdea">${IDL.map(x=>`<option value="${x.id}"${s.idea===x.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:""}
     <label class="qf-f" for="th-method"><span class="lab">Method</span><select id="th-method" data-ch="thMethod">${thMethods().map(m=>`<option value="${esc(m.id)}"${s.method===m.id?" selected":""}>${esc(m.t)}</option>`).join("")}</select></label></div>
    <div class="row" role="group" aria-label="What it argues">${arr(THS.purposes[s.kind==="person"?s.idea:s.focus]).map((t,i)=>`<button type="button" class="tog" data-act="thSet" data-k="pi" data-v="${i}" aria-pressed="${s.pi===i}">${esc(t)}</button>`).join("")}</div>
-   <p class="thesis-out" aria-live="polite">${rich(sent)}</p><div class="row"><button type="button" class="btn sm" data-act="copy" data-t="${esc(sent)}">Copy the sentence</button></div>
+   <div class="th-out">${(a=>a?`<span class="th-f" aria-hidden="true">${a}</span>`:"")(s.kind==="person"?artOf("person",s.focus)&&faceArt(s.focus):artOf("idea",s.focus))}<p class="thesis-out" aria-live="polite">${rich(sent)}</p></div><div class="row"><button type="button" class="btn sm" data-act="copy" data-t="${esc(sent)}">Copy the sentence</button></div>
    <label class="lab" for="${fid(path)}">Make it yours</label>${ta(path,"Rewrite it in your own words, with a tentative verb (suggests, may show) and one idea only.",3,"Your thesis")}
   </section>`};
 ACT.thSet=b=>{const s=thState();s[b.dataset.k]=b.dataset.k==="pi"?+b.dataset.v:b.dataset.v;rerender()};
@@ -14639,15 +14680,15 @@ ACT.thKind=b=>{const s=thState();s.kind=b.dataset.v;s.focus=s.kind==="person"?(t
 CH.thFocus=t=>{const s=thState();s.focus=t.value;s.pi=0;keepFocus(t.id)};CH.thIdea=t=>{const s=thState();s.idea=t.value;s.pi=0;keepFocus(t.id)};CH.thMethod=t=>{thState().method=t.value;keepFocus(t.id)};
 
 /* ---------- Essay planner ---------- */
-const PLAN_BOXES=[["stance","Stance","One sentence that answers the question (your thesis)."],["p1","Paragraph 1: a moment and a line","Which moment, which short quotation, and what idea does it prove?"],["p2","Paragraph 2: a different moment","Choose a moment from a different stave, so the essay covers the novella."],["p3","Paragraph 3: a third moment or the ending","What changes, or what does not?"],["rival","A rival reading","What would someone who disagreed say, and what do they notice?"],["end","Last sentence","Where your argument ends up. Do not retell the story."]];
+const PLAN_BOXES=[["stance","Stance","One sentence that answers the question (your thesis)."],["p1","Paragraph 1: a moment and a line","What does this moment prove? Add a short quotation."],["p2","Paragraph 2: a different moment","What does this one add that the first did not?"],["p3","Paragraph 3: a third moment or the ending","What changes, or what does not?"],["rival","A rival reading","What would someone who disagreed say, and what do they notice?"],["end","Last sentence","Where your argument ends up. Do not retell the story."]];
 WRITE_VIEWS.plan=()=>{
   const qid=wqid();
   return `${head("Write","Essay planner","Six boxes for one question: a stance, three moments, a rival reading and a last sentence. It saves as you type.")}
   <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Three moments from different parts of the novella is a sound shape, and so are other shapes. Plan for five minutes, not fifteen.</p>
-  <section class="panel flat plan2" data-print="plan"><div class="row no-print">${questionPick("pl-q")}</div>${qBlock()}
-   ${PLAN_BOXES.map(([k,h,p])=>`<div class="plan-box" data-box="${k}"><label class="lab" for="${fid("notes.plan2."+qid+"."+k)}">${esc(h)}</label>${ta("notes.plan2."+qid+"."+k,p,3,h)}</div>`).join("")}
+  <section class="panel flat plan2" data-print="plan"><div class="row no-print">${questionPick("pl-q")}</div>${qBlock()}${pmReach(qid)}
+   ${PLAN_BOXES.map(([k,h,p])=>`<div class="plan-box" data-box="${k}"><label class="lab" for="${fid("notes.plan2."+qid+"."+k)}">${esc(h)}</label>${/^p\d/.test(k)?pmBox(qid,k):""}${ta("notes.plan2."+qid+"."+k,p,3,h)}</div>`).join("")}
    <div class="row no-print"><button type="button" class="btn" data-act="planCopy">Copy my plan</button><button type="button" class="btn" data-act="printPage" data-what="plan">Print</button>${goBtn("write.thesis","Build a thesis first","sm")}${goBtn("trace","Trace a person for evidence","sm")}</div></section>`};
-ACT.planCopy=()=>{const q=wqid(),o=nb("plan2."+q)||{};const p=PQ(q);copyText((p?p.q+"\n\n":"")+PLAN_BOXES.map(([k,h])=>h+"\n"+(o[k]||"")).join("\n\n"))};
+ACT.planCopy=()=>{const q=wqid(),o=nb("plan2."+q)||{};const p=PQ(q);copyText((p?p.q+"\n\n":"")+PLAN_BOXES.map(([k,h])=>{const v=/^p\d/.test(k)&&pmGet(q,k);return h+"\n"+(v?"("+actLabel(+v[0])+": "+pmName(v)+") ":"")+(o[k]||"")}).join("\n\n"))};
 
 /* ---------- Worked examples: the six jobs of an essay, worked through, with the example fading (all of it, half of it, mine first) ---------- */
 const WX_FADES=[["full","Worked"],["half","Half covered"],["own","Mine first"]];
@@ -14690,17 +14731,17 @@ function aoScan(text){
   const t=String(text||""),low=t.toLowerCase(),words=wcount(t),sents=t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
   const quotes=[...t.matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].map(m=>m[1]);
   const has=l=>arr(l).filter(w=>new RegExp("(^|[^a-z])"+w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low));
-  const terms=termList().map(x=>x.term).filter(x=>x&&new RegExp("(^|[^a-z])"+x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low));
+  const terms=termList().map(x=>x.term).filter(x=>x&&!/^(novella|stave|extract|narrative|text)$/i.test(x)&&new RegExp("(^|[^a-z])"+x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low));
   const long=sents.filter(x=>wcount(x)>40).length,lower=sents.filter(x=>/^[a-z]/.test(x)).length;
   return {words,sents:sents.length,quotes,inBank:quotes.filter(q=>!!bankFind(q)||inText(q)).length,hedge:has(AOC.hedge),effect:has(AOC.effect),ctx:has(AOC.context),link:has(AOC.link),terms,long,lower}}
 WRITE_VIEWS.check=()=>{
   if(!AOC)return `${head("Write","AO check","")}${empty("The AO check is not written yet")}`;
-  const text=nb("aocheck.text")||"",r=V.aoScan?aoScan(text):null;
+  const ex=V.aoEx&&AOC.example,text=ex||nb("aocheck.text")||"",r=V.aoScan?aoScan(text):null;
   const row=(ao,label,ok,say,fix)=>`<li class="ao-row ${ok?"yes":"not-yet"}"><span class="ao-tag">${ao}</span> <b>${esc(label)}</b>: ${ok?say:fix}</li>`;
   return `${head("Write","AO check","Paste or type a paragraph and press Scan. It looks for evidence of each objective in your words. It does not give a mark, and it cannot read your ideas.")}
-  <section class="panel flat aocheck"><label class="lab" for="${fid("notes.aocheck.text")}">Your paragraph</label>${ta("notes.aocheck.text","Type or paste a paragraph from your own writing.",8,"Your paragraph")}
-   <div class="row"><button type="button" class="btn pri" data-act="aoScan">Scan it</button>${goBtn("write.drc","Draft, revise, compare","sm")}</div>
-   ${r?(r.words<8?`<p class="note">That is a little short to scan.</p>`:`<div class="gfb" role="status"><p><b>${r.words} words in ${r.sents} sentence${r.sents===1?"":"s"}.</b> A scan for evidence of each objective, not a mark.</p><ul class="ao-list">
+  <section class="panel flat aocheck">${ex?`<p class="lab">An example to practise on</p>`:`<label class="lab" for="${fid("notes.aocheck.text")}">Your paragraph</label>${ta("notes.aocheck.text","Type or paste a paragraph from your own writing.",8,"Your paragraph")}`}
+   ${ex&&r?awMarks(text,r):""}<div class="row">${ex?"":`<button type="button" class="btn pri" data-act="aoScan">Scan it</button>`}${AOC.example?`<button type="button" class="btn" data-act="aoEg" aria-pressed="${!!ex}">${ex?"Go back to my paragraph":"Try it on an example"}</button>`:""}${goBtn("write.drc","Draft, revise, compare","sm")}</div>
+   ${r?(r.words<8?`<p class="note">That is a little short to scan.</p>`:`<div class="gfb aw-res" role="status">${ex?"":awMarks(text,r)}<p><b>${r.words} words in ${r.sents} sentence${r.sents===1?"":"s"}.</b> A scan for evidence of each objective, not a mark.</p><ul class="ao-list">
     ${row("AO1","An argument and evidence",r.quotes.length>0&&r.hedge.length>0,`${r.quotes.length} quotation${r.quotes.length===1?"":"s"}${r.inBank?` (${r.inBank} found in the novella)`:""} and a tentative word (${esc(r.hedge.slice(0,3).join(", "))}).`,`${r.quotes.length?"":"No short quotation found in quotation marks. "}${r.hedge.length?"":"No tentative word found (may, suggests, perhaps). "}Both help an examiner see your own argument.`)}
     ${row("AO2","What the language does",r.effect.length>0&&r.terms.length>0,`${esc(r.effect.slice(0,3).join(", "))} and a named method (${esc(r.terms.slice(0,3).join(", "))}).`,`${r.effect.length?"":"No verb that says what the writing does (suggests, exposes, undercuts). "}${r.terms.length?"":"No method named. A term helps only when it explains an effect."}`)}
     ${row("AO3","Context that changes the reading",r.ctx.length>0,`context words found (${esc(r.ctx.slice(0,3).join(", "))}). Check each one changes how a line reads.`,"No context found. Ask: what did readers in 1843 know about the poor, the workhouse and Christmas?")}
@@ -14716,10 +14757,10 @@ WRITE_VIEWS.drc=()=>{
   const stat=s=>{const q=[...String(s).matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].length;const sc=aoScan(s);return `${wcount(s)} words · ${q} quotation${q===1?"":"s"} · ${sc.hedge.length} tentative word${sc.hedge.length===1?"":"s"} · ${sc.ctx.length} context word${sc.ctx.length===1?"":"s"}`};
   return `${head("Write","Draft, revise, compare","Write one paragraph. Make it better with one move. Then compare the two, and say what changed.")}
   <section class="panel flat drc"><div class="row">${questionPick("dr-q")}</div>${qBlock()}
-   <div class="drc-step"><h3 class="lh">1. Draft</h3><label class="lab" for="${fid("notes.drc."+qid+".v1")}">Your first go</label>${ta("notes.drc."+qid+".v1","One paragraph, in about ten minutes.",6,"Your draft")}</div>
-   <div class="drc-step"><h3 class="lh">2. Revise with one move</h3><div class="row" role="group" aria-label="A move">${RVT.map(m=>`<button type="button" class="tog" data-act="drcMove" data-k="${m.k}" aria-pressed="${o.move===m.k}">${esc(m.h)}</button>`).join("")}</div>${mv?`<p class="note"><b>${esc(mv.h)}:</b> ${rich(mv.t)}</p>`:`<p class="note">Choose one move and do it properly.</p>`}
-    <label class="lab" for="${fid("notes.drc."+qid+".v2")}">Your rewritten paragraph</label>${ta("notes.drc."+qid+".v2","Write it again with the move.",6,"Your rewritten paragraph")}</div>
-   <div class="drc-step"><h3 class="lh">3. Compare</h3>${a&&b?`<div class="drc-compare"><div><p class="mono">Draft</p><p>${esc(a)}</p><p class="note">${stat(a)}</p></div><div><p class="mono">Rewritten</p><p>${esc(b)}</p><p class="note">${stat(b)}</p></div></div>`:`<p class="note">Write both versions and they will sit side by side here.</p>`}
+   <div class="dc-two"><div class="drc-step"><h3 class="lh">1. Draft</h3><label class="lab" for="${fid("notes.drc."+qid+".v1")}">Your first go</label>${ta("notes.drc."+qid+".v1","One paragraph, in about ten minutes.",6,"Your draft")}</div>
+   <div class="drc-step"><h3 class="lh">2. Revise with one move</h3><div class="row" role="group" aria-label="A move">${RVT.map(m=>`<button type="button" class="tog" data-act="drcMove" data-k="${m.k}" aria-pressed="${o.move===m.k}">${esc(m.h)}</button>`).join("")}</div>${mv?`<p><b>${esc(mv.h)}.</b> ${rich(mv.t)}</p>${dcMove(mv)}`:`<p class="note">Choose one move and do it properly.</p>`}
+    <label class="lab" for="${fid("notes.drc."+qid+".v2")}">Your rewritten paragraph</label>${ta("notes.drc."+qid+".v2","Write it again with the move.",6,"Your rewritten paragraph")}</div></div>
+   <div class="drc-step"><h3 class="lh">3. Compare</h3>${a&&b?(D=>`<div class="drc-compare"><div><p class="lab">Draft</p><p class="dc-p">${D.a}</p><p class="note">${stat(a)}</p></div><div><p class="lab">Rewritten</p><p class="dc-p">${D.b}</p><p class="note">${stat(b)}</p></div></div><p class="dc-sum" role="status">${D.add||D.cut?`You added or changed <b>${D.add} word${D.add===1?"":"s"}</b> and took out <b>${D.cut}</b>.`:"The two are the same so far."}</p>`)(dcDiff(a,b)):`<p class="note">Write both versions and they will sit side by side here, with what you changed marked.</p>`}
     <label class="lab" for="${fid("notes.drc."+qid+".why")}">What changed, and is it better?</label>${ta("notes.drc."+qid+".why","One or two sentences.",3,"What changed")}
     <div class="row">${goBtn("write.check","Scan the rewritten paragraph","sm")}</div></div></section>${a&&b&&String(o.why||"").trim()?nowUse("drc"):""}`};
 ACT.drcMove=b=>{nbSet("drc."+wqid()+".move",b.dataset.k);rerender()};
@@ -14729,15 +14770,16 @@ WRITE_VIEWS.timed=()=>{
   if(!timedOn())return `${head("Write","50-minute practice","")}<section class="panel flat">${empty("Timed tasks are off","Year 10 meets timed writing later. Switch it on when you are ready.")}<div class="row"><button type="button" class="btn pri" data-act="tglTimed">Turn timed tasks on</button>${goBtn("write.plan","Plan an essay instead")}</div></section>`;
   const qid=wqid(),path="notes.timed."+qid+".text",txt=nb("timed."+qid+".text")||"";
   return `${head("Write","50-minute practice","One question and 50 minutes, as in Section B. Plan, write, then check.")}
-  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> One way to spend fifty minutes: seven to read and plan, forty to write, three to check. Use what suits you.</p>
+  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> The candle shows one way to divide fifty minutes. Use what suits you.</p>
   <section class="panel flat timed"><div class="row">${questionPick("tm-q")}</div>${qBlock()}
-   <div class="row clockrow">${clockHTML("timed45",50,"50 minutes")}</div>
-   <p class="timed-stage" id="timed-stage" role="status" aria-live="polite">${timedStageText()}</p>
+   <div class="tc" id="timed-tc" data-stage="${timedStage()}"><div class="tc-wax" data-wax="timed45" style="--p:${T&&T.id==="timed45"?(T.left/T.tot).toFixed(4):1}" aria-hidden="true"><i></i><b></b></div><ol class="tc-l">${[["Read and plan","7 minutes"],["Write","40 minutes"],["Check","3 minutes"]].map(([h,m])=>`<li><b>${h}</b> <span>${m}</span></li>`).join("")}</ol></div>
+   <div class="tc-row">${clockHTML("timed45",50)}<p class="timed-stage" id="timed-stage" role="status" aria-live="polite">${timedStageText()}</p></div>
    <label class="lab" for="${fid(path)}">Your essay</label>${ta(path,"Plan in the margin or on paper, then write.",18,"Your essay")}
    <p class="note"><span id="timed-wc">${wcount(txt)}</span> words</p><div class="row">${goBtn("write.check","Scan a paragraph","sm")}${goBtn("write.plan","Open the planner","sm")}</div></section>`};
+const timedStage=()=>{if(!T||T.id!=="timed45"||T.left<=0)return 0;const m=(T.tot-T.left)/60;return m<7?1:m<47?2:3};
 function timedStageText(){if(!T||T.id!=="timed45")return "Press Start when you are ready. Plan first.";const used=50*60-T.left,m=used/60;
   return T.left<=0?"Time. Put your pen down.":m<7?"Read and plan (first seven minutes).":m<47?"Write (until about forty-seven minutes).":"Check: spelling, punctuation and one sentence you could sharpen."}
-setInterval(()=>{const s=document.getElementById("timed-stage");if(s)s.textContent=timedStageText()},1000);
+setInterval(()=>{const s=document.getElementById("timed-stage");if(!s)return;const t=timedStageText(),c=document.getElementById("timed-tc");if(s.textContent!==t)s.textContent=t;if(c)c.dataset.stage=timedStage()},1000);
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("textarea.ta[data-store$='.text']")&&e.target.dataset.store.indexOf("notes.timed.")===0){const w=document.getElementById("timed-wc");if(w)w.textContent=wcount(e.target.value)}});
 
 /* ---------- Find and fix (FIXIT, FIX_TYPES, fixit.js; fifth pass, 9 Dec 2026), after Hereafter's Find and fix ----------
@@ -16332,6 +16374,61 @@ ACT.e8Check=()=>{GS.eight.done=true;bump("eight");rerender()};
 ACT.e8Back=()=>{GS.eight={seen:arr(GS.eight&&GS.eight.seen)};rerender();scrollTo(0,0)};
 gameCards.push(["eight","Eight for the tree","Which eight lines reach the most past questions? Choose, then test them.",()=>E8.length>0,()=>{const n=e8Ids().length;return n?`${n} of 8 hung`:""}]);
 {const g=GAME_GROUPS.find(x=>x[0]==="think");if(g)g[3].unshift("eight")}
+/* ================= THE WRITING TOOLS, WITH SOMETHING TO LOOK AT =================
+   #write.plan    each middle paragraph takes a moment: its slide, and the lines from it, which drop into the box. Kept as "stave.part" in
+                  U.notes.plan_pics.<question>.p1 to p3, apart from the text, so that only writing counts towards a seal. The five panes under the question show which staves the plan reaches.
+   #write.drc     each move with the same sentence before and after it (REVISE_TASKS was, now), and the two paragraphs with what changed marked.
+   #write.check   the pupil's own paragraph back again, with what the scan found marked in it, and an example to try it on (AOCHECK.example). */
+
+/* ---------- the planner ---------- */
+const pmGet=(qid,k)=>{const v=nb("plan_pics."+qid+"."+k);return typeof v==="string"&&/^\d\.\d+$/.test(v)&&PRT[v[0]]&&PRT[v[0]].parts[+v.slice(2)-1]&&frAllowed(+v[0])?v:""};
+const pmName=v=>v?PRT[v[0]].parts[+v.slice(2)-1].t:"";
+/* the lines of a moment: first the ones that suit this question (EIGHT says why), then the rest of the bank */
+const pmLines=(qid,v)=>{const why=id=>{const e=E8.find(x=>x.qid===id);return e&&e.on[qid]||""};
+  return QB.filter(q=>frAllowed(q.act)&&partRef(q.id)===v).map(q=>[q,why(q.id)]).sort((a,b)=>!!b[1]-!!a[1])};
+function pmBox(qid,k){const v=pmGet(qid,k),L=v?pmLines(qid,v):[],id="pm-"+k;
+  const sel=`<label class="sr" for="${id}">The moment for paragraph ${k.slice(1)}</label><select id="${id}" class="pm-sel no-print" data-ch="pmSet" data-k="${k}"><option value="">Choose a moment …</option>${ACTL.filter(a=>PRT[a.n]&&frAllowed(a.n)).map(a=>`<optgroup label="${esc(actLabel(a.n))}">${PRT[a.n].parts.map((p,i)=>`<option value="${a.n}.${i+1}"${v===a.n+"."+(i+1)?" selected":""}>${esc(p.t)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+  return `<div class="pm"><div class="pm-pic${v?"":" pm-no"}">${v?slideArt(v[0],v.slice(2))+`<p class="pm-cap">${esc(actLabel(+v[0]))}: ${esc(pmName(v))}</p>`:`<span aria-hidden="true">${esc(k.slice(1))}</span>`}</div>${sel}
+   ${L.length?`<details class="pm-l no-print"${S.show===1?" open":""}><summary>Lines from this moment</summary><ul>${L.map(([q,why])=>`<li><button type="button" class="pm-q" data-act="pmLine" data-k="${k}" data-q="${q.id}">“${esc(q.text)}”</button>${why?`<span>${rich(why)}</span>`:""}</li>`).join("")}</ul></details>`:""}</div>`}
+/* which staves the three moments come from, with the extract's own stave marked */
+function pmReach(qid){const p=PQ(qid),x=p&&p.x?xtrRef(p.x):"",xs=x?+x[0]:0,ms=["p1","p2","p3"].map(k=>pmGet(qid,k)).filter(Boolean),on=[...new Set(ms.map(v=>+v[0]))].sort();
+  const names=l=>l.length===1?"Stave "+l[0]:"Staves "+l.slice(0,-1).join(", ")+" and "+l[l.length-1];
+  const say=!ms.length?(xs?`The extract is from Stave ${xs}. Choose three moments, and take at least two of them from other staves.`:"Choose three moments from different staves.")
+   :ms.length<3?`${names(on)} so far. ${3-ms.length} more to choose.`
+   :on.length===1?`All three are from Stave ${on[0]}. The question asks about the whole novella, so swap at least one.`
+   :xs&&!on.includes(xs)?`${names(on)}. Remember to write about the extract as well: it is from Stave ${xs}.`
+   :on[on.length-1]<4?`${names(on)}. Is there anything from the end of the story you could use?`
+   :on[0]>2?`${names(on)}. Is there anything from the start of the story to set against them?`
+   :`${names(on)}. That reaches across the novella.`;
+  const sug=!ms.length&&E8.some(e=>e.on[qid]&&frAllowed(QUOTE(e.qid).act));
+  return `<div class="pm-reach"><span class="pm-st" aria-hidden="true">${[1,2,3,4,5].map(n=>`<i class="${on.includes(n)?"on":""}${n===xs?" x":""}">${n}</i>`).join("")}</span><p role="status">${say}</p>${sug?`<button type="button" class="btn sm no-print" data-act="pmSug">Suggest three</button>`:""}</div>`}
+CH.pmSet=t=>{nbSet("plan_pics."+wqid()+"."+t.dataset.k,t.value);save();keepFocus(t.id)};
+ACT.pmLine=b=>{const q=QUOTE(b.dataset.q),path="notes.plan2."+wqid()+"."+b.dataset.k,had=String(getPath(path)||"").trim(),add="“"+q.text+"”";
+  if(!had.includes(add)){setPath(path,had?had+" "+add+" ":add+" ");save()}rerender();const e=document.getElementById(fid(path));if(e){e.focus({preventScroll:true});e.setSelectionRange(e.value.length,e.value.length)}};
+/* three moments with a line that suits the question: early, middle and late, and not all from the extract's stave */
+ACT.pmSug=()=>{const qid=wqid(),p=PQ(qid),x=p&&p.x?+(xtrRef(p.x)||"0")[0]:0,by={};E8.filter(e=>e.on[qid]&&frAllowed(QUOTE(e.qid).act)).forEach(e=>{const r=partRef(e.qid);if(r)(by[r[0]]||(by[r[0]]=[])).push(r)});
+  let st=Object.keys(by).map(Number).sort();if(st.length>3)st=[st[0],shuffle(st.slice(1,-1)).sort((a,b)=>(a===x)-(b===x))[0],st[st.length-1]];
+  st.forEach((n,i)=>nbSet("plan_pics."+qid+".p"+(i+1),shuffle(by[n])[0]));save();rerender();const e=document.getElementById("pm-p1");if(e)e.focus({preventScroll:true})};
+
+/* ---------- what changed between two versions: a word-by-word comparison, so only the pupil's own changes are marked ---------- */
+function dcDiff(a,b){const A=String(a).trim().split(/\s+/).slice(0,450),B=String(b).trim().split(/\s+/).slice(0,450),n=A.length,m=B.length,key=w=>w.toLowerCase().replace(/[^\p{L}\p{N}’']/gu,"");
+  const ka=A.map(key),kb=B.map(key),T=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=ka[i]===kb[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+  const x=[],y=[];let i=0,j=0;while(i<n||j<m){if(i<n&&j<m&&ka[i]===kb[j]){x.push([A[i++],0]);y.push([B[j++],0])}else if(j<m&&(i>=n||T[i][j+1]>=T[i+1][j]))y.push([B[j++],1]);else x.push([A[i++],1])}
+  const html=(l,tag)=>{let o="",on=0;l.forEach(([w,c],k)=>{if(c&&!on)o+=(k?" ":"")+`<${tag}>`;else if(!c&&on)o+=`</${tag}> `;else if(k)o+=" ";o+=esc(w);on=c});return o+(on?`</${tag}>`:"")};
+  return {a:html(x,"del"),b:html(y,"ins"),cut:x.filter(w=>w[1]).length,add:y.filter(w=>w[1]).length}}
+/* [[ ]] in REVISE_TASKS holds the words the move added */
+const dcMove=mv=>mv&&mv.now?`<div class="dc-eg"><p><b>Before</b> ${rich(mv.was)}</p><p><b>After</b> ${rich(mv.now).replace(/\[\[/g,"<ins>").replace(/\]\]/g,"</ins>")}</p></div>`:"";
+
+/* ---------- the paragraph with what the scan found marked in it ---------- */
+const AW_K={q:"Quotation",h:"Tentative word",e:"What it does",t:"Method",c:"Context",l:"Link"};
+function awMarks(text,r){const t=String(text),hit=[],esc1=w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  for(const m of t.matchAll(/[“"«][^”"»]{2,}[”"»]/g))hit.push([m.index,m.index+m[0].length,"q"]);
+  [["h",r.hedge],["t",r.terms],["e",r.effect],["c",r.ctx],["l",r.link]].forEach(([k,l])=>l.forEach(w=>{for(const m of t.matchAll(new RegExp("(^|[^a-z])("+esc1(w)+"[a-z]*)","gi"))){const s=m.index+m[1].length;hit.push([s,s+m[2].length,k])}}));
+  hit.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);let o="",at=0;const used=new Set();
+  hit.forEach(([s,e,k])=>{if(s<at)return;o+=esc(t.slice(at,s))+`<mark class="aw-${k}">${esc(t.slice(s,e))}</mark>`;used.add(k);at=e});
+  return `<div class="aw"><p class="aw-p">${o+esc(t.slice(at))}</p><p class="aw-key">${Object.keys(AW_K).filter(k=>used.has(k)).map(k=>`<mark class="aw-${k}">${AW_K[k]}</mark>`).join(" ")}</p></div>`}
+ACT.aoEg=()=>{V.aoEx=!V.aoEx;V.aoScan=V.aoEx;rerender();const e=$('[data-act="aoEg"]');if(e)e.focus({preventScroll:true})};
 /* ================= OTHER VOICES =================
    games.eyes   Another pair of eyes: a moment told by somebody else in the room. Tap what has been made up; the novella backs up the rest.
    #critics     What readers have said: real views from 1844 to 1940, a line for each side, and which side the pupil takes.

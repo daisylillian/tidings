@@ -50,7 +50,7 @@ WRITE_VIEWS.thesis=()=>{
     ${s.kind==="person"?`<label class="qf-f" for="th-idea"><span class="lab">Idea it carries</span><select id="th-idea" data-ch="thIdea">${IDL.map(x=>`<option value="${x.id}"${s.idea===x.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:""}
     <label class="qf-f" for="th-method"><span class="lab">Method</span><select id="th-method" data-ch="thMethod">${thMethods().map(m=>`<option value="${esc(m.id)}"${s.method===m.id?" selected":""}>${esc(m.t)}</option>`).join("")}</select></label></div>
    <div class="row" role="group" aria-label="What it argues">${arr(THS.purposes[s.kind==="person"?s.idea:s.focus]).map((t,i)=>`<button type="button" class="tog" data-act="thSet" data-k="pi" data-v="${i}" aria-pressed="${s.pi===i}">${esc(t)}</button>`).join("")}</div>
-   <p class="thesis-out" aria-live="polite">${rich(sent)}</p><div class="row"><button type="button" class="btn sm" data-act="copy" data-t="${esc(sent)}">Copy the sentence</button></div>
+   <div class="th-out">${(a=>a?`<span class="th-f" aria-hidden="true">${a}</span>`:"")(s.kind==="person"?artOf("person",s.focus)&&faceArt(s.focus):artOf("idea",s.focus))}<p class="thesis-out" aria-live="polite">${rich(sent)}</p></div><div class="row"><button type="button" class="btn sm" data-act="copy" data-t="${esc(sent)}">Copy the sentence</button></div>
    <label class="lab" for="${fid(path)}">Make it yours</label>${ta(path,"Rewrite it in your own words, with a tentative verb (suggests, may show) and one idea only.",3,"Your thesis")}
   </section>`};
 ACT.thSet=b=>{const s=thState();s[b.dataset.k]=b.dataset.k==="pi"?+b.dataset.v:b.dataset.v;rerender()};
@@ -58,15 +58,15 @@ ACT.thKind=b=>{const s=thState();s.kind=b.dataset.v;s.focus=s.kind==="person"?(t
 CH.thFocus=t=>{const s=thState();s.focus=t.value;s.pi=0;keepFocus(t.id)};CH.thIdea=t=>{const s=thState();s.idea=t.value;s.pi=0;keepFocus(t.id)};CH.thMethod=t=>{thState().method=t.value;keepFocus(t.id)};
 
 /* ---------- Essay planner ---------- */
-const PLAN_BOXES=[["stance","Stance","One sentence that answers the question (your thesis)."],["p1","Paragraph 1: a moment and a line","Which moment, which short quotation, and what idea does it prove?"],["p2","Paragraph 2: a different moment","Choose a moment from a different stave, so the essay covers the novella."],["p3","Paragraph 3: a third moment or the ending","What changes, or what does not?"],["rival","A rival reading","What would someone who disagreed say, and what do they notice?"],["end","Last sentence","Where your argument ends up. Do not retell the story."]];
+const PLAN_BOXES=[["stance","Stance","One sentence that answers the question (your thesis)."],["p1","Paragraph 1: a moment and a line","What does this moment prove? Add a short quotation."],["p2","Paragraph 2: a different moment","What does this one add that the first did not?"],["p3","Paragraph 3: a third moment or the ending","What changes, or what does not?"],["rival","A rival reading","What would someone who disagreed say, and what do they notice?"],["end","Last sentence","Where your argument ends up. Do not retell the story."]];
 WRITE_VIEWS.plan=()=>{
   const qid=wqid();
   return `${head("Write","Essay planner","Six boxes for one question: a stance, three moments, a rival reading and a last sentence. It saves as you type.")}
   <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Three moments from different parts of the novella is a sound shape, and so are other shapes. Plan for five minutes, not fifteen.</p>
-  <section class="panel flat plan2" data-print="plan"><div class="row no-print">${questionPick("pl-q")}</div>${qBlock()}
-   ${PLAN_BOXES.map(([k,h,p])=>`<div class="plan-box" data-box="${k}"><label class="lab" for="${fid("notes.plan2."+qid+"."+k)}">${esc(h)}</label>${ta("notes.plan2."+qid+"."+k,p,3,h)}</div>`).join("")}
+  <section class="panel flat plan2" data-print="plan"><div class="row no-print">${questionPick("pl-q")}</div>${qBlock()}${pmReach(qid)}
+   ${PLAN_BOXES.map(([k,h,p])=>`<div class="plan-box" data-box="${k}"><label class="lab" for="${fid("notes.plan2."+qid+"."+k)}">${esc(h)}</label>${/^p\d/.test(k)?pmBox(qid,k):""}${ta("notes.plan2."+qid+"."+k,p,3,h)}</div>`).join("")}
    <div class="row no-print"><button type="button" class="btn" data-act="planCopy">Copy my plan</button><button type="button" class="btn" data-act="printPage" data-what="plan">Print</button>${goBtn("write.thesis","Build a thesis first","sm")}${goBtn("trace","Trace a person for evidence","sm")}</div></section>`};
-ACT.planCopy=()=>{const q=wqid(),o=nb("plan2."+q)||{};const p=PQ(q);copyText((p?p.q+"\n\n":"")+PLAN_BOXES.map(([k,h])=>h+"\n"+(o[k]||"")).join("\n\n"))};
+ACT.planCopy=()=>{const q=wqid(),o=nb("plan2."+q)||{};const p=PQ(q);copyText((p?p.q+"\n\n":"")+PLAN_BOXES.map(([k,h])=>{const v=/^p\d/.test(k)&&pmGet(q,k);return h+"\n"+(v?"("+actLabel(+v[0])+": "+pmName(v)+") ":"")+(o[k]||"")}).join("\n\n"))};
 
 /* ---------- Worked examples: the six jobs of an essay, worked through, with the example fading (all of it, half of it, mine first) ---------- */
 const WX_FADES=[["full","Worked"],["half","Half covered"],["own","Mine first"]];
@@ -109,17 +109,17 @@ function aoScan(text){
   const t=String(text||""),low=t.toLowerCase(),words=wcount(t),sents=t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
   const quotes=[...t.matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].map(m=>m[1]);
   const has=l=>arr(l).filter(w=>new RegExp("(^|[^a-z])"+w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low));
-  const terms=termList().map(x=>x.term).filter(x=>x&&new RegExp("(^|[^a-z])"+x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low));
+  const terms=termList().map(x=>x.term).filter(x=>x&&!/^(novella|stave|extract|narrative|text)$/i.test(x)&&new RegExp("(^|[^a-z])"+x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low));
   const long=sents.filter(x=>wcount(x)>40).length,lower=sents.filter(x=>/^[a-z]/.test(x)).length;
   return {words,sents:sents.length,quotes,inBank:quotes.filter(q=>!!bankFind(q)||inText(q)).length,hedge:has(AOC.hedge),effect:has(AOC.effect),ctx:has(AOC.context),link:has(AOC.link),terms,long,lower}}
 WRITE_VIEWS.check=()=>{
   if(!AOC)return `${head("Write","AO check","")}${empty("The AO check is not written yet")}`;
-  const text=nb("aocheck.text")||"",r=V.aoScan?aoScan(text):null;
+  const ex=V.aoEx&&AOC.example,text=ex||nb("aocheck.text")||"",r=V.aoScan?aoScan(text):null;
   const row=(ao,label,ok,say,fix)=>`<li class="ao-row ${ok?"yes":"not-yet"}"><span class="ao-tag">${ao}</span> <b>${esc(label)}</b>: ${ok?say:fix}</li>`;
   return `${head("Write","AO check","Paste or type a paragraph and press Scan. It looks for evidence of each objective in your words. It does not give a mark, and it cannot read your ideas.")}
-  <section class="panel flat aocheck"><label class="lab" for="${fid("notes.aocheck.text")}">Your paragraph</label>${ta("notes.aocheck.text","Type or paste a paragraph from your own writing.",8,"Your paragraph")}
-   <div class="row"><button type="button" class="btn pri" data-act="aoScan">Scan it</button>${goBtn("write.drc","Draft, revise, compare","sm")}</div>
-   ${r?(r.words<8?`<p class="note">That is a little short to scan.</p>`:`<div class="gfb" role="status"><p><b>${r.words} words in ${r.sents} sentence${r.sents===1?"":"s"}.</b> A scan for evidence of each objective, not a mark.</p><ul class="ao-list">
+  <section class="panel flat aocheck">${ex?`<p class="lab">An example to practise on</p>`:`<label class="lab" for="${fid("notes.aocheck.text")}">Your paragraph</label>${ta("notes.aocheck.text","Type or paste a paragraph from your own writing.",8,"Your paragraph")}`}
+   ${ex&&r?awMarks(text,r):""}<div class="row">${ex?"":`<button type="button" class="btn pri" data-act="aoScan">Scan it</button>`}${AOC.example?`<button type="button" class="btn" data-act="aoEg" aria-pressed="${!!ex}">${ex?"Go back to my paragraph":"Try it on an example"}</button>`:""}${goBtn("write.drc","Draft, revise, compare","sm")}</div>
+   ${r?(r.words<8?`<p class="note">That is a little short to scan.</p>`:`<div class="gfb aw-res" role="status">${ex?"":awMarks(text,r)}<p><b>${r.words} words in ${r.sents} sentence${r.sents===1?"":"s"}.</b> A scan for evidence of each objective, not a mark.</p><ul class="ao-list">
     ${row("AO1","An argument and evidence",r.quotes.length>0&&r.hedge.length>0,`${r.quotes.length} quotation${r.quotes.length===1?"":"s"}${r.inBank?` (${r.inBank} found in the novella)`:""} and a tentative word (${esc(r.hedge.slice(0,3).join(", "))}).`,`${r.quotes.length?"":"No short quotation found in quotation marks. "}${r.hedge.length?"":"No tentative word found (may, suggests, perhaps). "}Both help an examiner see your own argument.`)}
     ${row("AO2","What the language does",r.effect.length>0&&r.terms.length>0,`${esc(r.effect.slice(0,3).join(", "))} and a named method (${esc(r.terms.slice(0,3).join(", "))}).`,`${r.effect.length?"":"No verb that says what the writing does (suggests, exposes, undercuts). "}${r.terms.length?"":"No method named. A term helps only when it explains an effect."}`)}
     ${row("AO3","Context that changes the reading",r.ctx.length>0,`context words found (${esc(r.ctx.slice(0,3).join(", "))}). Check each one changes how a line reads.`,"No context found. Ask: what did readers in 1843 know about the poor, the workhouse and Christmas?")}
@@ -135,10 +135,10 @@ WRITE_VIEWS.drc=()=>{
   const stat=s=>{const q=[...String(s).matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].length;const sc=aoScan(s);return `${wcount(s)} words · ${q} quotation${q===1?"":"s"} · ${sc.hedge.length} tentative word${sc.hedge.length===1?"":"s"} · ${sc.ctx.length} context word${sc.ctx.length===1?"":"s"}`};
   return `${head("Write","Draft, revise, compare","Write one paragraph. Make it better with one move. Then compare the two, and say what changed.")}
   <section class="panel flat drc"><div class="row">${questionPick("dr-q")}</div>${qBlock()}
-   <div class="drc-step"><h3 class="lh">1. Draft</h3><label class="lab" for="${fid("notes.drc."+qid+".v1")}">Your first go</label>${ta("notes.drc."+qid+".v1","One paragraph, in about ten minutes.",6,"Your draft")}</div>
-   <div class="drc-step"><h3 class="lh">2. Revise with one move</h3><div class="row" role="group" aria-label="A move">${RVT.map(m=>`<button type="button" class="tog" data-act="drcMove" data-k="${m.k}" aria-pressed="${o.move===m.k}">${esc(m.h)}</button>`).join("")}</div>${mv?`<p class="note"><b>${esc(mv.h)}:</b> ${rich(mv.t)}</p>`:`<p class="note">Choose one move and do it properly.</p>`}
-    <label class="lab" for="${fid("notes.drc."+qid+".v2")}">Your rewritten paragraph</label>${ta("notes.drc."+qid+".v2","Write it again with the move.",6,"Your rewritten paragraph")}</div>
-   <div class="drc-step"><h3 class="lh">3. Compare</h3>${a&&b?`<div class="drc-compare"><div><p class="mono">Draft</p><p>${esc(a)}</p><p class="note">${stat(a)}</p></div><div><p class="mono">Rewritten</p><p>${esc(b)}</p><p class="note">${stat(b)}</p></div></div>`:`<p class="note">Write both versions and they will sit side by side here.</p>`}
+   <div class="dc-two"><div class="drc-step"><h3 class="lh">1. Draft</h3><label class="lab" for="${fid("notes.drc."+qid+".v1")}">Your first go</label>${ta("notes.drc."+qid+".v1","One paragraph, in about ten minutes.",6,"Your draft")}</div>
+   <div class="drc-step"><h3 class="lh">2. Revise with one move</h3><div class="row" role="group" aria-label="A move">${RVT.map(m=>`<button type="button" class="tog" data-act="drcMove" data-k="${m.k}" aria-pressed="${o.move===m.k}">${esc(m.h)}</button>`).join("")}</div>${mv?`<p><b>${esc(mv.h)}.</b> ${rich(mv.t)}</p>${dcMove(mv)}`:`<p class="note">Choose one move and do it properly.</p>`}
+    <label class="lab" for="${fid("notes.drc."+qid+".v2")}">Your rewritten paragraph</label>${ta("notes.drc."+qid+".v2","Write it again with the move.",6,"Your rewritten paragraph")}</div></div>
+   <div class="drc-step"><h3 class="lh">3. Compare</h3>${a&&b?(D=>`<div class="drc-compare"><div><p class="lab">Draft</p><p class="dc-p">${D.a}</p><p class="note">${stat(a)}</p></div><div><p class="lab">Rewritten</p><p class="dc-p">${D.b}</p><p class="note">${stat(b)}</p></div></div><p class="dc-sum" role="status">${D.add||D.cut?`You added or changed <b>${D.add} word${D.add===1?"":"s"}</b> and took out <b>${D.cut}</b>.`:"The two are the same so far."}</p>`)(dcDiff(a,b)):`<p class="note">Write both versions and they will sit side by side here, with what you changed marked.</p>`}
     <label class="lab" for="${fid("notes.drc."+qid+".why")}">What changed, and is it better?</label>${ta("notes.drc."+qid+".why","One or two sentences.",3,"What changed")}
     <div class="row">${goBtn("write.check","Scan the rewritten paragraph","sm")}</div></div></section>${a&&b&&String(o.why||"").trim()?nowUse("drc"):""}`};
 ACT.drcMove=b=>{nbSet("drc."+wqid()+".move",b.dataset.k);rerender()};
@@ -148,15 +148,16 @@ WRITE_VIEWS.timed=()=>{
   if(!timedOn())return `${head("Write","50-minute practice","")}<section class="panel flat">${empty("Timed tasks are off","Year 10 meets timed writing later. Switch it on when you are ready.")}<div class="row"><button type="button" class="btn pri" data-act="tglTimed">Turn timed tasks on</button>${goBtn("write.plan","Plan an essay instead")}</div></section>`;
   const qid=wqid(),path="notes.timed."+qid+".text",txt=nb("timed."+qid+".text")||"";
   return `${head("Write","50-minute practice","One question and 50 minutes, as in Section B. Plan, write, then check.")}
-  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> One way to spend fifty minutes: seven to read and plan, forty to write, three to check. Use what suits you.</p>
+  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> The candle shows one way to divide fifty minutes. Use what suits you.</p>
   <section class="panel flat timed"><div class="row">${questionPick("tm-q")}</div>${qBlock()}
-   <div class="row clockrow">${clockHTML("timed45",50,"50 minutes")}</div>
-   <p class="timed-stage" id="timed-stage" role="status" aria-live="polite">${timedStageText()}</p>
+   <div class="tc" id="timed-tc" data-stage="${timedStage()}"><div class="tc-wax" data-wax="timed45" style="--p:${T&&T.id==="timed45"?(T.left/T.tot).toFixed(4):1}" aria-hidden="true"><i></i><b></b></div><ol class="tc-l">${[["Read and plan","7 minutes"],["Write","40 minutes"],["Check","3 minutes"]].map(([h,m])=>`<li><b>${h}</b> <span>${m}</span></li>`).join("")}</ol></div>
+   <div class="tc-row">${clockHTML("timed45",50)}<p class="timed-stage" id="timed-stage" role="status" aria-live="polite">${timedStageText()}</p></div>
    <label class="lab" for="${fid(path)}">Your essay</label>${ta(path,"Plan in the margin or on paper, then write.",18,"Your essay")}
    <p class="note"><span id="timed-wc">${wcount(txt)}</span> words</p><div class="row">${goBtn("write.check","Scan a paragraph","sm")}${goBtn("write.plan","Open the planner","sm")}</div></section>`};
+const timedStage=()=>{if(!T||T.id!=="timed45"||T.left<=0)return 0;const m=(T.tot-T.left)/60;return m<7?1:m<47?2:3};
 function timedStageText(){if(!T||T.id!=="timed45")return "Press Start when you are ready. Plan first.";const used=50*60-T.left,m=used/60;
   return T.left<=0?"Time. Put your pen down.":m<7?"Read and plan (first seven minutes).":m<47?"Write (until about forty-seven minutes).":"Check: spelling, punctuation and one sentence you could sharpen."}
-setInterval(()=>{const s=document.getElementById("timed-stage");if(s)s.textContent=timedStageText()},1000);
+setInterval(()=>{const s=document.getElementById("timed-stage");if(!s)return;const t=timedStageText(),c=document.getElementById("timed-tc");if(s.textContent!==t)s.textContent=t;if(c)c.dataset.stage=timedStage()},1000);
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("textarea.ta[data-store$='.text']")&&e.target.dataset.store.indexOf("notes.timed.")===0){const w=document.getElementById("timed-wc");if(w)w.textContent=wcount(e.target.value)}});
 
 /* ---------- Find and fix (FIXIT, FIX_TYPES, fixit.js; fifth pass, 9 Dec 2026), after Hereafter's Find and fix ----------

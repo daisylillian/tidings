@@ -179,17 +179,6 @@ function loose(v,lv){lv=lv||4;if(v==null||v==="")return "";
       else out+=(hk||["items","list","points","steps","body"].includes(k)?"":`<h${lv} class="lh">${esc(niceKey(k))}</h${lv}>`)+loose(x,Math.min(6,lv+1))});
     return out}
   return ""}
-/* chain of events, in the order it happened or in the order Priestley reveals it */
-const chainSorted=mode=>CHN.slice().sort((a,b)=>mode==="revealed"?(+(a.revealOrder??a.n)-+(b.revealOrder??b.n)):(+a.n-+b.n));
-function chainItem(c,i,mode){const who=PERSON(c.who),nm=who?who.name:(WHO_FALLBACK[c.who]||c.who||"");
-  const rv=c.revealed!=null?` <span class="when">Revealed in ${esc(actLabel(c.revealed))}</span>`:"";
-  return `<li class="chain-item" data-n="${esc(c.n)}" data-who="${esc(c.who||"")}"><span class="chain-no">${mode==="revealed"?esc(c.revealOrder??c.n):esc(c.n)}</span><div class="chain-card"><p class="chain-when">${esc(c.when||"")}</p><p class="chain-who">${who?`<button type="button" class="link" data-go="person.${c.who}">${esc(nm)}</button>`:esc(nm)}</p><p>${rich(c.what||"")}</p>${c.qid&&QUOTE(c.qid)?`<p class="chain-q">${qchip(c.qid)}</p>`:""}${rv}</div></li>`}
-function chainHTML(mode,filterAct){mode=mode||V.chain;let list=chainSorted(mode).filter(c=>c.revealed==null||frAllowed(c.revealed));if(filterAct!=null)list=list.filter(c=>String(c.revealed)===String(filterAct));
-  if(!list.length)return empty("The chain is not written yet");
-  return `<ol class="chain ${mode}">${list.map((c,i)=>chainItem(c,i,mode)).join("")}</ol>`}
-const chainToggle=()=>`<div class="chain-toggle" role="group" aria-label="Order of the chain"><span class="lab">Show it in the order it</span><span class="seg">${segBtns("setChain",V.chain,[["happened","Happened"],["revealed","Priestley reveals it"]])}</span></div>`;
-ACT.setChain=b=>{V.chain=b.dataset.v;$$(".chain-wrap").forEach(w=>{w.innerHTML=chainToggle()+`<div class="chain-body">${chainHTML(V.chain,w.dataset.for)}</div>`});};
-const chainWrap=act=>`<div class="chain-wrap"${act!=null?` data-for="${act}"`:""}>${chainToggle()}<div class="chain-body">${chainHTML(V.chain,act)}</div></div>`;
 /* Next step: one suggested move at the foot of a page. opts: [title, text, attrs] */
 function nextStep(opts){opts=opts.filter(Boolean);const [a,b]=opts;if(!a)return "";
   return `<section class="nextstep"><p class="ns-h">Next step</p><div class="ns-row"><button type="button" class="ns-go" ${a[2]}><b>${esc(a[0])}</b><span>${esc(a[1])}</span></button>${b?`<button type="button" class="ns-go ns-2" ${b[2]}><b>Or: ${esc(b[0])}</b><span>${esc(b[1])}</span></button>`:""}</div></section>`}

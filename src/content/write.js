@@ -38,16 +38,30 @@ const UPGRADES=[
  better:{t:"Fred is kind and calls Christmas “a kind, forgiving, charitable, pleasant time”.",moves:["Add a quotation"]},
  best:{t:"Dickens makes Fred a foil to his uncle: the easy list “kind, forgiving, charitable, pleasant” offers everything Scrooge refuses, and Fred’s refusal to quarrel puts that forgiveness into practice.",moves:["Name the method","Say what it does"],ao:["AO1","AO2"]}}];
 const REVISE_TASKS=[
-{k:"zoom",h:"Zoom in",t:"Choose one word in your quotation and give it a sentence of its own: what does that word suggest, and why that word and not another?"},
-{k:"second",h:"A second reading",t:"Add a sentence that offers a different reading of the same line, then say which has more evidence."},
-{k:"verbs",h:"Sharper verbs",t:"Swap every ‘shows’ for a more exact verb: suggests, exposes, undercuts, softens, insists, hints."},
-{k:"context",h:"Context that matters",t:"Add one piece of context that changes how a line reads. Ask: so what does that make the line mean?"},
-{k:"link",h:"Link to the whole novella",t:"Add a sentence that links this moment to an earlier or later stave, with a short quotation from it."},
-{k:"cut",h:"Cut it down",t:"Cut ten words that do nothing. Look first at sentences that retell the story."}];
+{k:"zoom",h:"Zoom in",t:"Choose one word in your quotation and give it a sentence of its own: what does that word suggest, and why that word and not another?",
+ was:"Bob’s fire is so small that “it looked like one coal”. This shows Scrooge is mean.",
+ now:"Bob’s fire is so small that “it looked like one coal”. [[The word ‘one’ suggests that Scrooge counts everything, even the warmth he allows another person.]]"},
+{k:"second",h:"A second reading",t:"Add a sentence that offers a different reading of the same line, then say which has more evidence.",
+ was:"Bob’s fire is so small that “it looked like one coal”. This shows Scrooge is mean to his clerk.",
+ now:"Bob’s fire is so small that “it looked like one coal”. This shows Scrooge is mean to his clerk. [[It may also show that he treats himself no better, because his own is “a very small fire”. That reading explains more of his life.]]"},
+{k:"verbs",h:"Sharper verbs",t:"Swap every ‘shows’ for a more exact verb: suggests, exposes, undercuts, softens, insists, hints.",
+ was:"The single coal shows Scrooge’s power over Bob and shows how little he cares.",
+ now:"The single coal [[exposes]] Scrooge’s power over Bob and [[hints]] at how little he cares."},
+{k:"context",h:"Context that matters",t:"Add one piece of context that changes how a line reads. Ask: so what does that make the line mean?",
+ was:"Bob’s fire is so small that “it looked like one coal”. Bob is cold but he does not complain.",
+ now:"Bob’s fire is so small that “it looked like one coal”. [[In 1843 there was no unemployment pay for a clerk who lost his place, and after that came the workhouse.]] So Bob’s silence [[is not weakness. He cannot afford to complain.]]"},
+{k:"link",h:"Link to the whole novella",t:"Add a sentence that links this moment to an earlier or later stave, with a short quotation from it.",
+ was:"Bob’s fire is so small that “it looked like one coal”. This shows how mean Scrooge is in Stave 1.",
+ now:"Bob’s fire is so small that “it looked like one coal”. [[By the end of Stave 5 he is telling Bob to “buy another coal-scuttle”, so the fire measures how far he has changed.]]"},
+{k:"cut",h:"Cut it down",t:"Cut ten words that do nothing. Look first at sentences that retell the story.",
+ was:"In this part of the story Scrooge is in his office and Bob is in the next room and he is cold because the fire is very small, and this shows that Scrooge is mean.",
+ now:"Bob’s tiny fire shows how mean Scrooge is."}];
 /* the scan words (AO check): a scan for evidence of each objective, not a mark */
 const AOCHECK={
+ /* a fair paragraph with one thing missing (context), to try the scan on */
+ example:"Dickens presents Scrooge as a man who measures out warmth. Bob’s fire is so small that “it looked like one coal”, and the word “one” suggests that Scrooge has counted it. The narrative voice may make the reader laugh first and feel uncomfortable afterwards. By the end of the novella Scrooge tells Bob to “buy another coal-scuttle”, so the same object shows how far he has changed.",
  hedge:["may","might","could","suggests","suggest","perhaps","possibly","seems","one reading","arguably","implies","appears"],
  effect:["suggests","shows","makes","implies","conveys","creates","emphasises","presents","reveals","hints","exposes","undercuts"],
- context:["1843","Victorian","Dickens","reader","Poor Law","workhouse","Malthus","Christian","charity","poverty","society","ragged school","child labour"],
+ context:["1843","1840s","Victorian","readers in","Poor Law","workhouse","Malthus","Christian","charity","poverty","society","ragged school","child labour"],
  link:["later","earlier","whereas","similarly","in contrast","however","by the end","at the start","compare","echoes","stave"]
 };

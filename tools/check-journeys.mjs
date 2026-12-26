@@ -1123,6 +1123,34 @@ const JOURNEYS = {
     await goto(page, "games.carol"); ok(await page.evaluate(() => { const r = s => document.querySelector("#main " + s).getBoundingClientRect(); return r(".cr-bar").bottom <= r(".cr-sheet").top && r(".cr-bar").width > 600; }), "the carol's buttons sit above the verse, full width");
     clean(errors); await ctx.close();
   },
+  async "round twenty-two: the writing tools show their working"() {
+    const { ctx, page, errors } = await fresh(1280); const txt = s => page.textContent("#main " + s), n = s => page.$$eval("#main " + s, l => l.length);
+    await goto(page, "write.plan"); await page.click('#main [data-act="pmSug"]');
+    ok(await n(".pm-pic .slide svg") === 3 && await n(".pm-st .on") === 3, "Suggest three: three pictures, from three staves");
+    const q = (await txt(".pm-q")).trim(); await page.click("#main .pm-q"); ok((await page.inputValue('#main .plan-box[data-box="p1"] textarea')).includes(q), "a line drops into the paragraph");
+    for (const k of ["p1", "p2", "p3"]) await page.selectOption("#pm-" + k, "3.3"); ok(/All three are from Stave 3/.test(await txt(".pm-reach")), "three from one stave: it says so");
+    await page.reload(); await page.waitForTimeout(400); ok(await page.inputValue("#pm-p2") === "3.3", "the moments are kept");
+    await goto(page, "write.drc"); for (const t of C.REVISE_TASKS) { await page.click(`#main [data-act="drcMove"][data-k="${t.k}"]`); if (!await n(".dc-eg") || /\[\[|\]\]/.test(await txt(".dc-eg"))) ok(false, t.k + ": shown before and after"); }
+    const T = page.locator("#main .drc textarea"); await T.nth(0).fill("Dickens shows Scrooge is cold."); await T.nth(1).fill("Dickens suggests Scrooge is cold and afraid."); await page.waitForTimeout(600); await goto(page, "write"); await goto(page, "write.drc");
+    ok(await page.$$eval("#main .dc-p ins", l => l.map(e => e.textContent.trim()).join("|")) === "suggests|cold and afraid." || await page.$$eval("#main .dc-p ins", l => l.map(e => e.textContent.trim()).join("|")) === "suggests|and afraid.", "only the words that changed are marked");
+    await goto(page, "write.check"); await page.click('#main [data-act="aoEg"]'); ok(await n(".aw-p mark") > 5 && /No context found/.test(await txt(".ao-list")), "the example is marked, and its missing context is found");
+    ok(!/coal/.test(await store(page, "td-u-notes") || "x") || !/measures out warmth/.test(await store(page, "td-u-notes")), "the example is not saved as the pupil's own");
+    await page.click('#main [data-act="aoEg"]'); await page.fill("#main .aocheck textarea", "Dickens makes the reader sorry for Bob. He is cold."); await page.waitForTimeout(500); await page.click('#main [data-act="aoScan"]'); ok(/No context found/.test(await txt(".ao-list")), "naming Dickens is not counted as context");
+    await goto(page, "write.timed"); ok(await n(".tc-wax") === 1, "the fifty minutes are a candle"); await page.click('#main [data-act="tStart"]'); ok(await until(page, () => document.getElementById("timed-tc").dataset.stage === "1"), "and it shows which part you are in");
+    clean(errors); await ctx.close();
+  },
+  async "review: due from the start of the day, and up a box only when due"() {
+    const { ctx, page, errors } = await fresh(1280); const at = async d => { await page.clock.setFixedTime(new Date(d)); await page.reload(); await page.waitForTimeout(500); };
+    const day = x => { const t = new Date("2027-01-11T00:00:00"); t.setDate(t.getDate() + x); return t.getTime(); }, N = C.TRUEFALSE.length;
+    const seed = o => page.evaluate(([N, o]) => localStorage.setItem("td-u-rc", JSON.stringify(Object.fromEntries(Array.from({ length: N }, (_, i) => ["tf." + i, o])))), [N, o]);
+    /* play True or false until one answer is right, and return what is kept for that question */
+    const right = async () => { await goto(page, "games.tf"); for (let k = 0; k < 11; k++) { const was = JSON.parse(await store(page, "td-u-rc") || "{}"); await page.click("#main .opt"); const ok1 = await page.$("#main .opt.right:not(.wrong)") && !await page.$("#main .opt.wrong"); await page.waitForTimeout(700);
+      const now = JSON.parse(await store(page, "td-u-rc") || "{}"), id = Object.keys(now).find(x => (now[x].n) !== (was[x] || { n: 0 }).n); if (ok1 && id) return now[id]; await page.click("#main [data-next]"); } return {}; };
+    await at("2027-01-11T17:00:00"); const a = await right(); ok(a.b === 1 && a.d === day(1), "right at five on Monday: due from the start of Tuesday");
+    await seed({ b: 1, d: day(1), w: 0, n: 1 }); await at("2027-01-11T18:00:00"); const b = await right(); ok(b.b === 1 && b.d === day(1), "right again the same evening: still due on Tuesday");
+    await at("2027-01-12T08:00:00"); await seed({ b: 1, d: day(1), w: 0, n: 1 }); await at("2027-01-12T08:00:00"); const c = await right(); ok(c.b === 2 && c.d === day(4), "right at eight on Tuesday: it was due, so it comes back in three days");
+    clean(errors); await ctx.close();
+  },
   async "nothing is wider than the narrowest phone"() {
     const { ctx, page, errors } = await fresh(320); const wide = [];
     await goto(page, "games"); const games = await page.$$eval('#main [data-go^="games."]', l => l.map(e => e.dataset.go)); await goto(page, "write"); const write = await page.$$eval('#main [data-go^="write."]', l => l.map(e => e.dataset.go));
