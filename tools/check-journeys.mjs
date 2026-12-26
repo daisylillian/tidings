@@ -1239,6 +1239,17 @@ const JOURNEYS = {
     await page.click('#main [data-act="rdPg"][data-v="scroll"]'); ok(await n(".rd-book") === 0 && await n(".rd-foot") === 1, "Scroll is still there"); await page.reload(); await page.waitForTimeout(400); ok(await n(".rd-book") === 0, "and the choice is kept");
     clean(errors); await ctx.close();
   },
+  async "round forty-one: find your place, and Write in three stages"() {
+    const { ctx, page, errors } = await fresh(1366); const t = q => page.textContent("#main " + q), n = q => page.$$eval("#main " + q, l => l.length);
+    const bad = []; for (const p of C.PLACE) { if (p.q.length !== 2 || p.go.length !== 3) bad.push(p.id); for (const x of p.q.flat()) if (x.o.length !== 4 || new Set(x.o).size !== 4 || !x.why) bad.push(x.q); } ok(!bad.length && C.PLACE.length === 5, "four different answers and a reason for every question " + bad.join("; "));
+    await goto(page, "home"); await page.click('#main [data-go="start"]'); await page.waitForTimeout(250);
+    const run = async pick => { await page.click('#main [data-act="fpAgain"]'); for (let i = 0; i < 10; i++) { ok(new RegExp(`Question ${i + 1} of 10`).test(await t(".fp-n")), "question " + (i + 1)); await page.click(`#main [data-act="fpPick"][data-i="${pick(i)}"]`); await page.click("#fp-nx"); } };
+    await run(i => i % 5 === 3 ? -1 : 0); ok(/Start with the world of 1843/.test(await t("#fp-h")) && /8 of 10/.test(await t(".fp-end")) && await n('.fp-pic .fp-s[data-v="2"]') === 4 && await n('.fp-pic .fp-s[data-v="0"]') === 1, "the dark lantern is the place to start");
+    await page.reload(); await page.waitForTimeout(500); ok(/This was today/.test(await t(".fp-end")), "the result is kept"); await run(() => 0); ok(/All five/.test(await t("#fp-h")), "ten out of ten"); await page.click('#main [data-act="fpShowSet"]'); await page.waitForTimeout(200); ok(/set to this now/.test(await t(".fp-sh")), "and Show can be set from here");
+    for (const p of C.PLACE) for (const g of p.go) { await goto(page, g[0]); if (await page.evaluate(() => document.documentElement.dataset.view) === "home") throw new Error("no page at " + g[0]); } ok(true, "every place it sends to exists");
+    await goto(page, "write.leap"); const tabs = await page.$$eval("#subnav button", l => l.map(b => b.textContent)); ok(tabs.length < 15 && tabs.includes("Beyond") && !tabs.includes("Thesis"), "Write shows the tools of one stage"); await page.click('#subnav [data-go="write.check"]'); await page.waitForTimeout(200); ok(await page.$eval('#subnav [aria-current="true"]', b => b.textContent) === "Check", "and its stages lead to the others");
+    await page.setViewportSize({ width: 390, height: 844 }); await goto(page, "start"); ok(await noOverflow(page), "no sideways scroll on a phone"); clean(errors); await ctx.close();
+  },
   async "round forty: walk a thread, and the boards in a rail"() {
     const { ctx, page, errors } = await fresh(1366); const t = q => page.textContent("#main " + q), n = q => page.$$eval("#main " + q, l => l.length);
     await goto(page, "trace"); ok(await n(".tr-tile svg") >= await n(".tr-tile") && await n(".tr-tile") >= 10, "a face for every character");

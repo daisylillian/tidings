@@ -195,7 +195,7 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",critics:"",lesson:"",sheets:"",homework:"",parts:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",allyear:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",clock:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",fireside:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SECTION={home:"",start:"",critics:"",lesson:"",sheets:"",homework:"",parts:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",allyear:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",clock:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",fireside:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"Timeline",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
@@ -210,7 +210,7 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",homework:"Homework to set",parts:"Read it in parts",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",allyear:"All the year",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",fireside:"By the fireside",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",start:"Find your place",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",homework:"Homework to set",parts:"Read it in parts",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",allyear:"All the year",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",fireside:"By the fireside",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="read")return "Read "+actLabel(r.a||1);
@@ -282,6 +282,11 @@ function subnav(r){
   if(!SUB[sec]){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
   const cur=r.v+(r.a&&SUBROUTES.concat(["act"]).includes(r.v)?"."+r.a:"");
+  /* Write has seventeen tools: show the three stages, and the tools of the stage you are in (26 Dec 2026) */
+  const grp=sec==="write"&&typeof WRITE_GROUPS!=="undefined"?WRITE_GROUPS:null,on=grp&&(grp.find(g=>g[2].includes(r.a))||["","",[]]);
+  if(grp){const L=SUB.write(),b=([v,l,short])=>`<button type="button" data-go="${v}" aria-current="${v===cur}">${short||l}</button>`;n.dataset.sec="write";
+    n.innerHTML=`<span class="sr">Write: views</span>`+b(L[0])+grp.map(g=>`<button type="button" class="sub-g" data-go="write.${g===on?r.a:g[2][0]}" aria-expanded="${g===on}">${g[0]}</button>`+(g===on?L.filter(x=>g[2].includes(x[0].slice(6))).map(b).join(""):"")).join("");later(()=>subStrip(n,true));return}
+  delete n.dataset.sec;
   n.innerHTML=`<span class="sr">${esc(SUB_LABEL[sec]||"Views")}: views</span>`+SUB[sec]().map(([v,l,short])=>`<button type="button" data-go="${v}" aria-current="${v===cur||(v===r.v&&(v==="play"||v==="lantern"))}">${short||l}</button>`).join("");
   later(()=>subStrip(n,true));
 }

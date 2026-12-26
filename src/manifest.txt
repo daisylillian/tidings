@@ -83,6 +83,7 @@ src/features/letter.js
 src/features/cracker.js
 src/views/11-home-help.js
 src/features/return.js
+src/features/place.js
 src/features/crier.js
 src/features/pages.js
 src/features/wordhelp.js

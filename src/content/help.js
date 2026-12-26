@@ -92,6 +92,8 @@ const HELP=[
 "Nine kinds of worksheet, made from the guide itself: one for each lesson, a stave moment by moment, extracts with numbered lines, plans, quizzes with the answers upside down, and more. Each is shown as it will print on A4."]},
 {id:"parts",g:"Teaching with it",title:"Read it in parts",go:"parts",body:[
 "Nine scenes set out as a script, in Dickens’s own words. Give out the parts, press Next line, and the board shows who speaks now and who is next. Choose My part to hide your own lines and say them from memory. Each scene has something to try in two ways, and prints as a script."]},
+{id:"start",g:"The novella and its people",title:"Find your place",go:"start",body:[
+"Ten questions, two on each of five parts: the story, the people, the writing, the world of 1843 and the exam. Five carol singers hold a lantern each, and a lantern burns bright when the answers are right. At the end you see which part to start on, one place to go for each, and how much of the guide to show. If you are not sure of an answer, say so. The last result is kept in this browser."]},
 {id:"homework",g:"Teaching with it",title:"Homework to set",go:"homework",body:[
 "Eighteen tasks: three lengths for each stave, and three on answering a question. Each is a note to copy or to print four to a page, and each comes with a one-minute question for the start of the next lesson, so nothing has to be collected."]},
 {id:"classwords",g:"Teaching with it",title:"Class words",go:"games.class",body:[
