@@ -168,6 +168,7 @@
 - ✓ What would you underline?, a class board, and an extract already marked, to print (version 91)
 - ✓ The accessibility check visits every page; it had been stopping at 120 (version 91)
 - ✓ Explode a line redrawn: its scene in the middle, its key word marked, the lines before and after as pictures, the past questions it could help with (version 92)
+- ✓ Stave pages: one “What happens”, a picture for each scene, plain words at Must know. Theme pages: each line beside its scene, and no quotation listed twice (version 93)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
