@@ -3,13 +3,13 @@
    a part-issue, between gilt rules, and beside the wordmark is a white-line engraving of a City street on Christmas Eve
    (ART.stage in src/art/40-engravings.js): the church tower and its clock, Scrooge and Marley's with one dim window and
    the knocker on the door, a lamp, Scrooge walking home, the houses where Christmas is kept, and the snow still coming. */
-.mast{position:relative;z-index:30;background:var(--band);padding:0;isolation:isolate;--stage-w:0px;--stage-r:max(var(--gutter),calc(50% - 624px));
+.mast{position:relative;z-index:30;padding:0;isolation:isolate;--stage-w:0px;--stage-r:max(var(--gutter),calc(50% - 624px));
  background-image:radial-gradient(ellipse 70% 140% at 30% 0,color-mix(in oklab,var(--band),#fff 7%),transparent 70%),repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.05) 2px 3px)}
 /* the wrapper's gilt rules, top and bottom */
 .mast::before{content:"";position:absolute;left:0;right:0;top:4px;height:4px;border-top:1.5px solid var(--fringe);border-bottom:.5px solid var(--fringe);opacity:.7;pointer-events:none}
 /* the tools strip stays in view while you scroll; on phones the whole masthead scrolls away, so the page gets the screen */
 @media (min-width:641px){html[data-stick] .mast{position:sticky;top:calc(var(--mast-h,0px) * -1)}}
-.mast{--stage-h:clamp(64px,calc(min(100vw,1280px) / 8.6),148px)}
+
 .stage-svg{position:absolute;left:50%;bottom:0;height:100%;width:auto;min-width:100%;transform:translateX(-50%);aspect-ratio:1200/170}
 @media (max-width:640px){.stage-svg{width:auto;height:100%;transform:translateX(-41%)}}
 /* the street's inks: night sky, far roofs, near walls, snow, lamplight */
@@ -35,7 +35,7 @@
 .crest:active{filter:drop-shadow(0 0 8px rgba(142,108,196,.8));transform:scale(1.06) rotate(-4deg)}
 .mast-div,.bar-div{flex:none;width:1px;align-self:stretch;min-height:34px;background:color-mix(in oklab,var(--band-ink),transparent 78%);margin:0 2px}
 .brand{background:none;border:0;padding:0;text-align:left;color:inherit;display:flex;align-items:center;gap:10px;min-height:44px}
-.brand .wm{display:block;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:2rem;line-height:.95;color:var(--band-ink);letter-spacing:.01em}
+.brand .wm{display:block;font-family:var(--f-poster);font-size:2rem;line-height:.95;}
 .brand small{display:block;color:var(--band-muted);font-family:var(--f-head);font-style:italic;font-size:max(var(--fs-min,0px),.88rem);margin-top:4px;letter-spacing:.01em}
 /* the bell: a brass hand bell on the wrapper */
 .bell{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;border:0;color:var(--band-2);
@@ -44,9 +44,9 @@
 .bell:hover{filter:brightness(1.08)}
 .bell::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--fringe);opacity:0;pointer-events:none}
 /* the tabs: text links, as in the sister books; the current one underlined in gaslight */
-.tabs{display:none;gap:2px 2px;flex-wrap:wrap;align-items:center;flex-basis:100%;margin-top:2px}
-.ntab{font-family:var(--f-body);font-size:1rem;font-weight:400;line-height:1.2;border:0;background:none;color:var(--band-ink);border-radius:0;padding:6px 8px;min-height:40px;position:relative;opacity:.9;transition:opacity .2s}
-.tabs .ntab::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:2px;background:var(--band-acc);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.tabs{display:none;gap:2px 2px;flex-basis:100%;margin-top:2px}
+.ntab{font-family:var(--f-body);font-size:1rem;line-height:1.2;border:0;background:none;color:var(--band-ink);border-radius:0;padding:6px 8px;min-height:40px;position:relative;opacity:.9;transition:opacity .2s}
+.tabs .ntab::after{content:"";position:absolute;height:2px;background:var(--band-acc);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .tabs .ntab:hover{opacity:1}.tabs .ntab:hover::after{transform:scaleX(.6)}
 .tabs .ntab[aria-current="true"]{opacity:1;color:var(--band-acc)}
 .tabs .ntab[aria-current="true"]::after{transform:scaleX(1)}
@@ -55,11 +55,11 @@
 .nt-help{font-style:italic}
 /* the tabs in their groups: a small italic bill heading over each, a gilt rule between */
 .tgrp{display:flex;align-items:center;padding:0 8px;position:relative}
-.tgrp+.tgrp::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:1px;background:color-mix(in oklab,var(--band-ink),transparent 62%)}
+.tgrp+.tgrp::before{content:"";position:absolute;top:11px;bottom:11px;width:1px;background:color-mix(in oklab,var(--band-ink),transparent 62%)}
 .tgrp:first-child{padding-left:0}
 .tg-b{display:flex;flex-wrap:wrap}
 /* the Menu (below 1240px): a neat button at the end of the band, as in the sister books */
-.menu-btn{order:5;margin-left:auto;flex:none;justify-content:center;gap:9px!important;background:transparent!important;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 70%)!important;border-radius:3px!important;font-family:var(--f-ui);font-weight:500;letter-spacing:.02em;min-height:40px;padding:6px 16px 6px 14px}
+.menu-btn{order:5;margin-left:auto;flex:none;justify-content:center;gap:9px!important;background:transparent!important;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 70%)!important;border-radius:3px!important;font-weight:500;min-height:40px;padding:6px 16px 6px 14px}
 .menu-btn:hover{border-color:var(--band-acc)!important}
 .menu-btn::before{content:"";width:16px;height:10px;flex:none;background:linear-gradient(currentColor 0 0) 0 0/100% 1.6px no-repeat,linear-gradient(currentColor 0 0) 0 50%/72% 1.6px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 1.6px no-repeat}
 .menu-btn[aria-expanded="true"]{background:color-mix(in oklab,var(--band),#fff 10%)!important}
@@ -88,13 +88,13 @@
 
 /* the tools strip: a slim light strip under the band, stuck to the top while you scroll. On a phone: Show across the
    top, then four small labelled tools in a row (Step by step, How to use, Search, Settings) */
-.tools{position:relative;display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;padding:8px max(var(--gutter),calc(50% - 624px));margin:0;background:color-mix(in oklab,var(--paper-2),var(--card) 30%);color:var(--ink);border-bottom:1px solid var(--rule);box-shadow:none}
+.tools{position:relative;display:flex;flex-wrap:wrap;align-items:center;padding:8px max(var(--gutter),calc(50% - 624px));margin:0;background:color-mix(in oklab,var(--paper-2),var(--card) 30%);color:var(--ink);border-bottom:1px solid var(--rule);box-shadow:none}
 .tools .sp{flex:1}
-.tools .lab{font-family:var(--f-head);font-style:italic;color:var(--muted);font-size:.98rem}
+
 .tog{display:inline-flex;align-items:center;gap:7px}
 .tog kbd{border:1px solid currentColor;border-radius:3px;padding:0 4px;font-size:.74em;opacity:.55}
 .tog svg{width:1.1em;height:1.1em;flex:none}
-.tools .tog{background:var(--card);border:1.5px solid var(--rule-2);border-radius:3px;padding:5px 12px;min-height:36px}
+.tools .tog{background:var(--card);border:1.5px solid var(--rule-2);border-radius:3px;}
 .tools .tog .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;flex:none}.tools .tog[aria-pressed="true"] .dot{background:currentColor;box-shadow:inset 0 0 0 2px var(--pri)}
 .tools .tog[aria-pressed="true"],.tools .tog[aria-pressed="true"]:hover{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
 .tools .tog:not([aria-pressed="true"]):hover{background:color-mix(in oklab,var(--card),var(--blush) 40%);border-color:var(--port)}
@@ -108,22 +108,20 @@
 @media (max-width:640px){
  .tools{display:flex;flex-wrap:wrap;gap:8px;padding:8px var(--gutter)}
  .tools .ph-hide,.tools #t-present,.tools #t-recall,.tools .showhint,.tools .sp{display:none}
- .tools .grp-show{flex:1 1 100%;display:flex;gap:10px}.tools .grp-show .seg{flex:1}.tools .grp-show .seg button{flex:1;padding:4px 6px;font-size:max(var(--fs-min,0px),.88rem)}
+ .tools .grp-show{flex:1 1 100%;display:flex;gap:10px}.tools .grp-show .seg{flex:1}.tools .grp-show .seg button{flex:1;font-size:max(var(--fs-min,0px),.88rem)}
  .tools>.tog,.tools>.disp{flex:1 1 0}.tools>.disp>.tog{width:100%}
- .tools>.tog,.tools>.disp>.tog{justify-content:center;min-height:42px;font-size:max(var(--fs-min,0px),.88rem);white-space:nowrap}
+ .tools>.tog,.tools>.disp>.tog{justify-content:center;font-size:max(var(--fs-min,0px),.88rem);white-space:nowrap}
  .tools .tog kbd{display:none}
  .brand .wm{font-size:1.55rem}.brand small{font-size:max(var(--fs-min,0px),.78rem)}.crest{width:30px;height:36px}.bell{width:36px;height:36px}
  .bar-in{gap:8px 10px;padding:8px var(--gutter)}
- .menu-btn{order:9;flex:1 1 100%;justify-content:flex-start;padding:6px 14px;min-height:42px}
+ .menu-btn{justify-content:flex-start;}
 }
 @media (max-width:400px){.brand small{display:none}.mast-div{display:none}}
-.subnav{display:flex;gap:4px 14px;flex-wrap:wrap;padding:18px var(--gutter) 2px;max-width:1040px;margin:0 auto}
-.subnav button{border:0;background:none;border-bottom:3px solid transparent;font-family:var(--f-body);font-weight:500;padding:6px 2px;min-height:40px;color:var(--muted)}
-.subnav button:hover{color:var(--ink);border-bottom-color:var(--rule-2)}
-.subnav button[aria-current="true"]{border-bottom-color:var(--red);color:var(--ink)}
+.subnav{max-width:1040px;margin:0 auto}
+
 /* Settings: a programme insert, the toggles two to a row */
 .disp{position:static}
-.disp-panel{position:absolute;right:0;top:100%;margin-top:10px;width:min(460px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;background:var(--card);border:1.5px solid var(--rule-2);border-top:4px solid var(--red);border-radius:var(--radius);padding:0 16px 16px;z-index:70;box-shadow:var(--lift),0 24px 48px -18px rgba(0,0,0,.45)}
+.disp-panel{position:absolute;width:min(460px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;background:var(--card);z-index:70;}
 .dp-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed var(--rule-2);padding:12px 0 9px;background:var(--card)}
 .dp-t{font-family:var(--f-poster);font-size:1.25rem;color:var(--port)}
 .dp-g{margin:14px 0}.dp-h{display:block;font-family:var(--f-head);font-stretch:90%;font-weight:750;font-size:1.02rem;color:var(--port);margin-bottom:7px}
@@ -133,6 +131,6 @@
 .disp-row .lab{min-width:6.5em}
 .disp-row .seg{flex-wrap:wrap;border-radius:var(--radius)}
 .ov-sw{display:inline-flex;gap:6px;flex-wrap:wrap}.ov-sw button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--rule-2);background:var(--sw)}.ov-sw button[aria-pressed="true"]{outline:3px solid var(--pri);outline-offset:2px}
-@media (max-width:640px){.disp-panel{position:fixed;left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:min(80vh,680px)}}
+@media (max-width:640px){.disp-panel{max-height:min(80vh,680px)}}
 @media (max-width:430px){.bar-in{gap:8px}}
 

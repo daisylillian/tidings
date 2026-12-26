@@ -13,12 +13,12 @@
 .gl-lines{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
 
 /* People: the map beside who is tied to whom */
-.pmap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+.pmap{grid-template-columns:minmax(0,3fr) minmax(0,2fr);}
 .pmap .map-wrap{max-width:520px}
 .pmap .people-map{width:100%;height:auto;display:block}
 .pmap .map-node text{font-size:15px}
 .pmap .rel-list{margin:0 0 8px;padding-left:1.1em;font-size:.92rem}
-@media (max-width:720px){.pmap{grid-template-columns:1fr}.pmap .map-node text{font-size:19px}}
+@media (max-width:720px){.pmap .map-node text{font-size:19px}}
 
 /* Whose line is it? on the line-of-the-day ticket */
 .lot-who{margin:8px 0 4px}

@@ -52,7 +52,7 @@ button.fx-s:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .fx-s.act{outline:2px solid var(--red);outline-offset:2px}
 .fx-s.found{background:color-mix(in srgb,var(--port) 12%,transparent);border-bottom:2px solid var(--port)}
 .fx-s.missed{background:color-mix(in srgb,var(--red) 12%,transparent);border-bottom:2px dashed var(--red)}
-.fx-s.wrong{text-decoration:line-through 1px var(--muted)}
+
 .fx-tag{display:inline-block;margin-left:6px;font:600 .74rem/1.3 var(--f-ui);font-variant-caps:small-caps;letter-spacing:.04em;color:var(--red);border:1px solid currentColor;padding:0 5px;vertical-align:1px;text-decoration:none}
 .fx-kind{border:1px solid var(--rule);border-top:2px solid var(--red);padding:10px 14px;margin:0 0 12px;background:var(--card-0,#fffaf0)}
 .fx-kind .row{display:flex;flex-wrap:wrap;gap:6px}
@@ -103,7 +103,7 @@ header.head{position:relative}
 .scrap-note{position:absolute;right:0;top:44px;width:min(320px,80vw);background:var(--card-0,#fffaf0);border:1px solid var(--rule);border-top:2px solid var(--gilt);padding:10px 12px;font-size:.95rem;line-height:1.45;z-index:20}
 .scrap-note b{display:block;font-family:var(--f-head);font-weight:600;margin-bottom:2px}
 .scrap-note small{display:block;margin-top:6px;color:var(--muted);font-style:italic}
-:root[data-calm] .scrap,.scrap{}
+
 @media (prefers-reduced-motion:reduce){.scrap{transition:none}.scrap:hover,.scrap:focus-visible{transform:none}}
 :root[data-calm] .scrap{transition:none}:root[data-calm] .scrap:hover{transform:none}
 @media (max-width:640px){.scrap-wrap{right:44px;bottom:-2px}.scrap{width:32px;height:32px}}
@@ -120,4 +120,4 @@ header.head{position:relative}
 
 /* ---------- Title page on a phone: the title first, then Start here ---------- */
 @media (max-width:899px){.book .bk-title{order:-1}.book .bk-cover{order:1}}
-@media (max-width:640px){.bk-hero{max-width:250px;margin-left:auto;margin-right:auto}}
+@media (max-width:640px){.bk-hero{margin-left:auto;margin-right:auto}}

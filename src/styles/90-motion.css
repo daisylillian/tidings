@@ -20,7 +20,7 @@ html[data-dim] body::after{content:"";position:fixed;inset:0;z-index:200;pointer
 html[data-clock="strike"] .clock{animation:td-strike 2.2s ease-in-out;display:inline-block}
 @keyframes td-strike{0%,50%,100%{transform:rotate(0)}12%,62%{transform:rotate(-4deg)}25%,75%{transform:rotate(3deg)}}
 /* each page arrives like a turned programme leaf */
-.view{animation:td-leaf .38s ease-out both}
+
 @keyframes td-leaf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* the red thread draws itself, then the cards are pinned along it */
 .chain::before,.through::before{animation:td-thread 1.8s cubic-bezier(.4,0,.2,1) .1s both}
@@ -67,7 +67,7 @@ html[data-clock="strike"] .clock{animation:td-strike 2.2s ease-in-out;display:in
 @keyframes td-bob{0%,100%{transform:none}40%{transform:translateY(-3px) rotate(-4deg)}}
 .lamp::after{animation:td-flame 3.2s ease-in-out infinite alternate}
 @keyframes td-flame{0%{opacity:.6;transform:scale(.95)}50%{opacity:1}100%{opacity:.75;transform:scale(1.05)}}
-details.panel[open]>:not(summary){animation:td-unfold .3s ease-out}
+
 @keyframes td-unfold{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 /* the programme opens: on a first visit the leaf unfolds from the cover's edge, once */
 /* (the leaf used to turn on a rotating flip; Daisy found it distracting, 9 Dec 2026: it now fades, in c05-sixth.css) */

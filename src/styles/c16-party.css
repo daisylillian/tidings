@@ -33,9 +33,9 @@
 .al-done{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}.al-f,.al-f .mount{display:block;width:96px}
 .al-list{list-style:none;margin:0;padding:0;columns:2;column-gap:34px}.al-list li{break-inside:avoid;display:grid;grid-template-columns:1.6em 1fr;padding:5px 0;border-bottom:1px dotted var(--rule-2)}.al-list b{font-family:var(--f-poster);color:var(--red);font-size:1.2rem}
 @media (max-width:640px){.al-list{columns:1}}
-.ff{text-align:center}.ff .row,.ff .clockrow{justify-content:center}.ff p{margin-inline:auto}
+
 .ff-hat{position:relative;width:150px;margin:18px auto 6px}.ff-hat>svg{position:relative;display:block;width:100%;height:auto;transform:rotate(180deg)}
-.ff-slip{position:absolute;left:50%;top:-14px;width:44px;height:60px;margin-left:-22px;background:var(--card);border:1px solid var(--ink);transform:rotate(-7deg);animation:ff-up .5s ease-out both}
+.ff-slip{left:50%;top:-14px;margin-left:-22px;}
 @keyframes ff-up{0%{transform:translateY(44px) rotate(0)}100%{transform:rotate(-7deg)}}
 .ff-t{font-family:var(--f-body);font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.45;max-width:34ch;margin:14px auto}
 html[data-calm] .ff-slip{animation:none}@media (prefers-reduced-motion:reduce){.ff-slip{animation:none}}

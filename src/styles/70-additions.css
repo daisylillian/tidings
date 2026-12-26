@@ -2,13 +2,13 @@
 /* Morning: the next day. Daylight through the window, the lamp out, the paper a little paler, the decanter empty */
 html[data-morning]{--sky-1:#fff6dc;--sky-2:#bcd6e6;--glow:rgba(255,255,255,0);--pf:0;--chill:12%}
 /* folds inside a panel */
-details.fold{border-top:1px dashed var(--rule-2);margin:10px 0 0;padding-top:4px}
+details.fold{border-top:1px dashed var(--rule-2);margin:10px 0 0;}
 details.fold>summary{cursor:pointer;font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--port);min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary::before{content:"";width:.45em;height:.45em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex:none}
 details.fold[open]>summary::before{transform:rotate(45deg)}
 .fold-body{padding:4px 0 6px}
-.badge.lab-note{font-family:var(--f-hand);font-style:italic;font-weight:400;font-size:max(var(--fs-min,0px),.85rem);background:var(--hl);color:var(--ink);border:0;border-radius:2px;transform:rotate(calc(var(--tilt) * -1.5deg))}
+.badge.lab-note{font-weight:400;font-size:max(var(--fs-min,0px),.85rem);transform:rotate(calc(var(--tilt) * -1.5deg))}
 .badge.pend{border-style:dashed;color:var(--red);border-color:var(--red)}
 /* person pages: nicknames, their path through the evening, foils */
 .nick{font-family:var(--f-hand);font-style:italic;color:var(--port)}

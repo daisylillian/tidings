@@ -5,7 +5,7 @@
 .bg-purse p{margin:0 0 12px;display:grid}.bg-purse p span{color:var(--muted);font-style:italic}.bg-purse p b{font-family:var(--f-poster);font-weight:500;font-size:2.2rem;line-height:1.1;font-variant-numeric:tabular-nums}
 .bg-coins{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
 .bg-coins i{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--muted);background:linear-gradient(to top,#d3d6cf var(--f),transparent var(--f));box-shadow:inset 0 0 0 3px color-mix(in oklab,var(--card),transparent 45%)}
-.bg-t{width:100%;border-collapse:collapse}.bg-t thead th{font-family:var(--f-head);font-style:italic;font-weight:400;color:var(--muted);text-align:left;padding:4px 0;border-bottom:3px double var(--rule-2)}
+.bg-t{width:100%;border-collapse:collapse}.bg-t thead th{font-family:var(--f-head);font-style:italic;font-weight:400;color:var(--muted);text-align:left;padding:4px 0;}
 .bg-t :is(th,td){background:none!important;border:0}.bg-t thead th{border-bottom:3px double var(--rule-2)}.bg-t tbody :is(th,td){border-bottom:1px solid var(--rule);padding:8px 0;font-weight:400;text-align:left;vertical-align:middle}
 .bg-t tr>:last-child{text-align:right!important;width:68px;font-variant-numeric:tabular-nums}.bg-t tr>:nth-child(2){width:136px}
 .bg-t th b{display:block;font-family:var(--f-head);font-weight:500;font-size:1.1rem;line-height:1.25}.bg-t th small{color:var(--muted);font-size:.9rem}

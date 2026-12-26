@@ -1,5 +1,5 @@
 /* THE CAST on oval mounts in a silhouette album; THE LOOM; THE CHAIN as a red thread; THE ACTS as ticket stubs with their covers */
-.mount{display:block;width:104px;color:var(--cut);filter:drop-shadow(0 4px 5px var(--shadow));transform-origin:50% 2%}
+.mount{display:block;width:104px;color:var(--cut);transform-origin:50% 2%}
 .mount.big{width:min(168px,40vw)}
 .mount svg{width:100%;height:auto;display:block;overflow:visible}
 .sil{color:var(--cut)}
@@ -25,12 +25,12 @@
 .chip.arc-unchanged{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .arc-between{background:repeating-linear-gradient(-45deg,var(--card) 0 5px,var(--blush) 5px 10px);color:var(--ink)}
 .arcs{display:grid;gap:12px}@media (min-width:700px){.arcs{grid-template-columns:repeat(3,1fr)}}
-.arc-col{border-top:3px solid var(--red);padding-top:8px}
+.arc-col{padding-top:8px}
 .person-top{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
 .person-top>div{flex:1 1 240px}
-.prop{font-family:var(--f-hand);font-style:italic;font-size:1.08rem;background:var(--hl);display:inline-block;padding:2px 10px;transform:rotate(calc(var(--tilt) * -1deg));border-radius:2px}
-.prop .lab{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);color:var(--ink)}
-.foils{}
+.prop{font-style:italic;display:inline-block;border-radius:2px}
+.prop .lab{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);}
+
 /* the chain of events: a red thread pinned through each card */
 .chain-wrap{margin-top:6px}
 .chain-toggle{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
@@ -66,7 +66,7 @@
 .beat::before{content:counter(beat);position:absolute;left:0;top:.05em;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font-family:var(--f-poster);font-size:.9rem;border:1.5px solid var(--port);color:var(--port)}
 .stage-block,.list.stage{padding-left:1.6em}
 
-.act-card .act-cov{position:absolute;right:12px;top:-12px;width:64px}
+.act-card .act-cov{position:absolute;right:12px;top:-12px;}
 .act-card:hover .act-cov{transform:rotate(calc(var(--tilt) * 2deg)) translateY(-3px)}
 .act-card .act-cov{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 /* the silhouette album (Daisy's references: rows of Edwardian profiles in oval mounts on an aged album page, names in ink) */

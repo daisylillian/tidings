@@ -13,7 +13,7 @@ figure.plate.side{float:right;width:min(40%,240px);margin:4px 0 14px 22px}
 @media (max-width:640px){figure.plate.side{float:none;width:min(72%,260px);margin:4px auto 18px}}
 .person-top figure.plate.collage{order:3;flex:0 0 auto;width:min(230px,100%);margin:0 0 0 auto}
 .person-top{position:relative}
-@media (max-width:760px){.person-top{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:14px}.person-top>div{grid-column:1/-1}.person-top figure.plate.collage{order:0;margin:0;width:100%}.person-top .mount.big{width:100%;max-width:none}}
+@media (max-width:760px){.person-top{grid-template-columns:1fr 1fr;}.person-top figure.plate.collage{order:0;margin:0;width:100%}.person-top .mount.big{max-width:none}}
 .ctx-card figure.ctx-plate{float:right;width:96px;margin:2px 0 8px 14px;border-radius:50%}
 @media (max-width:640px){.ctx-card figure.ctx-plate{width:76px}}
 
@@ -22,13 +22,13 @@ figure.cover-art{position:relative;margin:0 0 20px;max-width:300px;padding:0;bac
 #v-act figure.cover-art,.view>figure.cover-art{float:right;width:min(34%,240px);margin:0 0 16px 22px}
 @media (max-width:640px){#v-act figure.cover-art,.view>figure.cover-art{float:none;width:auto;max-width:240px;margin:6px auto 22px}}
 .act-card .act-cov{display:block;flex:none;width:64px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 80%)}
-div.era-art{max-width:320px;margin:0 0 16px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 82%)}
+div.era-art{max-width:320px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 82%)}
 
 /* the eight themes each carry their plate at the head of the card */
 .idea-card:has(.idea-pl){display:flex;flex-direction:column;gap:4px;padding:0 0 16px;overflow:hidden}
 .idea-card:has(.idea-pl)>:not(.idea-pl){margin-left:16px;margin-right:16px}
-.idea-card .idea-pl{order:-1;display:block;margin:0 0 10px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.idea-card .idea-pl svg{height:160px}
+.idea-card .idea-pl{order:-1;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+
 .idea-card:hover .idea-pl{transform:scale(1.03)}
 .idea-card:has(.idea-pl) .idea-sym,.idea-card:has(.idea-pl) .idea-k{display:none}
 .idea-card:has(.idea-pl) b{font-size:1.15rem}
@@ -36,8 +36,8 @@ div.era-art{max-width:320px;margin:0 0 16px;border-radius:2px;overflow:hidden;bo
 /* a page title's emblem */
 .head.has-art{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center}
 .head.has-art>:not(.page-art){grid-column:1}
-.head.has-art .page-art{grid-column:2;grid-row:1/span 3;align-self:start;margin:4px 0 0;width:clamp(56px,9vw,84px)}
-@media (max-width:640px){.head.has-art .page-art{width:52px}}
+.head.has-art .page-art{grid-column:2;grid-row:1/span 3;align-self:start;width:clamp(56px,9vw,84px)}
+
 svg.emb{border-radius:50%}
 
 @media print{figure.plate,.page-art{display:none}}

@@ -5,8 +5,6 @@
 /* ---------- stock: programme paper, not pink wash ---------- */
 :root[data-theme="candle"]{--paper-0:#f2e8de;--paper-2:#e7d8ca;--hl:#f3e2cf;--ticket-1:#fbf3e7;--ticket-2:#f6ead2;--ticket-3:#f3ece2}
 @media not (prefers-color-scheme:dark){:root:not([data-theme]){--paper-0:#f2e8de;--paper-2:#e7d8ca;--hl:#f3e2cf;--ticket-1:#fbf3e7;--ticket-2:#f6ead2;--ticket-3:#f3ece2}}
-:root{--f-mono:"IBM Plex Mono",ui-monospace,"Courier New",monospace}
-html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif}
 
 /* ---------- controls: compact typewriter, sentence case ---------- */
 .tools .tog,.tools .seg button,.pn-all .tog,.otp .tog{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.78rem);font-weight:500;letter-spacing:.01em}
@@ -24,10 +22,10 @@ html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif}
 /* ---------- masthead: the tabs stay in view on any laptop ---------- */
 @media (min-width:900px){.tabs{display:flex}.menu-btn{display:none!important}}
 /* the tabs are set like the sister books': the display face at reading size, regular weight, room between words */
-.tabs{--tg-gap:clamp(18px,2vw,30px);column-gap:var(--tg-gap);row-gap:0}
+.tabs{--tg-gap:clamp(18px,2vw,30px);}
 .tabs .tg-b{column-gap:clamp(10px,1.1vw,18px)}
-.tabs .ntab{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.14rem;letter-spacing:.005em;padding:6px 0;opacity:.92;font-optical-sizing:auto}
-.tabs .ntab::after{left:0;right:0;bottom:4px}
+.tabs .ntab{opacity:.92;font-optical-sizing:auto}
+
 .tgrp,.tgrp:first-child{padding:0}
 .tgrp+.tgrp::before{left:calc(var(--tg-gap) / -2)}
 /* the bell beside the wordmark: a stamped bell on the band, no disc */
@@ -39,15 +37,15 @@ html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif}
 html[data-calm] .stage-svg>.lp-ink{filter:none}
 
 /* ---------- page heads: a plain kicker, the emblem stamped beside the title ---------- */
-.head>.kick{display:block;padding:0;margin:0 0 6px;background:none!important;border:0;color:var(--red);font-family:var(--f-head);font-style:italic;font-size:1.02rem}
+.head>.kick{display:block;padding:0;margin:0 0 6px;background:none!important;border:0;font-family:var(--f-head);}
 .head.has-art .page-art{width:clamp(56px,8vw,76px)}
 .page-art .stamp-ring circle{opacity:.5}
 
 /* ---------- On this page, with Open all and Close all ---------- */
-.otp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:4px 0 14px;padding:10px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.otp{display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
 .otp-l{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-size:max(var(--fs-min,0px),.74rem);letter-spacing:.02em;color:var(--muted);flex:none}
 .otp-j{display:flex;flex-wrap:wrap;gap:4px 16px;flex:1 1 280px}
-.otp .link{font-family:var(--f-head);font-size:1rem;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding:2px 0;min-height:32px}
+.otp .link{font-family:var(--f-head);color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding:2px 0;}
 .otp .link:hover{color:var(--red);border-bottom-color:currentColor}
 .otp>.link{font-size:1rem}
 .pn-all{display:inline-flex;gap:6px;margin:0 0 0 auto;flex:none}
@@ -86,9 +84,9 @@ figure.cover-art::before{display:none}
 .ctx-card .lh{font-weight:600}
 
 /* ---------- Edna's card: a slip in the corner, never over the page ---------- */
-.eggcard{left:auto;right:max(12px,env(safe-area-inset-right));width:min(300px,calc(100vw - 24px));grid-template-columns:36px 1fr auto;gap:10px;padding:10px 6px 10px 10px;font-size:max(var(--fs-min,0px),.88rem)}
-.eggcard .ec-art svg{width:36px}
-.eggcard .ec-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 8px}
+.eggcard{left:auto;width:min(300px,calc(100vw - 24px));grid-template-columns:36px 1fr auto;}
+
+.eggcard .ec-t{-webkit-line-clamp:3;-webkit-box-orient:vertical;}
 
 /* ---------- the cameos: the same hand-printed edge, a single gilt line, no lift ---------- */
 .mount .cut{filter:url(#st-e)}

@@ -7,11 +7,11 @@
 dialog#edlg{border-top:1px solid var(--rule)}
 .card:hover,.card:focus-visible{transform:none}
 /* the masthead: gilt lettering on holly-green cloth, tooled with a double gilt line */
-.brand .wm{font-style:italic;font-weight:500;color:var(--lp-gold,#d4a94a);letter-spacing:.01em}
+.brand .wm{font-style:italic;color:var(--lp-gold,#d4a94a);letter-spacing:.01em}
 .mast{box-shadow:inset 0 -5px 0 -3px color-mix(in srgb,var(--lp-gold,#d4a94a) 60%,transparent),inset 0 -8px 0 -7px color-mix(in srgb,var(--lp-gold,#d4a94a) 40%,transparent)}
-.ntab{font-weight:400}
+
 /* the title page, after the first edition's: the title in red capitals, the rest in green and black */
-.home-title{font-family:var(--f-poster);font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--red);font-size:clamp(1.9rem,7.6cqi,3.6rem)!important;line-height:1.08!important;margin:6px 0 6px!important}
+.home-title{font-family:var(--f-poster);text-transform:uppercase;letter-spacing:.08em;color:var(--red);font-size:clamp(1.9rem,7.6cqi,3.6rem)!important;line-height:1.08!important;margin:6px 0 6px!important}
 .home-title::first-letter{color:inherit}
 .tp-prose{font-family:var(--f-head);text-transform:uppercase;letter-spacing:.32em;font-size:max(var(--fs-min,0px),.86rem);color:var(--port);margin:0 0 10px}
 .tp-being{font-family:var(--f-poster);font-style:italic;font-size:clamp(1.3rem,4.4cqi,2rem);line-height:1.15;color:var(--port);margin:0 0 8px}
@@ -39,7 +39,7 @@ dialog#edlg{border-top:1px solid var(--rule)}
 .head.has-ph .h2::first-letter{color:inherit}
 .head .ini{display:inline-grid;place-items:center;width:1.28em;height:1.24em;margin:0 .12em 0 0;vertical-align:-.12em;font-size:.8em;padding-top:.04em;line-height:1;color:var(--red);border:1px solid var(--red);box-shadow:inset 0 0 0 3px var(--paper,#f6f0e2),inset 0 0 0 4px color-mix(in srgb,var(--red) 55%,transparent);background:repeating-linear-gradient(-45deg,transparent 0 3px,color-mix(in srgb,var(--red) 10%,transparent) 3px 4px)}
 /* chips and controls in a period serif; the small labels in the typewriter capitals the toolbar uses */
-:root{--f-ui:"Old Standard TT","Didot",Georgia,serif;--f-type:var(--f-mono,"IBM Plex Mono",ui-monospace,monospace)}
+
 /* the toast: a slip of paper with an inked rule, not a dark bar with a coloured edge */
 .toast{background:var(--card,#fffaf0);color:var(--ink);border:1px solid var(--ink);border-left-width:1px;border-radius:2px;box-shadow:inset 0 0 0 3px var(--card,#fffaf0),inset 0 0 0 4px var(--rule);font-family:var(--f-head);font-weight:400;font-style:italic;padding:12px 18px}
 /* the tailpiece at the foot of every page, after the last stave's own title: rules either side and a sprig above */

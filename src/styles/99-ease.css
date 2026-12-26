@@ -63,8 +63,8 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .hp-start .btn{justify-self:start;margin-top:6px}
 
 /* the toolbar in Hereafter's spaced capitals, buttons and small labels (Show, Class, Menu), as in the sister books (Daisy, 2 Dec 2026) */
-.tools .tog,.tools .seg button,.tools .btn,.tools .small-btn{text-transform:uppercase;letter-spacing:.09em;font-size:max(var(--fs-min,0px),.74rem)}
-.tools .lab{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);font-style:normal;font-size:max(var(--fs-min,0px),.66rem);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tools .tog,.tools .seg button,.tools .btn,.tools .small-btn{text-transform:uppercase;font-size:max(var(--fs-min,0px),.74rem)}
+.tools .lab{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);font-style:normal;font-size:max(var(--fs-min,0px),.66rem);text-transform:uppercase;color:var(--muted)}
 .menu-btn{font-family:var(--f-mono);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal);text-transform:uppercase;letter-spacing:.12em;font-size:max(var(--fs-min,0px),.72rem)}
 .menu-btn .mb-now{text-transform:none;letter-spacing:0}
 

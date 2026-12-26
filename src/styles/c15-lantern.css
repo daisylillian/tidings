@@ -23,7 +23,7 @@
 .ln-d::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--ln-dim);box-sizing:border-box}
 .ln-d.told::before{background:var(--ln-dim)}
 .ln-d:hover::before{border-color:#fff}
-.ln-d[aria-current="step"]::before{width:12px;height:12px;background:#e2c26c;border-color:#e2c26c}
+.ln-d[aria-current="step"]::before{width:12px;height:12px;border-color:#e2c26c}
 .ln-gap{width:9px}
 .ln .iq{color:inherit}
 .ln-go{margin-bottom:26px}

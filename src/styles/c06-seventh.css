@@ -82,7 +82,6 @@
 
 /* ---------- a stave's hidden scrap sits beside the cover, not on it (the turkey was in the Stave V sky) ---------- */
 #v-act header.head .scrap-wrap{right:244px}
-@media (max-width:640px){#v-act header.head .scrap-wrap{right:150px}}
 
 /* ---------- the knocker on the title page: tap it and Marley's face looks out for a moment (secret) ---------- */
 .bk-door{position:relative}
