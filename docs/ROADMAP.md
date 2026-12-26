@@ -160,6 +160,8 @@
 - ✓ How to use: a picture for every entry, titles that open their pages, and help for the page you are on first (version 87)
 - ✓ Back or Forward closes an open dialogue, instead of leaving it over the last page (version 87)
 - ✓ The places' sounds in the magic lantern (version 87)
+- ✓ The AO check asks what each sentence does, instead of counting words; one thing to do next; quotations checked against the novella (version 88)
+- ✓ Paragraphs to practise on, with our answers to compare (version 88)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
