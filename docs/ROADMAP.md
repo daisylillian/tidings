@@ -122,6 +122,9 @@
 - ✓ A window opens when its month comes, or at once with Look ahead; the title page offers this month's (version 70)
 - ✓ This month, a board for the class (version 70)
 - ✓ Pages open about twice as fast on a slow laptop: measuring waits until the page is drawn, and nothing asks the browser to restyle the whole page (version 71)
+- ✓ True or false: 60 statements, one stave at a time or the whole book, untried ones first (version 72)
+- ✓ Four more claims in Strike a balance (with a scene beside each quotation), four more facts in Fold in the context, three more people in Another pair of eyes (version 72)
+- ✓ Portraits of Dick Wilkins, Martha, the boy in Sunday clothes and Fred’s wife (version 72)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 

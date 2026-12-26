@@ -90,4 +90,5 @@ npm run check          # build, then views, journeys and saved work
 | 68 | 26 Dec 2026 | 1798258642-4782 | Every game ends with an easier page and a harder one; plain first lines on the context cards; past questions that show the part that changes; the hard question open at Stretch |
 | 69 | 26 Dec 2026 | 1798259044-be22 | Questions to argue: two sides, two lines for each, a candle to move and one good answer for all 28 hard questions |
 | 70 | 26 Dec 2026 | 1798259814-af04 | All the year: a house with a window for each month of 1844, twelve drawn scenes of Scrooge keeping his promise, each with a question and one revision job |
-| 71 | 26 Dec 2026 | **live** 1798260427-9b39 | Quicker pages: each page worked out once instead of five times, a garland that twinkles without redrawing the page, and Calmer motion now stops the snow on the December title page |
+| 71 | 26 Dec 2026 | 1798260427-9b39 | Quicker pages: each page worked out once instead of five times, a garland that twinkles without redrawing the page, and Calmer motion now stops the snow on the December title page |
+| 72 | 26 Dec 2026 | **live** 1798260984-6413 | More to play: 32 more True or false statements, one stave at a time if you like, with new sets for Strike a balance, Fold in the context and Another pair of eyes, and four new portraits |
