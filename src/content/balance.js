@@ -4,7 +4,7 @@
    words only) or jobs (go 3: what the sentences must do); ex: one way of writing it. Quotations in “ ” must be in the novella. */
 const BALANCE=[
 {id:"fear",say:"Fear changes Scrooge more than kindness does.",th:"T",e:[
- {q:"q55",side:"f",t:"The last Spirit frightens him most, and he promises to change soon after it."},
+ {q:"q55",side:"f",t:"The last Spirit frightens him most, and he has promised to change before it leaves him."},
  {q:"q25",side:"a",t:"Nobody has threatened him yet. He is sorry about the carol singer because he has remembered being a lonely child."},
  {q:"q15",side:"f",t:"The first warning is a frightening one. Marley shows him what he is making for himself."},
  {q:"q29",side:"a",t:"Fezziwig’s kindness teaches him what a master can do for people, and he says so himself."},

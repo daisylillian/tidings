@@ -15,7 +15,7 @@ const STOPS={
 "1.6":[["The air was filled with phantoms","The phantoms still want something. What is it?","To help, now that they cannot. That is their punishment, and it is a warning to a man who can still help and will not."]],
 "2.1":[["It was a strange figure—like a child","Why is it so hard to say what the Spirit looks like?","It is like a child and like an old man at once. One reading is that memory works like that: the past is old, but we were young in it."],
  ["Rise! and walk with me!","Why does a touch on the heart matter here?","Scrooge says that he is mortal and may fall. The Spirit’s answer is to touch his heart. He will be moved by what he feels and not by argument."]],
-"2.2":[["A solitary child, neglected by his friends","Scrooge sobs. For whom?","For himself, as a boy. It is the first time that he has felt sorry for anyone, and it is where his change begins."],
+"2.2":[["A solitary child, neglected by his friends","Scrooge sobs. For whom?","For himself, as a boy. It is the first time in the book that he feels sorry for anyone, and it is where his change begins."],
  ["There was a boy singing a Christmas Carol at my door last night","What has Scrooge just done for the first time?","He has joined his own memory to somebody else. He was a lonely boy, and last night he frightened a boy away."]],
 "2.3":[["To bring you home, home, home!","Why is ‘home’ said three times?","Fan is excited, and it is the word that the lonely boy has been waiting for. Scrooge now lives in rooms that nobody would call a home."],
  ["Your nephew","Why does Scrooge seem uneasy when Fred is mentioned?","Fan is dead, and Fred is her child. That same afternoon Scrooge refused to have dinner with him."]],
@@ -25,7 +25,7 @@ const STOPS={
  ["May you be happy in the life you have chosen!","Is Belle being cruel?","No. She means it, and that makes it sadder. One reading is that she can see that he will not be happy."]],
 "2.6":[["And now Scrooge looked on more attentively than ever","What does he see that he might have had?","A daughter who could have called him father. Dickens calls his life now a “haggard winter”."],
  ["so that the extinguisher covered its whole form","Scrooge pushes the cap down over the light. Does it work?","No. The light streams out from under it. He cannot put out what he has remembered."]],
-"3.1":[["Heaped up on the floor, to form a kind of throne","Whose room is this?","It is Scrooge’s own, with a blaze in the grate that it had never known before. It shows what he could do with what he already has."],
+"3.1":[["Heaped up on the floor, to form a kind of throne","Whose room is this?","It is Scrooge’s own, with a blaze in the grate that it had never known in his time. It shows what he could do with what he already has."],
  ["Its dark brown curls were long and free","The Spirit wears a scabbard with no sword in it. Why?","It stands for peace. The sheath is “eaten up with rust”, so nobody has fought in this Spirit’s name for a long time."]],
 "3.2":[["There are some upon this earth of yours","The Spirit is angry. With whom?","With people who say that they act for religion and make the poor suffer. He tells Scrooge to “charge their doings on themselves, not us”."]],
 "3.3":[["he hoped the people saw him in the church, because he was a cripple","How does Tim think about his own illness?","As something that might do other people good. It may remind them of the people Jesus healed. The word was usual in 1843. Say ‘disabled’ in your own writing."],
@@ -54,6 +54,6 @@ const STOPS={
 "5.3":[["A great many back-payments are included in it","Why ‘back-payments’?","He is paying for all the years when he gave nothing. He uses a word from his business to do something kind."]],
 "5.4":[["Will you let me in, Fred?","He is nervous. How can you tell?","He passes the door a dozen times before he dares to knock. He has learnt that he has no right to be welcome."]],
 "5.5":[["I am not going to stand this sort of thing any longer","For a moment we are not sure. Why does Dickens do that?","So that we feel what Bob feels. The old voice comes back as a joke, and then the kindness is a surprise."]],
-"5.6":[["Some people laughed to see the alteration in him","Why does it not matter that they laugh?","He used to care what the world thought of his money. Now “His own heart laughed: and that was quite enough for him.”"],
+"5.6":[["Some people laughed to see the alteration in him","Why does it not matter that they laugh?","Belle once told him that he feared the world too much. Now “His own heart laughed: and that was quite enough for him.”"],
  ["He had no further intercourse with Spirits","Who has the last word?","Tiny Tim. The narrator hopes that it may be said of “us, and all of us!” The book ends by turning to look at its readers."]]
 };

@@ -47,6 +47,11 @@ function lensBox(q,k){
    <p class="xp-core">${esc(L[3])}</p>${ask&&ask!==L[3]?`<p class="xp-p">${esc(ask)}</p>`:""}
    <div class="xp-note">${ta("notes.lens."+id+"."+k,"Your note…",2,L[1]+": your note")}
    ${model?`<button type="button" class="showm" data-act="showModel" data-lab="Show a model note" aria-expanded="false">Show a model note</button><p class="lmodel" hidden>${rich(model,{plain:true})}</p>`:""}</div></section>`}
+/* on a phone the five lenses are a row of icons with one card under them; a lens you have written a note for is ticked */
+const lensNote=(id,k)=>{const n=U.notes&&U.notes.lens&&U.notes.lens[id];return !!(n&&String(n[k]||"").trim())};
+const lensPick=id=>`<div class="xpk" role="group" aria-label="Choose a lens">${LENSES.map(L=>`<button type="button" class="xpk-b" data-act="exLens" data-lens="${L[0]}" aria-pressed="${(V.exOne||"m")===L[0]}"><span class="xp-ic" aria-hidden="true">${lensIcon(L[0])}</span><span>${esc(L[1])}</span>${lensNote(id,L[0])?`<span class="xpk-t">noted</span>`:""}</button>`).join("")}</div>`;
+ACT.exLens=b=>{V.exOne=b.dataset.lens;const x=$("#dlg .xp");x.dataset.one=V.exOne;$$(".xpk-b",x).forEach(y=>y.setAttribute("aria-pressed",String(y===b)));
+  $$(".xpk-b",x).forEach(y=>{const on=lensNote(V.exId,y.dataset.lens),t=$(".xpk-t",y);if(on&&!t)y.insertAdjacentHTML("beforeend",`<span class="xpk-t">noted</span>`);else if(!on&&t)t.remove()})};
 function exHTML(id){
   const q=QUOTE(id);if(!q||!q.ex)return "";const e=q.ex,list=exList(),i=list.findIndex(x=>x.id===id),prev=list[i-1],next=list[i+1];
   const lvl=exLvl(),z=exZoom(),pt=typeof partOf==="function"?partOf(id):null,where=actLabel(q.act)+(pt?", "+pt.ref+" "+pt.t:q.moment?" · "+q.moment:"");
@@ -61,9 +66,9 @@ function exHTML(id){
   return `<div class="dlg-top"><div><p class="lab">${esc(where)}</p><h2 class="h2s" id="ex-title" tabindex="-1">Five ways to look at one line.</h2></div>
    <div class="ex-ctl"><span class="seg xp-lvls" role="group" aria-label="How much help">${EX_LVLS.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${["","Guided","Prompted","Icons","Alone"][v]}</button>`).join("")}</span><button type="button" class="x" data-act="closeDlg">Close</button></div></div>
   <div class="xnav"><button type="button" class="btn sm" data-act="exStep" data-q="${prev?prev.id:""}" ${prev?"":"disabled"} aria-label="Earlier quotation">← Earlier</button><span class="lab">${i+1} of ${list.length} in the order of the novella</span><button type="button" class="btn sm" data-act="exStep" data-q="${next?next.id:""}" ${next?"":"disabled"} aria-label="Later quotation">Later →</button></div>
-  <div class="xp" data-lvl="${lvl}" data-zoom="${z}">
+  <div class="xp" data-lvl="${lvl}" data-zoom="${z}" data-one="${V.exOne||"m"}">
    <div class="xp-q" data-who="${esc(q.who)}"><blockquote class="ex-q"><p>${exQuoteHTML(q,e,lvl<3)}</p></blockquote><p class="xp-cap lab">${esc(whoName(q.who,q))} · ${esc(pt?pt.ref:actLabel(q.act))}</p>${exPic(id,"xp-pic")}<div class="xp-qa">${keepBtn(id)}</div><div class="ex-meta">${themeChips(q.themes)}</div>${help}</div>
-   ${LENSES.map(L=>lensBox(q,L[0])).join("")}
+   ${lensPick(id)}${LENSES.map(L=>lensBox(q,L[0])).join("")}
    <div class="xp-solo"><p class="lab">Your analysis: meaning, image, feeling, aim, link</p>${ta("ex."+id+".note","Picture the five icons round the line. Which of them open it up?",6,"Your explosion of this quotation")}
     <div class="row"><button type="button" class="btn sm" data-act="exLvl" data-v="3">Show me the icons</button><button type="button" class="showm" data-act="showAllModels" aria-expanded="false">Show the five model notes</button><div class="lmodel xp-models" hidden>${LENSES.map(L=>lensModel(q,L[0])?`<p><b>${esc(L[1])}.</b> ${rich(lensModel(q,L[0]),{plain:true})}</p>`:"").join("")}</div></div></div>
   </div>

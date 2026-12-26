@@ -263,6 +263,19 @@ const JOURNEYS = {
     await page.reload(); await page.waitForTimeout(400); await page.click('#main [data-act="acGo"]'); ok(await lit() === 2, "what they said is kept");
     ok(await noOverflow(page), "nothing runs off a phone"); clean(errors); await ctx.close();
   },
+  async "round fifty-nine: one lens at a time on a phone"() {
+    const { ctx, page, errors } = await fresh(390);
+    const seen = () => page.$$eval("#dlg .xp-l", l => l.filter(x => x.offsetParent).map(x => x.dataset.lens).join(""));
+    await goto(page, "quotes"); await page.click('#main [data-act="explode"]'); await page.waitForTimeout(500);
+    ok(await seen() === "m" && await page.$$eval("#dlg .xpk-b", l => l.length) === 5, "five icons, and the first card");
+    await page.fill('#dlg .xp-l[data-lens="m"] textarea', "He has shut himself in.");
+    await page.click('#dlg .xpk-b[data-lens="l"]');
+    ok(await seen() === "l" && await page.$eval('#dlg .xpk-b[data-lens="m"]', b => /noted/.test(b.textContent)), "tapping another icon changes the card, and the first is marked as noted");
+    await page.click('#dlg .xpk-b[data-lens="m"]');
+    ok(await page.$eval('#dlg .xp-l[data-lens="m"] textarea', t => t.value) === "He has shut himself in.", "the note is still there");
+    await page.setViewportSize({ width: 1280, height: 900 }); ok(await seen() === "mifal", "on a laptop all five show at once");
+    clean(errors); await ctx.close();
+  },
   async "round fifty-four: A good fit"() {
     const { ctx, page, errors } = await fresh(390); const txt = s => page.textContent("#main " + s);
     await goto(page, "games.fit"); let first = 0;
