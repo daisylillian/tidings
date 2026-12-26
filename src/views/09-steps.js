@@ -161,16 +161,29 @@ function sbIdeas(b){const st=sbStep("ideas"),cur=SBID.find(x=>x.id===b)||SBID[0]
   ${sbWords(st)}${sbFoot(st)}`}
 
 /* ---------- step 4: the quotations ---------- */
+/* Cover the lines: each picture stays, and its line is said aloud before it is shown. First letters are the help in between. For this visit only (V.sbCv: {id: "l" letters, "s" shown, "y" had it, "n" not yet}) */
+const sbCvd=id=>!!V.sbCv&&(!V.sbCv[id]||V.sbCv[id]==="l");
+const sbCvHTML=(Q,id)=>{const l=V.sbCv[id]==="l";return `<p class="sbcv${l?" l":""}" id="sbcv-${id}" tabindex="-1">${l?esc(Q.text).replace(/[A-Za-z’'-]+/g,w=>`<span>${w[0]}<i></i></span>`):Q.text.split(/\s+/).map(()=>"<i></i>").join(" ")}<span class="sr">${l?"":"The line is covered. Say it aloud."}</span></p>
+   <div class="row">${l?"":`<button type="button" class="btn sm" data-act="sbCvL" data-q="${id}">First letters</button>`}<button type="button" class="btn sm pri" data-act="sbCvS" data-q="${id}">Show me</button></div>`};
+const sbCvAsk=id=>!V.sbCv?"":V.sbCv[id]==="s"?`<div class="row sbcv-a" role="group" aria-label="Did you have it?"><b>Did you have it?</b><button type="button" class="btn sm" data-act="sbCvM" data-q="${id}" data-v="y">Yes</button><button type="button" class="btn sm" data-act="sbCvM" data-q="${id}" data-v="n">Not yet</button></div>`:`<p class="sbcv-m">${V.sbCv[id]==="y"?"You had it.":"Not yet. Read it aloud twice, looking at the picture."}</p>`;
+const sbCvTop=()=>{const c=V.sbCv,ids=SBQ.filter(q=>sbTierOK(q.tier)).map(q=>q.qid),y=c?ids.filter(i=>c[i]==="y").length:0,n=c?ids.filter(i=>c[i]==="n").length:0;
+  return `<div class="row sbcv-t"><button type="button" class="btn sm" data-act="sbCv" aria-pressed="${!!c}">${c?"Uncover the lines":"Cover the lines"}</button><span class="note" role="status">${!c?"Look at the picture and say the line. Then check.":y+n<ids.length?`${y+n} of ${ids.length} said.`:n?`You had ${y} of ${ids.length}. Say the others twice, then cover them again.`:"You had every one. Come back tomorrow and see if you still do."}</span>${c&&n?`<button type="button" class="btn sm" data-act="sbCvN">Try ${n===1?"it":"them"} again</button>`:""}</div>`};
+const sbCvRe=id=>{const y=scrollY;rerender();scrollTo(0,y);const e=id&&$(id);if(e)e.focus({preventScroll:true})};
+ACT.sbCv=()=>{V.sbCv=V.sbCv?null:{};sbCvRe('[data-act="sbCv"]')};
+ACT.sbCvL=b=>{V.sbCv[b.dataset.q]="l";sbCvRe(`[data-act="sbCvS"][data-q="${b.dataset.q}"]`)};
+ACT.sbCvS=b=>{V.sbCv[b.dataset.q]="s";sbCvRe(`[data-act="sbCvM"][data-q="${b.dataset.q}"]`)};
+ACT.sbCvM=b=>{V.sbCv[b.dataset.q]=b.dataset.v;sbCvRe('[data-act="sbCvL"]');if(!$('[data-act="sbCvL"]')){const e=$('[data-act="sbCvN"]')||$('[data-act="sbCv"]');if(e)e.focus()}};
+ACT.sbCvN=()=>{const c=V.sbCv;Object.keys(c).forEach(k=>{if(c[k]==="n")delete c[k]});sbCvRe('[data-act="sbCvL"]')};
 function sbQCard(q){const Q=QUOTE(q.qid),d=sbQDone(q.qid);
-  return `<li class="sbqc" data-who="${esc(Q.who)}" data-q="${q.qid}">${sbLinePic(q.qid,"sbq-p")}<div><blockquote class="q-text"><p>${Q.sd?`<i>${esc(Q.text)}</i>`:`“${esc(Q.text)}”`}</p></blockquote><p class="q-meta"><span class="q-who">${esc(whoName(Q.who))}</span> <span class="q-where">${esc(actLabel(Q.act))}</span></p><p class="sbqsay">${cover(esc(q.say))}</p>
+  return `<li class="sbqc" data-who="${esc(Q.who)}" data-q="${q.qid}">${sbLinePic(q.qid,"sbq-p")}<div>${sbCvd(q.qid)?sbCvHTML(Q,q.qid):`<blockquote class="q-text"><p>${Q.sd?`<i>${esc(Q.text)}</i>`:`“${esc(Q.text)}”`}</p></blockquote>`}<p class="q-meta"><span class="q-who">${esc(whoName(Q.who))}</span> <span class="q-where">${esc(actLabel(Q.act))}</span></p>${V.sbCv&&!V.sbCv[q.qid]?"":`<p class="sbqsay">${cover(esc(q.say))}</p>`}
    <p class="sbuse"><span class="lab">Use it for</span> ${q.use.map(u=>sbIdeaChip(u[0])).join(" ")}</p>
-   <div class="row"><button type="button" class="btn pri sm" data-go="steps.quotes.${q.qid}">Explode it</button>${sbSay(Q.text)}<span class="sbqd" aria-label="${d} of 3 ticks">${d===3?"Kept":d?d+" of 3":""}</span></div></div></li>`}
+   ${sbCvd(q.qid)?"":sbCvAsk(q.qid)}<div class="row"${sbCvd(q.qid)?" hidden":""}><button type="button" class="btn pri sm" data-go="steps.quotes.${q.qid}">Explode it</button>${sbSay(Q.text)}<span class="sbqd" aria-label="${d} of 3 ticks">${d===3?"Kept":d?d+" of 3":""}</span></div></div></li>`}
 function sbQuotes(b){const st=sbStep("quotes");if(b&&sbBy(b))return sbQuote(sbBy(b));
   const grp=t=>SBQ.filter(q=>q.tier===t);
   const how=[["Say it","Read it aloud three times."],["Mean it","Say it in plain English."],["See it","Picture it. What do you see?"],["Place it","Who says it? In which stave?"],["Use it","Write one sentence about it."]];
   return sbHead(st)+`<section class="sbsec" aria-labelledby="sb-qh"><h3 class="ph3" id="sb-qh">How to learn a quotation</h3><ol class="sbhow">${how.map((h,i)=>`<li><span class="n">${i+1}</span><b>${h[0]}</b><span>${h[1]}</span></li>`).join("")}</ol>
    <div class="sbforget"><p class="lab">If you forget a quotation</p><p>Do not freeze. Describe the moment instead: ‘When the two gentlemen ask for money for the poor, Scrooge asks if the prisons and workhouses are still open.’ Then explain it. It still counts as evidence.</p></div></section>
-  <section class="sbsec" aria-labelledby="sb-m6"><h3 class="ph3" id="sb-m6">${sbTierBadge("m")} The ${grp("m").length} to know</h3><p class="note">Learn these first. Each has five questions to answer and a sentence to build.</p><ul class="sbquotes">${grp("m").map(sbQCard).join("")}</ul></section>
+  <section class="sbsec" aria-labelledby="sb-m6"><h3 class="ph3" id="sb-m6">${sbTierBadge("m")} The ${grp("m").length} to know</h3><p class="note">Learn these first. Each has five questions to answer and a sentence to build.</p>${sbCvTop()}<ul class="sbquotes">${grp("m").map(sbQCard).join("")}</ul></section>
   ${lvl(2,`<section class="sbsec" aria-labelledby="sb-mu"><h3 class="ph3" id="sb-mu">${sbTierBadge("u")} ${grp("u").length} more</h3><p class="note">Learn these when the first set feels easy.</p><ul class="sbquotes">${grp("u").map(sbQCard).join("")}</ul></section>`)}
   ${lvl(3,`<section class="sbsec" aria-labelledby="sb-mx"><h3 class="ph3" id="sb-mx">${sbTierBadge("x")} ${grp("x").length} for stretch</h3><p class="note">For when you want more to say.</p><ul class="sbquotes">${grp("x").map(sbQCard).join("")}</ul></section>`)}
   <p class="note">There are more lines in the full bank. ${goBtn("quotes","Open every quotation","sm")} ${goBtn("games.who","Play Who said it?","sm")} ${goBtn("games.gap","Play Fill the gap","sm")}</p>

@@ -287,6 +287,16 @@ const JOURNEYS = {
     await goto(page, "arcs"); ok(await page.$$eval("#main .wm-h .wm-sc svg", l => l.length) === 5, "a scene over each fire");
     clean(errors); await ctx.close();
   },
+  async "round sixty-seven: Step by step covers its lines"() {
+    const { ctx, page, errors } = await fresh(390); const n = q => page.$$eval("#main " + q, l => l.length), tx = q => page.textContent("#main " + q);
+    await goto(page, "steps.quotes"); const all = await n(".sbqc:visible"); const first = await tx(".sbqc .q-text"); await page.click("#main [data-act=sbCv]");
+    ok(await n(".sbqc .q-text:visible") === 0 && await n(".sbqc .sbcv:visible") === all && await n(".sbq-p svg:visible") === all && all >= 6, "the lines are covered and the pictures stay");
+    await page.click("#main [data-act=sbCvL] >> nth=0"); ok(await n(".sbcv.l span") >= 3 && !(await tx(".sbcv.l")).includes(first.slice(1, 9)), "first letters help without giving it away");
+    await page.click("#main [data-act=sbCvS] >> nth=0"); ok(await tx(".sbqc .q-text") === first, "then the whole line"); await page.click('#main [data-act=sbCvM][data-v="n"]'); ok(await page.evaluate(() => document.activeElement.dataset.act === "sbCvL"), "the focus goes on to the next one");
+    for (let i = 0; i < all - 1; i++) { await page.click("#main [data-act=sbCvS] >> nth=0"); await page.click('#main [data-act=sbCvM][data-v="y"]'); }
+    ok((await tx(".sbcv-t")).includes(`You had ${all - 1} of ${all}`), "it says how it went"); await page.click("#main [data-act=sbCvN]"); ok(await n(".sbcv:visible") === 1, "and the one that was missed is covered again");
+    await page.click("#main [data-act=sbCv]"); ok(await n(".sbcv:visible") === 0 && await n(".sbqc .q-text:visible") === all, "Uncover brings them back"); ok(await noOverflow(page), "no sideways scroll"); clean(errors); await ctx.close();
+  },
   async "round sixty-five: a revision page of your own"() {
     const { ctx, page, errors } = await fresh(1280); const tx = q => page.textContent("#main " + q), n = q => page.$$eval("#main " + q, l => l.length);
     await goto(page, "sheets.mine"); ok(await n(".mp-l li") === 6 && /Six lines worth knowing/.test(await tx(".sh-h")), "an empty notebook still prints six good lines");

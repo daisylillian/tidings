@@ -36,3 +36,7 @@
 .ghub .gstub:has(.chip) .gc-d{grid-column:2/-1}.ghub .gstub .chip{grid-row:1}
 /* a tablet on its side: the long rows of sub-pages fit on one line */
 @media (min-width:980px) and (max-width:1100px){.subnav:has(>button:nth-of-type(8)) button{padding-left:4px!important;padding-right:4px!important;letter-spacing:.01em!important}}
+/* Step by step, step 4: cover the lines and say them */
+.sbcv-t{margin:10px 0 4px;align-items:center}.sbcv-t .note{margin:0}
+.sbcv{margin:2px 0 10px;font-family:var(--f-poster);font-size:1.25rem;line-height:1.7}.sbcv:focus{outline:none}.sbcv i{display:inline-block;width:2.6em;height:.8em;margin-right:.3em;border-radius:2px;background:linear-gradient(#fffdf7 0 35%,#dfe7ea);border:1px solid var(--rule-2);vertical-align:-.05em}.sbcv.l span{white-space:nowrap}.sbcv.l i{width:1.5em;height:0;border:0;border-bottom:1.5px solid var(--rule-2);background:none;margin:0 .1em;vertical-align:baseline}
+.sbcv-a{align-items:center;margin:6px 0 10px}.sbcv-m{margin:2px 0 10px;color:var(--muted);font-style:italic}
