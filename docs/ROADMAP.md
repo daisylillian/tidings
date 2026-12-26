@@ -130,6 +130,8 @@
 - ✓ Theme pictures legible in the dark theme (version 73)
 - ✓ A window for every line (Quotes): five houses and a lamp, eighty windows, lit from the review boxes; each house is also the filter for its stave (version 74)
 - ✓ The filters of the quotation bank in one row beside the street, folded on a phone (version 74)
+- ✓ Homework to set (`#homework`): a note to copy or print four to a page, links to the places it names, and a check question with its answer (version 75)
+- ✓ True or false opens on one stave from a link (`#games.tf.3`) (version 75)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
