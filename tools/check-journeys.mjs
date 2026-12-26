@@ -276,6 +276,15 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1280, height: 900 }); ok(await seen() === "mifal", "on a laptop all five show at once");
     clean(errors); await ctx.close();
   },
+  async "round sixty-one: the planner before it has a date"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "planner");
+    ok(await page.$$eval("#main .rp-mk li", l => l.length === 5 && l.every(x => x.querySelector(".rp-mkp svg"))), "five kinds of job, each with its pictures");
+    ok(/A walk of/.test(await page.getAttribute("#main .rp-walk", "aria-label")), "the walk is described before there is a date"); ok(await noOverflow(page), "no sideways scroll");
+    await page.click('#main [data-act="rpIn"][data-n="21"]'); await page.waitForTimeout(250);
+    ok(await page.$$eval("#main .rp-mk", l => l.length) === 0 && await page.$$eval("#main .rp-today li", l => l.length) > 0, "choosing three weeks turns it into a plan");
+    clean(errors); await ctx.close();
+  },
   async "round sixty: a journey whose lines fit, and past questions as scenes"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "person.bob");

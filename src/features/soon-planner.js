@@ -94,10 +94,14 @@ function rpShare(st,today,left){const done=st.done||{},off=arr(st.off),all=rpTas
 const RP_DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 /* the walk to the day: a footprint for each job, dark once it is done, and Bob at the last of them */
 function rpWalk(n,tot,left){const w=900,x0=58,x1=770,at=i=>[x0+(x1-x0)*(i+.5)/tot,92+7*Math.sin(i/tot*9)+(i%2?5:-5)],f=v=>v.toFixed(1),me=n?at(n-1):[x0-26,92];
-  return `<svg class="rp-walk st" viewBox="0 0 ${w} 128" role="img" aria-label="${n} of ${tot} jobs done, ${left} ${left===1?"day":"days"} to go"><path class="rw-s" d="M0 74Q160 58 330 72T640 66T900 72V128H0Z"/><path class="rw-l" d="M0 74Q160 58 330 72T640 66T900 72"/>
+  return `<svg class="rp-walk st" viewBox="0 0 ${w} 128" role="img" aria-label="${left==null?`A walk of ${tot} footprints, one for each job, to a church in the snow`:`${n} of ${tot} jobs done, ${left} ${left===1?"day":"days"} to go`}"><path class="rw-s" d="M0 74Q160 58 330 72T640 66T900 72V128H0Z"/><path class="rw-l" d="M0 74Q160 58 330 72T640 66T900 72"/>
    <g class="rw-c" transform="translate(796 4)"><path d="M0 76V34L22 10L44 34V76Z"/><path d="M22 10V-1M17 4H27"/><path class="rw-g" d="M15 76V60A7 7 0 0 1 29 60V76Z"/><circle class="rw-g" cx="22" cy="36" r="7"/><path d="M22 32V36H25"/></g>
    ${Array.from({length:tot},(_,i)=>{const [x,y]=at(i);return `<g class="rw-f${i<n?" on":""}" transform="translate(${f(x)} ${f(y)}) rotate(${i%2?6:-6})"><ellipse rx="5.6" ry="2.5"/><ellipse cx="-7.4" rx="2.1" ry="1.8"/></g>`}).join("")}
    ${ART.walker?`<g transform="translate(${f(me[0]+9)} ${f(me[1]+4)}) scale(.72)">${ART.walker}</g>`:""}</svg>`}
+/* before there is a date: what a plan is made of, one tile for each kind of job */
+const RP_WHAT={story:"Know what happens, and in what order.",people:"What each one is for, and a line that proves it.",themes:"Three moments for each big idea.",lines:"The few quotations that suit most questions.",exam:"Take questions apart, plan them, then write."};
+const rpHours=m=>{const h=Math.round(m/30)/2;return h<1?"about "+m+" minutes":"about "+(h%1?Math.floor(h)+"½":h)+" hour"+(h===1?"":"s")};
+const rpMade=all=>`<section class="rp-mk"><h3 class="h3">What goes into it</h3><p>${all.length} short jobs. Most take ten minutes, and you can stop after any of them.</p><ul>${RP_KINDS.map(([k,t])=>{const l=all.filter(x=>x.k===k);return `<li><span class="rp-mkp" aria-hidden="true">${l.slice(0,3).map(x=>`<span>${x.pic||""}</span>`).join("")}</span><b>${t}</b><span class="note">${l.length} jobs, ${rpHours(l.reduce((a,x)=>a+x.m,0))}</span><span>${RP_WHAT[k]}</span></li>`}).join("")}</ul></section>`;
 VIEWS.planner=()=>{
   const st=rpState(),today=new Date();today.setHours(0,0,0,0);
   const to=st.date?new Date(st.date+"T00:00:00"):null,left=to&&!isNaN(to)?Math.round((to-today)/DAY):null,ok=left!=null&&left>0;
@@ -106,7 +110,7 @@ VIEWS.planner=()=>{
   let main="",cal="",walk="";
   if(left===0)main=`<h3 class="h3">Today is the day.</h3><p>Leave the plan. Have seven calm minutes instead.</p><p class="row">${goBtn("soon.morning.1","The morning of","pri")}</p>`;
   else if(left!=null&&left<0)main=`<h3 class="h3">That date has passed.</h3><p>How did it go? Choose another when you have one.</p>`;
-  else if(!ok)main=`<h3 class="h3">When is it?</h3><p>Choose the date of your test or exam. If you don’t know it yet, guess: you can change it whenever you like.</p><p class="row">${[[7,"In a week"],[21,"In three weeks"],[42,"In six weeks"]].map(([n,t])=>`<button type="button" class="btn" data-act="rpIn" data-n="${n}">${t}</button>`).join("")}</p>`;
+  else if(!ok){const all=rpTasks();walk=rpWalk(0,all.length,null);cal=rpMade(all);main=`<h3 class="h3">When is it?</h3><p>Choose the date of your test or exam. If you don’t know it yet, guess: you can change it whenever you like.</p><p class="row">${[[7,"In a week"],[21,"In three weeks"],[42,"In six weeks"]].map(([n,t])=>`<button type="button" class="btn" data-act="rpIn" data-n="${n}">${t}</button>`).join("")}</p>`}
   else{const N=Math.min(left,42),{days,all,done,cut}=rpShare(st,today,N),n=all.filter(t=>rpDone(done,t)).length,t0=days[0],todo=t0.jobs.filter(t=>!rpDone(done,t)),due=dueToday();
    main=`<h3 class="h3">${left===1?"One day to go.":left+" days to go."}</h3>${t0.off?`<p>Nothing today. You asked for ${RP_DAYS[today.getDay()]==="Sat"||RP_DAYS[today.getDay()]==="Sun"?"the weekend":"this day"} off.</p>`:t0.jobs.length?`<h4 class="lh">Today${todo.length?`, about ${todo.reduce((a,t)=>a+t.m,0)} minutes`:": all done"}</h4><ul class="tasks rp-today">${t0.jobs.map(t=>job(t,done)).join("")}</ul>`:`<p>${n===all.length?"Every job is done. Play a game, or have an evening off.":"Nothing today. Rest, or play a game."}</p>`}
     ${due?`<p class="rp-due">${due} ${due===1?"question is":"questions are"} due in <button type="button" class="link" data-go="games.review">Review today</button>.</p>`:""}
