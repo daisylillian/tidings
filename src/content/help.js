@@ -48,6 +48,8 @@ const HELP=[
 "Trace lays out the whole book as one line of dots, one dot for each moment. Choose a character, a theme or a motif by its picture and its dots light up. Then walk the thread one moment at a time, with the buttons or the arrow keys. Each moment asks you to look back at the one before, which is how you find a change to write about. All at once shows the whole thread on one page."]},
 {id:"lantern",g:"The novella and its people",title:"Magic lantern",go:"lantern",body:[
 "The whole story in thirty-one drawn slides. Watch them with their captions, or choose Tell it yourself: you get the first words of a sentence and a few words to use, and the caption appears when you have had a go."]},
+{id:"places",g:"The novella and its people",title:"The places",go:"places",body:[
+"A drawn map of every setting, in the order Scrooge sees them. Each stop has its picture, one line from the novella, how Dickens makes the place feel cold or warm, and another place to set beside it. Use Back and Next place, or tap a number on the map."]},
 {id:"essays",g:"Revision and the exam",title:"Whole essays",go:"essays",body:[
 "Three complete answers with notes on what each paragraph does and why it earns its marks. Two of them answer the same question, and Side by side sets them next to each other so you can see what the stronger one adds. The notes and suggested levels are this guide’s own, not AQA’s."]},
 {id:"cards",g:"Revision and the exam",title:"Cards to print",go:"organiser.print",body:[

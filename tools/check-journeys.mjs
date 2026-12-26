@@ -1479,6 +1479,30 @@ const JOURNEYS = {
       ok(await page.evaluate(() => { const r = document.getElementById("tabs").getBoundingClientRect(); return r.top >= 0 && r.bottom < 80; }), "1280px: the tabs stay in view");
       ok(!errors.length, "no errors"); await ctx.close(); }
   },
+  "round forty-seven: the places": async () => {
+    const { ctx, page, errors } = await fresh(1280);
+    await goto(page, "places");
+    const n = await page.evaluate(() => document.querySelectorAll(".plc-n button").length);
+    ok(n === 15 && await page.evaluate(() => document.querySelectorAll(".pm-p").length) === n, `${n} places, on the map and in the row`);
+    ok((await page.textContent("#plc-h")) === "The counting-house", "the walk begins at the counting-house");
+    await page.click('.plc-nav .btn.pri'); await page.click('.plc-nav .btn.pri');
+    ok((await page.textContent("#plc-h")) === "The school", "Next place twice: the school");
+    ok(await page.evaluate(() => document.querySelectorAll(".pm-r.on").length === 2 && document.querySelectorAll(".pm-p.been").length === 2 && document.activeElement.classList.contains("pri")), "the road is drawn as far as the walk has got, and the keyboard stays on the button");
+    await page.click('.pm-p[data-i="11"] text');
+    ok((await page.textContent("#plc-h")) === "Old Joe’s shop", "a number on the map goes there");
+    await page.click('[data-act="plcTwo"]');
+    ok((await page.textContent(".plc-o")).includes("The counting-house"), "the place to set beside it is shown");
+    await page.click('.plc-n button:last-child');
+    ok(await page.evaluate(() => document.querySelectorAll(".plc-nav .btn")[1].disabled), "the walk ends at Scrooge’s window");
+    await page.fill('[data-store="notes.places_say"]', "Dickens sets the school beside Fred’s house."); await page.waitForTimeout(500);
+    await goto(page, "book");
+    ok((await page.textContent("#main")).includes("The places"), "the sentence is in My notebook");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : "")); await ctx.close();
+    { const { ctx, page, errors } = await fresh(390);
+      await goto(page, "places.10"); await page.waitForTimeout(1200);
+      ok(await page.evaluate(() => { const m = document.querySelector(".plc-m").getBoundingClientRect(), c = document.querySelector(".pm-p.on .pm-c").getBoundingClientRect(); return c.left > m.left && c.right < m.right; }), "390px: the map slides to show the ship");
+      ok(!errors.length, "no errors"); await ctx.close(); }
+  },
 };
 
 let names = Object.keys(JOURNEYS);
