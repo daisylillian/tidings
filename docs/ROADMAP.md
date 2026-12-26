@@ -95,6 +95,9 @@
 - ✓ Essay planner with a picture and lines for each paragraph, a note on which staves the plan reaches, and Suggest three (version 61)
 - ✓ Draft, revise, compare: each move shown before and after, the two versions side by side with the changes marked; the AO check marks the pupil’s own paragraph and no longer counts ‘Dickens’ or ‘reader’ as context (version 61)
 - ✓ Review today: due from the start of the day, and a question moves up a box only when it was due (version 61)
+- ✓ Question decoder rebuilt: the question on its paper in four phrases to tap, each past question in plain words with prompts and its own common slip, and moments from outside the extract with pictures (version 62)
+- ✓ Model paragraphs at grades 5, 7 and 9 for all ten past and specimen questions (27 new), with the notes beside the paragraph on a wide screen (version 62)
+- ✓ Guess the grade no longer lists the paragraphs in order; the class board shows only the grades there are and explains the question chosen (version 62)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 

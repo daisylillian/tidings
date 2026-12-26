@@ -214,6 +214,8 @@ Twelve pairs: `a` a line from Stave 1, `b` the line in Stave 5 that answers it, 
 - `painter.js`: `PAINTER["stave.part"]={at:[[x,y,r]], pick:[4, the wrong one first], hint, truth, q:[3 lines from that stave, the proof first], why}`.
 - `people-pics.js`: `WHOPICS[person][stave]=["stave.part"]`.
 - `write.js`: each `REVISE_TASKS` entry also has `was` and `now`, the same sentence before and after the move, with the added words of `now` in [[ ]]; `AOCHECK.example` is a paragraph to try the scan on.
+- `decoder.js`: `DECODED`, by question id: `plain` (the question in everyday words), `idea` (three prompts), `slip` (the easy mistake with this question).
+- `models.js`: `MODELS`, each `{qid, grade, text, ao:[{span, ao, note}], lift}`; `span` is word for word from `text`, and `lift` is what the next grade then does.
 - `signpost.js`: `SIGNPOST.games` and `.write` {ask, arms:[{id, t (what a pupil would say), go:[[route, name, why]]}]}: two or three places, the best first.
 - A debate in `context.js` may have `go:[route, label]`, a button under it.
 
