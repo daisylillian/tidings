@@ -41,6 +41,7 @@ VIEWS.person=a=>{
   ${dossierHTML(p,byAct,pl)}
   ${pl?"":finishHTML(p)}
   ${panel(more?"about":"first",more?"More about them":"How Dickens first presents them",(more?spoilGate(para(more),"This may give away what happens later."):"")+(first?`${more?`<h4 class="lh">How Dickens first presents them</h4>`:""}${qcard(first.id)}`:""))}
+  ${panel("words","Words that fit",typeof ftWords==="function"?ftWords(p.id):"")}
   ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id))+(themes.length?`<p class="note">${themes.length===1?"The theme":"Themes"} in these lines: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""))}
   ${panel("readings","More readings",arr(p.readings).length>2?readingsHTML(arr(p.readings).slice(2)):"",{d:2})}
   ${panel("foil","Set beside",foil?`<p>${esc(p.name)} is set against <b>${esc(foil.person.name)}</b>${foil.why?": "+rich(foil.why):""}</p>${goBtn("person."+foil.id,"See "+foil.person.name,"sm")}`:"",{d:2})}

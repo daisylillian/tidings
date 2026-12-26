@@ -51,6 +51,8 @@ const HELP=[
 {id:"places",g:"The novella and its people",title:"The places",go:"places",body:[
 "A drawn map of every setting, in the order Scrooge sees them. Each stop has its picture, one line from the novella, how Dickens makes the place feel cold or warm, and another place to set beside it. Use Back and Next place, or tap a number on the map.",
 "Press Hear it for what you would hear in that place, with the words that make the sound. The sounds are made up from the words, so your own idea of them may be better."]},
+{id:"fit",g:"The novella and its people",title:"A good fit",go:"games.fit",body:[
+"Three words for a character, tried on like coats. One would fit anybody, one says more than the line can prove, and one fits. The words you have found are on each character’s page."]},
 {id:"shut",g:"The novella and its people",title:"Eyes shut",go:"games.shut",body:[
 "Listen to a place from the novella and say where you are. Afterwards you see the line that made the sound, and what it does. If you can’t play sound, or would rather not, choose Tell me the sound in words. A class can play it with their eyes really shut."]},
 {id:"essays",g:"Revision and the exam",title:"Whole essays",go:"essays",body:[

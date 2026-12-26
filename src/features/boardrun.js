@@ -1,7 +1,7 @@
 /* ================= A RUN OF BOARDS =================
    Classroom: line up the boards for a lesson, then run them in Board mode from the arrow keys or a clicker. Forward uncovers the next answer, or shows the answer to a hinge
    question, and then goes to the next board. Back covers an answer up again, or goes back a board. The order is kept in U.notes.cls_run, on this computer. */
-const BR_PIC={donow:"candle",dark:"lantern",moment:"window",cold:"hat",timer:"watch",quote:"quill",explode:"lens",voice:"book",hinge:"key",argue:"scales",debate:"knot",pastq:"paper",model:"ledger",exit:"envelope",teams:"holly",class:"journal",grade:"wreath",bingo:"card",month:"calendar",sound:"nightcap",job:"candle",painter:"palette",freeze:"bust",wind:"vane",next:"stairs"};
+const BR_PIC={donow:"candle",dark:"lantern",moment:"window",cold:"hat",timer:"watch",quote:"quill",explode:"lens",voice:"book",hinge:"key",argue:"scales",debate:"knot",pastq:"paper",model:"ledger",exit:"envelope",teams:"holly",class:"journal",grade:"wreath",bingo:"card",month:"calendar",sound:"nightcap",job:"candle",fit:"scarf",painter:"palette",freeze:"bust",wind:"vane",next:"stairs"};
 const BR_SETS=[["A first look",["donow","moment","quote","voice","exit"]],["Talk about it",["cold","argue","debate","exit"]],["Exam practice",["donow","pastq","model","grade","timer"]],["Has it gone in?",["donow","hinge","teams","exit"]]];
 const brName=k=>(BOARDS.find(b=>b[0]===k)||[])[1]||"";
 const brRun=()=>arr(nb("cls_run")).filter(brName);

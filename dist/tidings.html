@@ -5492,6 +5492,21 @@ html[data-calm] .acc-f{animation:none}@media (prefers-reduced-motion:reduce){.ac
 .bd-jb-j{list-style:none;counter-reset:jb;margin:0 0 1em;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21em),1fr));gap:.5em 1.4em}.bd-jb-j li{counter-increment:jb;display:grid;grid-template-columns:1.6em minmax(0,1fr);column-gap:.4em;margin:0;align-content:start}.bd-jb-j li::before{content:counter(jb);grid-row:1 / span 2;font-family:var(--f-poster);font-size:1.7em;line-height:1.1;color:#e9c777}.bd-jb-j b{font-family:var(--f-poster);font-weight:500;font-size:1.15em}.bd-jb-j span{font-size:.92em;color:#c9d3c8}
 .sh .sh-t.sh-jb thead th:first-child{width:44%!important}.sh-jb tbody tr{height:auto}.sh-jb thead th:not(:first-child){font-size:11.5px;text-align:center;padding-left:2px;padding-right:2px}
 
+/* Round fifty-four: A good fit */
+.cf-g{display:grid;gap:20px 40px;align-items:start;margin:6px 0 24px}@media (min-width:900px){.cf-g{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.cf-w{position:relative}.cf-w svg.cf{display:block;width:100%;height:auto;margin:0;padding:0;border:0}
+.cf-face{position:absolute;left:8.6%;top:22%;width:18.4%}.cf-face :is(span,svg){display:block;width:100%;height:auto;margin:0;filter:none}
+.cf-l{font-family:var(--f-poster);font-weight:500;font-size:clamp(1.35rem,2.3vw,1.95rem);line-height:1.3;margin:0 0 10px}.cf-l:focus,#cf-h:focus{outline:none}
+.cf-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}.cf-o .opt{text-align:center;font-family:var(--f-poster);font-size:1.08rem;padding:12px 6px;overflow-wrap:anywhere}.cf-o .opt[disabled]{opacity:1}.cf-o .opt[disabled]:not(.right):not(.wrong){opacity:.6}
+@media (max-width:640px){.cf-o{grid-template-columns:1fr}.cf-o .opt{padding:9px}}
+.cf-say{font-family:var(--f-poster);font-size:1.1rem;line-height:1.5}
+.cf-dl{margin:0 0 14px;display:grid;gap:8px}.cf-dl div{display:grid;grid-template-columns:minmax(7.6em,auto) minmax(0,1fr);gap:0 18px}.cf-dl dt{font-family:var(--f-poster);color:var(--red);font-size:1.08rem}.cf-dl dd{margin:0}
+@media (max-width:640px){.cf-dl div{grid-template-columns:1fr}}
+.cf-tk{transform-origin:160px 180px;animation:cftk 1.1s ease-out}@keyframes cftk{0%{transform:rotate(9deg)}35%{transform:rotate(-6deg)}70%{transform:rotate(3deg)}100%{transform:none}}
+.cf-pop{transform-box:fill-box;transform-origin:center;animation:cfpop .5s ease-out}@keyframes cfpop{from{transform:scale(.35);opacity:0}}
+html[data-calm] :is(.cf-tk,.cf-pop){animation:none}@media (prefers-reduced-motion:reduce){.cf-tk,.cf-pop{animation:none}}
+.bd-ft-w{list-style:none;margin:0 0 .8em;padding:0;display:grid;gap:.7em 1.4em;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr))}.bd-ft-w li{margin:0}.bd-ft-w b{display:block;font-family:var(--f-poster);font-weight:500;font-size:var(--b2);line-height:1.3;color:#fff;margin:0 0 .15em}.bd-ft .board-q{margin-bottom:.9em}.bd-ft .row{margin-top:1em}.bd-ft-w em{color:#e9c777;font-style:normal}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5769,7 +5784,7 @@ const ART={
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={shut:"nightcap",strokes:"belfry",resolve:"calendar",review:"review",eight:"tree",elbow:"candle",desk:"book",painter:"palette",wind:"vane",dark:"lantern",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
+ const GM={fit:"scarf",shut:"nightcap",strokes:"belfry",resolve:"calendar",review:"review",eight:"tree",elbow:"candle",desk:"book",painter:"palette",wind:"vane",dark:"lantern",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */
@@ -8135,6 +8150,26 @@ if(typeof ART!=="undefined")ART.stopLight=`<svg class="rd-sl" viewBox="0 0 18 26
   ${G("translate(554 592) scale(1.62)",fig(0,0,1,{coat:"#54564f",hair:["short","#4a3c30"],la:[-9,-20,-48,-33,-42],ra:[9,18,-48,12,-38],f:{grin:1},over:W("#faf6ea","M-6.6 -64L0 -58L6.6 -64L4 -68H-4Z")+D("M2.4 -52v.1M2.4 -45v.1M2.4 -38v.1",1.8),top:W("#bb4540","M-12 -4Q0 -1 12 -4V3Q0 6 -12 3Z")+W("#bb4540","M11 -2L20 -8L19 -1L22 5L12 2Z")}))}</svg>`;
 })();
 
+/* THE TAILOR (features/fits.js): a coat for every word, tried on a dummy. ART.tailor(state, word): "" nothing on yet, "loose", "tight" or "fit"; the word hangs from the coat on a ticket. 360 by 300. The character's portrait is laid over the mirror (x 28 to 100, y 66 to 158). */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit||!ART.kit.fig)return;
+ const {NS,W,D,G,fig,INK}=ART.kit,CO="#3f5a78",CD="#324a64";
+ const c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${f};stroke:${INK};stroke-width:1"/>`;
+ const dummy=W("#e6d6b4","M138 108Q160 98 182 108C188 130 184 152 180 170C184 188 186 200 184 210H136C134 200 136 188 140 170C136 152 132 130 138 108Z")+W("#6b4526","M152 92H168V104H152Z")+W("#6b4526","M156 210H164V266H156Z")+D("M160 262L128 280M160 262L192 280M160 262V282",5,"#6b4526")+D("M160 108V210M138 170Q160 176 182 170",1,"#a58f63");
+ const coats={
+  loose:()=>W(CD,"M112 118Q92 160 88 236L116 240L126 160Z")+W(CD,"M208 118Q228 160 232 236L204 240L194 160Z")+W(CO,"M112 116Q134 100 160 104Q186 100 208 116C214 160 218 220 224 274Q192 266 160 276Q128 266 96 274C102 220 106 160 112 116Z")+W("#f3ead2","M144 103L160 128L176 103Z")+W(CD,"M138 104L160 146L146 156L124 110ZM182 104L160 146L174 156L196 110Z")+D("M160 146V274M120 170Q114 220 116 264M200 170Q206 220 204 264M138 190Q136 230 138 268M182 190Q184 230 182 268",1.4)+c(166,176,4,"#d9b25c")+c(166,204,4,"#d9b25c")+D("M86 252q8 6 26 4M208 256q14 2 26 -4",1.2),
+  tight:()=>W(CO,"M140 108Q160 100 180 108L190 118L196 146L184 150L181 176H172L168 128L160 120L152 128L148 176H139L136 150L124 146L130 118Z")+D("M148 134L154 138M172 134L166 138M147 150L155 150M173 150L165 150M146 164L153 160M174 164L167 160",1.6)+D("M184 116l5 6l-6 4l6 6l-5 5",2,"#f3ead2")+`<g class="cf-pop">${c(112,132,4,"#d9b25c")}${c(214,120,4,"#d9b25c")}${c(222,164,4,"#d9b25c")}${c(104,172,4,"#d9b25c")}</g>`+D("M120 134l10 3M206 123l-10 4M213 163l-12 -3M112 170l10 -4",1.2),
+  fit:()=>W(CD,"M130 112L118 134L110 196L124 200L136 146Z")+W(CD,"M190 112L202 134L210 196L196 200L184 146Z")+W(CO,"M130 111Q144 101 160 104Q176 101 190 111C190 138 184 156 183 172C188 196 192 220 194 244H164L160 214L156 244H126C128 220 132 196 137 172C136 156 130 138 130 111Z")+W("#f3ead2","M147 104L160 134L173 104Z")+W("#a3242c","M155 110H165L163 118L166 132L160 140L154 132L157 118Z")+W(CD,"M142 104L160 146L148 150L132 110ZM178 104L160 146L172 150L188 110Z")+D("M160 146V214",1.4)+c(164,160,3,"#d9b25c")+c(164,176,3,"#d9b25c")+c(164,192,3,"#d9b25c")+D("M170 196h16",1.4)+c(180,128,4.5,"#c0303a")+D("M180 132q2 8 -2 12",1.4,"#4f7a5c")};
+ const ticket=(w,y)=>{const n=Math.max(56,w.length*8.4+22);return `<g class="cf-tk"><path d="M160 ${y-22}V${y-4}" style="stroke:${INK};stroke-width:1.4;fill:none"/><rect x="${160-n/2}" y="${y-4}" width="${n}" height="24" rx="2" style="fill:#fbf5e4;stroke:${INK};stroke-width:1.4"/><text x="160" y="${y+13}" text-anchor="middle" style="font:600 15px var(--f-poster),serif;fill:#1b2620">${esc(w)}</text></g>`};
+ const bolt=(x,y,w,f)=>`<rect x="${x}" y="${y}" width="${w}" height="13" rx="6" style="fill:${f};stroke:${INK};stroke-width:1"/><circle cx="${x+w-6}" cy="${y+6.5}" r="3" style="fill:#f3ead2;stroke:${INK};stroke-width:.8"/>`;
+ ART.tailor=(st,w)=>`<svg ${NS} viewBox="0 0 360 300" class="st st-plate st-title cf" aria-hidden="true" focusable="false"><rect width="360" height="300" style="fill:#5d6f5f"/><path d="M0 0H360V20H0Z" style="fill:#47584a"/>
+  ${[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${i*40} 20V248" style="stroke:#566857;stroke-width:9"/>`).join("")}<rect y="248" width="360" height="52" style="fill:#a8743f"/><path d="M0 248H360M0 274H360M90 248V274M250 248V274M170 274V300" style="stroke:#7d5329;stroke-width:1.4;fill:none"/>
+  <g>${[60,96,132].map((y,r)=>`<rect x="236" y="${y}" width="112" height="6" style="fill:#6b4526;stroke:${INK};stroke-width:1"/>${bolt(240,y-13,50,["#a3242c","#c99a3b","#7a5568"][r])}${bolt(294,y-13,48,["#3f5a78","#4f7a5c","#e6d6b4"][r])}`).join("")}</g>
+  <rect x="22" y="54" width="84" height="118" rx="42" style="fill:#c99a3b;stroke:${INK};stroke-width:1.6"/><rect x="29" y="61" width="70" height="104" rx="35" style="fill:#d5dfdc;stroke:${INK};stroke-width:1"/>
+  <ellipse cx="160" cy="280" rx="70" ry="9" style="fill:#7d5329"/>${dummy}${st?coats[st]():D("M150 104Q140 150 150 206M170 104Q182 150 168 206",3.4,"#e0b04f")}${st&&w?ticket(w,st==="tight"?206:st==="fit"?232:206):""}
+  ${G("translate(292 284) scale(1.5)",fig(0,0,1,{coat:"#8a6646",hair:["side"],la:st==="fit"?[-9,-18,-60,-22,-74]:[-9,-19,-50,-26,-54],ra:[9,16,-46,8,-38],f:st==="fit"?{grin:1}:st?{sad:1}:{},over:W("#f3ead2","M-9 -52H9V-30H-9Z")+D("M-8 -64Q-14 -48 -9 -34M8 -64Q14 -48 9 -34",2.4,"#e0b04f")}))}</svg>`;
+})();
+
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
@@ -8597,6 +8632,7 @@ const BOARD_FOR=[
 ["month","A made-up scene for the time of year, and the line from the novella behind it."],
 ["sound","Ten seconds of sound from somewhere in the novella. Pupils say where they are, and which of Dickens’s words would make that noise."],
 ["painter","One thing in the picture is wrong. Pupils find it, prove it with a line and say why it matters."],
+["fit","One line and three words for the character. The class says which would fit anybody, which says too much, and which fits."],
 ["job","A paragraph, one sentence at a time. The class says what each sentence does, then sees what is missing."],
 ["quote","One short line, very large. Who says it, when, and what does it show?"],
 ["explode","One line taken apart a word at a time, and then set back in the whole novella."],
@@ -9577,6 +9613,92 @@ swap:[
 ["Who tells us at the very beginning that Marley is dead?",["Scrooge","Bob","The narrator"],2,"The narrator, who says it several times, as if we might not believe him."]],
 end:["Tell them one thing they explained well. Say what it was.","For anything they missed, ask where they could look it up. Finding it is worth more than being told.","Ask the same questions again next week."]};
 
+/* A good fit (features/fits.js, #games.fit): one line, three words for the character. loose: a word that would fit anybody; tight: a word that says too much, or leaves no room for the rest of them; fit: the precise word.
+   who: a PEOPLE id; m: the moment ("stave.part"); lv 1 to 3: the Show level it starts at; line: word for word; loose, tight: [word, why]; fit: [word, meaning, why]; say: a sentence that uses it; out: where the word stops fitting (Stretch).
+   Which word fits best is a judgement: the reasons say why. */
+const FITS=[
+{id:"miserly",who:"scrooge",m:"1.1",lv:1,line:"a squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner",
+ loose:["mean","Anybody can be mean for a minute. The word does not say what he is mean about."],tight:["evil","This leaves no room for the boy who cried at school, or for the man in Stave 5."],
+ fit:["miserly","hating to spend or share money","Every word in the list is a hand closing on something."],
+ say:"The list of grasping verbs makes Scrooge seem miserly in his very fingers.",out:"By Stave 5 he is sending turkeys and raising salaries. ‘Miserly’ is where he starts, so give it a stave."},
+{id:"callous",who:"scrooge",m:"1.3",lv:1,line:"decrease the surplus population",
+ loose:["rude","He is rude to everybody in Stave 1. This is worse than bad manners."],tight:["murderous","He is not planning to hurt anyone. He is choosing not to think about them, and Dickens wants us to see that as a crime of its own."],
+ fit:["callous","not caring that other people suffer","He talks about deaths as if he were tidying a list."],
+ say:"Scrooge’s callous phrase turns people into a sum.",out:"In Stave 3 the Spirit says the same words back to him and he hangs his head. A callous man would not."},
+{id:"misanthropic",who:"scrooge",m:"1.1",lv:3,line:"warning all human sympathy to keep its distance",
+ loose:["unfriendly","True, and far too small for a man who warns everybody off in the street."],tight:["lonely","A lonely man wants company. The narrator says that this was “the very thing he liked”."],
+ fit:["misanthropic","disliking people in general","It is all sympathy that he keeps off, from everybody, and he enjoys it."],
+ say:"Dickens introduces a misanthropic man who treats kindness as a trespasser.",out:"Fred thinks that Scrooge is the one who suffers by it. Is some of this a pose?"},
+{id:"vulnerable",who:"scrooge",m:"2.2",lv:2,line:"wept to see his poor forgotten self as he used to be",
+ loose:["sad","It tells us he is crying, which we can see."],tight:["reformed","Too soon. He is sorry for himself here. It takes two more Spirits before he acts for anybody else."],
+ fit:["vulnerable","easily hurt, with no protection","The coat of hardness is off, and there is a hurt child under it."],
+ say:"At the school Scrooge is vulnerable for the first time, and so the reader begins to pity him.",out:"He tries to hide the tears. How much of the old Scrooge is still holding on?"},
+{id:"remorseful",who:"scrooge",m:"3.3",lv:1,line:"overcome with penitence and grief",
+ loose:["upset","You can be upset because you have lost your keys."],tight:["terrified","There is fear in the book, but not here. The Spirit has only repeated his own words to him."],
+ fit:["remorseful","deeply sorry for something you have done","‘Penitence’ means being sorry for a wrong, so this grief has guilt in it."],
+ say:"Hearing his own words makes Scrooge remorseful, because now they have a child’s face.",out:"Being sorry is not yet doing anything. He has to wait until Stave 5 for that."},
+{id:"exuberant",who:"scrooge",m:"5.1",lv:2,line:"I am as light as a feather",
+ loose:["happy","So is a man with a good dinner. This one cannot get his stockings on."],tight:["childish","The word tells him off. Dickens is on his side: he says it is good to be children sometimes."],
+ fit:["exuberant","so full of energy and joy that it spills over","One comparison is not enough for him. He needs three in a row."],
+ say:"The run of similes makes Scrooge exuberant, as if he could not hold so much joy still.",out:"He settles. By the time he raises Bob’s salary he can keep a straight face long enough for a joke."},
+{id:"paternal",who:"scrooge",m:"5.6",lv:3,line:"he was a second father",
+ loose:["kind","He has been kind since breakfast. This says what sort of kindness, and to whom."],tight:["perfect","The narrator never says so, and some people still laugh at him."],
+ fit:["paternal","like a father","He takes on a father’s care for a child who is not his."],
+ say:"Scrooge ends the novella in a paternal role, which is what he never had at school.",out:"Tim already has a loving father. ‘Second’ matters: Scrooge adds to Bob and does not replace him."},
+{id:"tormented",who:"marley",m:"1.5",lv:1,line:"I wear the chain I forged in life",
+ loose:["scary","He is frightening for a page. Then he begins to suffer, and that is what he has come to show."],tight:["wicked","He came to give Scrooge a chance. A wicked ghost would have stayed away."],
+ fit:["tormented","suffering badly, with no rest from it","He carries what he did, and he made it himself."],
+ say:"Marley is a tormented figure, punished by the things he chose.",out:"He is also generous here. The warning does nothing to lighten his own chain."},
+{id:"steadfast",who:"fred",m:"3.5",lv:2,line:"I mean to give him the same chance every year, whether he likes it or not",
+ loose:["nice","It would fit half the people in the book."],tight:["naive","He knows exactly what his uncle is like. He says that he pities him, and goes on asking."],
+ fit:["steadfast","firm, and not giving up","Every year, whatever the answer."],
+ say:"Fred’s steadfast invitations keep a door open for Scrooge to walk through in Stave 5.",out:"The party does laugh at Scrooge behind his back. Is Fred kind to him in that scene?"},
+{id:"gracious",who:"bob",m:"3.3",lv:2,line:"the Founder of the Feast",
+ loose:["good","A word for a dog. What is he good at, and to whom?"],tight:["weak","He knows that his wife will be angry, and he says it all the same."],
+ fit:["gracious","polite and generous, even to somebody who has not earned it","He gives Scrooge the honour of a dinner that Scrooge has kept so small."],
+ say:"Bob is gracious to an employer who has done nothing to deserve it.",out:"One reading: Dickens makes Bob so gracious that no reader could think he is asking for too much."},
+{id:"indignant",who:"mrsc",m:"3.3",lv:1,line:"I’d give him a piece of my mind to feast upon",
+ loose:["angry","Angry about what? This is anger with a reason."],tight:["bitter","She drinks the toast for Bob’s sake, and before long the family is “ten times merrier than before”."],
+ fit:["indignant","angry because something is unfair","She has just been asked to thank the man who underpays them."],
+ say:"Mrs Cratchit’s indignant joke says what Bob is too polite to say.",out:"She gives way for the sake of the day. What does that tell us about who has the last word?"},
+{id:"compassionate",who:"tim",m:"3.3",lv:1,line:"God bless us every one!",
+ loose:["sweet","It is what you say about a kitten. He is saying something serious."],tight:["pitiful","He does not ask for pity here. He is the one giving something, to everybody."],
+ fit:["compassionate","caring about other people and wanting good things for them","‘Every one’ leaves nobody out, not even Scrooge."],
+ say:"Dickens gives the most compassionate line in the book to the person with the least.",out:"Some critics argue that Tim is too good to be a real child. Is he a person, or an argument?"},
+{id:"devoted",who:"fan",m:"2.3",lv:1,line:"I have come to bring you home, dear brother!",
+ loose:["happy","She is, but the word leaves out why she has come."],tight:["childish","She is a child, and yet she has asked their father, more than once, and got her brother home."],
+ fit:["devoted","loving and loyal","She has travelled all this way to fetch him herself."],
+ say:"Fan’s devoted words show that Scrooge was once loved, and had somebody to love.",out:"She is in the book for less than a scene. Her devotion lives on in Fred."},
+{id:"benevolent",who:"fezziwig",m:"2.4",lv:1,line:"No more work to-night",
+ loose:["fun","He is great fun, and he is also somebody’s employer. That is the point."],tight:["extravagant","The Ghost adds it up, and it is “a few pounds of your mortal money”."],
+ fit:["benevolent","kind and generous, and wanting to help","He has the power to make their work light or heavy, and he chooses light."],
+ say:"Fezziwig is a benevolent master, so he shows what Scrooge could have been.",out:"He pays for one party. Some readers ask whether kindness from the boss is enough without fair wages."},
+{id:"principled",who:"belle",m:"2.5",lv:2,line:"Another idol has displaced me",
+ loose:["upset","She has every reason to be, but listen to how calmly she puts it."],tight:["cold","She lets him go “With a full heart, for the love of him you once were”."],
+ fit:["principled","doing what you believe is right, even when it costs you","She gives up the marriage because she will not be loved less than money."],
+ say:"Belle is principled: she would rather lose Scrooge than share him with an idol.",out:"We only hear this scene as Scrooge remembers it. How might his memory have shaped her?"},
+{id:"scathing",who:"present",m:"3.3",lv:2,line:"Will you decide what men shall live, what men shall die?",
+ loose:["angry","He is. This is a particular kind of anger, with an argument in it."],tight:["cruel","He is defending a child. The words are hard because Scrooge’s were."],
+ fit:["scathing","criticising in a way that is meant to sting","It is a question that nobody could dare to answer."],
+ say:"The jolly Spirit turns scathing, and the change makes the reader sit up.",out:"In Stave 3 he is mostly generous and laughing. He is scathing only about people who are not."},
+{id:"ominous",who:"future",m:"4.1",lv:1,line:"The Phantom slowly, gravely, silently, approached",
+ loose:["scary","Three adverbs, all of them slow. Which kind of scary?"],tight:["evil","Later “The kind hand trembled”. An evil spirit would not have a kind hand."],
+ fit:["ominous","giving a feeling that something bad is coming","It does nothing at all, and that is what frightens him."],
+ say:"The slow list of adverbs makes the Phantom ominous before it has shown him anything.",out:"Scrooge says that he knows its purpose is to do him good. Does it stay ominous to the end?"},
+{id:"ambiguous",who:"past",m:"2.1",lv:3,line:"like a child: yet not so like a child as like an old man",
+ loose:["weird","It is, but the word stops thinking just when Dickens starts."],tight:["gentle","Its voice is soft. It also makes him watch things that he begs not to see."],
+ fit:["ambiguous","able to be understood in more than one way","The sentence gives us a child, takes it away and gives us an old man."],
+ say:"The ambiguous figure is young and old at once, as a memory is.",out:"It becomes less strange when you ask what it is for. Memory keeps us at every age we have been."},
+{id:"philanthropic",who:"collectors",m:"1.3",lv:2,line:"to buy the Poor some meat and drink, and means of warmth",
+ loose:["good","Good at what? The word could go on any page."],tight:["interfering","It is how Scrooge might put it. They ask him politely, and they leave when he says no."],
+ fit:["philanthropic","giving money or time to help people in need","They are collecting for strangers, on Christmas Eve, in the fog."],
+ say:"The philanthropic gentlemen offer Scrooge a chance to give, and he turns it into a refusal.",out:"One reading: a collection once a year is not enough, and Dickens wants something bigger than charity."},
+{id:"unscrupulous",who:"joe",m:"4.3",lv:3,line:"I always give too much to ladies",
+ loose:["bad","It does not tell us what he does, or how he feels about it."],tight:["ashamed","He makes a joke of it. Shame is exactly what is missing."],
+ fit:["unscrupulous","not caring whether what you do is right","He buys a dead man’s bed-curtains and is charming about the price."],
+ say:"Joe is unscrupulous, and the joke is that he does business just as Scrooge does.",out:"He is poor, and Scrooge was not. Which of them has the better excuse?"}
+];
+
 /* Find and fix, and Two questions, one extract (Write, #write.fix; fifth pass, 9 Dec 2026). After Hereafter's Find and fix,
    built on what AQA's examiner reports for 2023 to 2025 say goes wrong in answers on A Christmas Carol: retelling, context
    bolted on, labels with nothing behind them, vague messages about kindness, methods named and not explained.
@@ -9988,6 +10110,8 @@ const HELP=[
 {id:"places",g:"The novella and its people",title:"The places",go:"places",body:[
 "A drawn map of every setting, in the order Scrooge sees them. Each stop has its picture, one line from the novella, how Dickens makes the place feel cold or warm, and another place to set beside it. Use Back and Next place, or tap a number on the map.",
 "Press Hear it for what you would hear in that place, with the words that make the sound. The sounds are made up from the words, so your own idea of them may be better."]},
+{id:"fit",g:"The novella and its people",title:"A good fit",go:"games.fit",body:[
+"Three words for a character, tried on like coats. One would fit anybody, one says more than the line can prove, and one fits. The words you have found are on each character’s page."]},
 {id:"shut",g:"The novella and its people",title:"Eyes shut",go:"games.shut",body:[
 "Listen to a place from the novella and say where you are. Afterwards you see the line that made the sound, and what it does. If you can’t play sound, or would rather not, choose Tell me the sound in words. A class can play it with their eyes really shut."]},
 {id:"essays",g:"Revision and the exam",title:"Whole essays",go:"essays",body:[
@@ -10842,6 +10966,7 @@ chain:[["games.who","Who said it?","The same lines, with no chain to lose."],["g
 "class":[["games.review","Review today","What you missed comes back here."],["games.gap","Fill the gap","More lines, on your own."]],
 heart:[["quotes","Quotations","Read the line again, with its picture and its meaning."],["games.prompt","First letters","Six lines, with only the first letters left."]],
 dark:[["lantern","The magic lantern","Look at the slides again, with the lamps up."],["games.painter","The careless painter","Find the one thing on a slide that is wrong."]],
+fit:[["who","Who said it?","Match the line to the person."],["critics","What readers have said","Weigh a real opinion against the text."]],
 shut:[["places","The places","Walk through all fifteen, and hear each one."],["quotes","Quotations","Find another line with a sound in it."]],
 strokes:[["games.tf","True or false","Is it in the book, or only in the films?"],["write.argue","Questions to argue","Hard questions with two good answers."]],
 painter:[["lantern","The magic lantern","The slides as they should be."],["games.elbow","At your elbow","Where is the narrator standing?"]],
@@ -15582,6 +15707,7 @@ VIEWS.person=a=>{
   ${dossierHTML(p,byAct,pl)}
   ${pl?"":finishHTML(p)}
   ${panel(more?"about":"first",more?"More about them":"How Dickens first presents them",(more?spoilGate(para(more),"This may give away what happens later."):"")+(first?`${more?`<h4 class="lh">How Dickens first presents them</h4>`:""}${qcard(first.id)}`:""))}
+  ${panel("words","Words that fit",typeof ftWords==="function"?ftWords(p.id):"")}
   ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id))+(themes.length?`<p class="note">${themes.length===1?"The theme":"Themes"} in these lines: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""))}
   ${panel("readings","More readings",arr(p.readings).length>2?readingsHTML(arr(p.readings).slice(2)):"",{d:2})}
   ${panel("foil","Set beside",foil?`<p>${esc(p.name)} is set against <b>${esc(foil.person.name)}</b>${foil.why?": "+rich(foil.why):""}</p>${goBtn("person."+foil.id,"See "+foil.person.name,"sm")}`:"",{d:2})}
@@ -19520,7 +19646,7 @@ if(CYL.length){BOARDS.push(["next","What comes next?"]);{const g=CLS_GROUPS[1][1
 /* ================= A RUN OF BOARDS =================
    Classroom: line up the boards for a lesson, then run them in Board mode from the arrow keys or a clicker. Forward uncovers the next answer, or shows the answer to a hinge
    question, and then goes to the next board. Back covers an answer up again, or goes back a board. The order is kept in U.notes.cls_run, on this computer. */
-const BR_PIC={donow:"candle",dark:"lantern",moment:"window",cold:"hat",timer:"watch",quote:"quill",explode:"lens",voice:"book",hinge:"key",argue:"scales",debate:"knot",pastq:"paper",model:"ledger",exit:"envelope",teams:"holly",class:"journal",grade:"wreath",bingo:"card",month:"calendar",sound:"nightcap",job:"candle",painter:"palette",freeze:"bust",wind:"vane",next:"stairs"};
+const BR_PIC={donow:"candle",dark:"lantern",moment:"window",cold:"hat",timer:"watch",quote:"quill",explode:"lens",voice:"book",hinge:"key",argue:"scales",debate:"knot",pastq:"paper",model:"ledger",exit:"envelope",teams:"holly",class:"journal",grade:"wreath",bingo:"card",month:"calendar",sound:"nightcap",job:"candle",fit:"scarf",painter:"palette",freeze:"bust",wind:"vane",next:"stairs"};
 const BR_SETS=[["A first look",["donow","moment","quote","voice","exit"]],["Talk about it",["cold","argue","debate","exit"]],["Exam practice",["donow","pastq","model","grade","timer"]],["Has it gone in?",["donow","hinge","teams","exit"]]];
 const brName=k=>(BOARDS.find(b=>b[0]===k)||[])[1]||"";
 const brRun=()=>arr(nb("cls_run")).filter(brName);
@@ -20043,6 +20169,41 @@ if(AC_EGS().length){BOARDS.push(["job","What is it doing?"]);const g=CLS_GROUPS[
 if(AC_EGS().length)SHEETS.push(["jobs","What does each sentence do?","A paragraph taken apart, and what is missing.",()=>AC_EGS().map((x,i)=>[String(i),x.name]),k=>{const x=AC_EGS()[+k]||AC_EGS()[0],S_=acSplit(x.text);
   return shTop("What does each sentence do?","Tick every job that a sentence does. Some do two. Then say what the writer should do next.")+`<table class="sh-t sh-jb"><thead><tr><th scope="col">The sentence</th>${AC_JOBS.map(j=>`<th scope="col">${j[2]||"Story"}</th>`).join("")}</tr></thead><tbody>${S_.map((t,i)=>`<tr><td>${i+1}. ${esc(t)}</td>${"<td></td>".repeat(6)}</tr>`).join("")}</tbody></table>
    <section><h3>What is missing, or what is there too much of?</h3>${shLines(2)}</section><section><h3>Write the paragraph again, better.</h3>${shLines(8)}</section><p class="sh-up">Ours: ${x.jobs.map((j,i)=>`${i+1}. ${j.map(q=>AC_JOBS.find(a=>a[0]===q)[1].toLowerCase()).join(" and ")}`).join("; ")}. ${rich(x.say,{plain:true})}</p>`}]);
+/* ================= A GOOD FIT =================
+   #games.fit: the precise word for a character. One line, three words: one would fit anybody (too loose), one says more than the line can prove (too tight), one fits. Each goes on as a coat (ART.tailor).
+   Content: FITS (content/fits.js). Pupils go on trying until it fits; the first try is the score. The class board is `fit`; ftWords puts the words on each character's page.
+   U.notes.fit is the best score of 5, fit_got the words found {id: 1}, fit_say the sentence at the end. */
+const FTL=typeof FITS!=="undefined"?FITS:[];
+const ftOk=()=>FTL.filter(x=>x.lv<=S_SHOW()&&frAllowed(+x.m[0])),ftX=id=>FTL.find(x=>x.id===id);
+const ftKind={loose:"Too loose",tight:"Too tight",fit:"A good fit"};
+const ftWhen=x=>`${esc(PERSON(x.who).name)}, ${esc(actLabel(x.m[0]))}`;
+const ftCoats=()=>shuffle(["loose","tight","fit"]);
+const ftS=()=>gstate("fit",()=>{const got=nb("fit_got")||{},L=shuffle(ftOk()).sort((a,b)=>(got[a.id]?1:0)-(got[b.id]?1:0)).slice(0,5);return {L:L.map(x=>x.id),i:0,right:0,on:"",tried:[],o:ftCoats()}});
+const ftPic=(x,k)=>`<div class="cf-w">${ART.tailor?ART.tailor(k,k?x[k][0]:""):""}<span class="cf-face" aria-hidden="true">${faceArt(x.who)}</span></div>`;
+const ftRail=L=>`<dl class="cf-dl">${L.map(x=>`<div><dt>${esc(x.fit[0])}</dt><dd>${esc(x.fit[1])}. <span class="note">${ftWhen(x)}</span></dd></div>`).join("")}</dl>`;
+VIEW_GAMES.fit=()=>{const T="A good fit",lede="Find the word that fits the character. Not one that would fit anybody, and not one that the line cannot prove.",all=ftOk();
+  if(all.length<5)return gameHead(T,"")+empty("Read a stave first","The characters you have met will be in the game.");
+  const st=ftS();if(st.end){const L=st.L.map(ftX);return `${gameHead(T,lede)}<section class="cf-g"><div>${ftPic(L[0],"fit")}</div><div><h3 class="h3" id="cf-h" tabindex="-1">${st.right} of ${L.length} at the first try</h3><p>Five words to keep:</p>${ftRail(L)}<p>Use one of them in a sentence about the novella. Give it a stave, because people change.</p>${ta("notes.fit_say","In Stave …, Dickens presents … as …",2,"Your sentence")}<div class="row"><button type="button" class="btn pri" data-act="ftNew">Five more</button>${goBtn("write.thesis","Build a thesis with one","")}</div></div></section>`}
+  const x=ftX(st.L[st.i]),k=st.on,fit=k==="fit",Q=x[k];
+  return `${gameHead(T,lede)}<section class="cf-g"><div>${ftPic(x,k)}</div><div><p class="count">${st.i+1} of ${st.L.length}. ${ftWhen(x)}</p><h3 class="cf-l" id="cf-h" tabindex="-1">“${esc(x.line)}”</h3><p>Which word fits ${esc(PERSON(x.who).name)} here?</p>
+   <div class="cf-o" role="group" aria-label="Choose a word">${st.o.map(o=>`<button type="button" class="opt${st.tried.includes(o)?o==="fit"?" right":" wrong":""}" data-act="ftTry" data-k="${o}"${st.tried.includes(o)||fit?" disabled":""}>${esc(x[o][0])}</button>`).join("")}</div>
+   ${k?`<div class="gfb" role="status"><p><b>${ftKind[k]}.</b> ${rich(fit?Q[2]:Q[1])}</p>${fit?`<p><b>${esc(Q[0][0].toUpperCase()+Q[0].slice(1))}</b> means ${esc(Q[1])}.</p><p class="cf-say">${rich(x.say)}</p><p data-d="3"><b>Where does it stop fitting?</b> ${rich(x.out)}</p>`:`<p>Try another.</p>`}</div>`:""}
+   ${fit?`<div class="row"><button type="button" class="btn pri" data-act="ftNext" data-next>${st.i<st.L.length-1?"Next customer":"See how you did"}</button></div>`:""}</div></section>`};
+const ftDraw=f=>{const y=scrollY;rerender();scrollTo(0,y);const e=f&&$(f);if(e)e.focus({preventScroll:true})};
+ACT.ftTry=b=>{const st=ftS(),k=b.dataset.k;if(st.tried.includes(k))return;st.on=k;st.tried.push(k);if(k==="fit"){if(st.tried.length===1)st.right++;const g=Object.assign({},nb("fit_got"));g[st.L[st.i]]=1;nbSet("fit_got",g);save()}ftDraw(k==="fit"?'[data-act="ftNext"]':".cf-o .opt:not([disabled])")};
+ACT.ftNext=()=>{const st=ftS();if(st.i<st.L.length-1){st.i++;st.on="";st.tried=[];st.o=ftCoats()}else{st.end=true;nbSet("fit",Math.max(+nb("fit")||0,st.right));bump("fit");save()}ftDraw("#cf-h")};
+ACT.ftNew=()=>{GS.fit=null;rerender();scrollTo(0,0)};
+gameCards.push(["fit","A good fit","The precise word for a character: not too loose, not too tight.",()=>ftOk().length>4,()=>{const n=Object.keys(nb("fit_got")||{}).filter(ftX).length;return n?`${n} of ${FTL.length} words`:""}]);
+{const g=GAME_GROUPS.find(g=>g[0]==="make");if(g)g[3].splice(1,0,"fit")}
+NB_FROM.push(["fit_say","A precise word","games.fit",()=>""]);
+/* on a character's page: the words that fit, and when */
+const ftWords=id=>{const L=FTL.filter(x=>x.who===id&&frAllowed(+x.m[0]));return L.length?`<dl class="cf-dl">${L.map(x=>`<div><dt>${esc(x.fit[0])}</dt><dd>${esc(x.fit[1][0].toUpperCase()+x.fit[1].slice(1))}. ${esc(actLabel(x.m[0]))}: “${esc(x.line)}”.<span data-d="3"> ${rich(x.out)}</span></dd></div>`).join("")}</dl><p class="row">${goBtn("games.fit","Play A good fit","sm")}</p>`:""};
+/* the class board */
+function ftBoard(){const L=FTL.filter(x=>frAllowed(+x.m[0]));if(!L.length)return empty("Read a stave first");if(!V.clsFt||!L.some(x=>x.id===V.clsFt))V.clsFt=shuffle(L)[0].id;const x=ftX(V.clsFt),o=V.clsFtO&&V.clsFtO.id===x.id?V.clsFtO.o:(V.clsFtO={id:x.id,o:ftCoats()}).o;
+  return `<div class="bd-ft"><p class="note">${ftWhen(x)}</p><p class="board-big">“${esc(x.line)}”</p><p class="board-q">One word would fit anybody. One is too tight: the line can’t prove it. One fits. Which is which?</p>
+   <ol class="bd-ft-w">${o.map(k=>`<li><b>${esc(x[k][0])}</b>${hold(`<em>${ftKind[k]}.</em> ${rich(k==="fit"?x[k][2]:x[k][1],{plain:true})}`)}</li>`).join("")}</ol><dl class="bd-qa"><div><dt>In a sentence</dt><dd>${hold(rich(x.say,{plain:true}))}</dd></div></dl><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="fit">Another line</button></p></div>`}
+if(FTL.length){const _n=ACT.clsNew;ACT.clsNew=b=>{if(b.dataset.k==="fit"){const L=FTL.filter(x=>frAllowed(+x.m[0])&&x.id!==V.clsFt);if(L.length)V.clsFt=shuffle(L)[0].id}_n(b)};
+  BOARDS.push(["fit","A good fit"]);CLS_GROUPS[1][1].splice(1,0,"fit");const _b=boardBody;boardBody=function(k){return k==="fit"?ftBoard():_b.apply(this,arguments)}}
 /* ================= THE DESK AT THE TOP OF MY NOTEBOOK =================
    A picture that fills as a pupil works (ART.bureau), a row of what is on it, each one a way to that section, and one suggestion for what to do next. It only counts what is saved already. */
 const buNow=()=>({acts:ACTL.map(a=>!!U.studied["act."+a.n]),kept:U.saved.length,written:nbWritten().length,terms:U.words.length,seals:sealsEarned().length,letter:ltGot().length});

@@ -260,6 +260,20 @@ const JOURNEYS = {
     await page.reload(); await page.waitForTimeout(400); await page.click('#main [data-act="acGo"]'); ok(await lit() === 2, "what they said is kept");
     ok(await noOverflow(page), "nothing runs off a phone"); clean(errors); await ctx.close();
   },
+  async "round fifty-four: A good fit"() {
+    const { ctx, page, errors } = await fresh(390); const txt = s => page.textContent("#main " + s);
+    await goto(page, "games.fit"); let first = 0;
+    for (let i = 0; i < 5; i++) {
+      const line = (await txt(".cf-l")).trim().slice(1, -1), x = C.FITS.find(f => f.line === line); if (!x) { ok(false, "a line from FITS: " + line); break; }
+      if (i === 0) { await page.click('#main [data-act="ftTry"][data-k="loose"]'); ok(/Too loose/.test(await txt(".gfb")) && /Try another/.test(await txt(".gfb")) && await page.$eval("#main .cf-tk text", (e, w) => e.textContent === w, x.loose[0]), "too loose: the coat hangs off the dummy, and you try again"); } else first++;
+      await page.click('#main [data-act="ftTry"][data-k="fit"]'); ok((await txt(".gfb")).includes(x.fit[1]), x.fit[0] + ": the word, what it means and a sentence with it"); await page.click('#main [data-act="ftNext"]');
+    }
+    ok((await txt("#cf-h")).startsWith(first + " of 5"), "only the first try counts"); ok(await page.$$eval("#main .cf-dl dt", l => l.length) === 5, "five words to keep");
+    await goto(page, "games"); ok(/5 of 20 words/.test(await txt('[data-game="fit"]')), "Games counts the words");
+    await goto(page, "person.scrooge"); ok(await page.$$eval("#main .cf-dl dt", l => l.length) === C.FITS.filter(f => f.who === "scrooge").length, "the words that fit are on his page");
+    await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="fit"]'); ok(await until(page, () => document.querySelectorAll("#board .bd-ft-w li").length === 3), "the board has three words to sort");
+    await goto(page, "games.fit"); ok(await noOverflow(page), "nothing runs off a phone"); clean(errors); await ctx.close();
+  },
   async "step by step: the story, the people and the ideas"() {
     const { ctx, page, errors } = await fresh();
     const S = C.SBS_SPINE || [];
@@ -1006,7 +1020,7 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1366, height: 768 });
     const pick = k => page.selectOption("#bd-pick", k), size = s => page.$eval(s, e => parseFloat(getComputedStyle(e).fontSize));
     await goto(page, "classroom"); await page.click('#main [data-act="clsBoardMode"]');
-    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 25, "board mode lists every board");
+    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 26, "board mode lists every board");
     let bad = [];
     for (const k of all) { await pick(k); await page.waitForTimeout(60); const r = await page.evaluate(() => { const b = document.querySelector("#board"), t = [...b.querySelectorAll("p,h4,button,li,dd")].filter(e => e.offsetParent && e.textContent.trim().length > 14 && !e.closest("svg")); return { fits: b.getBoundingClientRect().height >= innerHeight - 60, side: document.documentElement.scrollWidth <= innerWidth, thin: t.filter(e => e.getBoundingClientRect().width < 70).length }; }); if (!r.fits || !r.side || r.thin) bad.push(k + JSON.stringify(r)); }
     ok(!bad.length, "every board fills the screen, and nothing on it is squashed" + (bad.length ? ": " + bad.join(" ") : ""));
