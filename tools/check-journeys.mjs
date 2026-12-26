@@ -1239,6 +1239,14 @@ const JOURNEYS = {
     await page.click('#main [data-act="rdPg"][data-v="scroll"]'); ok(await n(".rd-book") === 0 && await n(".rd-foot") === 1, "Scroll is still there"); await page.reload(); await page.waitForTimeout(400); ok(await n(".rd-book") === 0, "and the choice is kept");
     clean(errors); await ctx.close();
   },
+  async "round forty-four: the desk that fills, and addresses that have moved"() {
+    const { ctx, page, errors } = await fresh(1366); const t = q => page.textContent("#main " + q), n = q => page.$$eval("#main " + q, l => l.length);
+    await goto(page, "book"); ok(/This desk fills up/.test(await t(".bu-n")) && /0 of 5 staves/.test(await t(".bu-t")), "an empty desk says how it fills"); await page.click("#main .bu-n .btn"); await page.waitForTimeout(200); ok(await page.evaluate(() => location.hash) === "#quotes", "and where to begin");
+    await page.click('#main [data-act="keep"]'); await goto(page, "book"); ok(/1 line kept/.test(await t(".bu-t")) && /Stave 1 is not on the shelf/.test(await t(".bu-n")), "a line kept goes in a pigeonhole, and the next thing is to read");
+    await page.click('#main .bu-t [data-k="seals"]'); await page.waitForTimeout(500); ok(await page.$eval("#pn-seals", h => { const d = h.closest("details"); const r = h.getBoundingClientRect(); return (!d || d.open) && r.top >= 0 && r.top < innerHeight; }), "each count opens its own section");
+    for (const [a, b] of [["plan", "write.plan"], ["who", "games.who"], ["Quotes", "quotes"]]) { await page.evaluate(h => { location.hash = h; }, a); await page.waitForTimeout(250); ok(await page.evaluate(() => location.hash) === "#" + b, `#${a} finds ${b}`); }
+    await page.evaluate(() => { location.hash = "nowhere-at-all"; }); ok(await until(page, () => /not in this guide/.test(document.body.textContent)), "an address that is nowhere says so"); await page.setViewportSize({ width: 390, height: 844 }); await goto(page, "book"); ok(await noOverflow(page), "no sideways scroll on a phone"); clean(errors); await ctx.close();
+  },
   async "round forty-three: the twelve strokes"() {
     const { ctx, page, errors } = await fresh(1366); const t = q => page.textContent("#main " + q), n = q => page.$$eval("#main " + q, l => l.length);
     ok(C.STROKES.length === 12 && C.STROKES.every(r => r.length === 4 && r.every(x => new Set(x.slice(1, 5)).size === 4 && x.slice(0, 8).every(y => typeof y === "string" && y))), "four questions for each of twelve strokes, all complete");
