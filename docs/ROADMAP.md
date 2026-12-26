@@ -98,6 +98,8 @@
 - ✓ Question decoder rebuilt: the question on its paper in four phrases to tap, each past question in plain words with prompts and its own common slip, and moments from outside the extract with pictures (version 62)
 - ✓ Model paragraphs at grades 5, 7 and 9 for all ten past and specimen questions (27 new), with the notes beside the paragraph on a wide screen (version 62)
 - ✓ Guess the grade no longer lists the paragraphs in order; the class board shows only the grades there are and explains the question chosen (version 62)
+- ✓ Revision planner: the Tuesday and Wednesday boxes were hidden at Must know; characters joined into fewer jobs, more exam practice towards the end, only the jobs that matter most when a few days are left, a choice of where to start, footprints in the snow, a copy to print (version 63)
+- ✓ New Year resolutions: whose is it, will they keep it, and which line proves it; then one of the pupil’s own, on the title page until the end of January (version 63)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 

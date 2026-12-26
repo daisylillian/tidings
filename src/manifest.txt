@@ -43,6 +43,7 @@ src/features/evidence.js
 src/features/carolgames.js
 src/features/party.js
 src/features/budget.js
+src/features/resolve.js
 src/features/carol.js
 src/features/recall.js
 src/features/follow.js

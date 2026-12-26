@@ -810,8 +810,8 @@ const JOURNEYS = {
       else { if (await page.$("#main textarea")) { await page.fill("#main textarea", "Dickens shows a man learning to need people."); await page.waitForTimeout(500); } await page.click("#sn-next"); }
       await page.waitForTimeout(80); }
     ok(/done$/.test(await page.evaluate(() => location.hash)), "every job done, one after another");
-    /* the planner: a date, a day off */
-    await goto(page, "planner"); const d = new Date(Date.now() + 9 * 864e5), iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    /* the planner: a date with time for everything, a day off */
+    await goto(page, "planner"); const d = new Date(Date.now() + 20 * 864e5), iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     await page.fill('#main input[type="date"]', iso); await page.dispatchEvent('#main input[type="date"]', "change"); await page.waitForTimeout(300);
     const jobs = await page.$$eval("#main .rp-cal .rp-j", l => l.length); ok(jobs >= 5, "the calendar shares out the jobs (" + jobs + ")");
     await page.locator("#main .rp-off input").first().check(); await page.waitForTimeout(200);
@@ -1167,10 +1167,27 @@ const JOURNEYS = {
     for (const id of qs) { await goto(page, "models." + id); const g = await page.$$eval('#main [data-act="setGrade"]', l => l.map(b => b.dataset.v)); if (!["5", "7", "9"].every(x => g.includes(x))) few.push(id + " " + g.join("/")); }
     ok(qs.length >= 10 && !few.length, qs.length + " past questions with models at 5, 7 and 9" + (few.length ? ": not " + few.join(", ") : "")); clean(errors); await ctx.close();
   },
+  async "round twenty-four: the planner in January, and New Year resolutions"() {
+    const { ctx, page, errors } = await fresh(1280); const n = s => page.$$eval("#main " + s, l => l.length);
+    await goto(page, "planner"); ok(await page.$$eval("#main .rp-off input", l => l.length === 7 && l.every(e => e.offsetWidth > 0)), "every day can be a day off, at Must know too");
+    await page.click('#main [data-act="rpIn"][data-n="21"]'); await page.waitForTimeout(300);
+    ok(await n(".rp-c.exam") === 1 && await n(".rw-f") > 30 && await n(".rw-f.on") === 0, "three weeks, with a footprint waiting for each job");
+    await page.locator("#main .rp-today input").first().click(); await page.waitForTimeout(300); ok(await n(".rw-f.on") === 1, "a job done is a footprint");
+    await page.reload(); await page.waitForTimeout(400); ok(await n(".rw-f.on") === 1, "and it is still there after a reload");
+    const first = () => page.$eval("#main .rp-cal", e => e.textContent); const was = await first(); await page.selectOption("#rp-first", "exam"); await page.waitForTimeout(200); ok(await first() !== was, "starting with the exam changes the plan");
+    await page.locator("#main .rp-off input").nth(1).click(); await page.waitForTimeout(200); ok(await n(".rp-c.off") >= 2, "Tuesdays off");
+    const d = new Date(Date.now() + 3 * 864e5); await page.fill("#rp-date", d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0")); await page.waitForTimeout(300);
+    ok(await n(".rp-j") <= 9 && /matter most/.test(await page.textContent("#main .rp-now")), "three days: only the jobs that matter most");
+    /* ticks made before two characters were joined into one job still count */
+    await page.evaluate(() => { const k = "td-u-notes", x = JSON.parse(localStorage.getItem(k)); x.rp = { date: x.rp.date, done: { "p.bob": true, "p.mrsc": true } }; localStorage.setItem(k, JSON.stringify(x)); }); await page.reload(); await page.waitForTimeout(400); ok(await n(".rw-f.on") === 1, "older ticks are kept");
+    await goto(page, "games.resolve"); for (let i = 0; i < 6; i++) { while (!(await page.$('#main [data-act="rsNext"]'))) { await page.locator("#main .rs .choices .opt").first().click(); await page.waitForTimeout(80); } await page.click('#main [data-act="rsNext"]'); await page.waitForTimeout(80); }
+    ok(await n(".gend") === 1 && await n(".rs-mine .opt") === 5, "six resolutions, then one of your own"); await page.locator("#main .rs-mine .opt").nth(1).click(); await page.waitForTimeout(400);
+    ok(JSON.parse(await store(page, "td-u-notes")).resolve_mine.k === "read", "and it is kept"); clean(errors); await ctx.close();
+  },
   async "nothing is wider than the narrowest phone"() {
     const { ctx, page, errors } = await fresh(320); const wide = [];
     await goto(page, "games"); const games = await page.$$eval('#main [data-go^="games."]', l => l.map(e => e.dataset.go)); await goto(page, "write"); const write = await page.$$eval('#main [data-go^="write."]', l => l.map(e => e.dataset.go));
-    const list = [...new Set(["home", "timeline", "act.1", "people", "person.scrooge", "ideas", "idea.C", "context", "quotes", "trace", "glossary", "arcs", "critics", "lantern", "recap", "read.3.p3", "with.3.3", "soon", "planner", "exam", "extract", "pastq", "decode", "models", "essays", "organiser", "book", "letter", "classroom", "steps.1", "steps.3", "sheets", "weigh", "clinic", ...games, ...write])];
+    const list = [...new Set(["home", "play", "act.1", "people", "person.scrooge", "ideas", "idea.C", "context", "quotes", "trace", "glossary", "arcs", "critics", "lantern", "recap", "read.3.p3", "with.3.3", "soon", "planner", "exam", "extract", "pastq", "decode", "models", "essays", "organiser", "book", "letter", "classroom", "steps.1", "steps.3", "sheets", "quotes.weigh", "quotes.clinic", ...games, ...write])];
     for (const r of list) { await goto(page, r); const w = await page.evaluate(() => document.documentElement.scrollWidth); if (w > 321) wide.push(r + " " + w); }
     ok(!wide.length && list.length > 70, list.length + " pages at 320px with plain lettering" + (wide.length ? ": too wide " + wide.join(", ") : "")); clean(errors); await ctx.close();
   },
