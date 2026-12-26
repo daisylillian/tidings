@@ -156,6 +156,7 @@
 - ✓ Step by step in pictures: each moment, quick check, quotation and theme has its own (version 85)
 - ✓ “Put the ten in order”, done with the pictures, where pupils tick that they can do it (version 85)
 - ✓ Exam questions in Step by step chosen by picture (version 85)
+- ✓ Topper's list (`#edna`) as a Christmas tree: thirty places, an ornament for each secret found, one riddle at a time (version 86)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
