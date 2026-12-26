@@ -17,3 +17,5 @@
 .sg-wait .sg-slide{width:min(100%,640px)}
 /* Write: five across on a laptop, so no group leaves one card on a row of its own */
 @media (min-width:1280px){.wgroup{grid-template-columns:160px minmax(0,1fr);gap:0 22px}.wgroup .wcards{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}}
+/* Read the novella on a phone: pages by default, so the text has the full width and the paragraph number sits in its first line */
+@media (max-width:640px){.rd-pages{height:clamp(380px,calc(100dvh - 168px),720px)}.rd-pages .rd-row{padding-left:0}.rd-pages .rd-n{position:static;float:left;width:auto;min-width:26px;min-height:26px;margin:0 6px 0 0;text-align:left}.rd-pages .rd-stop{margin-left:0}.rd-book{padding-bottom:0}.rd-book .pg-f{display:none}.pg-bar~.rd-tools{margin:12px 0 0;padding-bottom:12px}}

@@ -79,12 +79,8 @@ VIEWS.read=(a,b)=>{
   if(hit)setTimeout(()=>{const e=document.getElementById("rd-"+t.n+"-"+hit);if(e)e.scrollIntoView({block:"center"})},60);
   const pre=k===0&&+t.n===1&&typeof TEXT_PREFACE!=="undefined"?`<div class="rd-pre"><p class="lab">Preface</p><p>${readPara(TEXT_PREFACE,readMarks("p"),new Set()).html}</p><p class="rd-sig">Their faithful Friend and Servant,<br><span data-egg="sig">C. D.</span><br>December, 1843.</p></div>`:"";
   const pg=rdPaged(),hd=`<header class="rd-head">${slideArt(t.n,k+1,"rd-slide")}<div><p class="lab">${esc(actLabel(t.n))} · ${esc(t.title)} · ${esc(ref)}</p><h3 class="rd-h" id="rd-h">${esc(pt)}</h3>${RD.sum?`<p class="rd-sum">${rich(RD.sum)}</p>`:""}</div></header>`;
-  return `${head("Read the novella","Every word, as Dickens wrote it.","Tap an underlined word for its meaning, a marked line to explode it, or a paragraph number to make an extract of it.")}
-  ${picker}
-  <div class="rd-wrap">
-   <article class="rd-page" aria-labelledby="rd-h">
-    ${pg?"":hd}
-    <div class="rd-tools">
+  /* on a phone the picture and the words come first, and the choices stand under the page */
+  const ph=pg&&innerWidth<=640,tools=`<div class="rd-tools">
      <span class="seg" role="group" aria-label="How the text is laid out">${segBtns("rdPg",pg?"pages":"scroll",[["pages","Pages"],["scroll","Scroll"]])}</span>
      ${"speechSynthesis" in window?`<button type="button" class="tog" data-act="rdAloud" data-egg="aloud" aria-pressed="false">Read aloud</button>`:""}
      <button type="button" class="tog" data-go="with.${t.n}.${k+1}">Read with me</button>${typeof ipFor==="function"&&ipFor(ref)?`<button type="button" class="tog" data-go="parts.${ipFor(ref).id}">In parts</button>`:""}
@@ -92,9 +88,15 @@ VIEWS.read=(a,b)=>{
       <span class="lab" id="rd-gl">Hard words</span><span class="seg" role="group" aria-labelledby="rd-gl">${segBtns("rdGl",gl,[["tap","Tap"],["margin","Beside"],["off","Off"]])}</span>
       <span class="lab" id="rd-hl">Mark</span><span class="seg" role="group" aria-labelledby="rd-hl">${segBtns("rdHl",hl,[["bank","Lines to know"],["speech","Speech"]])}</span>
       <span class="lab" id="rd-st">Questions</span><span class="seg" role="group" aria-labelledby="rd-st">${segBtns("rdSt",rdSet("st")||"on",[["on","On"],["off","Off"]])}</span></div></details>
-    </div>
+    </div>`;
+  return `${head("Read the novella","Every word, as Dickens wrote it.",Object.keys(momentSeen()).length>3?"":"Tap an underlined word for its meaning, a marked line to explode it, or a paragraph number to make an extract of it.")}
+  ${picker}
+  <div class="rd-wrap">
+   <article class="rd-page" aria-labelledby="rd-h">
+    ${pg?"":hd}
+    ${ph?"":tools}
     ${pg?"":utBox(t.n,pa,pb)}
-    ${pg?`<div class="rd-book" data-ref="${ref}"${next?` data-nx="${next[0]}.${next[1]+1}" data-nt="${esc(pname(next))}"`:""}><i class="pg-f" aria-hidden="true"></i><i class="pg-f r" aria-hidden="true"></i>`:""}<div class="reader rd-text${pg?" rd-pages":""}${hl==="speech"?" rd-speech":""}${gl==="margin"?" rd-margin":""}"${pg?` tabindex="0" role="group" aria-label="The text, in pages"`:""}>${pg?hd:""}${pre}${readPartHTML(t,k,hit)}${pg?`<p class="rd-endm" aria-hidden="true">❧</p>`:""}</div>${pg?`</div>${pgBar(next&&pname(next),prev&&pname(prev))}${utBox(t.n,pa,pb)}`:""}
+    ${pg?`<div class="rd-book" data-ref="${ref}"${next?` data-nx="${next[0]}.${next[1]+1}" data-nt="${esc(pname(next))}"`:""}><i class="pg-f" aria-hidden="true"></i><i class="pg-f r" aria-hidden="true"></i>`:""}<div class="reader rd-text${pg?" rd-pages":""}${hl==="speech"?" rd-speech":""}${gl==="margin"?" rd-margin":""}"${pg?` tabindex="0" role="group" aria-label="The text, in pages"`:""}>${pg?hd:""}${pre}${readPartHTML(t,k,hit)}${pg?`<p class="rd-endm" aria-hidden="true">❧</p>`:""}</div>${pg?`</div>${pgBar(next&&pname(next),prev&&pname(prev))}${ph?tools:""}${utBox(t.n,pa,pb)}`:""}
     <footer class="rd-foot">${prev?`<button type="button" class="btn sm" data-go="read.${prev[0]}.p${prev[1]+1}">← ${esc(pname(prev))}</button>`:"<span></span>"}${next?`<button type="button" class="btn sm pri" data-go="read.${next[0]}.p${next[1]+1}">${esc(pname(next))} →</button>`:goBtn("act."+t.n,"About this stave","sm pri")}</footer>
    </article>
    <aside class="rd-side" aria-label="About this moment">${tmSide(ref)}

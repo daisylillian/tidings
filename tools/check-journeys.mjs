@@ -287,6 +287,16 @@ const JOURNEYS = {
     await goto(page, "arcs"); ok(await page.$$eval("#main .wm-h .wm-sc svg", l => l.length) === 5, "a scene over each fire");
     clean(errors); await ctx.close();
   },
+  async "round sixty-three: the novella in pages on a phone"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "read.3.p3"); const say = () => page.textContent("#main .pg-n");
+    ok(/Page 1 of \d\d/.test(await say()), "a phone opens it as pages"); ok(await page.evaluate(() => document.documentElement.scrollHeight) < 4200, "and the page is no longer eleven screens long");
+    await page.click("#main .pg-bar .pri"); ok(await until(page, () => /Page 2 of/.test(document.querySelector("#main .pg-n").textContent)), "the button turns it");
+    await page.$eval("#main .rd-pages", e => { e.scrollLeft = e.scrollLeft + e.clientWidth * .9; }); ok(await until(page, () => /Page 3 of/.test(document.querySelector("#main .pg-n").textContent)), "a swipe settles on the next page");
+    ok(await page.$eval("#main .rd-pages", e => [...e.querySelectorAll(".rd-row")].every(r => r.getBoundingClientRect().bottom <= e.getBoundingClientRect().bottom + 2)), "no line runs off the foot of a page"); ok(await noOverflow(page), "no sideways scroll of the page itself");
+    ok(await page.evaluate(() => document.querySelector("#main .rd-tools").compareDocumentPosition(document.querySelector("#main .rd-book")) & Node.DOCUMENT_POSITION_PRECEDING) > 0, "the words come before the choices");
+    await page.click('#main [data-act="rdPg"][data-v="scroll"]'); ok(!(await page.$("#main .rd-book")), "Scroll is one tap away"); clean(errors); await ctx.close();
+  },
   async "round sixty-one: the planner before it has a date"() {
     const { ctx, page, errors } = await fresh(390);
     await goto(page, "planner");

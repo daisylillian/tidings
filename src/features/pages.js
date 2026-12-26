@@ -1,8 +1,8 @@
 /* ================= THE NOVELLA IN PAGES =================
    Read the novella laid out as an open book: two pages on a wide screen, one on a narrow one, turned with the buttons, the arrow keys or a swipe.
    The text is the same markup as Scroll; it is set in CSS columns inside .rd-pages, and a page is turned by moving scrollLeft, so links, search hits and
-   find-in-page still work. nb("read.pg") is "pages" or "scroll"; with neither, a wide screen gets pages. The place is kept for the visit in V.pgAt. */
-const rdPaged=()=>{const v=rdSet("pg");return v?v==="pages":innerWidth>=900&&innerHeight>=560};
+   find-in-page still work. nb("read.pg") is "pages" or "scroll"; with neither, any screen tall enough for a page gets pages (a phone on its side scrolls). The place is kept for the visit in V.pgAt. */
+const rdPaged=()=>{const v=rdSet("pg");return v?v==="pages":innerHeight>=560};
 ACT.rdPg=b=>{nbSet("read.pg",b.dataset.v);save();rerender()};
 const pgBar=(next,prev)=>`<div class="pg-bar no-print"><button type="button" class="btn sm" data-act="pgTurn" data-d2="-1"${prev?` data-n="${esc(prev)}"`:""}>← Back a page</button><p class="pg-n" role="status"></p><button type="button" class="btn sm pri" data-act="pgTurn" data-d2="1"${next?` data-n="${esc(next)}"`:""}>Turn the page →</button><i class="pg-r" aria-hidden="true"><b></b></i></div>`;
 const pgEl=()=>$("#main .rd-pages");
