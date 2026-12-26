@@ -121,6 +121,7 @@
 - ✓ All the year (`#allyear`): twelve made-up scenes, one for each month of 1844, each with what the novella really says, a question, one way to think about it and one revision job that suits the month (version 70)
 - ✓ A window opens when its month comes, or at once with Look ahead; the title page offers this month's (version 70)
 - ✓ This month, a board for the class (version 70)
+- ✓ Pages open about twice as fast on a slow laptop: measuring waits until the page is drawn, and nothing asks the browser to restyle the whole page (version 71)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
