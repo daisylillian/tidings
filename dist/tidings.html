@@ -5180,6 +5180,34 @@ html[data-calm] :is(.ay-sm,.ay-p){animation:none!important}@media (prefers-reduc
 .tf-top{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:0 0 12px}.tf-top>.row{margin:0}.tf-top .qfc-r{grid-template-columns:auto minmax(0,1fr);align-items:center;min-width:0}.tf-top .qfc-l{padding-top:0}.tf-n{margin:0}
 @media (max-width:640px){.tf-top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}}
 
+/* Round thirty-four: the wreath of themes, and the small parts */
+.wt{display:grid;gap:18px 36px;align-items:center}.wt-w{position:relative;width:100%;max-width:460px;margin:0 auto;aspect-ratio:1}.wt-svg{display:block;width:100%;height:100%;overflow:visible}
+.wt-b{fill:#9fae7c;stroke:#33412c;stroke-width:1.1}.wt-b.on{fill:#c23b3b;stroke:#5c1a1c}
+.wt-r1{fill:none;stroke:#6e161c;stroke-width:12.500;stroke-linecap:round}.wt-r2{fill:none;stroke:#b8323a;stroke-width:9;stroke-linecap:round}.wt-bow path{fill:#b8323a;stroke:#6e161c;stroke-width:1.700;stroke-linejoin:round}
+.wt-o{position:absolute;transform:translate(-50%,-50%);width:24%;min-height:44px;padding:0;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;display:grid;justify-items:center}
+.wt-d{display:grid;place-items:center;width:72%;aspect-ratio:1;border-radius:50%;background:#fbf4e2;border:3px solid #a8812f;outline:1.500px solid #4d3a13;outline-offset:0}.wt-d svg{width:66%;height:66%;color:#33302a}
+.wt-n{margin-top:-7px;padding:1px 8px 2px;background:var(--card);border:1px solid var(--rule);font-size:max(var(--fs-min,0px),.88rem);line-height:1.3;white-space:nowrap}
+.wt-o:hover .wt-d{background:#fff}.wt-o.on .wt-d{border-color:#a3242c;background:#fff}.wt-o.on .wt-n{background:var(--red);border-color:var(--red);color:#fff}
+:root:is([data-theme="fog"],[data-theme="dark"]) .wt-o.on .wt-n{color:#1a1210}
+.wt-h{font-family:var(--f-poster);font-weight:500;font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.2;margin:4px 0 6px}.wt-say{font-size:1.12rem;line-height:1.5}.wt-q{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.wt-t>*{max-width:62ch}.wt-t .lab{margin:0 0 4px}
+.wt-rib.go :is(.wt-r1,.wt-r2){stroke-dasharray:1.050;animation:wtrib .8s ease-out both}.wt-rib.go .wt-bow{animation:wtbow .35s .65s ease-out both;transform-origin:0 0}.wt-b.new{transform-box:fill-box;transform-origin:center;animation:wtbow .4s .9s ease-out both}
+@keyframes wtrib{from{stroke-dashoffset:1.050}to{stroke-dashoffset:0}}@keyframes wtbow{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+html[data-calm] :is(.wt-rib.go *,.wt-b.new){animation:none;stroke-dasharray:none}@media (prefers-reduced-motion:reduce){.wt-rib.go *,.wt-b.new{animation:none!important;stroke-dasharray:none!important}}
+@media (min-width:900px){.wt{grid-template-columns:minmax(0,460px) minmax(0,1fr)}}
+@media (max-width:520px){.wt-w{margin:6px auto 12px}.wt-n{padding:0 5px 1px}}
+.wt-more{margin:18px 0 0}
+.smp-r{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:10px 0 18px}.smp-b{display:grid;justify-items:center;align-content:start;gap:6px;padding:8px 4px;background:none;border:1px solid transparent;border-bottom:3px solid transparent;color:var(--ink);font:inherit;line-height:1.2;cursor:pointer}
+.smp-b b{font-weight:500;font-size:max(var(--fs-min,0px),.92rem)}.smp-b>span{width:min(78px,100%)}.smp-b svg{display:block;width:100%;height:auto}.smp-b:hover{background:var(--card)}.smp-b[aria-pressed="true"]{border-bottom-color:var(--red);background:var(--card)}
+.smp{display:grid;gap:14px 28px;align-items:start}.smp .gt-sl{max-width:none;width:100%;margin:0}.smp-q{margin:10px 0;padding:0;border:0;font-family:var(--f-poster);font-size:clamp(1.2rem,1.700vw,1.45rem);line-height:1.35}.smp p{max-width:66ch}
+@media (min-width:820px){.smp{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media (max-width:760px){.smp-r{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-right:-12px;padding-right:12px}.smp-b{flex:0 0 92px;scroll-snap-align:start}}
+:is(.wt-t,.smp) .cover.force{margin-bottom:12px}
+.wt-t .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.wt-o:focus-visible{outline:0}.wt-o:focus-visible .wt-d{outline:3px solid var(--focus,#1f4fb5);outline-offset:2px}
+:is(.wt-t,.smp) .cover.force{max-width:62ch}:is(.wt-t,.smp) .cover.force:not(.shown){position:relative;min-width:min(100%,15em)}:is(.wt-t,.smp) .cover.force:not(.shown)::before{content:"Tap to show";position:absolute;inset:0;display:grid;place-items:center;font-style:italic;color:#3a2f1c}
+.wt-d svg{--st-ink:#2b2419;--st-paper:#fbf4e2}:root:is([data-theme="fog"],[data-theme="dark"]) :is(.wt-t,.smp) .cover.force:not(.shown)::before{color:var(--ink)}
+:root:is([data-theme="fog"],[data-theme="dark"]) .idea-pl svg{--st-ink:#978c72}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -7488,6 +7516,22 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
    (!w&&!sp&&!su?leaf(90,14,"#c8772e")+leaf(130,22,"#b5502f")+leaf(236,12,"#d9a83c")+leaf(264,25,"#b5502f")+leaf(48,66,"#c8772e")+leaf(150,70,"#d9a83c")+leaf(270,62,"#c8772e"):"")+`</svg>`};
 })();
 
+/* THE WREATH OF THEMES (Themes): a ring of holly with room for eight ornaments, a berry for each pair of themes looked at, and a red ribbon
+   between the two that are joined. ART.themeRing({seen, a, b, still}): seen is a list of 28, a and b are places on the ring (0 to 7). */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit)return;
+ const {NS,leaf,G}=ART.kit,f=n=>+n.toFixed(1),R=158,C=210;
+ const on=(deg,r)=>{const t=(deg-90)*Math.PI/180;return [f(C+r*Math.cos(t)),f(C+r*Math.sin(t))]};
+ const ring=Array.from({length:120},(_,i)=>{const d=i*3,k=i%4,p=on(d,R+[13,-13,4,-4][k]);return leaf(p[0],p[1],[27,27,24,24][k],d+[-34,34,-14,14][k]+(i%5-2)*7)}).join("");
+ const twig=`<circle cx="${C}" cy="${C}" r="${R}" style="fill:none;stroke:#6b4a2c;stroke-width:7"/><circle cx="${C}" cy="${C}" r="${R}" style="fill:none;stroke:#8f6a40;stroke-width:2;stroke-dasharray:14 9"/>`;
+ const bow=(x,y,a)=>G(`translate(${x} ${y}) rotate(${a})`,`<g class="wt-bow"><path d="M-2 3L-15 25L-8 23L-5 29L2 5ZM2 3L15 25L8 23L5 29L-2 5Z"/><path d="M0 0C-9-15-29-14-27 0C-29 14-9 13 0 0ZM0 0C9-15 29-14 27 0C29 14 9 13 0 0Z"/><path d="M-5-5H5V5H-5Z"/></g>`);
+ ART.themeRing=o=>{const berry=(o.seen||[]).map((s,i)=>{const g=i%8,n=Math.floor(i/8),[x,y]=on(g*45+[22.5,17.500,27.500,22.5][n],R+[-9,5,5,17][n]);return `<circle class="wt-b${s?" on":""}${s===2?" new":""}" cx="${x}" cy="${y}" r="6.4"/>${s?`<circle cx="${f(x-1.7)}" cy="${f(y-1.8)}" r="1.4" style="fill:#fff;opacity:.85"/>`:""}`}).join("");
+  let rib="";if(o.a!=null&&o.b!=null){const [x,y]=on(o.a*45,R),[u,v]=on(o.b*45,R),mx=(x+u)/2,my=(y+v)/2,far=Math.hypot(x-u,y-v)/(2*R),k=.3+.35*(1-far);   /* neighbours: the ribbon hangs in towards the middle */
+   const cx=f(mx+(C-mx)*k*2),cy=f(my+(C-my)*k*2+(far>.95?46:18)),bx=f((x+u+2*cx)/4),by=f((y+v+2*cy)/4),d=`M${x} ${y}Q${cx} ${cy} ${u} ${v}`;
+   rib=`<g class="wt-rib${o.still?"":" go"}"><path class="wt-r1" pathLength="1" d="${d}"/><path class="wt-r2" pathLength="1" d="${d}"/>${bow(bx,by,0)}</g>`}
+  return `<svg ${NS} viewBox="0 0 420 420" class="st st-plate st-title wt-svg" aria-hidden="true" focusable="false">${twig}${ring}${berry}${rib}</svg>`}
+})();
+
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
@@ -9704,6 +9748,59 @@ const LETTER=[
 {n:5,t:["The boy was back in no time, with the poulterer’s man and the turkey. I have never spent money better, and I have been over the figures.","People ask if it lasted. I can only tell you that one morning does not do it. You have to get up the next day and be early at the office, and be kind to somebody who is late.","Bob has the larger coal-box now. I keep the smaller one, and I ask him for coal."]}
 ];
 
+/* THEME_LINKS: how any two themes meet (the wreath on Themes). Key: the two theme letters, in the order R P G K I T C F.
+   Each is [bank id, how they are joined there], in one or two plain sentences that a pupil could turn into a paragraph.
+   SMALL_PARTS: people who are in the book for a page or two (Characters). id: the portrait; m: the moment; who; job: what Dickens uses them for;
+   q: their line, or a line about them, word for word; out: what the novella would lose without them; use: one way to use them in an essay. */
+const THEME_LINKS={
+RP:["q10","Scrooge pays for prisons and workhouses, and thinks that his duty ends there. Dickens makes poverty a question about who is responsible for it."],
+RG:["q15","Greed has made Marley forget his duty to other people. The chain is made of what he looked after instead."],
+RK:["q75","Being sorry for Bob is kind. Paying him more is what Scrooge owes him, and Dickens wants the reader to see both."],
+RI:["q16","Scrooge keeps to himself and says that the poor are “not my business”. Marley’s answer is that nobody is allowed to be that alone."],
+RT:["q73","He calls his gift “back-payments”. He has changed because he now thinks he owed it all along."],
+RC:["q09","Fred says that Christmas is when people remember that they are all travelling the same way. If they are, they owe each other something."],
+RF:["q77","Tim is not Scrooge’s son. By calling him a “second father”, Dickens makes looking after other people’s children part of being responsible."],
+PG:["q07","Bob is cold because Scrooge will not part with coal. One man’s greed is another man’s poverty, and they are in the same office."],
+PK:["q48","The Spirit finds that poor people can be rich in kindness. Scrooge has the money, and nobody is glad to see him."],
+PI:["q39","Scrooge knows what he pays Bob, and he knows that Bob has a wife and family. He has never thought about the two together. A Spirit has to take him to the house."],
+PT:["q76","What the new Scrooge does for a poor man is practical. He raises Bob’s pay, and then he tells him to buy coal."],
+PC:["q46","The Cratchits have very little, and they spend it on being together. Mrs Cratchit reminds us that the man who pays for the feast has made it a small one."],
+PF:["q44","The crutch belongs to a poor child whom a family loves. Dickens lets us see what poverty could take away from them."],
+GK:["q31","Belle loved Scrooge, and he chose something golden. Greed does not only make him mean to strangers. It pushes out the kindness in his own life."],
+GI:["q12","Scrooge saves money by sitting in the dark on his own. His greed and his loneliness have become the same habit."],
+GT:["q14","Marley’s ghost is hung with cash-boxes. If greed is something that you put on link by link, you can also stop."],
+GC:["q08","Fred has never made any money out of Christmas, and he says that it has done him good. It is a day that Scrooge’s sums cannot explain."],
+GF:["q32","Scrooge could have had a home with Belle. When he sees her daughter he understands what the money has cost him."],
+KI:["q74","Scrooge has to ask to be let in, and Fred has to open the door. It takes kindness on one side and courage on the other to end his loneliness."],
+KT:["q25","The first sign of change is a small one. He remembers a boy at his door, and wishes that he had been kind."],
+KC:["q35","The Spirit’s torch sprinkles kindness on poor people’s dinners. Christmas is the time when people notice who needs it most."],
+KF:["q27","Fan was kind to Scrooge, and Fred is her son. Every year that Fred invites him, a little of her kindness is still going."],
+IT:["q59","He sees a man who has died with nobody beside him. Being alone has always suited him, and now it frightens him enough to change."],
+IC:["q47","Two men in a lighthouse shake hands across a table. If Christmas can reach them, nobody is too far away for it."],
+IF:["q22","The boy is alone because his family has not sent for him. Dickens lets us be sorry for Scrooge before he asks us to forgive him."],
+TC:["q68","He does not promise to enjoy one day. He promises to be that person “all the year”, so Christmas becomes a way of living."],
+TF:["q71","Scrooge starts his life again as if he had just been born. Then he goes and finds the family that he has been refusing."],
+CF:["q42","It is a child who gives the blessing, at a family table, and he means everybody. Dickens ends the book by saying it again."]
+};
+const SMALL_PARTS=[
+{id:"dick",name:"Dick Wilkins",m:"2.4",who:"The other apprentice at Fezziwig’s warehouse",job:"He shows us that Scrooge once had a friend. They slept under the same counter and worked for the same kind master.",
+ q:"He was very much attached to me, was Dick.",out:"We would see Scrooge happy at the ball, but not that somebody of his own age had been fond of him. His loneliness would look as if it had always been there.",use:"Use him to argue that Scrooge was not born cold. He lost people one at a time."},
+{id:"husband",name:"Belle’s husband",m:"2.6",who:"The father of a noisy, happy family",job:"He has the life that Scrooge turned down. He comes home with his arms full of presents on the night that Marley is dying.",
+ q:"I saw an old friend of yours this afternoon.",out:"We would know that Scrooge lost Belle. We would not see what he lost with her.",use:"Use him for a contrast. On one evening Dickens shows us a crowded house and a man alone in an office."},
+{id:"martha",name:"Martha Cratchit",m:"3.3",who:"Bob’s eldest daughter, who works for a milliner",job:"She has a job as well, and it keeps her until Christmas morning. She hides from her father as a joke, and cannot bear to do it for long.",
+ q:"We’d a deal of work to finish up last night",out:"Bob would seem to have one hard employer in a city of kind ones. Martha’s hours tell us that there are plenty of people like Scrooge.",use:"Use her to show that Dickens is writing about how people are employed, and not only about one mean man."},
+{id:"niece",name:"Fred’s wife",m:"3.5",who:"Scrooge’s niece by marriage",job:"She says what the reader may be thinking: why does Fred bother? In Stave 5 it is her house that Scrooge asks to come into.",
+ q:"I have no patience with him",out:"Fred’s patience would look easy. She shows that a sensible, happy person might give Scrooge up.",use:"Use her to show how generous Fred is, and how much Scrooge is being forgiven."},
+{id:"businessman",name:"The man with the large chin",m:"4.2",who:"One of the businessmen who talk about the funeral",job:"He is not cruel. He laughs and yawns and does not care, which is how Scrooge has behaved to everybody else.",
+ q:"I don’t know much about it, either way. I only know he’s dead.",out:"Scrooge would lose the first clue. These are men whose good opinion he wanted, and his death is something to chat about before lunch.",use:"Use him to show that money did not buy Scrooge any respect, even from people who have it."},
+{id:"charwoman",name:"The charwoman",m:"4.3",who:"She cleaned for the dead man, and sells his bed-curtains",job:"She turns Scrooge’s own rule against him. He believed that everyone should look after themselves, and she does.",
+ q:"Every person has a right to take care of themselves. He always did.",out:"We would miss the grim joke. The person who robs him is the only one who quotes him.",use:"Use her to argue that selfishness spreads. Nobody stays with a man who never stayed with anybody."},
+{id:"caroline",name:"Caroline and her husband",m:"4.5",who:"A young couple who owe Scrooge money",job:"Scrooge asks to see someone who feels something about the death. They do, and it is relief.",
+ q:"We may sleep to-night with light hearts, Caroline!",out:"Debt would only be a word in a ledger. They let us see it in somebody’s sitting-room, with the children listening.",use:"Use them to show that Dickens judges Scrooge gently. They are good people, and even they are glad."},
+{id:"boy",name:"The boy in Sunday clothes",m:"5.2",who:"He is under the window on Christmas morning, and fetches the turkey",job:"He is the first person to meet the new Scrooge. A minute ago he was a stranger, and now he is “An intelligent boy!”",
+ q:"What, the one as big as me?",out:"Nobody would be there to see the change. Scrooge would be laughing in a room by himself.",use:"Set him beside the carol singer in Stave 1. One boy is frightened away from Scrooge’s door, and the other is trusted with an errand and paid well for it."}
+];
+
 /* A method at work (the Glossary page, features/methods.js; pictures in src/art/57-methods.js). id is a TERMS key and an ART.method key;
    q a bank line; ask a question about the effect, never the name; does the answer in plain words; more a further step, for Stretch.
    short: the words of a longer line to print under the picture. 25 Dec 2026. */
@@ -11692,8 +11789,9 @@ const PANEL_NOTES={
 "organiser.org-6":"Facts that change how you read a line.",
 "organiser.org-7":"One question, starting with an extract, 30 marks.",
 "organiser.org-8":"The words examiners like to see used well.",
+"people.small":"Eight people who are there for a page, and why Dickens needs them.",
 "ideas.five":"Each theme with the lines that carry it.",
-"ideas.matrix":"Where two themes meet in one moment.",
+"ideas.matrix":"Tie any two together. A strong paragraph is often about both.",
 "ideas.debates":"There is evidence on both sides, so any of these can make an essay argue.",
 "ideas.rivals":"Two readings of the same line, and how to weigh them.",
 "exam.paper":"What the paper asks, and how long you have.",
@@ -14153,7 +14251,7 @@ function cameoPlay(){
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["moments","key"],person:["about","first"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["warm"],trace:["thread","detail"],extract:["micro","tele"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["moments","key"],person:["about","first"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five","matrix"],models:["paras"],write:["tools"],arcs:["warm"],trace:["thread","detail"],extract:["micro","tele"]};
 /* at Stretch the hard question is the section that stands open */
 const FOLD_STRETCH={act:["moments","stretch"],person:["about","stretch"],idea:["stretch"]};
 const PNOTES=typeof PANEL_NOTES!=="undefined"?PANEL_NOTES:{};
@@ -14462,6 +14560,7 @@ VIEWS.people=()=>{
   return `${head(SITE.text,"Characters","What each of them wants, and what each of them does to Scrooge.")}
   ${REL.length&&typeof relationMap==="function"?panel("map","Who is tied to whom",peopleMapHTML()):""}
   ${panel("cast","The characters",PPL.length?`<div class="album"><div class="cards people">${PPL.map(personCard).join("")}</div></div>`:empty("No characters written yet"))}
+  ${panel("small","Small parts",smallParts())}
   ${panel("arcs","Who changes?",groups.length?`<p class="row">${goBtn("arcs","See the arcs chart and the map of who is tied to whom","sm pri")}${goBtn("trace","Trace a character through the novella","sm")}</p><div class="arcs">${groups.map(g=>`<div class="arc-col arc-${g.k}"><h4 class="lh">${esc(arcLabel[g.k])}</h4><p class="note">${esc(ARC_NOTE[g.k])}</p><ul class="list">${g.list.map(p=>`<li><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button></li>`).join("")}</ul></div>`).join("")}</div>`:"")}
   ${panel("foils","Pairs that set each other off",foilPairs().length?`<ul class="list foils">${foilPairs().map(({p,f})=>`<li class="foil-item"><p><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button> and <button type="button" class="link" data-go="person.${f.id}">${esc(f.person.name)}</button></p>${f.why?`<p>${rich(f.why)}</p>`:""}</li>`).join("")}</ul><p class="note">A foil is a character who shows up another by contrast.</p>`:"",{d:2})}
   ${nextStep([["Play Who said it?","Match the line to the speaker.",`data-go="games.who"`],["Order the story","Put Scrooge’s life in order, then as Dickens tells it.",`data-go="games.order"`]])}`};
@@ -14493,7 +14592,7 @@ VIEWS.person=a=>{
 const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the evidence supports</dt><dd>${rich(d.known||"")}</dd><dt>What it does not settle, or what complicates it</dt><dd>${rich(d.unknown||"")}</dd><dt>A line you can defend</dt><dd>${cover(rich(d.best||""))}</dd></dl>${d.go?`<p class="row">${goBtn(d.go[0],d.go[1],"sm")}</p>`:""}`,{cls:"debate-fold"});
 VIEWS.ideas=()=>`${head(SITE.text,"Themes","Eight themes run through the novella. Whatever the question, your essay will be arguing about at least one of them.")}
   ${panel("five","The themes",`<div class="cards ideas">${IDL.map(i=>`<button type="button" class="card idea-card th-${pcls(i.id)}" data-go="idea.${i.id}"><span class="idea-k">${esc(i.id)}</span>${artOf("idea",i.id)?`<span class="idea-sym" aria-hidden="true">${artOf("idea",i.id)}</span>`:""}${artOf("plate","idea."+i.id)?`<span class="idea-pl" aria-hidden="true">${artOf("plate","idea."+i.id)}</span>`:""}<b>${esc(i.name)}</b><span>${rich(i.line||"",{plain:true})}</span></button>`).join("")||empty("No themes written yet")}</div>`)}
-  ${panel("matrix","How the themes connect",IDL.length?`<p class="note">Most quotations carry more than one theme. Numbers show how many lines in the quotation bank carry each theme in each stave.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Theme</th>${ACTL.map(a=>a.n).map(n=>`<th scope="col">${esc(actLabel(n))}</th>`).join("")}</tr></thead><tbody>${IDL.map(i=>`<tr><th scope="row"><button type="button" class="link" data-go="idea.${i.id}">${esc(i.name)}</button></th>${ACTL.map(a=>a.n).map(n=>`<td>${QB.filter(q=>String(q.act)===String(n)&&arr(q.themes).includes(i.id)).length||""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"",{d:2})}
+  ${panel("matrix","How the themes connect",IDL.length?`${themeWreath()}<details class="fold wt-more"${themeWreath()?"":" open"}><summary>Count the lines, stave by stave</summary><div class="fold-body"><p class="note">Most quotations carry more than one theme. Numbers show how many lines in the quotation bank carry each theme in each stave.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Theme</th>${ACTL.map(a=>a.n).map(n=>`<th scope="col">${esc(actLabel(n))}</th>`).join("")}</tr></thead><tbody>${IDL.map(i=>`<tr><th scope="row"><button type="button" class="link" data-go="idea.${i.id}">${esc(i.name)}</button></th>${ACTL.map(a=>a.n).map(n=>`<td>${QB.filter(q=>String(q.act)===String(n)&&arr(q.themes).includes(i.id)).length||""}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div></details>`:"")}
   ${panel("debates","Debates the novella leaves open",DBT.length?`<p class="note">Each one separates what the text supports from what it cannot settle, then gives a position you can argue.</p>${DBT.map(debateHTML).join("")}`:"")}
   ${nextStep([["Filter the quotations by theme","Every line, sorted by theme.",`data-go="quotes"`],["Past questions on these themes","Pick one and plan it.",`data-go="pastq"`]])}`;
 /* two rooms: a doll's house cut away, the theme in two staves, and the question that joins them (content/rooms.js, art/54-rooms.js) */
@@ -18144,6 +18243,42 @@ WRITE_VIEWS.argue=()=>{const G=agAll(),L=G.flatMap(g=>g[1]);if(!L.length)return 
   ${nextStep([["Strike a balance","Six lines, for or against one claim.",`data-go="write.ledger"`],["Essay planner","Turn your answer into three paragraphs.",`data-go="write.plan"`]])}`};
 ACT.agNext=b=>{V.agK=b.dataset.k;rerender();scrollTo(0,0)};CH.agPick=t=>{V.agK=t.value;keepFocus("ag-pick")};
 if(Object.keys(AGL).length){WRITE_CARDS.splice(WRITE_CARDS.findIndex(c=>c[0]==="ledger")+1,0,["argue","Questions to argue","Twenty-eight hard questions, with two sides to each.",()=>true]);WRITE_GROUPS.forEach(g=>{const j=g[2].indexOf("ledger");if(j>=0)g[2].splice(j+1,0,"argue")})}
+/* ================= THE WREATH OF THEMES, AND THE SMALL PARTS =================
+   Themes: eight ornaments on a wreath. Tap any two and a ribbon joins them, with one way they meet and the lines that carry both. Each new pair
+   adds a berry (U.notes.wreath.<pair>); a sentence of the pupil's own is kept in U.notes.wreath_say.<pair>.
+   Characters: the people who are there for a page or two, and what the novella would lose without them. Content: src/content/links.js. */
+const TLK=typeof THEME_LINKS!=="undefined"?THEME_LINKS:{},SMP=typeof SMALL_PARTS!=="undefined"?SMALL_PARTS:[];
+const WT_ORD="RPGKITCF",WT_SHORT={R:"Duty",P:"Poverty",G:"Greed",K:"Kindness",I:"Loneliness",T:"Change",C:"Christmas",F:"Family"};
+const wtPair=(a,b)=>WT_ORD.indexOf(a)<WT_ORD.indexOf(b)?a+b:b+a,wtSeen=()=>{const o=nb("wreath");return isObj(o)?o:{}};
+const wtTitle=k=>`${WT_SHORT[k[0]]} and ${k[1]==="C"?"Christmas":WT_SHORT[k[1]].toLowerCase()}`;
+function themeWreath(){
+  const K=Object.keys(TLK);if(!K.length||!ART.themeRing||(S.first&&!frAllRead()))return "";
+  const st=V.wt||(V.wt={a:"P",b:"G",held:false,fresh:""}),k=wtPair(st.a,st.b),x=TLK[k],seen=wtSeen(),n=K.filter(y=>seen[y]).length;
+  const both=QB.filter(q=>q.id!==x[0]&&[...k].every(t=>arr(q.themes).includes(t))).map(q=>q.id).slice(0,4);
+  const orn=[...WT_ORD].map((t,i)=>{const r=(i*45-90)*Math.PI/180,on=t===st.a||t===st.b;return `<button type="button" class="wt-o${on?" on":""}" id="wt-${t}" data-act="wtTap" data-k="${t}" aria-pressed="${on}" style="left:${(50+37.6*Math.cos(r)).toFixed(2)}%;top:${(50+37.6*Math.sin(r)).toFixed(2)}%"><span class="wt-d" aria-hidden="true">${artOf("idea",t)}</span><span class="wt-n">${WT_SHORT[t]}</span></button>`}).join("");
+  const say=`<p class="wt-say">${rich(x[1])}</p>`;
+  return `<div class="wt"><div class="wt-w" role="group" aria-label="Choose two themes">${ART.themeRing({seen:K.map(y=>y===st.fresh?2:seen[y]?1:0),a:WT_ORD.indexOf(st.a),b:WT_ORD.indexOf(st.b),still:!st.fresh&&!st.moved})}${orn}</div>
+   <div class="wt-t" role="status"><p class="note">Tap a theme to tie it to the last one you chose. ${n?`${n} of ${K.length} pairs found: a berry for each.`:`There are ${K.length} pairs, and a berry for each.`}</p>
+   <h4 class="wt-h">${esc(wtTitle(k))}</h4>
+   ${st.held?`<p>How are they joined? Say it in a sentence before you look.</p>${hold(`<span class="wt-say">${rich(x[1],{plain:true})}</span>`)}`:say}
+   <p class="wt-q">${qchip(x[0])}<span class="note">${esc(whoName(QUOTE(x[0]).who,QUOTE(x[0])))}, ${esc(actLabel(QUOTE(x[0]).act))}</span></p>
+   ${both.length?`<div data-d="2"><p class="lab">${both.length===1?"Another line that carries both":"More lines that carry both"}</p><div class="chips">${both.map(qchip).join("")}</div></div>`:""}
+   <div data-d="2">${ta("notes.wreath_say."+k,"In A Christmas Carol, … and … meet when …",2,"Now open a paragraph with both of them")}</div>
+   <p class="row"><button type="button" class="btn" data-act="wtNew">${n>=K.length?"Any pair":"A pair I have not found"}</button>${goBtn("idea."+st.b,"More on "+(IDEA(st.b)||{}).name.toLowerCase().replace("christmas","Christmas"),"sm")}</p></div></div>`}
+const wtShow=(id)=>{const k=wtPair(V.wt.a,V.wt.b),was=wtSeen()[k];V.wt.fresh=was?"":k;V.wt.moved=true;V.wt.held=true;if(!was){nbSet("wreath."+k,1);bump("wreath");saveSoon()}const y=scrollY;rerender();scrollTo(0,y);V.wt.fresh="";V.wt.moved=false;const e=document.getElementById(id);if(e)e.focus({preventScroll:true})};
+ACT.wtTap=b=>{const t=b.dataset.k,W=V.wt||(V.wt={a:"P",b:"G"});if(t===W.b||t===W.a){[W.a,W.b]=[t===W.b?W.a:W.b,t];rerender();const e=document.getElementById("wt-"+t);if(e)e.focus({preventScroll:true});return}W.a=W.b;W.b=t;wtShow("wt-"+t)};
+ACT.wtNew=()=>{const s=wtSeen(),cur=wtPair(V.wt.a,V.wt.b),l=Object.keys(TLK).filter(k=>!s[k]&&k!==cur),p=shuffle(l.length?l:Object.keys(TLK).filter(k=>k!==cur))[0];[V.wt.a,V.wt.b]=[p[0],p[1]];wtShow("wt-"+p[1])};
+
+/* ---------- small parts ---------- */
+const smOk=x=>frAllowed(x.m[0]);
+function smallParts(){const L=SMP.filter(smOk);if(!L.length)return "";const x=L.find(y=>y.id===V.smp)||L[0],i=L.indexOf(x);
+  return `<p class="note">Most essays leave these people out. One of them, used well, can make a point that nobody else in the room has made.</p>
+  <div class="smp-r" role="group" aria-label="Choose a person">${L.map(y=>`<button type="button" class="smp-b" id="smp-${y.id}" data-act="smGo" data-k="${y.id}" aria-pressed="${y===x}"><span aria-hidden="true">${faceArt(y.id)}</span><b>${esc(y.name)}</b></button>`).join("")}</div>
+  <div class="smp">${gtSlide(x.m,true,esc(lpAt(x.m)),true)}<div role="status"><h4 class="wt-h">${esc(x.name)}</h4><p class="note">${esc(x.who)}</p><p>${rich(x.job)}</p><blockquote class="smp-q">“${esc(x.q)}”</blockquote>
+   <p><b>Take ${x.id==="caroline"?"them":"this person"} out. What does the novella lose?</b></p>${hold(rich(x.out,{plain:true}))}
+   <p class="smp-u" data-d="2"><b>In an essay.</b> ${rich(x.use)}</p>
+   <p class="row"><button type="button" class="btn" data-act="smGo" data-k="${L[(i+1)%L.length].id}">Next person</button>${goBtn("read."+x.m.replace(".",".p"),"Read this moment","sm")}</p></div></div>`}
+ACT.smGo=b=>{V.smp=b.dataset.k;const y=scrollY;rerender();scrollTo(0,y);const e=document.getElementById("smp-"+V.smp);if(e)e.focus({preventScroll:true})};
 /* ================= ALL THE YEAR =================
    Scrooge promises to keep Christmas all the year; the novella does not show it. Here is a tall house with a window for each month of 1844 (ALLYEAR,
    src/content/allyear.js). A window can be opened once its month has come; "look ahead" opens the rest. Windows already opened are kept in U.notes.allyear.seen,
@@ -18556,7 +18691,7 @@ const nbPq=id=>PQ(id)?pqName(PQ(id)):"",nbQ=id=>QUOTE(id)?"“"+QUOTE(id).text.s
 /* [path in U.notes, the tool's name, its page, what one key stands for] */
 const NB_FROM=[["plan2","Essay planner","write.plan",nbPq],["openers_text","First sentences","write.open",nbPq],["leap_text","Out of the extract","write.leap",nbPq],["carry_text","Carry it on","write.carry",nbPq],["trace_say","How it changes","trace",k=>{const [t,...i]=k.split("_"),x=i.join("_");return t==="person"?(PERSON(x)||{}).name||"":wdName(t+"."+x)}],["finish","Finish the sentence","people",k=>(PERSON(k)||{}).name||""],["ledger_text","Strike a balance","write.ledger",k=>(BLC.find(x=>x.id===k)||{}).say||""],["slips_text","A paragraph in slips","write.slips",k=>(SLP.find(x=>x.id===k)||{}).next||""],["fade_text","Lose the frame","write.fade",k=>(FDE.find(x=>x.id===String(k).slice(0,-1))||{}).t||""],["drc","Draft and revise","write.drc",nbPq],["worked","Worked examples","write.worked",nbPq],["up_text","Sentence upgrade","write.upgrade",()=>""],["foldin_text","Fold in the context","write.context",()=>""],["aocheck","AO check","write.check",()=>""],
  ["warm_why","How warm is Scrooge?","arcs",()=>""],["ext","Extract to essay","extract",id=>(EXTRACTS.find(x=>x.id===id)||{}).title||""],["pick","Pick the evidence","games.pick",nbPq],["eight.say","Eight for the tree","games.eight",nbPq],["cards","Postcards","games.cards",nbQ],["ladder","Climb the ladder","games.ladder",()=>""],["thennow_line","Then and now","games.thennow",()=>""],["fifteen_line","Fifteen shillings a week","games.fifteen",()=>""],["blackout_why","Blackout","games.blackout",()=>""],["carol_verse","A verse of your own","games.carol",()=>""],
- ["wind","Against the wind","games.wind",k=>wdName(Object.keys(WN).find(x=>wdKey(x)===k)||"motif._")],["allyear","All the year","allyear",k=>typeof ALLYEAR!=="undefined"&&(ALLYEAR[+k.slice(1)-1]||{}).m||""],["argue","A question to argue","people",k=>{const [a,b]=k.split("_");return a==="act"?actLabel(b):wdName(a+"."+b)}],["elbow_say","At your elbow","games.elbow",()=>""],["desk_say","The reading desk","games.desk",()=>""],["painter_say","The careless painter","games.painter",()=>""],["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["snr.ans","Test soon: one sentence","soon",nbPq],["snr.plan","Test soon: plan","soon",k=>{const [id,x]=String(k).split("_");return nbPq(id)+", "+({a:"my answer",b:"the extract",c:"another stave",d:"and another"}[x]||"")}],["snr.para","Test soon: paragraph","soon",nbPq],["letter_reply","Reply to Scrooge","letter",()=>""]];
+ ["wind","Against the wind","games.wind",k=>wdName(Object.keys(WN).find(x=>wdKey(x)===k)||"motif._")],["wreath_say","Two themes together","ideas",k=>typeof wtTitle==="function"&&/^[A-Z]{2}$/.test(k)?wtTitle(k):""],["allyear","All the year","allyear",k=>typeof ALLYEAR!=="undefined"&&(ALLYEAR[+k.slice(1)-1]||{}).m||""],["argue","A question to argue","people",k=>{const [a,b]=k.split("_");return a==="act"?actLabel(b):wdName(a+"."+b)}],["elbow_say","At your elbow","games.elbow",()=>""],["desk_say","The reading desk","games.desk",()=>""],["painter_say","The careless painter","games.painter",()=>""],["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["snr.ans","Test soon: one sentence","soon",nbPq],["snr.plan","Test soon: plan","soon",k=>{const [id,x]=String(k).split("_");return nbPq(id)+", "+({a:"my answer",b:"the extract",c:"another stave",d:"and another"}[x]||"")}],["snr.para","Test soon: paragraph","soon",nbPq],["letter_reply","Reply to Scrooge","letter",()=>""]];
 const nbText=o=>typeof o==="string"?(/\s/.test(o.trim())?[o.trim()]:[]):isObj(o)?Object.values(o).flatMap(nbText):[];
 function nbWritten(){return NB_FROM.flatMap(([path,name,go,key])=>{const o=nb(path);if(!o)return [];
   const rows=typeof o==="string"?[["",o]]:isObj(o)?Object.entries(o):[];return rows.map(([k,v])=>({name,go,what:key(k)||"",t:nbText(v)})).filter(r=>r.t.length)})}

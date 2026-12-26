@@ -1222,6 +1222,18 @@ const JOURNEYS = {
     await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
     await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
   },
+  async "round thirty-four: two themes tied together, and the small parts"() {
+    const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), txt = q => page.textContent("#main " + q);
+    const K = Object.keys(C.THEME_LINKS), L = "RPGKITCF"; ok(K.length === 28 && K.every(k => L.indexOf(k[0]) >= 0 && L.indexOf(k[0]) < L.indexOf(k[1]) && C.QUOTES.some(q => q.id === C.THEME_LINKS[k][0])), "every pair of themes has a link and a line");
+    await page.click('#tools [data-act="setShow"][data-v="2"]');
+    await goto(page, "ideas"); ok(/Poverty and greed/.test(await txt(".wt-h")) && await n(".wt-say") === 1 && await n(".wt .cover.force") === 0, "it opens on a pair already explained");
+    await page.click("#wt-F"); ok(/Greed and family/.test(await txt(".wt-h")) && await n(".wt .cover.force") === 1 && await n(".wt-b.on") === 1, "a tap ties the next one, asks first, and adds a berry");
+    ok(await page.evaluate(() => document.activeElement.id) === "wt-F", "the ornament keeps its place"); await page.click("#main .wt .cover.force"); ok(await n(".wt .cover.force.shown") === 1, "tap to see how they are joined");
+    await page.click('#main [data-act="wtNew"]'); ok(await n(".wt-b.on") === 2, "a pair not found yet"); await page.fill("#main .wt textarea", "Both of them matter to Dickens in the same scene"); await page.waitForTimeout(700);
+    await page.reload(); await page.waitForTimeout(500); ok(await n(".wt-b.on") === 2, "the berries are still there tomorrow"); await goto(page, "book"); ok(/Two themes together/.test(await page.textContent("#main")), "and the sentence is in the notebook");
+    await goto(page, "people"); await page.click("#main details:has(#pn-small) > summary"); let faces = 0; for (const x of C.SMALL_PARTS) { await page.click("#smp-" + x.id); faces += await n(`#smp-${x.id} svg`) && (await txt(".smp-q")).includes(x.q) && await n(".smp .gt-sl svg") ? 1 : 0; } ok(faces === 8, "eight small parts, each with a face, a scene and a line");
+    clean(errors); await ctx.close();
+  },
   async "round thirty-three: a stave at a time, new statements first, a picture beside each entry"() {
     const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), done = async () => Object.keys(JSON.parse(await store(page, "td-u-rc") || "{}")).filter(k => k.startsWith("tf."));
     await goto(page, "games.tf"); await page.click('#main [data-act="tfAt"][data-k="1"]'); const all = C.TRUEFALSE.filter(x => x.m[0] === "1").length;
