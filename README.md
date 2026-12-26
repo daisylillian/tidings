@@ -85,4 +85,5 @@ npm run check          # build, then views, journeys and saved work
 | 63 | 26 Dec 2026 | 1798253182-7172 | Ready for January: a better revision planner (Tuesdays and Wednesdays can be days off at every level, more exam practice, pictures, footprints for jobs done, a copy to print) and a New Year resolutions game |
 | 64 | 26 Dec 2026 | 1798254299-73f7 | The phone: every page begins higher and the title page's main button is on the first screen. Search finds every game and writing tool, puts the best match first and forgives a spelling |
 | 65 | 26 Dec 2026 | 1798255736-eaf1 | By the fireside: twenty questions for a parent, carer or friend who has never read the novella to ask, with what to listen for; then the pupil asks eight back; a sheet for parents’ evening |
-| 66 | 26 Dec 2026 | **live** 1798256512-982a | Carry it on, a writing tool for the step from one paragraph to the next: an essay in five sentences for all ten past questions, with a street of lamps |
+| 66 | 26 Dec 2026 | 1798256512-982a | Carry it on, a writing tool for the step from one paragraph to the next: an essay in five sentences for all ten past questions, with a street of lamps |
+| 67 | 26 Dec 2026 | **live** 1798257207-ca87 | Two class boards, Freeze frame and What comes next?, and Board mode draws every board as large as will fit |
