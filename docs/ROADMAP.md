@@ -163,6 +163,7 @@
 - ✓ The AO check asks what each sentence does, instead of counting words; one thing to do next; quotations checked against the novella (version 88)
 - ✓ Paragraphs to practise on, with our answers to compare (version 88)
 - ✓ What is it doing? as a class board and a printed sheet: the job each sentence does in a paragraph (version 89)
+- ✓ A good fit (`#games.fit`): one word too loose, one too tight, one that fits, tried on like a coat; the words are on each character’s page (version 90)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 

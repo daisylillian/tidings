@@ -236,6 +236,7 @@ Twelve pairs: `a` a line from Stave 1, `b` the line in Stave 5 that answers it, 
 - `PLACES` (`places.js`): `{id, m, t, x, y, w, line, how, set, why, ask}`. `line` is word for word; `w` is 1 cold, 2 cold outside and warm within, 3 warm; `set` is the place to set it beside.
 - `SOUNDS` (`sounds.js`): `{line, said, say}` for each place. `line` is word for word, `said` is the sound in plain words for anybody who cannot hear it, and `say` is what it does.
 - `write.js`: `AOCHECK.examples` replaces `example` and the word lists: `{name, text, jobs, why, say}`, with `jobs` (p, q, e, c, l, r) and `why` going sentence by sentence.
+- `fits.js`: `FITS`, `{id, who, m, lv, line, loose:[word, why], tight:[word, why], fit:[word, meaning, why], say, out}`; `line` is word for word.
 - `signpost.js`: `SIGNPOST.games` and `.write` {ask, arms:[{id, t (what a pupil would say), go:[[route, name, why]]}]}: two or three places, the best first.
 - A debate in `context.js` may have `go:[route, label]`, a button under it.
 

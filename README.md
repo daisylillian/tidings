@@ -108,4 +108,5 @@ npm run check          # build, then views, journeys and saved work
 | 86 | 26 Dec 2026 | 1798273440-4e45 | Topper's tree: thirty places on a Christmas tree, an ornament for each secret found, and one riddle at a time |
 | 87 | 26 Dec 2026 | 1798273725-cdb4 | How to use in pictures, starting with the page you are on; Back closes whatever is open on top; sounds in the magic lantern |
 | 88 | 26 Dec 2026 | 1798274267-ac03 | The AO check rebuilt: pupils say what each sentence does, candles are lit, then there is one thing to do next and the quotations are checked |
-| 89 | 26 Dec 2026 | **live** 1798274575-cfc0 | What is it doing? as a class board (vote with one to six fingers) and as a printed sheet; two more paragraphs to practise on |
+| 89 | 26 Dec 2026 | 1798274575-cfc0 | What is it doing? as a class board (vote with one to six fingers) and as a printed sheet; two more paragraphs to practise on |
+| 90 | 26 Dec 2026 | **live** 1798275358-0a98 | A good fit: the precise word for a character, as a game, a class board and a panel on each character's page |
