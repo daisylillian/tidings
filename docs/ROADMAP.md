@@ -169,6 +169,8 @@
 - ✓ The accessibility check visits every page; it had been stopping at 120 (version 91)
 - ✓ Explode a line redrawn: its scene in the middle, its key word marked, the lines before and after as pictures, the past questions it could help with (version 92)
 - ✓ Stave pages: one “What happens”, a picture for each scene, plain words at Must know. Theme pages: each line beside its scene, and no quotation listed twice (version 93)
+- ✓ Knowledge organiser: portraits, theme pictures, Scrooge’s life in nine scenes and the five lines beside theirs (the printed sheets stay plain) (version 94)
+- ✓ Exam room, sentence frames, examiners’ reports and debates in two columns on a laptop; the line that introduces a character is printed once (version 94)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
