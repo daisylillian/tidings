@@ -59,6 +59,8 @@ const JOURNEYS = {
     ok(await page.$$eval("#dlg .xp-l", b => b.filter(x => x.offsetParent).length) === 5, "the five lenses show");
     ok(await page.$$eval("#dlg .ex-box", b => b.filter(x => x.offsetParent).length) >= 1, "the evidence box shows at Must know");
     ok(await page.$eval("#dlg .ex-set", d => d.open), "Help me read it starts open at Must know");
+    ok(await page.$$eval("#dlg .xp-q .xp-pic svg", l => l.length) === 1, "the scene stands with its line");
+    ok(await page.evaluate(() => { const seen = {}; document.querySelectorAll("#dlg :is(p, dd)").forEach(e => { const t = e.textContent.trim(); if (t.length > 40 && !e.closest(".xp-solo")) seen[t] = (seen[t] || 0) + 1; }); return Object.values(seen).every(n => n === 1); }), "and nothing in the box is said twice");
     ok(await page.$$eval("#dlg .ex-stretch", b => b.every(x => !x.offsetParent)), "the Stretch box is hidden at Must know");
     await page.keyboard.press("Escape"); await until(page, () => !document.querySelector("#dlg").open);
     await page.click('#tools [data-act="setShow"][data-v="3"]');
