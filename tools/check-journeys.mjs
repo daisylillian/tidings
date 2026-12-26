@@ -1242,6 +1242,14 @@ const JOURNEYS = {
     await page.click('#main [data-act="rdPg"][data-v="scroll"]'); ok(await n(".rd-book") === 0 && await n(".rd-foot") === 1, "Scroll is still there"); await page.reload(); await page.waitForTimeout(400); ok(await n(".rd-book") === 0, "and the choice is kept");
     clean(errors); await ctx.close();
   },
+  async "round forty-six: the levels climbed, and practice questions beside the past ones"() {
+    const { ctx, page, errors } = await fresh(1366); const t = q => page.textContent("#main " + q), n = q => page.$$eval("#main " + q, l => l.length);
+    await goto(page, "exam"); await page.evaluate(() => { document.querySelector("#pn-levels").closest("details").open = true; }); ok(await n("#clm .clm-n button") === 6 && await n("#clm .cl-l.on") === 1, "six steps, and the first lamp is lit");
+    const seen = new Set(); for (let i = 1; i <= 6; i++) { await page.click(`#clm [data-act="clmGo"][data-n="${i}"]`); seen.add(await t(".clm-t")); } ok(seen.size === 6 && await n("#clm .cl-l.on") === 6 && /The top/.test(await t("#clm-t")), "one idea written six ways, and six lamps at the top");
+    await goto(page, "pastq"); const aqa = await n(".pqr"); ok(aqa === C.PASTQ.length, "AQA's questions first"); await page.click('#main .pq-sw [data-go="pastq.practice"]'); await page.waitForTimeout(250); ok(await n(".pqr") === C.PRACTICE.items.length && await n(".pqr svg") >= 10 && /not AQA/.test(await t(".pq-both")), "practice questions beside them, each with its scene");
+    for (const x of C.PRACTICE.items) if (x.x && !C.EXTRACTS.some(e => e.id === x.x)) throw new Error("no extract " + x.x); await page.click('#main .pqr [data-go="steps.essay.pr-01"]'); await page.waitForTimeout(250); ok(/being welcomed/.test(await page.textContent("#main")), "Plan it opens the right one");
+    await page.setViewportSize({ width: 390, height: 844 }); for (const r of ["exam", "pastq.practice"]) { await goto(page, r); if (!await noOverflow(page)) throw new Error("sideways: " + r); } ok(true, "no sideways scroll on a phone"); clean(errors); await ctx.close();
+  },
   async "round forty-four: the desk that fills, and addresses that have moved"() {
     const { ctx, page, errors } = await fresh(1366); const t = q => page.textContent("#main " + q), n = q => page.$$eval("#main " + q, l => l.length);
     await goto(page, "book"); ok(/This desk fills up/.test(await t(".bu-n")) && /0 of 5 staves/.test(await t(".bu-t")), "an empty desk says how it fills"); await page.click("#main .bu-n .btn"); await page.waitForTimeout(200); ok(await page.evaluate(() => location.hash) === "#quotes", "and where to begin");

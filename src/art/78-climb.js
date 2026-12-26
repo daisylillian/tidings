@@ -1,0 +1,11 @@
+/* THE SIX LEVELS: six snowy steps up to a door, and a boy with a lantern who climbs them. ART.climb(n): --n on the svg moves the boy (c76-climb.css); a lamp is lit on every step up to n. 760 by 250. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit||!ART.kit.fig)return;
+ const {NS,f,G,W,D,fig,INK,SNOW,LIT,flakes}=ART.kit;
+ ART.climb=n=>{const step=i=>{const x=20+i*104,y=212-i*22;return W(["#7e848c","#767c85"][i%2],`M${x} 254V${y}H${x+106}V254Z`)+W(SNOW,`M${x-3} ${y+4}Q${x+10} ${y-5} ${x+34} ${y-2}T${x+108} ${y}V${y+6}Q${x+60} ${y+4} ${x-3} ${y+8}Z`)+`<text x="${x+53}" y="${y+30}" text-anchor="middle" style="font:700 19px var(--f-poster);fill:#fbf5e4;stroke:none">${i+1}</text>`
+   +`<g class="cl-l" data-k="${i+1}"><circle class="cl-g" cx="${x+92}" cy="${y-46}" r="22" style="fill:${LIT}"/>${D(`M${x+92} ${y}V${y-38}`,3)}<path class="cl-gs" d="M${x+86} ${y-38}L${x+84} ${y-54}H${x+100}L${x+98} ${y-38}Z" style="stroke:${INK};stroke-width:1.200"/>${W("#33413a",`M${x+82} ${y-54}L${x+92} ${y-62}L${x+102} ${y-54}Z`)}</g>`};
+  return `<svg ${NS} viewBox="0 0 760 250" class="st st-plate st-title cl" style="--n:${n}" aria-hidden="true" focusable="false"><rect width="760" height="250" style="fill:#2b3a4c"/>${flakes(0,0,760,200,60,11)}
+   ${W("#6c3b34","M640 254V18H764V254Z")}${[40,64,88,112,136,160].map(y=>D(`M640 ${y}H664M740 ${y}H764`,.8,"#4f2a25")).join("")}${W("#e6dcc4","M664 104V46Q664 26 702 24Q740 26 740 46V104Z")}<g class="cl-dr">${W("#2f6147","M672 104V52Q674 34 702 33Q730 34 732 52V104Z")}${D("M702 34V104M680 60H696M708 60H724M680 82H696M708 82H724",1.200)}<circle cx="702" cy="62" r="11" style="fill:none;stroke:#4f7d55;stroke-width:6"/>${W("#a3242c","M694 72L702 68L710 72L702 76Z")}</g>${W("#f7df98","M676 50Q680 38 702 37Q724 38 728 50Z")}${W(SNOW,"M632 20Q700 6 768 20V26H632Z")}
+   ${[0,1,2,3,4,5].map(step).join("")}<path d="M644 102H764V254H644Z" style="fill:#767c85;stroke:${INK};stroke-width:1.200"/>${W(SNOW,"M641 104Q690 96 766 102V110H641Z")}
+   <g class="cl-b">${fig(56,212,.62,{coat:"#7a4b33",hair:["cap","#3f5563","#4a3324"],hr:15,f:{grin:1},over:G("translate(22 -44)",`<circle cx="0" cy="10" r="16" style="fill:${LIT};opacity:.4"/>`+D("M0 -8V0",1.600)+W("#ffe08a","M-6 0H6L8 17H-8Z")+D("M-6 0H6L8 17H-8Z",1.300))})}</g></svg>`};
+})();
