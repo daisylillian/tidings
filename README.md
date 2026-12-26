@@ -96,4 +96,5 @@ npm run check          # build, then views, journeys and saved work
 | 74 | 26 Dec 2026 | 1798261693-1353 | A window for every line: a street at night on Quotes, a house for each stave, and a window that lights when a line is learnt. The filters take one row |
 | 75 | 26 Dec 2026 | 1798262000-bce4 | Homework to set: eighteen notes to copy or print (10, 20 or 30 minutes for each stave and for the exam question), each with a one-minute check for the next lesson |
 | 76 | 26 Dec 2026 | 1798267087-a41f | The novella as an open book with pages that turn, 54 questions to stop at along the way, and What readers have said as five readers at one table |
-| 77 | 26 Dec 2026 | **live** 1798267554-710a | Read it in parts: nine scenes of the novella as a script for a class, with each speaker’s face, a part to learn and a copy to print |
+| 77 | 26 Dec 2026 | 1798267554-710a | Read it in parts: nine scenes of the novella as a script for a class, with each speaker’s face, a part to learn and a copy to print |
+| 78 | 26 Dec 2026 | **live** 1798268261-f473 | Trace walked one moment at a time and chosen from faces and pictures; the Classroom boards in a rail beside the board, each with what it is for |

@@ -138,6 +138,8 @@
 - ✓ The six sentences beside six slides; a Contents group for a class; signposts no longer slide when pointed at (version 76)
 - ✓ Read it in parts: nine scenes, who speaks now and who is next, my part hidden until tapped, and a script to print (version 77)
 - ✓ Every print button checked: one gave a blank page before it went live, the other thirteen were right (version 77)
+- ✓ Trace: choose by a face or a picture, walk the thread a moment at a time, look back at the one before; All at once keeps the list (version 78)
+- ✓ Classroom: the 23 boards in a rail beside the board, with one line on what each is for (version 78)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
