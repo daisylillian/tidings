@@ -35,14 +35,16 @@ const inFocus=q=>{if(!upOk(q))return false;const f=clsFocus();return f.k==="all"
 const tagFocus=x=>{if(!upOk(x))return false;const f=clsFocus();return f.k==="all"||(f.k==="person"&&x.who===f.id)||(f.k==="act"&&String(x.act)===String(f.id))};
 const focusName=()=>{const f=clsFocus();return f.k==="person"?whoName(f.id):f.k==="act"?actLabel(f.id):"the whole novella"};
 const focusQ=ex=>{const l=QB.filter(q=>(!ex||q.ex)&&inFocus(q));if(l.length)return l;const u=QB.filter(q=>(!ex||q.ex)&&upOk(q));return u.length?u:QB.filter(q=>!ex||q.ex)};
-/* a Do Now made from the focus: who says it, when, and what happens next */
+/* a Do Now made from the focus: who says it, when, and what happens next. The spoken questions (LISTEN) are sorted by stave, so a class is only asked about what it has read */
+const dnStory=n=>shuffle(typeof LISTEN!=="undefined"?LISTEN.filter(x=>n?x.s===n:upOk({act:x.s})):[]);
 function clsDoNow(){
   const qs=shuffle(focusQ(false).filter(q=>!q.sd)).slice(0,3).map(q=>q.who==="narrator"?{q:`“${q.text}” Which stave is this, and what is being described?`,a:`${actLabel(q.act)}${q.moment?": "+q.moment:""}`}:{q:`Who says “${q.text}”, and in which stave?`,a:`${whoName(q.who,q)}, ${actLabel(q.act)}.`});
   const f=clsFocus(),p=f.k==="person"?PERSON(f.id):null,a=f.k==="act"?ACTN(f.id):null;
   const extra=[];
   if(p)extra.push({q:`Say one thing about ${p.name} in a sentence, with a quotation.`,a:p.tag||p.role||""});
+  if(a)extra.push(...dnStory(+a.n).slice(0,1));
   if(a&&arr(a.onstage)[0])extra.push({q:`What happens in ${actLabel(a.n)}, in two sentences?`,a:String(a.reveals||a.turning||"")});
-  if(!p&&!a){const d=shuffle(arr(SOONC&&SOONC.doNow));return d.slice(0,2).concat(qs).slice(0,5)}
+  if(!p&&!a){const d=shuffle((upOk({act:5})?arr(SOONC&&SOONC.doNow):[]).concat(dnStory()));return d.slice(0,2).concat(qs).slice(0,5)}
   return qs.concat(extra).slice(0,5)}
 /* ---------- pieces the boards share ---------- */
 /* a board opens on a line everyone should know, not on whatever comes first in the bank */

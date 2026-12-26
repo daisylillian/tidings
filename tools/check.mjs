@@ -4,7 +4,7 @@
 // 2. Views: every view renders at 1280 and 390, at Must know and at Stretch, with no console errors, no "Something went wrong" and no sideways scroll.
 //    The Look closer dialog is opened at both widths too.
 // Needs Playwright + Chromium for part 2 (PLAYWRIGHT_BROWSERS_PATH, or CHROMIUM=/path/to/chrome).
-import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { loadContent } from "./content.mjs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -183,6 +183,10 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
   { const all = JSON.stringify(C.TEXT); (C.DESK || []).forEach((x, i) => { const at = `DESK[${i}]`; if (!all.includes(x.cue)) bad(`${at}: the cue is not in the novella`); if (x.ways.length !== 3 || !x.ways.every(w => C.DESK_WAYS[w]) || (x.at ? !x.ways.includes(x.at) : !x.ways.every(w => (x.fair || {})[w]))) bad(`${at}: ways, at or fair`); }); }
   (C.HINGES || []).forEach(h => { const [n, k] = String(h.m).split("."); if (!(((C.PARTS || {})[n] || {}).parts || [])[k - 1]) bad(`HINGES ${h.id}: no moment ${h.m}`); if ((h.whys || []).length !== h.opts.length || h.whys.some((w, i) => (i === h.right) !== !w)) bad(`HINGES ${h.id}: every wrong answer needs a why, and the right one uses the main why`); if ((h.again || []).length !== 2) bad(`HINGES ${h.id}: again`); });
   Object.entries(C.WHOPICS || {}).forEach(([id, o]) => { if (!C.PEOPLE.some(p => p.id === id)) bad(`WHOPICS ${id}: nobody of that name`); Object.entries(o).forEach(([k, l]) => l.forEach(m => { const [n, i] = m.split("."); if (n !== k || !((C.PARTS[n] || {}).parts || [])[i - 1]) bad(`WHOPICS ${id}.${k}: ${m}`); })); });
+  /* two features must not give a button the same name: the later one would quietly take over the earlier one's (round forty-two did this to the magic lantern) */
+  { const at = {}, walk = d => readdirSync(d, { withFileTypes: true }).forEach(f => { const p = join(d, f.name); if (f.isDirectory()) return walk(p); if (!/\.js$/.test(f.name)) return; const t = readFileSync(p, "utf8");
+      for (const m of t.matchAll(/\b(ACT|IN|CH|VIEWS|AFTER|VIEW_GAMES)\.(\w+)\s*=(?!=)/g)) { const k = m[1] + "." + m[2]; if (!new RegExp("=\\s*" + m[1] + "\\." + m[2] + "\\b(?!\\s*=)").test(t)) (at[k] = at[k] || new Set()).add(f.name); } });
+    walk(ROOT + "src"); Object.entries(at).forEach(([k, s]) => { if (s.size > 1) bad(`${k} is set in ${[...s].join(" and ")}: rename one`); }); }
   /* The careless painter: each slide has its mistake drawn, four things to choose from, and three lines that are all in that stave */
   Object.entries(C.PAINTER || {}).forEach(([m, x]) => { const [n, k] = m.split("."), all = JSON.stringify(C.TEXT.find(t => String(t.n) === n)), at = `PAINTER ${m}`; if (!((C.PARTS[n] || {}).parts || [])[k - 1]) bad(`${at}: no such moment`); if (x.pick.length !== 4 || x.q.length !== 3 || !x.at.length || !x.hint || !x.truth || !x.why) bad(`${at}: a part is missing`); x.q.forEach(q => (q.match(/“[^”]+”/g) || ["?"]).forEach(l => { if (!all.includes(l.slice(1, -1).replace(/^./, c => c)) && !all.includes(l.slice(2, -1))) bad(`${at}: ${l} is not in Stave ${n}`); })); });
   /* Against the wind: every thread on Trace has its line, and each line stands in the moment it names */

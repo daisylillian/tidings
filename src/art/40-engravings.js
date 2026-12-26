@@ -60,6 +60,8 @@
   pudding:()=>E("qk",32,54,24,5)+E("qp",32,53,18,2.6)+P("qk","M10 50C10 34 20 24 32 24S54 34 54 50Z")+P("qh","M40 28C48 33 52 40 52 49H44Z")+P("qp","M14 37C18 29 25 25 32 25S46 29 50 37C47 40 45 36 43 40C41 43 39 38 36 41C34 43 32 38 29 41C26 44 24 38 21 41C18 43 17 37 14 37Z")+[[22,46],[30,44],[38,47],[46,44],[26,50]].map(([x,y])=>C("qp",x,y,1)).join("")+sprig(32,22,.5),
   /* a top hat */
   hat:()=>P("qk","M19 8H45L43 41H21Z")+P("qh","M37 9H44L42.4 40H36Z")+R("qg",20.6,32,22.8,5)+P("qk","M6 44C12 39 52 39 58 44C56 49 8 49 6 44Z"),
+  /* the gruff old bell in its Gothic window */
+  belfry:()=>P("qk","M11 60V28C11 14 24 7 32 4C40 7 53 14 53 28V60Z")+C("qr",32,51,4)+P("qg","M32 13C40 13 42 21 43 31C44 39 46 43 49 47H15C18 43 20 39 21 31C22 21 24 13 32 13Z")+C("qk",28,33,1.8)+C("qk",38,33,1.8)+L("qs","M27 40Q34 44 39 38"),
   /* a nightcap with its tassel */
   nightcap:()=>P("qk","M12 46C12 30 22 18 36 16C46 15 54 22 56 34C52 30 48 28 44 30C40 24 32 26 30 34C26 42 24 46 12 46Z")+P("qh","M30 34C32 26 40 24 44 30C40 32 36 36 34 44H28Z")+C("qr",56,36,4)+R("qk",10,44,36,7,3)+L("qsp","M12 47.5H44",1),
   /* Marley's chain: links, a padlock and a cash-box */
@@ -172,7 +174,7 @@
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={resolve:"calendar",review:"review",eight:"tree",elbow:"candle",desk:"book",painter:"palette",wind:"vane",dark:"lantern",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
+ const GM={strokes:"belfry",resolve:"calendar",review:"review",eight:"tree",elbow:"candle",desk:"book",painter:"palette",wind:"vane",dark:"lantern",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */

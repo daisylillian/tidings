@@ -10,6 +10,7 @@ chain:[["games.who","Who said it?","The same lines, with no chain to lose."],["g
 "class":[["games.review","Review today","What you missed comes back here."],["games.gap","Fill the gap","More lines, on your own."]],
 heart:[["quotes","Quotations","Read the line again, with its picture and its meaning."],["games.prompt","First letters","Six lines, with only the first letters left."]],
 dark:[["lantern","The magic lantern","Look at the slides again, with the lamps up."],["games.painter","The careless painter","Find the one thing on a slide that is wrong."]],
+strokes:[["games.tf","True or false","Is it in the book, or only in the films?"],["write.argue","Questions to argue","Hard questions with two good answers."]],
 painter:[["lantern","The magic lantern","The slides as they should be."],["games.elbow","At your elbow","Where is the narrator standing?"]],
 desk:[["games.who","Who said it?","Start with whose voice it is."],["games.elbow","At your elbow","Listen for the narrator’s voice as well."]],
 elbow:[["steps.quotes","Step by step: quotations","One line at a time, with help."],["games.eyes","Another pair of eyes","The same moment, told by somebody else."]],

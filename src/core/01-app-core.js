@@ -354,4 +354,3 @@ ACT.tReset=b=>{const id=b.dataset.id,m=+b.dataset.m;T={id,left:m*60,tot:m*60,run
 ACT.closeDlg=()=>{$("#dlg").close()};
 ACT.copy=b=>{copyText(b.dataset.t||b.textContent.trim())};
 ACT.markStudied=b=>{const id=b.dataset.p;U.studied[id]=!U.studied[id];save();if(U.studied[id])toastQ("read");rerender()};
-ACT.jump=b=>{const el=document.getElementById("pn-"+b.dataset.k);if(el){const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({behavior:S.calm?"auto":"smooth"})}};

@@ -18,7 +18,7 @@ const snLines=(n,st,at)=>shuffleStable(QB.filter(q=>q.ex&&!q.sd),st.seed+at).sli
 const snQ=p=>`<blockquote class="pq-focus"><p class="pq-q">${rich(p.q)}</p></blockquote>`;
 const SN={
  six:(j,st,i)=>snPile(st,"j"+i,arr(SOONC.sixSentences),t=>`<p class="sn-line">${esc(snPart(t)[0])} …</p>`,t=>`<p>${rich(t)}</p>`,"Part"),
- ask:(j,st,i)=>snPile(st,"j"+i,shuffleStable(arr(SOONC.doNow),st.seed).slice(0,j.n||5),x=>`<p class="sn-line">${rich(x.q)}</p>`,x=>`<p>${rich(x.a)}</p>`,"Question"),
+ ask:(j,st,i)=>snPile(st,"j"+i,shuffleStable(arr(SOONC.doNow).concat((typeof LISTEN!=="undefined"?LISTEN:[]).filter(x=>frAllowed(x.s))),st.seed).slice(0,j.n||5),x=>`<p class="sn-line">${rich(x.q)}</p>`,x=>`<p>${rich(x.a)}</p>`,"Question"),
  who:(j,st,i)=>snPile(st,"j"+i,snLines(j.n||6,st,i),q=>`<p class="sn-line">“${esc(q.text)}”</p>`,q=>`<p><b>${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}.</b> ${rich(q.ex.says||"")}</p>`,"Line"),
  five:(j,st,i)=>snPile(st,"j"+i,shuffleStable(arr(SOONC.five).filter(q=>QUOTE(q)),st.seed+i).slice(0,j.n||3).map(QUOTE),q=>`<p class="sn-line">“${esc(q.text)}”</p><p class="note">${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}</p>`,q=>`<p>${rich(q.ex.says||"")}</p>`,"Line"),
  look:(j,st,i)=>snPile(st,"j"+i,snLines(j.n||2,st,i),q=>`<p class="sn-line">“${esc(q.text)}”</p><p class="note">${esc(whoName(q.who,q))}, ${esc(actLabel(q.act))}</p><ol class="sn-l">${LENSES.slice(0,3).map(l=>`<li><b>${esc(l[1])}.</b> ${esc(lensAsk(q,l[0]))}</li>`).join("")}</ol>`,q=>`<p>${rich(q.ex.says||"")}</p><p>${rich(q.ex.does||q.ex.how||"")}</p>`,"Line"),

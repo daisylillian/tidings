@@ -69,6 +69,7 @@ src/features/argue.js
 src/features/wreath.js
 src/features/allyear.js
 src/features/painter.js
+src/features/strokes.js
 src/features/carry.js
 src/features/freeze.js
 src/features/boardrun.js
