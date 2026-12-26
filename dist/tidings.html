@@ -5263,6 +5263,22 @@ html[data-calm] .pg-r b{transition:none}@media (prefers-reduced-motion:reduce){.
 @media screen and (max-width:759px){.six-g .six-p{float:right;width:44%;margin:4px 0 6px 12px}.six-g li::after{content:"";display:block;clear:both}}
 @media print{.six-p{display:none!important}}
 
+/* Round thirty-nine: read it in parts */
+.ip{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px;align-items:start;margin:0 0 20px}.ip-pic{display:block;border:1px solid var(--rule-2)}.ip-pic svg{display:block;width:100%;height:auto}
+.ip-cast{margin:12px 0;line-height:1.5}
+.ip-f{display:block}.ip-f>*{width:100%!important;height:auto!important;margin:0!important;display:block}.ip-f svg{display:block;width:100%;height:auto}.ip-f .ip-in{display:grid;place-items:center;aspect-ratio:4/5;border:1.5px solid var(--gilt);border-radius:50%;font-family:var(--f-poster);font-weight:500;font-size:1.6rem;background:var(--card);box-sizing:border-box}
+.ip-s{background:var(--card);color:var(--ink);border:1px solid var(--ink);padding:20px 24px 18px;display:grid;grid-template-rows:auto 1fr auto auto;min-height:430px}
+.ip-who{list-style:none;margin:0;padding:26px 0 10px;display:flex;gap:6px 14px;align-items:flex-start;border-bottom:1px solid var(--rule);min-height:112px;box-sizing:border-box}.ip-who li{flex:0 1 92px;min-width:0;text-align:center;line-height:1.15;color:var(--muted);font-size:max(var(--fs-min,0px),.92rem)}.ip-who .ip-f{width:60px;max-width:100%;margin:0 auto 5px;opacity:.55;transform-origin:50% 100%;transition:transform .3s,opacity .3s}
+.ip-who li.on{color:var(--ink);font-weight:600}.ip-who li.on .ip-f{opacity:1;transform:scale(1.36)}.ip-who li.nxt .ip-f{opacity:.85}html[data-calm] .ip-f{transition:none}@media (prefers-reduced-motion:reduce){.ip-who .ip-f{transition:none}}
+.ip-line{padding:16px 0;outline:none}.ip-line p{margin:0;font-family:var(--f-poster);font-size:clamp(1.3rem,2.3vw,1.85rem);line-height:1.4;max-width:none}.ip-line.long p{font-size:1.16rem;line-height:1.55}.ip-line i,.ip-r i{font-family:var(--f-body);font-size:.82em;color:var(--muted)}
+.ip-line.mine p{color:var(--port)}.ip-hid{width:100%;min-height:120px;border:1.5px dashed var(--rule-2);background:none;color:var(--ink);font:italic 1.15rem var(--f-body);cursor:pointer}.ip-hid:hover{border-color:var(--ink)}
+.ip-nx{margin:0 0 10px;color:var(--muted)}.ip-nx b{color:var(--ink)}.ip-b{align-items:center;margin:0}.ip-c{margin-left:auto;font-style:italic;color:var(--muted)}
+.ip-try{border-top:1px solid var(--rule-2);padding-top:10px;margin:16px 0 0}.ip-try p{max-width:72ch}.ip-all{margin:0 0 14px;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}.ip-all>summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-family:var(--f-poster);font-size:1.15rem}
+.ip-r{display:grid;grid-template-columns:9em minmax(0,68ch);gap:4px 18px;padding:5px 0}.ip-r p{margin:0;line-height:1.5}.ip-r.nar{color:var(--muted)}
+@media (min-width:900px){.ip{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}}
+@media (max-width:640px){.ip-r{grid-template-columns:minmax(0,1fr)}.ip-s{padding:14px 16px;min-height:0}.ip-l{order:2}.ip-who{gap:4px 8px;padding-top:18px;position:relative;padding-bottom:36px}.ip-who li{flex-basis:50px}.ip-who .ip-f{width:42px}.ip-who li>span:last-child{position:absolute;left:0;bottom:8px;font-size:1.05rem;visibility:hidden}.ip-who li.on>span:last-child{visibility:visible}}
+@media print{html[data-printing="parts"] .ip-all{border:0}html[data-printing="parts"] .ip-all>summary{display:none!important}html[data-printing="parts"] .ip-r{grid-template-columns:50mm 1fr;font-size:10pt;line-height:1.3;color:#000;break-inside:avoid;padding:.7mm 0}html[data-printing="parts"] .ip-r p{font-size:10pt;line-height:1.3}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -9532,6 +9548,8 @@ const HELP=[
 "By the fireside, under Test soon, is for a parent, carer or friend who has never read the novella. It gives them questions to read out, ideas to tap when they hear them, and what to listen for in the answer to a harder question. Then the chairs swap, and the pupil asks. Sheets to print has the same questions on one side of A4, which suits a parents’ evening."]},
 {id:"sheets",g:"Teaching with it",title:"Sheets to print",go:"sheets",body:[
 "Nine kinds of worksheet, made from the guide itself: one for each lesson, a stave moment by moment, extracts with numbered lines, plans, quizzes with the answers upside down, and more. Each is shown as it will print on A4."]},
+{id:"parts",g:"Teaching with it",title:"Read it in parts",go:"parts",body:[
+"Nine scenes set out as a script, in Dickens’s own words. Give out the parts, press Next line, and the board shows who speaks now and who is next. Choose My part to hide your own lines and say them from memory. Each scene has something to try in two ways, and prints as a script."]},
 {id:"homework",g:"Teaching with it",title:"Homework to set",go:"homework",body:[
 "Eighteen tasks: three lengths for each stave, and three on answering a question. Each is a note to copy or to print four to a page, and each comes with a one-minute question for the start of the next lesson, so nothing has to be collected."]},
 {id:"classwords",g:"Teaching with it",title:"Class words",go:"games.class",body:[
@@ -10404,6 +10422,31 @@ const PAINTER={
 "5.5":{at:[[180,44,26]],pick:["The time on the clock","The poker in Bob’s hand","Scrooge’s smile","The coal-scuttle"],hint:"Why is Bob worried?",truth:"Bob is late. It is well past nine.",
  q:["“He was full eighteen minutes and a half behind his time.”","“I’ll raise your salary”","“The clock struck nine.”"],why:"Counting the half minute is just what the old Scrooge would do, so Bob believes it. Then the joke turns into a pay rise."}
 };
+
+/* READ IT IN PARTS (#parts): nine scenes to read aloud. m: the moment; from and to: paragraphs of that stave as the reader numbers them (the first is 1);
+   who: one letter for each paragraph that has speech in it, in order ("-" where the marks are the narrator's own). cast: letter to [name, portrait].
+   try: something to do twice, in two ways, and what to listen for. The words come from the novella itself; the narrator has everything else.
+   The journey checks that the letters and the paragraphs match, and that they agree with every “said Scrooge” in the text. */
+const PLAYSCRIPT=[
+{id:"uncle",m:"1.2",t:"A merry Christmas, uncle!",from:12,to:43,who:"FSFSFSFSFSFSFSFFSFSFSFSFSFSS",cast:{S:["Scrooge","scrooge"],F:["Fred","fred"]},
+ try:["Scrooge says “Good afternoon” again and again. Say it louder each time. Then do it again, and say it more quietly each time.","Which Scrooge is colder? Fred has to stay cheerful through both."]},
+{id:"collectors",m:"1.3",t:"Are there no prisons?",from:44,to:65,who:"GSG-GSGSGSGSGSGSGSGS",cast:{S:["Scrooge","scrooge"],G:["The gentleman","collectors"]},
+ try:["Ask “Are there no prisons?” as if you want to know. Then ask it as if you have said it many times before.","The words do not change. Listen to what happens to the gentleman’s pauses."]},
+{id:"ghost",m:"1.5",t:"I wear the chain I forged in life",from:100,to:148,who:"SMSMSMSMSMSMSMSSMSMSSMSMSMMSMSMSMSMSMSM",own:{104:[2]},cast:{S:["Scrooge","scrooge"],M:["Marley’s Ghost","marley"]},
+ try:["Let Scrooge joke bravely all the way to “gravy than of grave”. Then do it with a shake in the voice.","The narrator says why he jokes. Which voice agrees with the narrator?"]},
+{id:"belle",m:"2.5",t:"Another idol has displaced me",from:111,to:131,who:"BSBSBSSBSBSBSBSBB",cast:{B:["Belle","belle"],S:["Scrooge, as a young man","scrooge"]},
+ try:["Read Belle as angry. Then read her as sorry.","Look at the narrator’s words for her: “softly”, “gently”. Dickens has told you which it is."]},
+{id:"toast",m:"3.3",t:"The Founder of the Feast",from:65,to:83,who:"BTSPSPPBCBCBC",cast:{B:["Bob Cratchit","bob"],T:["Tiny Tim","tim"],C:["Mrs Cratchit","mrsc"],S:["Scrooge","scrooge"],P:["The Ghost of Christmas Present","present"]},
+ try:["Let Mrs Cratchit be funny. Then let her mean every word.","Bob answers with “My dear” both times. How much can he do with two words?"]},
+{id:"children",m:"3.6",t:"Beware this boy",from:137,to:147,who:"SPPSPSP",cast:{S:["Scrooge","scrooge"],P:["The Ghost of Christmas Present","present"]},
+ try:["The Spirit asks “Are there no prisons?” Shout it. Then say it exactly as Scrooge did in Stave 1.","One reading is that the second is worse, because Scrooge hears himself."]},
+{id:"joe",m:"4.3",t:"Open the bundle, Joe",from:44,to:77,who:"WJWDWDWDWDWJJWJWJWJWJWJWJWWS",cast:{W:["The charwoman","charwoman"],J:["Old Joe","joe"],D:["Mrs Dilber",""],S:["Scrooge","scrooge"]},
+ try:["Play it for laughs. Then play it again, with somebody lying still in the middle of the room.","They never say his name. When does your class guess it?"]},
+{id:"turkey",m:"5.2",t:"What’s to-day?",from:13,to:29,who:"SBSBSBSBSBSBSBSS",cast:{S:["Scrooge","scrooge"],B:["The boy","boy"]},
+ try:["Read it as fast as you can. Then let the boy be suspicious of every question.","In Stave 1 a boy ran away from Scrooge. Should this one know who he is?"]},
+{id:"salary",m:"5.5",t:"Bob is late",from:60,to:69,who:"SBSBSS",cast:{S:["Scrooge","scrooge"],B:["Bob Cratchit","bob"]},
+ try:["Hide the joke until “raise your salary”. Then let Scrooge nearly laugh on every line.","If we can hear the joke, we are on Scrooge’s side. If we cannot, we are on Bob’s."]}
+];
 
 /* The moments of each stave, numbered as Hereafter numbers its scenes (1.1, 1.2 …). find: the start of the paragraph in
    TEXT (text.js) where the moment begins; the engine places every bank quotation in its moment by where it falls in
@@ -13783,7 +13826,7 @@ const TABS=[
  [["exam","Exam room","Marks, past questions, decoder and models"],["extract","Extract","A real extract, then the essay, against the clock"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
-const TABOF={word:"trace",critics:"ideas",lesson:"classroom",sheets:"classroom",homework:"classroom",recap:"play",letter:"book",with:"read",act:"play",lantern:"play",allyear:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon",fireside:"soon"};
+const TABOF={word:"trace",critics:"ideas",lesson:"classroom",sheets:"classroom",homework:"classroom",parts:"classroom",recap:"play",letter:"book",with:"read",act:"play",lantern:"play",allyear:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon",fireside:"soon"};
 const ABOUT_LINKS=[["edna","Topper’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the novella, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -13828,7 +13871,7 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",critics:"",lesson:"",sheets:"",homework:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",allyear:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",clock:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",fireside:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SECTION={home:"",critics:"",lesson:"",sheets:"",homework:"",parts:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",allyear:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",clock:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",fireside:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"Timeline",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
@@ -13843,7 +13886,7 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",homework:"Homework to set",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",allyear:"All the year",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",fireside:"By the fireside",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",homework:"Homework to set",parts:"Read it in parts",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",allyear:"All the year",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",fireside:"By the fireside",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="read")return "Read "+actLabel(r.a||1);
@@ -14743,7 +14786,7 @@ VIEWS.read=(a,b)=>{
     <div class="rd-tools">
      <span class="seg" role="group" aria-label="How the text is laid out">${segBtns("rdPg",pg?"pages":"scroll",[["pages","Pages"],["scroll","Scroll"]])}</span>
      ${"speechSynthesis" in window?`<button type="button" class="tog" data-act="rdAloud" data-egg="aloud" aria-pressed="false">Read aloud</button>`:""}
-     <button type="button" class="tog" data-go="with.${t.n}.${k+1}">Read with me</button>
+     <button type="button" class="tog" data-go="with.${t.n}.${k+1}">Read with me</button>${typeof ipFor==="function"&&ipFor(ref)?`<button type="button" class="tog" data-go="parts.${ipFor(ref).id}">In parts</button>`:""}
      <details class="rd-opt"${V.rdOpt?" open":""}><summary>Options</summary><div>
       <span class="lab" id="rd-gl">Hard words</span><span class="seg" role="group" aria-labelledby="rd-gl">${segBtns("rdGl",gl,[["tap","Tap"],["margin","Beside"],["off","Off"]])}</span>
       <span class="lab" id="rd-hl">Mark</span><span class="seg" role="group" aria-labelledby="rd-hl">${segBtns("rdHl",hl,[["bank","Lines to know"],["speech","Speech"]])}</span>
@@ -15747,7 +15790,7 @@ ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("fl
 /* printing: html[data-printing=<what>] shows only what is marked data-print=<what> (src/styles/00-engine.css) */
 /* the mark comes off when the browser says that it has finished: on an iPad print() comes back at once, before the page is drawn for paper */
 let PRT_T=0;const prtOff=()=>{clearTimeout(PRT_T);delete R.dataset.printing};
-ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";save();clearTimeout(PRT_T);PRT_T=setTimeout(prtOff,60000);setTimeout(()=>{try{window.print()}catch(e){prtOff();toast("Printing is not available here. Use your browser’s print option.")}},50)};
+ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";for(let d=$(`#main [data-print="${R.dataset.printing}"]`);d;d=d.parentElement)if(d.tagName==="DETAILS")d.open=true;save();clearTimeout(PRT_T);PRT_T=setTimeout(prtOff,60000);setTimeout(()=>{try{window.print()}catch(e){prtOff();toast("Printing is not available here. Use your browser’s print option.")}},50)};
 /* Ctrl+P on a page with one thing to print does what its Print button does */
 window.addEventListener("beforeprint",()=>{if(R.dataset.printing)return;const w=[...new Set($$('#main [data-act="printPage"][data-what]').map(b=>b.dataset.what))];
   if(w.length===1&&$(`#main .view>[data-print="${w[0]}"]`))R.dataset.printing=w[0];
@@ -18876,6 +18919,48 @@ ACT.hkGo=b=>go("homework."+b.dataset.k+"."+(ROUTE.b||0));ACT.hkSize=b=>go("homew
 ACT.hkCopy=()=>{const h=HWK.find(x=>x.n===ROUTE.a)||HWK[0];copyText(hkText(h,h.sets[Math.min(2,+ROUTE.b||0)]))};
 /* a way in from Classroom, beside A whole lesson */
 {const _c=VIEWS.classroom;VIEWS.classroom=(a,b)=>_c(a,b).replace(/(<div class="ls-ws">[\s\S]*?)(<\/div><\/div><div class="row cls-tools">)/,(m,x,y)=>x+(HWK.length?goBtn("homework","Homework to set","sm"):"")+y)}
+/* ================= READ IT IN PARTS =================
+   #parts.<scene>   a scene of the novella as a script for a class: who speaks now, their words, and who is next. PLAYSCRIPT (parts-script.js) says who speaks in
+   each paragraph; every word on the page is cut from TEXT here. A short “said Scrooge” stays in the speaker's line, slanted, and is not read out; anything longer is the narrator's.
+   My part hides one person's lines until they are tapped. V.ip holds the place for the visit; nothing is saved. */
+const IPL=typeof PLAYSCRIPT!=="undefined"?PLAYSCRIPT:[];
+const ipFor=ref=>IPL.find(x=>x.m===ref&&frAllowed(+ref[0]));
+const ipName=(x,c)=>c==="N"?"Narrator":x.cast[c][0],ipFace=(x,c)=>c==="N"?personArt("narrator"):x.cast[c][1]?faceArt(x.cast[c][1]):`<b class="ip-in">${esc(x.cast[c][0].replace(/^Mrs? /,"")[0])}</b>`;
+/* a scene as lines: {c: who, h: [[spoken?, text] …], n: paragraph} */
+const ipLines=x=>{if(x._l)return x._l;const T=TXT.find(t=>+t.n===+x.m[0]).p,L=[];let w=0;
+  for(let n=x.from;n<=x.to;n++){const p=T[n-1],own=(x.own||{})[n]||[];let q=0;const bits=p.split(/(“[^”]*”?)/).filter(s=>s.trim()).map(s=>[s[0]==="“"&&!own.includes(q++),s.trim()]);
+    const c=bits.some(b=>/^“/.test(b[1]))?x.who[w++]:"-";if(!c||c==="-"){L.push({c:"N",n,h:[[true,p]]});continue}
+    let run=[];const flush=()=>{if(run.length){L.push({c,n,h:run});run=[]}};
+    bits.forEach((b,i)=>{const len=b[1].split(/\s+/).length;if(b[0]||len<=12)run.push(b);else{flush();L.push({c:"N",n,h:[[true,b[1]]]})}});
+    if(run.length&&!run.some(b=>b[0])&&L.length)L.push({c:"N",n,h:run.map(b=>[true,b[1]])});else flush()}
+  x._w=w;return x._l=L};
+const ipSay=l=>l.h.map(([s,t])=>s?`<span>${esc(t)}</span>`:`<i>${esc(t)}</i>`).join(" ");
+const ipSt=x=>V.ip&&V.ip.k===x.id?V.ip:(V.ip={k:x.id,i:0,me:"",seen:false});
+function ipStage(x){const L=ipLines(x),st=ipSt(x),l=L[st.i],nx=L[st.i+1],mine=st.me===l.c&&!st.seen;
+  return `<ul class="ip-who">${Object.keys(x.cast).concat("N").map(c=>`<li class="${c===l.c?"on":nx&&c===nx.c?"nxt":""}"${c===l.c?` aria-current="true"`:""}><span class="ip-f" aria-hidden="true">${ipFace(x,c)}</span><span>${esc(ipName(x,c))}</span></li>`).join("")}</ul>
+   <div class="ip-line${st.me===l.c?" mine":""}${l.h.map(b=>b[1]).join(" ").length>420?" long":""}" id="ip-line" tabindex="-1" aria-live="polite">${mine?`<button type="button" class="ip-hid" data-act="ipShow">Say it from memory, then tap to check</button>`:`<p>${ipSay(l)}</p>`}</div>
+   <p class="ip-nx">${nx?`Next: <b>${esc(ipName(x,nx.c))}</b>`:"That is the end of the scene."}</p>
+   <div class="row ip-b no-print"><button type="button" class="btn" data-act="ipStep" data-n="-1"${st.i?"":" disabled"}>Back</button><button type="button" class="btn pri" data-act="ipStep" data-n="1">${nx?"Next line":"From the top"}</button><span class="ip-c">${st.i+1} of ${L.length}</span></div>`}
+VIEWS.parts=a=>{const A=IPL.filter(x=>frAllowed(+x.m[0]));if(!A.length)return `${head("Classroom","Read it in parts","")}${empty("Read a stave first")}`;
+  const x=A.find(y=>y.id===a)||A[0],L=ipLines(x),st=ipSt(x),who=Object.keys(x.cast).concat("N"),cnt=c=>L.filter(l=>l.c===c).length,[s,k]=x.m.split(".");
+  return `${head("Classroom","Read it in parts","One reader for each person, and somebody for the narrator. The words are all from the novella. Words in slanted type are not read out.")}
+  <div class="qfc no-print">${qfcRow("Scene",A.map(y=>[y.id,y.t]),x.id,"ipGo")}</div>
+  <div class="ip"><div class="ip-l">${slideArt(s,k,"ip-pic")}
+    <p class="ip-cast"><b>${who.length} readers:</b> ${who.map(c=>`${esc(ipName(x,c))} (${cnt(c)})`).join(", ")}. The number is how many times each one speaks.</p>
+    <label class="qf-f no-print" for="ip-me"><span class="lab">My part (its lines are hidden)</span><select id="ip-me" data-ch="ipMe"><option value="">Show every line</option>${who.map(c=>`<option value="${c}"${st.me===c?" selected":""}>${esc(ipName(x,c))}</option>`).join("")}</select></label>
+    <section class="ip-try"><h3 class="lh">Read it twice</h3><p>${rich(x.try[0],{plain:true})}</p><p class="note">${rich(x.try[1],{plain:true})}</p></section></div>
+   <section class="ip-s" id="ip-s" aria-label="The line to read now">${ipStage(x)}</section></div>
+  <details class="ip-all" data-print="parts"><summary>The whole script</summary><div class="ip-scr"><h3 class="h3">${esc(x.t)}</h3><p class="note">${esc(lpAt(x.m))}. Words in slanted type are not read out.</p>${L.map(l=>`<div class="ip-r${l.c==="N"?" nar":""}"><b>${esc(ipName(x,l.c))}</b><p>${ipSay(l)}</p></div>`).join("")}</div></details>
+  <div class="row no-print"><button type="button" class="btn" data-act="printPage" data-what="parts">Print the script</button>${goBtn("read."+s+"."+x.from,"Read this scene in the novella","sm")}</div>
+  ${nextStep([["A whole lesson","Fifty minutes, ready for the board.",`data-go="lesson.${s}"`],["The reading desk","One line, and three ways to say it.",`data-go="games.desk"`]])}`};
+const ipDraw=()=>{const x=IPL.find(y=>y.id===(V.ip||{}).k),e=$("#ip-s");if(!x||!e)return;e.innerHTML=ipStage(x)};
+ACT.ipGo=b=>go("parts."+b.dataset.k);
+ACT.ipStep=b=>{const x=IPL.find(y=>y.id===V.ip.k),L=ipLines(x),d=+b.dataset.n;V.ip.i=d>0&&V.ip.i>=L.length-1?0:Math.max(0,V.ip.i+d);V.ip.seen=false;const f=document.activeElement===b;ipDraw();if(f){const n=$(`#ip-s [data-n="${d}"]`);if(n&&!n.disabled)n.focus({preventScroll:true})}
+  const r=$("#ip-s").getBoundingClientRect();if(r.top<40||r.top>innerHeight*.6)$("#ip-s").scrollIntoView({block:"center",behavior:S.calm?"auto":"smooth"})};
+ACT.ipShow=()=>{V.ip.seen=true;ipDraw();const e=$("#ip-line");if(e)e.focus({preventScroll:true})};
+CH.ipMe=t=>{V.ip.me=t.value;V.ip.seen=false;ipDraw()};
+document.addEventListener("keydown",e=>{if(ROUTE.v!=="parts"||!/^Arrow(Left|Right)$/.test(e.key)||e.ctrlKey||e.metaKey||e.altKey||document.querySelector("dialog[open]")||(e.target.closest&&e.target.closest("input,textarea,select")))return;const b=$(`#ip-s [data-n="${e.key==="ArrowRight"?1:-1}"]`);if(b&&!b.disabled){e.preventDefault();ACT.ipStep(b)}});
+{const _c=VIEWS.classroom;VIEWS.classroom=(a,b)=>_c(a,b).replace(/(<div class="ls-ws">[\s\S]*?)(<\/div><\/div><div class="row cls-tools">)/,(m,x,y)=>x+(IPL.length?goBtn("parts","Read it in parts","sm"):"")+y)}
 /* ================= THE STORY IN TWO MINUTES =================
    #recap.<stave>: a stave again before a lesson, a test or the next stave. Its slides with one sentence each; then three of its lines with a word
    missing (GAPLINES), one Who said it?, one Which came first? and one True or false. Made from what is already here, a new set every day.
@@ -19039,12 +19124,12 @@ function hearthHTML(){const n=sealsEarned().length,tot=SEALS.length,g=scrGot(),k
   if(typeof ART.hearth!=="function")return "";
   const say=!n?"Bob’s fire is out. Every seal you earn puts a coal on it.":n===1?"One coal, as in Stave 1.":n<tot/2?n+" coals. It is starting to warm the room.":n<tot?n+" coals, and Bob has taken his hands out of his coat.":"Every coal. “Make up the fires”, says Scrooge at last.";
   return `<figure class="hth">${ART.hearth({n,tot,tree:scrapTreeArt()})}<figcaption><b>${say}</b> ${next&&n<tot?`Next: ${esc(next[2].replace(/^./,c=>c.toLowerCase()))}. `:""}<span>${n} of ${tot} coals, ${k} of ${SCR.length} scraps on the tree.${k?"":" The scraps are small pictures tucked into the pages: tap one and it hangs here."}</span></figcaption></figure>`}
-const tocArt=v=>artOf("emblem",v)||artOf("emblem",{lesson:"steps",sheets:"organiser",recap:"play",letter:"quotes"}[v])||artOf("symbol",{homework:"envelope",allyear:"calendar",extract:"lens",letter:"envelope"}[v]||"lantern");
+const tocArt=v=>artOf("emblem",v)||artOf("emblem",{lesson:"steps",sheets:"organiser",recap:"play",letter:"quotes"}[v])||artOf("symbol",{homework:"envelope",parts:"bust",allyear:"calendar",extract:"lens",letter:"envelope"}[v]||"lantern");
 /* the contents: every page under its group, with the teacher's pages in a group of their own, below Practise */
 const TOC_MORE=[[["lantern","Magic lantern","The story in 31 slides"],["recap","Two minutes","Each stave again, then six questions"],["allyear","All the year","What Scrooge did next, month by month"]],[],
   [["pastq","Past questions","Every question since 2017"],["models","Model answers","Paragraphs at different grades"],["essays","Whole essays","Complete answers with notes"]],
   [["letter","A letter from Scrooge","It grows as you read"],["fireside","By the fireside","Questions for somebody at home to ask you"]]];
-const TOC_CLASS=[["lesson","A whole lesson","Fifty minutes, ready for the board"],["sheets","Sheets to print","Worksheets, extracts and quizzes on A4"],["homework","Homework to set","Eighteen notes to copy or print"]];
+const TOC_CLASS=[["lesson","A whole lesson","Fifty minutes, ready for the board"],["sheets","Sheets to print","Worksheets, extracts and quizzes on A4"],["homework","Homework to set","Eighteen notes to copy or print"],["parts","Read it in parts","Nine scenes for a class to read aloud"]];
 const contentsHTML=()=>{const li=([v,l,t])=>`<li><button type="button" class="cat-e" data-go="${v}" title="${esc(t)}">${tocArt(v)?`<span class="cat-em" aria-hidden="true">${tocArt(v)}</span>`:""}<b>${esc(l)}</b></button></li>`,sec=(n,L)=>`<section><h3>${n}</h3><ul>${L.map(li).join("")}</ul></section>`;
   const G=TABS.map((g,i)=>[GROUP_NAMES[i],(i===1?[["steps","Step by step","Five short steps, from the story to a paragraph"]]:[]).concat(g.filter(x=>x[0]!=="classroom"),TOC_MORE[i],i===3?ABOUT_LINKS:[])]);
   G.push(["For a class",TABS[3].filter(x=>x[0]==="classroom").concat(TOC_CLASS)]);return `<nav class="toc" aria-label="Contents">${G.map(x=>sec(...x)).join("")}</nav>`};

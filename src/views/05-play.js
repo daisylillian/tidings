@@ -85,7 +85,7 @@ VIEWS.read=(a,b)=>{
     <div class="rd-tools">
      <span class="seg" role="group" aria-label="How the text is laid out">${segBtns("rdPg",pg?"pages":"scroll",[["pages","Pages"],["scroll","Scroll"]])}</span>
      ${"speechSynthesis" in window?`<button type="button" class="tog" data-act="rdAloud" data-egg="aloud" aria-pressed="false">Read aloud</button>`:""}
-     <button type="button" class="tog" data-go="with.${t.n}.${k+1}">Read with me</button>
+     <button type="button" class="tog" data-go="with.${t.n}.${k+1}">Read with me</button>${typeof ipFor==="function"&&ipFor(ref)?`<button type="button" class="tog" data-go="parts.${ipFor(ref).id}">In parts</button>`:""}
      <details class="rd-opt"${V.rdOpt?" open":""}><summary>Options</summary><div>
       <span class="lab" id="rd-gl">Hard words</span><span class="seg" role="group" aria-labelledby="rd-gl">${segBtns("rdGl",gl,[["tap","Tap"],["margin","Beside"],["off","Off"]])}</span>
       <span class="lab" id="rd-hl">Mark</span><span class="seg" role="group" aria-labelledby="rd-hl">${segBtns("rdHl",hl,[["bank","Lines to know"],["speech","Speech"]])}</span>

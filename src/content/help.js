@@ -90,6 +90,8 @@ const HELP=[
 "By the fireside, under Test soon, is for a parent, carer or friend who has never read the novella. It gives them questions to read out, ideas to tap when they hear them, and what to listen for in the answer to a harder question. Then the chairs swap, and the pupil asks. Sheets to print has the same questions on one side of A4, which suits a parents’ evening."]},
 {id:"sheets",g:"Teaching with it",title:"Sheets to print",go:"sheets",body:[
 "Nine kinds of worksheet, made from the guide itself: one for each lesson, a stave moment by moment, extracts with numbered lines, plans, quizzes with the answers upside down, and more. Each is shown as it will print on A4."]},
+{id:"parts",g:"Teaching with it",title:"Read it in parts",go:"parts",body:[
+"Nine scenes set out as a script, in Dickens’s own words. Give out the parts, press Next line, and the board shows who speaks now and who is next. Choose My part to hide your own lines and say them from memory. Each scene has something to try in two ways, and prints as a script."]},
 {id:"homework",g:"Teaching with it",title:"Homework to set",go:"homework",body:[
 "Eighteen tasks: three lengths for each stave, and three on answering a question. Each is a note to copy or to print four to a page, and each comes with a one-minute question for the start of the next lesson, so nothing has to be collected."]},
 {id:"classwords",g:"Teaching with it",title:"Class words",go:"games.class",body:[

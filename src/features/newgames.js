@@ -119,7 +119,7 @@ ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("fl
 /* printing: html[data-printing=<what>] shows only what is marked data-print=<what> (src/styles/00-engine.css) */
 /* the mark comes off when the browser says that it has finished: on an iPad print() comes back at once, before the page is drawn for paper */
 let PRT_T=0;const prtOff=()=>{clearTimeout(PRT_T);delete R.dataset.printing};
-ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";save();clearTimeout(PRT_T);PRT_T=setTimeout(prtOff,60000);setTimeout(()=>{try{window.print()}catch(e){prtOff();toast("Printing is not available here. Use your browser’s print option.")}},50)};
+ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";for(let d=$(`#main [data-print="${R.dataset.printing}"]`);d;d=d.parentElement)if(d.tagName==="DETAILS")d.open=true;save();clearTimeout(PRT_T);PRT_T=setTimeout(prtOff,60000);setTimeout(()=>{try{window.print()}catch(e){prtOff();toast("Printing is not available here. Use your browser’s print option.")}},50)};
 /* Ctrl+P on a page with one thing to print does what its Print button does */
 window.addEventListener("beforeprint",()=>{if(R.dataset.printing)return;const w=[...new Set($$('#main [data-act="printPage"][data-what]').map(b=>b.dataset.what))];
   if(w.length===1&&$(`#main .view>[data-print="${w[0]}"]`))R.dataset.printing=w[0];

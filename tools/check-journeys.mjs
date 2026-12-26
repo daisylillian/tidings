@@ -1239,6 +1239,20 @@ const JOURNEYS = {
     await page.click('#main [data-act="rdPg"][data-v="scroll"]'); ok(await n(".rd-book") === 0 && await n(".rd-foot") === 1, "Scroll is still there"); await page.reload(); await page.waitForTimeout(400); ok(await n(".rd-book") === 0, "and the choice is kept");
     clean(errors); await ctx.close();
   },
+  async "round thirty-nine: read it in parts"() {
+    const { ctx, page, errors } = await fresh(1280); const t = q => page.textContent("#main " + q), T = Object.fromEntries(C.TEXT.map(x => [x.n, x.p]));
+    /* the script against the novella: one letter for each paragraph with speech, agreeing with every "said Scrooge" */
+    const VERB = "(?:said|cried|asked|returned|replied|growled|muttered|demanded|faltered|observed|pleaded|exclaimed|inquired|repeated|mused)", tags = { Scrooge: /^Scrooge/, "the Ghost": /Ghost/, "the Spirit": /Ghost/, Bob: /^Bob/, "Mrs. Cratchit": /^Mrs Cratchit/, "Mrs. Dilber": /^Mrs Dilber/, "old Joe": /^Old Joe/, Joe: /^Old Joe/, "the boy": /^The boy/, "the nephew": /^Fred/, "the gentleman": /^The gentleman/, "the woman": /^The charwoman/, "Tiny Tim": /^Tiny Tim/ };
+    const wrong = []; for (const x of C.PLAYSCRIPT) { const s = +x.m[0], ps = T[s].map((p, i) => [i + 1, p]).filter(([n, p]) => n >= x.from && n <= x.to && p.includes("“")); if (ps.length !== x.who.length) wrong.push(x.id + " " + ps.length + "/" + x.who.length);
+      ps.forEach(([n, p], i) => { const c = x.who[i]; if (c === "-") return; const nm = (x.cast[c] || [""])[0], out = p.replace(/“[^”]*”?/g, " § "); for (const k in tags) if (new RegExp(`§ (?:the )?(?:${VERB}(?: the)? ${k.replace(/^the /, "").replace(".", "\\.")}|${k.replace(".", "\\.")} ${VERB})\\b(?!’s)`).test(out) && !tags[k].test(nm)) wrong.push(`${x.id} ${n}: ${k} / ${nm}`); }); }
+    ok(!wrong.length, "every line belongs to the person who says it " + wrong.join("; "));
+    const strip = h => h.replace(/\s+/g, " ").trim(), miss = []; for (const x of C.PLAYSCRIPT) { await goto(page, "parts." + x.id); const all = strip(await page.$$eval("#main .ip-r p", p => p.map(q => q.textContent).join(" "))), book = strip(T[+x.m[0]].slice(x.from - 1, x.to).join(" ")); if (all.replace(/ /g, "") !== book.replace(/ /g, "")) miss.push(x.id); } ok(!miss.length, "and nothing of the novella is lost or added " + miss.join(", "));
+    await goto(page, "parts.salary"); await page.click('#main [data-act="ipStep"][data-n="1"]'); const l2 = await t(".ip-line"); await page.keyboard.press("ArrowLeft"); ok(l2 !== await t(".ip-line") && /1 of/.test(await t(".ip-c")), "line by line, with the buttons or the arrow keys");
+    await page.selectOption("#ip-me", "S"); for (let i = 0; i < 20 && !await page.$("#main .ip-hid"); i++) await page.click('#main [data-act="ipStep"][data-n="1"]'); await page.click("#main .ip-hid"); ok(/Hallo/.test(await t(".ip-line")), "My part is hidden until it is tapped"); ok(await noOverflow(page), "no sideways scroll");
+    await page.evaluate(() => { window.print = () => {}; }); await page.click('#main [data-act="printPage"][data-what="parts"]'); await page.emulateMedia({ media: "print" }); await page.waitForTimeout(100); ok(await page.$eval("#main .ip-scr", e => e.getBoundingClientRect().height > 300), "the script prints"); await page.emulateMedia({ media: "screen" });
+    await page.setViewportSize({ width: 390, height: 844 }); await goto(page, "parts.toast"); ok(await noOverflow(page) && await page.$eval("#main .ip-who", e => e.scrollWidth <= e.clientWidth + 12), "six readers fit a phone");
+    clean(errors); await ctx.close();
+  },
   async "round thirty-eight: five readers at one table, and the six sentences in pictures"() {
     const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), t = q => page.textContent("#main " + q);
     await goto(page, "critics"); ok(await n(".cr-table") === 1 && await n(".cr-tabs button") === C.CRITICS.length && await n(".crw") === 1, "five readers, one speaking");
