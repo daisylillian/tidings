@@ -56,6 +56,7 @@ src/features/classword.js
 src/features/moments.js
 src/features/eight.js
 src/features/planpics.js
+src/features/aocheck.js
 src/features/voices.js
 src/features/elbow.js
 src/features/desk.js

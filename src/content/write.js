@@ -1,4 +1,4 @@
-/* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words).
+/* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (paragraphs to practise on).
    Quotations in “ ” must be in the novella. Shapes and timings are advice, not AQA rules. */
 const THESIS={
  frames:[
@@ -56,12 +56,17 @@ const REVISE_TASKS=[
 {k:"cut",h:"Cut it down",t:"Cut ten words that do nothing. Look first at sentences that retell the story.",
  was:"In this part of the story Scrooge is in his office and Bob is in the next room and he is cold because the fire is very small, and this shows that Scrooge is mean.",
  now:"Bob’s tiny fire shows how mean Scrooge is."}];
-/* the scan words (AO check): a scan for evidence of each objective, not a mark */
+/* AO check: paragraphs to practise on */
 const AOCHECK={
- /* a fair paragraph with one thing missing (context), to try the scan on */
- example:"Dickens presents Scrooge as a man who measures out warmth. Bob’s fire is so small that “it looked like one coal”, and the word “one” suggests that Scrooge has counted it. The narrative voice may make the reader laugh first and feel uncomfortable afterwards. By the end of the novella Scrooge tells Bob to “buy another coal-scuttle”, so the same object shows how far he has changed.",
- hedge:["may","might","could","suggests","suggest","perhaps","possibly","seems","one reading","arguably","implies","appears"],
- effect:["suggests","shows","makes","implies","conveys","creates","emphasises","presents","reveals","hints","exposes","undercuts"],
- context:["1843","1840s","Victorian","readers in","Poor Law","workhouse","Malthus","Christian","charity","poverty","society","ragged school","child labour"],
- link:["later","earlier","whereas","similarly","in contrast","however","by the end","at the start","compare","echoes","stave"]
+ /* paragraphs to practise on: jobs and why go sentence by sentence (p point, q evidence, e what the words do, c context, l elsewhere, r tells the story) */
+ examples:[
+ {name:"A clear one",text:"Dickens presents Scrooge as a man who measures out warmth. Bob’s fire is so small that “it looked like one coal”, and the word “one” suggests that Scrooge has counted it. The narrative voice may make the reader laugh first and feel uncomfortable afterwards. By the end of the novella Scrooge tells Bob to “buy another coal-scuttle”, so the same object shows how far he has changed.",
+  jobs:[["p"],["q","e"],["e"],["q","l"]],why:["It has an idea in it: warmth is something he measures.","It quotes, then chooses one word and explains it.","It says how the joke works on us.","It finds the coal again in Stave 5 and says what is different."],
+  say:"There is no context, and it is still a clear paragraph. A fact would earn its place only if it changed how the coal reads."},
+ {name:"The storyteller",text:"Scrooge is in his office on Christmas Eve. Bob is cold, so he tries to get warm at the candle. Then Fred comes in and asks Scrooge to dinner, but he says no. This shows that Scrooge is mean.",
+  jobs:[["r"],["r"],["r"],["p"]],why:["It says where he is.","It is a good moment to choose, but nothing is said about it yet.","It says what happens next.","At last, an idea. It would be better first, with the candle as its evidence."],
+  say:"Everything here is true, and most of it is story. Start with the last sentence, keep the candle, and cut the rest."},
+ {name:"A Grade 9 one",text:"The phrase “surplus population” can be read as Scrooge’s defence: if the poor are an excess, their suffering is somebody else’s problem. Dickens refuses him that comfort. In Stave 3 the Ghost lends the same words to Tiny Tim’s empty place, so the idea is forced to wear a face that Scrooge has begun to care about. The structure, not only the vocabulary, carries the argument: greed lets a man stop seeing, and the book is built to make him see.",
+  jobs:[["p","q","e"],["p"],["l","e"],["p","e"]],why:["Three jobs in one sentence. The phrase, what it does for him, and an argument about it.","Short, and it turns the argument round.","The same words, two staves later. That is structure used as evidence.","It ends on a bigger idea than it began with."],
+  say:"No sentence tells the story, and there is no separate context sentence. The grade is our judgement, not AQA’s."}]
 };

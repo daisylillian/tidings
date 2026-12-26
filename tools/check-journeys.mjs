@@ -235,6 +235,28 @@ const JOURNEYS = {
     await page.keyboard.press("?"); await page.locator("#hp-list .hp-g > summary").nth(4).click(); await page.click('#hp-list [data-go="lesson"]'); await page.waitForTimeout(250);
     ok(!(await page.$("dialog[open]")) && /lesson/.test(page.url()), "a title opens its page"); await goto(page, "lantern.2.2"); ok(!!(await page.$('#main [data-act="sndGo"][data-k="school"]')), "the school slide has its sound"); clean(errors); await ctx.close();
   },
+  async "round fifty-two: the AO check, one sentence at a time"() {
+    const { ctx, page, errors } = await fresh(390); const txt = s => page.textContent("#main " + s), lit = () => page.$$eval("#main .acc .lit", l => l.length);
+    const job = k => page.click(`#main [data-act="acJob"][data-k="${k}"]`), next = () => page.locator('#main .ac-ask [data-act="acAt"]', { hasText: "Next" }).click();
+    await goto(page, "write.check"); await page.click('#main [data-act="acGo"]'); ok(/Write a sentence or two first/.test(await txt(".aocheck")), "an empty box says what to do");
+    for (const [i, x] of C.AOCHECK.examples.entries()) {
+      await page.click(`#main [data-act="acWho"][data-v="${i}"]`);
+      const n = await page.$$eval("#main .ac-s", l => l.length); ok(n === x.jobs.length && n === x.why.length, x.name + ": an answer of ours for each of its " + n + " sentences");
+      for (let j = 0; j < n; j++) { for (const k of x.jobs[j]) await job(k); if (j < n - 1) await next(); }
+      ok(await lit() === new Set(x.jobs.flat().filter(k => k !== "r")).size, x.name + ": a candle for each job done");
+      if (i === 0) ok(/Could a fact help/.test(await txt(".ac-next")) && /3 quotations are word for word/.test(await txt(".ac-facts")), "one thing to do next, and the quotations checked");
+      if (i === 1) ok(/Add a short quotation/.test(await txt(".ac-next")), "the storyteller needs a quotation first");
+      await page.click('#main [data-act="acOurs"]'); ok(/We said:/.test(await txt(".ac-ours")), "our answers, to compare");
+    }
+    ok(!/measures out warmth|surplus/.test(await store(page, "td-u-notes") || ""), "the examples are not saved as the pupil's own");
+    await page.click('#main [data-act="acWho"][data-v="me"]'); await page.fill("#main .aocheck textarea", "Mr. Scrooge is cold inside. He is “as solitary as an oyster” to everyone. Bob is afraid of him."); await page.waitForTimeout(450); await page.click('#main [data-act="acGo"]');
+    ok(await page.$$eval("#main .ac-s", l => l.length) === 3, "Mr. does not end a sentence");
+    await job("p"); await job("r"); ok(await page.$$eval('#main .ac-j [aria-pressed="true"]', l => l.map(b => b.dataset.k).join()) === "r", "a sentence that only tells the story does nothing else"); await job("p"); await next(); await job("q"); await next(); await job("r");
+    ok(/not in the novella in those words. Did you mean .*solitary as an oyster/.test(await txt(".ac-facts")), "a quotation that is nearly right, and the line it is nearly");
+    ok(/Say what the words do/.test(await txt(".ac-next")), "the next step follows from what they said");
+    await page.reload(); await page.waitForTimeout(400); await page.click('#main [data-act="acGo"]'); ok(await lit() === 2, "what they said is kept");
+    ok(await noOverflow(page), "nothing runs off a phone"); clean(errors); await ctx.close();
+  },
   async "step by step: the story, the people and the ideas"() {
     const { ctx, page, errors } = await fresh();
     const S = C.SBS_SPINE || [];
@@ -1162,9 +1184,6 @@ const JOURNEYS = {
     await goto(page, "write.drc"); for (const t of C.REVISE_TASKS) { await page.click(`#main [data-act="drcMove"][data-k="${t.k}"]`); if (!await n(".dc-eg") || /\[\[|\]\]/.test(await txt(".dc-eg"))) ok(false, t.k + ": shown before and after"); }
     const T = page.locator("#main .drc textarea"); await T.nth(0).fill("Dickens shows Scrooge is cold."); await T.nth(1).fill("Dickens suggests Scrooge is cold and afraid."); await page.waitForTimeout(600); await goto(page, "write"); await goto(page, "write.drc");
     ok(await page.$$eval("#main .dc-p ins", l => l.map(e => e.textContent.trim()).join("|")) === "suggests|cold and afraid." || await page.$$eval("#main .dc-p ins", l => l.map(e => e.textContent.trim()).join("|")) === "suggests|and afraid.", "only the words that changed are marked");
-    await goto(page, "write.check"); await page.click('#main [data-act="aoEg"]'); ok(await n(".aw-p mark") > 5 && /No context found/.test(await txt(".ao-list")), "the example is marked, and its missing context is found");
-    ok(!/coal/.test(await store(page, "td-u-notes") || "x") || !/measures out warmth/.test(await store(page, "td-u-notes")), "the example is not saved as the pupil's own");
-    await page.click('#main [data-act="aoEg"]'); await page.fill("#main .aocheck textarea", "Dickens makes the reader sorry for Bob. He is cold."); await page.waitForTimeout(500); await page.click('#main [data-act="aoScan"]'); ok(/No context found/.test(await txt(".ao-list")), "naming Dickens is not counted as context");
     await goto(page, "write.timed"); ok(await n(".tc-wax") === 1, "the fifty minutes are a candle"); await page.click('#main [data-act="tStart"]'); ok(await until(page, () => document.getElementById("timed-tc").dataset.stage === "1"), "and it shows which part you are in");
     clean(errors); await ctx.close();
   },

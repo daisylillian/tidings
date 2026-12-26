@@ -14,9 +14,6 @@
 .dc-eg{border-block:1px solid var(--rule-2);padding:8px 0;margin:0 0 12px}.dc-eg p{margin:4px 0;max-width:none;line-height:1.5}.dc-eg p>b{display:inline-block;min-width:4em;color:var(--port)}
 .drc ins{text-decoration:none;background:color-mix(in srgb,var(--good) 17%,transparent);border-bottom:2px solid var(--good);padding:0 1px}.drc del{color:var(--red);text-decoration-thickness:1.5px}
 .drc-compare>div{border:1px solid var(--rule);background:var(--card);padding:12px 18px}.dc-p{white-space:pre-line;max-width:none}.dc-sum{margin:12px 0 16px}
-/* the AO check: the pupil's paragraph, marked. Each kind has its own line as well as its own colour */
-.aw{border:1px solid var(--rule);background:var(--card);padding:16px 20px;margin:0 0 16px}.aw-p{white-space:pre-line;font-size:1.1rem;line-height:1.85;max-width:72ch;margin:0 0 10px}.aw-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;font-size:.98rem;max-width:none}
-.aw mark{background:none;color:inherit;padding:0 1px;border-bottom:2.5px solid var(--k)}.aw .aw-q{--k:#c08a2a;background:color-mix(in srgb,#c08a2a 16%,transparent)}.aw .aw-h{--k:#4a7fa8;border-bottom-style:dotted}.aw .aw-e{--k:var(--good)}.aw .aw-t{--k:#8a5a9a;border-bottom:4px double var(--k)}.aw .aw-c{--k:var(--red);border-bottom-style:dashed}.aw .aw-l{--k:var(--ink);border-bottom-width:1.5px}
 /* a timed essay: the fifty minutes as one candle on its side */
 .tc{margin:14px 0 6px;padding-top:22px}.tc-wax{position:relative;height:26px;border-bottom:2px solid #8d6a22}
 .tc-wax>i{position:absolute;inset:0;border:1.5px solid #1f2622;border-radius:3px;background:linear-gradient(0deg,rgba(31,38,34,.22),transparent 45%),linear-gradient(90deg,#efe3c4 0 14%,#a3242c 0 94%,#d9c48c 0);clip-path:inset(0 0 0 calc((1 - var(--p,1))*100%))}

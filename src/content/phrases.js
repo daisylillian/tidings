@@ -18,7 +18,7 @@ const PHRASES={
   "Essay planner":"Plan your essay.",
   "Worked examples":"An essay built step by step.",
   "Sentence upgrade":"Make one sentence stronger.",
-  "AO check":"Check which AOs your paragraph meets.",
+  "AO check":"What does each sentence do?",
   "Draft, revise, compare":"Write a paragraph, then improve it.",
   "Find and fix":"Find the mistakes in an answer.",
   "Two questions, one extract":"Choose the lines each question needs.",

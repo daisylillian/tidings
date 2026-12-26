@@ -5012,9 +5012,6 @@ html[data-calm] :is(.ff-slip,.ff-hand,.ff-p,.bf-new){animation:none}html[data-ca
 .dc-eg{border-block:1px solid var(--rule-2);padding:8px 0;margin:0 0 12px}.dc-eg p{margin:4px 0;max-width:none;line-height:1.5}.dc-eg p>b{display:inline-block;min-width:4em;color:var(--port)}
 .drc ins{text-decoration:none;background:color-mix(in srgb,var(--good) 17%,transparent);border-bottom:2px solid var(--good);padding:0 1px}.drc del{color:var(--red);text-decoration-thickness:1.5px}
 .drc-compare>div{border:1px solid var(--rule);background:var(--card);padding:12px 18px}.dc-p{white-space:pre-line;max-width:none}.dc-sum{margin:12px 0 16px}
-/* the AO check: the pupil's paragraph, marked. Each kind has its own line as well as its own colour */
-.aw{border:1px solid var(--rule);background:var(--card);padding:16px 20px;margin:0 0 16px}.aw-p{white-space:pre-line;font-size:1.1rem;line-height:1.85;max-width:72ch;margin:0 0 10px}.aw-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;font-size:.98rem;max-width:none}
-.aw mark{background:none;color:inherit;padding:0 1px;border-bottom:2.5px solid var(--k)}.aw .aw-q{--k:#c08a2a;background:color-mix(in srgb,#c08a2a 16%,transparent)}.aw .aw-h{--k:#4a7fa8;border-bottom-style:dotted}.aw .aw-e{--k:var(--good)}.aw .aw-t{--k:#8a5a9a;border-bottom:4px double var(--k)}.aw .aw-c{--k:var(--red);border-bottom-style:dashed}.aw .aw-l{--k:var(--ink);border-bottom-width:1.5px}
 /* a timed essay: the fifty minutes as one candle on its side */
 .tc{margin:14px 0 6px;padding-top:22px}.tc-wax{position:relative;height:26px;border-bottom:2px solid #8d6a22}
 .tc-wax>i{position:absolute;inset:0;border:1.5px solid #1f2622;border-radius:3px;background:linear-gradient(0deg,rgba(31,38,34,.22),transparent 45%),linear-gradient(90deg,#efe3c4 0 14%,#a3242c 0 94%,#d9c48c 0);clip-path:inset(0 0 0 calc((1 - var(--p,1))*100%))}
@@ -5456,6 +5453,39 @@ dialog#hdlg{color:var(--ink);background:var(--card);background-image:var(--laid)
 .hp-items h4 button{font:inherit;color:var(--red);background:none;border:0;padding:0;min-height:28px;text-align:left;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;cursor:pointer}.hp-items h4 button:hover{text-decoration-thickness:2px}
 .hp-more summary{cursor:pointer;color:var(--muted);min-height:28px}
 .hp-start li>.hp-sp{grid-column:1}.hp-here .hp-items{grid-template-columns:minmax(0,72ch)}.hp-g>summary::before{font-size:1.5rem;width:1.4em}
+
+/* Round fifty-two: the AO check, one sentence at a time */
+.ac{display:grid;gap:24px 44px;align-items:start;margin:6px 0 22px}
+@media (min-width:920px){.ac{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+.ac-who .seg{flex-wrap:wrap}
+.ac-p{background:var(--card);border:1px solid var(--rule-2);padding:18px 22px;margin:0 0 18px;max-width:none;font-size:1.12rem;line-height:1.95}
+.ac-s{display:inline;font:inherit;line-height:inherit;text-align:left;color:inherit;background:none;border:0;border-bottom:2px dotted var(--rule-2);padding:3px 0;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ac-s:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ac-s.did{border-bottom-style:solid;border-bottom-color:var(--good)}
+.ac-s.j-r{border-bottom-color:var(--rule-2);color:var(--muted)}
+.ac-s[aria-pressed="true"]{background:color-mix(in srgb,#e0b04f 30%,transparent)}
+.ac-ask h3{margin:0 0 10px}.ac-ask h3:focus{outline:none}
+.ac-j{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px;margin:0 0 12px}
+.ac-j button{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:center;text-align:left;font:inherit;line-height:1.3;color:var(--ink);background:var(--card);border:1px solid var(--rule-2);padding:8px 12px;cursor:pointer}
+.ac-j button:hover{border-color:var(--ink)}
+.ac-j button[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red);background:color-mix(in srgb,#e0b04f 18%,var(--card))}
+.ac-j b{display:block;font-family:var(--f-poster);font-weight:500;font-size:1.05rem}.ac-j small{display:block;font-size:max(var(--fs-min,0px),.86rem);color:var(--muted)}
+.ac-i svg{display:block;width:38px;height:38px}
+.ac-ours{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0}
+.acc{list-style:none;margin:0 0 14px;padding:14px 8px 10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:#1d2a33;color:#f0e6c8;text-align:center}
+.acc li{margin:0;display:grid;justify-items:center;gap:1px;min-width:0}
+.acc svg{display:block;width:100%;max-width:76px;height:auto;overflow:visible}
+.acc b{font-family:var(--f-poster);font-weight:500;font-size:max(var(--fs-min,0px),.92rem);line-height:1.2}.acc .ao-tag{color:#d9c48f;background:none;border:0;padding:0;font-size:max(var(--fs-min,0px),.8rem)}
+.acc li:not(.lit) b{color:#a9b3b0}
+.acc-w{fill:#efe4c4;stroke:#10181d;stroke-width:1.5}.acc-h{fill:#b98a3c;stroke:#10181d;stroke-width:1.5}.acc-k{stroke:#8b8878;stroke-width:2;fill:none}.acc li:not(.lit) .acc-w{fill:#8f927f}.acc li:not(.lit) .acc-h{fill:#6d6446}
+.acc-f{fill:#ffc64d;stroke:#e98a1c;stroke-width:1.5;transform-box:fill-box;transform-origin:50% 100%;animation:td-flame 2.6s ease-in-out infinite}.acc li:nth-child(2n) .acc-f{animation-delay:-1.1s}.acc-g{fill:#ffd777;opacity:.2}
+html[data-calm] .acc-f{animation:none}@media (prefers-reduced-motion:reduce){.acc-f{animation:none}}
+.ac-one{margin:0;color:var(--red)}.ac-next h4{margin:0 0 6px;font-size:1.3rem}.ac-next p{margin:0 0 8px}
+.ac-stem{font-family:var(--f-poster);font-size:1.12rem;line-height:1.5;background:var(--card);border:1px dashed var(--rule-2);padding:10px 14px}
+.ac-facts{border-top:1px solid var(--rule);padding-top:12px;margin-top:14px}.ac-facts ul{margin:0 0 8px;padding-left:1.2em}.ac-facts li{margin:0 0 4px}
+.ac-say{border-top:1px solid var(--rule);padding-top:12px}
+@media (max-width:640px){.ac-p{padding:14px 14px;font-size:1.05rem}.ac-j{grid-template-columns:1fr}.ac-j button{padding:6px 10px}}
+.acc{align-items:end}.acc li{grid-template-columns:minmax(0,1fr);width:100%}@media (max-width:640px){.acc{padding:12px 4px 8px;gap:2px}.acc b{font-size:max(var(--fs-min,0px),.8rem)}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -11435,7 +11465,7 @@ const PHRASES={
   "Essay planner":"Plan your essay.",
   "Worked examples":"An essay built step by step.",
   "Sentence upgrade":"Make one sentence stronger.",
-  "AO check":"Check which AOs your paragraph meets.",
+  "AO check":"What does each sentence do?",
   "Draft, revise, compare":"Write a paragraph, then improve it.",
   "Find and fix":"Find the mistakes in an answer.",
   "Two questions, one extract":"Choose the lines each question needs.",
@@ -14220,7 +14250,7 @@ const WITHFACT={
 "c-piracy":{m:"3.5",line:"haunt their houses pleasantly",without:"Dickens hopes that people will like his book."}
 };
 
-/* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words).
+/* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (paragraphs to practise on).
    Quotations in “ ” must be in the novella. Shapes and timings are advice, not AQA rules. */
 const THESIS={
  frames:[
@@ -14278,14 +14308,19 @@ const REVISE_TASKS=[
 {k:"cut",h:"Cut it down",t:"Cut ten words that do nothing. Look first at sentences that retell the story.",
  was:"In this part of the story Scrooge is in his office and Bob is in the next room and he is cold because the fire is very small, and this shows that Scrooge is mean.",
  now:"Bob’s tiny fire shows how mean Scrooge is."}];
-/* the scan words (AO check): a scan for evidence of each objective, not a mark */
+/* AO check: paragraphs to practise on */
 const AOCHECK={
- /* a fair paragraph with one thing missing (context), to try the scan on */
- example:"Dickens presents Scrooge as a man who measures out warmth. Bob’s fire is so small that “it looked like one coal”, and the word “one” suggests that Scrooge has counted it. The narrative voice may make the reader laugh first and feel uncomfortable afterwards. By the end of the novella Scrooge tells Bob to “buy another coal-scuttle”, so the same object shows how far he has changed.",
- hedge:["may","might","could","suggests","suggest","perhaps","possibly","seems","one reading","arguably","implies","appears"],
- effect:["suggests","shows","makes","implies","conveys","creates","emphasises","presents","reveals","hints","exposes","undercuts"],
- context:["1843","1840s","Victorian","readers in","Poor Law","workhouse","Malthus","Christian","charity","poverty","society","ragged school","child labour"],
- link:["later","earlier","whereas","similarly","in contrast","however","by the end","at the start","compare","echoes","stave"]
+ /* paragraphs to practise on: jobs and why go sentence by sentence (p point, q evidence, e what the words do, c context, l elsewhere, r tells the story) */
+ examples:[
+ {name:"A clear one",text:"Dickens presents Scrooge as a man who measures out warmth. Bob’s fire is so small that “it looked like one coal”, and the word “one” suggests that Scrooge has counted it. The narrative voice may make the reader laugh first and feel uncomfortable afterwards. By the end of the novella Scrooge tells Bob to “buy another coal-scuttle”, so the same object shows how far he has changed.",
+  jobs:[["p"],["q","e"],["e"],["q","l"]],why:["It has an idea in it: warmth is something he measures.","It quotes, then chooses one word and explains it.","It says how the joke works on us.","It finds the coal again in Stave 5 and says what is different."],
+  say:"There is no context, and it is still a clear paragraph. A fact would earn its place only if it changed how the coal reads."},
+ {name:"The storyteller",text:"Scrooge is in his office on Christmas Eve. Bob is cold, so he tries to get warm at the candle. Then Fred comes in and asks Scrooge to dinner, but he says no. This shows that Scrooge is mean.",
+  jobs:[["r"],["r"],["r"],["p"]],why:["It says where he is.","It is a good moment to choose, but nothing is said about it yet.","It says what happens next.","At last, an idea. It would be better first, with the candle as its evidence."],
+  say:"Everything here is true, and most of it is story. Start with the last sentence, keep the candle, and cut the rest."},
+ {name:"A Grade 9 one",text:"The phrase “surplus population” can be read as Scrooge’s defence: if the poor are an excess, their suffering is somebody else’s problem. Dickens refuses him that comfort. In Stave 3 the Ghost lends the same words to Tiny Tim’s empty place, so the idea is forced to wear a face that Scrooge has begun to care about. The structure, not only the vocabulary, carries the argument: greed lets a man stop seeing, and the book is built to make him see.",
+  jobs:[["p","q","e"],["p"],["l","e"],["p","e"]],why:["Three jobs in one sentence. The phrase, what it does for him, and an argument about it.","Short, and it turns the argument round.","The same words, two staves later. That is structure used as evidence.","It ends on a bigger idea than it began with."],
+  say:"No sentence tells the story, and there is no separate context sentence. The grade is our judgement, not AQA’s."}]
 };
 
 /* Through the year (src/features/year.js): the days a small charm hangs from the masthead. qid is the bank quotation it
@@ -16992,7 +17027,7 @@ ACT.clinicGo=b=>{GS.clinic.i+=+b.dataset.d;rerender()};
 /* ================= VIEW: Write =================
    #write (hub) · write.thesis · write.plan · write.upgrade · write.check · write.drc · write.timed
    Content: THESIS, UPGRADES, REVISE_TASKS, AOCHECK (src/content/write.js). Work saves under U.notes (thesis_text, plan2, up, aocheck, drc, timed).
-   Shapes and timings are labelled advice: they are not AQA rules. The scan in AO check looks for evidence of each objective; it is not a mark. */
+   Shapes and timings are labelled advice: they are not AQA rules. The AO check (features/aocheck.js) asks the pupil what each sentence does; it is not a mark. */
 const wqid=()=>{const q=V.wq||nb("wq")||nb("stepsQ")||(PQL[0]&&PQL[0].id)||(PRL[0]&&PRL[0].id)||"";return PQ(q)?q:((PQL[0]||PRL[0]||{}).id||"")};
 const keepFocus=id=>{rerender();const e=document.getElementById(id);if(e)try{e.focus({preventScroll:true})}catch(x){}};
 /* a question is named by its focus: "2025: the importance of kindness" */
@@ -17003,7 +17038,7 @@ CH.wqSet=t=>{V.wq=t.value;nbSet("wq",t.value);keepFocus(t.id)};
 const qBlock=()=>{const p=PQ(wqid());return p?`<blockquote class="pq-focus"><p class="pq-q">${rich(p.q)}</p></blockquote>`:""};
 const wcount=s=>{s=String(s||"").trim();return s?s.split(/\s+/).length:0};
 const WRITE_CARDS=[["thesis","Thesis builder","Build one sentence that answers the question.",()=>!!THS],["plan","Essay planner","A stance, three paragraphs and a rival reading, for one question.",()=>true],
- ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["open","First sentences","Three ways to begin an answer. Choose the one with somewhere to go.",()=>typeof OPENERS!=="undefined"&&OPENERS.length>0],["leap","Out of the extract","Where to go next in the novella, and how to join the two.",()=>typeof LEAPS!=="undefined"&&LEAPS.length>0],["context","Fold in the context","One fact, three sentences. Which one uses it?",()=>typeof FOLDIN!=="undefined"&&FOLDIN.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
+ ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["open","First sentences","Three ways to begin an answer. Choose the one with somewhere to go.",()=>typeof OPENERS!=="undefined"&&OPENERS.length>0],["leap","Out of the extract","Where to go next in the novella, and how to join the two.",()=>typeof LEAPS!=="undefined"&&LEAPS.length>0],["context","Fold in the context","One fact, three sentences. Which one uses it?",()=>typeof FOLDIN!=="undefined"&&FOLDIN.length>0],["check","AO check","Say what each sentence of your paragraph does. See what is missing.",()=>true],
  ["fix","Find and fix","An answer with mistakes that examiners often report. Find each one, say what is wrong and fix it.",()=>typeof FIXIT!=="undefined"&&FIXIT.length>0],["twoq","Two questions, one extract","The same lines, chosen for two different questions.",()=>typeof TWOQ!=="undefined"&&TWOQ.length>0],
  ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","50-minute practice","Plan, write and check against the clock.",()=>true]];
 const WRITE_GROUPS=[["Plan it","Decide what you think, then choose the moments that prove it.",["thesis","plan","twoq"]],["Write it","See how a paragraph is made, then make your own better.",["worked","open","leap","context","upgrade","drc"]],["Check it","Find what is missing while there is still time to fix it.",["check","fix","timed"]]];
@@ -17095,37 +17130,16 @@ WRITE_VIEWS.upgrade=()=>{
 ACT.upShow=b=>{const u=UPG[GS.upg.i],cur=+nb("up."+u.id)||0,s=+b.dataset.s;nbSet("up."+u.id,cur>=s?s-1:s);save();rerender()};
 ACT.upGo=b=>{GS.upg.i+=+b.dataset.d;rerender()};
 
-/* ---------- AO check: a scan for evidence of each objective, not a mark ---------- */
-/* a word may take a usual ending, but ‘may’ is not found in ‘Mayor’ */
-const AO_END="(?:s|es|d|ed|ing|al|ally|ly|ian|ians|n|ns|[’']s)?(?![a-z])";
+/* ---------- counts in a paragraph, for Draft, revise, compare and the AO check (features/aocheck.js). Never a judgement ---------- */
 function aoScan(text){
-  const t=String(text||""),low=t.toLowerCase(),words=wcount(t),sents=t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
-  const quotes=[...t.matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].map(m=>m[1]);
-  const has=l=>arr(l).filter(w=>new RegExp("(^|[^a-z])"+w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+AO_END,"i").test(low));
-  const terms=termList().map(x=>x.term).filter(x=>x&&!/^(novella|stave|extract|narrative|text)$/i.test(x)&&new RegExp("(^|[^a-z])"+x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+AO_END,"i").test(low));
-  const long=sents.filter(x=>wcount(x)>40).length,lower=sents.filter(x=>/^[a-z]/.test(x)).length;
-  return {words,sents:sents.length,quotes,inBank:quotes.filter(q=>!!bankFind(q)||inText(q)).length,hedge:has(AOC.hedge),effect:has(AOC.effect),ctx:has(AOC.context),link:has(AOC.link),terms,long,lower}}
-WRITE_VIEWS.check=()=>{
-  if(!AOC)return `${head("Write","AO check","")}${empty("The AO check is not written yet")}`;
-  const ex=V.aoEx&&AOC.example,text=ex||nb("aocheck.text")||"",r=V.aoScan?aoScan(text):null;
-  const row=(ao,label,ok,say,fix)=>`<li class="ao-row ${ok?"yes":"not-yet"}"><span class="ao-tag">${ao}</span> <b>${esc(label)}</b>: ${ok?say:fix}</li>`;
-  return `${head("Write","AO check","Paste or type a paragraph and press Scan. It looks for evidence of each objective in your words. It does not give a mark, and it cannot read your ideas.")}
-  <section class="panel flat aocheck">${ex?`<p class="lab">An example to practise on</p>`:`<label class="lab" for="${fid("notes.aocheck.text")}">Your paragraph</label>${ta("notes.aocheck.text","Type or paste a paragraph from your own writing.",8,"Your paragraph")}`}
-   ${ex&&r?awMarks(text,r):""}<div class="row">${ex?"":`<button type="button" class="btn pri" data-act="aoScan">Scan it</button>`}${AOC.example?`<button type="button" class="btn" data-act="aoEg" aria-pressed="${!!ex}">${ex?"Go back to my paragraph":"Try it on an example"}</button>`:""}${goBtn("write.drc","Draft, revise, compare","sm")}</div>
-   ${r?(r.words<8?`<p class="note">That is a little short to scan.</p>`:`<div class="gfb aw-res" role="status">${ex?"":awMarks(text,r)}<p><b>${r.words} words in ${r.sents} sentence${r.sents===1?"":"s"}.</b> A scan for evidence of each objective, not a mark.</p><ul class="ao-list">
-    ${row("AO1","An argument and evidence",r.quotes.length>0&&r.hedge.length>0,`${r.quotes.length} quotation${r.quotes.length===1?"":"s"}${r.inBank?` (${r.inBank} found in the novella)`:""} and a tentative word (${esc(r.hedge.slice(0,3).join(", "))}).`,`${r.quotes.length?"":"No short quotation found in quotation marks. "}${r.hedge.length?"":"No tentative word found (may, suggests, perhaps). "}Both help an examiner see your own argument.`)}
-    ${row("AO2","What the language does",r.effect.length>0&&r.terms.length>0,`${esc(r.effect.slice(0,3).join(", "))} and a named method (${esc(r.terms.slice(0,3).join(", "))}).`,`${r.effect.length?"":"No verb that says what the writing does (suggests, exposes, undercuts). "}${r.terms.length?"":"No method named. A term helps only when it explains an effect."}`)}
-    ${row("AO3","Context that changes the reading",r.ctx.length>0,`context words found (${esc(r.ctx.slice(0,3).join(", "))}). Check each one changes how a line reads.`,"No context found. Ask: what did readers in 1843 know about the poor, the workhouse and Christmas?")}
-    ${row("Link","A link to the whole novella",r.link.length>0,`a linking word (${esc(r.link.slice(0,3).join(", "))}).`,"No link to an earlier or later moment found.")}
-    ${row(aoRows().some(r=>String(r.ao).toUpperCase()==="AO4")?"AO4":"Clear","Accurate writing",r.long===0&&r.lower===0,"no very long sentences and every sentence starts with a capital.",`${r.long?r.long+" sentence"+(r.long===1?"":"s")+" over 40 words. ":""}${r.lower?r.lower+" sentence"+(r.lower===1?"":"s")+" starting with a small letter.":""}`)}</ul>
-    ${r.quotes.length&&r.quotes.length>r.inBank?`<p class="note">${r.quotes.length-r.inBank} quotation${r.quotes.length-r.inBank===1?"":"s"} not found in the novella. Check them against the text.</p>`:""}</div>${nowUse("check")}`):""}</section>`};
-ACT.aoScan=()=>{V.aoScan=true;rerender()};
+  const t=String(text||""),sents=t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
+  return {words:wcount(t),quotes:[...t.matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].map(m=>m[1]),long:sents.filter(x=>wcount(x)>40).length,lower:sents.filter(x=>/^[a-z]/.test(x)).length}}
 
 /* ---------- Draft, revise, compare ---------- */
 WRITE_VIEWS.drc=()=>{
   const qid=wqid(),o=nb("drc."+qid)||{},mv=RVT.find(x=>x.k===o.move);
   const a=o.v1||"",b=o.v2||"";
-  const stat=s=>{const q=[...String(s).matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].length;const sc=aoScan(s);return `${wcount(s)} words · ${q} quotation${q===1?"":"s"} · ${sc.hedge.length} tentative word${sc.hedge.length===1?"":"s"} · ${sc.ctx.length} context word${sc.ctx.length===1?"":"s"}`};
+  const stat=s=>{const q=[...String(s).matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].length;return `${wcount(s)} words · ${q} quotation${q===1?"":"s"}`};
   return `${head("Write","Draft, revise, compare","Write one paragraph. Make it better with one move. Then compare the two, and say what changed.")}
   <section class="panel flat drc"><div class="row">${questionPick("dr-q")}</div>${qBlock()}
    <div class="dc-two"><div class="drc-step"><h3 class="lh">1. Draft</h3><label class="lab" for="${fid("notes.drc."+qid+".v1")}">Your first go</label>${ta("notes.drc."+qid+".v1","One paragraph, in about ten minutes.",6,"Your draft")}</div>
@@ -18875,15 +18889,65 @@ function dcDiff(a,b){const A=String(a).trim().split(/\s+/).slice(0,450),B=String
 /* [[ ]] in REVISE_TASKS holds the words the move added */
 const dcMove=mv=>mv&&mv.now?`<div class="dc-eg"><p><b>Before</b> ${rich(mv.was)}</p><p><b>After</b> ${rich(mv.now).replace(/\[\[/g,"<ins>").replace(/\]\]/g,"</ins>")}</p></div>`:"";
 
-/* ---------- the paragraph with what the scan found marked in it ---------- */
-const AW_K={q:"Quotation",h:"Tentative word",e:"What it does",t:"Method",c:"Context",l:"Link"};
-function awMarks(text,r){const t=String(text),hit=[],esc1=w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-  for(const m of t.matchAll(/[“"«][^”"»]{2,}[”"»]/g))hit.push([m.index,m.index+m[0].length,"q"]);
-  [["h",r.hedge],["t",r.terms],["e",r.effect],["c",r.ctx],["l",r.link]].forEach(([k,l])=>l.forEach(w=>{for(const m of t.matchAll(new RegExp("(^|[^a-z])("+esc1(w)+AO_END+")","gi"))){const s=m.index+m[1].length;hit.push([s,s+m[2].length,k])}}));
-  hit.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);let o="",at=0;const used=new Set();
-  hit.forEach(([s,e,k])=>{if(s<at)return;o+=esc(t.slice(at,s))+`<mark class="aw-${k}">${esc(t.slice(s,e))}</mark>`;used.add(k);at=e});
-  return `<div class="aw"><p class="aw-p">${o+esc(t.slice(at))}</p><p class="aw-key">${Object.keys(AW_K).filter(k=>used.has(k)).map(k=>`<mark class="aw-${k}">${AW_K[k]}</mark>`).join(" ")}</p></div>`}
-ACT.aoEg=()=>{V.aoEx=!V.aoEx;V.aoScan=V.aoEx;rerender();const e=$('[data-act="aoEg"]');if(e)e.focus({preventScroll:true})};
+/* ================= WRITE: AO CHECK =================
+   #write.check. A list of words cannot tell a good paragraph from a weak one, so the pupil does the judging: one sentence at a time, what does it do? Each job done lights a candle (ART.jobCandle).
+   When every sentence has a job there is one thing to do next, and a check of what a page can be sure of: the quotations, very long sentences and capitals.
+   Three paragraphs to practise on (AOCHECK.examples), with our own answers. The pupil's paragraph is U.notes.aocheck.text; its jobs are U.notes.aocheck.j {the sentence: [jobs]}. An example's are in memory only. */
+const AC_JOBS=[["p","My point","Point","AO1","An idea that answers the question","quill"],["q","Evidence","Evidence","AO1","A quotation, or an exact moment","book"],["e","What the words do","Words","AO2","How a word, an image or the order of events works on us","lens"],
+ ["c","Context","Context","AO3","A fact about 1843 that changes the line","workhouse"],["l","Elsewhere in the novella","Elsewhere","AO1","An earlier or a later moment","chain"],["r","Tells the story","","","It says what happens, and nothing more","fiddle"]];
+/* what to do next, most useful first: [heading, what to do, a sentence to start from, where to go] */
+const AC_NEXT={
+ p:["Say what you are arguing","The paragraph has no point of its own yet. Begin with an idea that answers the question.","Dickens presents ___ as ___.",["write.thesis","Thesis builder"]],
+ q:["Add a short quotation","Choose two to five words from the novella and fold them into a sentence of your own.","When Scrooge says “___”, he ___.",["quotes","Find a line"]],
+ e:["Say what the words do","You have the evidence. Now take one word of it and say what it makes a reader think or feel.","The word “___” suggests ___, because ___.",["write.upgrade","Sentence upgrade"]],
+ r:["Cut some of the story","The examiner knows what happens. Turn one of those sentences into evidence for your point, or cross it out.","This matters because ___.",["write.drc","Draft, revise, compare"]],
+ l:["Go somewhere else in the novella","The question asks about the whole novella. Find the same idea earlier or later, and say what has changed.","By Stave 5 the same ___ has become ___.",["write.leap","Out of the extract"]],
+ c:["Could a fact help here?","Not every paragraph needs one. Add context only if it changes how one of your lines reads.","For readers in 1843, ___ would have sounded ___.",["write.context","Fold in the context"]]};
+const AC_EGS=()=>arr(AOC&&AOC.examples);
+const acS=()=>V.ac||(V.ac={who:"me",go:false,i:0,jobs:{},ours:false});
+const acSplit=t=>String(t||"").replace(/\b(Mrs?|Dr|St)\.\s+/g,"$1.\u0001").split(/(?<=[.!?])\s+|(?<=[.!?][”"])\s+(?=[A-Z])/).map(x=>x.replace(/\u0001/g," ").trim()).filter(Boolean);
+const acText=()=>{const s=acS();return s.who==="me"?String(nb("aocheck.text")||""):AC_EGS()[+s.who].text};
+const acJobs=()=>{const s=acS(),j=s.who==="me"?nb("aocheck.j"):s.jobs[s.who];return isObj(j)?j:{}};
+const acOf=t=>arr(acJobs()[t]).filter(k=>AC_JOBS.some(j=>j[0]===k));
+/* the nearest line in the bank to a quotation that is not word for word */
+function acNear(q){const w=NORMQ(q).toLowerCase().match(/[a-z’']+/g)||[];if(w.length<3)return "";let best="",at=.59;QB.forEach(x=>{const b=new Set(NORMQ(x.text).toLowerCase().match(/[a-z’']+/g)||[]),n=w.filter(y=>b.has(y)).length/w.length;if(n>at){at=n;best=x.text}});return best}
+const acCandle=(lit,i)=>`<svg viewBox="0 0 60 120" aria-hidden="true" focusable="false">${lit?`<circle class="acc-g" cx="30" cy="${24+i%2*10}" r="22"/><path class="acc-f" d="M30 ${6+i%2*10}C38 ${18+i%2*10} 38 ${30+i%2*10} 30 ${34+i%2*10}C22 ${30+i%2*10} 22 ${18+i%2*10} 30 ${6+i%2*10}Z"/>`:""}<path class="acc-k" d="M30 ${34+i%2*10}V${42+i%2*10}"/><path class="acc-w" d="M22 ${42+i%2*10}Q30 ${38+i%2*10} 38 ${42+i%2*10}V98H22Z"/><path class="acc-h" d="M12 98H48L42 112H18Z"/></svg>`;
+function acCandles(L){const on=new Set(L.flatMap(acOf));
+  return `<ul class="acc" aria-label="What the paragraph does">${AC_JOBS.slice(0,5).map(([k,,t,ao],i)=>`<li class="${on.has(k)?"lit":""}">${acCandle(on.has(k),i)}<b>${t}</b><span class="ao-tag">${ao}</span><span class="sr">${on.has(k)?"lit":"not lit yet"}</span></li>`).join("")}</ul>`}
+function acFacts(t,L){const r=aoScan(t),bad=r.quotes.filter(q=>!(bankFind(q)||inText(q))&&wcount(q)>1),good=r.quotes.length-bad.length,out=[];
+  if(good)out.push(`${good} quotation${good===1?" is":"s are"} word for word.`);
+  bad.forEach(q=>{const n=acNear(q);out.push(`“${esc(q)}” is not in the novella in those words.${n?` Did you mean “${esc(n)}”?`:" Check it against the text."}`)});
+  if(!r.quotes.length)out.push("There are no quotation marks in it.");
+  if(r.long)out.push(`${r.long} sentence${r.long===1?" is":"s are"} over 40 words. Read ${r.long===1?"it":"them"} aloud: would two sentences be clearer?`);
+  if(r.lower)out.push(`${r.lower} sentence${r.lower===1?" starts":"s start"} with a small letter.`);
+  return `<div class="ac-facts"><h4 class="lh">What this page can check for you</h4><ul>${out.map(x=>`<li>${x}</li>`).join("")}</ul><p class="note">${r.words} words, ${L.length} sentence${L.length===1?"":"s"}. It cannot tell whether the idea is a good one. You can.</p></div>`}
+function acNext(L){const all=L.flatMap(acOf),has=k=>all.includes(k),tell=L.filter(t=>acOf(t).join()==="r").length;
+  const k=!has("p")?"p":!has("q")?"q":!has("e")?"e":tell>1||tell&&L.length<4?"r":!has("l")?"l":!has("c")?"c":"";
+  if(!k)return `<div class="ac-next"><h4 class="ph3">Every candle is lit.</h4><p>Now read it aloud. Does each sentence follow from the one before, and does the last one answer the question?</p><p class="row">${goBtn("write.carry","Carry it on","pri")}</p></div>`;
+  const [h,t,s,g]=AC_NEXT[k];return `<div class="ac-next"><p class="ac-one">One thing to do next</p><h4 class="ph3">${h}</h4><p>${t}</p><p class="ac-stem">${esc(s)}</p><p class="row">${goBtn(g[0],g[1],"sm")}</p></div>`}
+WRITE_VIEWS.check=()=>{
+  const s=acS(),me=s.who==="me",t=acText(),L=acSplit(t),eg=me?null:AC_EGS()[+s.who],go_=(s.go||!me)&&L.length>0;
+  const top=`${head("Write","AO check","Take a paragraph one sentence at a time and say what each one does. A candle is lit for every job.")}
+   <p class="row ac-who"><span class="seg" role="group" aria-label="Which paragraph">${segBtns("acWho",s.who,[["me","My paragraph"]].concat(AC_EGS().map((x,i)=>[String(i),x.name])))}</span></p>`;
+  if(!go_)return `${top}<div class="ac"><section class="ac-l aocheck"><label class="lab" for="${fid("notes.aocheck.text")}">Your paragraph</label>${ta("notes.aocheck.text","Type or paste a paragraph of your own.",9,"Your paragraph")}<p class="row"><button type="button" class="btn pri" data-act="acGo">Go through it</button></p>${s.short?`<p class="note" role="status">Write a sentence or two first. If you have nothing yet, try one of ours.</p>`:""}</section>
+   <section class="ac-r">${acCandles([])}<p class="note">Five jobs that good paragraphs do. One sentence can do two of them, and not every paragraph needs all five.</p></section></div>${nowUse("check")}`;
+  const i=Math.min(s.i,L.length-1),c=L[i],mine=acOf(c),done=L.every(x=>acOf(x).length),ours=eg&&s.ours?arr(eg.jobs):null,nm=k=>AC_JOBS.find(j=>j[0]===k)[1].toLowerCase();
+  const warn=mine.includes("q")&&!/[“"«]/.test(c)?"There is no quotation in this sentence. That is fine if it names an exact moment.":mine.includes("e")&&!/[“"«]/.test(c+(L[i-1]||""))?"Which words? There is no quotation in this sentence or the one before it.":"";
+  return `${top}<div class="ac"><section class="ac-l"><p class="ac-p">${L.map((x,j)=>`<button type="button" class="ac-s${acOf(x).length?" did "+acOf(x).map(k=>"j-"+k).join(" "):""}" data-act="acAt" data-i="${j}" aria-pressed="${j===i}">${esc(x)}</button>`).join(" ")}</p>
+   <div class="ac-ask"><h3 class="ph3" id="ac-h" tabindex="-1">Sentence ${i+1} of ${L.length}. What does it do?</h3><div class="ac-j" role="group" aria-label="Jobs">${AC_JOBS.map(([k,h,,ao,d,pic])=>`<button type="button" data-act="acJob" data-k="${k}" aria-pressed="${mine.includes(k)}"><span class="ac-i" aria-hidden="true">${artOf("symbol",pic)}</span><span><b>${h}</b><small>${d}</small></span></button>`).join("")}</div>
+   ${warn?`<p class="note" role="status">${warn}</p>`:""}
+   ${ours?`<p class="ac-ours" role="status"><b>We said:</b> ${ours[i].map(nm).join(", and ")}. ${esc(arr(eg.why)[i]||"")}</p>`:""}
+   <p class="row">${i?`<button type="button" class="btn" data-act="acAt" data-i="${i-1}">Back</button>`:""}${i<L.length-1?`<button type="button" class="btn${mine.length?" pri":""}" data-act="acAt" data-i="${i+1}">Next sentence</button>`:""}${eg&&done&&!s.ours?`<button type="button" class="btn pri" data-act="acOurs">Compare with our answers</button>`:""}${me?`<button type="button" class="btn" data-act="acEdit">Change my paragraph</button>`:""}</p></div></section>
+   <section class="ac-r">${acCandles(L)}${done?`<div role="status">${acNext(L)}</div>${acFacts(t,L)}${ours&&eg.say?`<p class="ac-say">${rich(eg.say)}</p>`:""}`:`<p class="note">${L.filter(x=>acOf(x).length).length} of ${L.length} sentences done.</p>`}</section></div>${done&&me?nowUse("check"):""}`};
+const acDraw=f=>{const y=scrollY;rerender();scrollTo(0,y);const e=f&&$(f);if(e)e.focus({preventScroll:true})};
+ACT.acGo=()=>{const s=acS();s.short=wcount(acText())<8;s.go=!s.short;s.i=0;acDraw(s.go?"#ac-h":"#main .aocheck textarea")};
+ACT.acEdit=()=>{acS().go=false;acDraw("#main .aocheck textarea")};
+ACT.acWho=b=>{const s=acS();s.who=b.dataset.v;s.i=0;s.ours=false;s.short=false;acDraw(`[data-act="acWho"][data-v="${s.who}"]`)};
+ACT.acAt=b=>{acS().i=+b.dataset.i;acDraw("#ac-h")};
+ACT.acOurs=()=>{const s=acS();s.ours=true;s.i=0;acDraw("#ac-h")};
+/* ‘Tells the story’ is what is left when a sentence does none of the others, so it stands alone */
+ACT.acJob=b=>{const s=acS(),L=acSplit(acText()),c=L[Math.min(s.i,L.length-1)],k=b.dataset.k,o=acJobs(),was=acOf(c),now=was.includes(k)?was.filter(x=>x!==k):k==="r"?["r"]:was.filter(x=>x!=="r").concat(k),n={};
+  L.forEach(x=>{const v=x===c?now:arr(o[x]);if(v.length)n[x]=v});if(s.who==="me"){nbSet("aocheck.j",n);save()}else s.jobs[s.who]=n;acDraw(`[data-act="acJob"][data-k="${k}"]`)};
 /* ================= OTHER VOICES =================
    games.eyes   Another pair of eyes: a moment told by somebody else in the room. Tap what has been made up; the novella backs up the rest.
    #critics.<id> What readers have said: real views from 1844 to 1940, one reader at a time, a line for each side, and which side the pupil takes.

@@ -44,12 +44,3 @@ function dcDiff(a,b){const A=String(a).trim().split(/\s+/).slice(0,450),B=String
 /* [[ ]] in REVISE_TASKS holds the words the move added */
 const dcMove=mv=>mv&&mv.now?`<div class="dc-eg"><p><b>Before</b> ${rich(mv.was)}</p><p><b>After</b> ${rich(mv.now).replace(/\[\[/g,"<ins>").replace(/\]\]/g,"</ins>")}</p></div>`:"";
 
-/* ---------- the paragraph with what the scan found marked in it ---------- */
-const AW_K={q:"Quotation",h:"Tentative word",e:"What it does",t:"Method",c:"Context",l:"Link"};
-function awMarks(text,r){const t=String(text),hit=[],esc1=w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-  for(const m of t.matchAll(/[“"«][^”"»]{2,}[”"»]/g))hit.push([m.index,m.index+m[0].length,"q"]);
-  [["h",r.hedge],["t",r.terms],["e",r.effect],["c",r.ctx],["l",r.link]].forEach(([k,l])=>l.forEach(w=>{for(const m of t.matchAll(new RegExp("(^|[^a-z])("+esc1(w)+AO_END+")","gi"))){const s=m.index+m[1].length;hit.push([s,s+m[2].length,k])}}));
-  hit.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);let o="",at=0;const used=new Set();
-  hit.forEach(([s,e,k])=>{if(s<at)return;o+=esc(t.slice(at,s))+`<mark class="aw-${k}">${esc(t.slice(s,e))}</mark>`;used.add(k);at=e});
-  return `<div class="aw"><p class="aw-p">${o+esc(t.slice(at))}</p><p class="aw-key">${Object.keys(AW_K).filter(k=>used.has(k)).map(k=>`<mark class="aw-${k}">${AW_K[k]}</mark>`).join(" ")}</p></div>`}
-ACT.aoEg=()=>{V.aoEx=!V.aoEx;V.aoScan=V.aoEx;rerender();const e=$('[data-act="aoEg"]');if(e)e.focus({preventScroll:true})};
