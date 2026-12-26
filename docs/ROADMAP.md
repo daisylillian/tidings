@@ -164,6 +164,9 @@
 - ✓ Paragraphs to practise on, with our answers to compare (version 88)
 - ✓ What is it doing? as a class board and a printed sheet: the job each sentence does in a paragraph (version 89)
 - ✓ A good fit (`#games.fit`): one word too loose, one too tight, one that fits, tried on like a coat; the words are on each character’s page (version 90)
+- ✓ Mark the extract (`#pencil`): six marks on each of five AQA extracts, one at a time, with the thought behind each; then the pupil marks it and compares (version 91)
+- ✓ What would you underline?, a class board, and an extract already marked, to print (version 91)
+- ✓ The accessibility check visits every page; it had been stopping at 120 (version 91)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
