@@ -58,6 +58,8 @@ const HELP=[
 "Fred’s party has games for two or more people: Yes and No, How, When and Where, Blind man’s buff and Topper’s forfeits. In Fifteen shillings a week you do Bob’s shopping for three weeks. The story as a carol and The Twelfth-cake are there for the season, and all year."]},
 {id:"eight",g:"Revision and the exam",title:"Eight for the tree",go:"games.eight",body:[
 "You cannot learn every quotation, so choose eight that work hard. Each past question is a candle on the tree. It half lights when one of your lines answers it, and burns when you have two from different staves. Then test your eight on a question."]},
+{id:"carry",g:"Revision and the exam",title:"Carry it on",go:"write.carry",body:[
+"An essay in five sentences for every past question. The opening and the first paragraph are given. You choose how the next two paragraphs begin and how the essay ends, so that each sentence grows out of the one before. Then you write five of your own."]},
 {id:"leap",g:"Revision and the exam",title:"Out of the extract",go:"write.leap",body:[
 "The question asks about the extract and about the whole novella. Start from a line in an extract, choose the best place to go next, and see how one sentence joins the two."]},
 {id:"dark",g:"Revision and the exam",title:"Slides in the dark",go:"games.dark",body:[

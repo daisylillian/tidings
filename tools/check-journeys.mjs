@@ -1222,6 +1222,16 @@ const JOURNEYS = {
     await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
     await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
   },
+  async "round twenty-seven: carry it on, an essay in five sentences"() {
+    const { ctx, page, errors } = await fresh(1280); const n = s => page.$$eval("#main " + s, l => l.length); const ans = k => page.click(`#main [data-act="cyPick"][data-k="${k}"]`);
+    await goto(page, "write"); await page.click('#main .wcard[data-go="write.carry"]'); await page.waitForSelector("#main .cy"); ok(await n(".cy-s li") === 2 && await n(".fd-o") === 3, "the opening and first paragraph are given, and three ways on");
+    await ans(0); ok(await n(".fd-o.right") === 1 && await n(".fd-o b") === 3, "each of the three is named, with a reason"); await page.click('#main [data-act="cyOn"]'); ok(await n(".cy-s li") === 3, "the essay grows");
+    await ans(1); await page.click('#main [data-act="cyOn"]'); await ans(0); await page.click('#main [data-act="cyOn"]'); ok(await n(".cy-s li") === 5 && /2 of the 3/.test(await page.textContent("#main .cy")), "five sentences to read together");
+    await page.fill("#main .cy textarea", "Dickens suggests that kindness has a cost."); await page.waitForTimeout(450); ok(/has a cost/.test(await store(page, "td-u-notes")), "five of the pupil’s own are kept");
+    const qs = await page.$$eval("#cy-q option", l => l.length); ok(qs === 10, "all ten questions"); let bad = 0;
+    for (let i = 0; i < qs; i++) { await page.selectOption("#cy-q", String(i)); for (let k = 0; k < 3; k++) { await ans(0); await page.click('#main [data-act="cyOn"]'); } if (await n(".cy-s li") !== 5 || await n(".cy-s .lp-j") < 3 || /[{}]/.test(await page.textContent("#main .cy-s"))) bad++; } ok(!bad, "and each can be carried to the end");
+    await page.click('[data-act="setShow"][data-v="3"]'); await page.selectOption("#cy-q", "0"); ok(await n(".fd-o") === 0 && await n(".cy textarea") === 1, "at Stretch, write yours first"); await page.click('#main [data-act="cyShow"]'); ok(await n(".fd-o") === 3, "then see three"); clean(errors); await ctx.close();
+  },
   async "nothing is wider than the narrowest phone"() {
     const { ctx, page, errors } = await fresh(320); const wide = [];
     await goto(page, "games"); const games = await page.$$eval('#main [data-go^="games."]', l => l.map(e => e.dataset.go)); await goto(page, "write"); const write = await page.$$eval('#main [data-go^="write."]', l => l.map(e => e.dataset.go));
