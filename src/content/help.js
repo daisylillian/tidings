@@ -85,7 +85,7 @@ const HELP=[
 "Somebody has painted the lantern slides from memory and got one thing wrong on each. Tap what is wrong, or choose from a list. Then pick the line that proves it, and see why that small thing matters. It is good practice for the exam, where every point needs a detail to prove it."]},
 {id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
 "One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
-{id:"crier",g:"Finding your way",title:"Read this page to me",go:"act.1",body:[
+{id:"crier",g:"Finding your way, and comfort",title:"Read this page to me",go:"act.1",body:[
 "Near the top of most pages there is a button with a bell on it. Press it, and the crier reads the page aloud. Each word lights up as he says it, so you can follow with your eyes. Pause him, send him back a paragraph, or slow him down. Tap any paragraph to hear that one. He leaves out closed sections and covered answers, so open what you want to hear. The voice comes from your own browser, and in Read he does the same with the novella."]},
 {id:"moment",g:"Teaching with it",title:"A moment on the board",go:"classroom",body:[
 "In Classroom, Freeze frame gives a group one second of the story to build with their bodies: a part for everybody, a question for whoever is tapped on the shoulder, and one thing to change. What comes next? puts a step of an essay on the board for a show of hands.",
@@ -101,7 +101,7 @@ const HELP=[
 "Nine scenes set out as a script, in Dickens’s own words. Give out the parts, press Next line, and the board shows who speaks now and who is next. Choose My part to hide your own lines and say them from memory. Each scene has something to try in two ways, and prints as a script."]},
 {id:"listen",g:"The novella and its people",title:"Listen and answer",go:"listen",body:[
 "Ten questions read aloud by your browser’s own voice, with time to think and then the answer. There is nothing to press, so it works on a bus or on a walk, as long as the page stays open and the sound is up. Choose what to ask, which stave and how long to think. Tap I knew it and the lamp at that stop burns brighter."]},
-{id:"start",g:"The novella and its people",title:"Find your place",go:"start",body:[
+{id:"yourplace",g:"The novella and its people",title:"Find your place",go:"start",body:[
 "Ten questions, two on each of five parts: the story, the people, the writing, the world of 1843 and the exam. Five carol singers hold a lantern each, and a lantern burns bright when the answers are right. At the end you see which part to start on, one place to go for each, and how much of the guide to show. If you are not sure of an answer, say so. The last result is kept in this browser."]},
 {id:"homework",g:"Teaching with it",title:"Homework to set",go:"homework",body:[
 "Eighteen tasks: three lengths for each stave, and three on answering a question. Each is a note to copy or to print four to a page, and each comes with a one-minute question for the start of the next lesson, so nothing has to be collected."]},

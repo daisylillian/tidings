@@ -221,6 +221,20 @@ const JOURNEYS = {
     ok(await page.$$eval(".tt-b.on", s => s.length) === 1 && /Found/.test(await page.textContent("#tt-c")) && /fifteen copies/.test(await page.textContent("#tt-c")), "a found secret hangs on the tree and tells you what it means");
     ok(await noOverflow(page), "nothing runs off a phone"); clean(errors); await ctx.close();
   },
+  async "round fifty-one: How to use, and Back"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "games.wind"); await until(page, () => /wind/i.test(document.querySelector("#main").textContent)); await page.keyboard.press("?");
+    ok(/The page you are on/.test(await page.textContent("#hdlg")) && /Against the wind/.test(await page.textContent(".hp-here")), "How to use starts with the page you are on");
+    ok(await page.$$eval("#hp-list .hp-ip", s => s.every(x => x.querySelector("svg"))), "every item has a picture");
+    ok(new Set(C.HELP.map(x => x.id)).size === C.HELP.length, "no two help items share an id");
+    ok(await page.evaluate(() => { const d = document.querySelector("#hdlg"); return d.scrollWidth <= d.clientWidth + 1; }), "it fits a phone");
+    await page.goBack(); await page.waitForTimeout(250);
+    ok(!(await page.$("dialog[open]")), "Back closes it instead of leaving it over the last page");
+    await goto(page, "quotes"); await page.locator('#main [data-act="explode"]').first().click(); ok(!!(await page.$("#dlg[open]")), "a line explodes");
+    await page.goBack(); await page.waitForTimeout(250); ok(!(await page.$("dialog[open]")), "Back closes an explosion too");
+    await page.keyboard.press("?"); await page.locator("#hp-list .hp-g > summary").nth(4).click(); await page.click('#hp-list [data-go="lesson"]'); await page.waitForTimeout(250);
+    ok(!(await page.$("dialog[open]")) && /lesson/.test(page.url()), "a title opens its page"); await goto(page, "lantern.2.2"); ok(!!(await page.$('#main [data-act="sndGo"][data-k="school"]')), "the school slide has its sound"); clean(errors); await ctx.close();
+  },
   async "step by step: the story, the people and the ideas"() {
     const { ctx, page, errors } = await fresh();
     const S = C.SBS_SPINE || [];

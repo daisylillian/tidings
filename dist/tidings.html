@@ -5438,6 +5438,25 @@ html[data-calm] .sbten-b.bad{animation:none}@media (prefers-reduced-motion:reduc
 html[data-calm] .tts-g{animation:none}
 @media (prefers-reduced-motion:reduce){.tts-g{animation:none}}
 
+/* Round fifty-one: How to use, with pictures */
+dialog#hdlg{color:var(--ink);background:var(--card);background-image:var(--laid);border:1px solid var(--rule-2);outline:1px solid var(--rule);outline-offset:-8px;border-radius:2px;padding:26px 30px 22px;max-width:min(1080px,calc(100vw - 24px))}
+@media (max-width:640px){dialog#hdlg{padding:18px 16px 16px;outline-offset:-5px}}
+#hdlg .h2s{font-family:var(--f-poster);font-weight:500;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:0}
+.hp-start li{background:transparent;border:0;padding:0;grid-template-columns:76px minmax(0,1fr);gap:4px 16px}
+.hp-sp{grid-column:1;grid-row:1 / span 3;width:76px}.hp-sp svg{display:block;width:76px;height:76px}.hp-start li>:not(.hp-sp){grid-column:2}
+.hp-start b{font-family:var(--f-poster);color:var(--ink);font-size:1.18rem}
+.hp-here{margin:0 0 20px;padding:14px 0 16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.hp-here h3{margin:0 0 8px}
+.hp-g{max-width:none}.hp-g>summary{align-items:center;gap:14px;min-height:60px;font-family:var(--f-poster)}.hp-g>summary::before{order:9;margin-left:auto;text-align:center}
+.hp-gp svg{display:block;width:40px;height:40px}
+.hp-items{list-style:none;padding:0;margin:4px 0 22px;gap:18px 40px;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}
+.hp-items>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-content:start;padding:0}
+.hp-ip{grid-row:1 / span 9}.hp-ip svg{display:block;width:44px;height:auto}
+.hp-items>li>:not(.hp-ip){grid-column:2}
+.hp-items h4{margin:0 0 3px;font-family:var(--f-poster);font-weight:500;font-size:1.1rem;line-height:1.3}
+.hp-items h4 button{font:inherit;color:var(--red);background:none;border:0;padding:0;min-height:28px;text-align:left;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;cursor:pointer}.hp-items h4 button:hover{text-decoration-thickness:2px}
+.hp-more summary{cursor:pointer;color:var(--muted);min-height:28px}
+.hp-start li>.hp-sp{grid-column:1}.hp-here .hp-items{grid-template-columns:minmax(0,72ch)}.hp-g>summary::before{font-size:1.5rem;width:1.4em}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -9967,7 +9986,7 @@ const HELP=[
 "Somebody has painted the lantern slides from memory and got one thing wrong on each. Tap what is wrong, or choose from a list. Then pick the line that proves it, and see why that small thing matters. It is good practice for the exam, where every point needs a detail to prove it."]},
 {id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
 "One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
-{id:"crier",g:"Finding your way",title:"Read this page to me",go:"act.1",body:[
+{id:"crier",g:"Finding your way, and comfort",title:"Read this page to me",go:"act.1",body:[
 "Near the top of most pages there is a button with a bell on it. Press it, and the crier reads the page aloud. Each word lights up as he says it, so you can follow with your eyes. Pause him, send him back a paragraph, or slow him down. Tap any paragraph to hear that one. He leaves out closed sections and covered answers, so open what you want to hear. The voice comes from your own browser, and in Read he does the same with the novella."]},
 {id:"moment",g:"Teaching with it",title:"A moment on the board",go:"classroom",body:[
 "In Classroom, Freeze frame gives a group one second of the story to build with their bodies: a part for everybody, a question for whoever is tapped on the shoulder, and one thing to change. What comes next? puts a step of an essay on the board for a show of hands.",
@@ -9983,7 +10002,7 @@ const HELP=[
 "Nine scenes set out as a script, in Dickens’s own words. Give out the parts, press Next line, and the board shows who speaks now and who is next. Choose My part to hide your own lines and say them from memory. Each scene has something to try in two ways, and prints as a script."]},
 {id:"listen",g:"The novella and its people",title:"Listen and answer",go:"listen",body:[
 "Ten questions read aloud by your browser’s own voice, with time to think and then the answer. There is nothing to press, so it works on a bus or on a walk, as long as the page stays open and the sound is up. Choose what to ask, which stave and how long to think. Tap I knew it and the lamp at that stop burns brighter."]},
-{id:"start",g:"The novella and its people",title:"Find your place",go:"start",body:[
+{id:"yourplace",g:"The novella and its people",title:"Find your place",go:"start",body:[
 "Ten questions, two on each of five parts: the story, the people, the writing, the world of 1843 and the exam. Five carol singers hold a lantern each, and a lantern burns bright when the answers are right. At the end you see which part to start on, one place to go for each, and how much of the guide to show. If you are not sure of an answer, say so. The last result is kept in this browser."]},
 {id:"homework",g:"Teaching with it",title:"Homework to set",go:"homework",body:[
 "Eighteen tasks: three lengths for each stave, and three on answering a question. Each is a note to copy or to print four to a page, and each comes with a one-minute question for the start of the next lesson, so nothing has to be collected."]},
@@ -14497,7 +14516,9 @@ const SUB={
 };
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
-function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
+/* GOING: this change of page is the guide's own. Any other (Back, Forward, a link) also closes whatever is open on top. */
+let GOING=0;
+function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else{GOING=1;location.hash=h}}
 const PAGE_TITLES={home:"Title page",places:"The places",listen:"Listen and answer",start:"Find your place",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",homework:"Homework to set",parts:"Read it in parts",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",allyear:"All the year",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",fireside:"By the fireside",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
@@ -14595,7 +14616,7 @@ try{const m=document.getElementById("mast");if(m&&window.ResizeObserver)new Resi
 try{document.fonts&&document.fonts.ready.then(()=>tabRows());addEventListener("resize",()=>tabRows(),{passive:true})}catch(e){}
 function setStick(){const b=$(".bar"),v=b&&(getComputedStyle(b).position==="sticky"?b.offsetHeight+14:14);setMastH();if(b)rootVar("--stick",v+"px")}
 window.addEventListener("resize",setStick);
-window.addEventListener("hashchange",()=>render(false));
+window.addEventListener("hashchange",()=>{if(!GOING)$$("dialog[open]").forEach(d=>d.close());GOING=0;render(false)});
 
 /* ---------- events ---------- */
 const ACT={},IN={},CH={};
@@ -15217,6 +15238,8 @@ const LN_CUE=typeof LANTERN!=="undefined"?LANTERN:{};
 const lnAll=()=>TL_GROUPS().filter(g=>frAllowed(g.n)).flatMap(g=>g.ms.filter(m=>artOf("slide",m.n+"."+m.i)));
 const LN_LV=typeof LEVERS!=="undefined"?LEVERS:{};
 const lnLine=lv=>`<p class="ln-q">“${esc(lv.q)}”</p><p class="ln-n">${rich(lv.see,{plain:true})}<span data-d="3"> ${rich(lv.more,{plain:true})}</span></p>`;
+/* what you would hear, on the slides that show one of The places (features/sounds.js) */
+const lnSound=ref=>{const p=(typeof PLACES!=="undefined"?PLACES:[]).find(x=>x.m===ref);return p?sndStrip(p.id):""};
 let LN_T=null;
 const lnStop=()=>{clearTimeout(LN_T);LN_T=null;V.lnPlay=false};
 VIEWS.lantern=(a,b)=>{
@@ -15241,6 +15264,7 @@ VIEWS.lantern=(a,b)=>{
     <div class="ln-dots">${L.map((x,j)=>`${j&&L[j-1].n!==x.n?'<i class="ln-gap" aria-hidden="true"></i>':""}<button type="button" class="ln-d${told[x.n+"."+x.i]&&way==="tell"?" told":""}${LN_LV[x.n+"."+x.i]?" lev":""}" data-act="lnGo" data-k="${j}" aria-label="Slide ${j+1}: ${esc(x.t)}${LN_LV[x.n+"."+x.i]?", with a lever":""}"${j===k?' aria-current="step"':""}></button>`).join("")}</div>
     <button type="button" class="btn pri" data-act="lnGo" data-k="${last?0:k+1}">${last?"From the start":"Next slide"}</button></nav>
   </section>
+  ${shown?lnSound(ref):""}
   <p class="row ln-go">${goBtn("read."+m.n+".p"+m.i,"Read this moment","sm")}${goBtn("play."+m.n+"."+m.i,"On the Timeline","sm")}${last?goBtn("games.order","Now put it in order","sm pri"):""}</p>`};
 /* a secret: every slide seen in one visit. Counted in memory only */
 const LN_SEEN=new Set();
@@ -20074,11 +20098,18 @@ ACT.lotWho=b=>{const id=b.dataset.q,q=QUOTE(id);if(!q)return;const ok=b.dataset.
 /* ---------- How to use ----------
    HELP[] {id, title, body[]}: each is a heading that opens. ABOUT {title, body[]} closes the page. */
 const KEYS_HELP=[{id:"keys",g:"Shortcuts",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes an explosion, Search and Settings.","In an explosion, the left and right arrow keys move to the previous or next quotation.","[ and ] go to the previous or next page in the same part of the site.","Hold Alt and press H for the title page, S for Step by step, G for Games, W for Write, Q for Quotations, P for the novella, T for Trace, R for Review today, O for the Organiser and B for My notebook. Alt and C turns Recall on or off, and Alt and M opens the Menu."]}];
-/* Each item reads as one numbered line, as in Hereafter's guide: its title in bold, then its text. go opens a page ("@settings" opens Settings). */
-const helpEnd=t=>/[.?!:]$/.test(t)?t:t+".";
-const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);const b=arr(x.body);
-  const go=x.go?(x.go==="@settings"?` <button type="button" class="hp-go" data-act="helpSettings">Open</button>`:` <button type="button" class="hp-go" data-go="${esc(x.go)}">Open</button>`):"";
-  return `<li id="hp-${esc(x.id||i)}"><p><b>${esc(helpEnd(title))}</b> ${b.length?rich(b[0]):""}${b.length<2?go:""}</p>${b.slice(1).map((t,k)=>`<p>${rich(t)}${k===b.length-2?go:""}</p>`).join("")}${b.length?"":loose(x)}</li>`};
+/* Each item is a picture, a title that opens its page (go; "@settings" opens Settings) and a line or two; anything longer waits under More.
+   HP_PIC: a symbol for the items whose page has no picture of its own. HP_AT: the page an item without a go is about, for "On this page". */
+const HP_PIC={what:"book",search:"lens",trail:"lantern",start:"robin",keep:"quill",closer:"lens",quotes:"scales",readings:"specs",text:"books",word:"chain",with:"fiddle",critics:"bust",recap:"watch",cards:"card",return:"lamp",crier:"bells",moment:"board",fireside:"coal",listen:"hat",yourplace:"lantern",classwords:"envelope",soon:"calendar",write:"quill",light:"candle",calm:"bells",secrets:"holly",cracker:"holly",letter:"envelope",year:"calendar",wordhelp:"specs",settings:"sliders",present:"blackout",teachers:"scales",keys:"board"};
+const HP_AT={trace:"trace",games:"games",soon:"soon",write:"write",text:"read",secrets:"edna",closer:"quotes",keep:"book",year:"edna",teachers:"steps"};
+const HP_G={"Start here":"robin","Quotations":"quill","The novella and its people":"books","Revision and the exam":"calendar","Teaching with it":"board","Finding your way, and comfort":"lamp","Shortcuts":"key"};
+const hpPic=x=>{const [v,k]=String(x.go||"").split(".");return (v==="games"&&k&&artOf("game",k))||(v==="write"&&k&&artOf("write",k))||artOf("symbol",HP_PIC[x.id])||tocArt(v||HP_AT[x.id]||"help")||""};
+const helpHTML=(x,i,here)=>{const title=pick(x,"title","h","name")||"Help "+(i+1),b=arr(x.body);
+  const act=here||!x.go?"":x.go==="@settings"?`data-act="helpSettings"`:`data-go="${esc(x.go)}"`;
+  return `<li${here?"":` id="hp-${esc(x.id||i)}"`}><span class="hp-ip" aria-hidden="true">${hpPic(x)}</span><h4>${act?`<button type="button" ${act}>${esc(title)}</button>`:esc(title)}</h4>${b.length?`<p>${rich(b[0])}</p>`:loose(x)}${b.length>1?(here?b.slice(1).map(t=>`<p>${rich(t)}</p>`).join(""):`<details class="hp-more"><summary>More</summary>${b.slice(1).map(t=>`<p>${rich(t)}</p>`).join("")}</details>`):""}</li>`};
+/* the items about the page underneath: its own first, then its section's */
+const helpHere=all=>{const own=ROUTE.v+(ROUTE.a?"."+ROUTE.a:""),at=x=>x.go||HP_AT[x.id];let L=all.filter(x=>at(x)===own);if(!L.length)L=all.filter(x=>at(x)===ROUTE.v);
+  return L.length&&ROUTE.v!=="home"?`<section class="hp-here" aria-labelledby="hp-h"><h3 class="ph3" id="hp-h">The page you are on</h3><ul class="hp-items">${L.slice(0,2).map((x,i)=>helpHTML(x,i,1)).join("")}</ul></section>`:""};
 /* How to use opens over the page you are on (as Hereafter's does): from the bar, the Menu, Search or the ? key; old #help links open it too.
    Items with the same g fold under one heading with a count, in Hereafter's order; any other group follows in the order it first appears. */
 const HELP_ORDER=["Start here","Quotations","The play and its people","The novella and its people","Revision and the exam","Teaching with it","Finding your way, and comfort","Shortcuts"];
@@ -20087,25 +20118,25 @@ const helpGroups=all=>{const out=[];all.forEach(x=>{const g=x.g||"More";let e=ou
 const helpBody=()=>{
   const list=Array.isArray(HLP)?HLP:HLP?[HLP]:[];
   const all=list.concat(KEYS_HELP);let n=0;
-  return `<div class="dlg-top"><div><p class="mono">A short guide</p><h2 class="h2s" id="hp-title">How to use</h2><p class="note">Three things to do first, then everything else, folded away. Tap a heading to open it.</p></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
-  ${helpStart()}
+  return `<div class="dlg-top"><div><h2 class="h2s" id="hp-title">How to use</h2><p class="note">Three things to do first. Everything else is folded underneath.</p></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
+  ${helpStart()}${helpHere(all)}
   <p class="hp-search"><label class="sr" for="hp-q">Find a feature</label><input class="inp" id="hp-q" type="search" data-in="hpFilter" placeholder="Find a feature, for example Recall, overlay, timer" autocomplete="off"></p><p class="note hp-none" hidden>Nothing matches. Try a shorter word.</p>
   <div id="hp-list">${helpGroups(all).map(([g,xs],gi)=>{const one=xs.length===1&&xs[0].title===g;
-    return `<details class="hp-g"${gi===0?" open":""}><summary><span class="hp-gn">${esc(g)}</span>${one?"":` <span class="hp-c">${xs.length}</span>`}</summary>${one?`<div class="hp-one">${arr(xs[0].body).map(t=>para(t)).join("")}</div>`:`<ol class="hp-items">${xs.map(x=>helpHTML(x,n++)).join("")}</ol>`}</details>`}).join("")||empty("Help is not written yet")}</div>
+    return `<details class="hp-g"${gi===0?" open":""}><summary><span class="hp-gp" aria-hidden="true">${artOf("symbol",HP_G[g]||"book")}</span><span class="hp-gn">${esc(g)}</span>${one?"":` <span class="hp-c">${xs.length}</span>`}</summary>${one?`<div class="hp-one">${arr(xs[0].body).map(t=>para(t)).join("")}</div>`:`<ol class="hp-items">${xs.map(x=>helpHTML(x,n++)).join("")}</ol>`}</details>`}).join("")||empty("Help is not written yet")}</div>
   ${ABT&&(ABT.title||arr(ABT.body).length)?`<section class="panel flat about"><h3 class="ph3">${esc(ABT.title||"About")}</h3>${arr(ABT.body).map(t=>para(t)).join("")}</section>`:""}`};
 function openHelp(){const d=$("#hdlg");if(!d||d.open)return;d.innerHTML=helpBody();try{d.showModal()}catch(e){d.setAttribute("open","")}}
 ACT.closeHelp=()=>{const d=$("#hdlg");if(d&&d.open)d.close()};
 ACT.helpSettings=b=>{ACT.closeHelp();ACT.toggleDisp(b)};
 const helpStart=()=>`<ol class="hp-start">${[
-  ["Choose your year and how much to show.","Year 10 or 11, then <i>Must know</i>, <i>+ Useful</i> or <i>+ Stretch</i>, in the bar at the top (on a phone, your year is in <i>Settings</i>). <i>Must know</i> is the core; the others add more.",""],
-  ["Pick a way in.","Each line of the contents on the title page opens one part of the guide. The tabs along the top (on a phone, <i>Menu</i>) do the same.",`<button type="button" class="btn sm" data-go="home">Title page</button>`],
-  ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, spacing, high contrast and calmer motion.",`<button type="button" class="btn sm" data-act="helpSettings">Open Settings</button>`]
- ].map(([h,t,b],i)=>`<li><span class="hp-n" aria-hidden="true">${i+1}</span><b>${h}</b><span>${t}</span>${b}</li>`).join("")}</ol>`;
+  ["Choose your year and how much to show","Year 10 or 11, then <i>Must know</i>, <i>+ Useful</i> or <i>+ Stretch</i>, in the bar at the top (on a phone, your year is in <i>Settings</i>). <i>Must know</i> is the core; the others add more.",""],
+  ["Pick a way in","Each line of the contents on the title page opens one part of the guide. The tabs along the top (on a phone, <i>Menu</i>) do the same.",`<button type="button" class="btn sm" data-go="home">Title page</button>`],
+  ["Make it comfortable","<i>Settings</i> has quick set-ups, text size, a colour overlay, spacing, high contrast and calmer motion.",`<button type="button" class="btn sm" data-act="helpSettings">Open Settings</button>`]
+ ].map(([h,t,b],i)=>`<li><span class="hp-sp" aria-hidden="true">${artOf("symbol",["calendar","books","sliders"][i])}</span><b>${h}</b><span>${t}</span>${b}</li>`).join("")}</ol>`;
 IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();let any=false;
   $$("#hp-list .hp-g").forEach((d,i)=>{const gm=!!q&&d.querySelector("summary").textContent.toLowerCase().includes(q);let n=0;
     $$(".hp-items > li, .hp-one",d).forEach(li=>{const m=!q||gm||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m)n++});
     d.hidden=!n;d.open=q?n>0:i===0;if(n)any=true});
-  const no=$("#hdlg .hp-none");if(no)no.hidden=any};
+  const hh=$("#hdlg .hp-here");if(hh)hh.hidden=!!q;const no=$("#hdlg .hp-none");if(no)no.hidden=any};
 
 AFTER.home=()=>{setTimeout(()=>{V.progSeen=true},1600)};
 /* the knocker on the title page: Marley’s face for a moment (secret s23, tap:knocker) */

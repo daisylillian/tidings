@@ -209,7 +209,9 @@ const SUB={
 };
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
-function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
+/* GOING: this change of page is the guide's own. Any other (Back, Forward, a link) also closes whatever is open on top. */
+let GOING=0;
+function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else{GOING=1;location.hash=h}}
 const PAGE_TITLES={home:"Title page",places:"The places",listen:"Listen and answer",start:"Find your place",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",homework:"Homework to set",parts:"Read it in parts",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",allyear:"All the year",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",fireside:"By the fireside",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
@@ -307,7 +309,7 @@ try{const m=document.getElementById("mast");if(m&&window.ResizeObserver)new Resi
 try{document.fonts&&document.fonts.ready.then(()=>tabRows());addEventListener("resize",()=>tabRows(),{passive:true})}catch(e){}
 function setStick(){const b=$(".bar"),v=b&&(getComputedStyle(b).position==="sticky"?b.offsetHeight+14:14);setMastH();if(b)rootVar("--stick",v+"px")}
 window.addEventListener("resize",setStick);
-window.addEventListener("hashchange",()=>render(false));
+window.addEventListener("hashchange",()=>{if(!GOING)$$("dialog[open]").forEach(d=>d.close());GOING=0;render(false)});
 
 /* ---------- events ---------- */
 const ACT={},IN={},CH={};

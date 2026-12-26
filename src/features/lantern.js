@@ -10,6 +10,8 @@ const LN_CUE=typeof LANTERN!=="undefined"?LANTERN:{};
 const lnAll=()=>TL_GROUPS().filter(g=>frAllowed(g.n)).flatMap(g=>g.ms.filter(m=>artOf("slide",m.n+"."+m.i)));
 const LN_LV=typeof LEVERS!=="undefined"?LEVERS:{};
 const lnLine=lv=>`<p class="ln-q">“${esc(lv.q)}”</p><p class="ln-n">${rich(lv.see,{plain:true})}<span data-d="3"> ${rich(lv.more,{plain:true})}</span></p>`;
+/* what you would hear, on the slides that show one of The places (features/sounds.js) */
+const lnSound=ref=>{const p=(typeof PLACES!=="undefined"?PLACES:[]).find(x=>x.m===ref);return p?sndStrip(p.id):""};
 let LN_T=null;
 const lnStop=()=>{clearTimeout(LN_T);LN_T=null;V.lnPlay=false};
 VIEWS.lantern=(a,b)=>{
@@ -34,6 +36,7 @@ VIEWS.lantern=(a,b)=>{
     <div class="ln-dots">${L.map((x,j)=>`${j&&L[j-1].n!==x.n?'<i class="ln-gap" aria-hidden="true"></i>':""}<button type="button" class="ln-d${told[x.n+"."+x.i]&&way==="tell"?" told":""}${LN_LV[x.n+"."+x.i]?" lev":""}" data-act="lnGo" data-k="${j}" aria-label="Slide ${j+1}: ${esc(x.t)}${LN_LV[x.n+"."+x.i]?", with a lever":""}"${j===k?' aria-current="step"':""}></button>`).join("")}</div>
     <button type="button" class="btn pri" data-act="lnGo" data-k="${last?0:k+1}">${last?"From the start":"Next slide"}</button></nav>
   </section>
+  ${shown?lnSound(ref):""}
   <p class="row ln-go">${goBtn("read."+m.n+".p"+m.i,"Read this moment","sm")}${goBtn("play."+m.n+"."+m.i,"On the Timeline","sm")}${last?goBtn("games.order","Now put it in order","sm pri"):""}</p>`};
 /* a secret: every slide seen in one visit. Counted in memory only */
 const LN_SEEN=new Set();
