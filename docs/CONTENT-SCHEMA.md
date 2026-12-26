@@ -229,6 +229,7 @@ Twelve pairs: `a` a line from Stave 1, `b` the line in Stave 5 that answers it, 
 - `PLAYSCRIPT` (`parts-script.js`): `{id, m:"stave.moment", t, from, to, cast:{letter:[name, person id]}, who:"one letter for each paragraph with speech, - for none", own:{paragraph:[which quoted bits are the narrator’s]}, try:[two ways to read it]}`. The journey checks every letter against ‘said Scrooge’ and the whole script against `TEXT`.
 - `BOARD_FOR` (`boards-for.js`): `[board id, one line on what it is for]`. The journey checks that every board has one.
 - `MOTIFS` entries have `pic`, a key of `ART.symbol`.
+- `PLACE` (`place.js`): five parts, each with `q` (questions: the right answer first) and three `go` routes.
 - `signpost.js`: `SIGNPOST.games` and `.write` {ask, arms:[{id, t (what a pupil would say), go:[[route, name, why]]}]}: two or three places, the best first.
 - A debate in `context.js` may have `go:[route, label]`, a button under it.
 

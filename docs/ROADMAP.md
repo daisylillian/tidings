@@ -140,6 +140,8 @@
 - ✓ Every print button checked: one gave a blank page before it went live, the other thirteen were right (version 77)
 - ✓ Trace: choose by a face or a picture, walk the thread a moment at a time, look back at the one before; All at once keeps the list (version 78)
 - ✓ Classroom: the 23 boards in a rail beside the board, with one line on what each is for (version 78)
+- ✓ Find your place (`#start`): two questions on each of five parts, not sure is an answer, and a page to go to for each part (version 79)
+- ✓ Write: the 18 tabs sorted into Plan it, Write it and Check it (version 79)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
