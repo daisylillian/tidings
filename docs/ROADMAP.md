@@ -115,6 +115,9 @@
 - ✓ For somebody aiming for grade 9: the question to argue stands open at Stretch, and Trace has a place to write how a thread changes (version 68)
 - ✓ Changing the Show level no longer forgets which sections a pupil opened (version 68)
 - ✓ 10 KB of style rules that later rules replaced, taken out; 39 pages compared before and after (version 68)
+- ✓ Questions to argue: each of the 28 hard questions at the end of a stave, character or theme now has two sides, two lines from the novella for each, and one good answer to compare with (version 69)
+- ✓ A mantelpiece with a candle the pupil moves to where they stand (version 69)
+- ✓ All 28 in one place in Write, kept in the notebook (version 69)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
