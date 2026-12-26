@@ -35,7 +35,7 @@ const YR_BOW='<svg viewBox="0 0 28 26"><path class="yr-red" d="M14 9C10 3 3 2 3 
 const YR_MIST='<svg viewBox="0 0 32 30"><path d="M16 0V9" stroke="var(--string)" stroke-width="1.2"/><path class="yr-leaf" d="M16 9C11 9 5 12 3 18C8 18 13 15 16 9ZM16 9C21 9 27 12 29 18C24 18 19 15 16 9ZM16 9C14 14 13 20 15 27C18 21 18 14 16 9Z"/><circle class="yr-berry" cx="13" cy="12" r="2.2"/><circle class="yr-berry" cx="19" cy="12" r="2.2"/><circle class="yr-berry" cx="16" cy="14.5" r="2.2"/></svg>';
 /* each bulb's place in the twinkle: scattered so neighbours never glow in step */
 const YR_J=[3,19,7,17,11,20,9,2,21,14,1,12,6,16,10,5,23,15,4,22,13,0,8,18];
-function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();document.documentElement.classList.toggle("yr-xmas",!!T&&["advent","christmas","newyear","twelfth"].includes(T.k));if(!T)return;const host=$("#mast");if(!host)return;let h="";
+function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();R.classList.remove("yr-on");R.classList.toggle("yr-xmas",!!T&&["advent","christmas","newyear","twelfth"].includes(T.k));if(!T)return;const host=$("#mast");if(!host)return;let h="";
  if(["advent","christmas","newyear","twelfth"].includes(T.k)){const lit=T.k==="advent"?T.door:24;let w="M0 3";for(let i=0;i<24;i++)w+="Q"+(i*100+50)+" 22 "+(i*100+100)+" 3";
   h='<svg class="yr-wire" viewBox="0 0 2400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+w+'" vector-effect="non-scaling-stroke"/></svg>';
   for(let i=1;i<=24;i++){const x=(7+(i-.5)*(86/24)).toFixed(2),st='left:'+x+'%;--i:'+i+';--j:'+YR_J[i-1],cls="yr-b"+(i<=lit?" lit":"")+(i%2||(T.k==="advent"&&i===lit)?"":" ev");
@@ -45,7 +45,7 @@ function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();co
   h+='<span class="yr-mist" aria-hidden="true">'+YR_MIST+'</span>';
   h+=T.k==="advent"?'<span class="yr-end" aria-hidden="true">'+YR_ART.cracker+'</span>':'<button type="button" class="yr-end yr-tap" data-act="yrDay" data-k="'+T.k+'" aria-label="'+(T.k==="twelfth"?"A slice of Twelfth-cake. Take it":"A Christmas cracker. Pull it")+'">'+(T.k==="twelfth"?YR_ART.cake:YR_ART.cracker)+'</button>'}
  else{const D=YD[T.k];if(!D||!QUOTE(D.qid))return;h='<button type="button" class="yr-hang yr-'+esc(D.charm)+'" data-act="yrDay" data-k="'+T.k+'" aria-label="'+esc(D.name)+': something hanging from the masthead"><i class="yr-str" aria-hidden="true"></i>'+(YR_ART[D.charm]||"")+'</button>'}
- const d=document.createElement("div");d.id="yr";d.className="yr yr-"+T.k;d.innerHTML=h;host.appendChild(d)}
+ const d=document.createElement("div");d.id="yr";d.className="yr yr-"+T.k;d.innerHTML=h;host.appendChild(d);R.classList.add("yr-on")}
 
 /* ---------- the card: Topper's card, with its own words ---------- */
 /* laid out as in Hereafter and Commonplace (Daisy, 9 Dec 2026): a framed card at the foot of the page on the left, a small

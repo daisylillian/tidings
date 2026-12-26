@@ -234,11 +234,17 @@ function focusWas(){const e=document.activeElement,m=$("#main");if(!e||e===docum
 function focusBack(k){if(!k||document.activeElement&&document.activeElement!==document.body)return;const m=$("#main"),ok=x=>x&&x.isConnected&&!x.disabled&&x.getClientRects().length?x:null,nth=(s,i)=>{if(!s)return null;const L=[...m.querySelectorAll(s)];return ok(L[i])||ok(L[0])};
   const e=ok(k.id&&document.getElementById(k.id))||nth(k.sel,k.at)||nth(k.act,k.actAt);if(e){e.focus({preventScroll:true});if(k.c&&k.c[0]!==null)try{e.setSelectionRange(k.c[0],k.c[1])}catch(x){}return}
   const h=ok($("#main [data-next]"))||ok($("#main .h2"))||m;if(h){if(!h.hasAttribute("tabindex")&&!/^(BUTTON|INPUT|TEXTAREA|A)$/.test(h.tagName))h.tabIndex=-1;h.focus({preventScroll:true})}}
+/* One page is worked out once. A write to <html> restyles everything, and a measurement (offsetTop, scrollWidth) makes the browser do it there and then;
+   mixing the two did it five times for each page. So: write to the root only when something has changed, and keep the measuring for the end (later). */
+const rootVar=(k,v)=>{if(R.style.getPropertyValue(k)!==v)R.style.setProperty(k,v)};
+const rootData=(k,v)=>{if(R.dataset[k]!==v)R.dataset[k]=v};
+let LATER=null;const later=f=>LATER?LATER.push(f):f();
+const laterRun=()=>{const l=LATER;LATER=null;(l||[]).forEach(f=>{try{f()}catch(e){console.error(e)}})};
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY,within=!same&&ROUTE&&ROUTE.v===r.v;const y=window.scrollY;
   if(!same&&T&&!keep&&ROUTE.v!==r.v){T.running=false}
-  ROUTE=r;LASTKEY=r.key;R.dataset.view=r.v;
+  ROUTE=r;LASTKEY=r.key;rootData("view",r.v);LATER=[];
   if(r.v!=="steps")V.fullKey=r.key;
   let html="";try{html=VIEWS[r.v](r.a,r.b)}catch(e){console.error(e);html='<div class="empty"><b>Something went wrong</b>This page could not be drawn. Try the title page.</div>'}
   try{html=cnoteInto(r,html)}catch(e){console.error(e)}
@@ -247,7 +253,7 @@ function render(keep){
   const fw=keep||same?focusWas():null;
   $("#main").innerHTML=`<div class="view${keep||same?" still":within?" within":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
   if(r.v==="act"&&r.a&&S.lastAct!==String(r.a)){S.lastAct=String(r.a);saveSoon()}
-  R.dataset.act=r.v==="act"&&r.a?String(r.a):(S.lastAct||"1");
+  rootData("act",r.v==="act"&&r.a?String(r.a):String(S.lastAct||"1"));
   subnav(r);syncTabs(r);closeMenu();
   try{crumbs(r)}catch(e){console.error(e)}
   try{foldPanels(r)}catch(e){console.error(e)}
@@ -261,13 +267,14 @@ function render(keep){
   if(!same){RENDERS++;try{if(Date.now()-EGGAT>1200)ACT.closeE();trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
   try{setTimeout(checkSeals,80)}catch(e){}
   const st=$("#t-steps");if(st){const on=r.v==="steps";st.setAttribute("aria-pressed",String(on));st.title=on?"Back to the full guide, where you were":"Five short steps through the novella";const sl=$("span",st);if(sl)sl.textContent=on?"Full site":"Step by step"}
-  setStick();
+  if(!keep&&!same){try{arriveSay(r)}catch(e){console.error(e)}}
+  setStick();laterRun();
   if(keep||same)window.scrollTo(0,y);
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);
   if(TRAIL_Y!==null&&!keep&&!same){const ty=TRAIL_Y;requestAnimationFrame(()=>window.scrollTo(0,ty))}TRAIL_Y=null;
   focusBack(fw);
-  if(!keep&&!same){try{arrive(r)}catch(e){console.error(e)}}
+  if(!keep&&!same){try{arrive()}catch(e){console.error(e)}}
 }
 const rerender=()=>render(true);
 function subnav(r){
@@ -276,7 +283,7 @@ function subnav(r){
   n.hidden=false;
   const cur=r.v+(r.a&&SUBROUTES.concat(["act"]).includes(r.v)?"."+r.a:"");
   n.innerHTML=`<span class="sr">${esc(SUB_LABEL[sec]||"Views")}: views</span>`+SUB[sec]().map(([v,l,short])=>`<button type="button" data-go="${v}" aria-current="${v===cur||(v===r.v&&(v==="play"||v==="lantern"))}">${short||l}</button>`).join("");
-  subStrip(n,true);
+  later(()=>subStrip(n,true));
 }
 /* on a phone five or more views run on one line that slides sideways (look: .subnav in the shared styles); the current one
    starts in the middle, and data-more says which edge has more to come, so that edge fades */
@@ -289,11 +296,11 @@ addEventListener("resize",()=>{const n=$("#subnav");if(n&&!n.hidden)subStrip(n)}
 /* --mast-h: the masthead's height above the tabs, so the look can stick the masthead with the tabs and tools showing (--mast-v is what stays)
    (html[data-stick] .mast{position:sticky;top:calc(var(--mast-h) * -1)}). Kept up to date by a ResizeObserver, resize and setting changes. */
 /* a tab group that wraps to a new row drops its dividing rule (.row-start) */
-function tabRows(){let top=null;$$("#tabs .tgrp").forEach(g=>{g.classList.toggle("row-start",top!==null&&g.offsetTop>top+4);top=g.offsetTop})}
-function setMastH(){try{tabRows()}catch(e){}const m=$("#mast");if(!m)return;const h=headPin(m),st=getComputedStyle(m).position==="sticky";R.style.setProperty("--mast-h",h+"px");R.style.setProperty("--mast-v",(st?m.offsetHeight-h:46)+"px");R.dataset.stick=""}
+function tabRows(){const g=$$("#tabs .tgrp"),y=g.map(e=>e.offsetTop);g.forEach((e,i)=>{const on=i>0&&y[i]>y[i-1]+4;if(e.classList.contains("row-start")!==on)e.classList.toggle("row-start",on)})}
+function setMastH(){try{tabRows()}catch(e){}const m=$("#mast");if(!m)return;const h=headPin(m),st=getComputedStyle(m).position==="sticky",v=st?m.offsetHeight-h:46;rootVar("--mast-h",h+"px");rootVar("--mast-v",v+"px");rootData("stick","")}
 try{const m=document.getElementById("mast");if(m&&window.ResizeObserver)new ResizeObserver(()=>setMastH()).observe(m)}catch(e){}
 try{document.fonts&&document.fonts.ready.then(()=>tabRows());addEventListener("resize",()=>tabRows(),{passive:true})}catch(e){}
-function setStick(){setMastH();const b=$(".bar");if(!b)return;const st=getComputedStyle(b).position==="sticky";R.style.setProperty("--stick",(st?b.offsetHeight+14:14)+"px")}
+function setStick(){const b=$(".bar"),v=b&&(getComputedStyle(b).position==="sticky"?b.offsetHeight+14:14);setMastH();if(b)rootVar("--stick",v+"px")}
 window.addEventListener("resize",setStick);
 window.addEventListener("hashchange",()=>render(false));
 

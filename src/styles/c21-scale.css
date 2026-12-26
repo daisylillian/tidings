@@ -16,7 +16,7 @@
  :root:not([data-present]) .tools{column-gap:6px}:root:not([data-present]) .tools :is(.tog,.seg button){padding-left:9px;padding-right:9px}.tools .tog kbd{display:none}
  .rd-pick{column-gap:12px;flex-wrap:nowrap;justify-content:space-between}.rd-pick button{min-width:28px;padding-left:0;padding-right:0}
  /* the trail shares the row of the section's views: the last three steps, on the right */
- :root{--sp:12px}:root:has(.yr:not([hidden])){--sp:34px}
+ :root{--sp:12px}:root.yr-on.yr-on{--sp:34px}
  .subnav:not([hidden]){padding-top:var(--sp)!important}
  .crumbs:not([hidden]):has(+.subnav:not([hidden])){position:relative;z-index:2;justify-content:flex-end;align-items:flex-start;box-sizing:border-box;height:var(--sp);margin-bottom:calc(var(--sp)*-1)!important;padding-top:var(--sp)!important;padding-bottom:0;pointer-events:none}
  .crumbs:has(+.subnav:not([hidden]))>*{pointer-events:auto}.crumbs:has(+.subnav:not([hidden])) :is(.tr-h,li:nth-last-child(n+4)){display:none}

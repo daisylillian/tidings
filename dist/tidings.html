@@ -1914,7 +1914,7 @@ figure.plate:hover{transform:translateY(-2px)}
 .yr-b i::before{content:"";position:absolute;left:1px;right:1px;top:-3px;height:3px;background:var(--gilt-ink)}
 .yr-b.lit i{--yr-core:#f2b33d;--yr-hi:#fff0c2;--yr-halo:rgba(255,186,72,.66);background:radial-gradient(circle at 38% 34%,#fffdf4 0 16%,var(--yr-hi) 32%,var(--yr-core) 76%);border-color:#d9962a;box-shadow:0 0 3px 1px var(--yr-halo),0 0 11px 3px var(--yr-halo);animation:yr-glow calc(2.6s + var(--i) * .07s) ease-in-out calc(var(--i) * -.33s) infinite}
 .yr-b.lit i::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:radial-gradient(circle,var(--yr-halo) 0,rgba(255,186,72,.2) 38%,transparent 68%);pointer-events:none;animation:yr-halo calc(2.6s + var(--i) * .07s) ease-in-out calc(var(--i) * -.33s) infinite}
-@keyframes yr-glow{0%,100%{filter:brightness(1.1)}50%{filter:brightness(.82) saturate(.85);box-shadow:0 0 1px 0 var(--yr-halo)}}
+@keyframes yr-glow{0%,100%{filter:brightness(1.1)}50%{filter:brightness(.8) saturate(.82)}}
 @keyframes yr-halo{0%,100%{opacity:1;transform:scale(1.1)}50%{opacity:.2;transform:scale(.6)}}
 /* festive details: gilt baubles at three of the hooks, and mistletoe where the string ends */
 .yr-orn{position:absolute;top:0;width:16px;height:24px;margin-left:-8px;pointer-events:none}
@@ -1962,27 +1962,27 @@ figure.plate:hover{transform:translateY(-2px)}
 :root.yr-xmas .bk-card::after{content:"";position:absolute;left:-10px;top:-14px;width:60px;height:39px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 26'%3E%3Cpath fill='%233f5a36' d='M3 9C7 7 9 4 9 1C12 4 15 4 18 3C17 6 18 9 21 11C17 11 14 13 13 16C10 13 6 12 3 9Z'/%3E%3Cpath fill='%233f5a36' d='M37 9C33 7 31 4 31 1C28 4 25 4 22 3C23 6 22 9 19 11C23 11 26 13 27 16C30 13 34 12 37 9Z'/%3E%3Cpath fill='none' stroke='%2322351d' stroke-width='.7' d='M5 9C10 9 15 10 19 11M35 9C30 9 25 10 21 11'/%3E%3Ccircle fill='%23c8233a' cx='17' cy='15' r='3.2'/%3E%3Ccircle fill='%23c8233a' cx='23' cy='15' r='3.2'/%3E%3Ccircle fill='%23c8233a' cx='20' cy='20.5' r='3.2'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='16' cy='14' r='.9'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='22' cy='14' r='.9'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='19' cy='19.5' r='.9'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-12deg);pointer-events:none;z-index:2}
 :root.yr-xmas .bk-cover::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2.2px 2.2px at 18px 24px,rgba(246,240,228,.9) 50%,transparent 60%),radial-gradient(1.6px 1.6px at 70px 80px,rgba(246,240,228,.75) 50%,transparent 60%),radial-gradient(2.6px 2.6px at 110px 40px,rgba(246,240,228,.85) 50%,transparent 60%),radial-gradient(1.4px 1.4px at 40px 150px,rgba(246,240,228,.7) 50%,transparent 60%),radial-gradient(2px 2px at 140px 120px,rgba(246,240,228,.8) 50%,transparent 60%);background-size:120px 120px,180px 180px,180px 180px,120px 120px,180px 180px;animation:yr-snow 36s linear infinite;opacity:.9}
 @keyframes yr-snow{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:20px 360px,-30px 360px,30px 360px,-20px 360px,10px 360px}}
-:root[data-calm] :root.yr-xmas .bk-cover::after{display:none}
+:root.yr-xmas[data-calm] .bk-cover::after{display:none}
 @media (prefers-reduced-motion:reduce){:root.yr-xmas .bk-cover::after{display:none}}
 :root.yr-xmas .bk-card{z-index:1}
 @media print{:root.yr-xmas .bk-card::after,:root.yr-xmas .bk-cover::after{display:none}}
 /* room under the trim, so its lights never sit on the section buttons */
-.mast:has(.yr:not([hidden]))~:is(.subnav,.crumbs):not([hidden]){padding-top:40px}
-.mast:has(.yr:not([hidden]))~.crumbs:not([hidden])~.subnav{padding-top:12px}
-.mast:has(.yr:not([hidden]))~.subnav[hidden]~main{padding-top:22px}
+.yr-on.yr-on .mast~:is(.subnav,.crumbs):not([hidden]){padding-top:40px}
+.yr-on.yr-on .mast~.crumbs:not([hidden])~.subnav{padding-top:12px}
+.yr-on.yr-on .mast~.subnav[hidden]~main{padding-top:22px}
 /* the trim hangs below the masthead: whatever comes first under it (Your trail, the section chips or the page) starts below it */
-.mast:has(.yr)+.crumbs:not([hidden]),.mast:has(.yr)+.crumbs[hidden]+.subnav:not([hidden]){margin-top:0}
-@media (max-width:640px){.mast:has(.yr:not([hidden]))~:is(.subnav,.crumbs):not([hidden]){padding-top:28px}}
-.mast:has(.yr)+.crumbs[hidden]+.subnav[hidden]+#main>.view:not(#v-home){padding-top:26px}
+.yr-on .mast+.crumbs:not([hidden]),.yr-on .mast+.crumbs[hidden]+.subnav:not([hidden]){margin-top:0}
+@media (max-width:640px){.yr-on.yr-on .mast~:is(.subnav,.crumbs):not([hidden]){padding-top:28px}}
+.yr-on .mast+.crumbs[hidden]+.subnav[hidden]+#main>.view:not(#v-home){padding-top:26px}
 /* Step by step hides Your trail without taking it off the page, so its path needs the same room */
-@media (min-width:641px){.mast:has(.yr)~#main>#v-steps{padding-top:44px!important}}
-@media (max-width:640px){.mast:has(.yr)~#main>#v-steps{padding-top:14px!important}}
+@media (min-width:641px){.yr-on .mast~#main>#v-steps{padding-top:44px!important}}
+@media (max-width:640px){.yr-on .mast~#main>#v-steps{padding-top:14px!important}}
 
 /* on a phone the string has less room (Daisy, 12 Dec 2026): the ornaments at the hooks step aside so the 24 bulbs have
    space, and the page below clears the bulbs instead of meeting them */
 @media (max-width:640px){
  .yr-orn{display:none}
- :root:has(.yr .yr-b) #main{padding-top:28px}
+ :root.yr-xmas.yr-xmas #main{padding-top:28px}
 }
 /* on a phone the 24 bulbs sit close, so a steady step in timing reads as a wave running along the string. Scatter
    the start of each bulb (--j, a shuffled place in the cycle, YR_J in year.js) so a few glow at a time, as on a wide screen. */
@@ -3813,7 +3813,7 @@ html[data-calm] .hf{animation:none}@media (prefers-reduced-motion:reduce){.hf{an
  :root:not([data-present]) .tools{column-gap:6px}:root:not([data-present]) .tools :is(.tog,.seg button){padding-left:9px;padding-right:9px}.tools .tog kbd{display:none}
  .rd-pick{column-gap:12px;flex-wrap:nowrap;justify-content:space-between}.rd-pick button{min-width:28px;padding-left:0;padding-right:0}
  /* the trail shares the row of the section's views: the last three steps, on the right */
- :root{--sp:12px}:root:has(.yr:not([hidden])){--sp:34px}
+ :root{--sp:12px}:root.yr-on.yr-on{--sp:34px}
  .subnav:not([hidden]){padding-top:var(--sp)!important}
  .crumbs:not([hidden]):has(+.subnav:not([hidden])){position:relative;z-index:2;justify-content:flex-end;align-items:flex-start;box-sizing:border-box;height:var(--sp);margin-bottom:calc(var(--sp)*-1)!important;padding-top:var(--sp)!important;padding-bottom:0;pointer-events:none}
  .crumbs:has(+.subnav:not([hidden]))>*{pointer-events:auto}.crumbs:has(+.subnav:not([hidden])) :is(.tr-h,li:nth-last-child(n+4)){display:none}
@@ -4760,7 +4760,7 @@ html[data-calm] :is(.wm-fl,.icy-i){transition:none}
 .board :is(.btn,.seg button,select),.bd-bar :is(select,.btn){font-size:clamp(.95rem,1.12cqi,1.45rem)}.board .bd-job{font-size:var(--b2)}
 /* board mode: the board is the screen. A slim bar on top changes the board without leaving */
 .bd-bar{display:none}html[data-boardmode] .bd-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 14px}.bd-bar label{display:flex;gap:8px;align-items:center}html[data-boardmode] .bd-bar .board-exit{position:static}
-html[data-boardmode]:has(#v-classroom) main{max-width:none!important;padding:0!important;margin:0}html[data-boardmode] #v-classroom{max-width:none;padding:0!important;margin:0}html[data-boardmode] #eggcard{display:none!important}
+html[data-boardmode][data-view="classroom"] #main{max-width:none!important;padding:0!important;margin:0}html[data-boardmode] #v-classroom{max-width:none;padding:0!important;margin:0}html[data-boardmode] #eggcard{display:none!important}
 html[data-boardmode] #v-classroom .board{min-height:calc(100vh - 54px)}.board>*{flex:none}#board:fullscreen,html[data-boardmode] #v-classroom .board{display:flex;flex-direction:column;justify-content:safe center;border-width:12px}#board:fullscreen{overflow:auto}
 html[data-boardmode] .board>.row:last-child,#board:fullscreen>.row:last-child{margin-top:auto;padding-top:14px}html[data-boardmode] .board>:last-child:not(.row){margin-bottom:auto}html[data-boardmode] .board>:first-child{margin-top:auto}html[data-boardmode] .board>:is(.qf-f,.row):first-child{margin-top:0}html[data-boardmode] .board>:is(.qf-f,.row):first-child+*{margin-top:auto}
 html[data-calm] :is(.bd-wax i svg,.bd-card,.bd-crowd svg,.bingo-cell){animation:none!important}html[data-calm] :is(.bd-wax::before,.bd-wax i){transition:none}
@@ -4775,7 +4775,7 @@ html[data-calm] :is(.bd-wax i svg,.bd-card,.bd-crowd svg,.bingo-cell){animation:
 html[data-boardmode] .bd-bar{height:54px;box-sizing:border-box}
 @media (max-width:640px){.bingo-cell{font-size:.8rem;padding:4px 2px}.board .bd-job{font-size:1.1rem}.bd-face{margin:0}}
 /* a whole lesson on the board: the screen is the board, and the writing grows to match */
-html[data-boardmode]:has(#v-lesson) main{max-width:none!important;padding:0!important}html[data-boardmode] #v-lesson{padding:0!important;margin:0}html[data-boardmode] #v-lesson .ls-b{min-height:100vh;box-sizing:border-box;border-width:12px;padding:0 clamp(20px,2.4vw,48px) 20px}html[data-boardmode]:has(#v-lesson) .board-exit{top:18px;right:clamp(28px,3.2vw,62px);background:var(--board);color:var(--board-ink);border-color:color-mix(in oklab,var(--board-ink),transparent 60%)}html[data-boardmode] #v-lesson .ls-b{padding-top:62px}html[data-boardmode] #v-lesson .ls-c{margin-top:0}
+html[data-boardmode][data-view="lesson"] #main{max-width:none!important;padding:0!important}html[data-boardmode] #v-lesson{padding:0!important;margin:0}html[data-boardmode] #v-lesson .ls-b{min-height:100vh;box-sizing:border-box;border-width:12px;padding:0 clamp(20px,2.4vw,48px) 20px}html[data-boardmode][data-view="lesson"] .board-exit{top:18px;right:clamp(28px,3.2vw,62px);background:var(--board);color:var(--board-ink);border-color:color-mix(in oklab,var(--board-ink),transparent 60%)}html[data-boardmode] #v-lesson .ls-b{padding-top:62px}html[data-boardmode] #v-lesson .ls-c{margin-top:0}
 html[data-boardmode] .ls-in{margin-block:auto}html[data-boardmode] .ls-in>:last-child{margin-bottom:0}
 html[data-boardmode] .ls-b{--b1:clamp(1.1rem,2.25cqi,3rem);--b2:clamp(1.4rem,3.5cqi,4.6rem)}html[data-boardmode] .ls-big{font-size:var(--b2)}html[data-boardmode] :is(.ls-v,.ls-b .board-q li){font-size:var(--b1)}html[data-boardmode] .ls-ln{font-size:clamp(1.2rem,2.5cqi,3.2rem)}
 html[data-boardmode] .ls-ways b{font-size:clamp(1.2rem,2.5cqi,3.2rem)}html[data-boardmode] .ls-ways p{font-size:clamp(1.05rem,1.95cqi,2.5rem);line-height:1.36}html[data-boardmode] :is(.ls-say,.ls-nudge,.ls-t summary,.ls-b .lh){font-size:clamp(1.05rem,1.75cqi,2.2rem)}html[data-boardmode] .ls-tx{font-size:clamp(1.1rem,2.05cqi,2.6rem);max-width:none}
@@ -4904,7 +4904,7 @@ html[data-calm] .ds-w svg{animation:none!important}@media (prefers-reduced-motio
 html[data-calm] :is(.bm-arm,.bm-mouth,.bm-i){animation:none!important}@media (prefers-reduced-motion:reduce){.bm-arm,.bm-mouth,.bm-i{animation:none!important}}
 ::highlight(bm-s){background-color:color-mix(in oklab,#ffd76a,transparent 62%)}::highlight(bm-w){background-color:#ffd76a;color:#1d1a16}
 .bm-on{background:color-mix(in oklab,#ffd76a,transparent 68%)}
-body:has(.bm:not([hidden])) .colophon{padding-bottom:130px}body:has(.bm:not([hidden])) .toast{bottom:120px}
+.bm-up body .colophon{padding-bottom:130px}.bm-up body .toast{bottom:120px}
 html[data-boardmode] :is(.bm,.bm-go),html[data-printing] :is(.bm,.bm-go){display:none!important}@media print{.bm,.bm-go{display:none!important}}
 @media (max-width:640px){.bm{padding-left:78px}.bm-w{left:3px;width:70px}.bm-t{font-size:max(var(--fs-min,0px),.86rem)}.bm-r{gap:5px;flex-wrap:nowrap}.bm-r button{min-height:42px;min-width:40px;padding:4px 7px}.bm-r .bm-p{min-width:68px}.bm-r button>span{display:none}.bm-r [data-bm=stop]{margin-left:auto}}
 @media (min-width:1000px){.view>.head:has(>.lede):not(.sbhero)>.bm-go{grid-column:2;grid-row:3;justify-self:start;min-height:32px;margin:0;padding:2px 12px 2px 8px}.bm-i{height:20px}}
@@ -5311,7 +5311,7 @@ const ART={
   const d="M"+pts.map(([u,v])=>f(x+u*co-v*si)+" "+f(y+u*si+v*co)).join("L")+"Z";
   return P(c||"ql",d)+L("qsp",`M${f(x+l*.08*co)} ${f(y+l*.08*si)}L${f(x+l*.9*co)} ${f(y+l*.9*si)}`,Math.max(.6,l*.03))};
  const berries=(x,y,s)=>C("qr",x,y,3.2*s)+C("qr",x+5*s,y+2*s,3*s)+C("qr",x+1.6*s,y+5.6*s,2.9*s)+C("qp",x-1*s,y-1*s,.8*s);
- const sprig=(x,y,s,a)=>G(`translate(${x} ${y}) rotate(${a||0}) scale(${s})`,leaf(0,0,26,-150)+leaf(0,0,26,-30)+leaf(0,0,22,-95)+berries(-2,-2,1));
+ const SPRIG=leaf(0,0,26,-150)+leaf(0,0,26,-30)+leaf(0,0,22,-95)+berries(-2,-2,1),sprig=(x,y,s,a)=>G(`translate(${x} ${y}) rotate(${a||0}) scale(${s})`,SPRIG);
  const links=(x0,y0,x1,y1,n,c)=>{let o="";const dx=(x1-x0)/n,dy=(y1-y0)/n,a=Math.atan2(dy,dx)*180/Math.PI,len=Math.hypot(dx,dy);
   for(let i=0;i<n;i++){const cx=x0+dx*(i+.5),cy=y0+dy*(i+.5);o+=i%2?`<rect class="${c||"qs"}" x="${f(cx-len*.62)}" y="${f(cy-1.3)}" width="${f(len*1.24)}" height="2.6" rx="1.3" transform="rotate(${f(a)} ${f(cx)} ${f(cy)})" style="stroke-width:2.2"/>`
    :`<rect class="${c||"qs"}" x="${f(cx-len*.62)}" y="${f(cy-len*.34)}" width="${f(len*1.24)}" height="${f(len*.68)}" rx="${f(len*.34)}" transform="rotate(${f(a)} ${f(cx)} ${f(cy)})" style="stroke-width:2.6"/>`}return o};
@@ -13354,11 +13354,17 @@ function focusWas(){const e=document.activeElement,m=$("#main");if(!e||e===docum
 function focusBack(k){if(!k||document.activeElement&&document.activeElement!==document.body)return;const m=$("#main"),ok=x=>x&&x.isConnected&&!x.disabled&&x.getClientRects().length?x:null,nth=(s,i)=>{if(!s)return null;const L=[...m.querySelectorAll(s)];return ok(L[i])||ok(L[0])};
   const e=ok(k.id&&document.getElementById(k.id))||nth(k.sel,k.at)||nth(k.act,k.actAt);if(e){e.focus({preventScroll:true});if(k.c&&k.c[0]!==null)try{e.setSelectionRange(k.c[0],k.c[1])}catch(x){}return}
   const h=ok($("#main [data-next]"))||ok($("#main .h2"))||m;if(h){if(!h.hasAttribute("tabindex")&&!/^(BUTTON|INPUT|TEXTAREA|A)$/.test(h.tagName))h.tabIndex=-1;h.focus({preventScroll:true})}}
+/* One page is worked out once. A write to <html> restyles everything, and a measurement (offsetTop, scrollWidth) makes the browser do it there and then;
+   mixing the two did it five times for each page. So: write to the root only when something has changed, and keep the measuring for the end (later). */
+const rootVar=(k,v)=>{if(R.style.getPropertyValue(k)!==v)R.style.setProperty(k,v)};
+const rootData=(k,v)=>{if(R.dataset[k]!==v)R.dataset[k]=v};
+let LATER=null;const later=f=>LATER?LATER.push(f):f();
+const laterRun=()=>{const l=LATER;LATER=null;(l||[]).forEach(f=>{try{f()}catch(e){console.error(e)}})};
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY,within=!same&&ROUTE&&ROUTE.v===r.v;const y=window.scrollY;
   if(!same&&T&&!keep&&ROUTE.v!==r.v){T.running=false}
-  ROUTE=r;LASTKEY=r.key;R.dataset.view=r.v;
+  ROUTE=r;LASTKEY=r.key;rootData("view",r.v);LATER=[];
   if(r.v!=="steps")V.fullKey=r.key;
   let html="";try{html=VIEWS[r.v](r.a,r.b)}catch(e){console.error(e);html='<div class="empty"><b>Something went wrong</b>This page could not be drawn. Try the title page.</div>'}
   try{html=cnoteInto(r,html)}catch(e){console.error(e)}
@@ -13367,7 +13373,7 @@ function render(keep){
   const fw=keep||same?focusWas():null;
   $("#main").innerHTML=`<div class="view${keep||same?" still":within?" within":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
   if(r.v==="act"&&r.a&&S.lastAct!==String(r.a)){S.lastAct=String(r.a);saveSoon()}
-  R.dataset.act=r.v==="act"&&r.a?String(r.a):(S.lastAct||"1");
+  rootData("act",r.v==="act"&&r.a?String(r.a):String(S.lastAct||"1"));
   subnav(r);syncTabs(r);closeMenu();
   try{crumbs(r)}catch(e){console.error(e)}
   try{foldPanels(r)}catch(e){console.error(e)}
@@ -13381,13 +13387,14 @@ function render(keep){
   if(!same){RENDERS++;try{if(Date.now()-EGGAT>1200)ACT.closeE();trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
   try{setTimeout(checkSeals,80)}catch(e){}
   const st=$("#t-steps");if(st){const on=r.v==="steps";st.setAttribute("aria-pressed",String(on));st.title=on?"Back to the full guide, where you were":"Five short steps through the novella";const sl=$("span",st);if(sl)sl.textContent=on?"Full site":"Step by step"}
-  setStick();
+  if(!keep&&!same){try{arriveSay(r)}catch(e){console.error(e)}}
+  setStick();laterRun();
   if(keep||same)window.scrollTo(0,y);
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);
   if(TRAIL_Y!==null&&!keep&&!same){const ty=TRAIL_Y;requestAnimationFrame(()=>window.scrollTo(0,ty))}TRAIL_Y=null;
   focusBack(fw);
-  if(!keep&&!same){try{arrive(r)}catch(e){console.error(e)}}
+  if(!keep&&!same){try{arrive()}catch(e){console.error(e)}}
 }
 const rerender=()=>render(true);
 function subnav(r){
@@ -13396,7 +13403,7 @@ function subnav(r){
   n.hidden=false;
   const cur=r.v+(r.a&&SUBROUTES.concat(["act"]).includes(r.v)?"."+r.a:"");
   n.innerHTML=`<span class="sr">${esc(SUB_LABEL[sec]||"Views")}: views</span>`+SUB[sec]().map(([v,l,short])=>`<button type="button" data-go="${v}" aria-current="${v===cur||(v===r.v&&(v==="play"||v==="lantern"))}">${short||l}</button>`).join("");
-  subStrip(n,true);
+  later(()=>subStrip(n,true));
 }
 /* on a phone five or more views run on one line that slides sideways (look: .subnav in the shared styles); the current one
    starts in the middle, and data-more says which edge has more to come, so that edge fades */
@@ -13409,11 +13416,11 @@ addEventListener("resize",()=>{const n=$("#subnav");if(n&&!n.hidden)subStrip(n)}
 /* --mast-h: the masthead's height above the tabs, so the look can stick the masthead with the tabs and tools showing (--mast-v is what stays)
    (html[data-stick] .mast{position:sticky;top:calc(var(--mast-h) * -1)}). Kept up to date by a ResizeObserver, resize and setting changes. */
 /* a tab group that wraps to a new row drops its dividing rule (.row-start) */
-function tabRows(){let top=null;$$("#tabs .tgrp").forEach(g=>{g.classList.toggle("row-start",top!==null&&g.offsetTop>top+4);top=g.offsetTop})}
-function setMastH(){try{tabRows()}catch(e){}const m=$("#mast");if(!m)return;const h=headPin(m),st=getComputedStyle(m).position==="sticky";R.style.setProperty("--mast-h",h+"px");R.style.setProperty("--mast-v",(st?m.offsetHeight-h:46)+"px");R.dataset.stick=""}
+function tabRows(){const g=$$("#tabs .tgrp"),y=g.map(e=>e.offsetTop);g.forEach((e,i)=>{const on=i>0&&y[i]>y[i-1]+4;if(e.classList.contains("row-start")!==on)e.classList.toggle("row-start",on)})}
+function setMastH(){try{tabRows()}catch(e){}const m=$("#mast");if(!m)return;const h=headPin(m),st=getComputedStyle(m).position==="sticky",v=st?m.offsetHeight-h:46;rootVar("--mast-h",h+"px");rootVar("--mast-v",v+"px");rootData("stick","")}
 try{const m=document.getElementById("mast");if(m&&window.ResizeObserver)new ResizeObserver(()=>setMastH()).observe(m)}catch(e){}
 try{document.fonts&&document.fonts.ready.then(()=>tabRows());addEventListener("resize",()=>tabRows(),{passive:true})}catch(e){}
-function setStick(){setMastH();const b=$(".bar");if(!b)return;const st=getComputedStyle(b).position==="sticky";R.style.setProperty("--stick",(st?b.offsetHeight+14:14)+"px")}
+function setStick(){const b=$(".bar"),v=b&&(getComputedStyle(b).position==="sticky"?b.offsetHeight+14:14);setMastH();if(b)rootVar("--stick",v+"px")}
 window.addEventListener("resize",setStick);
 window.addEventListener("hashchange",()=>render(false));
 
@@ -13861,19 +13868,20 @@ function crumbs(r){
   else{TRAIL.push({key:r.key,t:routeTitle(r),y:0});if(TRAIL.length>6)TRAIL.shift()}
   if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
-  n.innerHTML=`<span class="tr-h">Your trail</span><ol>${TRAIL.map((x,i)=>i===TRAIL.length-1?`<li><span class="crumb-here" aria-current="page">${esc(x.t)}</span></li>`:`<li><button type="button" class="link" data-act="trailGo" data-k="${i}">${esc(x.t)}</button></li>`).join("")}</ol><button type="button" class="tr-x" data-act="trailClear" title="Clear the trail">Clear</button>`;{const o=n.querySelector("ol");o.scrollLeft=o.scrollWidth}}
+  n.innerHTML=`<span class="tr-h">Your trail</span><ol>${TRAIL.map((x,i)=>i===TRAIL.length-1?`<li><span class="crumb-here" aria-current="page">${esc(x.t)}</span></li>`:`<li><button type="button" class="link" data-act="trailGo" data-k="${i}">${esc(x.t)}</button></li>`).join("")}</ol><button type="button" class="tr-x" data-act="trailClear" title="Clear the trail">Clear</button>`;later(()=>{const o=n.querySelector("ol");if(o)o.scrollLeft=o.scrollWidth})}
 ACT.trailGo=b=>{const x=TRAIL[+b.dataset.k];if(!x)return;TRAIL_Y=x.y||0;go(x.key)};
 ACT.trailClear=()=>{TRAIL.splice(0,TRAIL.length-1);crumbs(ROUTE)};
 addEventListener("scroll",()=>{V.lastY=window.scrollY},{passive:true});
 
 /* ---------- arriving on a page: focus goes to the heading, and a live region says where you are ---------- */
-function arrive(r){
+const arriveAt=()=>$("#main .h2")||$("#main .home-title");
+function arriveSay(r){
   if(!V.booted)return;
-  const h=$("#main .h2")||$("#main .home-title");
+  const h=arriveAt();if(h)h.setAttribute("tabindex","-1");
   const live=$("#announce");if(live)live.textContent=routeTitle(r)+" page";
   document.title=(r.v==="home"?"Tidings":routeTitle(r)+" · Tidings");
-  if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}}
 }
+function arrive(){const h=V.booted&&arriveAt();if(h)try{h.focus({preventScroll:true})}catch(e){}}
 
 /* ---------- the ribbon bookmark: mark a page, and the title page offers it back ---------- */
 const bookmark=()=>{const b=nb("bookmark");return isObj(b)&&b.key?b:null};
@@ -15313,7 +15321,7 @@ document.addEventListener("keydown",e=>{const k=String(e.key||"").toLowerCase();
   if(KN===KONAMI.length){KN=0;R.dataset.konami="";setTimeout(()=>delete R.dataset.konami,4200);EGGS.filter(x=>x.mech==="konami"&&!eggFound(x.id)).forEach(x=>eggFind(x))}});
 function eggVisit(r){
   EGGS.filter(e=>e.mech==="visit"&&!eggFound(e.id)&&(e.target===r.key||e.target===r.v+(r.a?"."+r.a:""))).forEach(e=>eggFind(e,true));
-  eggCorner()}
+  later(eggCorner)}
 function eggCheckEx(){EGGS.filter(e=>e.mech==="look"&&e.target===V.exId&&!eggFound(e.id)).forEach(e=>eggFind(e,true))}
 function eggTime(){const h=new Date().getHours();EGGS.filter(e=>!eggFound(e.id)&&e.mech==="evening"&&h>=18).forEach(e=>setTimeout(()=>eggFind(e,true),1800))}
 /* Morning: a setting (Settings, How it looks). Switch it on, then off again, and the secret is found. html[data-morning] is the look’s hook. */
@@ -15409,7 +15417,7 @@ const YR_BOW='<svg viewBox="0 0 28 26"><path class="yr-red" d="M14 9C10 3 3 2 3 
 const YR_MIST='<svg viewBox="0 0 32 30"><path d="M16 0V9" stroke="var(--string)" stroke-width="1.2"/><path class="yr-leaf" d="M16 9C11 9 5 12 3 18C8 18 13 15 16 9ZM16 9C21 9 27 12 29 18C24 18 19 15 16 9ZM16 9C14 14 13 20 15 27C18 21 18 14 16 9Z"/><circle class="yr-berry" cx="13" cy="12" r="2.2"/><circle class="yr-berry" cx="19" cy="12" r="2.2"/><circle class="yr-berry" cx="16" cy="14.5" r="2.2"/></svg>';
 /* each bulb's place in the twinkle: scattered so neighbours never glow in step */
 const YR_J=[3,19,7,17,11,20,9,2,21,14,1,12,6,16,10,5,23,15,4,22,13,0,8,18];
-function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();document.documentElement.classList.toggle("yr-xmas",!!T&&["advent","christmas","newyear","twelfth"].includes(T.k));if(!T)return;const host=$("#mast");if(!host)return;let h="";
+function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();R.classList.remove("yr-on");R.classList.toggle("yr-xmas",!!T&&["advent","christmas","newyear","twelfth"].includes(T.k));if(!T)return;const host=$("#mast");if(!host)return;let h="";
  if(["advent","christmas","newyear","twelfth"].includes(T.k)){const lit=T.k==="advent"?T.door:24;let w="M0 3";for(let i=0;i<24;i++)w+="Q"+(i*100+50)+" 22 "+(i*100+100)+" 3";
   h='<svg class="yr-wire" viewBox="0 0 2400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+w+'" vector-effect="non-scaling-stroke"/></svg>';
   for(let i=1;i<=24;i++){const x=(7+(i-.5)*(86/24)).toFixed(2),st='left:'+x+'%;--i:'+i+';--j:'+YR_J[i-1],cls="yr-b"+(i<=lit?" lit":"")+(i%2||(T.k==="advent"&&i===lit)?"":" ev");
@@ -15419,7 +15427,7 @@ function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();co
   h+='<span class="yr-mist" aria-hidden="true">'+YR_MIST+'</span>';
   h+=T.k==="advent"?'<span class="yr-end" aria-hidden="true">'+YR_ART.cracker+'</span>':'<button type="button" class="yr-end yr-tap" data-act="yrDay" data-k="'+T.k+'" aria-label="'+(T.k==="twelfth"?"A slice of Twelfth-cake. Take it":"A Christmas cracker. Pull it")+'">'+(T.k==="twelfth"?YR_ART.cake:YR_ART.cracker)+'</button>'}
  else{const D=YD[T.k];if(!D||!QUOTE(D.qid))return;h='<button type="button" class="yr-hang yr-'+esc(D.charm)+'" data-act="yrDay" data-k="'+T.k+'" aria-label="'+esc(D.name)+': something hanging from the masthead"><i class="yr-str" aria-hidden="true"></i>'+(YR_ART[D.charm]||"")+'</button>'}
- const d=document.createElement("div");d.id="yr";d.className="yr yr-"+T.k;d.innerHTML=h;host.appendChild(d)}
+ const d=document.createElement("div");d.id="yr";d.className="yr yr-"+T.k;d.innerHTML=h;host.appendChild(d);R.classList.add("yr-on")}
 
 /* ---------- the card: Topper's card, with its own words ---------- */
 /* laid out as in Hereafter and Commonplace (Daisy, 9 Dec 2026): a framed card at the foot of the page on the left, a small
@@ -18612,7 +18620,7 @@ function bmSay(){
   BM.u=u;speechSynthesis.speak(u)}
 function bmStep(d){const L=bmGather(),i=bmFind(L)+d;if(i>=L.length)return bmStop(true);const g=L[Math.max(0,i)];if(!g)return bmStop();BM.cur={el:g.el,text:g.text,i:Math.max(0,i)};BM.s=0;bmSay()}
 function bmStart(sel){if(!bmCan())return;BM.on=BM.play=true;BM.sel=sel||"";BM.cur=null;BM.s=0;BM.hand=0;BM.key=LASTKEY;bmSay()}
-function bmStop(done){const was=BM.on;bmHush();BM.on=BM.play=false;BM.cur=null;bmDark();const e=$("#bm");if(e){const had=e.contains(document.activeElement);e.hidden=true;const b=$("#main .bm-go,#main [data-act=rdAloud]");if(had&&b)b.focus({preventScroll:true})}
+function bmStop(done){const was=BM.on;bmHush();BM.on=BM.play=false;BM.cur=null;bmDark();const e=$("#bm");R.classList.remove("bm-up");if(e){const had=e.contains(document.activeElement);e.hidden=true;const b=$("#main .bm-go,#main [data-act=rdAloud]");if(had&&b)b.focus({preventScroll:true})}
   bmMark();if(done&&was)toast("That is the end of the page.")}
 const bmMark=()=>$$("#main [data-act=rdAloud]").forEach(b=>{b.setAttribute("aria-pressed",String(BM.on));b.textContent=BM.on?"Stop reading":"Read aloud"});
 /* the man himself, and his buttons */
@@ -18623,7 +18631,7 @@ function bmBar(i,n){let e=$("#bm");if(!e){e=document.createElement("div");e.id="
       if(k==="rate"){const j=BM_RATES.findIndex(r=>r[0]===(+S.rate||.95));S.rate=BM_RATES[(j+1)%3][0];saveSoon();return bmSay()}
       BM.play=!BM.play;bmSay()});
     document.body.append(e)}
-  e.hidden=false;e.classList.toggle("on",BM.play);const T=(q,t)=>{const x=e.querySelector(q);if(x.textContent!==t)x.textContent=t};
+  e.hidden=false;R.classList.add("bm-up");e.classList.toggle("on",BM.play);const T=(q,t)=>{const x=e.querySelector(q);if(x.textContent!==t)x.textContent=t};
   T(".bm-t b",BM.play?"Oyez!":"Waiting");T(".bm-t span",`Paragraph ${i+1} of ${n}. Tap any paragraph to hear it.`);T('[data-bm="play"]',BM.play?"Pause":"Go on");
   const j=BM_RATES.findIndex(r=>r[0]===(+S.rate||.95));T('[data-bm="rate"] b',j<0?"Steady":BM_RATES[j][1]);bmMark()}
 ACT.bmGo=()=>{BM.on?bmStop():bmStart()};

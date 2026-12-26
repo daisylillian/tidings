@@ -13,7 +13,7 @@
 html[data-calm] :is(.bm-arm,.bm-mouth,.bm-i){animation:none!important}@media (prefers-reduced-motion:reduce){.bm-arm,.bm-mouth,.bm-i{animation:none!important}}
 ::highlight(bm-s){background-color:color-mix(in oklab,#ffd76a,transparent 62%)}::highlight(bm-w){background-color:#ffd76a;color:#1d1a16}
 .bm-on{background:color-mix(in oklab,#ffd76a,transparent 68%)}
-body:has(.bm:not([hidden])) .colophon{padding-bottom:130px}body:has(.bm:not([hidden])) .toast{bottom:120px}
+.bm-up body .colophon{padding-bottom:130px}.bm-up body .toast{bottom:120px}
 html[data-boardmode] :is(.bm,.bm-go),html[data-printing] :is(.bm,.bm-go){display:none!important}@media print{.bm,.bm-go{display:none!important}}
 @media (max-width:640px){.bm{padding-left:78px}.bm-w{left:3px;width:70px}.bm-t{font-size:max(var(--fs-min,0px),.86rem)}.bm-r{gap:5px;flex-wrap:nowrap}.bm-r button{min-height:42px;min-width:40px;padding:4px 7px}.bm-r .bm-p{min-width:68px}.bm-r button>span{display:none}.bm-r [data-bm=stop]{margin-left:auto}}
 @media (min-width:1000px){.view>.head:has(>.lede):not(.sbhero)>.bm-go{grid-column:2;grid-row:3;justify-self:start;min-height:32px;margin:0;padding:2px 12px 2px 8px}.bm-i{height:20px}}

@@ -22,19 +22,20 @@ function crumbs(r){
   else{TRAIL.push({key:r.key,t:routeTitle(r),y:0});if(TRAIL.length>6)TRAIL.shift()}
   if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
-  n.innerHTML=`<span class="tr-h">Your trail</span><ol>${TRAIL.map((x,i)=>i===TRAIL.length-1?`<li><span class="crumb-here" aria-current="page">${esc(x.t)}</span></li>`:`<li><button type="button" class="link" data-act="trailGo" data-k="${i}">${esc(x.t)}</button></li>`).join("")}</ol><button type="button" class="tr-x" data-act="trailClear" title="Clear the trail">Clear</button>`;{const o=n.querySelector("ol");o.scrollLeft=o.scrollWidth}}
+  n.innerHTML=`<span class="tr-h">Your trail</span><ol>${TRAIL.map((x,i)=>i===TRAIL.length-1?`<li><span class="crumb-here" aria-current="page">${esc(x.t)}</span></li>`:`<li><button type="button" class="link" data-act="trailGo" data-k="${i}">${esc(x.t)}</button></li>`).join("")}</ol><button type="button" class="tr-x" data-act="trailClear" title="Clear the trail">Clear</button>`;later(()=>{const o=n.querySelector("ol");if(o)o.scrollLeft=o.scrollWidth})}
 ACT.trailGo=b=>{const x=TRAIL[+b.dataset.k];if(!x)return;TRAIL_Y=x.y||0;go(x.key)};
 ACT.trailClear=()=>{TRAIL.splice(0,TRAIL.length-1);crumbs(ROUTE)};
 addEventListener("scroll",()=>{V.lastY=window.scrollY},{passive:true});
 
 /* ---------- arriving on a page: focus goes to the heading, and a live region says where you are ---------- */
-function arrive(r){
+const arriveAt=()=>$("#main .h2")||$("#main .home-title");
+function arriveSay(r){
   if(!V.booted)return;
-  const h=$("#main .h2")||$("#main .home-title");
+  const h=arriveAt();if(h)h.setAttribute("tabindex","-1");
   const live=$("#announce");if(live)live.textContent=routeTitle(r)+" page";
   document.title=(r.v==="home"?"Tidings":routeTitle(r)+" · Tidings");
-  if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}}
 }
+function arrive(){const h=V.booted&&arriveAt();if(h)try{h.focus({preventScroll:true})}catch(e){}}
 
 /* ---------- the ribbon bookmark: mark a page, and the title page offers it back ---------- */
 const bookmark=()=>{const b=nb("bookmark");return isObj(b)&&b.key?b:null};

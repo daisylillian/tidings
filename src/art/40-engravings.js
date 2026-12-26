@@ -34,7 +34,7 @@
   const d="M"+pts.map(([u,v])=>f(x+u*co-v*si)+" "+f(y+u*si+v*co)).join("L")+"Z";
   return P(c||"ql",d)+L("qsp",`M${f(x+l*.08*co)} ${f(y+l*.08*si)}L${f(x+l*.9*co)} ${f(y+l*.9*si)}`,Math.max(.6,l*.03))};
  const berries=(x,y,s)=>C("qr",x,y,3.2*s)+C("qr",x+5*s,y+2*s,3*s)+C("qr",x+1.6*s,y+5.6*s,2.9*s)+C("qp",x-1*s,y-1*s,.8*s);
- const sprig=(x,y,s,a)=>G(`translate(${x} ${y}) rotate(${a||0}) scale(${s})`,leaf(0,0,26,-150)+leaf(0,0,26,-30)+leaf(0,0,22,-95)+berries(-2,-2,1));
+ const SPRIG=leaf(0,0,26,-150)+leaf(0,0,26,-30)+leaf(0,0,22,-95)+berries(-2,-2,1),sprig=(x,y,s,a)=>G(`translate(${x} ${y}) rotate(${a||0}) scale(${s})`,SPRIG);
  const links=(x0,y0,x1,y1,n,c)=>{let o="";const dx=(x1-x0)/n,dy=(y1-y0)/n,a=Math.atan2(dy,dx)*180/Math.PI,len=Math.hypot(dx,dy);
   for(let i=0;i<n;i++){const cx=x0+dx*(i+.5),cy=y0+dy*(i+.5);o+=i%2?`<rect class="${c||"qs"}" x="${f(cx-len*.62)}" y="${f(cy-1.3)}" width="${f(len*1.24)}" height="2.6" rx="1.3" transform="rotate(${f(a)} ${f(cx)} ${f(cy)})" style="stroke-width:2.2"/>`
    :`<rect class="${c||"qs"}" x="${f(cx-len*.62)}" y="${f(cy-len*.34)}" width="${f(len*1.24)}" height="${f(len*.68)}" rx="${f(len*.34)}" transform="rotate(${f(a)} ${f(cx)} ${f(cy)})" style="stroke-width:2.6"/>`}return o};

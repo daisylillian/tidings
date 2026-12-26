@@ -1222,6 +1222,17 @@ const JOURNEYS = {
     await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
     await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
   },
+  async "round thirty-two: a page is worked out once, and the garland does not redraw it"() {
+    const { ctx, page, errors } = await fresh(1280); await goto(page, "write.plan"); await page.waitForTimeout(400);
+    const n = await page.evaluate(async () => { let n = 0; const o = new MutationObserver(l => { n += l.filter(m => m.attributeName === "style").length; }); o.observe(document.documentElement, { attributes: true });
+      for (const r of ["games.who", "act.2", "people"]) { location.hash = r; await new Promise(f => setTimeout(f, 200)); } o.disconnect(); return n; });
+    ok(n === 0, "opening a page does not restyle the root when the masthead has not changed" + (n ? ", but it did " + n + " times" : ""));
+    ok(await page.evaluate(() => document.activeElement && document.activeElement.classList.contains("h2")), "the heading still takes the focus");
+    await page.clock.setFixedTime(new Date("2027-12-10T10:00:00")); await page.reload(); await page.waitForTimeout(500);
+    const slow = await page.evaluate(() => [...new Set(document.getAnimations().filter(a => /^yr-/.test(a.animationName)).flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => /shadow|left|top|width|height|margin/i.test(k)));
+    ok(!slow.length, "the garland moves only what the browser can move cheaply" + (slow.length ? ": " + slow.join(", ") : ""));
+    clean(errors); await ctx.close();
+  },
   async "round thirty-one: a window for each month of the year"() {
     const { ctx, page, errors } = await fresh(1280); const at = async d => { await page.clock.setFixedTime(new Date(d)); await page.reload(); await page.waitForTimeout(500); };
     ok(C.ALLYEAR.length === 12 && C.ALLYEAR.every(x => C.QUOTES.some(q => q.id === x.q) && x.job.length === 3), "twelve months, each with a line and a job");

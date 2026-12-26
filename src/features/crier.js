@@ -49,7 +49,7 @@ function bmSay(){
   BM.u=u;speechSynthesis.speak(u)}
 function bmStep(d){const L=bmGather(),i=bmFind(L)+d;if(i>=L.length)return bmStop(true);const g=L[Math.max(0,i)];if(!g)return bmStop();BM.cur={el:g.el,text:g.text,i:Math.max(0,i)};BM.s=0;bmSay()}
 function bmStart(sel){if(!bmCan())return;BM.on=BM.play=true;BM.sel=sel||"";BM.cur=null;BM.s=0;BM.hand=0;BM.key=LASTKEY;bmSay()}
-function bmStop(done){const was=BM.on;bmHush();BM.on=BM.play=false;BM.cur=null;bmDark();const e=$("#bm");if(e){const had=e.contains(document.activeElement);e.hidden=true;const b=$("#main .bm-go,#main [data-act=rdAloud]");if(had&&b)b.focus({preventScroll:true})}
+function bmStop(done){const was=BM.on;bmHush();BM.on=BM.play=false;BM.cur=null;bmDark();const e=$("#bm");R.classList.remove("bm-up");if(e){const had=e.contains(document.activeElement);e.hidden=true;const b=$("#main .bm-go,#main [data-act=rdAloud]");if(had&&b)b.focus({preventScroll:true})}
   bmMark();if(done&&was)toast("That is the end of the page.")}
 const bmMark=()=>$$("#main [data-act=rdAloud]").forEach(b=>{b.setAttribute("aria-pressed",String(BM.on));b.textContent=BM.on?"Stop reading":"Read aloud"});
 /* the man himself, and his buttons */
@@ -60,7 +60,7 @@ function bmBar(i,n){let e=$("#bm");if(!e){e=document.createElement("div");e.id="
       if(k==="rate"){const j=BM_RATES.findIndex(r=>r[0]===(+S.rate||.95));S.rate=BM_RATES[(j+1)%3][0];saveSoon();return bmSay()}
       BM.play=!BM.play;bmSay()});
     document.body.append(e)}
-  e.hidden=false;e.classList.toggle("on",BM.play);const T=(q,t)=>{const x=e.querySelector(q);if(x.textContent!==t)x.textContent=t};
+  e.hidden=false;R.classList.add("bm-up");e.classList.toggle("on",BM.play);const T=(q,t)=>{const x=e.querySelector(q);if(x.textContent!==t)x.textContent=t};
   T(".bm-t b",BM.play?"Oyez!":"Waiting");T(".bm-t span",`Paragraph ${i+1} of ${n}. Tap any paragraph to hear it.`);T('[data-bm="play"]',BM.play?"Pause":"Go on");
   const j=BM_RATES.findIndex(r=>r[0]===(+S.rate||.95));T('[data-bm="rate"] b',j<0?"Steady":BM_RATES[j][1]);bmMark()}
 ACT.bmGo=()=>{BM.on?bmStop():bmStart()};
