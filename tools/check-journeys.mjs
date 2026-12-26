@@ -204,10 +204,22 @@ const JOURNEYS = {
     const left = eggs.length - typedAll.length - evening;
     ok(await page.$$eval(".secret:not(.found)", s => s.length) === left, left + " secrets are still to find (the other mechanics)");
     const hint = eggs.find(e => e.how !== "type" && e.hint);
-    await page.locator("#main details.hint summary").first().click();
+    await page.locator("#main details.tt-all > summary").click(); await page.locator("#main details.hint summary").first().click();
     ok((await page.locator("#main details.hint[open] p").first().textContent()).trim().length > 5, "a hint opens and has text");
     ok(!/\[object|undefined/.test(await page.textContent("#main")), "no stray text on Edna’s list");
     clean(errors); await ctx.close();
+  },
+  async "round fifty: Topper’s tree"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "edna");
+    ok(await page.$$eval(".tt-b", s => s.length) === 30 && !(await page.$(".tt-b.on")), "thirty empty places on the tree");
+    const first = await page.textContent("#tt-r"); await page.click("[data-act=ttNext]");
+    ok(await page.textContent("#tt-r") !== first && await page.evaluate(() => document.activeElement.id === "tt-r"), "the next riddle, with the focus on it");
+    await page.click("[data-act=ttHint]"); ok(/A hint/.test(await page.textContent("#tt-c")), "a hint for that riddle");
+    await page.evaluate(() => localStorage.setItem("td-u-eggs", JSON.stringify(["s06"]))); await page.reload(); await page.waitForTimeout(400);
+    await page.click('.tt-b[data-k="s06"]');
+    ok(await page.$$eval(".tt-b.on", s => s.length) === 1 && /Found/.test(await page.textContent("#tt-c")) && /fifteen copies/.test(await page.textContent("#tt-c")), "a found secret hangs on the tree and tells you what it means");
+    ok(await noOverflow(page), "nothing runs off a phone"); clean(errors); await ctx.close();
   },
   async "step by step: the story, the people and the ideas"() {
     const { ctx, page, errors } = await fresh();

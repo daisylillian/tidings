@@ -84,6 +84,7 @@ src/features/letter.js
 src/features/places.js
 src/features/sounds.js
 src/features/bureau.js
+src/features/secrettree.js
 src/features/cracker.js
 src/views/11-home-help.js
 src/features/return.js

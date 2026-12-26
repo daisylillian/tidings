@@ -5415,6 +5415,29 @@ html[data-calm] .sbten-b.bad{animation:none}@media (prefers-reduced-motion:reduc
 .xq-t{display:flex;flex-direction:column}.sbone+.sbhear{margin-bottom:10px}.sbten-b{display:flex;flex-direction:column}
 @media (max-width:639px){#main .sbquotes:not(.sbpicks) .sbqc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 14px;padding:12px}.sbquotes:not(.sbpicks) .sbuse{display:none}.sbquotes:not(.sbpicks) .sbqsay{margin:4px 0 8px}#main .sbq-p{margin:3px 0 0!important}}
 
+/* Round fifty: Topper's tree */
+.tt{display:grid;gap:18px 40px;align-items:center;margin:14px 0 26px}
+@media (min-width:860px){.tt{grid-template-columns:minmax(0,560px) minmax(0,1fr)}}
+.tt-t{position:relative;max-width:560px;width:100%;margin:0 auto}
+.tt-t svg.tts{display:block;width:100%;height:auto;margin:0;padding:0;border:0}
+.tt-b{position:absolute;width:7.4%;aspect-ratio:1;min-width:26px;transform:translate(-50%,-50%);border-radius:50%;padding:0;display:grid;place-items:center;border:1.5px solid #16202a;background:#1d3a2c;color:#f0e6c8;font:600 max(var(--fs-min,0px),.86rem)/1 var(--f-poster);cursor:pointer}
+.tt-b:hover{background:#2c5642}
+.tt-b.on{background:#fbf5e4;box-shadow:0 0 0 3px #e0b04f,0 0 16px 4px rgba(255,216,120,.7)}
+.tt-b.on svg{width:82%;height:82%;display:block}
+.tt-b[aria-pressed="true"]{outline:3px solid #ffd75e;outline-offset:3px}
+.tt-b:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tt-n{margin:0 0 4px;color:var(--red)}
+.tt-r{margin:0 0 14px;font-family:var(--f-poster);font-weight:500;font-size:clamp(1.35rem,2.3vw,1.9rem);line-height:1.3}
+.tt-r:focus{outline:none}
+.tt-f{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}
+.tt-f p{margin:0}
+.tt-pic svg{width:64px;height:64px;display:block}
+.tt-c{max-width:60ch;min-height:210px}
+.tts-g{animation:ttg 5s ease-in-out infinite}
+@keyframes ttg{50%{opacity:1}}
+html[data-calm] .tts-g{animation:none}
+@media (prefers-reduced-motion:reduce){.tts-g{animation:none}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -8036,6 +8059,26 @@ if(typeof ART!=="undefined")ART.stopLight=`<svg class="rd-sl" viewBox="0 0 18 26
   ${o?`<circle cx="138" cy="128" r="5" style="fill:${INK}"/><circle cx="174" cy="128" r="5" style="fill:${INK}"/>${D("M136 152Q156 170 176 152",3)}`:`${D("M128 130q9 7 18 0M165 130q9 7 18 0",3)}${D("M130 116q8 -5 16 -2M165 114q9 -3 16 3",2.600,"#b9b3a4")}${D("M148 156q8 -4 16 0",3)}`}
   ${D("M156 132Q164 144 154 146",2.200)}<circle cx="124" cy="146" r="7" style="fill:#d98f76;opacity:.45"/><circle cx="188" cy="146" r="7" style="fill:#d98f76;opacity:.45"/>
   ${W("#efe9da","M196 214C206 196 208 178 206 160L226 156C234 184 230 214 220 236H190Z")}${W(SKIN,"M200 164C196 146 198 128 206 116C210 110 216 114 214 122C220 116 226 120 223 128C230 126 232 134 227 140C229 152 226 160 222 164Z")}</svg>`;
+})();
+
+/* TOPPER'S TREE (features/secrettree.js): Fred's parlour, a Christmas tree with a place for each secret, and Topper at the foot of it with the blindfold on. ART.secretTree(all): all lights the star. 600 by 600.
+   The ornaments are buttons laid over the drawing; ART.treeSpots gives their middles, in the same units. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit||!ART.kit.fig)return;
+ const {NS,f,W,D,G,fig,INK,LIT}=ART.kit,GR="#2f6147",GD="#234a37";
+ const tier=(y,h,w,c)=>W(c,`M300 ${y}C${f(300+w*.22)} ${f(y+h*.45)} ${f(300+w*.62)} ${f(y+h*.75)} ${300+w} ${y+h}Q${f(300+w*.8)} ${y+h+16} ${f(300+w*.62)} ${y+h+2}Q${f(300+w*.46)} ${y+h+22} ${f(300+w*.28)} ${y+h+6}Q${f(300+w*.14)} ${y+h+24} 300 ${y+h+8}Q${f(300-w*.14)} ${y+h+24} ${f(300-w*.28)} ${y+h+6}Q${f(300-w*.46)} ${y+h+22} ${f(300-w*.62)} ${y+h+2}Q${f(300-w*.8)} ${y+h+16} ${300-w} ${y+h}C${f(300-w*.62)} ${f(y+h*.75)} ${f(300-w*.22)} ${f(y+h*.45)} 300 ${y}Z`);
+ /* thirty places, in seven rows */
+ ART.treeSpots=[[2,148,52],[3,199,56],[4,252,58],[5,312,60],[5,370,74],[5,430,88],[6,492,76]].flatMap(([n,y,gap])=>Array.from({length:n},(_,i)=>[300+(i-(n-1)/2)*gap,y-Math.abs(i-(n-1)/2)*4]));
+ ART.secretTree=all=>`<svg ${NS} viewBox="0 0 600 600" class="st st-plate st-title tts" aria-hidden="true" focusable="false"><rect width="600" height="600" style="fill:#7c3f3c"/>
+  ${Array.from({length:11},(_,i)=>`<path d="M${i*60} 0V516" style="stroke:#6c3431;stroke-width:14"/>`).join("")}<rect y="506" width="600" height="14" style="fill:#5a3418;stroke:${INK};stroke-width:1.500"/><rect y="520" width="600" height="80" style="fill:#a8743f"/>${D("M0 546H600M0 574H600M120 520V546M330 546V574M480 520V546M200 574V600",1.200,"#7d5329")}
+  ${W("#22344a","M30 90H130V260H30Z")}${D("M80 90V260M30 175H130",5,"#d8c7a0")}<rect x="30" y="90" width="100" height="170" style="fill:none;stroke:#d8c7a0;stroke-width:8"/>${[[50,120],[104,140],[60,200],[110,230],[94,106]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.400" style="fill:#f4f2ea"/>`).join("")}
+  <path d="M0 12Q75 54 150 12Q225 54 300 12Q375 54 450 12Q525 54 600 12" style="fill:none;stroke:${GR};stroke-width:11;stroke-linecap:round"/>${[75,225,375,525].map(x=>`<circle cx="${x}" cy="33" r="6" style="fill:#c0303a;stroke:${INK};stroke-width:1.200"/>`).join("")}
+  <g class="tts-g" style="fill:${LIT};opacity:.5">${[290,250,205,160].map(r=>`<ellipse cx="300" cy="300" rx="${r}" ry="${r+10}" style="opacity:.09"/>`).join("")}</g>
+  ${W("#6b4526","M280 516H320V560H280Z")}${W("#a3242c","M250 552H350L340 590H260Z")}${D("M252 562H348",3,"#e0b04f")}
+  ${tier(300,214,238,GD)}${tier(196,196,196,GR)}${tier(116,160,146,GD)}${tier(66,116,94,GR)}
+  <path d="M232 178Q300 212 372 176M190 268Q300 322 412 264M150 384Q300 446 452 378M112 502Q300 560 490 500" style="fill:none;stroke:#e0b04f;stroke-width:2.400;stroke-dasharray:1 7;stroke-linecap:round"/>
+  <g class="tts-s${all?" on":""}">${all?`<circle cx="300" cy="62" r="46" style="fill:#ffe9a8;opacity:.5"/>`:""}<path d="M300 30L309 53L334 55L315 71L321 95L300 82L279 95L285 71L266 55L291 53Z" style="fill:${all?"#ffd75e":"#b99a55"};stroke:${INK};stroke-width:2"/></g>
+  ${G("translate(554 592) scale(1.62)",fig(0,0,1,{coat:"#54564f",hair:["short","#4a3c30"],la:[-9,-20,-48,-33,-42],ra:[9,18,-48,12,-38],f:{grin:1},over:W("#faf6ea","M-6.6 -64L0 -58L6.6 -64L4 -68H-4Z")+D("M2.4 -52v.1M2.4 -45v.1M2.4 -38v.1",1.8),top:W("#bb4540","M-12 -4Q0 -1 12 -4V3Q0 6 -12 3Z")+W("#bb4540","M11 -2L20 -8L19 -1L22 5L12 2Z")}))}</svg>`;
 })();
 
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
@@ -16551,11 +16594,11 @@ const eggHint=e=>e.hint||EGG_HINTS[e.mech]||"";
 VIEWS.edna=()=>{
   const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length,tot=EGGS.length;
   const found=EGGS.filter(e=>eggFound(e.id)),left=EGGS.filter(e=>!eggFound(e.id));
-  return `${head("At Fred’s party","Topper’s list",`Topper plays blind man’s buff at Fred’s party and somehow always catches the plump sister. He has left a list of small things hidden in this guide, each one about the novella. Solve the riddle, and what it points to is yours to keep.`)}
+  return `${head("At Fred’s party","Topper’s list",`Topper plays blind man’s buff at Fred’s party and somehow always catches the plump sister. He has hidden ${tot} small things in this guide, each one about the novella. Solve a riddle, and what you find goes on the tree.`)}
   <div class="meter" role="img" aria-label="${n} of ${tot} found"><span class="meter-bar"><i style="width:${tot?Math.round(n/tot*100):0}%"></i></span><span class="mono">${n} of ${tot} found</span></div>
   ${!tot?empty("Topper has not written his list yet"):""}
-  ${panel("found","Found",found.length?`<ul class="secrets">${found.map(e=>`<li class="secret found"><p class="riddle">${rich(e.riddle||"")}</p><p class="reveal">${rich(e.reveal||"")}</p>${e.qid&&QUOTE(e.qid)?`<div class="row">${qchip(e.qid)}</div>`:""}</li>`).join("")}</ul>`:(tot?`<p class="note">Nothing yet. Read the riddles below.</p>`:""))}
-  ${panel("left","Still to find",left.length?`<ul class="secrets">${left.map(e=>`<li class="secret"><p class="riddle">${rich(e.riddle||"")}</p><details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details></li>`).join("")}</ul>`:(tot?`<p class="note">That is the whole list. “God bless Us, Every One!”</p>`:""))}`};
+  <details class="fold tt-all"><summary>The whole list</summary><div class="fold-body"><h3 class="ph3">Found</h3>${found.length?`<ul class="secrets">${found.map(e=>`<li class="secret found"><p class="riddle">${rich(e.riddle||"")}</p><p class="reveal">${rich(e.reveal||"")}</p>${e.qid&&QUOTE(e.qid)?`<div class="row">${qchip(e.qid)}</div>`:""}</li>`).join("")}</ul>`:(tot?`<p class="note">Nothing yet. Read the riddles below.</p>`:"")}
+  <h3 class="ph3">Still to find</h3>${left.length?`<ul class="secrets">${left.map(e=>`<li class="secret"><p class="riddle">${rich(e.riddle||"")}</p><details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details></li>`).join("")}</ul>`:(tot?`<p class="note">That is the whole list. “God bless Us, Every One!”</p>`:"")}</div></details>`};
 /* ================= THROUGH THE YEAR =================
    A small charm hangs from the foot of the masthead on certain days, with one thing to tap. Advent (1 to 24 December):
    a garland of holly with 24 candles, one more lit each day; the newest opens that day's door, a line from the bank in story
@@ -19908,6 +19951,25 @@ function buNext(d){const i=d.acts.indexOf(false),due=dueToday();
   if(!h||/^home\b/.test(h)||document.getElementById(h))return r;const l=h.toLowerCase(),v=l.split(".")[0],to=VIEWS[v]?l:WRITE_VIEWS[v]?"write."+l:VIEW_GAMES[v]?"games."+l:"";
   if(to){history.replaceState(null,"","#"+to);return _p()}
   if(told!==h){told=h;setTimeout(()=>toast("That page is not in this guide. Search finds the rest."),500)}return r}}
+/* ================= TOPPER'S TREE =================
+   On Topper's list (#edna): thirty places on a Christmas tree, one for each secret. An ornament hangs in its place when the secret is found; an empty place has its number. One riddle at a time beside it.
+   The whole list is folded underneath (VIEWS.edna in secrets.js draws it). Reads U.eggs; stores nothing. */
+const TT_PIC={s01:"ledger",s02:"chain",s03:"books",s04:"fiddle",s05:"card",s06:"coin",s07:"phantom",s08:"children",s09:"bells",s10:"candle",s11:"window",s12:"purse",s13:"scarf",s14:"bust",s15:"torch",s16:"lantern",s17:"specs",s18:"holly",s19:"house",s20:"robin",s21:"quill",s22:"book",s23:"knocker",s24:"wreath",s25:"crutch",s26:"pudding",s27:"lens",s28:"turkey",s29:"ghost",s30:"bowl"};
+const ttLeft=()=>EGGS.filter(e=>!eggFound(e.id));
+const ttAt=()=>EGGS.find(e=>e.id===V.ttAt)||ttLeft()[0]||EGGS[0];
+function ttCard(){const e=ttAt(),on=eggFound(e.id),n=EGGS.indexOf(e)+1,L=ttLeft();
+  return `<p class="tt-n">${on?`Number ${n}. Found.`:`Number ${n}`}</p><h3 class="tt-r" id="tt-r" tabindex="-1">${esc(e.riddle||"")}</h3>
+   ${on?`<div class="tt-f"><span class="tt-pic" aria-hidden="true">${artOf("symbol",TT_PIC[e.id]||"holly")}</span><p>${rich(e.reveal||"")}</p></div>${e.qid&&QUOTE(e.qid)?`<p class="row">${qchip(e.qid)}</p>`:""}`
+   :V.ttHint===e.id?`<p class="tt-h" role="status"><b>A hint.</b> ${rich(eggHint(e))}</p>`:`<p class="row"><button type="button" class="btn" data-act="ttHint">Give me a hint</button></p>`}
+   ${L.length?`<p class="row"><button type="button" class="btn sm" data-act="ttNext">${on?"Next one to find":"Another riddle"}</button></p>`:`<p>That is every one. “God bless Us, Every One!”</p>`}`}
+const ttHTML=()=>{if(!ART.secretTree||!EGGS.length)return "";const now=ttAt(),sp=ART.treeSpots;
+  return `<section class="tt" aria-label="Topper’s tree"><div class="tt-t">${ART.secretTree(!ttLeft().length)}${EGGS.slice(0,sp.length).map((e,i)=>{const on=eggFound(e.id),[x,y]=sp[i];return `<button type="button" class="tt-b${on?" on":""}" style="left:${(x/6).toFixed(2)}%;top:${(y/6).toFixed(2)}%" data-act="ttGo" data-k="${e.id}" aria-pressed="${e===now}" aria-label="Secret ${i+1}, ${on?"found":"still to find"}">${on?artOf("symbol",TT_PIC[e.id]||"holly"):i+1}</button>`}).join("")}</div>
+   <div class="tt-c" id="tt-c">${ttCard()}</div></section>`};
+{const _e=VIEWS.edna;VIEWS.edna=(a,b)=>{const h=_e(a,b),t=ttHTML(),i=h.indexOf('<div class="meter"');if(!t||i<0)return h;const j=h.indexOf("</div>",i)+6;return h.slice(0,j)+t+h.slice(j)}}
+const ttGo=()=>{const c=$("#tt-c"),id=ttAt().id;c.innerHTML=ttCard();$$(".tt-b").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===id)));$("#tt-r").focus({preventScroll:true});if(innerWidth<860)c.scrollIntoView({block:"nearest",behavior:S.calm?"auto":"smooth"})};
+ACT.ttGo=b=>{V.ttAt=b.dataset.k;ttGo()};
+ACT.ttHint=()=>{V.ttHint=ttAt().id;ttGo()};
+ACT.ttNext=()=>{const L=ttLeft();V.ttAt=L[(L.indexOf(ttAt())+1)%L.length].id;ttGo()};
 /* ================= TOPPER'S CRACKER =================
    On Topper's list: one cracker a day, all the year round. Pull it and it comes apart; inside are a paper hat and a joke (MOTTOES,
    src/content/mottoes.js). The answer waits for a tap. Kept in U.notes.motto {d: the day it was last pulled, got: places in MOTTOES, l: laughs, g: groans, v: the day of the last vote}. */
