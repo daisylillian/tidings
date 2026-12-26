@@ -110,4 +110,5 @@ npm run check          # build, then views, journeys and saved work
 | 88 | 26 Dec 2026 | 1798274267-ac03 | The AO check rebuilt: pupils say what each sentence does, candles are lit, then there is one thing to do next and the quotations are checked |
 | 89 | 26 Dec 2026 | 1798274575-cfc0 | What is it doing? as a class board (vote with one to six fingers) and as a printed sheet; two more paragraphs to practise on |
 | 90 | 26 Dec 2026 | 1798275358-0a98 | A good fit: the precise word for a character, as a game, a class board and a panel on each character's page |
-| 91 | 26 Dec 2026 | **live** 1798275797-4241 | Mark the extract: watch a reader mark one of AQA's extracts with a pencil, choose three marks to write about, then mark it yourself and compare |
+| 91 | 26 Dec 2026 | 1798275797-4241 | Mark the extract: watch a reader mark one of AQA's extracts with a pencil, choose three marks to write about, then mark it yourself and compare |
+| 92 | 26 Dec 2026 | **live** 1798276126-7a81 | Explode a line: the scene in the middle, the key word marked, the past questions it could help with, and nothing said twice |
