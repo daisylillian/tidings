@@ -100,6 +100,9 @@
 - ✓ Guess the grade no longer lists the paragraphs in order; the class board shows only the grades there are and explains the question chosen (version 62)
 - ✓ Revision planner: the Tuesday and Wednesday boxes were hidden at Must know; characters joined into fewer jobs, more exam practice towards the end, only the jobs that matter most when a few days are left, a choice of where to start, footprints in the snow, a copy to print (version 63)
 - ✓ New Year resolutions: whose is it, will they keep it, and which line proves it; then one of the pupil’s own, on the title page until the end of January (version 63)
+- ✓ The phone: shorter page tops, one row of section tabs, Begin the novella on the first screen, hidden scraps clear of the words, stave numbers in the reader centred (version 64)
+- ✓ Search: all 34 games and every writing tool, the moments, the help topics and the classroom boards; the best match first, words found underlined, small pictures, a misspelt name put right, and six places to go before anything is typed (version 64)
+- ✓ AO check: whole words with their usual endings, so ‘may’ is not found in ‘Mayor’ (version 64)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
