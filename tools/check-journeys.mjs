@@ -1479,6 +1479,22 @@ const JOURNEYS = {
       ok(await page.evaluate(() => { const r = document.getElementById("tabs").getBoundingClientRect(); return r.top >= 0 && r.bottom < 80; }), "1280px: the tabs stay in view");
       ok(!errors.length, "no errors"); await ctx.close(); }
   },
+  "round forty-nine: Step by step in pictures": async () => {
+    const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), t = q => page.textContent("#main " + q);
+    for (let k = 1; k <= C.SBS_SPINE.length; k++) { await goto(page, "steps.story." + k); if (await n(".sbm-p svg") !== 1 || await n(".sbmc-i svg") !== 3) throw new Error("no picture at moment " + k); } ok(true, "a picture for each of the ten moments, and for every choice in the quick checks");
+    await goto(page, "steps.story"); ok(await n(".sbten-p svg") === 10, "all ten in pictures");
+    await page.click('#main .sbten [data-act="sbTenNew"]'); const ids = C.SBS_SPINE.map(x => x.id);
+    await page.click(`#main .sbten-b[data-k="${ids[4]}"]`); ok(/Not yet/.test(await t(".sbten .note")) && await n(".sbten-b.on") === 0, "the wrong picture is not placed, and there is a hint");
+    for (const id of ids) await page.click(`#main .sbten-b[data-k="${id}"]`);
+    ok(/All ten, with 1 slip/.test(await t(".sbten .note")) && await n(".sbten-b.on") === 10, "all ten placed in order, and the slip is counted");
+    await page.click('#main .sbten-b[data-go="steps.story.7"]'); ok(await until(page, () => location.hash === "#steps.story.7"), "then each picture opens its moment");
+    await goto(page, "steps.ideas"); ok(await n(".sbsee-p svg") === C.SBS_IDEAS[0].see.length, "a theme shows where you see it");
+    await goto(page, "steps.quotes"); ok(await n(".sbq-p svg") === await n(".sbquotes .sbqc"), "a picture beside each quotation");
+    await goto(page, "steps.essay"); ok(await n(".xq-t") === C.PASTQ.length + C.PRACTICE.items.length, "every question can be chosen by its picture");
+    await page.click("#main .xq-t"); ok(await until(page, () => /^#steps\.essay\./.test(location.hash)), "a picture opens the essay route");
+    await page.setViewportSize({ width: 390, height: 844 }); for (const r of ["steps.story", "steps.ideas", "steps.quotes", "steps.essay"]) { await goto(page, r); if (!await noOverflow(page)) throw new Error("sideways: " + r); } ok(true, "no sideways scroll on a phone");
+    clean(errors); await ctx.close();
+  },
   "round forty-eight: what you would hear, and Eyes shut": async () => {
     const { ctx, page, errors } = await fresh(1280); const t = q => page.textContent("#main " + q);
     ok(Object.keys(C.SOUNDS).length === C.PLACES.length && C.PLACES.every(p => C.SOUNDS[p.id]), "every place has a sound");
