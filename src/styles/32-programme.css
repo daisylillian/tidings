@@ -76,7 +76,7 @@ button.ribbon:hover{height:104px}
 .bk-btn{display:block;width:100%;padding:11px 14px;border:1.5px solid var(--ink);border-radius:2px;background:var(--card);color:var(--ink);text-align:center;cursor:pointer;transition:transform .2s,background-color .2s}
 .bk-btn b{display:block;font-family:var(--f-head);font-weight:650;font-size:1.12rem;line-height:1.2}
 .bk-btn span{display:block;font-family:var(--f-body);font-style:italic;font-size:max(var(--fs-min,0px),.88rem);color:var(--muted);margin-top:2px}
-.bk-btn:hover{background:color-mix(in oklab,var(--card),var(--hl) 70%);transform:translateY(-1px)}
+.bk-btn:hover{background:color-mix(in oklab,var(--card),var(--hl) 70%)}
 .bk-btn.pri{background:var(--red);border-color:var(--red);color:#fff8ec}.bk-btn.pri span{color:inherit;opacity:.88}
 .bk-btn.pri:hover{background:color-mix(in oklab,var(--red),#000 10%)}
 .bk-sh2{font-family:var(--f-head);font-weight:600;font-size:1.2rem;margin:10px 0 8px}

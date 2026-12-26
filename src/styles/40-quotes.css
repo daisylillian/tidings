@@ -43,7 +43,7 @@ dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}
 .xb-chain{display:grid;gap:10px}@media (min-width:640px){.xb-chain{grid-template-columns:1fr 1.4fr}}
 .xb-here{}
 .xb-lk{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--rule-2);border-radius:2px;padding:7px 11px;margin:5px 0;line-height:1.4;transition:transform .2s}
-.xb-lk:hover{transform:translateX(3px);border-color:var(--ink)}
+.xb-lk:hover{border-color:var(--ink)}
 .xb-lk small{display:block;color:var(--muted);font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal)}
 .xb-rev{display:block;width:100%;text-align:left;border:1.5px dashed var(--rule-2);background:var(--card);border-radius:2px;padding:10px 13px;line-height:1.5}
 .xb-rev .mono{color:var(--red);margin-right:6px}

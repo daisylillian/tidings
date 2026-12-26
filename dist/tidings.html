@@ -698,7 +698,7 @@ button.ribbon:hover{height:104px}
 .bk-btn{display:block;width:100%;padding:11px 14px;border:1.5px solid var(--ink);border-radius:2px;background:var(--card);color:var(--ink);text-align:center;cursor:pointer;transition:transform .2s,background-color .2s}
 .bk-btn b{display:block;font-family:var(--f-head);font-weight:650;font-size:1.12rem;line-height:1.2}
 .bk-btn span{display:block;font-family:var(--f-body);font-style:italic;font-size:max(var(--fs-min,0px),.88rem);color:var(--muted);margin-top:2px}
-.bk-btn:hover{background:color-mix(in oklab,var(--card),var(--hl) 70%);transform:translateY(-1px)}
+.bk-btn:hover{background:color-mix(in oklab,var(--card),var(--hl) 70%)}
 .bk-btn.pri{background:var(--red);border-color:var(--red);color:#fff8ec}.bk-btn.pri span{color:inherit;opacity:.88}
 .bk-btn.pri:hover{background:color-mix(in oklab,var(--red),#000 10%)}
 .bk-sh2{font-family:var(--f-head);font-weight:600;font-size:1.2rem;margin:10px 0 8px}
@@ -777,7 +777,7 @@ dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}
 .xb-chain{display:grid;gap:10px}@media (min-width:640px){.xb-chain{grid-template-columns:1fr 1.4fr}}
 .xb-here{}
 .xb-lk{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--rule-2);border-radius:2px;padding:7px 11px;margin:5px 0;line-height:1.4;transition:transform .2s}
-.xb-lk:hover{transform:translateX(3px);border-color:var(--ink)}
+.xb-lk:hover{border-color:var(--ink)}
 .xb-lk small{display:block;color:var(--muted);font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);letter-spacing:var(--lab-ls,normal)}
 .xb-rev{display:block;width:100%;text-align:left;border:1.5px dashed var(--rule-2);background:var(--card);border-radius:2px;padding:10px 13px;line-height:1.5}
 .xb-rev .mono{color:var(--red);margin-right:6px}
@@ -993,8 +993,9 @@ mark.ao sup{font-family:var(--f-type);font-variant-caps:var(--lab-caps,normal);l
 .game-card{padding-left:16px}
 .game-q{font-size:1.2rem;margin:0 0 10px}
 .choices{display:grid;gap:6px}@media (min-width:640px){.choices{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
-.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--rule-2);background:var(--card);border-radius:var(--radius);padding:10px 13px;margin:0;min-height:46px;color:var(--ink);transition:transform .15s,border-color .2s}
-.opt:hover:not([disabled]){border-color:var(--ink);transform:translateY(-1px)}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--rule-2);background:var(--card);border-radius:var(--radius);padding:10px 13px;margin:0;min-height:46px;color:var(--ink);transition:border-color .2s}
+/* no lift on hover: with the pointer on the lower edge the button dropped, rose and dropped again without end */
+.opt:hover:not([disabled]){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule-2)}
 .opt.right,.btn.right{border-color:var(--good);background:color-mix(in oklab,var(--good) 16%,var(--card))}
 .opt.wrong,.btn.wrong{border-color:var(--bad);background:color-mix(in oklab,var(--bad) 14%,var(--card))}
 .gfb{margin:12px 0;padding:11px 14px;border-radius:2px;background:var(--index);border:1px solid var(--rule)}
@@ -5107,6 +5108,19 @@ html[data-calm] :is(.rs-slip,.rs-who){animation:none!important}@media (prefers-r
 /* the box stays where it is while the list below it grows and shrinks */
 #sdlg[open]{margin-top:min(9vh,72px);max-height:calc(100vh - min(9vh,72px) - 16px)}
 
+/* By the fireside: questions for somebody who has not read it to ask */
+.fs-how{margin:.4em 0 .8em;padding-left:1.4em;display:grid;gap:.45em}.fs-c{margin-top:22px}
+.fs-sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:10px 0 24px}.fs-sets .opt{display:grid;gap:2px;text-align:left;align-content:start}.fs-sets .opt span{color:var(--muted);font-size:max(var(--fs-min,0px),.9rem)}
+.fs-ask{font-family:var(--f-poster);font-size:clamp(1.35rem,2.4cqi,1.8rem);line-height:1.3;margin:.1em 0 .8em;max-width:28em;text-wrap:pretty}.fs-ask.sm{font-size:1.25rem;margin-bottom:.5em}.fs-ask:focus,.fs h3:focus{outline:none}
+.fs-hear{display:grid;gap:7px;margin:8px 0 14px}.fs-i{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule-2);border-radius:2px;padding:9px 12px;min-height:44px;cursor:pointer}.fs-i:hover{background:var(--hl)}
+.fs-co{flex:none;width:18px;height:15px;background:#4a453f;clip-path:polygon(8% 58%,24% 10%,66% 0,100% 38%,86% 88%,34% 100%)}.fs-i[aria-pressed="true"]{border-color:var(--port);box-shadow:inset 0 0 0 1px var(--port)}.fs-i[aria-pressed="true"] .fs-co{background:#d9642c}
+#fs-pic svg{display:block;width:100%;height:auto}.fs-nudge{font-family:var(--f-poster);font-size:1.15rem;margin:0}.fs-wh{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start}.fs-wh p{margin:0}
+.fs .gfb.fs-more{margin-top:14px}.fs{scroll-margin-top:52px}.fs .fold+.row{margin-top:16px}.fs-tips,.fs-look{padding-left:1.2em;display:grid;gap:.5em}.fs-look{gap:1em}.fs-look p{margin:.15em 0 .4em}
+.fs-way{display:flex;gap:16px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-block:1px solid var(--rule-2);padding:10px 4px;margin:4px 0 16px;cursor:pointer}.fs-way:hover{background:var(--hl)}.fs-way>span:first-child{flex:none;width:124px}.fs-way svg{display:block;width:100%;height:auto}.fs-way b{display:block;font-family:var(--f-poster);font-size:1.12rem}
+.fs-say{animation:fs-say .45s ease-out both}@keyframes fs-say{from{opacity:0}}html[data-calm] .fs-say{animation:none}@media (prefers-reduced-motion:reduce){.fs-say{animation:none}}
+@media (max-width:560px){.fs .gt-pic{max-width:270px}.fs-wh{grid-template-columns:86px 1fr}}
+.sh-fireside{font-size:14px;line-height:1.32;padding-block:34px}.sh.sh-fireside .sh-fs{gap:9px}.sh-fs{padding-left:1.3em;margin:0;display:grid;gap:14px}.sh-fs>li>h3{margin:0 0 5px}.sh-fs ul{list-style:none;padding:0;margin:0 0 5px;columns:2;column-gap:26px}.sh-fs ul li{padding-left:22px;position:relative;break-inside:avoid;margin:0 0 4px}.sh-fs ul li::before{content:"";position:absolute;left:0;top:3px;width:12px;height:12px;border:1.2px solid #111}.sh-fs p{margin:0 0 3px}.sh-fs+.sh-hint{margin-top:16px}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5378,7 +5392,7 @@ const ART={
  const emb=(b,cls)=>`<svg ${NS} class="st st-emb${cls?" "+cls:""}" viewBox="-2 -2 68 68" aria-hidden="true" focusable="false">${b}</svg>`;
  const EM={play:"book",read:"candle",act:"book",people:"hat",ideas:"holly",context:"workhouse",quotes:"quill",glossary:"books",games:"pudding",write:"quill",soon:"watch",planner:"calendar",
   exam:"paper",pastq:"envelope",decode:"key",models:"wreath",essays:"paper",organiser:"ledger",book:"journal",classroom:"board",teachers:"board",help:"lantern",edna:"hat",
-  steps:"stairs",trace:"chain",chain:"chain",learn:"book",practise:"pudding",examroom:"paper",notebook:"journal",search:"lens",settings:"sliders",home:"knocker",review:"review",arcs:"candle"};
+  steps:"stairs",trace:"chain",chain:"chain",learn:"book",practise:"pudding",examroom:"paper",notebook:"journal",search:"lens",settings:"sliders",home:"knocker",review:"review",arcs:"candle",fireside:"candle"};
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
@@ -7129,6 +7143,43 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
  if(ART.kit.bob)ART.walker=ART.kit.bob(0,0,1,{la:[-7,-13,-46,-15,-32],ra:[7,14,-46,11,-32],f:{grin:1,look:4}});
 })();
 
+/* BY THE FIRESIDE (features/fireside.js): ART.fireside({n, tot, swap, said}), two high-backed chairs by a grate. The one asking holds the book; a coal is
+   laid for each idea that is said, and the fire grows. swap: the pupil has the book instead. The cat sits up when nothing has been said, and sleeps when
+   the fire is high. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit||!ART.kit.fig||!ART.kit.wall)return;
+ const {W,D,C,G,at,fig,swag,floor,wall,stripes,glow,buttons,collar,hand,f,S,INK,candle2,mix}=ART.kit;
+ /* a wing chair, face on: the back behind the sitter, the seat, arms and front over the knees */
+ const back=(x,y,c)=>G(`translate(${x} ${y})`,W(c,"M-27 -24V-82Q-27 -96 -14 -97Q0 -103 14 -97Q27 -96 27 -82V-24Z")+D("M-20 -30V-80Q-19 -89 -10 -90Q0 -94 10 -90Q19 -89 20 -80V-30",.8)+[[-9,-78],[9,-78],[0,-66]].map(([a,b])=>C("qk",a,b,1.1)).join(""));
+ const front=(x,y,c,leg,ft)=>G(`translate(${x} ${y})`,W(c,"M-21 -34H21V-9H-21Z")+D("M-20 -22H20",.8)+W(leg,"M-12 -27H-1.500V-4H-10ZM1.500 -27H12L10 -4H1.500Z")+W(ft,"M-14 -5H-2V0H-16ZM2 -5H14L16 0H2Z")
+  +W(c,"M-33 -40Q-33 -47 -27 -47Q-20 -47 -20 -40V-4H-33ZM33 -40Q33 -47 27 -47Q20 -47 20 -40V-4H33Z")+W("#4b3523","M-32 -4H-27L-28 2H-31ZM32 -4H27L28 2H31Z"));
+ const book=(x,y,r)=>G(`translate(${x} ${y}) rotate(${r||0})`,W("#3f6b4e","M-13 -9Q-6 -12 0 -9Q6 -12 13 -9V7Q6 4 0 7Q-6 4 -13 7Z")+W("#fbf6e6","M-11 -10.500Q-5 -13 0 -10.500V4Q-5 2 -11 4.500ZM11 -10.500Q5 -13 0 -10.500V4Q5 2 11 4.500Z")+D("M-8.500 -7H-3M-8.500 -4H-3M3 -7H8.500M3 -4H8.500",.7,"#7a7264"));
+ /* what is said, as a small paper balloon: a question mark, or lines */
+ const says=(x,y,q,l)=>`<g class="fs-say">`+G(`translate(${x} ${y})`,W("#fbf6e6",`M-17 -13Q0 -17 17 -13Q20 0 17 9Q8 12 ${l?10:-3} 11L${l?16:-16} 21L${l?3:-9} 10Q-10 12 -17 9Q-20 0 -17 -13Z`)+(q?D("M-4.500 -5Q-4 -10 .5 -10Q5.500 -9.500 5 -5.500Q4.500 -2.500 .3 -1V2",2.2,"#a3242c")+D("M.3 6v.1",2.8,"#a3242c"):D("M-11 -7H11M-11 -2H9M-11 3H4",1.200,"#5d5a52")))+"</g>";
+ const cat=(x,y,sleep)=>G(`translate(${x} ${y})`,sleep?W("#5b5148","M-19 0Q-22 -13 -6 -14Q14 -16 18 -5Q20 0 14 1Z")+W("#5b5148","M-20 -2Q-27 -4 -26 -11L-24 -15L-20 -12L-15 -13L-13 -16L-11 -10Q-10 -1 -20 -2Z")+D("M-23 -7q1.500 1.500 3 0M-17 -7q1.500 1.500 3 0",.9,"#f2e7cd")+D("M14 1Q2 5 -8 1",2.600,"#5b5148")
+  :W("#5b5148","M-9 0Q-12 -16 -5 -22H5Q12 -16 9 0Z")+W("#5b5148","M-9 -24L-9 -36L-4 -31H4L9 -36V-24Q6 -17 0 -17Q-6 -17 -9 -24Z")+C("qp",-3.600,-26,1.800)+C("qp",3.600,-26,1.800)+D("M-3.600 -27v2M3.600 -27v2",1)+D("M-1.500 -22L0 -21L1.500 -22M-4 -2V-9M4 -2V-9",.9,"#f2e7cd")+D("M9 -2Q19 -3 17 -13",3,"#5b5148"));
+ ART.fireside=o=>{o=o||{};const tot=o.tot||20,n=Math.max(0,Math.min(tot,o.n||0)),r=n/tot,cx=180,by=150,b=[];
+  b.push(wall("var(--wa-green)",138,46)+stripes(138,12)+floor(138));
+  b.push(W("#a8453f","M58 178Q180 140 302 178Z")+D("M72 175Q180 146 288 175",.9,"#f0dcb0"));
+  /* the chimneypiece, its grate, and a coal for each idea */
+  b.push(W("var(--wa-stone)","M122 146V66H238V146Z")+W("#e2d6b7","M113 56H247V67H113Z")+W("#2f2c28","M144 146V92Q180 74 216 92V146Z")+W("#cfc3a4","M134 152H226V146H134Z"));
+  b.push(`<circle class="an-gl" cx="${cx}" cy="128" r="${f(26+84*r)}" style="fill:#e8a94a;opacity:${f(.14+.26*r)}"/>`);
+  const fl=(x,k)=>at(x,by-12-22*k,k,S.flame());
+  if(n)b.push(`<g class="mv-fl">${[[-20,.55],[20,.6],[-8,.95],[9,.85]].slice(0,n<3?1:n<6?3:4).map(([dx,k])=>fl(cx+dx,(.34+.62*r)*k)).join("")}</g>`);
+  const lit=n?Math.max(1,Math.round(15*r)):0,slot=[];[[7,0],[5,1],[3,2]].forEach(([c,row])=>{for(let i=0;i<c;i++)slot.push([cx+(i%2?1:-1)*Math.ceil(i/2)*8.600,by-10-row*6])});
+  b.push(slot.map(([x,y],i)=>i<Math.max(5,lit)?G(`translate(${f(x)} ${f(y)}) rotate(${(i*47)%60-30})`,W(i<lit?["#d9642c","#c94a26","#e2813a"][i%3]:"#4a453f","M-4.800 1L-3 -3.600L1.500 -4L4.700 -1L3.600 3L-1.700 3.800Z")):"").join("")+D("M150 142H210M153 136V147M165 136V147M180 136V147M195 136V147M207 136V147",1.600,"#8a857b"));
+  /* the shelf fills as the talk goes on */
+  b.push(candle2(124,56,13)+candle2(236,56,13)+W("#6d4a34","M167 56V52H170V40A10 10 0 0 1 190 40V52H193V56Z")+C("qp",180,40,7)+D("M180 40V35M180 40H184",1)+(r>=.4?swag(114,246,64,5,8):"")+(r>=.7?at(150,44,.36,S.bells())+at(210,44,.36,S.wreath()):""));
+  const grown=o.swap?{x:262,l:-1}:{x:98,l:1},young=o.swap?{x:98,l:1}:{x:262,l:-1};
+  const sit=(p,big,read)=>{const c=big?"#7d3b3f":"#3f5f6d",s=big?1.050:.9,look=3*p.l,hy=big?-14:-15;return back(p.x,173,c)+G(`translate(${p.x} ${173+hy})`,big?fig(0,0,s,{coat:"#b58a4a",kind:"coat",hem:-26,legs:"#4a4a45",hair:["bun","#8f8a80"],still:1,over:W("#faf6ea","M-6 -64L0 -57L6 -64L4 -68H-4Z")+buttons,f:{grin:1,look},la:[-9,-17,-46,read?-9:-20,-30],ra:[9,17,-46,read?9:20,-30]})
+   :fig(0,0,s,{coat:"#4a5a7a",hr:13,hem:-26,legs:"#4a4a45",hair:["boy","#5a3b26"],still:1,over:collar+W("#a3242c","M-2.500 -60H2.500L3.500 -42L0 -38L-3.500 -42Z"),f:{grin:1,look},la:[-9,-17,-46,read?-9:-20,-30],ra:[9,17,-46,read?9:20,-30]}))
+   +front(p.x,173,c,big?"#54564f":"#5d5a52","#2f2c28")+(read?book(p.x,135,0):"")};
+  b.push(sit(grown,true,!o.swap)+sit(young,false,!!o.swap));
+  b.push(cat(180,172,r>=.6));
+  if(!o.quiet){const right=!!o.said!==!!o.swap,x=right?226:134;b.push(G(`translate(${x} 78)`,right?says(0,0,!o.said,1):says(0,0,!o.said,0)))}
+  return ART.kit.pc("fs",b.join(""))};
+})();
+
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
@@ -8221,6 +8272,45 @@ const EXTRACTS=[
 {id:"x9",n:5,from:5,to:10,title:"Christmas morning",ctx:"Scrooge wakes in his own bed, and finds that the Spirits have done it all in one night.",focus:"T",
  gloss:[["Laocoön","a Trojan priest, shown in a famous ancient statue tangled in sea-serpents"],["frisked","skipped about playfully"],["winded","out of breath"],["gruel","thin porridge"],["illustrious","famous and splendid"],["transports","bursts of joy"],["lustiest","loudest and heartiest"]]}];
 
+/* By the fireside (#fireside): questions for somebody who has never read the novella to ask. Each: s, the stave (0 is the whole novella); ask, read aloud
+   as it stands; hear, plain ideas a good answer might have; stuck, a nudge; more, a harder question; listen, what to listen for in the answer;
+   line, a quotation from the bank that proves it; at, where it happens. swap: questions for the pupil to ask back, about things the films change. */
+const FIRESIDE={
+intro:"For a parent, carer, friend or grandparent who has never read it. You ask, they talk, and the page tells you what to listen for.",
+upset:"It is a ghost story with a happy ending. Along the way there are two starving children, a dead man whose things are stolen, and a family grieving for a little boy in a future that does not have to happen.",
+how:["Read the question aloud, just as it is written.","Tap each idea when you hear it, in any words. A coal goes on the fire each time.","If they are stuck, read out the nudge. Silence for a few seconds is fine too."],
+q:[
+{id:"office",s:1,ask:"What is Scrooge like at the beginning of the story?",hear:["He is mean with money.","He is cold to everybody, and likes it.","He is alone, and wants to be.","He will not give anything to the poor.","He makes his clerk work in the cold."],stuck:"What is it like to work for him? Who does he spend Christmas with?",more:"Is he only mean with money, or with something else too?",listen:"He is mean with kindness, company and even warmth. Money is only part of it.",line:"q04",at:"1.1"},
+{id:"fred",s:1,ask:"Scrooge’s nephew Fred visits him. What does Fred want, and what does Scrooge say?",hear:["Fred wishes him a merry Christmas.","He invites Scrooge to dinner.","Scrooge calls Christmas a humbug.","Fred says Christmas makes people kinder.","Fred stays cheerful and asks again."],stuck:"What does Fred think Christmas is good for?",more:"Why does Dickens put Fred in the story so early?",listen:"He shows what Scrooge could be like: from the same family, and warm where Scrooge is cold.",line:"q08",at:"1.2"},
+{id:"collectors",s:1,ask:"Two men come to collect money for the poor. How does Scrooge answer them?",hear:["He asks whether there are prisons and workhouses.","He says his taxes already pay for those.","He gives nothing.","He says that if the poor die, there will be fewer people."],stuck:"Where does he think poor people should go?",more:"Did anybody really think like that in 1843?",listen:"Yes. Some people believed there were too many poor people to feed. Dickens gives Scrooge that argument so that we hear how cruel it sounds.",line:"q11",at:"1.3"},
+{id:"marley",s:1,ask:"Whose ghost comes to Scrooge’s house, and what does he want?",hear:["It is Marley, his old business partner.","He is dragging a chain.","The chain is made of money boxes, keys and account books.","He never helped anybody while he was alive.","He warns Scrooge that three Spirits will come."],stuck:"What is he dragging, and what is it made of?",more:"Why a chain?",listen:"He made it himself, link by link, by the way he lived. Scrooge is making one too.",line:"q15",at:"1.5"},
+{id:"school",s:2,ask:"The first Spirit takes Scrooge back to his school. What does he see there?",hear:["He sees himself as a boy.","The boy is left alone at Christmas.","He is reading, and the people in the books seem real.","Old Scrooge cries.","His sister Fan comes to take him home."],stuck:"Everybody else has gone home. Who is still there?",more:"Does this make you feel differently about Scrooge?",listen:"Most readers pity him. The best answers add that being lonely explains him without excusing him.",line:"q22",at:"2.2"},
+{id:"fezziwig",s:2,ask:"Who is Fezziwig, and why does Scrooge like remembering him?",hear:["He was Scrooge’s first employer.","He stops work and gives a Christmas party.","Everybody is invited.","It does not cost him much.","Scrooge thinks of his own clerk."],stuck:"What does Fezziwig do with the warehouse on Christmas Eve?",more:"What makes Fezziwig a better employer than Scrooge?",listen:"He knows he can make people’s working lives happy or miserable, and he chooses happy.",line:"q29",at:"2.4"},
+{id:"belle",s:2,ask:"Who is Belle, and why does she leave Scrooge?",hear:["They were engaged to be married.","He has begun to love money more than her.","She says he has changed.","She lets him go, sadly.","Later she is happy with a family."],stuck:"What does she say has taken her place?",more:"Whose fault is it that Scrooge is alone?",listen:"There is something to say on both sides: he was a lonely child, but here he had somebody who loved him and let her go.",line:"q31",at:"2.5"},
+{id:"dinner",s:3,ask:"What is Christmas dinner like at the Cratchits’ house?",hear:["They are poor, and there are a lot of them.","They have one goose between them all.","They are happy and proud of it.","Tiny Tim is ill and has a crutch.","Bob drinks a toast to Scrooge."],stuck:"What do they eat? Does anybody complain?",more:"Why does Dickens show a poor family enjoying themselves?",listen:"They have what Scrooge does not have. It also makes us like them, so that we mind what happens to Tim.",line:"q41",at:"3.3"},
+{id:"tim",s:3,ask:"Scrooge asks whether Tiny Tim will live. What does the Spirit say?",hear:["He sees an empty seat.","Tim will die if nothing changes.","He repeats Scrooge’s own cruel words to him.","Scrooge is ashamed."],stuck:"What does the Spirit see beside the fire?",more:"Why use Scrooge’s own words against him?",listen:"In Stave 1 he was talking about people he had never met. Now he knows one of them.",line:"q45",at:"3.3"},
+{id:"want",s:3,ask:"What does the second Spirit have hidden under his robe?",hear:["Two children.","They are starving and ragged.","They are called Ignorance and Want.","The Spirit says they belong to all of us.","He warns that Ignorance is the more dangerous."],stuck:"There are two of them, and they have odd names.",more:"Why is Ignorance worse than Want?",listen:"A child who is taught nothing has little chance of ever escaping poverty. Dickens cared about schools for poor children.",line:"q50",at:"3.6"},
+{id:"joe",s:4,ask:"In the future, some people are selling a dead man’s things. What is going on?",hear:["They stole them from him after he died.","They took the curtains from round his bed.","They laugh about it.","Nobody cared about him.","The dead man is Scrooge."],stuck:"Whose curtains are they? How did they get them?",more:"Are the thieves worse than Scrooge was?",listen:"They took from him what he had taken from others. They say he frightened everybody away while he was alive.",line:"q58",at:"4.3"},
+{id:"phantom",s:4,ask:"What is the last Spirit like, and why is it so frightening?",hear:["It wears a long black hood.","You cannot see its face.","It never speaks.","It only points.","It shows him what will happen if he does not change."],stuck:"How does it tell him where to go?",more:"Why does Dickens never let it speak?",listen:"Scrooge has to work out the meaning for himself, and so do we.",line:"q56",at:"4.1"},
+{id:"grave",s:4,ask:"What does Scrooge see in the churchyard, and what does he promise?",hear:["He sees his own name on a grave.","The grave is neglected.","He asks whether the future can still change.","He promises to keep Christmas all the year.","He says he is not the man he was."],stuck:"Whose name is on the stone?",more:"Does he change because he is sorry, or because he is afraid?",listen:"Either can be argued. Afraid: he is on his knees at his own grave. Sorry: he had begun to care about Tim long before this.",line:"q68",at:"4.7"},
+{id:"morning",s:5,ask:"What does Scrooge do when he wakes up on Christmas morning?",hear:["He laughs, for the first time in years.","He finds it is still Christmas Day.","He sends the Cratchits a huge turkey.","He does not say who it is from.","He gives money to the man he turned away."],stuck:"He calls out of the window to a boy. What does he ask for?",more:"Why does he keep the turkey a secret?",listen:"He is not doing it to be thanked. In Stave 1 he would have counted the cost.",line:"q70",at:"5.1"},
+{id:"bob",s:5,ask:"What happens when Bob comes to work late the next day?",hear:["Scrooge pretends to be angry.","Bob is frightened.","Scrooge raises his pay.","He offers to help the family.","He tells Bob to buy more coal."],stuck:"What does Bob think is going to happen?",more:"Where have we heard about Bob’s coal before?",listen:"In Stave 1 Bob’s fire was so small that it looked like one coal. The ending answers the beginning.",line:"q76",at:"5.5"},
+{id:"end",s:5,ask:"What happens to Tiny Tim, and to Scrooge, in the end?",hear:["Tim does not die.","Scrooge is like a second father to him.","Scrooge becomes a good friend and a good employer.","Some people laugh at him, and he does not mind.","He never sees the Spirits again."],stuck:"Does the sad future come true?",more:"Is it believable that somebody could change in one night?",listen:"A reason, whichever side they take. He has seen a whole life in that night.",line:"q77",at:"5.6"},
+{id:"three",s:0,from:4,ask:"Who are the ghosts in the story, and what is each one for?",hear:["Marley warns him.","The first shows him the past.","The second shows him Christmas now.","The last shows him the future.","Together they make him feel something again."],stuck:"There are four, if you count the first visitor.",more:"Which one changes him most?",listen:"One moment from the story to prove it. There is no single right answer.",line:"q21",at:"2.1"},
+{id:"change",s:0,from:5,ask:"How is Scrooge different at the end?",hear:["He spends time with people.","He is generous.","He laughs.","He notices what other people need.","He keeps his promise."],stuck:"Think of one thing he refused in Stave 1. Does he do it in Stave 5?",more:"Which one moment best proves that he has changed?",listen:"The best answers put a moment from the beginning beside a moment from the end.",line:"q78",at:"5.6"},
+{id:"why",s:0,from:3,ask:"Why do you think Dickens wrote this story?",hear:["Many people in 1843 were very poor.","Rich people could help, and often did not.","He wanted readers to feel sorry for the poor.","He believed people can change.","He wanted it to be a pleasure to read at Christmas."],stuck:"What does Scrooge learn that Dickens might want everybody to learn?",more:"Would it have worked better as a speech or an article?",listen:"A story lets you laugh, be frightened and care about one small boy. An argument about poverty may not do that.",line:"q01",at:"1.1"},
+{id:"exam",s:0,from:5,ask:"What will the exam question on this be like?",hear:["There is a piece of the novella printed on the paper.","You write about that piece.","You write about the rest of the novella too.","You say how Dickens’s words work.","You cannot take the book in."],stuck:"What is printed on the paper, and what do you have to remember?",more:"Which three quotations would you be glad to know?",listen:"Short ones, from different staves, that would suit several questions.",at:""}],
+swap:[
+["How many ghosts visit Scrooge?",["Three","Four"],1,"Four. Marley comes first, to warn him about the other three."],
+["Where does Scrooge eat his Christmas dinner at the end?",["At the Cratchits’ house","At his nephew’s house"],1,"With Fred. Some films send him to the Cratchits. In the novella he sends them a turkey, and sees Bob the next morning."],
+["What do the Cratchits eat, before Scrooge changes?",["A turkey","A goose"],1,"A goose. The turkey is Scrooge’s present in Stave 5."],
+["Does Tiny Tim die?",["Yes","No"],1,"No. The last Spirit shows a future in which he does, and Scrooge changes in time."],
+["What does the last Spirit say to Scrooge?",["Nothing at all","That he will die","Its name"],0,"Nothing at all. It only points."],
+["What does Dickens call the chapters?",["Verses","Staves"],1,"Staves, a word from music. The whole book is meant to be like a carol."],
+["What does Scrooge’s door knocker turn into?",["A skull","A lion","Marley’s face"],2,"Marley’s face, with a dismal light about it."],
+["Who tells us at the very beginning that Marley is dead?",["Scrooge","Bob","The narrator"],2,"The narrator, who says it several times, as if we might not believe him."]],
+end:["Tell them one thing they explained well. Say what it was.","For anything they missed, ask where they could look it up. Finding it is worth more than being told.","Ask the same questions again next week."]};
+
 /* Find and fix, and Two questions, one extract (Write, #write.fix; fifth pass, 9 Dec 2026). After Hereafter's Find and fix,
    built on what AQA's examiner reports for 2023 to 2025 say goes wrong in answers on A Christmas Carol: retelling, context
    bolted on, labels with nothing behind them, vague messages about kindness, methods named and not explained.
@@ -8585,8 +8675,10 @@ const HELP=[
 {id:"lesson",g:"Teaching with it",title:"A whole lesson",go:"lesson",body:[
 "Six lessons of fifty minutes, one for each stave and one on answering a question. Each has six steps on the board, and the words to read aloud are there too. An adult who has never read the novella can teach from it: the plan begins with what they need to know.",
 "The arrow keys, or a clicker, move from step to step. The candle along the top burns down with the clock. The timings are a suggestion."]},
+{id:"fireside",g:"Teaching with it",title:"Help from somebody at home",go:"fireside",body:[
+"By the fireside, under Test soon, is for a parent, carer or friend who has never read the novella. It gives them questions to read out, ideas to tap when they hear them, and what to listen for in the answer to a harder question. Then the chairs swap, and the pupil asks. Sheets to print has the same questions on one side of A4, which suits a parents’ evening."]},
 {id:"sheets",g:"Teaching with it",title:"Sheets to print",go:"sheets",body:[
-"Eight kinds of worksheet, made from the guide itself: one for each lesson, a stave moment by moment, extracts with numbered lines, plans, quizzes with the answers upside down, and more. Each is shown as it will print on A4."]},
+"Nine kinds of worksheet, made from the guide itself: one for each lesson, a stave moment by moment, extracts with numbered lines, plans, quizzes with the answers upside down, and more. Each is shown as it will print on A4."]},
 {id:"classwords",g:"Teaching with it",title:"Class words",go:"games.class",body:[
 "In Classroom, choose Class words and show three words on the board. Pupils type them in Games, and everybody gets the same ten questions on their own device. Nothing is sent: the words themselves hold the quiz."]},
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
@@ -12612,7 +12704,7 @@ const TABS=[
  [["exam","Exam room","Marks, past questions, decoder and models"],["extract","Extract","A real extract, then the essay, against the clock"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
-const TABOF={word:"trace",critics:"ideas",lesson:"classroom",sheets:"classroom",recap:"play",letter:"book",with:"read",act:"play",lantern:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon"};
+const TABOF={word:"trace",critics:"ideas",lesson:"classroom",sheets:"classroom",recap:"play",letter:"book",with:"read",act:"play",lantern:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon",fireside:"soon"};
 const ABOUT_LINKS=[["edna","Topper’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the novella, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -12657,7 +12749,7 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",critics:"",lesson:"",sheets:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",clock:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SECTION={home:"",critics:"",lesson:"",sheets:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",clock:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",fireside:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"Timeline",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
@@ -12665,14 +12757,14 @@ const SUB={
  quotes:()=>[["quotes","The bank"]].concat(WGH.length?[["quotes.weigh","Weigh the evidence"]]:[],CLN.length?[["quotes.clinic","Interpretation clinic"]]:[]),
  write:()=>[["write","Write"],["write.thesis","Thesis builder","Thesis"],["write.plan","Essay planner","Plan"],["write.ledger","Strike a balance","Balance"],["write.worked","Worked examples","Examples"],["write.slips","A paragraph in slips","Slips"],["write.fade","Lose the frame","Frames"],["write.open","First sentences","Openings"],["write.leap","Out of the extract","Beyond"],["write.upgrade","Sentence upgrade","Upgrade"],["write.context","Fold in the context","Context"],["write.check","AO check"],["write.fix","Find and fix","Fix"],["write.twoq","Two questions"],["write.drc","Draft and revise","Draft"],["write.timed","50 minutes"]],
  exam:()=>[["exam","Exam room"],["extract","Extract to essay"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["essays","Whole essays"],["clock","Exam clock"]],
- soon:()=>[["soon","Test soon"],["planner","Planner"]],
+ soon:()=>[["soon","Test soon"],["planner","Planner"]].concat(typeof FIRESIDE!=="undefined"?[["fireside","By the fireside"]]:[]),
  organiser:()=>ORG_SUB(),
  games:()=>[["games","All games"],["games.review","Review today"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.order","Order the story"],["games.tf","True or false"],["games.grade","Guess the grade"],["games.cards","Postcards"]]
 };
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",fireside:"By the fireside",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="read")return "Read "+actLabel(r.a||1);
@@ -17489,6 +17581,70 @@ document.addEventListener("keydown",e=>{if(ROUTE.v!=="recap"||e.ctrlKey||e.metaK
   const b=e.key==="ArrowRight"?$("#rc-next"):e.key==="ArrowLeft"?$("#rc-back"):null;if(b&&!b.disabled){e.preventDefault();b.click()}});
 /* ways in: the stave page's buttons, and Test soon */
 {const _a=VIEWS.act;VIEWS.act=a=>_a(a).replace('<div class="row act-bar">',()=>'<div class="row act-bar">'+(PRT[actNo(a)]&&frAllowed(actNo(a))?goBtn("recap."+actNo(a),"Two-minute recap","sm"):""))}
+/* ================= BY THE FIRESIDE =================
+   #fireside: somebody who has never read the novella asks the questions (FIRESIDE, src/content/fireside.js), taps the ideas they hear and is told what
+   to listen for in the answer to a harder one; then they swap chairs, and the pupil asks. A coal goes on the fire for each idea. Nothing is saved.
+   GS.fire: l, the question ids; i, where we are; got {id: [ideas heard]}; more {id: true}; swap {i, l, log, pick}. Also a sheet to print. */
+const FSD=typeof FIRESIDE!=="undefined"?FIRESIDE:null;
+const fsOpen=()=>FSD?FSD.q.filter(q=>frAllowed(q.s||q.from||5)):[];
+const fsSets=()=>{const l=fsOpen(),o=[];if(l.length>=5)o.push(["mix","A bit of everything","Five questions from all over the story"]);
+  ACTL.forEach(a=>{const n=actNo(a.n),k=l.filter(q=>q.s===n).length;if(k)o.push([String(n),actLabel(n),a.title||""])});
+  const w=l.filter(q=>!q.s).length;if(w>=3)o.push(["whole","The whole story","Ghosts, change, and why Dickens wrote it"]);return o};
+const fsPick=k=>{const l=fsOpen();if(k!=="mix")return l.filter(q=>k==="whole"?!q.s:String(q.s)===k).map(q=>q.id);
+  /* one from each stave, in order, with a question on the whole story if there is room for it */
+  const out=[];for(let n=1;n<=5;n++){const x=shuffle(l.filter(q=>q.s===n))[0];if(x)out.push(x.id)}const w=shuffle(l.filter(q=>!q.s))[0];if(w)out.splice(Math.min(4,out.length),out.length>4?1:0,w.id);
+  shuffle(l).forEach(q=>{if(out.length<5&&!out.includes(q.id))out.push(q.id)});return out.slice(0,5)};
+const fsQ=id=>FSD.q.find(q=>q.id===id);
+const fsPlace=q=>{const m=q.at&&partRef0(q.at);return m?`${actLabel(m.n)}: ${m.t}`:""};
+const partRef0=at=>{const [n,k]=String(at).split("."),p=PRT[n]&&PRT[n].parts[k-1];return p?{n:+n,k:+k,t:p.t,go:"read."+n+".p"+k}:null};
+const fsArt=o=>ART.fireside?ART.fireside(o):"";
+/* what happens there, for the one who has not read it */
+const fsHelp=q=>{const m=q.at&&partRef0(q.at);if(!m||!q.s)return "";const t=(RDG[q.at]||{}).sum||"";
+  return fold("What happens here",`<div class="fs-wh">${slideArt(m.n,m.k)}<div><p><b>${esc(actLabel(m.n))}: ${esc(m.t)}.</b> ${rich(t,{plain:true})}</p></div></div>`)};
+const fsTot=st=>st.l.reduce((n,id)=>n+fsQ(id).hear.length,0),fsN=st=>st.l.reduce((n,id)=>n+arr(st.got[id]).length,0);
+VIEWS.fireside=()=>{const T="By the fireside";if(!FSD||!fsOpen().length)return `${head("Test soon",T,"")}${empty("Not enough staves yet","Mark a stave as read to open some questions.")}`;
+  const st=GS.fire;
+  if(!st)return `${head("Test soon",T,FSD.intro)}
+   <section class="panel flat fs">${gtable(fsArt({n:7,tot:20}),`<h3 class="h3">How it works</h3><ol class="fs-how">${FSD.how.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><p class="note">Nothing here is marked or saved. Saying it aloud from memory is good practice, because the book is not allowed in the exam.</p>${fold("Is it upsetting?",`<p>${esc(FSD.upset)}</p>`)}`)}</section>
+   <h3 class="h3 fs-c">What shall we talk about?</h3><div class="fs-sets">${fsSets().map(([k,t,d])=>`<button type="button" class="opt" data-act="fsGo" data-k="${k}"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join("")}</div>
+   ${nextStep([["Print the questions","One side of A4, to use without a screen.",`data-go="sheets.fireside"`],["The story in two minutes","For anybody who would like to know it first.",`data-go="recap"`]])}`;
+  if(st.swap)return fsSwap(st);
+  if(st.i>=st.l.length)return fsEnd(st);
+  const q=fsQ(st.l[st.i]),got=arr(st.got[q.id]),more=!!st.more[q.id],line=q.line&&QUOTE(q.line);
+  return `${head("Test soon",T,"")}
+  <section class="panel flat fs">${gtCandles(st.l.slice(0,st.i).map(()=>true),st.l.length,false,st.i+1)}${gtable(`<div id="fs-pic">${fsArt({n:fsN(st),tot:Math.round(fsTot(st)*.75),said:got.length>0})}</div>`,`<p class="lab" id="fs-l">Read this out</p><p class="fs-ask" id="fs-q" tabindex="-1">${esc(q.ask)}</p>
+   <h3 class="lh">Tap what you hear, in any words</h3><div class="fs-hear" role="group" aria-label="Ideas to listen for">${q.hear.map((t,i)=>`<button type="button" class="fs-i" data-act="fsHear" data-i="${i}" aria-pressed="${got.includes(i)}"><span class="fs-co" aria-hidden="true"></span><span>${esc(t)}</span></button>`).join("")}</div>
+   ${fold("If they are stuck, read this out",`<p class="fs-nudge">${esc(q.stuck)}</p>`)}${fsHelp(q)}
+   ${more?`<div class="gfb fs-more"><p class="lab">Now something harder</p><p class="fs-ask sm" id="fs-m" tabindex="-1">${esc(q.more)}</p><p><b>Listen for:</b> ${esc(q.listen)}</p>${line?`<p><b>A line that helps.</b> Read it out, and ask what it shows: ${rich("“"+line.text+"”",{plain:true})}</p>`:""}</div>
+    <div class="row"><button type="button" class="btn pri" data-act="fsNext" data-next>${st.i+1>=st.l.length?"Finish":"Next question"}</button></div>`:`<div class="row"><button type="button" class="btn pri" data-act="fsMore">Ask something harder</button><button type="button" class="btn" data-act="fsNext">Skip to the next</button></div>`}`)}</section>`};
+/* the end: what came up, and where to find what did not */
+function fsEnd(st){const row=q=>{const got=arr(st.got[q.id]),miss=q.hear.filter((_,i)=>!got.includes(i)),m=q.at&&partRef0(q.at);
+   return `<li><p><b>${esc(q.ask)}</b></p>${miss.length?`<p>${got.length?"Not mentioned yet:":"To look up:"} ${miss.map(esc).join(" ")}</p>${m&&q.s?goBtn(m.go,"Read "+actLabel(m.n)+": "+m.t,"sm"):q.id==="exam"?goBtn("exam","Open the Exam room","sm"):goBtn("recap","The story in two minutes","sm")}`:`<p class="fs-all">Every idea came up.</p>`}</li>`};
+  const n=fsN(st);return `${head("Test soon","By the fireside","")}
+  <section class="panel flat fs">${gtable(fsArt({n,tot:Math.round(fsTot(st)*.75),said:true,quiet:true}),`<h3 class="h3" id="fs-q" tabindex="-1">${n===1?"One idea":n+" ideas"} on the fire</h3><p class="lab">For the person who asked</p><ul class="fs-tips">${FSD.end.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><div class="row"><button type="button" class="btn pri" data-act="fsSwap">Now swap chairs</button><button type="button" class="btn" data-act="fsAgain">Ask some more</button></div><p class="note">Eight questions for you to ask them. Several are about things the films change.</p>`)}</section>
+  ${panel("fslook","What to look up",`<ul class="fs-look">${st.l.map(id=>row(fsQ(id))).join("")}</ul>`,{n:0})}`}
+/* swapped: the pupil asks, the other person guesses, and the pupil explains */
+function fsSwap(st){const w=st.swap;if(w.i>=w.l.length)return `${head("Test soon","By the fireside","")}<section class="panel flat fs">${gtCandles(w.log,w.l.length,true)}${gtable(fsArt({n:20,tot:20,swap:true,quiet:true}),`<h3 class="h3" id="fs-q" tabindex="-1">They knew ${w.log.filter(Boolean).length} of ${w.l.length}</h3><p>Could you put them right each time, and say how you know? That is what an examiner asks of you.</p><div class="row"><button type="button" class="btn pri" data-act="fsAgain">Ask some more</button>${goBtn("read","Read it together")}</div>`)}</section>`;
+  const [k,ord]=w.l[w.i],x=FSD.swap[k],done=w.pick!=null;
+  return `${head("Test soon","By the fireside","")}<section class="panel flat fs">${gtCandles(w.log,w.l.length,false,w.i+1)}${gtable(fsArt({n:10+w.log.filter(Boolean).length,tot:20,swap:true,said:done}),`<p class="lab">You ask, they guess</p><p class="fs-ask" id="fs-q" tabindex="-1">${esc(x[0])}</p>${choices(ord.map(i=>[String(i),x[1][i]]),done?String(w.pick):null,String(x[2]),"fsGuess")}
+   ${done?`<div class="gfb" role="status"><p><b>${w.pick===x[2]?"They were right.":"Not this time."}</b> ${esc(x[3])}</p></div><div class="row"><button type="button" class="btn pri" data-act="fsOn" data-next>${w.i+1>=w.l.length?"See how they did":"Next question"}</button></div>`:""}`)}</section>`}
+const fsRe=id=>{rerender();const h=$(".fs");if(innerWidth>859)scrollTo(0,0);else if(h)h.scrollIntoView({block:"start",behavior:"instant"});const e=$(id||"#fs-q");if(e)e.focus({preventScroll:id==null||id==="#fs-q"})};
+ACT.fsGo=b=>{GS.fire={l:fsPick(b.dataset.k),i:0,got:{},more:{}};fsRe()};
+ACT.fsHear=b=>{const st=GS.fire,id=st.l[st.i],l=st.got[id]||(st.got[id]=[]),i=+b.dataset.i,at=l.indexOf(i);at<0?l.push(i):l.splice(at,1);b.setAttribute("aria-pressed",String(at<0));
+  /* only the picture is drawn again, so the button keeps the focus and the page does not jump */
+  const p=$("#fs-pic");if(p){p.innerHTML=fsArt({n:fsN(st),tot:Math.round(fsTot(st)*.75),said:l.length>0});p.classList.toggle("lit",at<0)}};
+ACT.fsMore=()=>{const st=GS.fire;st.more[st.l[st.i]]=true;const y=scrollY;rerender();scrollTo(0,y);const e=$("#fs-m");if(e){e.focus({preventScroll:true});e.closest(".gfb").scrollIntoView({block:"nearest"})}};
+ACT.fsNext=()=>{GS.fire.i++;fsRe()};
+ACT.fsAgain=()=>{GS.fire=null;rerender();scrollTo(0,0)};
+ACT.fsSwap=()=>{GS.fire.swap={i:0,l:shuffle(FSD.swap.map((x,i)=>[i,shuffle(x[1].map((_,j)=>j))])),log:[],pick:null};fsRe()};
+ACT.fsGuess=b=>{const w=GS.fire.swap;if(w.pick!=null)return;w.pick=+b.dataset.k;w.log.push(w.pick===FSD.swap[w.l[w.i][0]][2]);toastQ(w.log[w.log.length-1]?"right":"wrong");const y=scrollY;rerender();scrollTo(0,y);const e=$('[data-act="fsOn"]');if(e)e.focus({preventScroll:true})};
+ACT.fsOn=()=>{const w=GS.fire.swap;w.i++;w.pick=null;fsRe()};
+/* the way in from Test soon */
+{const _s=VIEWS.soon;VIEWS.soon=(a,b)=>{const h=_s(a,b);return a||!FSD||!fsOpen().length?h:h.replace('<div class="sn-g">',()=>`<button type="button" class="fs-way" data-go="fireside"><span aria-hidden="true">${fsArt({n:12,tot:20,quiet:true})}</span><span><b>Somebody at home who would help?</b>They do not need to have read it. By the fireside gives them the questions, and what to listen for.</span></button><div class="sn-g">`)}}
+/* the same questions on one side of A4 */
+if(FSD)SHEETS.push(["fireside","Questions to ask at home","For somebody who has never read it.",()=>[["all","Five from all over the story"]].concat(ACTL.map(a=>[actNo(a.n),actLabel(a.n)+(a.title?": "+a.title:"")]),[["whole","The whole story"]]),k=>{
+  const l=k==="all"?["marley","fezziwig","dinner","grave","end"].map(fsQ):FSD.q.filter(q=>k==="whole"?!q.s:String(q.s)===k);
+  return `<header class="sh-h"><h2>A Christmas Carol: questions to ask at home</h2><p>You do not need to have read it. Read the question out, and tick each idea you hear, in any words.</p></header><ol class="sh-fs">${l.map(q=>`<li><h3>${esc(q.ask)}</h3><ul>${q.hear.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p><b>If they are stuck:</b> ${esc(q.stuck)}</p><p><b>Then ask:</b> ${esc(q.more)} <i>Listen for:</i> ${esc(q.listen)}</p></li>`).join("")}</ol><p class="sh-hint">${esc(FSD.end[0])} ${esc(FSD.end[1])}</p>`}]);
 /* ================= THE LETTER, AND WHAT YOU HAVE WRITTEN =================
    #letter       a letter from Scrooge, one part longer for each stave marked as read (LETTER, src/content/letter.js; U.studied). Invented, and says so.
    My notebook   gathers what the pupil has typed in the writing tools (NB_FROM): one line for each, to open or copy. Reads U.notes, changes nothing. */
@@ -17559,7 +17715,7 @@ function hearthHTML(){const n=sealsEarned().length,tot=SEALS.length,g=scrGot(),k
   return `<figure class="hth">${ART.hearth({n,tot,tree:scrapTreeArt()})}<figcaption><b>${say}</b> ${next&&n<tot?`Next: ${esc(next[2].replace(/^./,c=>c.toLowerCase()))}. `:""}<span>${n} of ${tot} coals, ${k} of ${SCR.length} scraps on the tree.${k?"":" The scraps are small pictures tucked into the pages: tap one and it hangs here."}</span></figcaption></figure>`}
 const tocArt=v=>artOf("emblem",v)||artOf("emblem",{lesson:"steps",sheets:"organiser",recap:"play",letter:"quotes"}[v])||artOf("symbol","lantern");
 /* the contents: every page under its group, as the Menu has them, on a few lines */
-const contentsHTML=()=>`<nav class="toc" aria-label="Contents">${TABS.map((g,i)=>`<section><h3>${GROUP_NAMES[i]}</h3><ul>${(i===3?g.flatMap(x=>x[0]==="classroom"?[x,["lesson","A whole lesson","Fifty minutes, ready for the board"],["sheets","Sheets to print","Worksheets, extracts and quizzes on A4"]]:x[0]==="book"?[x,["letter","A letter from Scrooge","It grows as you read"]]:[x]).concat(ABOUT_LINKS):i===2?g.concat([["pastq","Past questions","Every question since 2017"],["models","Model answers","Paragraphs at different grades"],["essays","Whole essays","Complete answers with notes"]]):i===1?[["steps","Step by step","Five short steps, from the story to a paragraph"]].concat(g):g.concat([["lantern","Magic lantern","The story in 31 slides"],["recap","Two minutes","Each stave again, then six questions"]])).map(([v,l,t])=>`<li><button type="button" class="cat-e" data-go="${v}" title="${esc(t)}">${tocArt(v)?`<span class="cat-em" aria-hidden="true">${tocArt(v)}</span>`:""}<b>${esc(l)}</b></button></li>`).join("")}</ul></section>`).join("")}</nav>`;
+const contentsHTML=()=>`<nav class="toc" aria-label="Contents">${TABS.map((g,i)=>`<section><h3>${GROUP_NAMES[i]}</h3><ul>${(i===3?g.flatMap(x=>x[0]==="classroom"?[x,["lesson","A whole lesson","Fifty minutes, ready for the board"],["sheets","Sheets to print","Worksheets, extracts and quizzes on A4"]]:x[0]==="book"?[x,["letter","A letter from Scrooge","It grows as you read"]].concat(typeof FIRESIDE!=="undefined"?[["fireside","By the fireside","Questions for somebody at home to ask you"]]:[]):[x]).concat(ABOUT_LINKS):i===2?g.concat([["pastq","Past questions","Every question since 2017"],["models","Model answers","Paragraphs at different grades"],["essays","Whole essays","Complete answers with notes"]]):i===1?[["steps","Step by step","Five short steps, from the story to a paragraph"]].concat(g):g.concat([["lantern","Magic lantern","The story in 31 slides"],["recap","Two minutes","Each stave again, then six questions"]])).map(([v,l,t])=>`<li><button type="button" class="cat-e" data-go="${v}" title="${esc(t)}">${tocArt(v)?`<span class="cat-em" aria-hidden="true">${tocArt(v)}</span>`:""}<b>${esc(l)}</b></button></li>`).join("")}</ul></section>`).join("")}</nav>`;
 VIEWS.home=()=>{
   const lot=lineOfDay(),res=resumeTarget();
   const due={due:typeof dueToday==="function"?dueToday():0};

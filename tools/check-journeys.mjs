@@ -1208,10 +1208,24 @@ const JOURNEYS = {
     await page.fill("#s-in", "<img src=x>"); ok(!await page.$("#s-res img"), "nothing typed becomes part of the page");
     await goto(page, "write.check"); await page.evaluate(() => { const d = document.getElementById("sdlg"); if (d.open) d.close(); }); clean(errors); await ctx.close();
   },
+  async "round twenty-six: by the fireside, somebody else asks"() {
+    const { ctx, page, errors } = await fresh(390); const n = s => page.$$eval("#main " + s, l => l.length);
+    await goto(page, "soon"); await page.click("#main .fs-way"); await page.waitForSelector("#main .fs-sets"); ok(await n(".fs-sets .opt") >= 6, "a set for each stave, and for the whole story");
+    await page.click('#main [data-act="fsGo"][data-k="1"]'); const ask = () => page.textContent("#main .fs-ask");
+    const first = await ask(), pic = () => page.$eval("#fs-pic", e => e.innerHTML.length), was = await pic();
+    await page.click('#main .fs-i[data-i="0"]'); await page.click('#main .fs-i[data-i="2"]'); ok(await n('.fs-i[aria-pressed="true"]') === 2 && await pic() > was, "an idea heard puts a coal on the fire");
+    ok(await page.evaluate(() => document.activeElement.classList.contains("fs-i")), "and the button keeps its place");
+    await page.click('#main .fs-i[data-i="2"]'); ok(await n('.fs-i[aria-pressed="true"]') === 1, "tapped by mistake: tap again");
+    await page.click('#main [data-act="fsMore"]'); ok(/Listen for/.test(await page.textContent("#main .fs-more")), "a harder question, and what to listen for");
+    await page.click('#main [data-act="fsNext"]'); ok(await ask() !== first, "the next question"); for (let i = 0; i < 9 && await page.$('#main [data-act="fsNext"]'); i++) await page.click('#main [data-act="fsNext"]');
+    ok(/1|One idea/.test(await page.textContent("#main #fs-q")) && await n(".fs-look li") >= 3 && await n('.fs-look [data-go^="read.1"]') >= 3, "the end says what to look up, and where");
+    await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
+    await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
+  },
   async "nothing is wider than the narrowest phone"() {
     const { ctx, page, errors } = await fresh(320); const wide = [];
     await goto(page, "games"); const games = await page.$$eval('#main [data-go^="games."]', l => l.map(e => e.dataset.go)); await goto(page, "write"); const write = await page.$$eval('#main [data-go^="write."]', l => l.map(e => e.dataset.go));
-    const list = [...new Set(["home", "play", "act.1", "people", "person.scrooge", "ideas", "idea.C", "context", "quotes", "trace", "glossary", "arcs", "critics", "lantern", "recap", "read.3.p3", "with.3.3", "soon", "planner", "exam", "extract", "pastq", "decode", "models", "essays", "organiser", "book", "letter", "classroom", "steps.1", "steps.3", "sheets", "quotes.weigh", "quotes.clinic", ...games, ...write])];
+    const list = [...new Set(["home", "play", "act.1", "people", "person.scrooge", "ideas", "idea.C", "context", "quotes", "trace", "glossary", "arcs", "critics", "lantern", "recap", "read.3.p3", "with.3.3", "soon", "planner", "exam", "extract", "pastq", "decode", "models", "essays", "organiser", "book", "letter", "classroom", "steps.1", "steps.3", "sheets", "quotes.weigh", "quotes.clinic", "fireside", "sheets.fireside", ...games, ...write])];
     for (const r of list) { await goto(page, r); const w = await page.evaluate(() => document.documentElement.scrollWidth); if (w > 321) wide.push(r + " " + w); }
     ok(!wide.length && list.length > 70, list.length + " pages at 320px with plain lettering" + (wide.length ? ": too wide " + wide.join(", ") : "")); clean(errors); await ctx.close();
   },
