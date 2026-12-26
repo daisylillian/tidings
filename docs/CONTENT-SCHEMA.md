@@ -232,6 +232,7 @@ Twelve pairs: `a` a line from Stave 1, `b` the line in Stave 5 that answers it, 
 - `PLACE` (`place.js`): five parts, each with `q` (questions: the right answer first) and three `go` routes.
 - `LISTEN` (`listen.js`): `{s: stave, q, a}`, six for each stave; short enough to be heard once.
 - `STROKES` (`strokes.js`): twelve lists of four, easiest first: `[question, right, wrong, wrong, wrong, line, clue, why, 1 if the line is part of the question]`.
+- `CLIMB` (`climb.js`): one idea about one line, written at each of the six levels, with what changed from the level below. The levels are Claude's judgement.
 - `signpost.js`: `SIGNPOST.games` and `.write` {ask, arms:[{id, t (what a pupil would say), go:[[route, name, why]]}]}: two or three places, the best first.
 - A debate in `context.js` may have `go:[route, label]`, a button under it.
 

@@ -100,4 +100,5 @@ npm run check          # build, then views, journeys and saved work
 | 78 | 26 Dec 2026 | 1798268261-f473 | Trace walked one moment at a time and chosen from faces and pictures; the Classroom boards in a rail beside the board, each with what it is for |
 | 79 | 26 Dec 2026 | 1798268717-0d36 | Find your place: ten questions that show a pupil where to start, with five carol singers; Write's 18 tabs in three stages |
 | 80 | 26 Dec 2026 | 1798270214-90fb | Listen and answer, a quiz read aloud with time to think; The twelve strokes, 48 questions that get harder; rows of faces and pictures on character and theme pages; more for the Do Now board |
-| 81 | 26 Dec 2026 | **live** 1798270684-170e | My notebook opens with a desk that fills as a pupil works, and one suggestion for what to do next; old or mistyped addresses find their page |
+| 81 | 26 Dec 2026 | 1798270684-170e | My notebook opens with a desk that fills as a pupil works, and one suggestion for what to do next; old or mistyped addresses find their page |
+| 82 | 26 Dec 2026 | **live** 1798271640-04a9 | Extract to essay works one step at a time beside the extract; Exam room shows the six levels as a flight of steps; practice questions sit beside the past ones |
