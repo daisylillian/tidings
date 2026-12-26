@@ -92,4 +92,5 @@ npm run check          # build, then views, journeys and saved work
 | 70 | 26 Dec 2026 | 1798259814-af04 | All the year: a house with a window for each month of 1844, twelve drawn scenes of Scrooge keeping his promise, each with a question and one revision job |
 | 71 | 26 Dec 2026 | 1798260427-9b39 | Quicker pages: each page worked out once instead of five times, a garland that twinkles without redrawing the page, and Calmer motion now stops the snow on the December title page |
 | 72 | 26 Dec 2026 | 1798260984-6413 | More to play: 32 more True or false statements, one stave at a time if you like, with new sets for Strike a balance, Fold in the context and Another pair of eyes, and four new portraits |
-| 73 | 26 Dec 2026 | **live** 1798261421-9dbc | A wreath of the eight themes: tie any two together and see how they meet. Small parts: eight people who are there for a page, and what the novella would lose without them |
+| 73 | 26 Dec 2026 | 1798261421-9dbc | A wreath of the eight themes: tie any two together and see how they meet. Small parts: eight people who are there for a page, and what the novella would lose without them |
+| 74 | 26 Dec 2026 | **live** 1798261693-1353 | A window for every line: a street at night on Quotes, a house for each stave, and a window that lights when a line is learnt. The filters take one row |

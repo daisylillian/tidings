@@ -128,6 +128,8 @@
 - ✓ How the themes connect: a wreath with an ornament for each theme, a ribbon between any two, one way they meet and the lines that carry both; a berry for each of the 28 pairs (version 73)
 - ✓ Small parts on Characters: eight minor people, each with a portrait, a scene, a line, what would be lost without them and a way to use them in an essay (version 73)
 - ✓ Theme pictures legible in the dark theme (version 73)
+- ✓ A window for every line (Quotes): five houses and a lamp, eighty windows, lit from the review boxes; each house is also the filter for its stave (version 74)
+- ✓ The filters of the quotation bank in one row beside the street, folded on a phone (version 74)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
