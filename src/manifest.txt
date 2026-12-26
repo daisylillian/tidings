@@ -75,6 +75,7 @@ src/features/boardrun.js
 src/features/boardfit.js
 src/features/lesson.js
 src/features/sheets.js
+src/features/homework.js
 src/features/recap.js
 src/features/fireside.js
 src/features/letter.js

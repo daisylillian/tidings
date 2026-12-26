@@ -90,6 +90,8 @@ const HELP=[
 "By the fireside, under Test soon, is for a parent, carer or friend who has never read the novella. It gives them questions to read out, ideas to tap when they hear them, and what to listen for in the answer to a harder question. Then the chairs swap, and the pupil asks. Sheets to print has the same questions on one side of A4, which suits a parents’ evening."]},
 {id:"sheets",g:"Teaching with it",title:"Sheets to print",go:"sheets",body:[
 "Nine kinds of worksheet, made from the guide itself: one for each lesson, a stave moment by moment, extracts with numbered lines, plans, quizzes with the answers upside down, and more. Each is shown as it will print on A4."]},
+{id:"homework",g:"Teaching with it",title:"Homework to set",go:"homework",body:[
+"Eighteen tasks: three lengths for each stave, and three on answering a question. Each is a note to copy or to print four to a page, and each comes with a one-minute question for the start of the next lesson, so nothing has to be collected."]},
 {id:"classwords",g:"Teaching with it",title:"Class words",go:"games.class",body:[
 "In Classroom, choose Class words and show three words on the board. Pupils type them in Games, and everybody gets the same ten questions on their own device. Nothing is sent: the words themselves hold the quiz."]},
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[

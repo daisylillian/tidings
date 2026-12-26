@@ -147,7 +147,7 @@ function tfQ(x,ans,act,nextHTML,bare,hard){const t=tfOf(x),ok=ans===String(t.a),
   return gtable(bare?"":gtSlide(x.m,ans!=null||seen,seen?esc(wh):""),`<p class="tf-s">${rich(t.s)}</p>${choices([["true","True"],["false","False: humbug!"]],ans,String(t.a),act)}${ans==null&&wh?(seen?helpRow("",bare?"It is about "+esc(wh)+".":"The slide shows the moment it is about."):helpRow(`<button type="button" class="link" data-act="tfWhere" data-k="${key}">Which moment is it about?</button>`)):""}
   ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ok,t.s)} It is ${t.a?"true":"false"}. ${hard?`${t.a?"What proves it?":"What really happens?"} Say it first. ${hold(rich(t.why,{plain:true}))}`:rich(t.why)}</p></div>${nextHTML||""}`:""}`)}
 ACT.tfWhere=b=>{V.out={key:b.dataset.k,l:["m"]};rerender();const f=$("#main .choices button");if(f)f.focus({preventScroll:true})};
-VIEW_GAMES.tf=()=>{
+VIEW_GAMES.tf=(_g,n)=>{if(/^[1-5]$/.test(n||"")&&V.tfRt!==n){V.tfAt=n;delete GS.tf}V.tfRt=n||"";   /* #games.tf.3 opens on Stave 3 */
   if(!TF_L.length)return `${gameHead("True or false","")}${empty("No statements yet")}`;
   /* one stave or the whole book (V.tfAt); a round takes statements nobody has answered yet before it repeats any */
   const pool=TF_L.map((_,i)=>i).filter(i=>!S.first||!TF_L[i].m||frAllowed(TF_L[i].m[0])),at=V.tfAt||"",mine=at?pool.filter(i=>String(TF_L[i].m)[0]===at):pool,tried=pool.filter(i=>U.rc["tf."+i]).length;

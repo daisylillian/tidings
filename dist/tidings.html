@@ -5226,6 +5226,15 @@ html[data-calm] :is(.wt-rib.go *,.wt-b.new){animation:none;stroke-dasharray:none
 @media (max-width:640px){.stn-p{display:none}.stn{padding:8px 0 0}.stn-n{font-size:max(var(--fs-min,0px),.84rem);padding:4px 0 5px}.stn-n small{font-size:max(var(--fs-min,0px),.8rem)}.stn-p .stn-n{font-size:max(var(--fs-min,0px),.74rem)}.stn-t{font-size:.95rem}.qfs{flex-basis:140px;max-width:none}.qfs-w{flex-basis:100%}}
 .qfc-f .qfs-r{border:0;margin:0;padding:0 0 12px}
 
+/* Round thirty-six: homework to set */
+.hk{display:grid;gap:20px 40px;align-items:start;margin:0 0 22px}.hk-p{border:1px solid var(--rule);border-bottom:0;overflow:hidden}.hk-p svg{display:block;width:100%;height:auto}
+.hk-l .hk-n{background:#fdf7e6;color:#2b2419;border:1px solid #c9b98f;padding:16px 20px 12px;margin:0 0 14px}.hk-n h3{font-family:var(--f-poster);font-weight:500;font-size:1.5rem;line-height:1.2;margin:0}.hk-n .hk-m{margin:2px 0 10px;font-style:italic}.hk-n ol{margin:0 0 10px;padding:0 0 0 1.3em}.hk-n li{margin:0 0 8px}.hk-n li span{display:block;font-size:max(var(--fs-min,0px),.92em)}.hk-n p{margin:0 0 6px}
+.hk-l .hk-n .link{color:#22503b;min-height:28px;text-align:left}.hk-q{font-family:var(--f-poster);font-size:1.35rem;line-height:1.3;margin:4px 0 10px}.hk-r .cover.force{margin-bottom:10px}.hk-r .cover.force:not(.shown){position:relative;min-width:min(100%,15em)}.hk-r .cover.force:not(.shown)::before{content:"Tap to show";position:absolute;inset:0;display:grid;place-items:center;font-style:italic;color:#3a2f1c}:root:is([data-theme="fog"],[data-theme="dark"]) .hk-r .cover.force:not(.shown)::before{color:var(--ink)}
+.hk-r .lh{margin-top:16px}.hk-r .lh:first-child{margin-top:0}.hk-4{display:none}
+.an-run{animation:hkrun .9s ease-in-out infinite alternate}@keyframes hkrun{from{transform:translateY(0)}to{transform:translateY(-4px)}}html[data-calm] .an-run{animation:none}@media (prefers-reduced-motion:reduce){.an-run{animation:none!important}}
+@media (min-width:900px){.hk{grid-template-columns:minmax(0,7fr) minmax(0,6fr)}}
+@media print{html[data-printing="homework"] .hk-4{display:grid!important;grid-template-columns:1fr 1fr;gap:0;color:#000}html[data-printing="homework"] .hk-4 .hk-n{border:.5pt dashed #777;padding:7mm;font-size:10pt;line-height:1.35;min-height:132mm;break-inside:avoid}html[data-printing="homework"] .hk-4 h3{font-size:14pt}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -7582,6 +7591,26 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
  for(const n in H)ART.street[n]=c=>svg(170,ground(170)+H[n](c)+W("#f4f8f9",`M-2 ${Y+4}Q40 ${Y-3} 84 ${Y+3}T172 ${Y+1}V192H-2Z`));
 })();
 
+/* HOMEWORK TO SET: the boy from Christmas morning, “off like a shot” down the street with a note in his hand (360 by 150) */
+(()=>{
+ if(typeof ART==="undefined"||!ART.street||!ART.kit.child)return;
+ const {NS,f,G,W,D,limb,hand,face,SNOW,INK,snowCap,flakes}=ART.kit;
+ /* the far side of the street, plain and pale, so that the boy stands out */
+ const far=(x,w,y,c)=>W(c,`M${x} 118V${y}H${x+w}V118Z`)+W("#8a97a0",`M${x-3} ${y}L${x+w/2} ${y-17}L${x+w+3} ${y}Z`)+W(SNOW,`M${x-3} ${y}L${x+w/2} ${y-17}L${x+w+3} ${y}L${x+w-5} ${y}L${x+w/2} ${y-11}L${x+5} ${y}Z`)+[0,1].map(r=>[0,1,2].map(k=>`<rect x="${f(x+w*(.16+k*.27))}" y="${y+9+r*22}" width="${f(w*.14)}" height="13" style="fill:#f6dc94;stroke:${INK};stroke-width:.7"/>`).join("")).join("");
+ const boy=G("translate(214 132)",
+  /* the far leg behind, bent from the push; the near leg reaching */
+  limb("M-4 -28L-17 -16L-31 -19",6.4,"#5d5a52")+limb("M-31 -20L-35 -26",5,"#3d3a35")+limb("M-6 -52L-19 -44L-29 -52",5.6,"#5b7b8d")+hand(-30,-53)
+  +W("#6f8fa0","M-13 -26C-14 -40 -9 -55 0 -58C9 -58 14 -50 13 -40L11 -25Q0 -20 -13 -26Z")+D("M2 -57L0 -23",.8)+`<circle cx="4" cy="-46" r="1.400" style="fill:#dfb965;stroke:${INK};stroke-width:.6"/><circle cx="3.4" cy="-36" r="1.400" style="fill:#dfb965;stroke:${INK};stroke-width:.6"/>`
+  +limb("M5 -28L20 -20L25 -4",6.800,"#6d675c")+limb("M25 -3L32 -4",5,"#3d3a35")
+  +limb("M7 -53L21 -50L34 -60",5.8,"#6f8fa0")+W("#fffaf0","M35 -76L53 -71L49 -56L31 -61Z")+D("M37 -71L49 -67.600M36 -67L48 -63.600M35 -63L43 -60.800",.7,"#8a4a3a")+hand(35,-61)
+  +W("#fffaf0","M-8 -58L2 -51L11 -57L8 -63H-5Z")+W("#c23b3b","M2 -53L-5 -57V-49ZM2 -53L9 -57V-49Z")
+  +G("translate(5 -75)",face(0,0,14,{grin:1,look:3})+W("#6f4a33","M-13.600 1C-16 -4 -15 -9 -12 -11L-9 -5L-11 3Z")+W("#7d4a55","M-15 -6C-17 -19 -4 -23 4 -20C13 -18 16 -11 15 -5Q0 -11 -15 -6Z")+W("#3d3a35","M10 -7Q19 -8 23 -3Q15 -3 9 -4Z")+`<circle cx="0" cy="-21" r="2" style="fill:#dfb965;stroke:${INK};stroke-width:.7"/>`));
+ ART.errand=()=>`<svg ${NS} viewBox="0 0 360 150" class="st st-plate st-title" aria-hidden="true" focusable="false"><rect width="360" height="150" style="fill:#c9d8de"/><circle cx="318" cy="30" r="13" style="fill:#f4dd92"/>${far(-14,66,58,"#b9a894")}${far(58,54,48,"#a9b3a6")}${far(118,62,60,"#b8998c")}${far(186,58,50,"#a8a7a0")}${far(250,60,60,"#b9a894")}${far(316,58,52,"#a9b3a6")}
+  ${W(SNOW,"M-2 116Q90 110 180 116T362 113V152H-2Z")}${D("M20 134h40M96 141h30M262 137h52",.8,"#9db0ba")}
+  ${[[64,136],[92,131],[121,136],[150,131]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="2.200" style="fill:#b6c6ce"/>`).join("")}
+  <g class="an-run">${boy}</g><ellipse cx="216" cy="135" rx="30" ry="3" style="fill:#a9bbc4;opacity:.7"/>${flakes(0,0,360,110,26,4)}</svg>`;
+})();
+
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
@@ -9435,6 +9464,8 @@ const HELP=[
 "By the fireside, under Test soon, is for a parent, carer or friend who has never read the novella. It gives them questions to read out, ideas to tap when they hear them, and what to listen for in the answer to a harder question. Then the chairs swap, and the pupil asks. Sheets to print has the same questions on one side of A4, which suits a parents’ evening."]},
 {id:"sheets",g:"Teaching with it",title:"Sheets to print",go:"sheets",body:[
 "Nine kinds of worksheet, made from the guide itself: one for each lesson, a stave moment by moment, extracts with numbered lines, plans, quizzes with the answers upside down, and more. Each is shown as it will print on A4."]},
+{id:"homework",g:"Teaching with it",title:"Homework to set",go:"homework",body:[
+"Eighteen tasks: three lengths for each stave, and three on answering a question. Each is a note to copy or to print four to a page, and each comes with a one-minute question for the start of the next lesson, so nothing has to be collected."]},
 {id:"classwords",g:"Teaching with it",title:"Class words",go:"games.class",body:[
 "In Classroom, choose Class words and show three words on the board. Pupils type them in Games, and everybody gets the same ten questions on their own device. Nothing is sent: the words themselves hold the quiz."]},
 {id:"soon",g:"Revision and the exam",title:"I have a test soon",body:[
@@ -9487,6 +9518,55 @@ body:[
 "This guide was made for pupils preparing for AQA GCSE English Literature Paper 1. It covers the novella, its contexts, its language and structure, and the AQA exam.",
 "The text is the Project Gutenberg edition of A Christmas Carol (1843), which is in the public domain. Interpretations are labelled as interpretations, and the model paragraphs are teaching illustrations.",
 "Spell it: Dickens, Scrooge, Marley, Cratchit, Fezziwig."]};
+
+/* HOMEWORK: tasks to set (#homework). One entry for each stave (n "1" to "5") and one for answering a question ("exam"); each has three sizes.
+   min: about how long; t: the title; do: [what to do, the page it is on (a route), where that is, in words]; bring: what comes to the lesson;
+   check: a question that takes a minute and is hard to answer without having done it, then its answer; more: for anyone who wants to go further.
+   Quotations in “ ” are word for word from the novella. Timings are a guess at an ordinary evening, not a rule. */
+const HOMEWORK=[
+{n:"1",s:"Marley’s ghost",sets:[
+ {min:10,t:"Know what happens in Stave 1",do:[["Tell the stave in six pictures.","recap.1","Timeline, The story in two minutes, Stave 1"],["Play one round of True or false on Stave 1.","games.tf.1","Games, True or false, Stave 1"]],
+  bring:"One statement that caught you out, corrected in your own words.",check:["Why does Marley’s ghost come?","He wants to warn him: “you have yet a chance and hope of escaping my fate”."],more:"Read the moment when Marley’s face appears in the knocker."},
+ {min:20,t:"Take one line apart",do:[["Find “solitary as an oyster” and press Explode.","quotes","Quotes, Stave 1"],["Read each part. Then close it and write three sentences of your own about the line.","book","On paper, or in My notebook"]],
+  bring:"Your three sentences. Underline the word you have said most about.",check:["Scrooge is shut up like an oyster. What might be inside one?","A pearl. One reading is that there is something in Scrooge worth opening him for."],more:"Find another place in Stave 1 where Scrooge is cold or shut, and add a sentence about it."},
+ {min:30,t:"How does Dickens use cold in Stave 1?",do:[["Read the opening and note every cold or frozen word.","read.1.p1","Novella, Stave 1, part 1"],["Choose two short quotations about cold.","quotes","Quotes, Stave 1"],["Write one paragraph. Say what the cold tells us about Scrooge.","write.drc","Write, Draft and revise, or on paper"]],
+  bring:"The paragraph, with a line under the sentence where you explain a word.",check:["Is the weather making Scrooge cold?","No. “The cold within him froze his old features”. Dickens makes it come from inside."],more:"Add a sentence that links the cold to how Scrooge treats Bob’s fire."}]},
+{n:"2",s:"The first of the three Spirits",sets:[
+ {min:10,t:"Know what happens in Stave 2",do:[["Tell the stave in six pictures.","recap.2","Timeline, The story in two minutes, Stave 2"],["Play one round of True or false on Stave 2.","games.tf.2","Games, True or false, Stave 2"]],
+  bring:"The five places the Spirit takes him, in order, from memory.",check:["Which of the shadows makes Scrooge think of Bob?","Fezziwig’s ball: “I should like to be able to say a word or two to my clerk just now.”"],more:"Which of the shadows would you have left out? Be ready to say why."},
+ {min:20,t:"Why does Belle leave?",do:[["Read Belle’s scene.","read.2.p5","Novella, Stave 2, part 5"],["Look at “the master-passion, Gain, engrosses you” and press Explode.","quotes","Quotes, Stave 2"],["Finish this sentence in two ways: Belle leaves Scrooge because …","book","On paper, or in My notebook"]],
+  bring:"Both sentences. Put a star by the one that is harder to argue with.",check:["What does Belle say that he fears?","The world: “You fear the world too much”. She thinks that he wants money so that nobody can look down on him."],more:"Do you feel sorry for Scrooge here? Find the words that decide it."},
+ {min:30,t:"What does Fezziwig teach Scrooge?",do:[["Read the ball, and what Scrooge says afterwards.","read.2.p4","Novella, Stave 2, part 4"],["Look at the context card on wages and work.","context","Context"],["Write one paragraph with a quotation in it, and use the context to explain it.","write.drc","Write, Draft and revise, or on paper"]],
+  bring:"The paragraph. Circle the fact, and check that it is explaining something.",check:["How much does the ball cost, and why does Dickens tell us?","“a few pounds of your mortal money”. Kindness is cheap, so Scrooge has no excuse."],more:"Compare Fezziwig with Scrooge in the first scene of the book, in one sentence."}]},
+{n:"3",s:"The second of the three Spirits",sets:[
+ {min:10,t:"Know what happens in Stave 3",do:[["Tell the stave in six pictures.","recap.3","Timeline, The story in two minutes, Stave 3"],["Play one round of True or false on Stave 3.","games.tf.3","Games, True or false, Stave 3"]],
+  bring:"One sentence about the Cratchits’ dinner that uses the word ‘small’.",check:["What does Scrooge ask the Spirit about Tiny Tim?","Whether he will live: “tell me if Tiny Tim will live”."],more:"Read what the Spirit answers. Whose words are they?"},
+ {min:20,t:"The Cratchits’ dinner",do:[["Read the dinner, from the goose to the pudding.","read.3.p3","Novella, Stave 3, part 3"],["Make two lists: what the family has, and what it has not got.","book","On paper, or in My notebook"],["Choose one detail and write two sentences about why Dickens put it in.","quotes","Quotes, Stave 3, if you need a line"]],
+  bring:"The two lists and the two sentences.",check:["What does nobody say about the pudding?","That it is small: “nobody said or thought it was at all a small pudding for a large family”."],more:"Does Dickens want us to feel sorry for the Cratchits or to admire them? Use your lists."},
+ {min:30,t:"Ignorance and Want",do:[["Read the end of the stave.","read.3.p6","Novella, Stave 3, part 6"],["Read the context card on ragged schools.","context","Context"],["Write one paragraph: why does Dickens show us two children, and not two adults?","write.drc","Write, Draft and revise, or on paper"]],
+  bring:"The paragraph, with one quotation of five words or fewer.",check:["Which child does the Spirit tell Scrooge to beware of most?","The boy, Ignorance: “but most of all beware this boy”."],more:"Whose children are they? Find the word that Dickens uses."}]},
+{n:"4",s:"The last of the Spirits",sets:[
+ {min:10,t:"Know what happens in Stave 4",do:[["Tell the stave in six pictures.","recap.4","Timeline, The story in two minutes, Stave 4"],["Play one round of True or false on Stave 4.","games.tf.4","Games, True or false, Stave 4"]],
+  bring:"The first moment when you would have guessed who was dead.",check:["Who is glad when the man dies?","Caroline and her husband. They owed him money, and now they have time to pay."],more:"Why does Scrooge take so long to guess? Write one sentence."},
+ {min:20,t:"Two deaths",do:[["Read about the man on the bed, then about the Cratchits without Tim.","read.4.p4","Novella, Stave 4, parts 4 and 6"],["Make two columns, one for each death. Who comes? What is said? What is left?","book","On paper, or in My notebook"],["Write one sentence that joins the columns with ‘whereas’.","book","On paper, or in My notebook"]],
+  bring:"The columns and the sentence.",check:["What has happened to the dead man’s bed-curtains?","They have been taken down and sold. “unwatched, unwept, uncared for” says the rest."],more:"Why does Dickens put these scenes so close together?"},
+ {min:30,t:"A Spirit that never speaks",do:[["Read how the Spirit arrives.","read.4.p1","Novella, Stave 4, part 1"],["Watch a method at work, and choose one that Dickens uses here.","glossary","Glossary"],["Write one paragraph: how does Dickens make this Spirit frightening?","write.drc","Write, Draft and revise, or on paper"]],
+  bring:"The paragraph, with the method explained and not only named.",check:["How does the Spirit answer Scrooge?","It points: “The Spirit answered not, but pointed onward with its hand.”"],more:"Why might a silent Spirit suit the future better than a talking one?"}]},
+{n:"5",s:"The end of it",sets:[
+ {min:10,t:"Know what happens in Stave 5",do:[["Tell the stave in six pictures.","recap.5","Timeline, The story in two minutes, Stave 5"],["Play one round of True or false on Stave 5.","games.tf.5","Games, True or false, Stave 5"]],
+  bring:"Three things that Scrooge does for other people, in order.",check:["What does Scrooge ask Fred at the door?","“Will you let me in, Fred?” He asks, where once he would have refused."],more:"Which of the three would have surprised Bob most?"},
+ {min:20,t:"Then and now",do:[["Play Then and now, which sets Stave 1 beside Stave 5.","games.thennow","Games, Then and now"],["Choose the pair that shows the biggest change.","book","On paper, or in My notebook"],["Write two sentences about it, with a word quoted from each stave.","quotes","Quotes, Stave 1 and Stave 5"]],
+  bring:"The two sentences.",check:["What does Scrooge tell Bob to do before he dots another i?","“buy another coal-scuttle”. In Stave 1 he kept the coal-box in his own room."],more:"Is there anything about Scrooge that has not changed?"},
+ {min:30,t:"Do we believe in the change?",do:[["Read the last part of the novella.","read.5.p6","Novella, Stave 5, part 6"],["Look at both sides of a question about the ending.","write.argue","Write, Questions to argue"],["Write one paragraph that says how far you are convinced.","write.drc","Write, Draft and revise, or on paper"]],
+  bring:"The paragraph. Its first sentence must take a side.",check:["What do some people do when they see the new Scrooge?","“Some people laughed to see the alteration in him, but he let them laugh”."],more:"Answer the person who disagrees with you, in two sentences."}]},
+{n:"exam",s:"Answering a question",sets:[
+ {min:10,t:"Pull a question apart",do:[["Choose a past question and tap each part of it.","decode","Exam room, Question decoder"],["Write what it is asking, in words of your own.","book","On paper, or in My notebook"]],
+  bring:"The question in your own words, and two moments you would use.",check:["The paper says ‘Starting with this extract’. Where else does an answer go?","To the rest of the novella. The question asks for both, and the examiner looks for both."],more:"Add a third moment from a stave you have not used."},
+ {min:20,t:"Plan an answer",do:[["Choose a past question.","pastq","Exam room, Past questions"],["Fill in the planner: one idea, three points, a quotation for each.","write.plan","Write, Essay planner"]],
+  bring:"The plan. Your main idea should fit in one sentence.",check:["Read your main idea aloud. Could a sensible person disagree with it?","If nobody could, it is a fact and not an argument yet. Add ‘because’ and carry on."],more:"Write the first sentence of each paragraph, so that each one follows from the last."},
+ {min:30,t:"Extract first, then the whole novella",do:[["Choose an extract and pick two quotations from it.","extract","Exam room, Extract to essay"],["Write one paragraph on the extract.","write.drc","Write, Draft and revise, or on paper"],["Write a second paragraph that leaves the extract for another stave.","write.leap","Write, Out of the extract, if you are stuck"]],
+  bring:"Both paragraphs, with a mark where you leave the extract.",check:["What is the first word of your second paragraph?","If it is ‘Also’ or ‘Another’, join the two ideas instead: what has changed between the two moments?"],more:"Read it aloud and take out every sentence that only tells the story."}]}
+];
 
 /* The themes (the engine calls them IDEAS). Ids: R P G K I T C F. through: the theme stave by stave, each with a bank line.
    Readings are labelled; past question ids are in exam.js. */
@@ -13575,7 +13655,7 @@ const TABS=[
  [["exam","Exam room","Marks, past questions, decoder and models"],["extract","Extract","A real extract, then the essay, against the clock"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the novella","Practise","The exam","Yours"];
-const TABOF={word:"trace",critics:"ideas",lesson:"classroom",sheets:"classroom",recap:"play",letter:"book",with:"read",act:"play",lantern:"play",allyear:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon",fireside:"soon"};
+const TABOF={word:"trace",critics:"ideas",lesson:"classroom",sheets:"classroom",homework:"classroom",recap:"play",letter:"book",with:"read",act:"play",lantern:"play",allyear:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",essays:"exam",planner:"soon",fireside:"soon"};
 const ABOUT_LINKS=[["edna","Topper’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the novella, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -13620,7 +13700,7 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",critics:"",lesson:"",sheets:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",allyear:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",clock:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",fireside:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SECTION={home:"",critics:"",lesson:"",sheets:"",homework:"",recap:"",letter:"",play:"play",act:"play",lantern:"play",allyear:"play",read:"",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",word:"",with:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",essays:"exam",clock:"exam",extract:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",fireside:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"Timeline",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
@@ -13635,7 +13715,7 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",allyear:"All the year",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",fireside:"By the fireside",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",critics:"What readers have said",lesson:"A whole lesson",sheets:"Sheets to print",homework:"Homework to set",recap:"The story in two minutes",letter:"A letter from Scrooge",play:"Timeline",lantern:"Magic lantern",allyear:"All the year",read:"The novella",people:"Characters",arcs:"Arcs and the map",trace:"Trace",word:"Follow a word",with:"Read with me",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",essays:"Whole essays",clock:"Exam clock",extract:"Extract to essay",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",fireside:"By the fireside",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Topper’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="read")return "Read "+actLabel(r.a||1);
@@ -15400,7 +15480,7 @@ function tfQ(x,ans,act,nextHTML,bare,hard){const t=tfOf(x),ok=ans===String(t.a),
   return gtable(bare?"":gtSlide(x.m,ans!=null||seen,seen?esc(wh):""),`<p class="tf-s">${rich(t.s)}</p>${choices([["true","True"],["false","False: humbug!"]],ans,String(t.a),act)}${ans==null&&wh?(seen?helpRow("",bare?"It is about "+esc(wh)+".":"The slide shows the moment it is about."):helpRow(`<button type="button" class="link" data-act="tfWhere" data-k="${key}">Which moment is it about?</button>`)):""}
   ${ans!=null?`<div class="gfb" role="status"><p>${saySo(ok,t.s)} It is ${t.a?"true":"false"}. ${hard?`${t.a?"What proves it?":"What really happens?"} Say it first. ${hold(rich(t.why,{plain:true}))}`:rich(t.why)}</p></div>${nextHTML||""}`:""}`)}
 ACT.tfWhere=b=>{V.out={key:b.dataset.k,l:["m"]};rerender();const f=$("#main .choices button");if(f)f.focus({preventScroll:true})};
-VIEW_GAMES.tf=()=>{
+VIEW_GAMES.tf=(_g,n)=>{if(/^[1-5]$/.test(n||"")&&V.tfRt!==n){V.tfAt=n;delete GS.tf}V.tfRt=n||"";   /* #games.tf.3 opens on Stave 3 */
   if(!TF_L.length)return `${gameHead("True or false","")}${empty("No statements yet")}`;
   /* one stave or the whole book (V.tfAt); a round takes statements nobody has answered yet before it repeats any */
   const pool=TF_L.map((_,i)=>i).filter(i=>!S.first||!TF_L[i].m||frAllowed(TF_L[i].m[0])),at=V.tfAt||"",mine=at?pool.filter(i=>String(TF_L[i].m)[0]===at):pool,tried=pool.filter(i=>U.rc["tf."+i]).length;
@@ -18632,6 +18712,30 @@ AFTER.sheets=shFit;window.addEventListener("resize",()=>{if(ROUTE.v==="sheets")s
 CH.shW=t=>{const k=ROUTE.a;go("sheets."+k+(t.value?"."+t.value:""));setTimeout(()=>{const e=$("#sh-w");if(e)e.focus({preventScroll:true})},40)};
 ACT.shNew=()=>{V.shSeed=1+Math.floor(Math.random()*9999);rerender()};
 {const _c=VIEWS.classroom;VIEWS.classroom=(a,b)=>_c(a,b).replace("</div></div><div class=\"row cls-tools\">",()=>`${goBtn("sheets","Sheets to print","sm")}</div></div><div class="row cls-tools">`)}
+/* ================= HOMEWORK TO SET =================
+   #homework.<n>.<i>   n a stave ("1" to "5") or "exam", i the size (0, 1, 2). A note to copy, print four to a page or put on the board, and a one-minute
+   check for the start of the next lesson. Content: HOMEWORK (src/content/homework.js). Nothing is saved. */
+const HWK=typeof HOMEWORK!=="undefined"?HOMEWORK:[];
+const hkName=h=>h.n==="exam"?"The exam question":actLabel(h.n),HK_SIZE=["A short one","A line or a scene","A paragraph"];
+const hkDo=x=>x.do.map(([t,r,w])=>[t,w]);
+const hkText=(h,x)=>[`A Christmas Carol homework: ${x.t}`,`About ${x.min} minutes`,"",...hkDo(x).map(([t,w],i)=>`${i+1}. ${t} (${w})`),"",`Bring: ${x.bring}`,`Want to do more? ${x.more}`].join("\n");
+const hkNote=(h,x,links)=>`<div class="hk-n"><h3>${esc(x.t)}</h3><p class="hk-m">About ${x.min} minutes</p><ol>${x.do.map(([t,r,w])=>`<li>${rich(t,{plain:true})}<span>${links?`<button type="button" class="link" data-go="${r}">${esc(w)}</button>`:esc(w)}</span></li>`).join("")}</ol><p><b>Bring:</b> ${rich(x.bring,{plain:true})}</p><p><b>Want to do more?</b> ${rich(x.more,{plain:true})}</p></div>`;
+VIEWS.homework=(a,b)=>{if(!HWK.length)return `${head("Classroom","Homework to set","")}${empty("Not written yet")}`;
+  const h=HWK.find(x=>x.n===a)||HWK[0],i=Math.min(2,Math.max(0,+b||0)),x=h.sets[i];
+  return `${head("Classroom","Homework to set","Choose a stave and a length. Copy the note into your homework system, or print it. The question for next lesson shows who has done it.")}
+  <div class="qfc no-print">${qfcRow("What",HWK.map(y=>[y.n,hkName(y)]),h.n,"hkGo")}${qfcRow("How long",h.sets.map((y,k)=>[String(k),`${y.min} minutes: ${HK_SIZE[k].toLowerCase()}`]),String(i),"hkSize")}</div>
+  <div class="hk"><div class="hk-l">${ART.errand?`<div class="hk-p" aria-hidden="true">${ART.errand()}</div>`:""}${hkNote(h,x,true)}
+   <div class="row no-print"><button type="button" class="btn pri" data-act="hkCopy">Copy the note</button><button type="button" class="btn" data-act="printPage" data-what="homework">Print four to a page</button></div></div>
+   <section class="hk-r"><h3 class="lh">At the start of next lesson</h3><p class="hk-q">${rich(x.check[0],{plain:true})}</p>${hold(rich(x.check[1],{plain:true}))}
+    <p class="note">One minute, on paper, before anything else. It is quicker than collecting books, and it is hard to answer without having done the work.</p>
+    <h3 class="lh">If somebody could not do it</h3><p>Offer the ${h.sets[0].min}-minute one instead. It covers what the lesson will need.</p>
+    <h3 class="lh">Work done on a screen</h3><p>Everything typed is kept in My notebook on that device. A pupil can copy it out from there and send it to you, or bring it on paper.</p></section></div>
+  <div class="hk-4" data-print="homework" aria-hidden="true">${[0,1,2,3].map(()=>hkNote(h,x,false)).join("")}</div>
+  ${nextStep([["Sheets to print","Worksheets, extracts, quizzes and plans on A4.",`data-go="sheets"`],["A whole lesson","Fifty minutes, ready for the board.",`data-go="lesson"`]])}`};
+ACT.hkGo=b=>go("homework."+b.dataset.k+"."+(ROUTE.b||0));ACT.hkSize=b=>go("homework."+(ROUTE.a||HWK[0].n)+"."+b.dataset.k);
+ACT.hkCopy=()=>{const h=HWK.find(x=>x.n===ROUTE.a)||HWK[0];copyText(hkText(h,h.sets[Math.min(2,+ROUTE.b||0)]))};
+/* a way in from Classroom, beside A whole lesson */
+{const _c=VIEWS.classroom;VIEWS.classroom=(a,b)=>_c(a,b).replace(/(<div class="ls-ws">[\s\S]*?)(<\/div><\/div><div class="row cls-tools">)/,(m,x,y)=>x+(HWK.length?goBtn("homework","Homework to set","sm"):"")+y)}
 /* ================= THE STORY IN TWO MINUTES =================
    #recap.<stave>: a stave again before a lesson, a test or the next stave. Its slides with one sentence each; then three of its lines with a word
    missing (GAPLINES), one Who said it?, one Which came first? and one True or false. Made from what is already here, a new set every day.
@@ -18797,7 +18901,7 @@ function hearthHTML(){const n=sealsEarned().length,tot=SEALS.length,g=scrGot(),k
   return `<figure class="hth">${ART.hearth({n,tot,tree:scrapTreeArt()})}<figcaption><b>${say}</b> ${next&&n<tot?`Next: ${esc(next[2].replace(/^./,c=>c.toLowerCase()))}. `:""}<span>${n} of ${tot} coals, ${k} of ${SCR.length} scraps on the tree.${k?"":" The scraps are small pictures tucked into the pages: tap one and it hangs here."}</span></figcaption></figure>`}
 const tocArt=v=>artOf("emblem",v)||artOf("emblem",{lesson:"steps",sheets:"organiser",recap:"play",letter:"quotes"}[v])||artOf("symbol","lantern");
 /* the contents: every page under its group, as the Menu has them, on a few lines */
-const contentsHTML=()=>`<nav class="toc" aria-label="Contents">${TABS.map((g,i)=>`<section><h3>${GROUP_NAMES[i]}</h3><ul>${(i===3?g.flatMap(x=>x[0]==="classroom"?[x,["lesson","A whole lesson","Fifty minutes, ready for the board"],["sheets","Sheets to print","Worksheets, extracts and quizzes on A4"]]:x[0]==="book"?[x,["letter","A letter from Scrooge","It grows as you read"]].concat(typeof FIRESIDE!=="undefined"?[["fireside","By the fireside","Questions for somebody at home to ask you"]]:[]):[x]).concat(ABOUT_LINKS):i===2?g.concat([["pastq","Past questions","Every question since 2017"],["models","Model answers","Paragraphs at different grades"],["essays","Whole essays","Complete answers with notes"]]):i===1?[["steps","Step by step","Five short steps, from the story to a paragraph"]].concat(g):g.concat([["lantern","Magic lantern","The story in 31 slides"],["recap","Two minutes","Each stave again, then six questions"]].concat(typeof ALLYEAR!=="undefined"?[["allyear","All the year","What Scrooge did next, month by month"]]:[]))).map(([v,l,t])=>`<li><button type="button" class="cat-e" data-go="${v}" title="${esc(t)}">${tocArt(v)?`<span class="cat-em" aria-hidden="true">${tocArt(v)}</span>`:""}<b>${esc(l)}</b></button></li>`).join("")}</ul></section>`).join("")}</nav>`;
+const contentsHTML=()=>`<nav class="toc" aria-label="Contents">${TABS.map((g,i)=>`<section><h3>${GROUP_NAMES[i]}</h3><ul>${(i===3?g.flatMap(x=>x[0]==="classroom"?[x,["lesson","A whole lesson","Fifty minutes, ready for the board"],["sheets","Sheets to print","Worksheets, extracts and quizzes on A4"],["homework","Homework to set","Eighteen notes to copy or print"]]:x[0]==="book"?[x,["letter","A letter from Scrooge","It grows as you read"]].concat(typeof FIRESIDE!=="undefined"?[["fireside","By the fireside","Questions for somebody at home to ask you"]]:[]):[x]).concat(ABOUT_LINKS):i===2?g.concat([["pastq","Past questions","Every question since 2017"],["models","Model answers","Paragraphs at different grades"],["essays","Whole essays","Complete answers with notes"]]):i===1?[["steps","Step by step","Five short steps, from the story to a paragraph"]].concat(g):g.concat([["lantern","Magic lantern","The story in 31 slides"],["recap","Two minutes","Each stave again, then six questions"]].concat(typeof ALLYEAR!=="undefined"?[["allyear","All the year","What Scrooge did next, month by month"]]:[]))).map(([v,l,t])=>`<li><button type="button" class="cat-e" data-go="${v}" title="${esc(t)}">${tocArt(v)?`<span class="cat-em" aria-hidden="true">${tocArt(v)}</span>`:""}<b>${esc(l)}</b></button></li>`).join("")}</ul></section>`).join("")}</nav>`;
 VIEWS.home=()=>{
   const lot=lineOfDay(),res=resumeTarget();
   const due={due:typeof dueToday==="function"?dueToday():0};

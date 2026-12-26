@@ -1222,6 +1222,16 @@ const JOURNEYS = {
     await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
     await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
   },
+  async "round thirty-six: homework to set"() {
+    const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), txt = q => page.textContent("#main " + q);
+    ok(C.HOMEWORK.length === 6 && C.HOMEWORK.every(h => h.sets.length === 3 && h.sets.every(x => x.do.length >= 2 && x.bring && x.check.length === 2 && x.more)), "three sizes for each stave and for the exam, each with something to bring and a check");
+    await goto(page, "classroom"); await page.click('#main [data-go="homework"]'); await page.waitForTimeout(300); await page.click('#main [data-act="hkGo"][data-k="2"]'); await page.waitForTimeout(200); await page.click('#main [data-act="hkSize"][data-k="1"]'); await page.waitForTimeout(200);
+    ok(/Why does Belle leave/.test(await txt(".hk-l .hk-n h3")) && await n(".hk-r .cover.force") === 1, "a stave, a size, and a question for next lesson");
+    await page.evaluate(() => { window.__c = ""; navigator.clipboard.writeText = t => { window.__c = t; return Promise.resolve(); }; }); await page.click('#main [data-act="hkCopy"]'); const c = await page.evaluate(() => window.__c); ok(/1\. Read Belle/.test(c) && /Bring: /.test(c) && !/<|undefined/.test(c) && !c.includes(C.HOMEWORK[1].sets[1].check[0]), "the note copies as plain text, without the check question");
+    const bad = []; for (const r of new Set(C.HOMEWORK.flatMap(h => h.sets.flatMap(x => x.do.map(d => d[1]))))) { await goto(page, r); if (await page.evaluate(() => document.documentElement.dataset.view) !== r.split(".")[0]) bad.push(r); } ok(!bad.length, "every page it sends pupils to is there " + bad.join(", "));
+    await goto(page, "games.tf.4"); ok(await page.getAttribute('#main [data-act="tfAt"][data-k="4"]', "aria-pressed") === "true", "True or false opens on the stave that was set");
+    clean(errors); await ctx.close();
+  },
   async "round thirty-five: a window for every line"() {
     const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), txt = q => page.textContent("#main " + q);
     await page.click('#tools [data-act="setShow"][data-v="2"]'); await goto(page, "quotes");
