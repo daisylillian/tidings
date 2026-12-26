@@ -146,6 +146,8 @@
 - ✓ The twelve strokes (`games.strokes`): twelve questions, each harder than the last, with a bell tower that lights a lamp for each (version 80)
 - ✓ Characters and themes: a row of faces or pictures at the top of every page to move between them (version 80)
 - ✓ Do Now and Test soon: thirty more questions; a class part way through is asked only about what it has read (version 80)
+- ✓ My notebook: a drawn desk with books for staves read, slips for lines kept, pages for writing, labels for terms and wax seals, and one thing to do next (version 81)
+- ✓ Addresses: `#plan` finds `write.plan`, `#who` finds `games.who`; one that is nowhere says so (version 81)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
