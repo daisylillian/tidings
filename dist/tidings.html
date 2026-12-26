@@ -5142,6 +5142,10 @@ html[data-boardmode] #v-classroom .board>*,#board:fullscreen>*{zoom:var(--bfz,1)
 :is(.board,.ls-b) .iq:is(:hover,:focus-visible){background:color-mix(in oklab,var(--board-ink),transparent 84%);color:inherit}
 p.board-q{padding-left:0}.bingo-cell{overflow-wrap:break-word;hyphens:manual;font-size:clamp(.8rem,1.5cqi,1.95rem)}
 
+/* Where next?: two ways on from a game or a writing tool */
+.ns-two .ns-go em{font-family:var(--f-ui);font-style:normal;font-size:max(var(--fs-min,0px),.82rem);font-weight:400;color:var(--ink)}
+.ns-two .ns-go b{color:var(--port)}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -9507,6 +9511,42 @@ const MOTTOES=[
 {n:5,q:"What is Scrooge’s favourite Christmas dinner?",a:"Somebody else’s."}
 ];
 
+/* WHERE NEXT? (features/shell.js, autoNext): what to do after a game. The key is the name after games.;
+   the first of each pair is for somebody who found it hard, the second for somebody who found it easy: [route, title, why]. */
+const NEXT_GAME={
+who:[["people","Meet the people","Fifteen characters, a page each."],["games.desk","The reading desk","How is the line said, and how do you know?"]],
+gap:[["games.heart","Learn it by heart","One line at a time, while snow covers it."],["games.prompt","First letters","The same lines, with only the first letters left."]],
+prompt:[["games.gap","Fill the gap","One word missing, with four to choose from."],["games.ladder","Climb the ladder","Use a line you know in a sentence worth marks."]],
+tf:[["recap","The story in two minutes","Each stave in six pictures."],["games.order","Order the story","Put the events back in their places."]],
+order:[["recap","The story in two minutes","Each stave in six pictures."],["games.thennow","Then and now","Which later line answers an early one?"]],
+chain:[["games.who","Who said it?","The same lines, with no chain to lose."],["games.link","Link it","Join two lines from different staves."]],
+"class":[["games.review","Review today","What you missed comes back here."],["games.gap","Fill the gap","More lines, on your own."]],
+heart:[["quotes","Quotations","Read the line again, with its picture and its meaning."],["games.prompt","First letters","Six lines, with only the first letters left."]],
+dark:[["lantern","The magic lantern","Look at the slides again, with the lamps up."],["games.painter","The careless painter","Find the one thing on a slide that is wrong."]],
+painter:[["lantern","The magic lantern","The slides as they should be."],["games.elbow","At your elbow","Where is the narrator standing?"]],
+desk:[["games.who","Who said it?","Start with whose voice it is."],["games.elbow","At your elbow","Listen for the narrator’s voice as well."]],
+elbow:[["steps.quotes","Step by step: quotations","One line at a time, with help."],["games.eyes","Another pair of eyes","The same moment, told by somebody else."]],
+eyes:[["people","Meet the people","What each of them wants."],["write.twoq","Two questions, one extract","See the same lines in two ways."]],
+untangle:[["glossary","Glossary","The old words, in plain ones."],["games.blackout","Blackout","Choose the words that matter most in a passage."]],
+blackout:[["games.untangle","Untangle a sentence","Take a long sentence apart first."],["write.upgrade","Sentence upgrade","Say something exact about the words you kept."]],
+cards:[["games.heart","Learn it by heart","Learn the line before you write about it."],["games.ladder","Climb the ladder","Which sentence about a line is the strongest?"]],
+grade:[["games.ladder","Climb the ladder","The same idea in single sentences."],["write.drc","Draft, revise, compare","Write a paragraph and move it up yourself."]],
+ladder:[["games.gap","Fill the gap","Be sure of the lines first."],["games.grade","Guess the grade","The same idea in whole paragraphs."]],
+pick:[["trace","Trace a thread","Lines on one idea, in story order."],["write.open","First sentences","Begin an answer with what you picked."]],
+link:[["games.order","Order the story","Be sure of what comes before what."],["write.leap","Out of the extract","Make a link in a real answer."]],
+thennow:[["arcs","How Scrooge changes","Stave by stave, in one picture."],["write.carry","Carry it on","Turn the change into an argument."]],
+eight:[["games.heart","Learn it by heart","Learn the first of your eight."],["pastq","Past questions","Will your eight answer this one?"]],
+quiz:[["people","Meet the people","Read about the character you were given."],["games.eyes","Another pair of eyes","See a moment as somebody else saw it."]],
+resolve:[["people","Meet the people","What each of them is like."],["write.context","Fold in the context","Use a fact about the time in a sentence."]],
+fifteen:[["context","Context","What the wages and prices mean."],["write.context","Fold in the context","Put one of these facts into a sentence."]],
+yesno:[["people","Meet the people","Who and what is in the novella."],["games.who","Who said it?","The same people, from their words."]],
+buff:[["games.heart","Learn it by heart","A line at a time, slowly."],["games.prompt","First letters","Fewer clues, and more lines."]],
+how:[["quotes","Quotations","Every line, with who says it and when."],["games.link","Link it","Join two lines from different staves."]],
+alphabet:[["glossary","Glossary","Words for writing about the novella."],["write.upgrade","Sentence upgrade","Put an exact word into a sentence."]],
+forfeits:[["games.review","Review today","Quieter questions, with choices."],["write.timed","50-minute practice","A whole answer against the clock."]],
+carol:[["recap","The story in two minutes","The verses again, with pictures."],["games.order","Order the story","Put the same events in order, without the tune."]],
+cake:[["steps","Step by step","Five short steps, with help at each."],["games.forfeits","Forfeits","One-minute tasks drawn from a hat."]]};
+
 /* OPENERS: the first sentence of an answer, three ways, for every past question (#write.open). pq the question, m a moment for the slide,
    ways: k argue (says what Dickens suggests, and leaves something to prove), answer (true, and on the question, but it goes nowhere) or
    off (retells, lists or drifts), t the sentence, why. All of it is advice: AQA sets no form for an opening. */
@@ -13512,6 +13552,7 @@ const NEXT_DEFAULT={
  soon:[["Review today","A few questions, then done.",go_("games.review")],["Make a plan","More than a week to go?",go_("planner")]],
  "games.review":[["Fill the gap","Finish the line from memory.",go_("games.gap")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
  "write.worked":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Step by step","Five short steps, from the story to a paragraph.",go_("steps")]],
+ "write.slips":[["Draft, revise, compare","Write a paragraph of your own and improve it.",go_("write.drc")],["Lose the frame","One move at a time, with less help each time.",go_("write.fade")]],
  "write.thesis":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Sentence upgrade","Sharpen the verbs.",go_("write.upgrade")]],
  "write.plan":[["Draft, revise, compare","Write one paragraph, then improve it.",go_("write.drc")],["50-minute practice","Plan, write, check.",go_("write.timed")]],
  "write.upgrade":[["AO check","Check a paragraph of your own.",go_("write.check")],["Draft, revise, compare","One paragraph, three goes.",go_("write.drc")]],
@@ -13521,8 +13562,12 @@ const NEXT_DEFAULT={
 function autoNext(r){
   const m=$("#main .view");if(!m||r.v==="home"||$(".nextstep",m)||(r.v==="steps"&&r.a)||(r.v==="soon"&&r.a))return;   /* inside Step by step the next step is the one the step itself gives */
   const key=r.v+(r.a&&SUBROUTES.includes(r.v)?"."+r.a:"");
+  const g=typeof NEXT_GAME!=="undefined"&&r.v==="games"&&NEXT_GAME[r.a];
+  if(g)return m.insertAdjacentHTML("beforeend",whereNext(g));
   const o=NEXT_DEFAULT[key]||NEXT_DEFAULT[r.v];if(!o)return;
   m.insertAdjacentHTML("beforeend",nextStep(o))}
+/* after a game: a page that helps, and one that goes further */
+const whereNext=([h,e])=>`<section class="nextstep ns-two"><p class="ns-h">Where next?</p><div class="ns-row">${[["If that was hard",h],["If that was easy",e]].map(([w,x])=>`<button type="button" class="ns-go" data-go="${x[0]}"><em>${w}</em><b>${esc(x[1])}</b><span>${esc(x[2])}</span></button>`).join("")}</div></section>`;
 
 /* ---------- First reading: later staves stay hidden until the one before is marked as read ---------- */
 const actNo=n=>n==="end"?4:+n||0;
@@ -17694,7 +17739,8 @@ function boardFit(fresh){const b=$("#board");if(!b)return;if(!bfOn()){b.style.re
 {const _a=AFTER.classroom;AFTER.classroom=(a,b)=>{if(_a)_a(a,b);boardFit()}}
 {const _m=ACT.clsBoardMode;ACT.clsBoardMode=b=>{_m(b);boardFit(1)}}
 {const _n=ACT.clsNew;ACT.clsNew=b=>{bfNow=null;_n(b)}}
-addEventListener("resize",()=>boardFit());document.addEventListener("fullscreenchange",()=>boardFit(1));
+addEventListener("resize",()=>boardFit());if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",()=>{if(bfOn())boardFit(1)});   /* a typeface is only fetched the first time it is needed */
+document.addEventListener("fullscreenchange",()=>boardFit(1));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setTimeout(()=>boardFit(1))});
 /* ================= A WHOLE LESSON =================
    #lesson            six lessons of fifty minutes, one for each stave and one on answering a question (LESSONS, src/content/lessons.js)

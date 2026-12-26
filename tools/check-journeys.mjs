@@ -1222,6 +1222,13 @@ const JOURNEYS = {
     await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
     await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
   },
+  async "round twenty-nine: every game says where to go next"() {
+    const { ctx, page, errors } = await fresh(390); await goto(page, "games"); const games = await page.$$eval('#main [data-go^="games."]', l => [...new Set(l.map(e => e.dataset.go))].filter(g => g.split(".").length === 2)); const bad = [], to = new Set();
+    for (const g of games) { await page.evaluate(r => { location.hash = r; }, g); await page.waitForFunction(r => document.querySelector("#main .view") && location.hash === "#" + r, g); const l = await page.$$eval("#main .nextstep .ns-go", x => x.map(e => e.dataset.go)); if (l.length !== 2) bad.push(g); l.forEach(x => to.add(x)); }
+    ok(!bad.length, games.length + " games, two ways on from each" + (bad.length ? ", but not " + bad.join(", ") : ""));
+    const lost = []; for (const r of to) { await page.evaluate(x => { location.hash = x; }, r); await page.waitForTimeout(40); if (await page.evaluate(() => document.documentElement.dataset.view) !== r.split(".")[0]) lost.push(r); }
+    ok(!lost.length, to.size + " pages to go to, and every one opens" + (lost.length ? ", but not " + lost.join(", ") : "")); ok(!errors.length, "no errors"); await ctx.close();
+  },
   async "round twenty-eight: freeze frame and what comes next, for the class"() {
     const { ctx, page, errors } = await fresh(1280); const t = s => page.$eval("#board " + s, e => e.textContent);
     await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="freeze"]'); await page.waitForSelector("#board .frz");

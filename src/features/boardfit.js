@@ -11,5 +11,6 @@ function boardFit(fresh){const b=$("#board");if(!b)return;if(!bfOn()){b.style.re
 {const _a=AFTER.classroom;AFTER.classroom=(a,b)=>{if(_a)_a(a,b);boardFit()}}
 {const _m=ACT.clsBoardMode;ACT.clsBoardMode=b=>{_m(b);boardFit(1)}}
 {const _n=ACT.clsNew;ACT.clsNew=b=>{bfNow=null;_n(b)}}
-addEventListener("resize",()=>boardFit());document.addEventListener("fullscreenchange",()=>boardFit(1));
+addEventListener("resize",()=>boardFit());if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",()=>{if(bfOn())boardFit(1)});   /* a typeface is only fetched the first time it is needed */
+document.addEventListener("fullscreenchange",()=>boardFit(1));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setTimeout(()=>boardFit(1))});
