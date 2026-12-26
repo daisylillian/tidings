@@ -105,4 +105,5 @@ npm run check          # build, then views, journeys and saved work
 | 83 | 26 Dec 2026 | 1798272044-b095 | The places: a drawn map of fifteen settings in the order Scrooge sees them, which turn gold or grey as pupils visit them |
 | 84 | 26 Dec 2026 | 1798272668-16e5 | Fifteen short sounds, one for each place, and Eyes shut, a game and a class board; the bar at the top fits a small laptop after Step by step |
 | 85 | 26 Dec 2026 | 1798273073-e42e | Step by step in pictures: a large picture beside each of the ten moments, Put the ten in order, and exam questions chosen by picture |
-| 86 | 26 Dec 2026 | **live** 1798273440-4e45 | Topper's tree: thirty places on a Christmas tree, an ornament for each secret found, and one riddle at a time |
+| 86 | 26 Dec 2026 | 1798273440-4e45 | Topper's tree: thirty places on a Christmas tree, an ornament for each secret found, and one riddle at a time |
+| 87 | 26 Dec 2026 | **live** 1798273725-cdb4 | How to use in pictures, starting with the page you are on; Back closes whatever is open on top; sounds in the magic lantern |

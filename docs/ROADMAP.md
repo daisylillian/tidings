@@ -157,6 +157,9 @@
 - ✓ “Put the ten in order”, done with the pictures, where pupils tick that they can do it (version 85)
 - ✓ Exam questions in Step by step chosen by picture (version 85)
 - ✓ Topper's list (`#edna`) as a Christmas tree: thirty places, an ornament for each secret found, one riddle at a time (version 86)
+- ✓ How to use: a picture for every entry, titles that open their pages, and help for the page you are on first (version 87)
+- ✓ Back or Forward closes an open dialogue, instead of leaving it over the last page (version 87)
+- ✓ The places' sounds in the magic lantern (version 87)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
