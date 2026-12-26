@@ -184,6 +184,8 @@
 - ✓ My revision page (`#sheets.mine`): six lines with the picture on one side of a fold and the words on the other, the questions still missed with their answers, and the pupil's own sentences (version 99)
 - ✓ Every main page looked at between 640 and 1,366px: Pick the evidence's question had been squeezed into a strip at tablet width; Read this page to me stays on the left; long rows of sub-pages fit on one line (version 100)
 - ✓ Plain names in an address (`#timeline`, `#characters`, `#themes`, `#teachers`) find their page (version 100)
+- ✓ Step by step, Step 4: cover the lines, say each from its picture, take first letters as help, go back to the ones missed (version 101)
+- ✓ Accuracy read of the older content (context, staves, characters, themes, exam, Step by step, the plain versions, all 80 quotation notes): nine small corrections (version 101)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
