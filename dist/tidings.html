@@ -4162,13 +4162,15 @@ html[data-calm] .lp-j{animation:none!important}@media (prefers-reduced-motion:re
 .ey-w{margin:-3px 0 9px;padding:0 10px;font-size:.96rem;line-height:1.42;color:var(--ink-2,var(--ink))}.ey-l .true .ey-w b{color:var(--good)}
 
 /* What readers have said */
-.cr-l{list-style:none;margin:18px 0 0;padding:0}.crw{padding:20px 0;border-top:1px solid var(--rule-2)}
-.crw>.cr-cut{float:left;width:68px;height:auto;margin:0 14px 8px 0}.cr-b>.h3{margin:0}.cr-m{margin:0 0 8px;color:var(--muted)}
-.cr-q{margin:0 0 8px;padding:0;border:0;font-family:var(--f-poster);font-size:clamp(1.3rem,2.1vw,1.7rem);line-height:1.28}
-.cr-two{clear:both;display:grid;gap:10px 28px;margin:12px 0}.cr-side{border-top:1.5px solid var(--red);padding-top:8px}.cr-side:last-child{border-color:var(--ink)}.cr-side p{margin:0 0 4px}.cr-ln{font-family:var(--f-poster);font-size:1.08rem;line-height:1.35}
-.crw-n{margin-top:10px}.cr-end{border-top:1px solid var(--rule-2);padding-top:14px}
-.cr-way{margin:18px 0}.cr-go{display:flex;gap:18px;align-items:center;width:100%;padding:12px 18px;border:1px solid var(--rule);background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}.cr-go:hover{border-color:var(--ink)}.cr-go .cr-cut{width:52px;flex:0 0 52px}.cr-go b{display:block;font-family:var(--f-poster);font-weight:500;font-size:1.25rem}.cr-go span span{color:var(--muted)}
-@media (min-width:700px){.crw{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 26px}.crw>.cr-cut{float:none;margin:0;width:120px}.cr-two{grid-template-columns:1fr 1fr}}
+.cr-t{border:1px solid var(--ink);margin:6px 0 20px;overflow:hidden}.cr-table{display:block;width:100%;height:auto}.cr-p:not(.on){filter:brightness(.9)}
+.cr-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.cr-tabs button{min-height:46px;padding:6px 4px;border:0;border-right:1px solid var(--rule-2);background:var(--card);color:var(--ink);font-family:var(--f-poster);font-size:clamp(.82rem,2.6vw,1.1rem);line-height:1.15;cursor:pointer;overflow-wrap:anywhere}.cr-tabs button:last-child{border-right:0}.cr-tabs button:hover{text-decoration:underline;text-underline-offset:4px}.cr-tabs button[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink)}
+.crw{margin:0 0 18px}.cr-m{margin:0 0 8px;color:var(--muted)}.cr-m b{color:var(--ink)}
+.cr-q{margin:0 0 6px;padding:0;border:0;font-family:var(--f-poster);font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.25}
+.cr-two{display:grid;gap:10px 28px;margin:14px 0 0}.cr-side{border-top:1.5px solid var(--red);padding-top:8px}.cr-side:last-child{border-color:var(--ink)}.cr-side p{margin:0 0 4px}.cr-ln{font-family:var(--f-poster);font-size:1.08rem;line-height:1.35}
+.crw-n{margin-top:16px;grid-column:1/-1}.crw-n .btn{margin-top:10px}.cr-end{border-top:1px solid var(--rule-2);padding-top:14px}
+.cr-way{margin:18px 0}.cr-go{display:flex;gap:18px;align-items:center;width:100%;padding:12px 18px;border:1px solid var(--rule);background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}.cr-go:hover{border-color:var(--ink)}.cr-gp{width:64px;flex:0 0 64px}.cr-gp svg{display:block;width:100%;height:auto}.cr-go b{display:block;font-family:var(--f-poster);font-weight:500;font-size:1.25rem}.cr-go span span{color:var(--muted)}
+@media (max-width:640px){.cr-tabs{display:flex}.cr-tabs button{flex:1 1 auto;font-size:max(var(--fs-min,0px),.86rem);padding:6px 5px;overflow-wrap:normal}}
+@media (min-width:900px){.crw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 44px}.cr-two{grid-template-columns:1fr 1fr;margin:4px 0 0}}
 
 /* an advice line is one sentence: let it run on rather than drop its last word */
 @media (min-width:900px){.advice-label{max-width:none}}
@@ -5254,6 +5256,12 @@ html[data-calm] :is(.wt-rib.go *,.wt-b.new){animation:none;stroke-dasharray:none
 html[data-calm] .pg-r b{transition:none}@media (prefers-reduced-motion:reduce){.pg-r b{transition:none}}
 @media (max-width:899px){.rd-pages{columns:1;column-gap:28px;height:clamp(380px,calc(100dvh - 190px),700px)}.rd-book{margin:0;padding:0 0 28px}.rd-book::after{display:none}.pg-f{left:0}.pg-bar{grid-template-columns:1fr 1fr}.pg-n{grid-row:1;grid-column:1/-1}}
 @media print{.rd-pages{height:auto;columns:auto;overflow:visible}.rd-stop,.rd-endm,.pg-fill{display:none}.rd-book::after,.pg-f{display:none}}
+
+/* Round thirty-eight: the six sentences beside their slides */
+.six-g .six-p svg{display:block;width:100%;height:auto}.six-g .six-p .slide{display:block;border:1px solid var(--rule-2)}
+@media screen and (min-width:760px){.six-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px;max-width:none;padding-left:0}.six-g li{display:block;max-width:none}.six-g .six-p{display:block;margin:0 0 8px}}
+@media screen and (max-width:759px){.six-g .six-p{float:right;width:44%;margin:4px 0 6px 12px}.six-g li::after{content:"";display:block;clear:both}}
+@media print{.six-p{display:none!important}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -7633,6 +7641,43 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
 
 /* the candle beside a question in the novella (18 by 26) */
 if(typeof ART!=="undefined")ART.stopLight=`<svg class="rd-sl" viewBox="0 0 18 26" aria-hidden="true" focusable="false"><path d="M9 1Q14 7 9 12Q4 7 9 1Z" fill="#e8a33a" stroke="#1d1a14" stroke-width=".9"/><path d="M6 12H12V22H6Z" fill="#fffaf0" stroke="#1d1a14" stroke-width=".9"/><path d="M2 22H16Q15 25 9 25Q3 25 2 22Z" fill="#b8892f" stroke="#1d1a14" stroke-width=".9"/></svg>`;
+
+/* WHAT READERS HAVE SAID: five readers of the book at one long table (760 by 236). ART.readers(which, done): the one who is speaking (0 to 4) sits
+   up in the lamplight, and a candle burns before each reader the pupil has answered. Drawn from what they were known for, not from any one picture. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit.shelf)return;
+ const {NS,f,G,W,D,P,E,C,limb,face,hand,SKIN,SNOW,INK,LIT,snowCap,wall,stripes,shelf,glow}=ART.kit;
+ const coat=(c,w,o)=>W(c,`M${-w} 62C${-w-1} 34 ${-w+4} 20 -9 15H9C${w-4} 20 ${w+1} 34 ${w} 62Z`)+(o||"");
+ const shirt=W("#fffaf0","M-8 15L0 34L8 15Z");
+ const paper=(x,y,r)=>G(`translate(${x} ${y}) rotate(${r})`,W("#fbf6e6","M-17 -11L0 -8L17 -11V12L0 15L-17 12Z")+D("M0 -8V15M-14 -5.500L-3 -3.500M-14 -1.500L-3 .5M-14 2.500L-3 4.500M3 -3.500L14 -5.500M3 .5L14 -1.500M3 4.500L14 2.500",.7,"#8a7f6a"));
+ const M=[
+  /* Thackeray: a big man with a shock of curls, small round spectacles, a high collar */
+  ()=>W("#4a3a2c","M-21 -4C-29 -20 -16 -37 -2 -34C14 -39 28 -22 21 -4C22 6 17 10 15 6H-15C-18 10 -22 6 -21 -4Z")+coat("#3f5563",30,shirt)+W("#23282c","M-9 15Q0 21 9 15L8 23Q0 27 -8 23Z")+face(0,0,18,{look:1})+W("#4a3a2c","M-18 -5C-16 -20 -6 -22 0 -17C8 -23 17 -17 18 -5C12 -10 8 -13 2 -13C-6 -12 -12 -11 -18 -5Z")
+   +`<g style="fill:none;stroke:${INK};stroke-width:1.300"><circle cx="-5.5" cy="-1.600" r="5"/><circle cx="7.500" cy="-1.600" r="5"/><path d="M-.5 -2h3M-10.500 -2L-17 -4M12.500 -2L17.500 -4"/></g>`+D("M-9.500 -9Q-6 -11.500 -2.500 -9.500M11.500 -9Q8 -11.500 4.500 -9.500",1.900,"#4a3a2c"),
+  /* the reviewer who did not sign: a tall hat, two eyes and a newspaper */
+  ()=>coat("#5b4a3a",28,shirt)+face(0,0,17,{})+W("#6b5138","M-17 2C-20 -4 -18 -10 -15 -12L-13 2ZM17 2C20 -4 18 -10 15 -12L13 2Z")+W("#23282c","M-15 -11L-13.500 -42H13.500L15 -11Z")+W("#7a2b30","M-14.700 -17L-14.400 -22H14.400L14.700 -17Z")+W("#23282c","M-23 -10Q0 -17 23 -10Q0 -5 -23 -10Z")
+   +W("#fbf6e6","M-31 5L0 9L31 5V52L0 56L-31 52Z")+D("M0 9V56M-27 21L-4 24M-27 27L-4 30M-27 33L-4 36M-27 39L-4 42M-27 45L-4 48M4 24L27 21M4 30L27 27M4 36L27 33M4 42L27 39M4 48L27 45",.8,"#8a7f6a")+W("#3d3a35","M-26 10.500L-5 13.500V18.500L-26 15.500ZM5 13.500L26 10.500V15.500L5 18.500Z")+hand(-31,31)+hand(31,31),
+  /* Ruskin: sandy hair brushed across, side-whiskers, the blue neckcloth he always wore */
+  ()=>coat("#6b5a44",27,shirt)+W("#4c86b8","M-11 15Q0 22 11 15L10 25Q4 24 3 26L7 44L0 48L-7 44L-3 26Q-4 24 -10 25Z")+D("M0 26V46",.8)+face(0,0,17,{look:-1,sad:1})+W("#b98a4e","M-17 -2C-20 -18 -8 -26 4 -23C15 -22 20 -12 17 -1C15 -8 12 -12 6 -14C-2 -9 -10 -9 -14 -10Z")+W("#b98a4e","M-17 -4C-23 8 -19 19 -8 19C-11 12 -12 5 -13 -2ZM17 -4C23 8 19 19 8 19C11 12 12 5 13 -2Z")+D("M-10.500 -7Q-7 -10.500 -3.500 -8M10.500 -7Q7 -10.500 3.500 -8",2,"#8f6534"),
+  /* Chesterton: enormous, a cloak, pince-nez on a ribbon, a moustache, hair going everywhere */
+  ()=>W("#2f3b3a","M-43 64C-44 34 -30 20 -10 14H10C30 20 44 34 43 64Z")+W("#7d4a55","M-15 18L0 26L15 18L18 64H-18Z")+D("M0 27V62",.8)+C("",0,38,1.500)+W("#dfb965","M-11 17Q0 24 11 17L9 21Q0 27 -9 21Z")+W("#8a6a44","M-21 2C-31 -12 -20 -32 -4 -29C6 -38 28 -26 22 -8C25 -2 23 4 20 4Z")+face(0,0,20,{})+W("#8a6a44","M-19 -7C-16 -22 -2 -24 6 -20C14 -21 19 -14 19 -6C12 -13 2 -12 -4 -14C-8 -10 -14 -8 -19 -7Z")
+   +`<g style="fill:none;stroke:${INK};stroke-width:1.200"><ellipse cx="-6.800" cy="-2" rx="4.600" ry="4"/><ellipse cx="6.800" cy="-2" rx="4.600" ry="4"/><path d="M-2.200 -3q2.200 -2 4.400 0M11.400 -2Q24 6 17 30"/></g>`+W("#8a6a44","M0 6C-5 3 -13 6 -15 12C-8 13 -3 12 0 9C3 12 8 13 15 12C13 6 5 3 0 6Z"),
+  /* Wilson: a round face, hair going back, a brown suit and tie, 1940 */
+  ()=>coat("#7a5c40",28)+W("#fffaf0","M-9 15L0 38L9 15Z")+W("#7a2b30","M-3.500 19H3.500L2.500 23L5 40L0 45L-5 40L-2.500 23Z")+W("#6b5138","M-9 15L-16 26L-3 44L-1 37ZM9 15L16 26L3 44L1 37Z")+face(0,0,18,{look:1})+W("#6f4a33","M-18 -3C-21 -16 -12 -23 -1 -23C12 -24 21 -15 18 -3C17 -10 15 -14 11 -16C3 -19 -7 -19 -13 -14C-16 -11 -17 -8 -18 -3Z")+D("M-9 -8.500q3.500 -2.500 6 -.5M3 -9q3.500 -2 6 .5",1.200)
+ ];
+ const X=[84,232,380,532,684],yr=["1844","1844","1870","1900s","1940"];
+ const lamp=x=>D(`M${x} 0V24`,1.400)+W("#3f6b4e",`M${x-20} 38L${x-9} 24H${x+9}L${x+20} 38Z`)+W(LIT,`M${x-18} 38H${x+18}Q${x} 46 ${x-18} 38Z`);
+ ART.readers=(on,done)=>{done=done||[];
+  const back=`<rect width="760" height="236" style="fill:#74503f"/>`+D(Array.from({length:19},(_,i)=>`M${i*42+2} 0V150`).join(""),.8,"#5d3d30")+W("#5b3b2a","M0 146H760V152H0Z")
+   +[[14,"a"],[162,"b"],[462,"c"],[614,"d"]].map(([x],i)=>shelf(x,58,132,15)+shelf(x,92,132,13)).join("")
+   +G("translate(330 14)",W("#e9dec4","M-4 -4H104V88H-4Z")+`<rect width="100" height="84" style="fill:#2c3f52"/>`+W(SNOW,"M0 66Q30 58 60 64T100 62V84H0Z")+[[14,14],[36,30],[70,18],[86,40],[22,48],[58,46]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="1.700" style="fill:#fff"/>`).join("")+D("M50 0V84M0 42H100",3.400,"#e9dec4")+D("M50 0V84M0 42H100",.7));
+  const people=X.map((x,i)=>`<g class="cr-p${i===on?" on":""}" style="--i:${i}">${i===on?[[92,.12],[78,.13],[62,.15]].map(([r,o])=>`<circle cx="${x}" cy="94" r="${r}" style="fill:${LIT};opacity:${o}"/>`).join(""):""}<g transform="translate(${x} ${i===on?84:96}) scale(${i===on?1.420:1.280})">${M[i]()}</g></g>`).join("");
+  const table=W("#8a5a34","M-4 166H764V182H-4Z")+W("#6d4425","M-4 182H764V240H-4Z")+D("M0 171H760",.8,"#b07b4c")+D("M0 196H760",.8,"#54331b");
+  const things=X.map((x,i)=>{const lit=done.includes(i);return W("#dfb965",`M${x-24} 190H${x+24}V210H${x-24}Z`)+`<text x="${x}" y="205" text-anchor="middle" style="font:600 14px var(--f-poster);fill:#3a2417">${yr[i]}</text>`
+   +(i===1?"":paper(x-(i===3?2:4),165,i%2?-3:3))+G(`translate(${x+44} 166)`,W("#b8892f","M-9 0H9Q8 4 0 4T-9 0Z")+W("#fffaf0","M-3.500 0V-17H3.500V0Z")+(lit?`<circle class="an-gl" cx="0" cy="-24" r="17" style="fill:${LIT};opacity:.5"/><path class="an-fl" d="M0 -17C-5 -21 -2 -27 0 -31C2 -27 5 -21 0 -17Z" style="fill:#f2a93b;stroke:${INK};stroke-width:.8"/>`:D("M0 -17V-20",1)))}).join("");
+  return `<svg ${NS} viewBox="0 0 760 236" class="st st-plate st-title cr-table" aria-hidden="true" focusable="false">${back}${lamp(156)}${lamp(604)}${people}${table}${things}</svg>`};
+ ART.reader=i=>M[i]?`<svg ${NS} viewBox="-46 -46 92 100" class="st st-plate st-title" aria-hidden="true" focusable="false">${M[i]()}</svg>`:"";
+})();
 
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
@@ -16566,11 +16611,14 @@ document.addEventListener("input",e=>{const t=e.target;if(t.matches&&t.matches("
 const orderLife=()=>typeof ORDER!=="undefined"&&ORDER&&arr(ORDER.items).length?arr(ORDER.happened).map(id=>ORDER.items.find(x=>x.id===id)).filter(Boolean).filter(x=>frAllowed(x.act)):[];
 const orgCv=h=>V.orgCover?hold(h):h;
 const orgFive=()=>arr(SOONC&&SOONC.five).filter(id=>QUOTE(id)&&frAllowed(QUOTE(id).act));
+/* the six sentences, each beside its slide (the slides stay off the printed sheet) */
+const SIX_AT=["1.1","1.5","2.2","3.3","4.7","5.2"];
+const sixList=six=>`<ol class="six six-g">${six.map((t,i)=>`<li><span class="six-p">${six.length===6?slideArt(...SIX_AT[i].split(".")):""}</span><span>${rich(t)}</span></li>`).join("")}</ol>`;
 function organiserSheets(){
   const six=arr(SOONC&&SOONC.sixSentences),terms=termList().slice(0,10);
   const cx=CTX.slice(0,6);
   const s1=`<article class="org-sheet" data-sheet="1"><h3 class="lh">${esc(SITE.text)}: the story</h3>
-   <section class="org-box"><h4 class="lh">The novella in six sentences</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
+   <section class="org-box"><h4 class="lh">The novella in six sentences</h4>${six.length?sixList(six):`<p class="note">Not written yet.</p>`}</section>
    <section class="org-box"><h4 class="lh">The themes</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">The characters</h4><ul class="list org-people">${PPL.slice(0,12).map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).filter(Boolean).length?` <span class="note">${esc(arr(p.path).filter(Boolean).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
    ${orderLife().length?`<section class="org-box"><h4 class="lh">Scrooge’s life, in the order it happened</h4><ol class="list">${orderLife().map(c=>`<li><b>${esc(c.when||"")}.</b> ${rich(c.label||"",{plain:true})}</li>`).join("")}</ol></section>`:""}</article>`;
@@ -17519,7 +17567,7 @@ VIEWS.soon=(a,b)=>{const P=SN_PLANS.find(p=>p.id===a),S_=SOONC||{};
    return `${head("When time is short","I have a test soon",S_.intro||"")}
    <div class="sn-g">${SN_PLANS.map(p=>`<button type="button" class="sn-go" data-go="soon.${p.id}.1"><span class="sn-m" aria-hidden="true">${snFace(snMins(p))}</span><span><b>${esc(p.title)}</b><i>${esc(p.tag)}</i><span>${p.steps.map(x=>esc(x.t)).join(". ")}.</span></span></button>`).join("")}</div>
    ${wk.n?`<p class="note">You have finished ${wk.n} ${wk.n===1?"session":"sessions"} here.</p>`:""}
-   ${panel("six","The novella in six sentences",six.length?spoilGate(`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol><p class="row">${goBtn("recap","One stave in two minutes","sm")}</p>`,"This gives away the whole story. Open it when you have read it."):"")}
+   ${panel("six","The novella in six sentences",six.length?spoilGate(`${sixList(six)}<p class="row">${goBtn("recap","One stave in two minutes","sm")}</p>`,"This gives away the whole story. Open it when you have read it."):"")}
    ${panel("five","Five lines to keep",five.length?qcards(five):"")}
    ${panel("checklist","Before you go in",arr(S_.checklist).length?`<p class="note">Tick what is true.</p>${snTicks()}`:"")}
    ${panel("panic","If you panic",arr(S_.panic).length?plist(S_.panic):"")}
@@ -18078,7 +18126,7 @@ function awMarks(text,r){const t=String(text),hit=[],esc1=w=>w.replace(/[.*+?^${
 ACT.aoEg=()=>{V.aoEx=!V.aoEx;V.aoScan=V.aoEx;rerender();const e=$('[data-act="aoEg"]');if(e)e.focus({preventScroll:true})};
 /* ================= OTHER VOICES =================
    games.eyes   Another pair of eyes: a moment told by somebody else in the room. Tap what has been made up; the novella backs up the rest.
-   #critics     What readers have said: real views from 1844 to 1940, a line for each side, and which side the pupil takes.
+   #critics.<id> What readers have said: real views from 1844 to 1940, one reader at a time, a line for each side, and which side the pupil takes.
    Content: EYES and CRITICS (src/content/voices.js). Kept in U.notes.eyes (what the pupil wrote), U.notes.critics (sides taken) and
    U.notes.critics_say, which saved work covers. */
 const EYL=typeof EYES!=="undefined"?EYES:[],CRIT=typeof CRITICS!=="undefined"?CRITICS:[];
@@ -18113,23 +18161,25 @@ gameCards.push(["untangle","Untangle a sentence","The longest sentences in the n
 
 /* ---------- What readers have said ---------- */
 const CR_SIDES=[["yes","I agree"],["part","Partly"],["no","I disagree"]];
-/* a cutting: the paper it came from and the year, drawn as a folded sheet */
-const crCut=c=>`<svg class="st cr-cut" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><path d="M8 10L108 4L114 140L14 146Z" style="fill:#fbf6e6;stroke:var(--ink-line,#1c2a26);stroke-width:1.5"/><path d="M18 40L106 35M19 45L106 40" style="stroke:#1c2a26;stroke-width:1.2"/><text x="61" y="28" text-anchor="middle" transform="rotate(-3.4 61 28)" style="font:600 ${c.year.length>4?14:22}px var(--f-poster);fill:#a3242c">${esc(c.year)}</text>${Array.from({length:14},(_,i)=>`<path d="M${20+i*.32} ${54+i*6}L${(i%5===4?48:58)+i*.32} ${51.7+i*6}M${66+i*.32} ${51.3+i*6}L${(i%6===3?92:104)+i*.32} ${49+i*6}" style="stroke:#6b6a60;stroke-width:1.5;opacity:.65"/>`).join("")}</svg>`;
-VIEWS.critics=()=>{if(!CRIT.length)return `${head("Themes","What readers have said","")}${empty("Nothing here yet")}`;
-  const took=nb("critics")||{},n=CRIT.filter(c=>took[c.id]).length;
+const crName=c=>c.id==="westminster"?"No name given":c.name.split(" ").pop();
+/* #critics.<id>: five readers at one table, one speaking at a time */
+VIEWS.critics=a=>{if(!CRIT.length)return `${head("Themes","What readers have said","")}${empty("Nothing here yet")}`;
+  const took=nb("critics")||{},n=CRIT.filter(c=>took[c.id]).length,at=Math.max(0,CRIT.findIndex(c=>c.id===a)),c=CRIT[at],t=took[c.id],nx=CRIT.find((x,i)=>i>at&&!took[x.id])||CRIT.find(x=>x!==c&&!took[x.id]);
   const side=(l,o)=>`<div class="cr-side"><h4 class="lh">${l}</h4><p class="cr-ln">“${esc(o.q)}”</p><p>${rich(o.t)}</p></div>`;
-  return `${head("Themes","What readers have said","People have been arguing about this book since the winter it came out. Read each view, weigh a line on each side, and say what you think.")}
+  return `${head("Themes","What readers have said","Five real opinions, over nearly a hundred years. Hear one, weigh a line on each side, and say what you think.")}
   <p class="advice-label"><span class="badge lab-note">Not needed for the exam</span> AQA does not ask you to quote critics. Use them to test your own opinion.</p>
-  <ol class="cr-l">${CRIT.map(c=>{const t=took[c.id];return `<li class="crw" id="cr-${c.id}">${crCut(c)}<div class="cr-b"><h3 class="h3">${esc(c.name)}</h3><p class="cr-m">${esc(c.what)}. ${esc(c.where)}, ${esc(c.year)}.</p><blockquote class="cr-q">‘${esc(c.said)}’</blockquote><p><b>In other words:</b> ${rich(c.plain)}</p>
+  <div class="cr-t">${ART.readers?ART.readers(at,CRIT.map((x,i)=>took[x.id]?i:-1)):""}<div class="cr-tabs" role="group" aria-label="Who is speaking">${CRIT.map((x,i)=>`<button type="button" id="cr-to-${x.id}" data-act="crTo" data-c="${x.id}" aria-pressed="${i===at}"${took[x.id]?` data-done=""`:""}>${esc(crName(x))}${took[x.id]?`<span class="sr"> (answered)</span>`:""}</button>`).join("")}</div></div>
+  <section class="crw" id="cr-${c.id}" aria-labelledby="cr-h"><div class="cr-b"><blockquote class="cr-q" id="cr-h" tabindex="-1">‘${esc(c.said)}’</blockquote><p class="cr-m"><b>${esc(c.name)}</b>. ${esc(c.what)}. ${esc(c.where)}, ${esc(c.year)}.</p><p><b>In other words:</b> ${rich(c.plain)}</p>
+    <div class="row"><span class="seg" role="group" aria-label="What you think of this view">${CR_SIDES.map(([k,l])=>`<button type="button" id="cr-${c.id}-${k}" data-act="crTake" data-c="${c.id}" data-k="${k}" aria-pressed="${t===k}">${l}</button>`).join("")}</span></div></div>
     <div class="cr-two">${side("A line on this side",c.on)}${side("A line that argues back",c.against)}</div>
-    <div class="row"><span class="seg" role="group" aria-label="What you think of ${esc(c.name)}’s view">${CR_SIDES.map(([k,l])=>`<button type="button" id="cr-${c.id}-${k}" data-act="crTake" data-c="${c.id}" data-k="${k}" aria-pressed="${t===k}">${l}</button>`).join("")}</span></div>
-    ${t?`<div class="crw-n"><p class="note"><b>A sentence that weighs it:</b> ${rich(c.use)}</p>${ta("notes.critics_say."+c.id,t==="yes"?"This is right, because …":t==="no"?"This misses …":"This is true of …, but …",2,"What you think, with a line to prove it")}</div>`:""}</div></li>`}).join("")}</ol>
+    ${t?`<div class="crw-n"><p class="note"><b>A sentence that weighs it:</b> ${rich(c.use)}</p>${ta("notes.critics_say."+c.id,t==="yes"?"This is right, because …":t==="no"?"This misses …":"This is true of …, but …",2,"What you think, with a line to prove it")}${nx?`<button type="button" class="btn sm pri" data-act="crTo" data-c="${nx.id}">Hear ${nx.id==="westminster"?"the one who gave no name":esc(crName(nx))}</button>`:""}</div>`:""}</section>
   ${n===CRIT.length?`<p class="cr-end"><b>You have answered all ${n}.</b> The view you found hardest to answer will probably make your best paragraph.</p>`:""}
   ${nextStep([["Rival readings","Two readings of one question, with lines to sort.",`data-go="ideas..rivals"`],["Whole essays","See an argument carried all the way through.",`data-go="essays"`]])}`};
+ACT.crTo=b=>{const c=b.dataset.c,y=scrollY,tab=b.id;ROUTE.a=c;history.replaceState(null,"","#critics."+c);rerender();scrollTo(0,y);const e=tab?document.getElementById(tab):$("#cr-h");if(e){e.focus({preventScroll:true});if(!tab){const r=$(".cr-t").getBoundingClientRect();if(r.bottom<120)$(".cr-t").scrollIntoView({block:"center"})}}};
 ACT.crTake=b=>{const c=b.dataset.c,k=b.dataset.k;nbSet("critics."+c,(nb("critics")||{})[c]===k?"":k);save();const y=scrollY;rerender();scrollTo(0,y);const e=document.getElementById("cr-"+c+"-"+k);if(e)e.focus({preventScroll:true})};
 /* a way in from Themes, above the debates */
 {const _i=VIEWS.ideas;VIEWS.ideas=(a,b)=>{const h=_i(a,b),i=h.lastIndexOf('<section class="nextstep">');if(!CRIT.length||i<0)return h;
-  return h.slice(0,i)+`<section class="cr-way"><button type="button" class="cr-go" data-go="critics">${crCut(CRIT[0])}<span><b>What readers have said</b><span>Five real opinions of this book, from 1844 to 1940. Take a side.</span></span></button></section>`+h.slice(i)}}
+  return h.slice(0,i)+`<section class="cr-way"><button type="button" class="cr-go" data-go="critics"><span class="cr-gp" aria-hidden="true">${ART.reader?ART.reader(3):""}</span><span><b>What readers have said</b><span>Five real opinions of this book, from 1844 to 1940. Take a side.</span></span></button></section>`+h.slice(i)}}
 /* ================= AT YOUR ELBOW =================
    games.elbow: ten lines from the narrator. Where is he standing: across the room, inside a character's head, or beside the reader? He walks there
    (ART.elbow). Then what the line does to a reader: one fair claim and one that goes wrong. At the end, where he stood, stave by stave, and one

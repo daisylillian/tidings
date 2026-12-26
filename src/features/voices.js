@@ -1,6 +1,6 @@
 /* ================= OTHER VOICES =================
    games.eyes   Another pair of eyes: a moment told by somebody else in the room. Tap what has been made up; the novella backs up the rest.
-   #critics     What readers have said: real views from 1844 to 1940, a line for each side, and which side the pupil takes.
+   #critics.<id> What readers have said: real views from 1844 to 1940, one reader at a time, a line for each side, and which side the pupil takes.
    Content: EYES and CRITICS (src/content/voices.js). Kept in U.notes.eyes (what the pupil wrote), U.notes.critics (sides taken) and
    U.notes.critics_say, which saved work covers. */
 const EYL=typeof EYES!=="undefined"?EYES:[],CRIT=typeof CRITICS!=="undefined"?CRITICS:[];
@@ -35,20 +35,22 @@ gameCards.push(["untangle","Untangle a sentence","The longest sentences in the n
 
 /* ---------- What readers have said ---------- */
 const CR_SIDES=[["yes","I agree"],["part","Partly"],["no","I disagree"]];
-/* a cutting: the paper it came from and the year, drawn as a folded sheet */
-const crCut=c=>`<svg class="st cr-cut" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><path d="M8 10L108 4L114 140L14 146Z" style="fill:#fbf6e6;stroke:var(--ink-line,#1c2a26);stroke-width:1.5"/><path d="M18 40L106 35M19 45L106 40" style="stroke:#1c2a26;stroke-width:1.2"/><text x="61" y="28" text-anchor="middle" transform="rotate(-3.4 61 28)" style="font:600 ${c.year.length>4?14:22}px var(--f-poster);fill:#a3242c">${esc(c.year)}</text>${Array.from({length:14},(_,i)=>`<path d="M${20+i*.32} ${54+i*6}L${(i%5===4?48:58)+i*.32} ${51.7+i*6}M${66+i*.32} ${51.3+i*6}L${(i%6===3?92:104)+i*.32} ${49+i*6}" style="stroke:#6b6a60;stroke-width:1.5;opacity:.65"/>`).join("")}</svg>`;
-VIEWS.critics=()=>{if(!CRIT.length)return `${head("Themes","What readers have said","")}${empty("Nothing here yet")}`;
-  const took=nb("critics")||{},n=CRIT.filter(c=>took[c.id]).length;
+const crName=c=>c.id==="westminster"?"No name given":c.name.split(" ").pop();
+/* #critics.<id>: five readers at one table, one speaking at a time */
+VIEWS.critics=a=>{if(!CRIT.length)return `${head("Themes","What readers have said","")}${empty("Nothing here yet")}`;
+  const took=nb("critics")||{},n=CRIT.filter(c=>took[c.id]).length,at=Math.max(0,CRIT.findIndex(c=>c.id===a)),c=CRIT[at],t=took[c.id],nx=CRIT.find((x,i)=>i>at&&!took[x.id])||CRIT.find(x=>x!==c&&!took[x.id]);
   const side=(l,o)=>`<div class="cr-side"><h4 class="lh">${l}</h4><p class="cr-ln">“${esc(o.q)}”</p><p>${rich(o.t)}</p></div>`;
-  return `${head("Themes","What readers have said","People have been arguing about this book since the winter it came out. Read each view, weigh a line on each side, and say what you think.")}
+  return `${head("Themes","What readers have said","Five real opinions, over nearly a hundred years. Hear one, weigh a line on each side, and say what you think.")}
   <p class="advice-label"><span class="badge lab-note">Not needed for the exam</span> AQA does not ask you to quote critics. Use them to test your own opinion.</p>
-  <ol class="cr-l">${CRIT.map(c=>{const t=took[c.id];return `<li class="crw" id="cr-${c.id}">${crCut(c)}<div class="cr-b"><h3 class="h3">${esc(c.name)}</h3><p class="cr-m">${esc(c.what)}. ${esc(c.where)}, ${esc(c.year)}.</p><blockquote class="cr-q">‘${esc(c.said)}’</blockquote><p><b>In other words:</b> ${rich(c.plain)}</p>
+  <div class="cr-t">${ART.readers?ART.readers(at,CRIT.map((x,i)=>took[x.id]?i:-1)):""}<div class="cr-tabs" role="group" aria-label="Who is speaking">${CRIT.map((x,i)=>`<button type="button" id="cr-to-${x.id}" data-act="crTo" data-c="${x.id}" aria-pressed="${i===at}"${took[x.id]?` data-done=""`:""}>${esc(crName(x))}${took[x.id]?`<span class="sr"> (answered)</span>`:""}</button>`).join("")}</div></div>
+  <section class="crw" id="cr-${c.id}" aria-labelledby="cr-h"><div class="cr-b"><blockquote class="cr-q" id="cr-h" tabindex="-1">‘${esc(c.said)}’</blockquote><p class="cr-m"><b>${esc(c.name)}</b>. ${esc(c.what)}. ${esc(c.where)}, ${esc(c.year)}.</p><p><b>In other words:</b> ${rich(c.plain)}</p>
+    <div class="row"><span class="seg" role="group" aria-label="What you think of this view">${CR_SIDES.map(([k,l])=>`<button type="button" id="cr-${c.id}-${k}" data-act="crTake" data-c="${c.id}" data-k="${k}" aria-pressed="${t===k}">${l}</button>`).join("")}</span></div></div>
     <div class="cr-two">${side("A line on this side",c.on)}${side("A line that argues back",c.against)}</div>
-    <div class="row"><span class="seg" role="group" aria-label="What you think of ${esc(c.name)}’s view">${CR_SIDES.map(([k,l])=>`<button type="button" id="cr-${c.id}-${k}" data-act="crTake" data-c="${c.id}" data-k="${k}" aria-pressed="${t===k}">${l}</button>`).join("")}</span></div>
-    ${t?`<div class="crw-n"><p class="note"><b>A sentence that weighs it:</b> ${rich(c.use)}</p>${ta("notes.critics_say."+c.id,t==="yes"?"This is right, because …":t==="no"?"This misses …":"This is true of …, but …",2,"What you think, with a line to prove it")}</div>`:""}</div></li>`}).join("")}</ol>
+    ${t?`<div class="crw-n"><p class="note"><b>A sentence that weighs it:</b> ${rich(c.use)}</p>${ta("notes.critics_say."+c.id,t==="yes"?"This is right, because …":t==="no"?"This misses …":"This is true of …, but …",2,"What you think, with a line to prove it")}${nx?`<button type="button" class="btn sm pri" data-act="crTo" data-c="${nx.id}">Hear ${nx.id==="westminster"?"the one who gave no name":esc(crName(nx))}</button>`:""}</div>`:""}</section>
   ${n===CRIT.length?`<p class="cr-end"><b>You have answered all ${n}.</b> The view you found hardest to answer will probably make your best paragraph.</p>`:""}
   ${nextStep([["Rival readings","Two readings of one question, with lines to sort.",`data-go="ideas..rivals"`],["Whole essays","See an argument carried all the way through.",`data-go="essays"`]])}`};
+ACT.crTo=b=>{const c=b.dataset.c,y=scrollY,tab=b.id;ROUTE.a=c;history.replaceState(null,"","#critics."+c);rerender();scrollTo(0,y);const e=tab?document.getElementById(tab):$("#cr-h");if(e){e.focus({preventScroll:true});if(!tab){const r=$(".cr-t").getBoundingClientRect();if(r.bottom<120)$(".cr-t").scrollIntoView({block:"center"})}}};
 ACT.crTake=b=>{const c=b.dataset.c,k=b.dataset.k;nbSet("critics."+c,(nb("critics")||{})[c]===k?"":k);save();const y=scrollY;rerender();scrollTo(0,y);const e=document.getElementById("cr-"+c+"-"+k);if(e)e.focus({preventScroll:true})};
 /* a way in from Themes, above the debates */
 {const _i=VIEWS.ideas;VIEWS.ideas=(a,b)=>{const h=_i(a,b),i=h.lastIndexOf('<section class="nextstep">');if(!CRIT.length||i<0)return h;
-  return h.slice(0,i)+`<section class="cr-way"><button type="button" class="cr-go" data-go="critics">${crCut(CRIT[0])}<span><b>What readers have said</b><span>Five real opinions of this book, from 1844 to 1940. Take a side.</span></span></button></section>`+h.slice(i)}}
+  return h.slice(0,i)+`<section class="cr-way"><button type="button" class="cr-go" data-go="critics"><span class="cr-gp" aria-hidden="true">${ART.reader?ART.reader(3):""}</span><span><b>What readers have said</b><span>Five real opinions of this book, from 1844 to 1940. Take a side.</span></span></button></section>`+h.slice(i)}}

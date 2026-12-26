@@ -5,11 +5,14 @@
 const orderLife=()=>typeof ORDER!=="undefined"&&ORDER&&arr(ORDER.items).length?arr(ORDER.happened).map(id=>ORDER.items.find(x=>x.id===id)).filter(Boolean).filter(x=>frAllowed(x.act)):[];
 const orgCv=h=>V.orgCover?hold(h):h;
 const orgFive=()=>arr(SOONC&&SOONC.five).filter(id=>QUOTE(id)&&frAllowed(QUOTE(id).act));
+/* the six sentences, each beside its slide (the slides stay off the printed sheet) */
+const SIX_AT=["1.1","1.5","2.2","3.3","4.7","5.2"];
+const sixList=six=>`<ol class="six six-g">${six.map((t,i)=>`<li><span class="six-p">${six.length===6?slideArt(...SIX_AT[i].split(".")):""}</span><span>${rich(t)}</span></li>`).join("")}</ol>`;
 function organiserSheets(){
   const six=arr(SOONC&&SOONC.sixSentences),terms=termList().slice(0,10);
   const cx=CTX.slice(0,6);
   const s1=`<article class="org-sheet" data-sheet="1"><h3 class="lh">${esc(SITE.text)}: the story</h3>
-   <section class="org-box"><h4 class="lh">The novella in six sentences</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
+   <section class="org-box"><h4 class="lh">The novella in six sentences</h4>${six.length?sixList(six):`<p class="note">Not written yet.</p>`}</section>
    <section class="org-box"><h4 class="lh">The themes</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">The characters</h4><ul class="list org-people">${PPL.slice(0,12).map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).filter(Boolean).length?` <span class="note">${esc(arr(p.path).filter(Boolean).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
    ${orderLife().length?`<section class="org-box"><h4 class="lh">Scrooge’s life, in the order it happened</h4><ol class="list">${orderLife().map(c=>`<li><b>${esc(c.when||"")}.</b> ${rich(c.label||"",{plain:true})}</li>`).join("")}</ol></section>`:""}</article>`;

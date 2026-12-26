@@ -730,7 +730,7 @@ const JOURNEYS = {
     ok((await page.textContent("#main .gfb")).includes(`${made} of ${made}`) && (await page.$$("#main .ey-l .true")).length === eye.length - made, "every invention is caught and the rest are proved");
     await page.fill("#main .fd-n textarea", "I was there when he slammed the door."); await page.waitForTimeout(500);
     await goto(page, "write.leap"); await page.click('#main [data-act="lpPick"]'); await page.fill("#main textarea", "This grows in Stave 5."); await page.waitForTimeout(500);
-    await goto(page, "critics"); await page.click("#cr-ruskin-no"); await page.fill("#cr-ruskin textarea", "This misses Tim."); await page.waitForTimeout(500); await page.reload(); await page.waitForTimeout(400);
+    await goto(page, "critics"); await page.click("#cr-to-ruskin"); await page.click("#cr-ruskin-no"); await page.fill("#cr-ruskin textarea", "This misses Tim."); await page.waitForTimeout(500); await page.reload(); await page.waitForTimeout(400);
     const kept = await store(page, "td-u-notes");
     ok(/slammed the door/.test(kept) && /misses Tim/.test(kept) && /grows in Stave 5/.test(kept), "all three pieces of writing are kept");
     ok(await page.getAttribute("#cr-ruskin-no", "aria-pressed") === "true", "the side taken is kept");
@@ -1234,10 +1234,18 @@ const JOURNEYS = {
     await page.evaluate(() => { document.querySelector("#main .rd-pages .rd-stop summary").click(); }); await page.waitForTimeout(200); ok(await n(".rd-stop[open]") === 1, "a question opens its answer");
     for (let i = 0; i < 40 && !/3\.4/.test(await page.textContent("#main .pg-bar .pri")); i++) { await page.keyboard.press("ArrowRight"); await page.waitForTimeout(40); }
     ok(await page.$eval("#main .rd-pages", e => { const l = [...e.querySelectorAll(".rd-row")].pop().getBoundingClientRect(), b = e.getBoundingClientRect(); return l.right > b.left && l.left < b.right; }), "the last page holds the last paragraph");
-    await page.click("#main .pg-bar .pri"); ok(await until(page, () => location.hash === "#read.3.p4"), "then comes the next moment"); await page.click("#main .pg-bar .btn"); ok(await until(page, () => location.hash === "#read.3.p3") && !/ 1 and 2 /.test(await say()), "and going back opens the last page of the one before");
+    await page.click("#main .pg-bar .pri"); ok(await until(page, () => location.hash === "#read.3.p4"), "then comes the next moment"); await page.click("#main .pg-bar .btn"); ok(await until(page, () => location.hash === "#read.3.p3" && (/ (\d+) of \1$/.test(document.querySelector("#main .pg-n").textContent.trim())) && document.querySelector("#main .rd-book").dataset.ref === "3.3"), "and going back opens the last page of the one before");
     await goto(page, "read.3.80"); await page.waitForTimeout(400); ok(await page.evaluate(() => { const r = document.getElementById("rd-3-80").getClientRects()[0], b = document.querySelector("#main .rd-pages").getBoundingClientRect(); return r.right > b.left + 5 && r.left < b.right - 5; }), "a link to a paragraph opens at its page");
     await page.click('#main [data-act="rdPg"][data-v="scroll"]'); ok(await n(".rd-book") === 0 && await n(".rd-foot") === 1, "Scroll is still there"); await page.reload(); await page.waitForTimeout(400); ok(await n(".rd-book") === 0, "and the choice is kept");
     clean(errors); await ctx.close();
+  },
+  async "round thirty-eight: five readers at one table, and the six sentences in pictures"() {
+    const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), t = q => page.textContent("#main " + q);
+    await goto(page, "critics"); ok(await n(".cr-table") === 1 && await n(".cr-tabs button") === C.CRITICS.length && await n(".crw") === 1, "five readers, one speaking");
+    for (const c of C.CRITICS) { await page.click("#cr-to-" + c.id); if (!(await t(".cr-q")).includes(c.said)) throw new Error("wrong words for " + c.id); await page.click(`#cr-${c.id}-part`); }
+    ok(await n(".cr-tabs [data-done]") === 5 && await n(".cr-end") === 1 && await n(".cr-table .an-fl") === 5, "each answer lights a candle, and all five are counted");
+    await goto(page, "critics.wilson"); ok(/relapse/.test(await t(".cr-q")) && await page.getAttribute("#cr-wilson-part", "aria-pressed") === "true", "a reader has an address, and the side taken is kept");
+    await goto(page, "organiser"); ok(await n(".six-g li .slide svg") % 6 === 0 && await n(".six-g li .slide svg") > 0, "the six sentences have six pictures"); clean(errors); await ctx.close();
   },
   async "round thirty-six: homework to set"() {
     const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), txt = q => page.textContent("#main " + q);

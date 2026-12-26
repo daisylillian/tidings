@@ -36,7 +36,7 @@ VIEWS.soon=(a,b)=>{const P=SN_PLANS.find(p=>p.id===a),S_=SOONC||{};
    return `${head("When time is short","I have a test soon",S_.intro||"")}
    <div class="sn-g">${SN_PLANS.map(p=>`<button type="button" class="sn-go" data-go="soon.${p.id}.1"><span class="sn-m" aria-hidden="true">${snFace(snMins(p))}</span><span><b>${esc(p.title)}</b><i>${esc(p.tag)}</i><span>${p.steps.map(x=>esc(x.t)).join(". ")}.</span></span></button>`).join("")}</div>
    ${wk.n?`<p class="note">You have finished ${wk.n} ${wk.n===1?"session":"sessions"} here.</p>`:""}
-   ${panel("six","The novella in six sentences",six.length?spoilGate(`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol><p class="row">${goBtn("recap","One stave in two minutes","sm")}</p>`,"This gives away the whole story. Open it when you have read it."):"")}
+   ${panel("six","The novella in six sentences",six.length?spoilGate(`${sixList(six)}<p class="row">${goBtn("recap","One stave in two minutes","sm")}</p>`,"This gives away the whole story. Open it when you have read it."):"")}
    ${panel("five","Five lines to keep",five.length?qcards(five):"")}
    ${panel("checklist","Before you go in",arr(S_.checklist).length?`<p class="note">Tick what is true.</p>${snTicks()}`:"")}
    ${panel("panic","If you panic",arr(S_.panic).length?plist(S_.panic):"")}
