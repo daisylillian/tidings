@@ -154,6 +154,7 @@
   /* a ball of thread, one end pulled straight */
   knot:()=>C("qr",27,30,19)+L("qsp","M10 24C20 14 36 14 44 24M9 32C18 20 38 20 45 33M12 41C20 30 36 30 43 41M18 14C14 26 16 40 24 48M32 12C40 22 40 38 32 48",1.6)+L("qsr","M38 45C44 52 50 46 46 42C42 38 38 46 46 52C50 55 56 55 62 55",2.6),
   /* a robin on a twig (fifth pass): the bird of the Victorian Christmas card */
+  palette:()=>P("qg","M6 34C4 18 20 8 36 9C52 10 62 22 60 34C58 44 46 38 42 44C38 52 48 58 34 60C18 61 7 50 6 34Z")+C("qp",42,48,3)+C("qr",18,26,4.6)+C("qk",32,18,4.4)+C("qp",46,22,4.2)+C("qr",17,42,4)+C("qk",27,51,3.6),
   vane:()=>R("qk",30.6,34,2.8,24,1)+C("qg",32,60,3)+R("qg",10,38,42,3,1.5)+P("qg","M12 32L2 39.5L12 47Z")+P("qg","M50 33H61L56 39.5L61 46H50Z")+P("qk","M16 16C16 11 22 9 25 12C27 15 28 20 33 21C39 21 42 17 42 12C43 6 51 3 58 6C53 8 53 10 54 12C58 12 60 15 60 18C56 17 53 18 51 21C48 30 41 34 35 34V38H29V33C21 31 17 25 16 16Z")+P("qr","M17 10C15 6 18 4 20 6C21 3 24 4 24 7C26 6 28 8 26 11L22 9Z")+P("qg","M16 14L10 17L17 19Z")+C("qp",21,14,1.5),
   robin:()=>L("qs","M4 55C20 53 40 55 60 51",2.2)+L("qs","M48 53L54 47M52 50L58 49",1.2)+P("qk","M17 33L3 24L5 31L13 40Z")+E("qk",30,37,16,12)+C("qk",44,26,8.5)+P("qh","M18 40C24 47 36 49 44 44C38 50 26 50 18 40Z")+P("qr","M40 30C47 31 50 40 44 46C38 49 33 45 33 40C34 35 36 32 40 30Z")+P("qh","M19 32C25 27 33 29 36 37C30 42 22 40 19 32Z")+L("qs","M21 34C26 33 30 35 33 38M22 37C26 37 29 38 31 40",.8)+C("qp",46.6,24.2,1.7)+C("qk",47,24.2,.85)+P("qk","M52 25L58 26.4L52 28.4Z")+L("qs","M27 48L25 54M34 48L35 54",1.3),
   /* a character: a Victorian head in profile, in a top hat */
@@ -171,7 +172,7 @@
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={review:"review",eight:"tree",elbow:"candle",desk:"book",wind:"vane",dark:"lantern",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
+ const GM={review:"review",eight:"tree",elbow:"candle",desk:"book",painter:"palette",wind:"vane",dark:"lantern",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */

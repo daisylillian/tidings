@@ -29,7 +29,7 @@ VIEWS.person=a=>{
   /* the top of the page already prints the first two sentences of the summary and two readings, so the folds carry on from there */
   const more=pl?"":String(p.summary||"").slice(sentences(p.summary,2).length).trim();
   return `${head("Characters",p.name,p.tag)}
-  <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(pl?pl.who:p.role||"")}</p>${p.also&&p.also!==p.nick&&!String(p.role).toLowerCase().includes(p.also.toLowerCase())?`<p class="note" data-d="2">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">Look out for:</span> ${rich(p.prop)}</p>`:""}</div></div>
+  <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(pl?pl.who:p.role||"")}</p>${p.also&&p.also!==p.nick&&!String(p.role).toLowerCase().includes(p.also.toLowerCase())?`<p class="note" data-d="2">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">Look out for:</span> ${rich(p.prop)}</p>`:""}</div>${dosUse(p,pl)}</div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}${p.id==="bob"?goBtn("games.fifteen","Try living on his wage","sm"):""}</div>
   ${dossierHTML(p,byAct,pl)}
   ${pl?"":finishHTML(p)}
@@ -75,13 +75,17 @@ const sentences=(t,n)=>{const s=String(t||"").match(/[^.!?]+[.!?]+(\s|$)/g)||[St
 /* a sentence to finish about the character (FINISH in content/plain.js); kept under U.notes.finish.<id>. Gated like the summary, since most look ahead */
 function finishHTML(p){const f=FIN[p.id];if(!f||(S.first&&!ACTL.every(a=>frAllowed(a.n))))return "";
   return `<section class="fin"><h3 class="lh">Finish the sentence</h3><p class="fin-a">${esc(f.a)}</p>${ta("notes.finish."+p.id,"because …",2,"Finish the sentence about "+p.name)}${fold("One way to finish it",`<p>${esc(f.b)}</p>`)}</section>`}
+/* what a page calls them in passing: ‘this Spirit’, not ‘Past’ */
+const dosName=id=>/^(past|present|future)$/.test(id)?"this Spirit":whoFirst(id);
+/* what the writer uses them for, beside the portrait */
+const dosUse=(p,pl)=>{const use=pl?pl.use:sentences(p.summary,2);return use?`<div class="dos-u"><p class="dos-lab">What ${DOS_WRITER} uses ${esc(dosName(p.id))} for</p><div class="dos-use">${spoilGate(`<p>${rich(use)}</p>`,"This may give away what happens later.")}</div></div>`:""};
+/* the lantern slides each character is in, stave by stave (WHOPICS in content/people-pics.js); each opens that moment in the novella */
+const dosPics=(id,k)=>{const L=arr(((typeof WHOPICS!=="undefined"&&WHOPICS[id])||{})[k]).filter(m=>artOf("slide",m));return L.length?`<span class="dos-ps">${L.map(m=>{const [n,i]=m.split("."),t=PRT[n].parts[i-1].t;return `<button type="button" class="dos-p" data-go="read.${n}.p${i}" aria-label="Read it in the novella: ${esc(t)}">${slideArt(n,i)}<small>${esc(t)}</small></button>`}).join("")}</span>`:""};
 function dossierHTML(p,byAct,pl){
-  const firstName=whoFirst(p.id),reads=pl?[]:arr(p.readings).slice(0,2);
+  const firstName=dosName(p.id),reads=pl?[]:arr(p.readings).slice(0,2);
   const keyIn=k=>arr(p.key).map(QUOTE).find(q=>q&&String(q.act)===String(k));
   const steps=arr(byAct).map(([k,t])=>{const q=keyIn(k),w=arr(p.path)[+k-1];
-    return `<li><span class="dos-a">${esc(actLabel(k))}</span>${w?`<b class="dos-w">${esc(w.replace(/^./,c=>c.toUpperCase()))}</b>`:""}${q&&!t.includes(q.text)?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:""}<span class="dos-t">${rich(t)}</span></li>`}).join("");
-  const use=pl?pl.use:sentences(p.summary,2);
-  return `<section class="dos" aria-label="${esc(p.name)} at a glance"><div class="dos-main">
-    ${use?`<div class="dos-u"><p class="dos-lab">What ${DOS_WRITER} uses ${esc(firstName)} for</p><div class="dos-use">${spoilGate(`<p>${rich(use)}</p>`,"This may give away what happens later.")}</div></div>`:""}
+    return `<li>${dosPics(p.id,k)}<span class="dos-a">${esc(actLabel(k))}</span>${w?`<b class="dos-w">${esc(w.replace(/^./,c=>c.toUpperCase()))}</b>`:""}${q&&!t.includes(q.text)?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:""}<span class="dos-t">${rich(t)}</span></li>`}).join("");
+  return `<section class="dos" aria-label="${esc(p.name)} at a glance"><div class="dos-main${reads.length||pl?"":" none"}">
     ${reads.length?`<div class="dos-v"><p class="dos-lab">${reads.length>1?"Two ways":"One way"} to read ${esc(firstName)}</p><div class="dos-reads">${reads.map((r,i)=>`<div class="dos-r"><span class="dos-rl">Reading ${"AB"[i]}</span><b>${esc(String(r.label||"").replace(/^(One|Another) reading:\s*/i,"").replace(/^./,c=>c.toUpperCase()))}</b><p>${rich(r.text||"")}</p></div>`).join("")}</div></div>`:""}${pl?finishHTML(p):""}
-   </div>${steps?`<div class="dos-j"><p class="dos-lab">${byAct.length>1?"Their journey, stave by stave":"Where they come in"}</p><ol style="--n:${byAct.length}">${steps}</ol></div>`:""}${plainNote("person",p.id)}</section>`}
+   </div>${steps?`<div class="dos-j"><p class="dos-lab">${byAct.length>1?"Their journey, stave by stave":"Where they come in"}</p><ol class="${byAct.length>1?"":"one"}" style="--n:${byAct.length}">${steps}</ol></div>`:""}${plainNote("person",p.id)}</section>`}

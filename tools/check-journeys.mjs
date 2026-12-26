@@ -952,7 +952,7 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1366, height: 768 });
     const pick = k => page.selectOption("#bd-pick", k), size = s => page.$eval(s, e => parseFloat(getComputedStyle(e).fontSize));
     await goto(page, "classroom"); await page.click('#main [data-act="clsBoardMode"]');
-    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 19, "board mode lists every board");
+    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 20, "board mode lists every board");
     let bad = [];
     for (const k of all) { await pick(k); await page.waitForTimeout(60); const r = await page.evaluate(() => { const b = document.querySelector("#board"), t = [...b.querySelectorAll("p,h4,button,li,dd")].filter(e => e.offsetParent && e.textContent.trim().length > 14 && !e.closest("svg")); return { fits: b.getBoundingClientRect().height >= innerHeight - 60, side: document.documentElement.scrollWidth <= innerWidth, thin: t.filter(e => e.getBoundingClientRect().width < 70).length }; }); if (!r.fits || !r.side || r.thin) bad.push(k + JSON.stringify(r)); }
     ok(!bad.length, "every board fills the screen, and nothing on it is squashed" + (bad.length ? ": " + bad.join(" ") : ""));
@@ -1085,6 +1085,25 @@ const JOURNEYS = {
     await goto(page, "read.3.p3"); await page.click('#main [data-act="rdAloud"]'); ok(await said() && await page.evaluate(() => document.querySelector("#main .rd-p").textContent.replace(/\s+/g, " ").includes(window.__u.text.trim().slice(0, 30))), "in the novella he starts at the text"); await page.click('#main [data-act="rdAloud"]'); ok(await said() === null, "Stop reading");
     await goto(page, "with.1.1"); await page.click("#rw-next"); await page.click('#main [data-act="rwSay"]'); const a1 = await said(); await page.click("#rw-next"); ok(await said() && await said() !== a1, "Read with me: turn the card and he reads the new one");
     ok(Object.values(C.READING).filter(r => r.sum).every(r => r.see && r.sum.split(/(?<=[.?!]) /).every(x => x.split(" ").length <= 22)), "every moment has a short-sentenced summary and a plain question");
+    clean(errors); await ctx.close();
+  },
+  async "round twenty: the careless painter"() {
+    const { ctx, page, errors } = await fresh(1280); const seen = new Set();
+    await goto(page, "games.painter");
+    for (let go = 0; go < 3; go++) { for (let i = 0; i < 5; i++) {
+      const m = await page.evaluate(() => document.querySelector('#main .pnt [data-go^="read."]') ? "" : document.querySelector("#main .count").textContent), [n, title] = [/Stave (\d)/.exec(m)[1], m.split(": ").pop().trim()], k = C.PARTS[n].parts.findIndex(p => p.t === title) + 1, id = n + "." + k, x = C.PAINTER[id]; seen.add(id);
+      if (!go && !i) { const b = await page.locator("#main .pnt-pic").boundingBox(); await page.mouse.click(b.x + 14, b.y + 14); ok(/Look again/.test(await page.textContent("#main .gfb")), "a tap on something right: look again"); }
+      const r = await page.locator("#main .pnt-pic .slide svg").boundingBox(), [X, Y] = x.at[x.at.length - 1]; await page.mouse.click(r.x + X / 360 * r.width, r.y + Y / 190 * r.height);
+      if (!await page.$('#main [data-act="ptProve"]')) { ok(false, id + ": tapping the mistake finds it"); break; }
+      if (!go && i === 1) { await page.click('#main [data-act="ptProve"][data-i="1"]'); ok(/something else/.test(await page.textContent("#main .pnt-b")), "a true line that does not prove it is turned away"); }
+      await page.click('#main [data-act="ptProve"][data-i="0"]'); if (!(await page.textContent("#main .pnt-b")).includes(x.truth)) ok(false, id + ": put right"); await page.click('#main [data-act="ptNext"]'); }
+      if (!go) ok(/You found 3 of 5/.test(await page.textContent("#main .gfb")) && await page.$$eval("#main .pnt-end li", l => l.length) === 5, "the end counts first tries, and shows the five put right");
+      if (go < 2) await page.click('#main [data-act="ptAgain"]'); }
+    ok(seen.size === Object.keys(C.PAINTER).length, "three goes show all " + seen.size + " slides, new ones first");
+    await goto(page, "games.painter"); await page.click('#main [data-act="ptAgain"]'); await page.click('#main [data-act="ptList"]'); await page.click('#main [data-act="ptPick"][data-i="0"]'); ok(await page.$('#main [data-act="ptProve"]'), "or choose from a list, with no tapping on the picture");
+    await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="painter"]'); const t = () => page.textContent("#board .board-sm"), a = await t(); await page.click('#board [data-act="ptBd"]'); ok(await page.$("#board .pnt-pic.fixed"), "on the class board, Put it right"); await page.click('#board [data-k="painter"]'); ok(await t() !== a, "and another slide");
+    for (const p of C.PEOPLE) { await goto(page, "person." + p.id); const w = Object.values(C.WHOPICS[p.id] || {}).flat().length; if (!w || await page.$$eval("#main .dos-p .slide svg", l => l.length) !== w) ok(false, p.id + ": a picture for each stop"); }
+    await page.click("#main .dos-p"); ok(await page.evaluate(() => /^#read\./.test(location.hash)), "each character has pictures along their journey, and a picture opens the novella there");
     clean(errors); await ctx.close();
   },
   async "always in reach: Menu, Search and Top"() {

@@ -4935,6 +4935,37 @@ html[data-boardmode] :is(.bm,.bm-go),html[data-printing] :is(.bm,.bm-go){display
 @media (min-width:1000px){.view>.head:has(>.lede):not(.sbhero)>.bm-go{grid-column:2;grid-row:3;justify-self:start;min-height:32px;margin:0;padding:2px 12px 2px 8px}.bm-i{height:20px}}
 :root:is([data-theme="fog"],[data-theme="dark"]) .bm-r .bm-p{background:#a8323a;border-color:#c8505a}
 
+/* The careless painter (features/painter.js): a lantern slide with a mistake laid over it, and the man who made it */
+.pnt-g{display:grid;gap:16px}.pnt-pic{position:relative;border:7px solid #5a3621;border-radius:5px;background:#f3ead6;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.pnt-pic[data-act]{cursor:crosshair}.pnt-pic .slide,.pnt-pic .slide svg,.pnt-w,.pnt-w svg{display:block;width:100%;height:auto}.pnt-w{position:absolute;inset:0;pointer-events:none}
+.pnt-pic.fixed .pnt-w{visibility:hidden}.pnt-pic.fixed.fresh .pnt-w{visibility:visible;animation:pnt-wipe 1.1s ease-in-out .25s both}
+@keyframes pnt-wipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+.pnt-x{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid #fffaf0;border-radius:50%;outline:1px solid #1d1a16;pointer-events:none;opacity:.35}.fresh .pnt-x{animation:pnt-miss .5s ease-out 2}@keyframes pnt-miss{from{opacity:1;transform:scale(1.35)}}
+.pnt-o{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border:3px dashed #a8323a;border-radius:50%;pointer-events:none;opacity:0;animation:pnt-ring 1.6s ease-out}@keyframes pnt-ring{0%,70%{opacity:1}}
+.pnt-m{display:flex;align-items:flex-end;gap:10px;margin-top:8px}.pnt-m .pnt-man{width:104px!important;height:auto;flex:none;margin:0}.pnt-m p{position:relative;margin:0 0 26px;padding:8px 13px;background:var(--card);border:1px solid var(--rule-2);font-family:var(--f-poster);font-size:1.1rem;line-height:1.3}
+.pnt-m p::before{content:"";position:absolute;left:-7px;bottom:10px;width:11px;height:11px;background:inherit;border:solid var(--rule-2);border-width:0 0 1px 1px;transform:rotate(45deg)}
+.pnt-b>:first-child{margin-top:0}.pnt-b .h3:focus{outline:0}.pnt-q.choices{grid-template-columns:1fr!important}.pnt-l{font-family:var(--f-poster);font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.3;color:var(--red)}
+.pnt-end{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.pnt-end .pnt-pic{border-width:5px}.pnt-end b{display:block;margin-top:6px;font-weight:600;font-size:.95rem}.pnt-end p{margin:2px 0 0;font-size:.95rem}
+@media (min-width:900px){.pnt-g{grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:28px;align-items:start}}
+@media (max-width:640px){.pnt-m .pnt-man{width:78px!important}.pnt-m p{font-size:1rem;margin-bottom:14px;padding:6px 10px}}
+.bd-pt{display:grid;gap:22px}@media (min-width:860px){.bd-pt{grid-template-columns:minmax(0,56fr) minmax(0,44fr);align-items:start}}
+html[data-calm] :is(.pnt-w,.pnt-x,.pnt-o){animation:none!important}html[data-calm] .pnt-pic.fixed .pnt-w{visibility:hidden!important}
+@media (prefers-reduced-motion:reduce){.pnt-w,.pnt-x,.pnt-o{animation:none!important}.pnt-pic.fixed .pnt-w{visibility:hidden!important}}
+.pnt .gfb:empty{display:none}.pnt-b .choices:not(.pnt-q){grid-template-columns:repeat(2,minmax(0,1fr))!important}.pnt-b .pnt-m{margin-top:22px}
+
+/* Character pages: what they are for beside the portrait, and a lantern slide at each stop of the journey */
+.person-top .dos-u{flex:1.25 1 300px;border-left:1px solid var(--rule-2);padding-left:24px}.dos-main{grid-template-columns:minmax(0,1fr)}.dos-main.none{display:none}
+.dos-main:has(.dos-v~.fin){gap:20px}
+.dos-ps{display:flex;gap:14px;margin:0 0 10px}.dos-p{flex:1 1 0;min-width:0;max-width:300px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dos-p .slide{display:block;border:4px solid #5b3418;overflow:hidden;background:#f3ead6}.dos-p .slide svg{display:block;width:100%;height:auto;transition:transform .5s}.dos-p:hover .slide svg{transform:scale(1.04)}
+.dos-p small{display:block;margin-top:4px;font-size:max(var(--fs-min,0px),.84rem);color:var(--muted)}.dos-p:hover small{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.dos-j li:not(:has(.dos-ps))::after{content:none}.dos-j ol.one .dos-p{max-width:340px}
+@media (min-width:821px){.dos-j ol:not(.one){align-items:start}}
+@media (max-width:820px){.person-top .dos-u{grid-column:1/-1!important;border-left:0;border-top:1px solid var(--rule-2);padding:12px 0 0}.dos-j ol:not(.one) li:has(.dos-ps){display:grid;grid-template-columns:116px minmax(0,1fr);column-gap:14px;align-content:start}.dos-j ol:not(.one) li:has(.dos-ps)>*{grid-column:2}.dos-j ol:not(.one) li .dos-ps{grid-column:1;grid-row:1/span 6;margin:3px 0 0}.dos-ps{gap:8px}}
+html[data-calm] .dos-p .slide svg{transition:none!important}@media (prefers-reduced-motion:reduce){.dos-p .slide svg{transition:none!important}}
+@media (max-width:820px){.dos-j ol:not(.one) li .dos-ps{align-self:start}}
+@media (min-width:1000px){#v-trace>.bm-go{float:right;margin:0 44px 0 12px}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5192,6 +5223,7 @@ const ART={
   /* a ball of thread, one end pulled straight */
   knot:()=>C("qr",27,30,19)+L("qsp","M10 24C20 14 36 14 44 24M9 32C18 20 38 20 45 33M12 41C20 30 36 30 43 41M18 14C14 26 16 40 24 48M32 12C40 22 40 38 32 48",1.6)+L("qsr","M38 45C44 52 50 46 46 42C42 38 38 46 46 52C50 55 56 55 62 55",2.6),
   /* a robin on a twig (fifth pass): the bird of the Victorian Christmas card */
+  palette:()=>P("qg","M6 34C4 18 20 8 36 9C52 10 62 22 60 34C58 44 46 38 42 44C38 52 48 58 34 60C18 61 7 50 6 34Z")+C("qp",42,48,3)+C("qr",18,26,4.6)+C("qk",32,18,4.4)+C("qp",46,22,4.2)+C("qr",17,42,4)+C("qk",27,51,3.6),
   vane:()=>R("qk",30.6,34,2.8,24,1)+C("qg",32,60,3)+R("qg",10,38,42,3,1.5)+P("qg","M12 32L2 39.5L12 47Z")+P("qg","M50 33H61L56 39.5L61 46H50Z")+P("qk","M16 16C16 11 22 9 25 12C27 15 28 20 33 21C39 21 42 17 42 12C43 6 51 3 58 6C53 8 53 10 54 12C58 12 60 15 60 18C56 17 53 18 51 21C48 30 41 34 35 34V38H29V33C21 31 17 25 16 16Z")+P("qr","M17 10C15 6 18 4 20 6C21 3 24 4 24 7C26 6 28 8 26 11L22 9Z")+P("qg","M16 14L10 17L17 19Z")+C("qp",21,14,1.5),
   robin:()=>L("qs","M4 55C20 53 40 55 60 51",2.2)+L("qs","M48 53L54 47M52 50L58 49",1.2)+P("qk","M17 33L3 24L5 31L13 40Z")+E("qk",30,37,16,12)+C("qk",44,26,8.5)+P("qh","M18 40C24 47 36 49 44 44C38 50 26 50 18 40Z")+P("qr","M40 30C47 31 50 40 44 46C38 49 33 45 33 40C34 35 36 32 40 30Z")+P("qh","M19 32C25 27 33 29 36 37C30 42 22 40 19 32Z")+L("qs","M21 34C26 33 30 35 33 38M22 37C26 37 29 38 31 40",.8)+C("qp",46.6,24.2,1.7)+C("qk",47,24.2,.85)+P("qk","M52 25L58 26.4L52 28.4Z")+L("qs","M27 48L25 54M34 48L35 54",1.3),
   /* a character: a Victorian head in profile, in a top hat */
@@ -5209,7 +5241,7 @@ const ART={
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;
- const GM={review:"review",eight:"tree",elbow:"candle",desk:"book",wind:"vane",dark:"lantern",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
+ const GM={review:"review",eight:"tree",elbow:"candle",desk:"book",painter:"palette",wind:"vane",dark:"lantern",eyes:"specs",untangle:"knot",who:"ghost",gap:"quill",tf:"scales",order:"watch",prompt:"book",blackout:"blackout",cards:"card",grade:"wreath",quiz:"bells",pick:"lens",link:"robin",ladder:"stairs",chain:"chain",thennow:"envelope",yesno:"bowl",buff:"scarf",how:"watch",alphabet:"book",forfeits:"hat",fifteen:"purse",carol:"bells",cake:"pudding",heart:"candle",class:"board"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: one emblem per step, one per moment on the spine */
@@ -6849,6 +6881,55 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
  ART.crierbell=`<svg viewBox="-13 -14 26 36" class="bm-i" aria-hidden="true" focusable="false">${bell}</svg>`;
 })();
 
+/* THE CARELESS PAINTER: ART.wrong["stave.part"] is the one thing painted wrong, laid over that lantern slide (48-lantern.js) in the same 360 by 190 box, so that lifting
+   it off puts the slide right. ART.painter[mood] is the man who did it: proud, or sheepish. Played in features/painter.js. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit||!ART.kit.fig||!ART.slide)return;
+ const {W,D,C,E,P,G,S,f,at,fig,night,girl,child,scarf,collar,buttons,hatch,sprig,limb,hand,glow,INK,SKIN,SNOW}=ART.kit;
+ const HAIR="#6f4a33",BLK="#4a4a45",WHT="#fdfbf4",RED="#a8323a",GOLD="#e4b95c";
+ const lay=b=>`<svg viewBox="0 0 360 190" class="st pnt-lay" aria-hidden="true" focusable="false">${b}</svg>`;
+ const Z=ART.wrong={};
+ /* 1.1 a blaze in the clerk's grate */
+ Z["1.1"]=lay(glow(307,118,58,.4,"#e8a94a")+at(296,137,.62,S.flame())+at(319,137,.62,S.flame())+at(307,134,1.02,S.flame())+[286,295,304,313,322,330].map((x,i)=>E("qk",x,146-(i%2)*3,5.4,3.8)).join("")+[291,308,325].map(x=>`<circle cx="${x}" cy="145" r="1.6" style="fill:#f0893a"/>`).join(""));
+ /* 1.3 Scrooge hands over a bag of money */
+ const sack=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,W("#b98d56","M-6 -10C-16 -2 -18 16 -10 20H10C18 16 16 -2 6 -10Z")+W("#b98d56","M-8 -17L-5 -10H5L8 -17Q0 -13 -8 -17Z")+hatch("M4 -8C14 0 15 14 9 20H2Z",.5)+D("M-6.4 -10H6.4",2.2,RED)+`<text x="0" y="12" text-anchor="middle" style="font:700 15px Georgia,serif;fill:${INK}">£</text>`);
+ Z["1.3"]=lay(sack(242,114,1)+[[222,140],[230,146],[256,143]].map(([x,y])=>E("qg",x,y,4.4,2.6)).join("")+D("M249 98l-5 4",2));
+ /* 1.5 the chain is hung with presents */
+ const gift=(x,y,s,c,r)=>G(`translate(${x} ${y}) rotate(${r||0}) scale(${s})`,W(c,"M-10 -8H10V9H-10Z")+D("M0 -8V9M-10 0H10",3,"#f6eed8")+D("M0 -8q-9 -8 -8 0M0 -8q9 -8 8 0",1.8,"#f6eed8")+D("M0 -8q-9 -8 -8 0M0 -8q9 -8 8 0",.5));
+ Z["1.5"]=lay(gift(188,167,1.15,"#bb4540",-4)+gift(228,152,.95,"#4f7a5c",5)+gift(263,143,1,"#5c7f9a",-6)+[[205,158,"#e4b95c"],[214,146,"#bb4540"],[246,147,"#e4b95c"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="5" style="fill:${c};stroke:${INK};stroke-width:.8"/>`+D(`M${x-2} ${y-2.600}a3 3 0 0 1 3 -1`,.8,"#fff")).join(""));
+ /* 2.2 the boy has two friends with him */
+ Z["2.2"]=lay(child(108,177,.84,"#a4433f",HAIR,{la:[-9,-20,-52,-26,-66],ra:[9,20,-58,30,-70]})+child(158,177,.84,"#4e6f58","#b98a4a",{la:[-9,-20,-58,-30,-70],ra:[9,20,-50,26,-62]})+C("qr",133,106,6)+D("M129 104q4 -3 8 0",.8));
+ /* 2.5 Belle is dressed as a bride */
+ Z["2.5"]=lay(fig(134,170,1.03,{kind:"dress",coat:WHT,feet:0,hair:["bun","#d9b25c"],behind:W("#f4f6f6","M-13 -10C-20 4 -22 40 -24 66H24C22 40 20 4 13 -10C8 -22 -8 -22 -13 -10Z",";opacity:.92"),la:[-8,-17,-46,-4,-41],ra:[8,17,-46,4,-41],f:{grin:1,look:2},over:collar,top:[-8,-3,3,8].map((x,i)=>`<circle cx="${x}" cy="${-11-(i%3?2:0)}" r="2.600" style="fill:${i%2?"#e8a7ad":"#fdfbf4"};stroke:${INK};stroke-width:.6"/>`).join("")})
+  +G("translate(134 129)",[-6,0,6,-3,4].map((x,i)=>`<circle cx="${x}" cy="${i<3?-3:-8}" r="4" style="fill:${["#e8a7ad","#fdfbf4","#bb4540","#fdfbf4","#e8a7ad"][i]};stroke:${INK};stroke-width:.7"/>`).join("")+D("M-2 2L-4 12M2 2L4 12",1.4,"#4f7a5c")));
+ /* 3.3 Scrooge has a place at the table */
+ Z["3.3"]=lay(night(70,181,1.04,{la:[-9,-19,-50,-12,-38],ra:[9,22,-60,30,-74],f:{grin:1,look:3}})+W("#a3242c","M97 93L106 93L104 104H99Z")+D("M96 90L98.500 104H104.500L107 90M101.500 104V111M97.500 111H105.500",1.1));
+ /* 3.6 two plump, well-dressed children */
+ Z["3.6"]=lay(W("#2f4a3a","M132 182C136 156 144 138 156 126H196C208 138 216 156 220 182Z",";stroke:none")+child(157,181,.86,"#3f5f86","#b98a4a",{w:14,la:[-11,-20,-48,-14,-36],ra:[11,20,-48,14,-36],f:{grin:1},over:collar+buttons})+girl(196,181,.82,"#e8b7bd","#d9b25c",{f:{grin:1},over:collar,top:W(RED,"M0 -15l-8 -5v10zM0 -15l8 -5v10z")+C("qr",0,-15,1.8)}));
+ /* 4.1 the Phantom says good evening */
+ Z["4.1"]=lay(W("#fbf6e4","M196 18H322Q330 18 330 26V50Q330 58 322 58H214L172 72L196 54Q190 54 190 48V26Q190 18 196 18Z")+`<text x="260" y="43" text-anchor="middle" style="font:italic 700 16px Georgia,serif;fill:${INK}">Good evening!</text>`);
+ /* 4.2 the business men are in tears */
+ const tears=[-6,6].map(x=>W("#8fc3dc",`M${x-1.600} 1C${x-3.600} 7 ${x-3} 16 ${x} 17C${x+3} 16 ${x+3.600} 7 ${x+1.600} 1Z`)).join(""),hanky=(x,y,r)=>G(`translate(${x} ${y}) rotate(${r||0})`,W(WHT,"M-7 -6L8 -7L6 9L1 5L-5 10Z")+D("M-4 -3L3 4M4 -4L-3 5",.5));
+ const men=[[172,176,1.04,{w:20,coat:"#5c4f45",hair:["hat",BLK,"#5c6f7a"],over:W(GOLD,"M-8 -64H8L12 -31Q0 -28 -12 -31Z")+buttons,la:[-15,-26,-46,-18,-36],ra:[15,28,-58,14,-70]}],[228,174,1,{coat:"#54564f",hair:["hat",BLK],over:collar+buttons,la:[-9,-15,-46,-8,-38],ra:[9,18,-60,8,-70]}],[122,174,1,{coat:"#7f5e41",hair:["hat","#6d675c"],over:collar+buttons,la:[-9,-20,-58,-9,-70],ra:[9,18,-50,14,-40]}],[272,176,.98,{coat:"#4e6f58",hair:["short","#8d887a"],over:collar+buttons,la:[-9,-19,-50,-14,-38]}]];
+ Z["4.2"]=lay(men.map(([x,y,s,o])=>fig(x,y,s,Object.assign(o,{still:1,f:{sad:1,shut:1},top:tears}))).join("")+hanky(187,104,8)+hanky(237,103,-6)+hanky(113,103,10)+[[122,175],[172,177],[228,175],[272,176]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="2.600" style="fill:#8fc3dc;opacity:.75"/>`).join(""));
+ /* 4.6 Tiny Tim is in his seat */
+ Z["4.6"]=lay(fig(146,172,.64,{coat:"#8a6646",hr:14,hy:-80,hair:["flat",BLK],mid:scarf("#bb4540"),legs:"#5d5a52",la:[-9,-22,-60,-28,-84],ra:[9,20,-48,12,-36],f:{grin:1}}));
+ /* 4.7 fresh flowers on the grave */
+ const bunch=(x,y,s,cs)=>G(`translate(${x} ${y}) scale(${s})`,D("M-7 0L-12 -17M-3 0L-5 -22M1 0L2 -25M5 0L9 -21M8 0L15 -15",1.6,"#4f7a5c")+cs.map((c,i)=>{const [X,Y]=[[-12,-18],[-5,-24],[2,-27],[9,-23],[15,-17]][i];return [0,1,2,3,4].map(k=>`<circle cx="${f(X+3.4*Math.cos(k*1.257))}" cy="${f(Y+3.4*Math.sin(k*1.257))}" r="2.700" style="fill:${c};stroke:${INK};stroke-width:.5"/>`).join("")+C("qg",X,Y,1.9)}).join("")+W("#dfe6ea","M-10 -3H10L7 13H-7Z")+D("M-9 3H9",.8));
+ Z["4.7"]=lay(bunch(236,170,.7,["#d9525a","#f6e3a0","#e8a7ad","#fdfbf4","#d9525a"])+bunch(296,170,.7,["#e8a7ad","#d9525a","#fdfbf4","#f6e3a0","#7f9fd0"])+G("translate(265 96)",Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2;return sprig(15*Math.cos(a),15*Math.sin(a),.34,a*57+90)}).join("")+W(RED,"M0 15l-10 -5v11zM0 15l10 -5v11zM-1 16l-6 13l5 -2l3 -10zM1 16l6 13l-5 -2l-3 -10z")));
+ /* 5.1 a thick fog over Christmas morning */
+ const bank=(y,o)=>`<path d="M112 ${y}Q140 ${y-14} 170 ${y-3}T232 ${y-5}T296 ${y-4}T352 ${y-6}V${y+34}Q318 ${y+24} 284 ${y+34}T214 ${y+31}T112 ${y+34}Z" style="fill:#c9c6b4;opacity:${o};stroke:#8f8d7e;stroke-width:.7"/>`;
+ Z["5.1"]=lay(`<path d="M112 10H351V180H112Z" style="fill:#b9b7a8;opacity:.62"/>`+bank(34,.72)+bank(66,.82)+bank(98,.86)+bank(130,.88));
+ /* 5.2 the turkey is labelled */
+ Z["5.2"]=lay(G("translate(208 146) rotate(-5)",D("M20 -10L26 -24",1.2)+W("#f6e3b0","M-42 -11H30L40 0L30 11H-42Z")+C("qi",31,0,2)+`<text x="-6" y="-1.400" text-anchor="middle" style="font:700 6.600px Georgia,serif;fill:${INK}">WITH LOVE FROM</text><text x="-6" y="7.600" text-anchor="middle" style="font:700 6.600px Georgia,serif;fill:${INK}">E. SCROOGE</text>`));
+ /* 5.5 nine o'clock exactly */
+ Z["5.5"]=lay(C("qp",180,44,20)+`<circle cx="180" cy="44" r="20" style="fill:none;stroke:${INK};stroke-width:2.400"/>`+Array.from({length:12},(_,i)=>C("qk",f(180+16*Math.sin(i*Math.PI/6)),f(44-16*Math.cos(i*Math.PI/6)),i%3?.8:1.5)).join("")+D("M180 44H170",2.8)+D("M180 44V29.500",1.8));
+ /* the painter: a smock, a soft cap, a palette and a loaded brush */
+ const man=(o)=>`<svg viewBox="-52 -118 104 122" class="st pnt-man" aria-hidden="true" focusable="false">${fig(0,0,1.04,{w:14,hem:-22,coat:"#8fa3ad",hair:["short",HAIR],legs:"#5d5a52",still:1,f:o.f||{grin:0},over:D("M-9 -50H9M-9 -46H9",.6)+W(RED,"M0 -60l-8 -5v10zM0 -60l8 -5v10z")+C("qg",-5,-34,2.4)+`<circle cx="6" cy="-30" r="3" style="fill:#bb4540"/><circle cx="1" cy="-26" r="2" style="fill:#5c7f9a"/>`,la:o.la,ra:o.ra,hx:o.hx||0,top:W("#5b3a4a","M-14 -5C-18 -18 8 -24 17 -13C18 -8 10 -5 -14 -5Z")+(o.top||"")})}${o.b}</svg>`;
+ const pal=(x,y)=>G(`translate(${x} ${y})`,W("#c19a64","M-14 0C-14 -10 12 -12 15 -2C16 6 6 5 4 8C0 12 -14 10 -14 0Z")+[[-8,-3,"#bb4540"],[-1,-6,"#4f7a5c"],[7,-5,"#5c7f9a"],[-8,4,"#e4b95c"]].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="2.800" style="fill:${c}"/>`).join("")),brush=(x,y,r)=>G(`translate(${x} ${y}) rotate(${r})`,D("M0 0V-22",2.6)+D("M0 0V-22",1.4,"#c19a64")+W("#bb4540","M-3 -22Q-4 -29 0 -34Q4 -29 3 -22Z"));
+ ART.painter={proud:man({la:[-11,-24,-50,-30,-42],ra:[11,24,-60,30,-76],b:pal(-31,-40)+brush(31,-78,12)}),sorry:man({hx:-2,la:[-11,-24,-46,-28,-34],ra:[11,23,-62,8,-76],f:{sad:1},top:D("M-7.500 -4L-2.500 -6M7.500 -4L2.500 -6",1.3)+W("#8fc3dc","M12 -4q-3 5 0 6.400q3 -1.400 0 -6.400z"),b:pal(-29,-30)+brush(12,-80,38)})};
+})();
+
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
@@ -8293,6 +8374,8 @@ const HELP=[
 "Little and often works better than one long evening. When you come back on another day, the title page shows you a picture from something you have read and asks what was happening. Try to answer before you press Check: the trying is what makes it stay. Mark each stave as you finish it, and look at the front door."]},
 {id:"wind",g:"Revision and the exam",title:"Against the wind",go:"games.wind",body:[
 "For every character, theme and motif there is something that most of the lines say, and one line that says otherwise. Try to think of it, then turn the wind and see. The last step is the one that counts: a single sentence with room for both. At Stretch you will also find it under each thread on Trace, and on the pages for characters and themes."]},
+{id:"painter",g:"The novella and its people",title:"The careless painter",go:"games.painter",body:[
+"Somebody has painted the lantern slides from memory and got one thing wrong on each. Tap what is wrong, or choose from a list. Then pick the line that proves it, and see why that small thing matters. It is good practice for the exam, where every point needs a detail to prove it."]},
 {id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
 "One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
 {id:"crier",g:"Finding your way",title:"Read this page to me",go:"act.1",body:[
@@ -8765,6 +8848,40 @@ const OPENERS=[
 {k:"answer",t:"Scrooge is presented as an outsider because nobody speaks to him in the street and he does not like Christmas.",why:"Two sound pieces of evidence. The idea that joins them is still missing."}]}
 ];
 
+/* The careless painter (features/painter.js): one thing on each lantern slide is painted wrong (ART.wrong in art/62-painter.js). Keyed "stave.part".
+   at: circles on the 360 by 190 slide that count as finding it, [x, y, r]; pick: four things in words, the wrong one first (the page shuffles them); hint; truth: what the slide should show;
+   q: three lines from the same stave, the one that proves it first (shuffled too); why: what it shows, for an essay. Every line is word for word from the novella. */
+const PAINTER={
+"1.1":{at:[[307,124,46]],pick:["The fire in the clerk’s grate","The candle on the desk","The scarf he is wearing","The name over the window"],hint:"Who pays for the coal here?",truth:"Bob’s fire is tiny.",
+ q:["“it looked like one coal”","“a dismal little cell”","“copying letters”"],why:"Scrooge keeps the coal-box in his own room, so Bob is cold because Scrooge chooses it. The fire shows who has the power."},
+"1.3":{at:[[242,118,28]],pick:["What Scrooge is holding out","The paper in the gentleman’s hand","The books on the shelves","The snow outside"],hint:"What does Scrooge give to the poor?",truth:"Scrooge gives the two gentlemen no money at all.",
+ q:["“Nothing!” Scrooge replied.","“Are there no prisons?” asked Scrooge.","“At this festive season of the year”"],why:"One word is enough for him. In Stave 5 he meets one of these men again and gives so much that the man can hardly believe it."},
+"1.5":{at:[[188,167,24],[214,152,22],[236,150,24],[263,143,24]],pick:["What hangs on Marley’s chain","The cloth tied round his head","The chair Scrooge sits in","The tiles round the fire"],hint:"What did Marley care about when he was alive?",truth:"The chain carries the things of his business.",
+ q:["“cash-boxes, keys, padlocks, ledgers, deeds, and heavy purses wrought in steel”","“You will be haunted”","“Expect the first to-morrow, when the bell tolls One.”"],why:"Everything on it is to do with money, and all of it is locked or heavy. What he cared about in life is what he has to drag in death."},
+"2.2":{at:[[108,140,40],[158,140,34],[133,106,14]],pick:["The two boys playing","The boy with the book","The man at the window","The fire"],hint:"Count the people in the room.",truth:"The boy is on his own.",
+ q:["“A solitary child, neglected by his friends, is left there still.”","“a long, bare, melancholy room”","“It’s dear old honest Ali Baba!”"],why:"Dickens lets us pity Scrooge for the first time. Being alone was done to him before he chose it."},
+"2.5":{at:[[134,120,46]],pick:["What Belle is wearing","The light on the Spirit’s head","The gold on the bench","The snow at the window"],hint:"She has not come to be married.",truth:"Belle wears the black clothes people wore after a death.",
+ q:["“a fair young girl in a mourning-dress”","“Another idol has displaced me”","“tears, which sparkled in the light”"],why:"One reading: she has lost somebody, and she is mourning the man Scrooge used to be as well."},
+"3.3":{at:[[74,132,46]],pick:["Scrooge, with a glass in his hand","The goose","Tiny Tim’s green cap","The holly on the pudding"],hint:"Who can the Cratchits see?",truth:"Scrooge is there, but nobody can see him. He has no place at the table.",
+ q:["“invisible, as they had been before”","“There never was such a goose.”","“a small pudding for a large family”"],why:"He can look, but he cannot join in. In Stave 5 he knocks at a real door and is let in."},
+"3.6":{at:[[157,140,34],[196,140,34]],pick:["The two children","The Spirit’s grey beard","The clock on the tower","Scrooge’s nightcap"],hint:"Do they look as if anybody has looked after them?",truth:"Ignorance and Want are starving, and dressed in rags.",
+ q:["“Yellow, meagre, ragged, scowling, wolfish”","“This boy is Ignorance. This girl is Want.”","“Have they no refuge or resource?”"],why:"Dickens wants us to be shocked. Pretty children would be easy to pity and easy to forget."},
+"4.1":{at:[[258,40,70],[186,62,18]],pick:["What the Spirit is saying","The hood that hides its face","The hand that points","Scrooge on his knees"],hint:"Listen.",truth:"This Spirit never says a word.",
+ q:["“The Spirit answered not, but pointed onward with its hand.”","“shrouded in a deep black garment”","“Ghost of the Future!”"],why:"The first two Spirits talk and explain. This one leaves Scrooge to work it out alone, and that is what frightens him."},
+"4.2":{at:[[122,110,32],[172,106,34],[228,108,32],[272,112,32]],pick:["The men in tears","The clock on the wall","Their tall hats","The Phantom in the corner"],hint:"How do these men feel about the one who has died?",truth:"The business men are not sad. They joke about it, and one of them yawns.",
+ q:["“It’s likely to be a very cheap funeral”","“men of business: very wealthy, and of great importance”","“a great fat man with a monstrous chin”"],why:"Scrooge wanted men like these to think well of him. Now that he is dead he is worth nothing to them, not even a kind word."},
+"4.6":{at:[[146,142,34]],pick:["The child on the stool","The mother’s sewing","The boy with the book","The candle on the table"],hint:"Whose crutch is that?",truth:"Tiny Tim is not there. The stool by the fire is empty.",
+ q:["“My little, little child!” cried Bob.","“as still as statues in one corner”","“were engaged in sewing”"],why:"Dickens lets the quiet tell us first. The noisy family has gone silent before anybody says why."},
+"4.7":{at:[[265,98,26],[236,160,22],[296,160,22]],pick:["The flowers and the wreath","The name on the stone","The bare tree","The hand that points"],hint:"Who has been to visit this grave?",truth:"Nobody has brought flowers, because nobody cares about this grave.",
+ q:["“the stone of the neglected grave”","“Are these the shadows of the things that Will be”","“overrun by grass and weeds”"],why:"He cared for nobody, so nobody cares for his grave. It is a picture of where his way of living ends."},
+"5.1":{at:[[232,100,96]],pick:["The weather","The holly on the window-sill","Scrooge’s nightcap","The boy in the street"],hint:"Look past Scrooge, at the morning.",truth:"The morning is bright and clear.",
+ q:["“No fog, no mist; clear, bright, jovial”","“I’m quite a baby.”","“I am as light as a feather”"],why:"In Stave 1 the fog came in at every chink and keyhole. Scrooge has changed, and Dickens changes the weather to match."},
+"5.2":{at:[[206,146,42]],pick:["The label on the turkey","The knocker on the door","The boy’s green cap","The cab"],hint:"Does Scrooge want to be thanked?",truth:"Scrooge keeps it a secret. There is no name on the turkey.",
+ q:["“He sha’n’t know who sends it.”","“It’s twice the size of Tiny Tim.”","“An intelligent boy!” said Scrooge."],why:"He gives and wants nothing back, not even thanks. That is the opposite of a bargain, which was all he knew in Stave 1."},
+"5.5":{at:[[180,44,26]],pick:["The time on the clock","The poker in Bob’s hand","Scrooge’s smile","The coal-scuttle"],hint:"Why is Bob worried?",truth:"Bob is late. It is well past nine.",
+ q:["“He was full eighteen minutes and a half behind his time.”","“I’ll raise your salary”","“The clock struck nine.”"],why:"Counting the half minute is just what the old Scrooge would do, so Bob believes it. Then the joke turns into a pay rise."}
+};
+
 /* The moments of each stave, numbered as Hereafter numbers its scenes (1.1, 1.2 …). find: the start of the paragraph in
    TEXT (text.js) where the moment begins; the engine places every bank quotation in its moment by where it falls in
    the text. tag: the stave's one word, shown over the whole-novella line on Trace. */
@@ -8932,6 +9049,26 @@ const FORFEITS=[
 "Say what we would lose if Stave 4 were cut.",
 "Sum up Dickens’s message to a rich reader in 1843, in one sentence."
 ];
+
+/* The lantern slides each character is in, by stave: WHOPICS[person][stave]=[moments]. Shown along their journey on their page (dosPics in views/06-people-ideas.js).
+   Where a character is only spoken of, or missed, the slide is the moment itself (Tiny Tim's empty stool in Stave 4). */
+const WHOPICS={
+scrooge:{1:["1.3"],2:["2.2"],3:["3.6"],4:["4.7"],5:["5.1"]},
+marley:{1:["1.4","1.5","1.6"]},
+fred:{1:["1.2"],3:["3.5"],5:["5.4"]},
+bob:{1:["1.1"],3:["3.3"],4:["4.6"],5:["5.5"]},
+mrsc:{3:["3.3"],4:["4.6"]},
+tim:{3:["3.3"],4:["4.6"],5:["5.6"]},
+fan:{2:["2.3"]},
+fezziwig:{2:["2.4"]},
+belle:{2:["2.5","2.6"]},
+past:{2:["2.1","2.2","2.4"]},
+present:{3:["3.1","3.2","3.6"]},
+future:{4:["4.1","4.4","4.7"]},
+children:{3:["3.6"]},
+collectors:{1:["1.3"],5:["5.3"]},
+joe:{4:["4.3"]}
+};
 
 /* The characters. Shape: docs/CONTENT-SCHEMA.md. byAct is by stave (1 to 5); a character who is absent from a stave has no entry for it.
    Every quotation in “ ” is found word for word in the novella (TEXT). */
@@ -12934,7 +13071,7 @@ VIEWS.person=a=>{
   /* the top of the page already prints the first two sentences of the summary and two readings, so the folds carry on from there */
   const more=pl?"":String(p.summary||"").slice(sentences(p.summary,2).length).trim();
   return `${head("Characters",p.name,p.tag)}
-  <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(pl?pl.who:p.role||"")}</p>${p.also&&p.also!==p.nick&&!String(p.role).toLowerCase().includes(p.also.toLowerCase())?`<p class="note" data-d="2">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">Look out for:</span> ${rich(p.prop)}</p>`:""}</div></div>
+  <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(pl?pl.who:p.role||"")}</p>${p.also&&p.also!==p.nick&&!String(p.role).toLowerCase().includes(p.also.toLowerCase())?`<p class="note" data-d="2">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">Look out for:</span> ${rich(p.prop)}</p>`:""}</div>${dosUse(p,pl)}</div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}${p.id==="bob"?goBtn("games.fifteen","Try living on his wage","sm"):""}</div>
   ${dossierHTML(p,byAct,pl)}
   ${pl?"":finishHTML(p)}
@@ -12980,16 +13117,20 @@ const sentences=(t,n)=>{const s=String(t||"").match(/[^.!?]+[.!?]+(\s|$)/g)||[St
 /* a sentence to finish about the character (FINISH in content/plain.js); kept under U.notes.finish.<id>. Gated like the summary, since most look ahead */
 function finishHTML(p){const f=FIN[p.id];if(!f||(S.first&&!ACTL.every(a=>frAllowed(a.n))))return "";
   return `<section class="fin"><h3 class="lh">Finish the sentence</h3><p class="fin-a">${esc(f.a)}</p>${ta("notes.finish."+p.id,"because …",2,"Finish the sentence about "+p.name)}${fold("One way to finish it",`<p>${esc(f.b)}</p>`)}</section>`}
+/* what a page calls them in passing: ‘this Spirit’, not ‘Past’ */
+const dosName=id=>/^(past|present|future)$/.test(id)?"this Spirit":whoFirst(id);
+/* what the writer uses them for, beside the portrait */
+const dosUse=(p,pl)=>{const use=pl?pl.use:sentences(p.summary,2);return use?`<div class="dos-u"><p class="dos-lab">What ${DOS_WRITER} uses ${esc(dosName(p.id))} for</p><div class="dos-use">${spoilGate(`<p>${rich(use)}</p>`,"This may give away what happens later.")}</div></div>`:""};
+/* the lantern slides each character is in, stave by stave (WHOPICS in content/people-pics.js); each opens that moment in the novella */
+const dosPics=(id,k)=>{const L=arr(((typeof WHOPICS!=="undefined"&&WHOPICS[id])||{})[k]).filter(m=>artOf("slide",m));return L.length?`<span class="dos-ps">${L.map(m=>{const [n,i]=m.split("."),t=PRT[n].parts[i-1].t;return `<button type="button" class="dos-p" data-go="read.${n}.p${i}" aria-label="Read it in the novella: ${esc(t)}">${slideArt(n,i)}<small>${esc(t)}</small></button>`}).join("")}</span>`:""};
 function dossierHTML(p,byAct,pl){
-  const firstName=whoFirst(p.id),reads=pl?[]:arr(p.readings).slice(0,2);
+  const firstName=dosName(p.id),reads=pl?[]:arr(p.readings).slice(0,2);
   const keyIn=k=>arr(p.key).map(QUOTE).find(q=>q&&String(q.act)===String(k));
   const steps=arr(byAct).map(([k,t])=>{const q=keyIn(k),w=arr(p.path)[+k-1];
-    return `<li><span class="dos-a">${esc(actLabel(k))}</span>${w?`<b class="dos-w">${esc(w.replace(/^./,c=>c.toUpperCase()))}</b>`:""}${q&&!t.includes(q.text)?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:""}<span class="dos-t">${rich(t)}</span></li>`}).join("");
-  const use=pl?pl.use:sentences(p.summary,2);
-  return `<section class="dos" aria-label="${esc(p.name)} at a glance"><div class="dos-main">
-    ${use?`<div class="dos-u"><p class="dos-lab">What ${DOS_WRITER} uses ${esc(firstName)} for</p><div class="dos-use">${spoilGate(`<p>${rich(use)}</p>`,"This may give away what happens later.")}</div></div>`:""}
+    return `<li>${dosPics(p.id,k)}<span class="dos-a">${esc(actLabel(k))}</span>${w?`<b class="dos-w">${esc(w.replace(/^./,c=>c.toUpperCase()))}</b>`:""}${q&&!t.includes(q.text)?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:""}<span class="dos-t">${rich(t)}</span></li>`}).join("");
+  return `<section class="dos" aria-label="${esc(p.name)} at a glance"><div class="dos-main${reads.length||pl?"":" none"}">
     ${reads.length?`<div class="dos-v"><p class="dos-lab">${reads.length>1?"Two ways":"One way"} to read ${esc(firstName)}</p><div class="dos-reads">${reads.map((r,i)=>`<div class="dos-r"><span class="dos-rl">Reading ${"AB"[i]}</span><b>${esc(String(r.label||"").replace(/^(One|Another) reading:\s*/i,"").replace(/^./,c=>c.toUpperCase()))}</b><p>${rich(r.text||"")}</p></div>`).join("")}</div></div>`:""}${pl?finishHTML(p):""}
-   </div>${steps?`<div class="dos-j"><p class="dos-lab">${byAct.length>1?"Their journey, stave by stave":"Where they come in"}</p><ol style="--n:${byAct.length}">${steps}</ol></div>`:""}${plainNote("person",p.id)}</section>`}
+   </div>${steps?`<div class="dos-j"><p class="dos-lab">${byAct.length>1?"Their journey, stave by stave":"Where they come in"}</p><ol class="${byAct.length>1?"":"one"}" style="--n:${byAct.length}">${steps}</ol></div>`:""}${plainNote("person",p.id)}</section>`}
 /* ================= VIEWS: context and quotations ================= */
 const ERAS=typeof SITE!=="undefined"&&SITE.eras||[];
 /* a Did-you-know item is a string or {title, text, label}; the label says how well documented it is */
@@ -16410,6 +16551,60 @@ function wdBoard(){const L=wdList();if(!L.length)return empty("Read a little fur
 CH.wdSel=t=>{V.clsWd=t.value;delete wdOn()[t.value];bdRedraw("wd-sel")};
 BOARDS.push(["wind","Against the wind"]);{const g=CLS_GROUPS[1][1];g.splice(g.indexOf("debate")+1,0,"wind")}
 {const _b=boardBody;boardBody=k=>k==="wind"?wdBoard():_b(k)}
+/* ================= THE CARELESS PAINTER =================
+   games.painter: five lantern slides a go, each with one thing painted wrong (ART.wrong, laid over the slide). Tap what is wrong, or choose from a list of four; then choose the line
+   that proves it; then the mistake is wiped off and the page says why that detail matters. Content: PAINTER (src/content/painter.js). Kept in U.notes: painter.seen {moment: 1 found
+   at the first try, 0 not} and painter_say, one sentence. The class board (Classroom, What is wrong here?) uses the same slides. */
+const PT=typeof PAINTER!=="undefined"?PAINTER:{},PT_N=5;
+const ptAll=()=>Object.keys(PT).filter(m=>frAllowed(m[0])&&artOf("slide",m)&&artOf("wrong",m));
+const ptMom=m=>{const [n,k]=m.split(".");return `${actLabel(n)}: ${PRT[n].parts[k-1].t}`};
+const ptPic=(m,o)=>{const x=PT[m],h=o.hit;return `<div class="pnt-pic${o.fixed?" fixed":""}${o.fresh?" fresh":""}"${o.act&&!o.fixed?` data-act="${o.act}"`:""} role="img" aria-label="${esc(ptMom(m)+(o.fixed?", put right":", with one thing painted wrong"))}">${slideArt(...m.split("."))}<span class="pnt-w" aria-hidden="true">${artOf("wrong",m)}</span>${h&&!o.fixed?`<i class="pnt-x" style="left:${(h[0]/3.6).toFixed(1)}%;top:${(h[1]/1.9).toFixed(1)}%" aria-hidden="true"></i>`:""}${o.fixed&&o.fresh?x.at.slice(0,1).map(([a,b,r])=>`<i class="pnt-o" style="left:${(a/3.6).toFixed(1)}%;top:${(b/1.9).toFixed(1)}%;width:${(r/1.8).toFixed(1)}%" aria-hidden="true"></i>`).join(""):""}</div>`};
+/* the slides still to be seen come first, then those missed before; the order is the order of the story */
+const ptDeal=()=>{const s=(nb("painter")||{}).seen||{},L=ptAll(),r=m=>s[m]==null?0:s[m]?2:1;return shuffle(L).sort((a,b)=>r(a)-r(b)).slice(0,PT_N).sort((a,b)=>a-b)};
+const ptS=()=>gstate("painter",()=>({L:ptDeal(),i:0,step:0,miss:[],bad:[],list:false,log:[],o:[0,1,2,3],p:[0,1,2]}));
+const ptMix=st=>{st.o=shuffle([0,1,2,3]);st.p=shuffle([0,1,2])};
+const ptMan=(mood,say)=>`<div class="pnt-m">${(ART.painter||{})[mood]||""}<p>${say}</p></div>`;
+function ptEnd(st){const good=st.log.filter(Boolean).length,n=ptAll().length,s=(nb("painter")||{}).seen||{},got=ptAll().filter(m=>s[m]!=null).length;
+  return `<section class="panel flat">${ptMan("sorry","‘I shall read it again before I paint it again.’")}<p class="gfb" role="status"><b>You found ${good} of ${st.L.length} at the first try.</b> ${got<n?`${n-got} of the ${n} slides ${n-got===1?"is":"are"} still to come.`:`You have now seen all ${n}.`}</p>
+   <ol class="pnt-end">${st.L.map(m=>`<li>${ptPic(m,{fixed:true})}<b>${esc(ptMom(m))}</b><p>${rich(PT[m].q[0],{plain:true})}</p></li>`).join("")}</ol>
+   <div class="fd-n"><h3 class="lh">One sentence for an essay</h3><p>Choose one of these details and say what Dickens shows with it.</p>${ta("notes.painter_say","The detail that … shows that …, because …",3,"Your sentence about one small detail")}</div>
+   <div class="row"><button type="button" class="btn pri" data-act="ptAgain">${got<n?"Five more slides":"Play again"}</button></div></section>`}
+VIEW_GAMES.painter=()=>{const T="The careless painter",lede="These lantern slides were painted from memory, and there is one mistake on each. Find it, then prove it.";
+  if(!ptAll().length)return gameHead(T,"")+empty("Read a stave first");
+  const st=ptS();if(!st.dealt){st.dealt=1;ptMix(st)}
+  if(st.i>=st.L.length)return gameHead(T,lede)+ptEnd(st)+nextStep([["Magic lantern","The same slides, painted properly, in order.",`data-go="lantern"`],["Slides in the dark","Remember a stave with no pictures to help.",`data-go="games.dark"`]]);
+  const m=st.L[st.i],x=PT[m],[n,k]=m.split("."),F=V.ptNew;
+  let b="";
+  if(st.step===0)b=`<h3 class="h3" id="pt-h" tabindex="-1">What has he painted wrong?</h3><p>Tap it on the picture.${st.list?"":` <button type="button" class="link" data-act="ptList">Or choose from a list</button>`}</p>
+    ${st.list?`<div class="choices" role="group" aria-label="What is painted wrong?">${st.o.map(i=>`<button type="button" class="opt${st.bad.includes(i)?" wrong":""}" data-act="ptPick" data-i="${i}"${st.bad.includes(i)?" disabled":""}>${esc(x.pick[i])}</button>`).join("")}</div>`:""}
+    <p class="gfb" role="status">${st.tries?(st.tries===1?"That part is right. Look again.":`That part is right too. <b>A clue:</b> ${rich(x.hint)}`):""}</p>`;
+  else if(st.step===1)b=`<p class="gfb" role="status"><b>Yes: ${esc(x.pick[0].replace(/^./,c=>/^(Scrooge)/.test(x.pick[0])?c:c.toLowerCase()))}.</b></p><h3 class="h3" id="pt-h" tabindex="-1">Which line proves it?</h3>
+    <div class="choices pnt-q" role="group" aria-label="Which line proves it?">${st.p.map(i=>`<button type="button" class="opt${st.miss.includes(i)?" wrong":""}" data-act="ptProve" data-i="${i}"${st.miss.includes(i)?" disabled":""}>${esc(x.q[i])}</button>`).join("")}</div>${st.miss.length?`<p class="note" role="status">That line is in this stave, but it is about something else.</p>`:""}`;
+  else b=`<h3 class="h3" id="pt-h" tabindex="-1">${rich(x.truth)}</h3><p class="pnt-l">${rich(x.q[0])}</p><p><b>Why it matters.</b> ${rich(x.why)}</p>
+    <div class="row"><button type="button" class="btn pri" data-act="ptNext" data-next>${st.i+1<st.L.length?"Next slide":"Finish"}</button>${goBtn("read."+n+".p"+k,"Read this moment")}</div>`;
+  return `${gameHead(T,lede)}<section class="panel flat pnt"><p class="count">Slide ${st.i+1} of ${st.L.length} · ${esc(ptMom(m))}</p>
+   <div class="pnt-g"><div>${ptPic(m,{act:st.step===0?"ptTap":"",hit:st.hit,fixed:st.step===2,fresh:F})}</div><div class="pnt-b">${b}${ptMan(st.step?"sorry":"proud",st.step===2?"‘Ah. So it is.’":st.step?"‘Is it? Show me where it says so.’":"‘My best work. Not a thing wrong with it.’")}</div></div></section>`};
+const ptGo=()=>{const y=scrollY;V.ptNew=1;rerender();V.ptNew=0;scrollTo(0,y)};
+const ptFocus=()=>{const h=$("#pt-h");if(h){h.focus({preventScroll:true});const r=h.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-60)h.scrollIntoView({block:"center",behavior:S.calm?"auto":"smooth"})}};
+const ptFound=st=>{st.step=1;st.hit=null;ptGo();ptFocus()};
+ACT.ptTap=(b,e)=>{const st=ptS(),m=st.L[st.i];if(!m||st.step||!e||!e.clientX)return;const r=b.querySelector("svg").getBoundingClientRect(),X=(e.clientX-r.left)/r.width*360,Y=(e.clientY-r.top)/r.height*190;
+  if(PT[m].at.some(([x,y,R])=>Math.hypot(X-x,Y-y)<=R+5))return ptFound(st);st.tries=(st.tries||0)+1;st.hit=[X,Y];ptGo()};
+ACT.ptList=()=>{ptS().list=true;ptGo();ptFocus()};
+ACT.ptPick=b=>{const st=ptS(),i=+b.dataset.i;if(!i)return ptFound(st);st.tries=(st.tries||0)+1;st.bad.push(i);st.hit=null;ptGo()};
+ACT.ptProve=b=>{const st=ptS(),i=+b.dataset.i,m=st.L[st.i];if(i){st.miss.push(i);ptGo();return}
+  const good=!st.tries&&!st.miss.length;st.log[st.i]=good;nbSet("painter.seen",Object.assign({},(nb("painter")||{}).seen||{},{[m]:good?1:0}));save();st.step=2;ptGo();ptFocus()};
+ACT.ptNext=()=>{const st=ptS();Object.assign(st,{i:st.i+1,step:0,miss:[],bad:[],tries:0,hit:null});ptMix(st);if(st.i>=st.L.length){bump("painter");save()}rerender();scrollTo(0,0)};
+ACT.ptAgain=()=>{GS.painter=null;rerender();scrollTo(0,0)};
+gameCards.push(["painter","The careless painter","One thing on each lantern slide is painted wrong. Find it, and prove it.",()=>ptAll().length>0,()=>{const s=(nb("painter")||{}).seen||{},n=ptAll().filter(m=>s[m]!=null).length;return n?`${n} of ${ptAll().length} slides put right`:""}]);
+{const g=GAME_GROUPS.find(g=>g[0]==="party");if(g)g[3].splice(1,0,"painter")}
+/* the class board: call it out, then wipe it off */
+function ptBoard(){const L=ptAll();if(!L.length)return empty("No slides yet");const S_=V.clsPt&&L.includes(V.clsPt.m)?V.clsPt:(V.clsPt={m:shuffle(L)[0],on:0}),x=PT[S_.m];
+  return `<div class="bd-pt"><div>${ptPic(S_.m,{fixed:!!S_.on,fresh:V.ptNew})}<p class="row"><button type="button" class="btn${S_.on?"":" pri"}" data-act="ptBd" aria-pressed="${!!S_.on}">${S_.on?"Show the mistake again":"Put it right"}</button><button type="button" class="btn" data-act="clsNew" data-k="painter">Another slide</button></p></div>
+   <div><p class="board-q">One thing on this slide is wrong. What is it, and how do you know?</p><p class="board-sm">${esc(ptMom(S_.m))}</p><dl class="bd-qa"><div><dt>What is wrong?</dt><dd>${hold(esc(x.pick[0])+". "+rich(x.truth,{plain:true}))}</dd></div><div><dt>The line that proves it</dt><dd>${hold(rich(x.q[0],{plain:true}))}</dd></div><div><dt>Why does it matter?</dt><dd>${hold(rich(x.why,{plain:true}))}</dd></div></dl></div></div>`}
+ACT.ptBd=()=>{if(!V.clsPt)return;V.clsPt.on=V.clsPt.on?0:1;V.ptNew=1;bdRedraw();V.ptNew=0};
+{const _n=ACT.clsNew;ACT.clsNew=b=>{if(b.dataset.k==="painter"){const L=ptAll(),i=V.clsPt?L.indexOf(V.clsPt.m):-1;V.clsPt={m:L[(i+1)%L.length],on:0}}_n(b)}}
+BOARDS.push(["painter","What is wrong here?"]);CLS_GROUPS[0][1].splice(3,0,"painter");
+{const _b=boardBody;boardBody=function(k){return k==="painter"?ptBoard():_b.apply(this,arguments)}}
 /* ================= A RUN OF BOARDS =================
    Classroom: line up the boards for a lesson, then run them in Board mode from the arrow keys or a clicker. Forward uncovers the next answer, or shows the answer to a hinge
    question, and then goes to the next board. Back covers an answer up again, or goes back a board. The order is kept in U.notes.cls_run, on this computer. */
@@ -16591,7 +16786,7 @@ const nbPq=id=>PQ(id)?pqName(PQ(id)):"",nbQ=id=>QUOTE(id)?"“"+QUOTE(id).text.s
 /* [path in U.notes, the tool's name, its page, what one key stands for] */
 const NB_FROM=[["plan2","Essay planner","write.plan",nbPq],["openers_text","First sentences","write.open",nbPq],["leap_text","Out of the extract","write.leap",nbPq],["finish","Finish the sentence","people",k=>(PERSON(k)||{}).name||""],["ledger_text","Strike a balance","write.ledger",k=>(BLC.find(x=>x.id===k)||{}).say||""],["slips_text","A paragraph in slips","write.slips",k=>(SLP.find(x=>x.id===k)||{}).next||""],["fade_text","Lose the frame","write.fade",k=>(FDE.find(x=>x.id===String(k).slice(0,-1))||{}).t||""],["drc","Draft and revise","write.drc",nbPq],["worked","Worked examples","write.worked",nbPq],["up_text","Sentence upgrade","write.upgrade",()=>""],["foldin_text","Fold in the context","write.context",()=>""],["aocheck","AO check","write.check",()=>""],
  ["warm_why","How warm is Scrooge?","arcs",()=>""],["ext","Extract to essay","extract",id=>(EXTRACTS.find(x=>x.id===id)||{}).title||""],["pick","Pick the evidence","games.pick",nbPq],["eight.say","Eight for the tree","games.eight",nbPq],["cards","Postcards","games.cards",nbQ],["ladder","Climb the ladder","games.ladder",()=>""],["thennow_line","Then and now","games.thennow",()=>""],["fifteen_line","Fifteen shillings a week","games.fifteen",()=>""],["blackout_why","Blackout","games.blackout",()=>""],["carol_verse","A verse of your own","games.carol",()=>""],
- ["wind","Against the wind","games.wind",k=>wdName(Object.keys(WN).find(x=>wdKey(x)===k)||"motif._")],["argue","A question to argue","people",k=>{const [a,b]=k.split("_");return a==="act"?actLabel(b):wdName(a+"."+b)}],["elbow_say","At your elbow","games.elbow",()=>""],["desk_say","The reading desk","games.desk",()=>""],["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["snr.ans","Test soon: one sentence","soon",nbPq],["snr.plan","Test soon: plan","soon",k=>{const [id,x]=String(k).split("_");return nbPq(id)+", "+({a:"my answer",b:"the extract",c:"another stave",d:"and another"}[x]||"")}],["snr.para","Test soon: paragraph","soon",nbPq],["letter_reply","Reply to Scrooge","letter",()=>""]];
+ ["wind","Against the wind","games.wind",k=>wdName(Object.keys(WN).find(x=>wdKey(x)===k)||"motif._")],["argue","A question to argue","people",k=>{const [a,b]=k.split("_");return a==="act"?actLabel(b):wdName(a+"."+b)}],["elbow_say","At your elbow","games.elbow",()=>""],["desk_say","The reading desk","games.desk",()=>""],["painter_say","The careless painter","games.painter",()=>""],["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["snr.ans","Test soon: one sentence","soon",nbPq],["snr.plan","Test soon: plan","soon",k=>{const [id,x]=String(k).split("_");return nbPq(id)+", "+({a:"my answer",b:"the extract",c:"another stave",d:"and another"}[x]||"")}],["snr.para","Test soon: paragraph","soon",nbPq],["letter_reply","Reply to Scrooge","letter",()=>""]];
 const nbText=o=>typeof o==="string"?(/\s/.test(o.trim())?[o.trim()]:[]):isObj(o)?Object.values(o).flatMap(nbText):[];
 function nbWritten(){return NB_FROM.flatMap(([path,name,go,key])=>{const o=nb(path);if(!o)return [];
   const rows=typeof o==="string"?[["",o]]:isObj(o)?Object.entries(o):[];return rows.map(([k,v])=>({name,go,what:key(k)||"",t:nbText(v)})).filter(r=>r.t.length)})}

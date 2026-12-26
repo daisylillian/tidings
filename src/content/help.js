@@ -66,6 +66,8 @@ const HELP=[
 "Little and often works better than one long evening. When you come back on another day, the title page shows you a picture from something you have read and asks what was happening. Try to answer before you press Check: the trying is what makes it stay. Mark each stave as you finish it, and look at the front door."]},
 {id:"wind",g:"Revision and the exam",title:"Against the wind",go:"games.wind",body:[
 "For every character, theme and motif there is something that most of the lines say, and one line that says otherwise. Try to think of it, then turn the wind and see. The last step is the one that counts: a single sentence with room for both. At Stretch you will also find it under each thread on Trace, and on the pages for characters and themes."]},
+{id:"painter",g:"The novella and its people",title:"The careless painter",go:"games.painter",body:[
+"Somebody has painted the lantern slides from memory and got one thing wrong on each. Tap what is wrong, or choose from a list. Then pick the line that proves it, and see why that small thing matters. It is good practice for the exam, where every point needs a detail to prove it."]},
 {id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
 "One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
 {id:"crier",g:"Finding your way",title:"Read this page to me",go:"act.1",body:[
