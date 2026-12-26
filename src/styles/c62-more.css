@@ -1,0 +1,5 @@
+/* Round thirty-three: a scene beside each entry in Strike a balance, and choosing a stave in True or false */
+.bc-e1{display:grid;grid-template-columns:minmax(120px,36%) minmax(0,1fr);gap:8px 16px;align-items:start;margin:0 0 12px}.bc-e1>:only-child{grid-column:1/-1}
+.bc-e1 .gt-sl{margin:3px 0 0;max-width:none;width:100%}.bc-e1 .gt-sl figcaption:empty{display:none}.bc-e1 .bc-line{margin:2px 0 6px}
+.tf-top{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:0 0 12px}.tf-top>.row{margin:0}.tf-top .qfc-r{grid-template-columns:auto minmax(0,1fr);align-items:center;min-width:0}.tf-top .qfc-l{padding-top:0}.tf-n{margin:0}
+@media (max-width:640px){.tf-top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}}

@@ -149,9 +149,12 @@ function tfQ(x,ans,act,nextHTML,bare,hard){const t=tfOf(x),ok=ans===String(t.a),
 ACT.tfWhere=b=>{V.out={key:b.dataset.k,l:["m"]};rerender();const f=$("#main .choices button");if(f)f.focus({preventScroll:true})};
 VIEW_GAMES.tf=()=>{
   if(!TF_L.length)return `${gameHead("True or false","")}${empty("No statements yet")}`;
-  const st=gstate("tf",()=>({list:shuffle(TF_L.map((_,i)=>i)).filter(i=>!S.first||!TF_L[i].m||frAllowed(TF_L[i].m[0])).slice(0,12),i:0,score:0,ans:null,log:[]}));
+  /* one stave or the whole book (V.tfAt); a round takes statements nobody has answered yet before it repeats any */
+  const pool=TF_L.map((_,i)=>i).filter(i=>!S.first||!TF_L[i].m||frAllowed(TF_L[i].m[0])),at=V.tfAt||"",mine=at?pool.filter(i=>String(TF_L[i].m)[0]===at):pool,tried=pool.filter(i=>U.rc["tf."+i]).length;
+  const st=gstate("tf",()=>({list:shuffle(mine).sort((a,b)=>(U.rc["tf."+a]?1:0)-(U.rc["tf."+b]?1:0)).slice(0,12),i:0,score:0,ans:null,log:[]}));
   if(st.i>=st.list.length){return `${gameHead("True or false","")}${gtEnd({k:"tf",st,miss:gtMissed(st).map(x=>`<li><b>${rich(tfOf(TF_L[x]).s)}</b><span>${rich(tfOf(TF_L[x]).why)}</span></li>`)})}`}
   const i=st.list[st.i],t=tfOf(TF_L[i]);
-  return `${gameHead("True or false","Did it happen in the novella? If not, say humbug.")}${hardSeg("tf","True or false","Then say why")}<section class="panel flat">${gtTop(st)}${tfQ(TF_L[i],st.ans,"tfAns",gtNextBtn(st,"tfNext"),false,isHard("tf"))}</section>`};
+  return `${gameHead("True or false","Did it happen in the novella? If not, say humbug.")}<div class="tf-top">${hardSeg("tf","True or false","Then say why")}${qfcRow("From",[["","The whole book"]].concat([1,2,3,4,5].filter(n=>pool.some(i=>String(TF_L[i].m)[0]===String(n))).map(n=>[String(n),"Stave "+n])),at,"tfAt")}<p class="note tf-n">${tried?`You have tried ${tried} of ${pool.length}. `:`${pool.length} statements, twelve at a time. `}New ones come first.</p></div><section class="panel flat">${gtTop(st)}${tfQ(TF_L[i],st.ans,"tfAns",gtNextBtn(st,"tfNext"),false,isHard("tf"))}</section>`};
+ACT.tfAt=b=>{V.tfAt=b.dataset.k;delete GS.tf;const y=scrollY;rerender();scrollTo(0,y)};
 ACT.tfAns=b=>{const st=GS.tf;if(st.ans!=null)return;const i=st.list[st.i],ok=b.dataset.k===String(tfOf(TF_L[i]).a);st.ans=b.dataset.k;st.log.push(ok);if(gtFirst(st)){if(ok)st.score++;mark("tf."+i,ok)}rerender()};
-ACT.tfNext=()=>{const st=GS.tf;gtStep(st);if(st.i>=st.list.length){const p=nb("play.tf")||{};nbSet("play.tf",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
+ACT.tfNext=()=>{const st=GS.tf;gtStep(st);if(st.i>=st.list.length){const p=nb("play.tf")||{};nbSet("play.tf",{best:V.tfAt?p.best||0:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};

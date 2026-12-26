@@ -1222,6 +1222,18 @@ const JOURNEYS = {
     await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
     await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
   },
+  async "round thirty-three: a stave at a time, new statements first, a picture beside each entry"() {
+    const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), done = async () => Object.keys(JSON.parse(await store(page, "td-u-rc") || "{}")).filter(k => k.startsWith("tf."));
+    await goto(page, "games.tf"); await page.click('#main [data-act="tfAt"][data-k="1"]'); const all = C.TRUEFALSE.filter(x => x.m[0] === "1").length;
+    const play = async k => { for (let i = 0; i < k; i++) { await page.click("#main .opt"); await page.click("#main [data-next]"); } };
+    await play(5); await page.waitForTimeout(600); const a = await done(); ok(a.length === 5 && a.every(k => C.TRUEFALSE[+k.slice(3)].m[0] === "1"), "only statements about the stave that was chosen");
+    await page.click('#main [data-act="tfAt"][data-k="1"]'); await play(all - 5); await page.waitForTimeout(600); ok((await done()).length === all, "the next round starts with the ones not tried yet (" + (await done()).length + " of " + all + ")");
+    ok(new RegExp("tried " + all + " of " + C.TRUEFALSE.length).test(await page.textContent("#main .tf-n")), "and the page keeps count");
+    await goto(page, "write.ledger"); await page.selectOption("#bc-q", "boy"); ok(await n(".bc-e1 .gt-sl svg") === 1, "each entry has its scene"); for (let i = 0; i < 6; i++) await page.click('#main [data-act="bcPut"][data-s="f"]');
+    ok(await n(".bc textarea") === 1, "six entries, then the balance in the pupil's own words");
+    await goto(page, "games.eyes"); const faces = []; for (let i = 0; i < C.EYES.length; i++) { await page.click(`#main [data-act="eyGo"][data-k="${i}"]`); faces.push(await n(".ey-f svg")); } ok(faces.length === 8 && faces.every(x => x === 1), "everybody who tells a moment has a face");
+    clean(errors); await ctx.close();
+  },
   async "round thirty-two: a page is worked out once, and the garland does not redraw it"() {
     const { ctx, page, errors } = await fresh(1280); await goto(page, "write.plan"); await page.waitForTimeout(400);
     const n = await page.evaluate(async () => { let n = 0; const o = new MutationObserver(l => { n += l.filter(m => m.attributeName === "style").length; }); o.observe(document.documentElement, { attributes: true });

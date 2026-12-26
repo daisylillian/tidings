@@ -50,7 +50,39 @@ const BALANCE=[
  {q:"q56",side:"a",t:"Fred talks. This Spirit will not say a word, and its silence is what makes Scrooge think for himself."},
  {q:"q74",side:"f",t:"There is a door to knock on because Fred went on asking, year after year."},
  {q:"q37",side:"e",t:"The Spirit calls Scrooge by his name and tells him to come in. It sounds a good deal like Fred."}],
- bal:"Although it takes the Spirits to make Scrooge want to change, Fred gives him somewhere to go when he has."}
+ bal:"Although it takes the Spirits to make Scrooge want to change, Fred gives him somewhere to go when he has."},
+{id:"choice",say:"The Spirits leave Scrooge no choice.",th:"T",e:[
+ {q:"q21",side:"f",t:"The Ghost has decided what is good for him. Nobody asked Scrooge whether he wanted it."},
+ {q:"q56",side:"f",t:"He asks questions and gets a pointing hand. All that he can do is follow it."},
+ {q:"q20",side:"e",t:"Scrooge tries to put the light out, so he can resist. But he fails, and the light shines on without his leave."},
+ {q:"q66",side:"a",t:"He has worked this out by himself. If a life can take another course, somebody has to choose it."},
+ {q:"q68",side:"a",t:"‘I will’ is a promise. The Spirits can frighten him, but they cannot make it or keep it for him."},
+ {q:"q75",side:"a",t:"The Spirits have gone. Nobody is watching when he raises Bob’s pay."}],
+ bal:"The Spirits choose what Scrooge has to look at, but what he does about it is up to him, and Dickens lets them disappear so that we can see him decide."},
+{id:"anger",say:"Dickens is more angry with the rich than sorry for the poor.",th:"R",e:[
+ {q:"q52",side:"f",t:"The Spirit throws Scrooge’s own words back at him. The scene ends on the insult and not on the children."},
+ {q:"q45",side:"f",t:"Scrooge asks about Tim out of pity, and gets an angry answer. The Spirit is not going to let him off."},
+ {q:"q49",side:"e",t:"The five words make us pity the children and fear them. Whoever let them become like this ought to be ashamed."},
+ {q:"q44",side:"a",t:"There is no anger here. A small object is left behind, and we are asked to imagine who is missing."},
+ {q:"q64",side:"a",t:"Bob asks for nothing and blames nobody. We are left alone with his grief."},
+ {q:"q48",side:"a",t:"The Spirit finds riches beside poor people. Dickens shows what they have as well as what they lack."}],
+ bal:"Dickens uses pity to make his anger work: we have to love Tiny Tim before we can be angry with anybody who talks about “surplus population”."},
+{id:"cash",say:"This is a story about money more than a story about Christmas.",th:"G",e:[
+ {q:"q32",side:"f",t:"Belle says what has gone wrong, and it is Gain. Christmas is not mentioned."},
+ {q:"q14",side:"f",t:"The first ghost is wrapped in the tools of business. The warning is about how he earned his living."},
+ {q:"q39",side:"f",t:"The narrator tells us to the shilling what Bob takes home, and makes a joke of it so that we remember."},
+ {q:"q73",side:"e",t:"It is a gift made at Christmas, but Scrooge talks about it as a debt."},
+ {q:"q08",side:"a",t:"Fred says that Christmas has never put gold in his pocket, and that it has done him good all the same."},
+ {q:"q79",side:"a",t:"The last thing we are told about Scrooge is not what he gave away. It is how he kept Christmas."}],
+ bal:"Christmas is the day on which Dickens asks his question, and the question is about money: what do people who have it owe to people who do not?"},
+{id:"boy",say:"Scrooge’s childhood explains the man he becomes.",th:"F",e:[
+ {q:"q22",side:"f",t:"He learned early that nobody was coming for him. The man who wants to be left alone was first a boy who was left."},
+ {q:"q26",side:"f",t:"Father is kinder ‘than he used to be’. Two words tell us what home was like before."},
+ {q:"q23",side:"e",t:"Scrooge pities the boy, so he can see a link. But he is crying for a child who could have grown up differently."},
+ {q:"q28",side:"a",t:"After the school came Fezziwig, who was as good as a father to him. He knew what kindness was."},
+ {q:"q31",side:"a",t:"Belle says that the idol displaced her. He was a grown man by then, and it was his choice."},
+ {q:"q29",side:"a",t:"He can explain exactly what a good master does. He had not forgotten it. He had stopped doing it."}],
+ bal:"His childhood explains why Scrooge is afraid of being poor and alone, but Fezziwig and Belle both offered him something better, so it does not excuse him."}
 ];
 const FADE=[
 {id:"zoom",t:"Zoom in on a word",d:"Choose one word and say what it does.",goes:[

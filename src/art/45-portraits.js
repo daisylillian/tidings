@@ -231,10 +231,49 @@
   +L("M60 65.6C61.6 70 64 73.6 63.4 76Q61.4 78 58.6 76.8",1.2)+L("M53.6 84.4Q60 88.4 66.4 84.4",1.4)
   +S("cloth","M42 101C50 108 70 108 78 101C83 105 82 113 76 116L62 126H58L44 116C38 113 37 105 42 101Z")+L("M44 110Q52 116 58 125M76 110Q68 116 62 125M46 104Q60 112 74 104",.7);
 
+ /* four people who tell a moment in Another pair of eyes. Dick Wilkins: a fellow apprentice in his waistcoat and shirt-sleeves, a tuft of hair that will not lie down */
+ B.dick=()=>body("white",104,45)+H(20,132,7,2.6,-2.6,3,14,-1)+S2("green","M46 102C38 106 34 114 34 124C36 138 38 148 38 156H60V128C54 120 48 112 46 102Z")+L("M60 128V156",.9)+C("pb",63.6,136,2)+C("pb",63.6,148,2)+H(40,122,6,1.2,5,8,-1.6,0)
+  +S("skin","M51 88H69V102L60 112L51 102Z")+H(66,96,5,-.6,3,-6,.6,0)
+  +S2("skin","M41 64C35 61 33 70 37 75C39 78 42 76 43 72Z")
+  +S("skin","M41 56C39 78 48 96 60 96S81 78 79 56C78 44 70 40 60 40S42 44 41 56Z")+shade(78.8,62,66,94,5,11,7)
+  +S("hair2","M38 62C33 46 38 31 50 28C49 24 51 18 57 15C56 20 58 23 61 26C64 22 69 20 73 21C70 23 69 26 70 28C80 31 87 46 82 62C80 56 78 50 74 45C69 50 63 45 59 49C54 45 50 50 46 46C42 51 40 56 38 62Z")+L("M50 28Q44 34 43 46M57 26Q54 34 56 45M67 28Q68 36 67 46M75 33Q77 40 77 48",.7)+H(72,31,6,1.7,2.8,3,6,.6)
+  +cheeks(12.6,77,5)+eyes(66.6,8.4,2.6)+L("M46.8 59.6Q50.8 55.8 55.4 57.4M73.2 58.4Q69 54.6 64.6 56.6",1.6)+L("M60.4 68.4Q64 72.4 60.6 74.4",1.2)
+  +grin("M50.6 80.6Q60 84.4 69.4 80.6Q68 90.6 60 90.6T50.6 80.6Z","M52.6 81.8Q60 84.6 67.4 81.8L66.8 84Q60 86.6 53.2 84Z")
+  +S("red","M45 101C52 107 68 107 75 101C80 105 79 112 74 114C65 117 55 117 46 114C41 112 40 105 45 101Z")+S("red","M58 113L49 128L58 126L62 132L66 113Z")+L("M48 108Q60 113 72 108",.7);
+ /* Martha Cratchit: the eldest girl, home late from the milliner's; a plain bonnet, a shawl pinned across */
+ B.martha=()=>S("blue","M14 156C14 134 26 118 44 110H76C94 118 106 134 106 156Z")
+  +S("green2","M60 18C36 18 25 38 28 62C30 80 40 94 50 100H70C80 94 90 80 92 62C95 38 84 18 60 18Z")+L("M60 18V28M43 23L48 33M31 38L40 43M27 56L36 57M30 74L39 70M77 23L72 33M89 38L80 43M93 56L84 57M90 74L81 70",.7)+H(82,42,8,.7,4.6,6.4,1,0)
+  +F("black2","M60 28C43 28 35 43 37 62C38 78 45 89 53 95H67C75 89 82 78 83 62C85 43 77 28 60 28Z")
+  +F("hair","M60 34C45 34 38 46 40 62C41 72 43 78 46 82H74C77 78 79 72 80 62C82 46 75 34 60 34Z")
+  +F("skin","M43 66C42 83 50 95 60 95S78 83 77 66C75 56 68 50 60 43C52 50 45 56 43 66Z")+L("M60 35V43M46 58Q50 50 57 46M74 58Q70 50 63 46M43 50Q48 42 56 38M77 50Q72 42 64 38",.7)+shade(76.6,70,66,93,3.8,10,6.6)
+  +cheeks(12,80,4.8)+eyes(70.6,8.2,2.5)+L("M47 65Q50.8 61.4 55.6 63M73 65Q69.2 61.4 64.4 63",1.4)+L("M60 71.6C61 75 63.4 77 62.2 78.8Q60.8 80 59 79",1.1)+L("M53 85.4Q60 91.4 67 85.4",1.5)+L("M51.6 84.4Q53 84.8 53.4 86.4M68.4 84.4Q67 84.8 66.6 86.4",.9)
+  +S("gold","M60 103C51 95 41 98 42 105C43 112 53 111 60 106C67 111 77 112 78 105C79 98 69 95 60 103Z")+S("gold","M59 106C55 113 51 119 49 128L56 125L59 130C61 121 62 114 61 107Z")
+  +S2("plum2","M44 104C30 110 18 124 14 146L30 156H48C54 146 58 138 60 130C52 122 46 114 44 104Z")+L("M44 112Q32 122 28 152M50 122Q42 134 40 156M76 112Q88 122 92 152M70 122Q78 134 80 156",.7)+H(24,128,6,1.4,4.4,8,2,0)+S("gold","M56 131A4 4 0 1 0 64 131A4 4 0 1 0 56 131Z");
+ /* the boy under the window on Christmas morning: Sunday clothes, a cap with a peak, a collar too big for him */
+ B.boy=()=>G("translate(0 -2)",body("blue",118,38)+H(26,142,7,2.6,-2.8,2,12,-1)+L("M60 126V158",.9)+C("pb",65,134,2.2)+C("pb",65,146,2.2)
+  +S2("skin","M38 78C32 75 30 84 34 89C36 92 40 90 41 86Z")
+  +S("skin","M37 72C36 92 46 107 60 107S84 92 83 72C82 60 72 56 60 56S38 60 37 72Z")+shade(83,80,68,105,4.6,11,7)
+  +S2("hair","M36 70C36 78 38 84 41 88C43 82 44 76 48 71Z")
+  +cheeks(14.2,90,5.4)+[[-16,85],[-12,86.4],[12,86.4],[16,85]].map(([x,y])=>C("pi",60+x,y,.6)).join("")+eyes(80.6,9.4,2.9)+L("M45.4 73.6Q49.6 69.4 54.6 71.4M74.6 73.6Q70.4 69.4 65.4 71.4",1.5)
+  +L("M60.4 84Q63.6 87 60 88.6",1.2)+grin("M50 94Q60 98 70 94Q68.6 104 60 104T50 94Z","M52 95.2Q60 98.4 68 95.2L67.4 97.6Q60 100.6 52.6 97.6Z")+L("M60 97.4V100",1.6)
+  +S("plum","M32 62C26 44 38 34 60 34S94 44 88 62C72 54 48 54 32 62Z")+L("M60 34Q46 40 42 57M60 34Q74 40 78 57M60 34V54",.8)+C("pb",60,34,2.8)+H(74,39,8,1.8,2.2,3,8,.6)+S("black","M32 64C46 55 74 55 88 64C88 70 78 68 60 68S32 70 32 64Z")
+  +S("white","M58 108C46 104 34 108 30 116C36 126 50 128 60 120ZM62 108C74 104 86 108 90 116C84 126 70 128 60 120Z")+L("M36 116Q48 120 57 114M84 116Q72 120 63 114",.6)
+  +S("red","M58 118C50 112 42 115 43 121C45 127 54 125 60 121ZM62 118C70 112 78 115 77 121C75 127 66 125 60 121Z")+S("red","M56.4 115.6H63.6V124H56.4Z"));
+ /* Fred's wife: “a dimpled, surprised-looking, capital face”, little dots about her chin, ringlets, a lace tucker */
+ B.niece=()=>body("blue",106,42)+H(24,128,8,2.6,-2.4,2,14,-1)
+  +S2("fair","M42 44C32 46 27 56 31 63C25 68 28 76 33 78C28 83 31 91 37 92C35 97 39 103 45 101C49 96 46 90 47 86C50 80 45 75 46 70C48 62 46 54 48 50Z")+L("M38 52Q43 58 37 64M34 66Q42 70 37 78M36 81Q43 84 40 92M82 52Q77 58 83 64M86 66Q78 70 83 78M84 81Q77 84 80 92",.8)
+  +S("skin","M52 88H68V103L60 110L52 103Z")+H(66,94,5,-.6,3,-6,.6,0)
+  +S("skin","M42 60C41 80 50 94 60 94S79 80 78 60C77 48 70 43 60 43S43 48 42 60Z")+shade(78,66,66,92,4.4,11,6.6)
+  +S("fair","M60 24C41 24 34 38 40 58C44 52 50 46 60 44C70 46 76 52 80 58C86 38 79 24 60 24Z")+L("M60 24V44M50 27Q43 36 43 50M70 27Q77 36 77 50M55 26Q50 34 50 46M65 26Q70 34 70 46",.7)+H(72,28,6,1.6,2.8,2.6,6,.6)
+  +G("translate(41 40) scale(.8)",S("red","M0 0C-7-7-15-4-12 2C-16 7-8 12-2 7C3 13 11 9 8 3C12-3 6-9 0 0Z")+L("M-3 2Q0-3 4 2Q1 6-3 2Z",.9))+S("leaf","M36 47C30 47 27 51 27 55C32 56 36 52 36 47Z")
+  +cheeks(12.6,76.6,4.8)+eyes(67.4,8.6,3)+L("M46.2 58.4Q50.8 53.8 55.6 56.4M73.8 58.4Q69.2 53.8 64.4 56.4",1.4)+L("M60 68.6C60.8 72 62.8 74 61.8 75.8Q60.4 77 58.6 76.2",1.1)
+  +P("pmo","M55 82.4Q57.8 80 60 81.4Q62.2 80 65 82.4Q63.6 87.6 60 87.6T55 82.4Z")+L("M50.4 81Q52.4 82.6 51.6 84.8M69.6 81Q67.6 82.6 68.4 84.8M57.8 91.2h.1M62.2 91.2h.1",1.1)
+  +S2("white","M52 99C42 101 33 106 31 113C35 117 39 116 41 113C43 119 48 120 50 116C53 121 58 121 60 118V110Z")+L("M36 111Q46 108 56 111M84 111Q74 108 64 111",.6)+S("gold","M56.6 117.4A3.4 4 0 1 0 63.4 117.4A3.4 4 0 1 0 56.6 117.4Z");
  const label={scrooge:"a sharp old man in a nightcap, with frosty eyebrows and thin lips",marley:"a pale ghost, a kerchief bound about its head and chin, a chain across its chest",fred:"a laughing young man with a red muffler, holly in his buttonhole",bob:"a thin man in a tall hat and a long white comforter",
   mrsc:"a woman in a white cap with red ribbons",tim:"a small boy in a cap, with a crutch",fan:"a laughing little girl in a travelling bonnet",fezziwig:"a stout old man in a Welsh wig, laughing",belle:"a young woman in a mourning-dress, a tear on her cheek",
   past:"a child-like spirit with long white hair and a jet of light from its head",present:"a smiling giant with brown curls and a holly wreath",future:"a black hood with no face, one hand held out",children:"two ragged, scowling children under a robe",
   collectors:"two portly gentlemen with a book for subscriptions",joe:"a grey-haired old man smoking a pipe",charwoman:"a grinning woman in a mob cap, a bundle on her shoulder",businessman:"a stout man in a tall hat, with a very large chin",
+  dick:"a laughing young man in a waistcoat and a red neckerchief",martha:"a smiling young woman in a plain bonnet and shawl",boy:"a grinning boy in a cap and a large white collar",niece:"a pretty young woman with ringlets, a surprised look and dimples",
   husband:"a cheerful man with side-whiskers, holding a present",caroline:"a young man with a careworn face"};
  /* a hat or a pointing hand may break out over the top half of the frame; the robe that shelters the two children stays inside it */
  const LOW="M-10-14H132V75H113.6A53.6 68.6 0 0 1 6.4 75H-10V-14Z",ALL="M6.4 75A53.6 68.6 0 0 1 113.6 75A53.6 68.6 0 0 1 6.4 75Z";

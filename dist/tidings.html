@@ -5174,6 +5174,12 @@ html[data-calm] :is(.ay-sm,.ay-p){animation:none!important}@media (prefers-reduc
 @media (min-width:1000px){.ay-to{display:none}.ay{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.ay-side{position:sticky;top:84px}}
 .ay-b{display:grid;gap:24px}.ay-b svg{display:block;width:100%;height:auto}@media (min-width:900px){.ay-b{grid-template-columns:1.05fr 1fr;align-items:start}}
 
+/* Round thirty-three: a scene beside each entry in Strike a balance, and choosing a stave in True or false */
+.bc-e1{display:grid;grid-template-columns:minmax(120px,36%) minmax(0,1fr);gap:8px 16px;align-items:start;margin:0 0 12px}.bc-e1>:only-child{grid-column:1/-1}
+.bc-e1 .gt-sl{margin:3px 0 0;max-width:none;width:100%}.bc-e1 .gt-sl figcaption:empty{display:none}.bc-e1 .bc-line{margin:2px 0 6px}
+.tf-top{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:0 0 12px}.tf-top>.row{margin:0}.tf-top .qfc-r{grid-template-columns:auto minmax(0,1fr);align-items:center;min-width:0}.tf-top .qfc-l{padding-top:0}.tf-n{margin:0}
+@media (max-width:640px){.tf-top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5914,10 +5920,49 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   +L("M60 65.6C61.6 70 64 73.6 63.4 76Q61.4 78 58.6 76.8",1.2)+L("M53.6 84.4Q60 88.4 66.4 84.4",1.4)
   +S("cloth","M42 101C50 108 70 108 78 101C83 105 82 113 76 116L62 126H58L44 116C38 113 37 105 42 101Z")+L("M44 110Q52 116 58 125M76 110Q68 116 62 125M46 104Q60 112 74 104",.7);
 
+ /* four people who tell a moment in Another pair of eyes. Dick Wilkins: a fellow apprentice in his waistcoat and shirt-sleeves, a tuft of hair that will not lie down */
+ B.dick=()=>body("white",104,45)+H(20,132,7,2.6,-2.6,3,14,-1)+S2("green","M46 102C38 106 34 114 34 124C36 138 38 148 38 156H60V128C54 120 48 112 46 102Z")+L("M60 128V156",.9)+C("pb",63.6,136,2)+C("pb",63.6,148,2)+H(40,122,6,1.2,5,8,-1.6,0)
+  +S("skin","M51 88H69V102L60 112L51 102Z")+H(66,96,5,-.6,3,-6,.6,0)
+  +S2("skin","M41 64C35 61 33 70 37 75C39 78 42 76 43 72Z")
+  +S("skin","M41 56C39 78 48 96 60 96S81 78 79 56C78 44 70 40 60 40S42 44 41 56Z")+shade(78.8,62,66,94,5,11,7)
+  +S("hair2","M38 62C33 46 38 31 50 28C49 24 51 18 57 15C56 20 58 23 61 26C64 22 69 20 73 21C70 23 69 26 70 28C80 31 87 46 82 62C80 56 78 50 74 45C69 50 63 45 59 49C54 45 50 50 46 46C42 51 40 56 38 62Z")+L("M50 28Q44 34 43 46M57 26Q54 34 56 45M67 28Q68 36 67 46M75 33Q77 40 77 48",.7)+H(72,31,6,1.7,2.8,3,6,.6)
+  +cheeks(12.6,77,5)+eyes(66.6,8.4,2.6)+L("M46.8 59.6Q50.8 55.8 55.4 57.4M73.2 58.4Q69 54.6 64.6 56.6",1.6)+L("M60.4 68.4Q64 72.4 60.6 74.4",1.2)
+  +grin("M50.6 80.6Q60 84.4 69.4 80.6Q68 90.6 60 90.6T50.6 80.6Z","M52.6 81.8Q60 84.6 67.4 81.8L66.8 84Q60 86.6 53.2 84Z")
+  +S("red","M45 101C52 107 68 107 75 101C80 105 79 112 74 114C65 117 55 117 46 114C41 112 40 105 45 101Z")+S("red","M58 113L49 128L58 126L62 132L66 113Z")+L("M48 108Q60 113 72 108",.7);
+ /* Martha Cratchit: the eldest girl, home late from the milliner's; a plain bonnet, a shawl pinned across */
+ B.martha=()=>S("blue","M14 156C14 134 26 118 44 110H76C94 118 106 134 106 156Z")
+  +S("green2","M60 18C36 18 25 38 28 62C30 80 40 94 50 100H70C80 94 90 80 92 62C95 38 84 18 60 18Z")+L("M60 18V28M43 23L48 33M31 38L40 43M27 56L36 57M30 74L39 70M77 23L72 33M89 38L80 43M93 56L84 57M90 74L81 70",.7)+H(82,42,8,.7,4.6,6.4,1,0)
+  +F("black2","M60 28C43 28 35 43 37 62C38 78 45 89 53 95H67C75 89 82 78 83 62C85 43 77 28 60 28Z")
+  +F("hair","M60 34C45 34 38 46 40 62C41 72 43 78 46 82H74C77 78 79 72 80 62C82 46 75 34 60 34Z")
+  +F("skin","M43 66C42 83 50 95 60 95S78 83 77 66C75 56 68 50 60 43C52 50 45 56 43 66Z")+L("M60 35V43M46 58Q50 50 57 46M74 58Q70 50 63 46M43 50Q48 42 56 38M77 50Q72 42 64 38",.7)+shade(76.6,70,66,93,3.8,10,6.6)
+  +cheeks(12,80,4.8)+eyes(70.6,8.2,2.5)+L("M47 65Q50.8 61.4 55.6 63M73 65Q69.2 61.4 64.4 63",1.4)+L("M60 71.6C61 75 63.4 77 62.2 78.8Q60.8 80 59 79",1.1)+L("M53 85.4Q60 91.4 67 85.4",1.5)+L("M51.6 84.4Q53 84.8 53.4 86.4M68.4 84.4Q67 84.8 66.6 86.4",.9)
+  +S("gold","M60 103C51 95 41 98 42 105C43 112 53 111 60 106C67 111 77 112 78 105C79 98 69 95 60 103Z")+S("gold","M59 106C55 113 51 119 49 128L56 125L59 130C61 121 62 114 61 107Z")
+  +S2("plum2","M44 104C30 110 18 124 14 146L30 156H48C54 146 58 138 60 130C52 122 46 114 44 104Z")+L("M44 112Q32 122 28 152M50 122Q42 134 40 156M76 112Q88 122 92 152M70 122Q78 134 80 156",.7)+H(24,128,6,1.4,4.4,8,2,0)+S("gold","M56 131A4 4 0 1 0 64 131A4 4 0 1 0 56 131Z");
+ /* the boy under the window on Christmas morning: Sunday clothes, a cap with a peak, a collar too big for him */
+ B.boy=()=>G("translate(0 -2)",body("blue",118,38)+H(26,142,7,2.6,-2.8,2,12,-1)+L("M60 126V158",.9)+C("pb",65,134,2.2)+C("pb",65,146,2.2)
+  +S2("skin","M38 78C32 75 30 84 34 89C36 92 40 90 41 86Z")
+  +S("skin","M37 72C36 92 46 107 60 107S84 92 83 72C82 60 72 56 60 56S38 60 37 72Z")+shade(83,80,68,105,4.6,11,7)
+  +S2("hair","M36 70C36 78 38 84 41 88C43 82 44 76 48 71Z")
+  +cheeks(14.2,90,5.4)+[[-16,85],[-12,86.4],[12,86.4],[16,85]].map(([x,y])=>C("pi",60+x,y,.6)).join("")+eyes(80.6,9.4,2.9)+L("M45.4 73.6Q49.6 69.4 54.6 71.4M74.6 73.6Q70.4 69.4 65.4 71.4",1.5)
+  +L("M60.4 84Q63.6 87 60 88.6",1.2)+grin("M50 94Q60 98 70 94Q68.6 104 60 104T50 94Z","M52 95.2Q60 98.4 68 95.2L67.4 97.6Q60 100.6 52.6 97.6Z")+L("M60 97.4V100",1.6)
+  +S("plum","M32 62C26 44 38 34 60 34S94 44 88 62C72 54 48 54 32 62Z")+L("M60 34Q46 40 42 57M60 34Q74 40 78 57M60 34V54",.8)+C("pb",60,34,2.8)+H(74,39,8,1.8,2.2,3,8,.6)+S("black","M32 64C46 55 74 55 88 64C88 70 78 68 60 68S32 70 32 64Z")
+  +S("white","M58 108C46 104 34 108 30 116C36 126 50 128 60 120ZM62 108C74 104 86 108 90 116C84 126 70 128 60 120Z")+L("M36 116Q48 120 57 114M84 116Q72 120 63 114",.6)
+  +S("red","M58 118C50 112 42 115 43 121C45 127 54 125 60 121ZM62 118C70 112 78 115 77 121C75 127 66 125 60 121Z")+S("red","M56.4 115.6H63.6V124H56.4Z"));
+ /* Fred's wife: “a dimpled, surprised-looking, capital face”, little dots about her chin, ringlets, a lace tucker */
+ B.niece=()=>body("blue",106,42)+H(24,128,8,2.6,-2.4,2,14,-1)
+  +S2("fair","M42 44C32 46 27 56 31 63C25 68 28 76 33 78C28 83 31 91 37 92C35 97 39 103 45 101C49 96 46 90 47 86C50 80 45 75 46 70C48 62 46 54 48 50Z")+L("M38 52Q43 58 37 64M34 66Q42 70 37 78M36 81Q43 84 40 92M82 52Q77 58 83 64M86 66Q78 70 83 78M84 81Q77 84 80 92",.8)
+  +S("skin","M52 88H68V103L60 110L52 103Z")+H(66,94,5,-.6,3,-6,.6,0)
+  +S("skin","M42 60C41 80 50 94 60 94S79 80 78 60C77 48 70 43 60 43S43 48 42 60Z")+shade(78,66,66,92,4.4,11,6.6)
+  +S("fair","M60 24C41 24 34 38 40 58C44 52 50 46 60 44C70 46 76 52 80 58C86 38 79 24 60 24Z")+L("M60 24V44M50 27Q43 36 43 50M70 27Q77 36 77 50M55 26Q50 34 50 46M65 26Q70 34 70 46",.7)+H(72,28,6,1.6,2.8,2.6,6,.6)
+  +G("translate(41 40) scale(.8)",S("red","M0 0C-7-7-15-4-12 2C-16 7-8 12-2 7C3 13 11 9 8 3C12-3 6-9 0 0Z")+L("M-3 2Q0-3 4 2Q1 6-3 2Z",.9))+S("leaf","M36 47C30 47 27 51 27 55C32 56 36 52 36 47Z")
+  +cheeks(12.6,76.6,4.8)+eyes(67.4,8.6,3)+L("M46.2 58.4Q50.8 53.8 55.6 56.4M73.8 58.4Q69.2 53.8 64.4 56.4",1.4)+L("M60 68.6C60.8 72 62.8 74 61.8 75.8Q60.4 77 58.6 76.2",1.1)
+  +P("pmo","M55 82.4Q57.8 80 60 81.4Q62.2 80 65 82.4Q63.6 87.6 60 87.6T55 82.4Z")+L("M50.4 81Q52.4 82.6 51.6 84.8M69.6 81Q67.6 82.6 68.4 84.8M57.8 91.2h.1M62.2 91.2h.1",1.1)
+  +S2("white","M52 99C42 101 33 106 31 113C35 117 39 116 41 113C43 119 48 120 50 116C53 121 58 121 60 118V110Z")+L("M36 111Q46 108 56 111M84 111Q74 108 64 111",.6)+S("gold","M56.6 117.4A3.4 4 0 1 0 63.4 117.4A3.4 4 0 1 0 56.6 117.4Z");
  const label={scrooge:"a sharp old man in a nightcap, with frosty eyebrows and thin lips",marley:"a pale ghost, a kerchief bound about its head and chin, a chain across its chest",fred:"a laughing young man with a red muffler, holly in his buttonhole",bob:"a thin man in a tall hat and a long white comforter",
   mrsc:"a woman in a white cap with red ribbons",tim:"a small boy in a cap, with a crutch",fan:"a laughing little girl in a travelling bonnet",fezziwig:"a stout old man in a Welsh wig, laughing",belle:"a young woman in a mourning-dress, a tear on her cheek",
   past:"a child-like spirit with long white hair and a jet of light from its head",present:"a smiling giant with brown curls and a holly wreath",future:"a black hood with no face, one hand held out",children:"two ragged, scowling children under a robe",
   collectors:"two portly gentlemen with a book for subscriptions",joe:"a grey-haired old man smoking a pipe",charwoman:"a grinning woman in a mob cap, a bundle on her shoulder",businessman:"a stout man in a tall hat, with a very large chin",
+  dick:"a laughing young man in a waistcoat and a red neckerchief",martha:"a smiling young woman in a plain bonnet and shawl",boy:"a grinning boy in a cap and a large white collar",niece:"a pretty young woman with ringlets, a surprised look and dimples",
   husband:"a cheerful man with side-whiskers, holding a present",caroline:"a young man with a careworn face"};
  /* a hat or a pointing hand may break out over the top half of the frame; the robe that shelters the two children stays inside it */
  const LOW="M-10-14H132V75H113.6A53.6 68.6 0 0 1 6.4 75H-10V-14Z",ALL="M6.4 75A53.6 68.6 0 0 1 113.6 75A53.6 68.6 0 0 1 6.4 75Z";
@@ -7820,7 +7865,39 @@ const BALANCE=[
  {q:"q56",side:"a",t:"Fred talks. This Spirit will not say a word, and its silence is what makes Scrooge think for himself."},
  {q:"q74",side:"f",t:"There is a door to knock on because Fred went on asking, year after year."},
  {q:"q37",side:"e",t:"The Spirit calls Scrooge by his name and tells him to come in. It sounds a good deal like Fred."}],
- bal:"Although it takes the Spirits to make Scrooge want to change, Fred gives him somewhere to go when he has."}
+ bal:"Although it takes the Spirits to make Scrooge want to change, Fred gives him somewhere to go when he has."},
+{id:"choice",say:"The Spirits leave Scrooge no choice.",th:"T",e:[
+ {q:"q21",side:"f",t:"The Ghost has decided what is good for him. Nobody asked Scrooge whether he wanted it."},
+ {q:"q56",side:"f",t:"He asks questions and gets a pointing hand. All that he can do is follow it."},
+ {q:"q20",side:"e",t:"Scrooge tries to put the light out, so he can resist. But he fails, and the light shines on without his leave."},
+ {q:"q66",side:"a",t:"He has worked this out by himself. If a life can take another course, somebody has to choose it."},
+ {q:"q68",side:"a",t:"‘I will’ is a promise. The Spirits can frighten him, but they cannot make it or keep it for him."},
+ {q:"q75",side:"a",t:"The Spirits have gone. Nobody is watching when he raises Bob’s pay."}],
+ bal:"The Spirits choose what Scrooge has to look at, but what he does about it is up to him, and Dickens lets them disappear so that we can see him decide."},
+{id:"anger",say:"Dickens is more angry with the rich than sorry for the poor.",th:"R",e:[
+ {q:"q52",side:"f",t:"The Spirit throws Scrooge’s own words back at him. The scene ends on the insult and not on the children."},
+ {q:"q45",side:"f",t:"Scrooge asks about Tim out of pity, and gets an angry answer. The Spirit is not going to let him off."},
+ {q:"q49",side:"e",t:"The five words make us pity the children and fear them. Whoever let them become like this ought to be ashamed."},
+ {q:"q44",side:"a",t:"There is no anger here. A small object is left behind, and we are asked to imagine who is missing."},
+ {q:"q64",side:"a",t:"Bob asks for nothing and blames nobody. We are left alone with his grief."},
+ {q:"q48",side:"a",t:"The Spirit finds riches beside poor people. Dickens shows what they have as well as what they lack."}],
+ bal:"Dickens uses pity to make his anger work: we have to love Tiny Tim before we can be angry with anybody who talks about “surplus population”."},
+{id:"cash",say:"This is a story about money more than a story about Christmas.",th:"G",e:[
+ {q:"q32",side:"f",t:"Belle says what has gone wrong, and it is Gain. Christmas is not mentioned."},
+ {q:"q14",side:"f",t:"The first ghost is wrapped in the tools of business. The warning is about how he earned his living."},
+ {q:"q39",side:"f",t:"The narrator tells us to the shilling what Bob takes home, and makes a joke of it so that we remember."},
+ {q:"q73",side:"e",t:"It is a gift made at Christmas, but Scrooge talks about it as a debt."},
+ {q:"q08",side:"a",t:"Fred says that Christmas has never put gold in his pocket, and that it has done him good all the same."},
+ {q:"q79",side:"a",t:"The last thing we are told about Scrooge is not what he gave away. It is how he kept Christmas."}],
+ bal:"Christmas is the day on which Dickens asks his question, and the question is about money: what do people who have it owe to people who do not?"},
+{id:"boy",say:"Scrooge’s childhood explains the man he becomes.",th:"F",e:[
+ {q:"q22",side:"f",t:"He learned early that nobody was coming for him. The man who wants to be left alone was first a boy who was left."},
+ {q:"q26",side:"f",t:"Father is kinder ‘than he used to be’. Two words tell us what home was like before."},
+ {q:"q23",side:"e",t:"Scrooge pities the boy, so he can see a link. But he is crying for a child who could have grown up differently."},
+ {q:"q28",side:"a",t:"After the school came Fezziwig, who was as good as a father to him. He knew what kindness was."},
+ {q:"q31",side:"a",t:"Belle says that the idol displaced her. He was a grown man by then, and it was his choice."},
+ {q:"q29",side:"a",t:"He can explain exactly what a good master does. He had not forgotten it. He had stopped doing it."}],
+ bal:"His childhood explains why Scrooge is afraid of being poor and alone, but Fezziwig and Belle both offered him something better, so it does not excuse him."}
 ];
 const FADE=[
 {id:"zoom",t:"Zoom in on a word",d:"Choose one word and say what it does.",goes:[
@@ -8920,7 +8997,31 @@ ways:[
 {k:"fold",t:"Marley wishes he had looked up at “that blessed Star which led the Wise Men to a poor abode”. Readers who knew the Christmas story would see that he means his own life: he had the light too, and he never let it lead him to a poor home.",why:"The fact is what makes the image work, so it belongs inside the explanation."},
 {k:"bolt",t:"Marley mentions “that blessed Star”. Most people in Victorian England went to church.",why:"The second sentence is a claim about church, not about Marley."},
 {k:"vague",t:"Marley mentions “that blessed Star” because religion was a big thing back then.",why:"‘A big thing’ says nothing a reader could check or use."}],
-now:"Tiny Tim hopes people in church will think of the man “who made lame beggars walk, and blind men see”. Fold the same knowledge into a sentence about Tim."}
+now:"Tiny Tim hopes people in church will think of the man “who made lame beggars walk, and blind men see”. Fold the same knowledge into a sentence about Tim."},
+{id:"ragged",m:"3.6",ctx:"c-ragged",focus:"The writing on the boy’s brow",fact:"Ragged schools were free schools for the poorest children. Dickens had visited one in London in 1843.",
+ways:[
+{k:"bolt",t:"The Spirit says that Ignorance has “Doom” written on his brow. There were ragged schools in London in the 1840s.",why:"Both are true. The reader has to guess what one has to do with the other."},
+{k:"vague",t:"The boy is called Ignorance because children did not go to school in those days.",why:"Some did, and some went to the ragged schools. ‘In those days’ is a sign that no fact is coming."},
+{k:"fold",t:"“Doom, unless the writing be erased” suggests that the danger can be removed by teaching. Dickens had seen a ragged school for himself in 1843, so when he chooses Ignorance as the child to fear most he is asking his readers to pay for schools as well as dinners.",why:"The fact explains why it is Ignorance, and why the writing can be rubbed out."}],
+now:"Scrooge asks whether the children have no refuge. Fold in the fact to explain what kind of help Dickens thinks they need."},
+{id:"labels",m:"2.2",ctx:"c-childhood",focus:"The boy in the schoolroom",fact:"As a boy, Dickens was sent to work in a blacking warehouse while his father was in prison for debt.",
+ways:[
+{k:"vague",t:"Scrooge is lonely at school because Dickens had a hard life.",why:"It says that the writer’s life caused the scene, and does not say which part of his life or how."},
+{k:"fold",t:"The narrator calls him “a solitary child, neglected by his friends”, and the words are gentle. Dickens knew what it was to be a boy whose family could not look after him, which may be why he lets us pity Scrooge here before he asks us to forgive him.",why:"It uses ‘may’, and the fact explains the tone of the words. It does not claim that Scrooge is Dickens."},
+{k:"bolt",t:"Scrooge is “a solitary child, neglected by his friends”. Dickens pasted labels on pots of blacking when he was a boy.",why:"The labels are a good detail, but nothing in the sentence needs them."}],
+now:"Caroline’s family are relieved when a “merciless” creditor dies. Fold the same fact into a sentence about debt."},
+{id:"knock",m:"1.4",ctx:"c-ghost",focus:"Marley’s face in the knocker",fact:"Ghost stories were a favourite thing to read and tell at Christmas.",
+ways:[
+{k:"fold",t:"Dickens’s readers enjoyed a ghost story at Christmas, so the face in the knocker gives them just what they came for. The joke about “a bad lobster in a dark cellar” keeps it fun, and by the time Marley starts to talk about business they are already listening.",why:"The fact explains how Dickens gets a serious message past readers who wanted to be entertained."},
+{k:"bolt",t:"Marley’s face has “a dismal light about it”. Ghost stories were popular at Christmas in Victorian times.",why:"The fact is right, and it is only one step away. Say what the popularity lets Dickens do."},
+{k:"vague",t:"Dickens puts a ghost in the story because Victorians were very superstitious.",why:"It is a guess about millions of people. It makes them sound silly, and explains nothing about Marley."}],
+now:"The preface hopes that the book will haunt its readers “pleasantly”. Fold in the fact to explain that odd pair of ideas."},
+{id:"price",m:"5.3",ctx:"c-publish",focus:"Who the book is talking to",fact:"The first copies cost five shillings, which was a third of what Bob earns in a week.",
+ways:[
+{k:"bolt",t:"Scrooge gives the collector “A great many back-payments”. The book came out on 19 December 1843.",why:"A correct date is not yet an idea. What does the date change about the line?"},
+{k:"vague",t:"Scrooge gives money to the collector because rich Victorians were starting to be kinder.",why:"There is no fact here, and a reader could ask for proof."},
+{k:"fold",t:"Scrooge calls his gift “back-payments”, as though the poor had been owed it all along. At five shillings the book was too dear for a clerk like Bob, so the people reading that word were people with money, and Dickens may be sending them the bill.",why:"The fact tells us who was listening, and that makes the word sharper."}],
+now:"Marley says that “Mankind was my business.” Fold in the fact to show why those readers might have felt uncomfortable."}
 ];
 
 /* FOLLOW: words to follow through the whole text (#word.<id>). forms: every form that counts. see: what the count shows, with {1} to {5}
@@ -9078,7 +9179,39 @@ const TRUEFALSE=[
 {s:"Fred’s guests play a game in which the answer is Scrooge.",a:true,why:"It is Yes and No. The answer is “a disagreeable animal, a savage animal”, who lives in London.",m:"3.5"},
 {s:"The businessmen are upset to hear that Scrooge is dead.",a:false,why:"They joke about it. One would go to the funeral “if a lunch is provided”.",m:"4.2"},
 {s:"Caroline and her husband are relieved when their creditor dies.",a:true,why:"The only feeling the Spirit can show him, caused by this death, “was one of pleasure”.",m:"4.5"},
-{s:"Scrooge has slept through Christmas Day.",a:false,why:"The boy in the street tells him that it is Christmas Day. The Spirits did it “all in one night”.",m:"5.2"}];
+{s:"Scrooge has slept through Christmas Day.",a:false,why:"The boy in the street tells him that it is Christmas Day. The Spirits did it “all in one night”.",m:"5.2"},
+{s:"The story begins on Christmas Day.",a:false,why:"It begins the day before, “on Christmas Eve”, with Scrooge busy in his counting-house.",m:"1.1"},
+{s:"Bob works in the same room as Scrooge.",a:false,why:"He is in “a dismal little cell beyond, a sort of tank”. Scrooge leaves his own door open to keep an eye on him.",m:"1.1"},
+{s:"Scrooge sometimes answers to the name of Marley.",a:true,why:"The old name is still over the door, and “he answered to both names. It was all the same to him.”",m:"1.1"},
+{s:"‘Humbug’ is an old word for a mean person.",a:false,why:"It means a trick, or nonsense. Scrooge is saying that other people’s happiness at Christmas is a fraud.",m:"1.2"},
+{s:"Fred visits his uncle to ask for money.",a:false,why:"“I want nothing from you; I ask nothing of you; why cannot we be friends?” he says.",m:"1.2"},
+{s:"Scrooge tries to believe that Marley’s ghost is something he has eaten.",a:true,why:"It may be “an undigested bit of beef, a blot of mustard, a crumb of cheese”. He makes jokes because he is frightened.",m:"1.5"},
+{s:"Marley’s ghost has come to punish Scrooge.",a:false,why:"He has come to warn him: “you have yet a chance and hope of escaping my fate”.",m:"1.5"},
+{s:"The phantoms outside the window are miserable because they can no longer help anybody.",a:true,why:"“they sought to interfere, for good, in human matters, and had lost the power for ever”.",m:"1.6"},
+{s:"The narrator speaks to us as ‘I’.",a:true,why:"He says that he is “standing in the spirit at your elbow”.",m:"2.1"},
+{s:"The young Scrooge is left at school when the other boys go home.",a:true,why:"“all the other boys had gone home for the jolly holidays”.",m:"2.2"},
+{s:"Fan is Scrooge’s older sister.",a:false,why:"She is “much younger than the boy”, and has to stand on tiptoe to hug him.",m:"2.3"},
+{s:"Fezziwig’s ball costs a great deal of money.",a:false,why:"The Ghost says that he spent “but a few pounds of your mortal money”. That is why it matters: kindness is cheap.",m:"2.4"},
+{s:"Scrooge is the one who breaks off the engagement.",a:false,why:"Belle does it. “I release you,” she says, “for the love of him you once were.”",m:"2.5"},
+{s:"Scrooge goes with the second Spirit more willingly than with the first.",a:true,why:"“To-night, if you have aught to teach me, let me profit by it.” He is changing already, halfway through the book.",m:"3.1"},
+{s:"The Ghost of Christmas Present carries a sword.",a:false,why:"He wears an old scabbard, but “no sword was in it, and the ancient sheath was eaten up with rust”. He stands for peace.",m:"3.1"},
+{s:"The Spirit gives most to the poorest dinners.",a:true,why:"Scrooge asks why. “Because it needs it most,” says the Spirit.",m:"3.2"},
+{s:"One of the Cratchits says that the pudding is too small.",a:false,why:"“nobody said or thought it was at all a small pudding for a large family”. They notice, and nobody says it.",m:"3.3"},
+{s:"Martha hides from her father as a joke, and then cannot bear to do it.",a:true,why:"She “came out prematurely from behind the closet door, and ran into his arms”.",m:"3.3"},
+{s:"Two men in a lighthouse wish each other a merry Christmas.",a:true,why:"The Spirit takes Scrooge out to sea to show him that even there people keep it, “in their can of grog”.",m:"3.4"},
+{s:"Fred has decided to give up on Scrooge.",a:false,why:"“I mean to give him the same chance every year, whether he likes it or not, for I pity him.”",m:"3.5"},
+{s:"The Ghost of Christmas Present lives for one night only.",a:true,why:"“My life upon this globe, is very brief,” it says. “It ends to-night.” Its hair has turned grey.",m:"3.6"},
+{s:"Scrooge is afraid of the last Spirit, and thanks it as well.",a:true,why:"“I know your purpose is to do me good,” he says, and he goes “with a thankful heart”.",m:"4.1"},
+{s:"Scrooge knows at once that the dead man is himself.",a:false,why:"Beside the bed he says, “The case of this unhappy man might be my own.” He is sure only when he reads the name on the stone.",m:"4.2"},
+{s:"Three people bring the dead man’s things to old Joe’s shop.",a:true,why:"They are the charwoman, the laundress and the undertaker’s man, and they laugh when they find each other there.",m:"4.3"},
+{s:"The gravestone tells Scrooge when he is going to die.",a:false,why:"It has only his name, “Ebenezer Scrooge”. He does not know how long he has.",m:"4.7"},
+{s:"The Spirits visit Scrooge on three nights, but he wakes and finds that only one has passed.",a:true,why:"“The Spirits have done it all in one night. They can do anything they like.”",m:"5.1"},
+{s:"Scrooge offers the boy more money if he comes back quickly.",a:true,why:"A shilling for coming back, and “half-a-crown” for doing it in less than five minutes. He has begun to enjoy spending.",m:"5.2"},
+{s:"Fred needs to be persuaded before he lets his uncle in.",a:false,why:"“Let him in! It is a mercy he didn’t shake his arm off.”",m:"5.4"},
+{s:"Scrooge pretends to be angry when Bob comes in late.",a:true,why:"He growls “in his accustomed voice, as near as he could feign it”. ‘Feign’ means pretend.",m:"5.5"},
+{s:"The Spirits come back to see how Scrooge is getting on.",a:false,why:"“He had no further intercourse with Spirits”. He has to keep his promise by himself.",m:"5.6"},
+{s:"Everybody admires the new Scrooge.",a:false,why:"“Some people laughed to see the alteration in him, but he let them laugh”. Being laughed at no longer hurts him.",m:"5.6"},
+{s:"The last words of the book are Tiny Tim’s.",a:true,why:"“God bless Us, Every One!” Dickens gives the ending to the poorest and smallest person in it.",m:"5.6"}];
 
 /* The glossary (TERMS). Ids are what QUOTES[].ex.method uses. g groups them on the Glossary page.
    eg is a bank quote id; use is a sentence using the term about that line. */
@@ -12837,7 +12970,23 @@ const EYES=[
   {t:"He said that one more sound from me would cost me my place.",p:"you’ll keep your Christmas by losing your situation!"},
   {t:"I thought of giving notice that night, but there was Tim to think of.",made:"We are never told what Bob thinks here. Later he smiles “faintly”, and Dickens leaves the rest to us."}],
  ask:"Why might Dickens let Bob clap, and then give him almost nothing to say?",own:"Fred, on the way down the street afterwards"},
-{m:"2.4",who:"",name:"Dick Wilkins",at:"Scrooge’s fellow apprentice, on Christmas Eve",
+{m:"1.3",who:"collectors",name:"The gentleman with the list",at:"in Scrooge’s office, with a pen in his hand",
+ s:[{t:"I asked which of the partners I was talking to, and learned that the other had been dead seven years.",p:"He died seven years ago, this very night."},
+  {t:"I had my pen ready to write down what he would give.",p:"taking up a pen"},
+  {t:"He asked me about the prisons, and I thought at first that he was worried about the people in them.",made:"The gentleman only answers, “Plenty of prisons,” and lays the pen down again. Dickens leaves us to guess how much he has understood."},
+  {t:"I told him I wished I could say that the workhouses had closed.",p:"I wish I could say they were not."},
+  {t:"When he said ‘Nothing!’ I supposed that he wanted to give without being named.",p:"You wish to be anonymous?"},
+  {t:"Out in the street, my friend said that we should never come back.",made:"We hear only that “the gentlemen withdrew”. In Stave 5 one of them listens to Scrooge again, so they cannot have given up on him entirely."}],
+ ask:"The gentleman never loses his temper. Why might Dickens leave it to the readers to be angry?",own:"Bob, who has just let them in"},
+{m:"2.3",who:"fan",name:"Little Fan",at:"at the school, with a coach waiting outside",
+ s:[{t:"I had to stand on tiptoe to hug him, because he had grown so much.",p:"stood on tiptoe to embrace him"},
+  {t:"I asked Father one night, when he was being gentle, whether Ebenezer could come home.",p:"I was not afraid to ask him once more if you might come home"},
+  {t:"It was the first time I had dared to ask.",made:"She says that she asked “once more”, so Father had refused before. It is a small word, and easy to miss."},
+  {t:"He sent me in a coach to fetch my brother.",p:"sent me in a coach to bring you"},
+  {t:"The schoolmaster gave us wine and a piece of very heavy cake.",p:"a block of curiously heavy cake"},
+  {t:"On the way home Ebenezer told me how unhappy he had been.",made:"Dickens stops when the coach drives off. All we are told is that they went “right willingly”."}],
+ ask:"Fan is only in the story for a page. Why does the Ghost make sure that Scrooge remembers she had a child?",own:"The postboy, waiting with the horses"},
+{m:"2.4",who:"dick",name:"Dick Wilkins",at:"Scrooge’s fellow apprentice, on Christmas Eve",
  s:[{t:"He told us to stop work, and we had the shutters up before you could count to twelve.",p:"came back before you could have got to twelve"},
   {t:"Ebenezer would rather have stayed at his desk.",made:"The young Scrooge works as hard as Dick to clear the room. Watching him, the old Scrooge “remembered everything, enjoyed everything”."},
   {t:"We swept the floor and heaped up the fire until it looked like a ballroom.",p:"the floor was swept and watered, the lamps were trimmed, fuel was heaped upon the fire"},
@@ -12845,7 +12994,7 @@ const EYES=[
   {t:"When everybody had gone, we talked about how good he was to us.",p:"pouring out their hearts in praise of Fezziwig"},
   {t:"We added up what it must have cost him.",made:"The Ghost does the adding up: “He has spent but a few pounds of your mortal money”. The apprentices only say thank you."}],
  ask:"The Ghost calls the apprentices “silly folks”. Why might it say something that Scrooge is bound to disagree with?",own:"Mrs Fezziwig, or the boy from over the way"},
-{m:"3.3",who:"",name:"Martha Cratchit",at:"home late from work on Christmas Day",
+{m:"3.3",who:"martha",name:"Martha Cratchit",at:"home late from work on Christmas Day",
  s:[{t:"We had work to finish last night and clearing up to do this morning.",p:"We’d a deal of work to finish up last night"},
   {t:"I had brought money home for the goose.",made:"Nobody says who paid for the goose. It would be easy to guess, but a guess is not evidence."},
   {t:"The little ones told me to hide from Father, so I did.",p:"Hide, Martha, hide!"},
@@ -12853,7 +13002,7 @@ const EYES=[
   {t:"He looked so sad that I came out before I was meant to.",p:"came out prematurely from behind the closet door"},
   {t:"All through dinner I had a feeling that somebody was watching us.",made:"Nobody in the house notices Scrooge or the Spirit. We see him watching, and they never do."}],
  ask:"Dickens gives this family a joke before he gives them a sorrow. What does the order do to us?",own:"Peter, in his father’s collar"},
-{m:"4.3",who:"",name:"The charwoman",at:"in old Joe’s shop, with a bundle",
+{m:"4.3",who:"charwoman",name:"The charwoman",at:"in old Joe’s shop, with a bundle",
  s:[{t:"I got there first. The other two turned up by chance.",p:"If we haven’t all three met here without meaning it!"},
   {t:"I had his bed-curtains, and the rings with them.",p:"rings and all, with him lying there"},
   {t:"I was sorry for him, dying like that.",made:"She calls him “a wicked old screw” and wishes it had been “a little heavier judgment”. She does see why he died alone."},
@@ -12861,14 +13010,22 @@ const EYES=[
   {t:"I told Joe whose things they were.",made:"Nobody in the shop says the dead man’s name. We have probably guessed it, and Scrooge will not."},
   {t:"If he had been kinder, somebody would have sat with him.",p:"he’d have had somebody to look after him when he was struck with Death"}],
  ask:"She steals from a dead man, and she also tells the truth about him. How far does Dickens want us to blame her?",own:"Old Joe, or the undertaker’s man"},
-{m:"5.2",who:"",name:"The boy in Sunday clothes",at:"in the street under Scrooge’s window",
+{m:"5.2",who:"boy",name:"The boy in Sunday clothes",at:"in the street under Scrooge’s window",
  s:[{t:"An old man shouted down to ask me what day it was.",p:"What’s to-day, my fine fellow?"},
   {t:"I knew him. He never gave anybody a penny.",made:"The boy gives no sign of knowing him. To the boy he is a cheerful old man at a window, and that may be the point."},
   {t:"I said that the big turkey was as big as me.",p:"What, the one as big as me?"},
   {t:"When he told me to go and buy it, I thought he was pulling my leg.",p:"Walk-er!"},
   {t:"He promised me half a crown if I was back in five minutes.",p:"Come back with him in less than five minutes and I’ll give you half-a-crown!"},
   {t:"I helped to carry the turkey to Camden Town.",made:"It was too big to carry. “You must have a cab,” Scrooge says, and he pays for that too."}],
- ask:"Why might the first person Scrooge talks to on Christmas morning be a child?",own:"The poulterer’s man, or the cab driver"}
+ ask:"Why might the first person Scrooge talks to on Christmas morning be a child?",own:"The poulterer’s man, or the cab driver"},
+{m:"5.4",who:"niece",name:"Fred’s wife",at:"in the dining-room, on a footstool in the corner",
+ s:[{t:"We were looking at the table to make sure that everything was right.",p:"like to see that everything is right"},
+  {t:"When a face came round the door, I jumped.",p:"how his niece by marriage started!"},
+  {t:"The girl had told us that a gentleman was coming up.",made:"Scrooge stops the girl and goes in by himself: “He knows me”. That is why everybody is so surprised."},
+  {t:"I had said only an hour before that I had no patience with him.",made:"She does say “I have no patience with him,” but on the Christmas Day that the Spirit shows, when Scrooge stays away. We never learn what she said on the day that he came."},
+  {t:"Fred was so glad that he nearly shook his uncle’s arm off.",p:"It is a mercy he didn’t shake his arm off."},
+  {t:"Five minutes later he might have lived with us for years.",p:"He was at home in five minutes."}],
+ ask:"Scrooge asks, “Will you let me in, Fred?” Why does Dickens make it a question?",own:"The girl who opened the front door"}
 ];
 const CRITICS=[
 {id:"thackeray",name:"William Makepeace Thackeray",what:"Novelist, soon to be Dickens’s rival",where:"Fraser’s Magazine",year:"1844",
@@ -15090,12 +15247,15 @@ function tfQ(x,ans,act,nextHTML,bare,hard){const t=tfOf(x),ok=ans===String(t.a),
 ACT.tfWhere=b=>{V.out={key:b.dataset.k,l:["m"]};rerender();const f=$("#main .choices button");if(f)f.focus({preventScroll:true})};
 VIEW_GAMES.tf=()=>{
   if(!TF_L.length)return `${gameHead("True or false","")}${empty("No statements yet")}`;
-  const st=gstate("tf",()=>({list:shuffle(TF_L.map((_,i)=>i)).filter(i=>!S.first||!TF_L[i].m||frAllowed(TF_L[i].m[0])).slice(0,12),i:0,score:0,ans:null,log:[]}));
+  /* one stave or the whole book (V.tfAt); a round takes statements nobody has answered yet before it repeats any */
+  const pool=TF_L.map((_,i)=>i).filter(i=>!S.first||!TF_L[i].m||frAllowed(TF_L[i].m[0])),at=V.tfAt||"",mine=at?pool.filter(i=>String(TF_L[i].m)[0]===at):pool,tried=pool.filter(i=>U.rc["tf."+i]).length;
+  const st=gstate("tf",()=>({list:shuffle(mine).sort((a,b)=>(U.rc["tf."+a]?1:0)-(U.rc["tf."+b]?1:0)).slice(0,12),i:0,score:0,ans:null,log:[]}));
   if(st.i>=st.list.length){return `${gameHead("True or false","")}${gtEnd({k:"tf",st,miss:gtMissed(st).map(x=>`<li><b>${rich(tfOf(TF_L[x]).s)}</b><span>${rich(tfOf(TF_L[x]).why)}</span></li>`)})}`}
   const i=st.list[st.i],t=tfOf(TF_L[i]);
-  return `${gameHead("True or false","Did it happen in the novella? If not, say humbug.")}${hardSeg("tf","True or false","Then say why")}<section class="panel flat">${gtTop(st)}${tfQ(TF_L[i],st.ans,"tfAns",gtNextBtn(st,"tfNext"),false,isHard("tf"))}</section>`};
+  return `${gameHead("True or false","Did it happen in the novella? If not, say humbug.")}<div class="tf-top">${hardSeg("tf","True or false","Then say why")}${qfcRow("From",[["","The whole book"]].concat([1,2,3,4,5].filter(n=>pool.some(i=>String(TF_L[i].m)[0]===String(n))).map(n=>[String(n),"Stave "+n])),at,"tfAt")}<p class="note tf-n">${tried?`You have tried ${tried} of ${pool.length}. `:`${pool.length} statements, twelve at a time. `}New ones come first.</p></div><section class="panel flat">${gtTop(st)}${tfQ(TF_L[i],st.ans,"tfAns",gtNextBtn(st,"tfNext"),false,isHard("tf"))}</section>`};
+ACT.tfAt=b=>{V.tfAt=b.dataset.k;delete GS.tf;const y=scrollY;rerender();scrollTo(0,y)};
 ACT.tfAns=b=>{const st=GS.tf;if(st.ans!=null)return;const i=st.list[st.i],ok=b.dataset.k===String(tfOf(TF_L[i]).a);st.ans=b.dataset.k;st.log.push(ok);if(gtFirst(st)){if(ok)st.score++;mark("tf."+i,ok)}rerender()};
-ACT.tfNext=()=>{const st=GS.tf;gtStep(st);if(st.i>=st.list.length){const p=nb("play.tf")||{};nbSet("play.tf",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
+ACT.tfNext=()=>{const st=GS.tf;gtStep(st);if(st.i>=st.list.length){const p=nb("play.tf")||{};nbSet("play.tf",{best:V.tfAt?p.best||0:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 /* ================= THE NEWER GAMES =================
    games.review (Review today) · games.gap (Fill the gap)
    games.grade (Guess the grade) · games.quiz (Which character are you?) · games.cards (Postcards).
@@ -16205,7 +16365,7 @@ WRITE_VIEWS.ledger=()=>{const L=BLC.filter(x=>!bcLate(x));if(!L.length)return `$
   <div class="bc"><div class="bc-now">
    <p class="bc-say">${esc(x.say)}</p>
    ${last?`<div class="bc-why" role="status"><p><b>${last.side==="e"?"This one could go on either page.":last.side===B[last.q]?"Yes, "+BC_S[last.side]+".":"You entered it "+BC_S[B[last.q]]+". It is easier to use "+BC_S[last.side]+"."}</b> ${rich(last.t)}</p>${last.side!=="e"&&last.side!==B[last.q]?`<div class="row"><button type="button" class="btn sm" data-act="bcMove" data-q="${last.q}">Move it across</button></div>`:""}</div>`:""}
-   ${cur?`<p class="note">Entry ${x.e.length-left.length+1} of ${x.e.length}</p><p class="bc-line">“${esc(QUOTE(cur.q).text)}”</p><p class="note">${esc(whoName(QUOTE(cur.q).who,QUOTE(cur.q)))}, ${actLabel(QUOTE(cur.q).act)}</p><div class="row"><button type="button" class="btn pri" data-act="bcPut" data-q="${cur.q}" data-s="f">For</button><button type="button" class="btn pri" data-act="bcPut" data-q="${cur.q}" data-s="a">Against</button></div>`
+   ${cur?`<div class="bc-e1">${gtSlide(partRef(cur.q),true,"",true)}<div><p class="note">Entry ${x.e.length-left.length+1} of ${x.e.length}</p><p class="bc-line">“${esc(QUOTE(cur.q).text)}”</p><p class="note">${esc(whoName(QUOTE(cur.q).who,QUOTE(cur.q)))}, ${actLabel(QUOTE(cur.q).act)}</p></div></div><div class="row"><button type="button" class="btn pri" data-act="bcPut" data-q="${cur.q}" data-s="f">For</button><button type="button" class="btn pri" data-act="bcPut" data-q="${cur.q}" data-s="a">Against</button></div>`
     :`<h3 class="lh">Strike the balance</h3><p>Which page is stronger? A page with more entries does not always win.</p>${ta("notes.ledger_text."+x.id,"Although …, …",3,"Your judgement on the claim, in one sentence")}
      <details class="fold"><summary>One way to strike it</summary><div class="fold-body"><p>${rich(x.bal)}</p><p class="note">“Although” lets you admit the other page and still come down on one side.</p></div></details>
      <div class="row">${n<L.length-1?`<button type="button" class="btn pri" data-act="bcGo" data-id="${L[n+1].id}">Next claim</button>`:""}<button type="button" class="btn" data-act="bcClear">Empty the ledger</button></div>`}</div>
