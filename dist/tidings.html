@@ -2388,7 +2388,7 @@ dialog#edlg{border-top:1px solid var(--rule)}
 .head>.kick{font-style:normal!important;font-variant:small-caps;letter-spacing:.14em;font-size:1rem;color:var(--red)}
 .head .h2::first-letter{color:var(--red);font-style:normal}
 .head.has-ph .h2::first-letter{color:inherit}
-.head .ini{display:inline-grid;place-items:center;width:1.28em;height:1.24em;margin:0 .12em 0 0;vertical-align:-.12em;font-size:.8em;padding-top:.04em;line-height:1;color:var(--red);border:1px solid var(--red);box-shadow:inset 0 0 0 3px var(--paper,#f6f0e2),inset 0 0 0 4px color-mix(in srgb,var(--red) 55%,transparent);background:repeating-linear-gradient(-45deg,transparent 0 3px,color-mix(in srgb,var(--red) 10%,transparent) 3px 4px)}
+.head .ini{display:inline-grid;place-items:center;width:1.28em;height:1.24em;margin:0 .12em 0 0;vertical-align:baseline;font-size:.8em;line-height:1;color:var(--red);border:1px solid var(--red);box-shadow:inset 0 0 0 3px var(--paper,#f6f0e2),inset 0 0 0 4px color-mix(in srgb,var(--red) 55%,transparent);background:repeating-linear-gradient(-45deg,transparent 0 3px,color-mix(in srgb,var(--red) 10%,transparent) 3px 4px)}
 /* chips and controls in a period serif; the small labels in the typewriter capitals the toolbar uses */
 
 /* the toast: a slip of paper with an inked rule, not a dark bar with a coloured edge */
@@ -3646,7 +3646,7 @@ html[data-calm] .ln-pic svg{animation:none}
 .ini-svg{display:block;width:100%;height:100%}
 .ini-svg text{font-family:var(--f-poster);font-weight:700;font-size:74px}
 .ini-t{fill:none;stroke-width:7;stroke-linejoin:round}.ini-t2{fill:#fbf4e2}
-.head .ini.ini-big{width:1.75em;height:1.75em;border:0;box-shadow:none;background:none;padding:0;vertical-align:-.5em;margin-right:.22em}
+.head .ini.ini-big{width:1.75em;height:1.75em;border:0;box-shadow:none;background:none;padding:0;vertical-align:-.42em;margin-right:.22em}
 .rd-ini{float:left;width:104px;height:104px;margin:5px 12px 0 0}
 .rd-l{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @media (max-width:640px){.rd-ini{width:78px;height:78px;margin-right:10px}}
@@ -4425,8 +4425,8 @@ html[data-calm] .fog i,html[data-calm][data-swing] .bell .ic{animation:none}
 [data-lv="2-1"] .lv-cur2{transform-origin:204px 22px}
 [data-lv="2-1"].on :is(.lv-cur1,.lv-cur2){transform:scaleX(.16);opacity:0;transition:transform 1.5s cubic-bezier(.4,0,.3,1),opacity .25s 1.35s}
 [data-lv="2-4"] :is(.lv-lega,.lv-legb){transform-origin:151px 128px}
-[data-lv="2-4"].on .lv-fez{transform:translateY(-12px)}
-[data-lv="2-4"].on .lv-lega{transform:rotate(34deg)}
+[data-lv="2-4"].on .lv-fez{transform:translateY(-6px)}
+[data-lv="2-4"].on .lv-lega{transform:rotate(-38deg)}
 [data-lv="2-4"].on .lv-legb{transform:rotate(-36deg)}
 [data-lv="3-3"] .lv-knife{transform-origin:284px 134px}
 [data-lv="3-3"].on .lv-knife{transform:translateY(6px)}
@@ -4470,8 +4470,8 @@ html[data-calm] .fog i,html[data-calm][data-swing] .bell .ic{animation:none}
 @keyframes lv-w2{0%{transform:none}50%{transform:translate(-50px,-20px)}100%{transform:translate(-78px,40px)}}
 @keyframes lv-w3{0%{transform:none}40%{transform:translate(-30px,-60px)}100%{transform:translate(18px,-40px)}}
 @keyframes lv-w4{0%{transform:none}60%{transform:translate(90px,-6px)}100%{transform:translate(60px,40px)}}
-@keyframes lv-jump{0%,10%{transform:none}100%{transform:translateY(-15px)}}
-@keyframes lv-la{from{transform:none}to{transform:rotate(34deg)}}
+@keyframes lv-jump{0%,10%{transform:none}100%{transform:translateY(-8px)}}
+@keyframes lv-la{from{transform:none}to{transform:rotate(-38deg)}}
 @keyframes lv-lb{from{transform:none}to{transform:rotate(-36deg)}}
 @keyframes lv-beat{from{transform:translateY(-9px)}to{transform:translateY(6px)}}
 @keyframes lv-hop{from{transform:none}to{transform:translateY(-4px)}}
@@ -6581,19 +6581,24 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   +W("var(--wa-stone)","M272 82H342V150H272Z")+hatch("M334 82H342V150H334Z",.5)+W("#e2d6b7","M266 74H348V83H266Z")+W("#2f2c28","M284 98H330V150H284Z")+`<circle class="an-gl" cx="307" cy="131" r="15" style="fill:#e8883a;opacity:.24"/>`+P("qk qcoal","M300 133C299 128 303 125 308 125.4C313 126 315.6 129 314.6 133Z")+`<path d="M303 131.4q3 -3.6 8 -1.6" style="fill:none;stroke:#f0a04a;stroke-width:1.8;stroke-linecap:round"/>`+D("M287 134H327M287 140H327M287 146H327M289 131V149M301 134V149M313 134V149M325 131V149",1.6,"#9a978c")+W("#54584f","M282 150H332V153.6H282Z"));
  /* II: the Fezziwigs' ball: the fiddler up on the desk, and the two of them in the middle of the floor */
  const dress=(x,y,c,o)=>W(c,`M${x-9} ${y-46}C${x-6} ${y-52} ${x+6} ${y-52} ${x+9} ${y-46}L${x+7} ${y-32}C${x+22} ${y-24} ${x+27} ${y-10} ${x+28} ${y}H${x-28}C${x-27} ${y-10} ${x-22} ${y-24} ${x-7} ${y-32}Z`)+D(`M${x-14} ${y-20}C${x-18} ${y-12} ${x-19} ${y-6} ${x-19} ${y-1}M${x} ${y-30}V${y-1}M${x+14} ${y-20}C${x+18} ${y-12} ${x+19} ${y-6} ${x+19} ${y-1}M${x-7} ${y-32}H${x+7}`,.7)+W("#f3edda",`M${x-8} ${y-48}Q${x} ${y-40} ${x+8} ${y-48}L${x+5} ${y-51}H${x-5}Z`);
+ const palm=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${SKIN};stroke:${INK};stroke-width:1"/>`;
  ART.pcard[2]=pc("2",W(mix("var(--wa-brick)",50),"M0 0H360V136H0Z",";stroke:none")+brickOn(0,360,0,136)+W("var(--wa-brown)","M0 0H360V15H0Z")+hl(0,360,4,13,4,.4,.4)+[60,180,300].map(x=>W("var(--wa-brown)",`M${x-6} 15H${x+6}V136H${x-6}Z`)+vl(x-3,x+4,15,136,3.5,.35)).join("")
   +swag(10,60,20,10,4)+swag(60,180,20,14,7)+swag(180,300,20,14,7)+swag(300,352,20,10,4)
   +[120,240].map(x=>`<circle class="an-gl" cx="${x}" cy="60" r="34" style="fill:${LIT};opacity:.34"/>`+D(`M${x} 15V44`,1.4)+W("var(--wa-iron)",`M${x-9} 50L${x-4} 44H${x+4}L${x+9} 50Z`)+W(LIT,`M${x-8} 50H${x+8}L${x+5} 68H${x-5}Z`)+W("var(--wa-iron)",`M${x-6} 68H${x+6}V72H${x-6}Z`)).join("")
   +floor(136)
-  /* the desk made into an orchestra, and the fiddler */
-  +W("var(--wa-wood)","M18 112L78 108V118L18 122Z")+W("var(--wa-wood)","M22 121H74V160H22Z")+D("M22 134H74M48 121V160",.9)+limb("M42 110L40 94",5,"#5d5a52")+limb("M52 110L53 94",5,"#5d5a52")+W("#3f5b6b","M36 72C38 66 56 66 58 72L59 97H35Z")+face(47,58,9,{shut:1,grin:1})+W("#4a4a45","M37.6 55C36 46 58 45 56.6 55C52 50 42 50 37.6 55Z")
-  +G("rotate(-16 62 72)",W("#a5673b","M52 68C56 65 60 66 62 69C64 66 69 65 72 68C74 71 73 75 70 76C67 76.6 64 75 62 73.6C60 75.6 56 76.6 54 75.6C51 74 50.6 70 52 68Z")+W("#3d3a35","M71 70.4H88V73H71Z"))+limb("M57 73L70 78L82 70",4.2,"#3f5b6b")+limb("M37 74L30 84L46 82",4.2,"#3f5b6b")+W(SKIN,"M44.6 79.6a2.8 2.8 0 1 1 1 5z")+D("M44 88L68 56",1.4)
-  /* Mrs Fezziwig, one vast substantial smile, and Mr Fezziwig, cutting */
-  +limb("M208 121L191 108L176 88",5,"#a4433f")+dress(214,166,"#a4433f")+limb("M221 121L238 113L247 98",5,"#a4433f")+W(SKIN,"M244.6 98a3 3 0 1 1 5 -1z")+face(214,108,11,{grin:1,look:-2})+W("#f3edda","M202 105C199 92 229 92 226 105C220 100 208 100 202 105Z")+W("var(--wa-red)","M203 101Q214 94 225 101L225.6 104.6Q214 98 202.6 104.6Z")
-  +lv("fez",lv("lega",limb("M156 128L150 146L158 158",5.2,"#f3edda")+limb("M159 160L167 160",4.4,"#3d3a35"))+lv("legb",limb("M146 128L132 134L122 146",5.2,"#f3edda")+limb("M121 147L114 142",4.4,"#3d3a35"))+W("#7f5e41","M138 126H162L160 137L150 134L140 139Z")+W("#7f5e41","M136 98C138 90 162 90 165 98L168 128C158 131 146 131 134 128Z")+W("#e4b95c","M145 95H157L158 129Q151 131 144 129Z")+D("M151 98V128",.8)+[102,110,118].map(y=>C("qk",153.6,y,.9)).join("")+limb("M163 99L172 92L173 85",5,"#7f5e41")+limb("M138 99L124 94L120 82",5,"#7f5e41")+W(SKIN,"M117.4 82a3 3 0 1 1 5 -2z")+W(SKIN,"M170 86a3.2 3.2 0 1 1 5.4 -1z")
-  +face(151,80,12,{grin:1,shut:1})+W("#e0d0a8","M138.6 80C136 64 166 64 163.4 80C166 84 165 88 161 88C161 82 159 76 157 74Q151 71 145 74C143 76 141 82 141 88C137 88 136 84 138.6 80Z")+D("M140 72q3 -3 5 0M147 69q3 -3 6 0M155 70q3 -2 5 1",.8))
-  /* another pair, further off */
-  +G("translate(66 40) scale(.8)",limb("M270 128L264 146",5,"#5d5a52")+limb("M279 128L290 144",5,"#5d5a52")+W("#4f7a5c","M262 96C264 90 284 90 286 96L287 128H262Z")+limb("M284 98L298 92",4.6,"#4f7a5c")+face(274,83,9.5,{grin:1,look:2})+W("#6f4a33","M264 82C261 69 287 69 284 81C280 76 270 76 264 82Z")+limb("M302 98L294 92",4.4,"#6f8fa0")+dress(310,150,"#6f8fa0")+face(310,92,9,{look:-2})+W("#99724a","M300 90C297 77 323 77 320 90C316 84 306 84 300 90Z")+C("qk",310,79,3))+"");
+  /* the desk made into an orchestra, and the fiddler: one hand holds the neck of the fiddle, the other draws the bow */
+  +W("var(--wa-wood)","M18 112L78 108V118L18 122Z")+W("var(--wa-wood)","M22 121H74V160H22Z")+D("M22 134H74M48 121V160",.9)+limb("M42 108L41 94",5,"#5d5a52")+limb("M52 107L53 94",5,"#5d5a52")+limb("M41 109.4H36.6",4,"#3d3a35")+limb("M53 108.4H57.4",4,"#3d3a35")+W("#3f5b6b","M36 72C38 66 56 66 58 72L59 97H35Z")+D("M47 68V97",.7)+face(47,58,9,{shut:1,grin:1})+W("#4a4a45","M37.6 55C36 46 58 45 56.6 55C52 50 42 50 37.6 55Z")
+  +limb("M56 75L65 82L71 71",4.6,"#3f5b6b")
+  +G("translate(-4.6 1.4) rotate(-16 62 72) translate(8.7 10.1) scale(.86)",W("#a5673b","M52 68C56 65 60 66 62 69C64 66 69 65 72 68C74 71 73 75 70 76C67 76.6 64 75 62 73.6C60 75.6 56 76.6 54 75.6C51 74 50.6 70 52 68Z")+W("#3d3a35","M71 70.4H88V73H71Z")+C("qk",88.4,71.7,1.7))+palm(71.6,69.6,2.5)
+  +D("M40 88.4L65 57.6",1.4)+limb("M38 75L30 84L40.4 86.4",4.6,"#3f5b6b")+palm(42.6,86.2,2.6)
+  /* Mrs Fezziwig, one vast substantial smile, and Mr Fezziwig, cutting: hand in hand, one leg under him and the other kicked out, heel first */
+  +dress(208,166,"#a4433f")+limb("M201 121L194 111.6L186.4 103.6",5,"#a4433f")+limb("M215 121L225 115.4L230 105.6",5,"#a4433f")+palm(231,103.4,2.8)+face(208,108,11,{grin:1,look:-2})+W("#f3edda","M196 105C193 92 223 92 220 105C214 100 202 100 196 105Z")+W("var(--wa-red)","M197 101Q208 94 219 101L219.6 104.6Q208 98 196.6 104.6Z")
+  +lv("fez",lv("lega",limb("M157.4 145L156.6 158",4.8,"#f3edda")+limb("M157 160.4H164.4",4.6,"#3d3a35")+limb("M156.6 130L157.4 144",7.4,"#7f5e41"))+lv("legb",limb("M133.4 138.4L121.6 144.6",4.8,"#f3edda")+limb("M119.6 145L116.2 138.4",4.6,"#3d3a35")+limb("M145.6 130L134.4 137.8",7.4,"#7f5e41"))+W("#7f5e41","M136 98C138 90 162 90 165 98L168 128C158 131 146 131 134 128Z")+W("#e4b95c","M145 95H157L158 129Q151 131 144 129Z")+D("M151 98V128",.8)+[102,110,118].map(y=>C("qk",153.6,y,.9)).join("")+limb("M163 100L174 107L183.4 103",5,"#7f5e41")+limb("M138 100L126 95.6L121 84.6",5,"#7f5e41")+palm(120,82.4,2.9)+palm(185.2,102.6,3.1)
+  +face(151,80,12,{grin:1,shut:1})+W("#e0d0a8","M138.6 80C136 64 166 64 163.4 80C166 84 165 88 161 88C161 82 159 76 157 74Q151 71 145 74C143 76 141 82 141 88C137 88 136 84 138.6 80Z")+D("M140 72q3 -3 5 0M147 69q3 -3 6 0M155 70q3 -2 5 1",.8))+palm(185.2,102.6,3.1)
+  /* another pair, further off, hand in hand */
+  +G("translate(66 40) scale(.8)",limb("M270 126L265 144",5,"#5d5a52")+limb("M279 126L288 142",5,"#5d5a52")+limb("M264 146.4H258.4",4.2,"#3d3a35")+limb("M289.4 144L295 142.4",4.2,"#3d3a35")+W("#4f7a5c","M262 97C264 90 284 90 286 97L287 128H261Z")+D("M274 93V128",.7)+limb("M264.6 100L256 107.4L262.4 115",4.6,"#4f7a5c")+palm(264.2,116.4,2.6)+face(274,83,9.5,{grin:1,look:2})+W("#6f4a33","M264 82C261 69 287 69 284 81C280 76 270 76 264 82Z")
+   +dress(319,150,"#6f8fa0")+limb("M312 105.4L305 104L300.4 95",4.4,"#6f8fa0")+limb("M326 105.4L335.4 111.4L333.4 120",4.4,"#6f8fa0")+palm(333,122.2,2.5)+face(319,92,9,{look:-2})+W("#99724a","M309 90C306 77 332 77 329 90C325 84 315 84 309 90Z")+C("qk",319,79,3)
+   +limb("M283.4 100L291 104.6L297 95.6",4.6,"#4f7a5c")+palm(298.8,93.6,2.8))+"");
  /* III: the Cratchits round the table, the goose, the pudding, and the crutch by the fire */
  ART.pcard[3]=pc("3",W(mix("var(--wa-green)",34),"M0 0H360V146H0Z",";stroke:none")+vl(4,356,0,146,9,.3)+swag(96,226,17,14,8)+swag(226,352,17,14,8)
   +floor(146)
@@ -6633,7 +6638,7 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
   +[[132,54,104,"var(--wa-brick)",70],[212,50,112,"var(--wa-stone)",86],[258,56,102,"var(--wa-brick)",80],[310,56,114,"var(--wa-cream)",90]].map(([x,w,t,c,m],i)=>W(mix(c,m),`M${x} 172V${t}L${x+w/2} ${t-20}L${x+w} ${t}V172Z`)+(i%2?hl(x+1,x+w-1,t+6,168,9,.25,.25):brickOn(x,x+w,t+3,170))+W(SNOW,`M${x-4} ${t+3}L${x+w/2} ${t-25}L${x+w+4} ${t+3}Q${x+w} ${t+7} ${x+w-4} ${t+3}L${x+w/2+9} ${t-11}Q${x+w/2+5} ${t-7} ${x+w/2} ${t-13}Q${x+w/2-4} ${t-6} ${x+w/2-9} ${t-10}L${x+5} ${t+3}Q${x} ${t+7} ${x-4} ${t+3}Z`)+win(x+w/2-7,t+8,14,16,0)+(i===3?"":win(x+w/2-18,t+34,13,16,i%2)+win(x+w/2+5,t+34,13,16,(i+1)%2))).join("")
   +`<rect y="168" width="360" height="22" style="fill:${SNOW}"/>`+D("M0 168H360",.9)+D("M130 177q40 -4 90 0t130 -1",.5)
   /* the boy in his Sunday clothes, looking up */
-  +G("translate(166 176) scale(.86)",limb("M-3 -14L-5 -2",4.6,"#5d5a52")+limb("M4 -14L6 -2",4.6,"#5d5a52")+W("#3f5b6b","M-9 -36C-7 -41 7 -41 9 -36L10 -13H-10Z")+limb("M-8 -36L-19 -44",4,"#3f5b6b")+limb("M8 -35L15 -26",4,"#3f5b6b")+W("#faf6ea","M-7 -38L0 -34L7 -38L4 -42H-4Z")+face(0,-50,9,{grin:1,look:-3})+W("#6e8f70","M-10 -53C-10 -64 9 -64 10 -54Q0 -58 -10 -53Z"))
+  +G("translate(166 176) scale(.86)",limb("M-3 -14L-4.4 -3",4.6,"#5d5a52")+limb("M4 -14L5.6 -3",4.6,"#5d5a52")+limb("M-5 -1.6H-8.6",4,"#3d3a35")+limb("M6 -1.6H9.6",4,"#3d3a35")+W("#3f5b6b","M-9 -36C-7 -41 7 -41 9 -36L10 -13H-10Z")+limb("M-7 -35L-16 -38L-20 -49",4,"#3f5b6b")+palm(-20.6,-51,2.5)+limb("M7 -35L13.4 -27L11.6 -18",4,"#3f5b6b")+palm(11.2,-16,2.5)+W("#faf6ea","M-7 -38L0 -34L7 -38L4 -42H-4Z")+face(0,-50,9,{grin:1,look:-3})+W("#6e8f70","M-10 -53C-10 -64 9 -64 10 -54Q0 -58 -10 -53Z"))
   /* the window flung up, and Scrooge as merry as a schoolboy */
   +W(mix("var(--wa-brick)",72),"M0 0H116V190H0Z")+brickOn(0,116,2,190)+hatch("M106 0H116V190H106Z",.5)+W("var(--wa-cream)","M12 22H102V126H12Z")+W("#2f3a40","M20 30H94V120H20Z")+`<path d="M20 30H94V120H20Z" style="fill:${LIT};opacity:.35"/>`+W("#dfe9ea","M20 30H94V58H20Z")+D("M57 30V58M20 44H94",1.6)+D("M20 58H94",3)
   +W("var(--wa-red)","M20 30H32C32 56 28 74 22 92H20Z")+W("var(--wa-red)","M94 30H82C82 56 86 74 92 92H94Z")
@@ -6933,12 +6938,12 @@ C("qg",200,300,3.2)+W("var(--wa-brass)","M146 330H154V336H146Z")+
  Z["5.1"]=ART.pcard[5];
  const sun=(x,y)=>glow(x,y,46,.45)+`<circle cx="${x}" cy="${y}" r="15" style="fill:${LIT};stroke:${INK};stroke-width:1"/>`+D(Array.from({length:14},(_,i)=>{const a=i*Math.PI/7;return `M${f(x+20*Math.cos(a))} ${f(y+20*Math.sin(a))}L${f(x+(i%2?28:34)*Math.cos(a))} ${f(y+(i%2?28:34)*Math.sin(a))}`}).join(""),1.3,"#d6a640");
  const DAYC=`<rect width="360" height="190" style="fill:#cfe0e4"/>`;
- const bird=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,W("#c99a6a","M-26 4C-30 -14 -10 -24 8 -20C24 -17 30 -4 26 8C20 20 -20 20 -26 4Z")+hatch("M8 -20C24 -17 30 -4 26 8C22 16 8 18 -2 17C14 10 18 -8 8 -20Z",.45)+D("M-14 -12Q-2 -18 10 -14M-18 -2Q-4 -10 10 -6",.9)+limb("M20 8L36 14",5,"#c99a6a")+limb("M16 13L32 22",5,"#c99a6a")+D("M36 14l6 0M36 14l4 5M32 22l6 1M32 22l3 5",1.6)+limb("M-22 -4L-34 -16L-32 -26",4.4,"#c98a7a")+sprig(-2,-20,.4,10));
+ const bird=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,W("#c99a6a","M-26 4C-30 -14 -10 -24 8 -20C24 -17 30 -4 26 8C20 20 -20 20 -26 4Z")+hatch("M8 -20C24 -17 30 -4 26 8C22 16 8 18 -2 17C14 10 18 -8 8 -20Z",.45)+D("M-14 -12Q-2 -18 10 -14M-18 -2Q-4 -10 10 -6",.9)+limb("M20 8L36 14",5,"#c99a6a")+limb("M16 13L32 22",5,"#c99a6a")+D("M36 14l6 0M36 14l4 5M32 22l6 1M32 22l3 5",1.6)+limb("M-23 -2L-33 4L-35 15",4,"#c98a7a")+C("qr",-31.4,20,2.4)+`<ellipse cx="-35.4" cy="18" rx="3.6" ry="4.2" style="fill:#c98a7a;stroke:${INK};stroke-width:1"/>`+W("#e4b95c","M-37.6 20.6L-39.6 26L-34.4 22Z")+C("qi",-36.6,17.6,.7)+sprig(-2,-20,.4,10));
  Z["5.2"]=pc("5.2",DAYC+sun(262,38)+W(mix(st,72),"M0 0H128V168H0Z")+brickOn(0,128,2,166)+W("#e2d6b7","M22 168V22H108V168H98V32H32V168Z")+snowCap(20,110,22,3,8)+W("var(--td-door)","M32 32H98V168H32Z")+vl(34,97,34,166,3,.3)+W("var(--td-door2)","M39 40H61V84H39ZM69 40H91V84H69ZM39 112H61V158H39ZM69 112H91V158H69Z")+at(65,94,.52,S.knocker())
   +[[214,50,112,bk,60],[262,46,100,st,84],[306,58,108,bk,74]].map(([x,w,t,c,m],i)=>W(mix(c,m),`M${x} 160V${t}L${x+w/2} ${t-18}L${x+w} ${t}V160Z`)+W(SNOW,`M${x-4} ${t+3}L${x+w/2} ${t-23}L${x+w+4} ${t+3}L${x+w/2} ${t-12}Z`)+win(x+w/2-16,t+12,12,15,i===1)+win(x+w/2+4,t+12,12,15,i!==1)).join("")+snowy(158)+W(st,"M14 166H118V174H14Z")+snowCap(12,120,166,2.4,5)
   +scrooge(122,176,1.06,{coat:"#54564f",la:[-9,-23,-62,-37,-70],ra:[9,20,-58,31,-64],f:{grin:1,look:3},mid:scarf("#bb4540")})
   /* the poulterer's man and the boy, and a Turkey twice the size of Tiny Tim */
-  +fig(250,176,1.02,{coat:"#6f8fa0",flip:1,hair:["flat","#7f5e41"],over:W(WHT,"M-8 -58H8L11 -26H-11Z")+D("M-8 -50H8",.8),la:[-9,-12,-46,2,-44],ra:[9,20,-46,28,-44],f:{grin:1}})+child(184,178,.74,"#3f5b6b","#99724a",{hair:["flat","#6e8f70"],mid:scarf("#bb4540"),la:[-9,-19,-60,-24,-74],ra:[9,18,-60,22,-74],f:{grin:1,look:2}})+bird(248,136,1.1)
+  +fig(250,176,1.02,{coat:"#6f8fa0",flip:1,hair:["flat","#7f5e41"],over:W(WHT,"M-8 -58H8L11 -26H-11Z")+D("M-8 -50H8",.8),la:[-9,-12,-46,2,-44],ra:[9,20,-46,28,-44],f:{grin:1}})+child(184,178,.74,"#3f5b6b","#99724a",{hair:["flat","#6e8f70"],mid:scarf("#bb4540"),la:[-9,-19,-60,-24,-74],ra:[9,18,-60,22,-74],f:{grin:1,look:2}})+bird(248,136,1.1)+hand(236,150)+hand(261,150)
   +G("translate(324 172)",W("#3d3a35","M-30 -14V-46C-28 -56 12 -56 14 -46V-14Z")+W("#cfe0e4","M-18 -44H0V-28H-18Z")+`<circle cx="-14" cy="-4" r="14" style="fill:none;stroke:${INK};stroke-width:3"/>`+D("M-14 -18V10M-28 -4H0M-24 -14L-4 6M-4 -14L-24 6",1.1)+D("M14 -20H44",3)));
  Z["5.3"]=pc("5.3",DAYC+sun(48,40)+spire(136,140,mix(st,76))+G("translate(136 90)",`<g class="pc-bell">${at(0,2,.3,S.bells())}</g>`)
   +[[0,56,104,st,80],[56,50,96,bk,70],[166,58,104,cr,90],[222,62,92,bk,78],[284,76,102,st,84]].map(([x,w,t,c,m],i)=>W(mix(c,m),`M${x} 158V${t}L${x+w/2} ${t-18}L${x+w} ${t}V158Z`)+(c===bk?brickOn(x,x+w,t+3,157):"")+W(SNOW,`M${x-4} ${t+3}L${x+w/2} ${t-23}L${x+w+4} ${t+3}L${x+w/2} ${t-12}Z`)+win(x+w/2-17,t+12,12,16,i%2)+win(x+w/2+5,t+12,12,16,!(i%2))).join("")+door(188,128,16,30,"#4e6f58",1)+door(314,126,17,32,"#7d4a55",1)+snowy(156)

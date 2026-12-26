@@ -39,8 +39,8 @@
 [data-lv="2-1"] .lv-cur2{transform-origin:204px 22px}
 [data-lv="2-1"].on :is(.lv-cur1,.lv-cur2){transform:scaleX(.16);opacity:0;transition:transform 1.5s cubic-bezier(.4,0,.3,1),opacity .25s 1.35s}
 [data-lv="2-4"] :is(.lv-lega,.lv-legb){transform-origin:151px 128px}
-[data-lv="2-4"].on .lv-fez{transform:translateY(-12px)}
-[data-lv="2-4"].on .lv-lega{transform:rotate(34deg)}
+[data-lv="2-4"].on .lv-fez{transform:translateY(-6px)}
+[data-lv="2-4"].on .lv-lega{transform:rotate(-38deg)}
 [data-lv="2-4"].on .lv-legb{transform:rotate(-36deg)}
 [data-lv="3-3"] .lv-knife{transform-origin:284px 134px}
 [data-lv="3-3"].on .lv-knife{transform:translateY(6px)}
@@ -84,8 +84,8 @@
 @keyframes lv-w2{0%{transform:none}50%{transform:translate(-50px,-20px)}100%{transform:translate(-78px,40px)}}
 @keyframes lv-w3{0%{transform:none}40%{transform:translate(-30px,-60px)}100%{transform:translate(18px,-40px)}}
 @keyframes lv-w4{0%{transform:none}60%{transform:translate(90px,-6px)}100%{transform:translate(60px,40px)}}
-@keyframes lv-jump{0%,10%{transform:none}100%{transform:translateY(-15px)}}
-@keyframes lv-la{from{transform:none}to{transform:rotate(34deg)}}
+@keyframes lv-jump{0%,10%{transform:none}100%{transform:translateY(-8px)}}
+@keyframes lv-la{from{transform:none}to{transform:rotate(-38deg)}}
 @keyframes lv-lb{from{transform:none}to{transform:rotate(-36deg)}}
 @keyframes lv-beat{from{transform:translateY(-9px)}to{transform:translateY(6px)}}
 @keyframes lv-hop{from{transform:none}to{transform:translateY(-4px)}}

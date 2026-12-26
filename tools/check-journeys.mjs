@@ -287,6 +287,23 @@ const JOURNEYS = {
     await goto(page, "arcs"); ok(await page.$$eval("#main .wm-h .wm-sc svg", l => l.length) === 5, "a scene over each fire");
     clean(errors); await ctx.close();
   },
+  async "headings: the first letter stands on the line"() {
+    for (const w of [1280, 390]) {
+      const { ctx, page, errors } = await fresh(w);
+      for (const r of ["people", "games", "classroom", "act.1", "act.4"]) {
+        await goto(page, r);
+        const off = await page.evaluate(() => {
+          const i = document.querySelector("#main .head .ini"), p = document.createElement("span"); p.style.cssText = "display:inline-block;width:0;height:0"; i.after(p);
+          const line = p.getBoundingClientRect().bottom; p.remove(); const svg = i.querySelector("svg");
+          if (svg) { const b = svg.getBoundingClientRect(); return b.top + b.height * .76 - line; }
+          const c = getComputedStyle(i), x = document.createElement("canvas").getContext("2d"); x.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; const m = x.measureText("A"), g = document.createRange(); g.selectNodeContents(i); const b = g.getBoundingClientRect();
+          return b.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent - line;
+        });
+        ok(Math.abs(off) < 1, `${r} at ${w}px: the first letter is level with the rest (${off.toFixed(1)}px)`);
+      }
+      clean(errors); await ctx.close();
+    }
+  },
   async "round sixty-seven: Step by step covers its lines"() {
     const { ctx, page, errors } = await fresh(390); const n = q => page.$$eval("#main " + q, l => l.length), tx = q => page.textContent("#main " + q);
     await goto(page, "steps.quotes"); const all = await n(".sbqc:visible"); const first = await tx(".sbqc .q-text"); await page.click("#main [data-act=sbCv]");
