@@ -86,4 +86,5 @@ npm run check          # build, then views, journeys and saved work
 | 64 | 26 Dec 2026 | 1798254299-73f7 | The phone: every page begins higher and the title page's main button is on the first screen. Search finds every game and writing tool, puts the best match first and forgives a spelling |
 | 65 | 26 Dec 2026 | 1798255736-eaf1 | By the fireside: twenty questions for a parent, carer or friend who has never read the novella to ask, with what to listen for; then the pupil asks eight back; a sheet for parents’ evening |
 | 66 | 26 Dec 2026 | 1798256512-982a | Carry it on, a writing tool for the step from one paragraph to the next: an essay in five sentences for all ten past questions, with a street of lamps |
-| 67 | 26 Dec 2026 | **live** 1798257207-ca87 | Two class boards, Freeze frame and What comes next?, and Board mode draws every board as large as will fit |
+| 67 | 26 Dec 2026 | 1798257207-ca87 | Two class boards, Freeze frame and What comes next?, and Board mode draws every board as large as will fit |
+| 68 | 26 Dec 2026 | **live** 1798258642-4782 | Every game ends with an easier page and a harder one; plain first lines on the context cards; past questions that show the part that changes; the hard question open at Stretch |

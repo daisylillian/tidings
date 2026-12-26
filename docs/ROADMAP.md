@@ -110,6 +110,11 @@
 - ✓ Freeze frame, a class board: twelve seconds of the story for a group to build, a part for everybody, and one thing to change (version 67)
 - ✓ What comes next?, a class board: a step of Carry it on for a show of hands (version 67)
 - ✓ Board mode and Full screen draw each board at the largest size that fits, so nothing scrolls on a laptop or a projector (version 67)
+- ✓ Where next?: after each of the 34 games, one page if it was hard and another if it was easy (version 68)
+- ✓ For somebody who finds reading hard: a plain first line on all fifteen context cards, past questions with the part that changes drawn large, shorter phone pages for a stave, Context, Trace and the title page (version 68)
+- ✓ For somebody aiming for grade 9: the question to argue stands open at Stretch, and Trace has a place to write how a thread changes (version 68)
+- ✓ Changing the Show level no longer forgets which sections a pupil opened (version 68)
+- ✓ 10 KB of style rules that later rules replaced, taken out; 39 pages compared before and after (version 68)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
