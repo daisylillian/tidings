@@ -9,8 +9,10 @@ const WM_SAY=["No fire at all.","A single coal.","A few coals, and no flame.","S
 const wmHearth=v=>{const n=v||0,k=n<4?0:.16+n*.087,coal=Array.from({length:n},(_,i)=>{const r=i<4?0:i<7?1:i<9?2:3,c=[0,4,7,9][r],w=[4,3,2,1][r];return `<ellipse cx="${60+(i-c-(w-1)/2)*13}" cy="${107-r*8}" rx="6.600" ry="4.800" class="wm-c"/>`}).join("");
  return `<svg viewBox="0 0 120 124" aria-hidden="true" focusable="false"><path class="wm-st" d="M8 14H112V122H8Z"/><path class="wm-sh" d="M2 4H118V15H2Z"/><path class="wm-in" d="M22 28H98V122H22Z"/>${n?`<circle class="wm-gl" cx="60" cy="96" r="${10+n*4.6}"/>`:""}
   <g class="wm-fl" style="transform:scale(${k})"><path class="wm-f1" d="M60 26C68 46 90 56 90 82C90 100 76 108 60 108S30 100 30 82C30 64 42 58 46 44C51 54 52 62 55 66C60 54 56 40 60 26Z"/><path class="wm-f2" d="M60 62C66 72 74 78 74 90C74 100 68 106 60 106S46 100 46 90C46 80 56 74 60 62Z"/></g>${coal}<path class="wm-bar" d="M24 114H96M24 119H96"/></svg>`};
+/* the last scene of the stave hangs over its fire: that is the moment to judge */
+const wmEnd=n=>PRT[n]?PRT[n].parts.length:1;
 const wmOne=(n,v)=>`<div class="wm-h" data-n="${n}" role="group" aria-label="The end of Stave ${n}">
-  <p class="wm-l">Stave ${n}</p><div class="wm-p${v==null?" un":""}">${wmHearth(v)}</div>
+  <p class="wm-l">Stave ${n}</p>${slideArt(n,wmEnd(n),"wm-sc")}<div class="wm-p${v==null?" un":""}">${wmHearth(v)}</div>
   <div class="wm-b"><button type="button" class="btn" data-act="wmCoal" data-n="${n}" data-d="-1" aria-label="Stave ${n}: take a coal off"${!v?" disabled":""}>−</button><b aria-live="polite">${v==null?"?":v}</b><button type="button" class="btn" data-act="wmCoal" data-n="${n}" data-d="1" aria-label="Stave ${n}: put a coal on"${v===10?" disabled":""}>+</button></div></div>`;
 /* the stave to talk about: where the two readings are furthest apart, or, if they nearly agree, where the pupil's own fire grows most */
 const wmTalk=(V_,A)=>{const d=V_.map((v,i)=>Math.abs(v-A.pts[i].v)),m=Math.max(...d);if(m>1)return {n:d.indexOf(m)+1,far:true};

@@ -1,0 +1,19 @@
+/* Round sixty-two: pictures where there were blanks */
+/* How warm is Scrooge? the last scene of each stave hangs over its fire */
+.wm-r{max-width:1240px}.wm-h .wm-sc{width:78%;margin:0 auto -1px;border:3px solid #5b3418;box-sizing:border-box}.wm-p.un{opacity:1}.wm-p.un .wm-st{fill:#a9a294}.wm-p.un .wm-sh{fill:#bdb6a6}
+@media (max-width:640px){.wm-h .wm-sc{width:100%;border-width:2px}}
+/* By the fireside: a scene for each thing to talk about */
+.fs-sets .opt{grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;padding:8px 12px 8px 8px}.fs-tp svg,.fs-tp .slide{display:block;width:100%;height:auto;margin:0}.fs-sets .opt .fs-tx{display:block;color:inherit;font-size:inherit}.fs-tx b,.fs-tx span{display:block}
+/* a whole lesson: where the fifty minutes go */
+.ls-dw{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;margin-top:16px}.ls-dl{display:block;width:100%;height:auto}.ls-dw .note{margin:0}
+.ls-df{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.ls-tk{stroke:var(--ink);stroke-width:1.2}.ls-hub{fill:var(--ink)}.ls-dl path[class^="ls-i"]{stroke:var(--card);stroke-width:1.4}
+.ls-i0{fill:#8f1d26;background:#8f1d26;color:#fff}.ls-i1{fill:#d3ab56;background:#d3ab56;color:#241c10}.ls-i2{fill:#1f4d3a;background:#1f4d3a;color:#fff}
+.ls-dl text{font-family:var(--f-poster);font-size:12px;text-anchor:middle}.ls-t0,.ls-t2{fill:#fff}.ls-t1{fill:#241c10}
+.ls-k{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;font-style:normal;font-size:.86em;margin-right:8px}.ls-st li{grid-template-columns:6.4em minmax(0,1fr)}
+@media (min-width:900px){.ls-dw{grid-template-columns:1fr}.ls-dl{max-width:220px;margin:0 auto}}
+@media (max-width:640px){.ls-st li{grid-template-columns:minmax(0,1fr);gap:3px}}
+@media print{.ls-st li{grid-template-columns:4.6em minmax(0,1fr)}}
+/* the signpost: the picture fills the space until an arm is pressed */
+.sg-wait .sg-slide{width:min(100%,640px)}
+/* Write: five across on a laptop, so no group leaves one card on a row of its own */
+@media (min-width:1280px){.wgroup{grid-template-columns:160px minmax(0,1fr);gap:0 22px}.wgroup .wcards{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}}

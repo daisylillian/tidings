@@ -15,6 +15,9 @@ const fsQ=id=>FSD.q.find(q=>q.id===id);
 const fsPlace=q=>{const m=q.at&&partRef0(q.at);return m?`${actLabel(m.n)}: ${m.t}`:""};
 const partRef0=at=>{const [n,k]=String(at).split("."),p=PRT[n]&&PRT[n].parts[k-1];return p?{n:+n,k:+k,t:p.t,go:"read."+n+".p"+k}:null};
 const fsArt=o=>ART.fireside?ART.fireside(o):"";
+/* a scene for each thing to talk about */
+const FS_TILE={1:5,2:4,3:3,4:6,5:3};
+const fsTile=k=>`<span class="fs-tp" aria-hidden="true">${k==="mix"?fsArt({n:20,tot:20,quiet:true}):k==="whole"?slideArt(5,6):slideArt(+k,FS_TILE[k])}</span>`;
 /* what happens there, for the one who has not read it */
 const fsHelp=q=>{const m=q.at&&partRef0(q.at);if(!m||!q.s)return "";const t=(RDG[q.at]||{}).sum||"";
   return fold("What happens here",`<div class="fs-wh">${slideArt(m.n,m.k)}<div><p><b>${esc(actLabel(m.n))}: ${esc(m.t)}.</b> ${rich(t,{plain:true})}</p></div></div>`)};
@@ -23,7 +26,7 @@ VIEWS.fireside=()=>{const T="By the fireside";if(!FSD||!fsOpen().length)return `
   const st=GS.fire;
   if(!st)return `${head("Test soon",T,FSD.intro)}
    <section class="panel flat fs">${gtable(fsArt({n:7,tot:20}),`<h3 class="h3">How it works</h3><ol class="fs-how">${FSD.how.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><p class="note">Nothing here is marked or saved. Saying it aloud from memory is good practice, because the book is not allowed in the exam.</p>${fold("Is it upsetting?",`<p>${esc(FSD.upset)}</p>`)}`)}</section>
-   <h3 class="h3 fs-c">What shall we talk about?</h3><div class="fs-sets">${fsSets().map(([k,t,d])=>`<button type="button" class="opt" data-act="fsGo" data-k="${k}"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join("")}</div>
+   <h3 class="h3 fs-c">What shall we talk about?</h3><div class="fs-sets">${fsSets().map(([k,t,d])=>`<button type="button" class="opt" data-act="fsGo" data-k="${k}">${fsTile(k)}<span class="fs-tx"><b>${esc(t)}</b><span>${esc(d)}</span></span></button>`).join("")}</div>
    ${nextStep([["Print the questions","One side of A4, to use without a screen.",`data-go="sheets.fireside"`],["The story in two minutes","For anybody who would like to know it first.",`data-go="recap"`]])}`;
   if(st.swap)return fsSwap(st);
   if(st.i>=st.l.length)return fsEnd(st);

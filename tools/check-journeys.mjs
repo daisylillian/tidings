@@ -276,6 +276,17 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1280, height: 900 }); ok(await seen() === "mifal", "on a laptop all five show at once");
     clean(errors); await ctx.close();
   },
+  async "round sixty-two: pictures where there were blanks"() {
+    const { ctx, page, errors } = await fresh(1280);
+    await goto(page, "lesson.2");
+    ok(await page.$$eval("#main .ls-dl text", l => l.length) === 6 && await page.$$eval("#main .ls-k", l => l.length) === 6, "a clock with a slice for each step, numbered like the plan");
+    ok(/50 minutes/.test(await page.getAttribute("#main .ls-dl", "aria-label")), "the clock is described in words");
+    await page.click('#main .nextstep [data-go="lesson.3"]'); await page.waitForTimeout(250); ok(/lesson\.3$/.test(page.url()), "the plan leads on to the next lesson");
+    await goto(page, "lesson.6"); await page.click('#main .nextstep [data-go="homework"]'); await page.waitForTimeout(250); ok(!!(await page.$("#main .hk-l")), "the last one leads to homework");
+    await goto(page, "fireside"); ok(await page.$$eval("#main .fs-sets .opt", l => l.length >= 6 && l.every(x => x.querySelector("svg"))), "a scene for each thing to talk about");
+    await goto(page, "arcs"); ok(await page.$$eval("#main .wm-h .wm-sc svg", l => l.length) === 5, "a scene over each fire");
+    clean(errors); await ctx.close();
+  },
   async "round sixty-one: the planner before it has a date"() {
     const { ctx, page, errors } = await fresh(390);
     await goto(page, "planner");
@@ -1367,7 +1378,7 @@ const JOURNEYS = {
     const { ctx, page, errors } = await fresh(1366); const t = q => page.textContent("#main " + q), n = q => page.$$eval("#main " + q, l => l.length);
     await goto(page, "book"); ok(/This desk fills up/.test(await t(".bu-n")) && /0 of 5 staves/.test(await t(".bu-t")), "an empty desk says how it fills"); await page.click("#main .bu-n .btn"); await page.waitForTimeout(200); ok(await page.evaluate(() => location.hash) === "#quotes", "and where to begin");
     await page.click('#main [data-act="keep"]'); await goto(page, "book"); ok(/1 line kept/.test(await t(".bu-t")) && /Stave 1 is not on the shelf/.test(await t(".bu-n")), "a line kept goes in a pigeonhole, and the next thing is to read");
-    await page.click('#main .bu-t [data-k="seals"]'); await page.waitForTimeout(500); ok(await page.$eval("#pn-seals", h => { const d = h.closest("details"); const r = h.getBoundingClientRect(); return (!d || d.open) && r.top >= 0 && r.top < innerHeight; }), "each count opens its own section");
+    await page.click('#main .bu-t [data-k="seals"]'); ok(await until(page, () => { const h = document.querySelector("#pn-seals"), d = h.closest("details"), r = h.getBoundingClientRect(); return (!d || d.open) && r.top >= 0 && r.top < innerHeight; }), "each count opens its own section");
     for (const [a, b] of [["plan", "write.plan"], ["who", "games.who"], ["Quotes", "quotes"]]) { await page.evaluate(h => { location.hash = h; }, a); await page.waitForTimeout(250); ok(await page.evaluate(() => location.hash) === "#" + b, `#${a} finds ${b}`); }
     await page.evaluate(() => { location.hash = "nowhere-at-all"; }); ok(await until(page, () => /not in this guide/.test(document.body.textContent)), "an address that is nowhere says so"); await page.setViewportSize({ width: 390, height: 844 }); await goto(page, "book"); ok(await noOverflow(page), "no sideways scroll on a phone"); clean(errors); await ctx.close();
   },

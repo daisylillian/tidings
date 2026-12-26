@@ -5596,6 +5596,26 @@ html[data-calm] .through-item::after,.view.still .through-item::after{animation:
 .rp-mkp{display:flex;gap:10px;align-items:center;height:64px;margin:0 0 6px}.rp-mkp>span{display:grid;place-items:center;width:52px;height:64px}.rp-mkp svg{display:block;width:100%;height:100%;margin:0}.rp-mkp .mount{display:block;width:100%!important;height:100%!important;min-width:0;margin:0}
 @media (max-width:640px){.rp-mk ul{grid-template-columns:minmax(0,1fr)}.rp-mk li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.rp-mkp{grid-column:2;grid-row:1/span 3;height:52px;gap:4px}.rp-mkp>span:nth-child(n+3){display:none}.rp-mkp>span{width:42px;height:52px}}
 
+/* Round sixty-two: pictures where there were blanks */
+/* How warm is Scrooge? the last scene of each stave hangs over its fire */
+.wm-r{max-width:1240px}.wm-h .wm-sc{width:78%;margin:0 auto -1px;border:3px solid #5b3418;box-sizing:border-box}.wm-p.un{opacity:1}.wm-p.un .wm-st{fill:#a9a294}.wm-p.un .wm-sh{fill:#bdb6a6}
+@media (max-width:640px){.wm-h .wm-sc{width:100%;border-width:2px}}
+/* By the fireside: a scene for each thing to talk about */
+.fs-sets .opt{grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;padding:8px 12px 8px 8px}.fs-tp svg,.fs-tp .slide{display:block;width:100%;height:auto;margin:0}.fs-sets .opt .fs-tx{display:block;color:inherit;font-size:inherit}.fs-tx b,.fs-tx span{display:block}
+/* a whole lesson: where the fifty minutes go */
+.ls-dw{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;margin-top:16px}.ls-dl{display:block;width:100%;height:auto}.ls-dw .note{margin:0}
+.ls-df{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.ls-tk{stroke:var(--ink);stroke-width:1.2}.ls-hub{fill:var(--ink)}.ls-dl path[class^="ls-i"]{stroke:var(--card);stroke-width:1.4}
+.ls-i0{fill:#8f1d26;background:#8f1d26;color:#fff}.ls-i1{fill:#d3ab56;background:#d3ab56;color:#241c10}.ls-i2{fill:#1f4d3a;background:#1f4d3a;color:#fff}
+.ls-dl text{font-family:var(--f-poster);font-size:12px;text-anchor:middle}.ls-t0,.ls-t2{fill:#fff}.ls-t1{fill:#241c10}
+.ls-k{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;font-style:normal;font-size:.86em;margin-right:8px}.ls-st li{grid-template-columns:6.4em minmax(0,1fr)}
+@media (min-width:900px){.ls-dw{grid-template-columns:1fr}.ls-dl{max-width:220px;margin:0 auto}}
+@media (max-width:640px){.ls-st li{grid-template-columns:minmax(0,1fr);gap:3px}}
+@media print{.ls-st li{grid-template-columns:4.6em minmax(0,1fr)}}
+/* the signpost: the picture fills the space until an arm is pressed */
+.sg-wait .sg-slide{width:min(100%,640px)}
+/* Write: five across on a laptop, so no group leaves one card on a row of its own */
+@media (min-width:1280px){.wgroup{grid-template-columns:160px minmax(0,1fr);gap:0 22px}.wgroup .wcards{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -19422,8 +19442,10 @@ const WM_SAY=["No fire at all.","A single coal.","A few coals, and no flame.","S
 const wmHearth=v=>{const n=v||0,k=n<4?0:.16+n*.087,coal=Array.from({length:n},(_,i)=>{const r=i<4?0:i<7?1:i<9?2:3,c=[0,4,7,9][r],w=[4,3,2,1][r];return `<ellipse cx="${60+(i-c-(w-1)/2)*13}" cy="${107-r*8}" rx="6.600" ry="4.800" class="wm-c"/>`}).join("");
  return `<svg viewBox="0 0 120 124" aria-hidden="true" focusable="false"><path class="wm-st" d="M8 14H112V122H8Z"/><path class="wm-sh" d="M2 4H118V15H2Z"/><path class="wm-in" d="M22 28H98V122H22Z"/>${n?`<circle class="wm-gl" cx="60" cy="96" r="${10+n*4.6}"/>`:""}
   <g class="wm-fl" style="transform:scale(${k})"><path class="wm-f1" d="M60 26C68 46 90 56 90 82C90 100 76 108 60 108S30 100 30 82C30 64 42 58 46 44C51 54 52 62 55 66C60 54 56 40 60 26Z"/><path class="wm-f2" d="M60 62C66 72 74 78 74 90C74 100 68 106 60 106S46 100 46 90C46 80 56 74 60 62Z"/></g>${coal}<path class="wm-bar" d="M24 114H96M24 119H96"/></svg>`};
+/* the last scene of the stave hangs over its fire: that is the moment to judge */
+const wmEnd=n=>PRT[n]?PRT[n].parts.length:1;
 const wmOne=(n,v)=>`<div class="wm-h" data-n="${n}" role="group" aria-label="The end of Stave ${n}">
-  <p class="wm-l">Stave ${n}</p><div class="wm-p${v==null?" un":""}">${wmHearth(v)}</div>
+  <p class="wm-l">Stave ${n}</p>${slideArt(n,wmEnd(n),"wm-sc")}<div class="wm-p${v==null?" un":""}">${wmHearth(v)}</div>
   <div class="wm-b"><button type="button" class="btn" data-act="wmCoal" data-n="${n}" data-d="-1" aria-label="Stave ${n}: take a coal off"${!v?" disabled":""}>−</button><b aria-live="polite">${v==null?"?":v}</b><button type="button" class="btn" data-act="wmCoal" data-n="${n}" data-d="1" aria-label="Stave ${n}: put a coal on"${v===10?" disabled":""}>+</button></div></div>`;
 /* the stave to talk about: where the two readings are furthest apart, or, if they nearly agree, where the pupil's own fire grows most */
 const wmTalk=(V_,A)=>{const d=V_.map((v,i)=>Math.abs(v-A.pts[i].v)),m=Math.max(...d);if(m>1)return {n:d.indexOf(m)+1,far:true};
@@ -19894,9 +19916,14 @@ const lsBurn=()=>{const c=document.getElementById("ls-c");if(!c)return;const id=
 setInterval(()=>{if(ROUTE.v==="lesson"&&T&&T.running)lsBurn()},1000);
 /* the plan gives the answers too: the adult may not have read the novella */
 const lsQA=l=>l.map(x=>`<span class="ls-qa">${rich(x[0],{plain:true})} <i>${rich(x[1],{plain:true})}</i></span>`).join("");
+/* the lesson on a clock face: a slice for each step, in minutes from the hour, so an adult can see where the time goes */
+const lsDial=L=>{const m=lsMin(L),pt=(t,r)=>{const a=t/60*Math.PI*2;return (60+Math.sin(a)*r).toFixed(1)+" "+(60-Math.cos(a)*r).toFixed(1)};let t=0;
+  return `<svg class="ls-dl" viewBox="0 0 120 120" role="img" aria-label="${m.reduce((a,b)=>a+b,0)} minutes: ${LS_STEPS.map(([k,l],i)=>l.toLowerCase()+", "+m[i]).join("; ")}"><circle class="ls-df" cx="60" cy="60" r="57"/>${m.map((x,i)=>{const a=t;t+=x;return `<path class="ls-i${i%3}" d="M60 60L${pt(a,50)}A50 50 0 ${x>30?1:0} 1 ${pt(t,50)}Z"/><text class="ls-t${i%3}" x="${pt(a+x/2,35).split(" ")[0]}" y="${(+pt(a+x/2,35).split(" ")[1]+4).toFixed(1)}">${i+1}</text>`}).join("")}${Array.from({length:12},(_,i)=>`<path class="ls-tk" d="M${pt(i*5,51.5)}L${pt(i*5,i%3?54:56)}"/>`).join("")}<circle class="ls-hub" cx="60" cy="60" r="4"/></svg>`};
 const lsPlan=L=>{const m=lsMin(L);return `<div class="ls-p"><h2 class="ls-ph">${esc(L.t)}</h2><p class="ls-aim">${rich(L.aim,{plain:true})}</p>
   <section class="ls-know"><h3 class="lh">If you have never read it</h3><ul class="list">${L.know.map(x=>`<li>${rich(x,{plain:true})}</li>`).join("")}</ul><p><b>To say aloud.</b> ${L.say.map(esc).join(". ")}.</p></section>
-  <ol class="ls-st">${LS_STEPS.map(([k,l],i)=>`<li><span class="ls-mn">${m[i]} min</span><div><h3 class="lh">${l}</h3><p>${{settle:rich(L.settle,{plain:true}),read:`${L.read.map(([n])=>actLabel(n)).filter((x,j,a)=>a.indexOf(x)===j).join(", ")}, from “${esc(lsPass(L)[0][0].replace(/^“/,"").split(/\s+/).slice(0,7).join(" ").replace(/[,.;:]$/,""))} …” Parts: ${L.voices.map(esc).join(", ")}.`,look:"“"+esc(QUOTE(L.line).text)+"” "+lsQA(L.look),talk:rich(L.talk.c,{plain:true})+" Agree or disagree, with a line to prove it.",write:rich(L.write.task,{plain:true})+" Three ways in.",leave:lsQA(L.leave)}[k]}</p></div></li>`).join("")}</ol></div>`};
+  <ol class="ls-st">${LS_STEPS.map(([k,l],i)=>`<li><span class="ls-mn"><i class="ls-k ls-i${i%3} no-print" aria-hidden="true">${i+1}</i>${m[i]} min</span><div><h3 class="lh">${l}</h3><p>${{settle:rich(L.settle,{plain:true}),read:`${L.read.map(([n])=>actLabel(n)).filter((x,j,a)=>a.indexOf(x)===j).join(", ")}, from “${esc(lsPass(L)[0][0].replace(/^“/,"").split(/\s+/).slice(0,7).join(" ").replace(/[,.;:]$/,""))} …” Parts: ${L.voices.map(esc).join(", ")}.`,look:"“"+esc(QUOTE(L.line).text)+"” "+lsQA(L.look),talk:rich(L.talk.c,{plain:true})+" Agree or disagree, with a line to prove it.",write:rich(L.write.task,{plain:true})+" Three ways in.",leave:lsQA(L.leave)}[k]}</p></div></li>`).join("")}</ol></div>`};
+const lsNext=L=>{const x=LSN.find(y=>y.n===L.n+1),h=["Homework to set","What to do before next time, in ten, twenty or thirty minutes.",`data-go="homework${L.n<6?"."+L.n:""}"`];
+  return nextStep([x?["The next lesson: "+x.t,x.aim,`data-go="lesson.${x.n}"`]:["Boards to teach from","One activity at a time, for any stave.",`data-go="classroom"`],h])};
 VIEWS.lesson=(a,b)=>{const L=LSN.find(x=>String(x.n)===String(a));
   if(!L)return `${head("Classroom","A whole lesson","Fifty minutes, ready for the board. Nothing to print, find or mark, and you do not need to know the novella.")}
    <div class="ls-g">${LSN.map(x=>`<button type="button" class="ls-card" data-go="lesson.${x.n}">${slideArt(...(x.n===6?["3","6"]:lsRef(x).split(".")))}<span class="ls-ct"><small>${x.n===6?"Answering a question":actLabel(x.n)}</small><b>${esc(x.t)}</b><span>${esc(x.aim)}</span></span></button>`).join("")}</div>
@@ -19904,7 +19931,7 @@ VIEWS.lesson=(a,b)=>{const L=LSN.find(x=>String(x.n)===String(a));
   const s=+b;if(!(s>=1&&s<=6)){const ref=lsRef(L).split(".");
    return `${head("A whole lesson",L.t,L.aim)}
    <div class="row no-print ls-act"><button type="button" class="btn pri" data-go="lesson.${L.n}.1">Start the lesson</button><button type="button" class="btn" data-act="printPage" data-what="lesson">Print this plan</button>${VIEWS.sheets?goBtn("sheets.lesson."+L.n,"The pupils’ sheet"):""}${goBtn("lesson","All six lessons")}</div>
-   <div class="ls-pl" data-print="lesson"><div class="ls-pic">${slideArt(ref[0],ref[1])}<p class="note">The timings are a suggestion. Each step waits until you move it on.</p></div>${lsPlan(L)}</div>`}
+   <div class="ls-pl" data-print="lesson"><div class="ls-pic">${slideArt(ref[0],ref[1])}<div class="ls-dw no-print">${lsDial(L)}<p class="note">The timings are a suggestion. Each step waits until you move it on.</p></div></div>${lsPlan(L)}</div>${lsNext(L)}`}
   const [k,l]=LS_STEPS[s-1],m=lsMin(L)[s-1];
   return `<div class="ls-top no-print"><button type="button" class="link" data-go="lesson.${L.n}">${esc(L.t)}</button><button type="button" class="btn sm" data-act="clsBoardMode">Fill the screen</button></div>
   <section class="board ls-b" id="board" data-board="lesson">${lsCandle(L,s-1)}
@@ -20082,6 +20109,9 @@ const fsQ=id=>FSD.q.find(q=>q.id===id);
 const fsPlace=q=>{const m=q.at&&partRef0(q.at);return m?`${actLabel(m.n)}: ${m.t}`:""};
 const partRef0=at=>{const [n,k]=String(at).split("."),p=PRT[n]&&PRT[n].parts[k-1];return p?{n:+n,k:+k,t:p.t,go:"read."+n+".p"+k}:null};
 const fsArt=o=>ART.fireside?ART.fireside(o):"";
+/* a scene for each thing to talk about */
+const FS_TILE={1:5,2:4,3:3,4:6,5:3};
+const fsTile=k=>`<span class="fs-tp" aria-hidden="true">${k==="mix"?fsArt({n:20,tot:20,quiet:true}):k==="whole"?slideArt(5,6):slideArt(+k,FS_TILE[k])}</span>`;
 /* what happens there, for the one who has not read it */
 const fsHelp=q=>{const m=q.at&&partRef0(q.at);if(!m||!q.s)return "";const t=(RDG[q.at]||{}).sum||"";
   return fold("What happens here",`<div class="fs-wh">${slideArt(m.n,m.k)}<div><p><b>${esc(actLabel(m.n))}: ${esc(m.t)}.</b> ${rich(t,{plain:true})}</p></div></div>`)};
@@ -20090,7 +20120,7 @@ VIEWS.fireside=()=>{const T="By the fireside";if(!FSD||!fsOpen().length)return `
   const st=GS.fire;
   if(!st)return `${head("Test soon",T,FSD.intro)}
    <section class="panel flat fs">${gtable(fsArt({n:7,tot:20}),`<h3 class="h3">How it works</h3><ol class="fs-how">${FSD.how.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><p class="note">Nothing here is marked or saved. Saying it aloud from memory is good practice, because the book is not allowed in the exam.</p>${fold("Is it upsetting?",`<p>${esc(FSD.upset)}</p>`)}`)}</section>
-   <h3 class="h3 fs-c">What shall we talk about?</h3><div class="fs-sets">${fsSets().map(([k,t,d])=>`<button type="button" class="opt" data-act="fsGo" data-k="${k}"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join("")}</div>
+   <h3 class="h3 fs-c">What shall we talk about?</h3><div class="fs-sets">${fsSets().map(([k,t,d])=>`<button type="button" class="opt" data-act="fsGo" data-k="${k}">${fsTile(k)}<span class="fs-tx"><b>${esc(t)}</b><span>${esc(d)}</span></span></button>`).join("")}</div>
    ${nextStep([["Print the questions","One side of A4, to use without a screen.",`data-go="sheets.fireside"`],["The story in two minutes","For anybody who would like to know it first.",`data-go="recap"`]])}`;
   if(st.swap)return fsSwap(st);
   if(st.i>=st.l.length)return fsEnd(st);
