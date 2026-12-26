@@ -71,6 +71,7 @@ src/features/letter.js
 src/features/cracker.js
 src/views/11-home-help.js
 src/features/return.js
+src/features/crier.js
 src/features/wordhelp.js
 src/features/reach.js
 src/features/pinquote.js

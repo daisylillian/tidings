@@ -24,7 +24,7 @@ key:["q02","q03","q04","q05","q07","q09","q10","q11","q12","q13","q14","q15","q1
 stretch:"Marley’s warning comes before any Spirit has shown Scrooge anything. Why does Dickens start the lesson with fear?"},
 
 {n:2,title:"The First of the Three Spirits",
-summary:"The Ghost of Christmas Past takes Scrooge back through his own life: a lonely school, a loving sister, a kind employer and the girl he gave up for money.",
+summary:"The Ghost of Christmas Past takes Scrooge back through his own life. He sees a lonely school, a loving sister and a kind employer. He sees Belle, the woman he lost because he loved money more.",
 onstage:[
 {t:"At one o’clock a strange Spirit appears, “like a child: yet not so like a child as like an old man”, with a “bright clear jet of light” springing from its head.",q:"q19"},
 {t:"Scrooge sees his boyhood school, where “A solitary child, neglected by his friends, is left there still.” He weeps, and wishes he had given the carol singer something.",q:"q22"},
@@ -45,7 +45,7 @@ key:["q18","q19","q20","q21","q22","q23","q24","q25","q26","q27","q28","q29","q3
 stretch:"Does Stave 2 excuse Scrooge, or explain him?"},
 
 {n:3,title:"The Second of the Three Spirits",
-summary:"The Ghost of Christmas Present shows Scrooge how Christmas is kept now: in the streets, at the Cratchits’ table, at Fred’s party and in places far from London. Then it shows him two children.",
+summary:"The Ghost of Christmas Present shows Scrooge how other people keep Christmas. They go to the streets, the Cratchits’ table, places far from London and Fred’s party. Last of all, he shows him two starving children.",
 onstage:[
 {t:"Scrooge’s room is transformed into a feast, with “a mighty blaze” in the hearth and a jolly giant on a throne of food.",q:"q34"},
 "The Spirit sprinkles blessing from its torch on the poor dinners carried through the snowy streets.",
@@ -57,7 +57,7 @@ onstage:[
 reveals:"People Scrooge has never bothered to see become real, and his own words sound different when they are about a child he cares about.",
 turning:"“Tell me if Tiny Tim will live.” Scrooge asks a question about someone else’s welfare for the first time.",
 stage:[
-"Dickens widens the view in steps: one room, one household, a city, distant workers, then two children who stand for a whole society.",
+"Dickens widens the view in steps. First one room, then the city, a household, distant workers and a party. Last come two children who stand for a whole society.",
 "Lists of food and colour make abundance feel physical, so poverty and plenty sit side by side.",
 "The Spirit repeats Scrooge’s Stave 1 words back to him: the structure itself makes the argument."],
 irony:[
@@ -81,7 +81,7 @@ turning:"The name on the gravestone, and Scrooge’s vow: “I will honour Chris
 stage:[
 "Dickens withholds the dead man’s name for the whole stave. The reader usually guesses before Scrooge admits it.",
 "The silent Spirit makes Scrooge interpret the scenes for himself.",
-"The narrator turns to Death and tells it to strike a good man if it likes, because his “good deeds” will spring from the wound and outlive him."],
+"The narrator turns to Death. He tells it to strike a good man if it likes: his “good deeds” will spring from the wound and outlive him."],
 irony:[
 "The charwoman repeats the dead man’s own principle, to take care of yourself, while robbing him.",
 "Scrooge asks for tenderness connected with a death, and is shown the grief for Tim."],

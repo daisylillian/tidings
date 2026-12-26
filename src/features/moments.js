@@ -42,7 +42,7 @@ VIEWS.with=(a,b)=>{const n=+a||1,k=+b||1,ref=n+"."+k,P=PRT[n],key=rwKey(n,k);
   const next=P.parts[k]?[n,k+1]:PRT[n+1]&&frAllowed(n+1)?[n+1,1]:null,all=C.flatMap(rwWords),first=all.filter((g,j)=>all.findIndex(x=>x.m===g.m)===j).slice(0,6),qs=QB.filter(q=>partRef(q.id)===ref);
   let body;
   if(i===0)body=`<h3 class="h3">Before you read</h3><p class="rw-p">${rich(RD.sum||"")}</p>${first.length?`<h4 class="lh">Words you will meet</h4>${rwList(first)}`:""}`;
-  else if(i===N-1)body=`<h3 class="h3">What just happened?</h3><p class="rw-p">Say it in one sentence, out loud or below. Then check.</p>${ta("notes.withme_say."+key,"First … Then …",2,"What happened, in one sentence")}<p>${hold(rich(RD.sum||""))}</p>${RD.look?`<h4 class="lh">One thing to think about</h4><p>${rich(RD.look)}</p>`:""}${qs.length?`<h4 class="lh">Lines to know from here</h4><div class="row">${qs.slice(0,3).map(q=>qchip(q.id)).join("")}</div>`:""}`;
+  else if(i===N-1)body=`<h3 class="h3">What just happened?</h3><p class="rw-p">Say it in a sentence or two, out loud or below. Then check.</p>${ta("notes.withme_say."+key,"First … Then …",2,"What happened, in one sentence")}<p>${hold(rich(RD.sum||""))}</p>${RD.look?`<h4 class="lh">One thing to think about</h4><p>${rich(RD.look)}</p>`:""}${qs.length?`<h4 class="lh">Lines to know from here</h4><div class="row">${qs.slice(0,3).map(q=>qchip(q.id)).join("")}</div>`:""}`;
   else body=c.map(p=>`<p class="rw-p rw-x">${esc(p.join(" "))}</p>`).join("")+rwList(rwWords(c));
   const pct=(i/(N-1)*100).toFixed(1);
   return `${head("Read with me",P.parts[k-1].t+".","A few sentences at a time, with the hard words explained. These are Dickens’s own words, and nothing is left out.")}
@@ -53,7 +53,6 @@ VIEWS.with=(a,b)=>{const n=+a||1,k=+b||1,ref=n+"."+k,P=PRT[n],key=rwKey(n,k);
 ACT.rwGo=b=>{try{speechSynthesis.cancel()}catch(e){}
   nbSet("withme."+rwKey(+ROUTE.a||1,+ROUTE.b||1),+b.dataset.k);save();const y=scrollY;rerender();scrollTo(0,y);
   const t=$("#rw-t");if(t){t.focus({preventScroll:true});if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:"start"})}};
-ACT.rwSay=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($$("#main .rw-x").map(e=>e.textContent).join(" "));u.lang="en-GB";u.rate=+S.rate||.95;speechSynthesis.speak(u)}catch(e){}};
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="with"||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
   const b=e.key==="ArrowRight"?$("#rw-next"):e.key==="ArrowLeft"?$("#rw-back"):null;if(b&&!b.disabled){e.preventDefault();b.click()}});
 

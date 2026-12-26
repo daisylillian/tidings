@@ -148,7 +148,7 @@ WRITE_VIEWS.timed=()=>{
   if(!timedOn())return `${head("Write","50-minute practice","")}<section class="panel flat">${empty("Timed tasks are off","Year 10 meets timed writing later. Switch it on when you are ready.")}<div class="row"><button type="button" class="btn pri" data-act="tglTimed">Turn timed tasks on</button>${goBtn("write.plan","Plan an essay instead")}</div></section>`;
   const qid=wqid(),path="notes.timed."+qid+".text",txt=nb("timed."+qid+".text")||"";
   return `${head("Write","50-minute practice","One question and 50 minutes, as in Section B. Plan, write, then check.")}
-  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> About seven minutes to read and plan, forty to write and three to check is one way to spend fifty minutes. Use what suits you.</p>
+  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> One way to spend fifty minutes: seven to read and plan, forty to write, three to check. Use what suits you.</p>
   <section class="panel flat timed"><div class="row">${questionPick("tm-q")}</div>${qBlock()}
    <div class="row clockrow">${clockHTML("timed45",50,"50 minutes")}</div>
    <p class="timed-stage" id="timed-stage" role="status" aria-live="polite">${timedStageText()}</p>

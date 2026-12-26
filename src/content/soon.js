@@ -28,12 +28,12 @@ plans:[
 /* the big question the organiser opens on (12 Dec 2026) */
 bigQ:"Will Scrooge stay “solitary as an oyster”, or learn to “honour Christmas in my heart”?",
 sixSentences:[
-"On Christmas Eve the miser Ebenezer Scrooge turns away his nephew Fred, two charity collectors and a carol singer, and grudges his clerk Bob Cratchit a day off.",
-"That night the ghost of his partner Marley, wearing a chain made in life, warns him to change and promises three Spirits.",
-"The Ghost of Christmas Past shows him his lonely childhood, his kind sister Fan, his generous old master Fezziwig and Belle, who left him because he loved money more.",
-"The Ghost of Christmas Present shows him Christmas kept by the poor, above all the Cratchits and their sick son Tiny Tim, and ends with two children called Ignorance and Want.",
-"The Ghost of Christmas Yet to Come shows a death no one mourns, thieves selling the dead man’s things, the Cratchits grieving for Tim, and finally Scrooge’s own grave.",
-"Scrooge wakes on Christmas morning a changed man: he sends a turkey, gives to the poor, joins Fred’s dinner, raises Bob’s salary and becomes a second father to Tim."],
+"It is Christmas Eve. Ebenezer Scrooge, a miser, turns away his nephew Fred, two charity collectors and a carol singer. He grudges his clerk, Bob Cratchit, a day off.",
+"That night he sees the ghost of Marley, his old partner, in a chain he made in life. Marley warns him to change, and says that three Spirits will come.",
+"The Ghost of Christmas Past shows Scrooge his lonely childhood, his kind sister Fan and his generous old master Fezziwig. Then he sees Belle, who left him because he loved money more.",
+"The Ghost of Christmas Present shows him how other people keep Christmas, above all the Cratchits and their sick son, Tiny Tim. Last come two starving children called Ignorance and Want.",
+"The Ghost of Christmas Yet to Come shows him a death that nobody mourns, and thieves selling the dead man’s things. The Cratchits are grieving for Tim. Last, Scrooge sees his own grave.",
+"Scrooge wakes on Christmas morning a changed man. He sends the Cratchits a turkey, gives to the poor and goes to Fred’s dinner. He raises Bob’s pay, and is like a second father to Tim."],
 doNow:[
 {q:"How long has Marley been dead?",a:"Seven years, to the night."},
 {q:"How much does Bob earn?",a:"Fifteen shillings a week."},

@@ -68,6 +68,8 @@ const HELP=[
 "For every character, theme and motif there is something that most of the lines say, and one line that says otherwise. Try to think of it, then turn the wind and see. The last step is the one that counts: a single sentence with room for both. At Stretch you will also find it under each thread on Trace, and on the pages for characters and themes."]},
 {id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
 "One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
+{id:"crier",g:"Finding your way",title:"Read this page to me",go:"act.1",body:[
+"Near the top of most pages there is a button with a bell on it. Press it, and the crier reads the page aloud. Each word lights up as he says it, so you can follow with your eyes. Pause him, send him back a paragraph, or slow him down. Tap any paragraph to hear that one. He leaves out closed sections and covered answers, so open what you want to hear. The voice comes from your own browser, and in Read he does the same with the novella."]},
 {id:"moment",g:"Teaching with it",title:"A moment on the board",go:"classroom",body:[
 "In Classroom, A moment gives you a slide, a starter that needs nothing but the room, and one question worth the time, for each of the thirty-one moments. The answer and the usual muddle stay covered. Switch on Teacher notes in Step by step and the same notes stand beside the text."]},
 {id:"lesson",g:"Teaching with it",title:"A whole lesson",go:"lesson",body:[

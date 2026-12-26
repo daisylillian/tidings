@@ -4914,6 +4914,27 @@ html[data-calm] .wd-pic *{animation:none!important;transition:none!important}@me
 .rt{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);gap:16px;align-items:start;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--rule-2)}.rt-p{border:4px solid #5b3418}.rt-p svg{display:block;width:100%;height:auto}.rt-h{margin:0 0 4px;font-family:var(--f-poster);font-weight:500;font-size:1.25rem}.rt p{margin:0 0 8px}.rt-a:focus{outline:0}.rt .row{margin:0}
 html[data-calm] .ds-w svg{animation:none!important}@media (prefers-reduced-motion:reduce){.ds-w svg{animation:none!important}}
 
+/* The crier (features/crier.js): a button at the head of a page, a man with a bell at its foot, and the words lit as they are read */
+.bm-go{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:6px 0 0;padding:4px 14px 4px 10px;font:inherit;font-size:max(var(--fs-min,0px),.92rem);color:var(--ink);background:var(--card);border:1px solid var(--rule-2);border-radius:2px;cursor:pointer}
+.bm-go:hover{border-color:var(--red);color:var(--red)}.bm-i{width:17px;height:24px;flex:none}.bm-go:hover .bm-i{animation:bm-ring .5s ease-in-out 2;transform-origin:50% 0}
+@keyframes bm-ring{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}70%{transform:rotate(14deg)}}
+.bm{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:46;display:flex;align-items:flex-end;width:min(560px,calc(100vw - 20px));box-sizing:border-box;padding:9px 12px 9px 104px;background:var(--card);color:var(--ink);border:1px solid var(--ink);outline:1px solid var(--rule-2);outline-offset:-5px;min-height:92px}
+.bm[hidden]{display:none!important}
+.bm-w{position:absolute;left:8px;bottom:5px;width:92px;pointer-events:none}.bm-man{display:block;width:100%;height:auto;overflow:visible}
+.bm-in{flex:1;min-width:0}.bm-t{margin:0 0 7px;font-size:max(var(--fs-min,0px),.92rem);line-height:1.35}.bm-t b{font-family:var(--f-poster);font-weight:500;font-size:1.1rem;margin-right:8px}
+.bm-r i{font-style:normal;font-size:.8em}.bm-r b{font-weight:400}.bm-r{display:flex;flex-wrap:wrap;gap:6px}.bm-r button{font:inherit;font-size:max(var(--fs-min,0px),.9rem);min-height:36px;padding:4px 11px;color:var(--ink);background:var(--paper);border:1px solid var(--rule-2);border-radius:2px;cursor:pointer}
+.bm-r button:hover{border-color:var(--red)}.bm-r .bm-p{background:var(--red);border-color:var(--red);color:var(--on-red,#fffaf0);min-width:78px}.bm-r button:disabled{opacity:.45;cursor:default}
+.bm-arm{transform-origin:10px -60px}.bm.on .bm-arm{animation:bm-arm 1.1s ease-in-out infinite}.bm.on .bm-mouth{transform-origin:0 8px;animation:bm-say .34s ease-in-out infinite alternate}
+@keyframes bm-arm{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}@keyframes bm-say{from{transform:scaleY(.35)}}
+html[data-calm] :is(.bm-arm,.bm-mouth,.bm-i){animation:none!important}@media (prefers-reduced-motion:reduce){.bm-arm,.bm-mouth,.bm-i{animation:none!important}}
+::highlight(bm-s){background-color:color-mix(in oklab,#ffd76a,transparent 62%)}::highlight(bm-w){background-color:#ffd76a;color:#1d1a16}
+.bm-on{background:color-mix(in oklab,#ffd76a,transparent 68%)}
+body:has(.bm:not([hidden])) .colophon{padding-bottom:130px}body:has(.bm:not([hidden])) .toast{bottom:120px}
+html[data-boardmode] :is(.bm,.bm-go),html[data-printing] :is(.bm,.bm-go){display:none!important}@media print{.bm,.bm-go{display:none!important}}
+@media (max-width:640px){.bm{padding-left:78px}.bm-w{left:3px;width:70px}.bm-t{font-size:max(var(--fs-min,0px),.86rem)}.bm-r{gap:5px;flex-wrap:nowrap}.bm-r button{min-height:42px;min-width:40px;padding:4px 7px}.bm-r .bm-p{min-width:68px}.bm-r button>span{display:none}.bm-r [data-bm=stop]{margin-left:auto}}
+@media (min-width:1000px){.view>.head:has(>.lede):not(.sbhero)>.bm-go{grid-column:2;grid-row:3;justify-self:start;min-height:32px;margin:0;padding:2px 12px 2px 8px}.bm-i{height:20px}}
+:root:is([data-theme="fog"],[data-theme="dark"]) .bm-r .bm-p{background:#a8323a;border-color:#c8505a}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -6813,6 +6834,21 @@ ART.marley=`<svg class="mface" viewBox="0 0 300 420" aria-hidden="true" focusabl
    +fig(104,392,.86,{coat:"#6d4a34",hair:["flat","#2d3a33"],mid:W("#b3262d","M-9.400 -67Q0 -61 9.400 -67L10 -61.400Q0 -55 -10 -61.400Z"),la:[-9,-18,-46,-8,-38],ra:[9,20,-44,12,-34],f:{grin:1},still:1})+at(108,352,1.02,S.turkey())+at(27,287,.52,S.robin()))};
 })();
 
+/* THE CRIER: ART.crier, a man with a handbell and a scroll, who reads any page aloud (features/crier.js). Same theatre as the slides (48-lantern.js).
+   His bell arm is a group of its own (.bm-arm), so that c47-crier.css can ring it. ART.crierbell is the bell alone, for the button at the head of a page. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit||!ART.kit.fig)return;
+ const {W,D,C,G,fig,INK}=ART.kit,HAIR="#6b4a34",BLUE="#38506b",GOLD="#d9a83c",RED="#a8323a";
+ const bell=W(GOLD,"M-3 0C-4 6 -8 10 -10 15H10C8 10 4 6 3 0Z")+W("#7a4a26","M-2 -12H2V1H-2Z")+D("M-8.500 12.500H8.500",.7)+`<circle cx="0" cy="17.400" r="2.400" style="fill:#8d6a22;stroke:${INK};stroke-width:.7"/>`;
+ const hat=W("#2f3a47","M-15 -6C-12 -10 -9 -11 -8 -17Q0 -21 8 -17C9 -11 12 -10 15 -6Q0 -1 -15 -6Z")+D("M-14 -6.400Q0 -2.400 14 -6.400",1.4,GOLD)+W(RED,"M7 -14l5 -7l1 8z");
+ const mouth=`<ellipse class="bm-mouth" cx="0" cy="8" rx="2.600" ry="2.200" style="fill:#6b2320;stroke:${INK};stroke-width:.7"/>`;
+ const cape=W(BLUE,"M-8 -66Q0 -61 8 -66L15 -52Q0 -44 -15 -52Z")+D("M-14.400 -53Q0 -45.500 14.400 -53",1.2,GOLD);
+ const scroll=G("translate(-15 -46) rotate(-8)",W("#fbf4df","M-9 -8H9V12Q0 15 -9 12Z")+W("#e8dcb8","M-10.500 -11H10.500V-7H-10.500Z")+D("M-6 -3H6M-6 1H6M-6 5H3",.8));
+ const arm=`<g class="bm-arm">${D("M10 -60L23 -66L21 -84",7.400,INK)+D("M10 -60L23 -66L21 -84",5.800,BLUE)+C("qr",21,-87,.01)}<circle cx="21" cy="-87" r="3.200" style="fill:#f0c9a4;stroke:${INK};stroke-width:.7"/><g class="bm-bell" transform="translate(21 -90) rotate(168)">${bell}</g></g>`;
+ ART.crier=`<svg viewBox="-34 -116 74 118" class="st bm-man" aria-hidden="true" focusable="false">${fig(0,0,1,{coat:BLUE,hair:["short",HAIR],legs:"#efe6d0",over:D("M3 -50v.1M3 -43v.1M3 -36v.1",2,GOLD),still:1,f:{},la:[-9,-19,-50,-14,-40],ra:0,mid:cape+scroll,top:hat+mouth})}${arm}</svg>`;
+ ART.crierbell=`<svg viewBox="-13 -14 26 36" class="bm-i" aria-hidden="true" focusable="false">${bell}</svg>`;
+})();
+
 /* The five staves (the engine calls them ACTS; the route is #act.<n>). onstage: what happens; reveals: what changes in Scrooge or the reader;
    turning: the turning point; stage: how Dickens tells it (narrative methods); irony: echoes across the book (Useful); key: quote ids. */
 const ACTS=[
@@ -6839,7 +6875,7 @@ key:["q02","q03","q04","q05","q07","q09","q10","q11","q12","q13","q14","q15","q1
 stretch:"Marley’s warning comes before any Spirit has shown Scrooge anything. Why does Dickens start the lesson with fear?"},
 
 {n:2,title:"The First of the Three Spirits",
-summary:"The Ghost of Christmas Past takes Scrooge back through his own life: a lonely school, a loving sister, a kind employer and the girl he gave up for money.",
+summary:"The Ghost of Christmas Past takes Scrooge back through his own life. He sees a lonely school, a loving sister and a kind employer. He sees Belle, the woman he lost because he loved money more.",
 onstage:[
 {t:"At one o’clock a strange Spirit appears, “like a child: yet not so like a child as like an old man”, with a “bright clear jet of light” springing from its head.",q:"q19"},
 {t:"Scrooge sees his boyhood school, where “A solitary child, neglected by his friends, is left there still.” He weeps, and wishes he had given the carol singer something.",q:"q22"},
@@ -6860,7 +6896,7 @@ key:["q18","q19","q20","q21","q22","q23","q24","q25","q26","q27","q28","q29","q3
 stretch:"Does Stave 2 excuse Scrooge, or explain him?"},
 
 {n:3,title:"The Second of the Three Spirits",
-summary:"The Ghost of Christmas Present shows Scrooge how Christmas is kept now: in the streets, at the Cratchits’ table, at Fred’s party and in places far from London. Then it shows him two children.",
+summary:"The Ghost of Christmas Present shows Scrooge how other people keep Christmas. They go to the streets, the Cratchits’ table, places far from London and Fred’s party. Last of all, he shows him two starving children.",
 onstage:[
 {t:"Scrooge’s room is transformed into a feast, with “a mighty blaze” in the hearth and a jolly giant on a throne of food.",q:"q34"},
 "The Spirit sprinkles blessing from its torch on the poor dinners carried through the snowy streets.",
@@ -6872,7 +6908,7 @@ onstage:[
 reveals:"People Scrooge has never bothered to see become real, and his own words sound different when they are about a child he cares about.",
 turning:"“Tell me if Tiny Tim will live.” Scrooge asks a question about someone else’s welfare for the first time.",
 stage:[
-"Dickens widens the view in steps: one room, one household, a city, distant workers, then two children who stand for a whole society.",
+"Dickens widens the view in steps. First one room, then the city, a household, distant workers and a party. Last come two children who stand for a whole society.",
 "Lists of food and colour make abundance feel physical, so poverty and plenty sit side by side.",
 "The Spirit repeats Scrooge’s Stave 1 words back to him: the structure itself makes the argument."],
 irony:[
@@ -6896,7 +6932,7 @@ turning:"The name on the gravestone, and Scrooge’s vow: “I will honour Chris
 stage:[
 "Dickens withholds the dead man’s name for the whole stave. The reader usually guesses before Scrooge admits it.",
 "The silent Spirit makes Scrooge interpret the scenes for himself.",
-"The narrator turns to Death and tells it to strike a good man if it likes, because his “good deeds” will spring from the wound and outlive him."],
+"The narrator turns to Death. He tells it to strike a good man if it likes: his “good deeds” will spring from the wound and outlive him."],
 irony:[
 "The charwoman repeats the dead man’s own principle, to take care of yourself, while robbing him.",
 "Scrooge asks for tenderness connected with a death, and is shown the grief for Tim."],
@@ -7269,10 +7305,10 @@ why:"When Scrooge asks “Are there no prisons?” and points to the Union workh
 fact:"Thomas Malthus’s 1798 essay argued that population can grow faster than the food supply unless something checks it. Talk of a ‘surplus’ of poor people was part of the debate. Malthus was writing about food supplies. He did not say, as Scrooge does, that poor people had better die.",
 why:"“Surplus population” makes people sound like stock in a warehouse. The Ghost uses the phrase about Tiny Tim, and asks who has the right to decide which people should live.",src:"notes"},
 {id:"c-children",era:"1843",title:"Child labour",
-fact:"The Children’s Employment Commission exposed harsh conditions for children in mines in 1842, and the 1842 Mines Act banned underground work by women, girls and boys under ten. A further report on trades and manufactures followed in 1843. In March 1843 Dickens planned a cheap pamphlet on behalf of poor children.",
+fact:"In 1842 the Children’s Employment Commission showed how harshly children were treated in mines. The Mines Act of that year banned underground work by women, girls and boys under ten. A second report, on children in other trades, followed in 1843. That March, Dickens planned a cheap pamphlet on behalf of poor children.",
 why:"Ignorance and Want put the damage done to children under the eyes of a powerful man. The pamphlet became a story instead.",src:"notes"},
 {id:"c-ragged",era:"1843",title:"Ragged schools and education",
-fact:"Dickens took an interest in ragged schools, free schools that gave the poorest children a basic education, among them Field Lane in London. In October 1843 he spoke about education at the Manchester Athenaeum.",
+fact:"Ragged schools were free schools that gave the poorest children a basic education. Dickens took an interest in them, and knew the one at Field Lane in London. In October 1843 he spoke about education at the Manchester Athenaeum.",
 why:"“Ignorance” can mean children denied schooling, and the wilful ignorance of comfortable adults. Pair the boy’s name with Scrooge’s claim not to know how the poor suffer.",src:"notes"},
 {id:"c-hungry",era:"1843",title:"The Hungry Forties",
 fact:"The early 1840s were years of hardship and arguments about who should have a political voice. The 1842 Chartist petition had about 3.3 million signatures, and Parliament refused to hear it.",
@@ -7329,7 +7365,7 @@ const DEBATES=[
 {id:"b3",q:"Is private charity enough?",known:"Stave 5 shows one rich man fixing the problems within his reach.",unknown:"Ignorance and Want are “Man’s” children, a whole society’s. No turkey answers them.",best:"The book praises private kindness and also leaves a bigger problem with its readers."},
 {id:"b4",q:"Does Tim live because Scrooge changes?",known:"The Ghost of Christmas Present says Tim will die “If these shadows remain unaltered by the Future”, so they can be altered, and in Stave 5 the narrator tells us he “did not die”.",unknown:"The book never says exactly what saved him.",best:"Dickens links them closely enough that Scrooge’s care for Tim becomes the proof of his change."},
 {id:"b5",go:["games.fifteen","Try living on fifteen shillings"],q:"Is the Cratchits’ poverty shown honestly?",known:"The details are real: a tiny fire, fifteen shillings, a goose “Eked out by apple-sauce and mashed potatoes”, a child who may die.",unknown:"In Stave 3 the family are cheerful, grateful and clean. Some readers feel Dickens makes poverty too sweet to trouble the middle classes.",best:"Dickens softens the Cratchits to win sympathy, and keeps the hard edge for Ignorance and Want, who are anything but sweet."},
-{id:"b6",q:"Is Scrooge a believable person or a symbol?",known:"He is drawn larger than life, “a squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!”, and changes in one night.",unknown:"Stave 2 gives him a lonely childhood, a sister and a lost love, which explain how he became hard.",best:"He is a type with a history: Dickens makes him a symbol of a social attitude, then gives that attitude a human cause."}];
+{id:"b6",q:"Is Scrooge a believable person or a symbol?",known:"He is drawn larger than life, “a squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner!”, and changes in one night.",unknown:"Stave 2 gives him a lonely childhood, a sister and a lost love, which explain how he became hard.",best:"He is a type with a history. Dickens makes him a symbol of a social attitude, then gives that attitude a human cause."}];
 
 const FIXES=[
 {wrong:"Scrooge only begins to change at his gravestone.",right:"He regrets the carol singer and wants to speak to Bob in Stave 2, and worries about Tim in Stave 3."},
@@ -7735,13 +7771,13 @@ facts:[
 "Paper 1 lasts 1 hour 45 minutes, carries 64 marks and counts for 40% of the GCSE. The exam is closed book.",
 "Section A is Shakespeare. Section B is the 19th-century novel: one question on A Christmas Carol, with no choice of question.",
 "The question prints an extract. You write about the extract and about the novella as a whole: both are required.",
-"The question is worded ‘Starting with this extract, explore how Dickens presents…’, with two bullets: write about the extract, and about the novel as a whole. The paper heads the extract ‘Chapter 3’ and so on: its chapters are Dickens’s staves.",
+"The question is worded ‘Starting with this extract, explore how Dickens presents…’. Two bullets follow: write about the extract, and write about the novel as a whole. The paper calls the staves chapters, so ‘Chapter 3’ means Stave 3.",
 "Section B carries 30 marks. There are no AO4 marks for this answer: the four AO4 marks on Paper 1 belong to Shakespeare. Clear writing still helps the examiner follow your argument."]},
 aos:[
-{ao:"AO1",marks:12,plain:"Your idea, and the moments and words that prove it.",means:"Your argument. Answer the question with an idea of your own, and support it with well-chosen moments and quotations from the extract and the whole novella."},
+{ao:"AO1",marks:12,plain:"Your idea, and the moments and words that prove it.",means:"Your argument. Answer the question with an idea of your own. Support it with moments and quotations from the extract and from the whole novella."},
 {ao:"AO2",marks:12,plain:"How Dickens does it: his words, his pictures, and the order he tells it in.",means:"Dickens’s methods. Explain how his words, the order he tells things in and the kind of story he chose create meaning. Use a term where it helps."},
-{ao:"AO3",marks:6,plain:"How life in 1843 helps to explain it.",means:"The world around the book. Connect its ideas to the beliefs and conditions of the time (social, moral, religious or literary), so that the context changes how we read the line."}],
-note:"These are the marks for this question. Examiners judge the whole answer by best fit; they do not award a mark for each technique or contextual fact, so a good paragraph usually does all three at once.",
+{ao:"AO3",marks:6,plain:"How life in 1843 helps to explain it.",means:"The world around the book. Connect its ideas to what people believed and how they lived at the time. Use context that changes how we read the line."}],
+note:"These are the marks for this question. Examiners judge the whole answer by best fit. They do not give a mark for each technique or fact about the time. A good paragraph usually does all three at once.",
 advice:[
 {label:"Advice, not an AQA rule",text:"Allow roughly 50 minutes for this section and protect time for Shakespeare. One split: 7 minutes to read and plan, 40 to write, 3 to check."},
 {label:"Advice, not an AQA rule",text:"AQA sets no order and no ratio for extract and whole text. You can start with the extract or fit it into a journey through the book."},
@@ -7788,10 +7824,10 @@ const DECODE=[
 {n:4,part:"…in A Christmas Carol",means:"Go beyond the extract. Look for what causes this moment, what follows from it, a character who is the opposite, or an image that comes back.",ask:"Which moment before the extract sets this up, and which after it pays it off?",slip:"Listing every stave instead of selecting."}];
 
 const EXAMINER=[
-{year:"2025",says:"On kindness, examiners credited arguments about emotional wealth, recognition that Scrooge himself had been treated unkindly, and moral or religious readings anchored in the question. Some compared Fred and Fezziwig or used the contrast between cold and warmth. Unqualified labels such as ‘Dickens is a socialist’ and vague kindness messages lacked precision.",use:"Define kindness for this question, then follow it from neglect to practical choices about welcome, attention and wages."},
-{year:"2024",says:"On the lessons Scrooge learns, some answers simply retold the visits of the Spirits. Stronger answers named the lessons explicitly, including personal morality and the value of other lives, and some linked the extract to other moments through images of darkness.",use:"Turn ‘He sees his body’ into ‘He learns that his choices have left him without anyone to mourn him’, then find the words that show it."},
-{year:"2023",says:"On the effects of greed, students used Belle’s scene as a starting point or fitted it into a chronological argument. Fred and the Cratchits were used as foils, and fire and food as motifs. Long biography, the book’s price and lengthy history pushed out interpretation.",use:"Put the consequence of greed in every topic sentence."},
-{year:"2022",says:"On isolation, some effective answers started with the school extract and followed Scrooge’s life; others began with the adult and used the school to change how we read him. Some widened the argument through foils or Ignorance and Want.",use:"Try both structures and ask what each helps you explain."}];
+{year:"2025",says:"On kindness, examiners credited arguments about emotional wealth. They credited answers that saw how Scrooge himself had been treated unkindly, and moral or religious readings that kept to the question. Some compared Fred and Fezziwig or used the contrast between cold and warmth. Labels such as ‘Dickens is a socialist’, with nothing to explain them, were too vague. So were general messages about being kind.",use:"Define kindness for this question, then follow it from neglect to practical choices about welcome, attention and wages."},
+{year:"2024",says:"On the lessons Scrooge learns, some answers simply retold the visits of the Spirits. Stronger answers named the lessons, including personal morality and the value of other lives. Some used images of darkness to link the extract to other moments.",use:"Don’t stop at ‘He sees his body’. Write ‘He learns that his choices have left him with nobody to mourn him’. Then find the words that show it."},
+{year:"2023",says:"On the effects of greed, students used Belle’s scene as a starting point or fitted it into a chronological argument. Fred and the Cratchits were used as foils, and fire and food as motifs. Long passages on Dickens’s life, the book’s price or the history left less room for ideas.",use:"Put the consequence of greed in every topic sentence."},
+{year:"2022",says:"On isolation, some effective answers started with the school extract and followed Scrooge’s life. Others began with the adult, and used the school to change how we read him. Some widened the argument through foils or Ignorance and Want.",use:"Try both structures and ask what each helps you explain."}];
 
 const FRAMES=[
 {label:"An early frame (support, not a formula)",text:"In this scene, [who] has just [what happened]. The word or image [detail] suggests [meaning]. Dickens returns to this idea when [later or earlier moment]. This develops the idea of [focus] because [reason]."},
@@ -8259,6 +8295,8 @@ const HELP=[
 "For every character, theme and motif there is something that most of the lines say, and one line that says otherwise. Try to think of it, then turn the wind and see. The last step is the one that counts: a single sentence with room for both. At Stretch you will also find it under each thread on Trace, and on the pages for characters and themes."]},
 {id:"heart",g:"Revision and the exam",title:"Learn it by heart",go:"games.heart",body:[
 "One line, five times. Each time you say it, snow covers a few more of the words, until you are saying it from memory. Tap a covered word to brush it clear. A line you know comes back after a day, then after longer gaps, already half covered."]},
+{id:"crier",g:"Finding your way",title:"Read this page to me",go:"act.1",body:[
+"Near the top of most pages there is a button with a bell on it. Press it, and the crier reads the page aloud. Each word lights up as he says it, so you can follow with your eyes. Pause him, send him back a paragraph, or slow him down. Tap any paragraph to hear that one. He leaves out closed sections and covered answers, so open what you want to hear. The voice comes from your own browser, and in Read he does the same with the novella."]},
 {id:"moment",g:"Teaching with it",title:"A moment on the board",go:"classroom",body:[
 "In Classroom, A moment gives you a slide, a starter that needs nothing but the room, and one question worth the time, for each of the thirty-one moments. The answer and the usual muddle stay covered. Switch on Teacher notes in Step by step and the same notes stand beside the text."]},
 {id:"lesson",g:"Teaching with it",title:"A whole lesson",go:"lesson",body:[
@@ -9597,42 +9635,42 @@ const QUOTES=[
 {"id": "q79", "text": "he knew how to keep Christmas well", "who": "narrator", "act": 5, "moment": "The closing verdict", "src": "text", "themes": ["C", "T"], "ex": {"says": "People remember Scrooge as a man who lived by Christmas values.", "method": ["narrative-voice"], "how": "The narrator sums up: Scrooge knew how to keep Christmas. The phrase links to his vow.", "context": "The Christmas on cards and in films, with its family dinner and its thought for the poor, owes a good deal to this book.", "arg": "People used to say that Scrooge was good at making money. Now they say he is good at living with others.", "earlier": ["q68"], "later": ["q80"], "into": "The narrator says Scrooge “knew how to keep Christmas well”, so the vow of Stave 4 has been kept.", "rv": [{"label": "One reading", "text": "The ending is joyful and complete."}, {"label": "Another reading", "text": "The ending is a challenge to readers: can they keep Christmas too?"}], "w": {"word": "keep", "note": "To keep Christmas is to live by it."}, "st": "What is Dickens asking his readers to do?"}, "lens": {"m": "People remember Scrooge as a man who lived by Christmas values.", "i": "“Keep” means holding on to something over time, as well as celebrating it.", "f": "It feels like a happy ending, and it leaves readers a question about themselves.", "a": "People used to say that Scrooge was good at making money. Now they say he is good at living with others.", "l": "Fred defended Christmas in Stave 1. Now Scrooge shows what it looks like."}},
 {"id": "q80", "text": "God bless Us, Every One!", "who": "narrator", "act": 5, "moment": "The closing blessing", "whoLabel": "Narrator echoing Tiny Tim", "src": "text", "themes": ["C", "R"], "ex": {"says": "The story ends with Tiny Tim’s blessing, repeated by the narrator to the readers.", "method": ["repetition", "cyclical-structure"], "how": "Repetition of Tim’s blessing ends the novella. The cyclical structure leaves us with Tim’s voice.", "context": "Dickens hoped that readers would shut the book and act on it. “Every One” includes them.", "arg": "The last words belong to a child who was once talked about as surplus.", "earlier": ["q42"], "later": [], "into": "The novella ends with “God bless Us, Every One!”, so Tim’s inclusive blessing becomes the last word for everyone.", "rv": [{"label": "One reading", "text": "The ending is a blessing for all readers."}, {"label": "Another reading", "text": "The capitals make it a public declaration: Dickens addresses society."}], "w": {"word": "Every", "note": "Capitalised. Everyone is included, unlike the “surplus population”."}, "st": "Why does Dickens end with Tim’s words?"}, "lens": {"m": "The story ends with Tiny Tim’s blessing, repeated by the narrator to the readers.", "i": "The blessing spreads from the Cratchits’ hearth to everyone reading.", "f": "It speaks to us directly, and makes the ending feel shared.", "a": "The last words belong to a child who was once talked about as surplus.", "l": "Scrooge’s “surplus population” left people out. “Every One” takes everyone in."}}];
 
-/* Read the novella, part by part (the parts are in parts.js). For each moment: sym, the engraved symbol (ART.symbol) at its head; sum, what happens, in a sentence;
-   look, one thing to notice about how Dickens writes it (a question, not an answer). Keyed "stave.part".
+/* Read the novella, part by part (the parts are in parts.js). For each moment: sym, the engraved symbol (ART.symbol) at its head; sum, what happens, in two or three short sentences;
+   see, a plain question shown at Must know; look, one thing to notice about how Dickens writes it (a question, not an answer). Keyed "stave.part".
    GLOSS: words a reader in 1843 knew and a pupil now may not. The reader underlines each where it appears in TEXT
    and shows the meaning on a tap or in the margin. Keep meanings short and plain; no quotation marks inside them. */
 const READING={
-"1.1":{sym:"ledger",sum:"The narrator insists that Marley is dead, then paints Scrooge: cold, mean and alone, in a counting-house as chilly as he is.",look:"The narrator chats to us like someone telling a story by the fire. Where does he joke, and where does the joke turn sharp?"},
-"1.2":{sym:"holly",sum:"Fred calls to wish his uncle a merry Christmas and invite him to dinner. Scrooge answers with ‘Humbug’ and sends him away.",look:"Fred and Scrooge argue about what Christmas is for. Whose speech is longer and warmer, and why might Dickens let him win?"},
-"1.3":{sym:"workhouse",sum:"Two gentlemen collect for the poor. Scrooge points them to the prisons and workhouses, and Bob is let go home for one day.",look:"Scrooge talks like a government report. Which of his words sound like the language of the Poor Law?"},
-"1.4":{sym:"knocker",sum:"Scrooge goes home to his gloomy rooms. The knocker on his door becomes Marley’s face, and he checks every room before bed.",look:"Dickens takes his time before the ghost arrives. How does the slow, ordinary detail make the strange moments stronger?"},
-"1.5":{sym:"chain",sum:"Marley’s Ghost appears in the chain he forged in life, warns Scrooge he can still escape the same fate, and promises three Spirits.",look:"Marley regrets that he ignored ‘mankind’. What does his chain make visible that Scrooge cannot yet see?"},
-"1.6":{sym:"ghost",sum:"Through the window Scrooge sees the air filled with phantoms in chains, wailing because they can no longer help the living.",look:"The phantoms want to help a poor woman and a child and cannot. Why end the stave on that picture?"},
-"2.1":{sym:"cap",sum:"The clock strikes one, and the first Spirit draws back the bed-curtains: a strange figure, both old and child-like, with light streaming from its head.",look:"The Spirit is hard to describe, and the narrator keeps changing his mind. What does that do to us as readers?"},
-"2.2":{sym:"book",sum:"The Spirit takes Scrooge to the country town of his boyhood and to a school where a lonely boy sits reading, left behind for Christmas.",look:"Scrooge weeps for the boy he was. Which details make us feel how lonely the boy is?"},
-"2.3":{sym:"house",sum:"His little sister Fan arrives to take him home, because their father is kinder now. The Spirit reminds Scrooge that Fan’s son is Fred.",look:"Fan is full of light and movement. How does Dickens use her to remind Scrooge of what he has lost and what he still has?"},
-"2.4":{sym:"fiddle",sum:"Scrooge sees his old master Fezziwig give a Christmas ball for his workers, and admits that an employer’s kindness costs little and means a great deal.",look:"The ball is full of lists, noise and dancing. How does the writing itself feel generous?"},
-"2.5":{sym:"scales",sum:"An older Scrooge sits with Belle, who releases him from their engagement because a golden idol, money, has taken her place.",look:"Belle speaks gently but plainly. What does she see in Scrooge that he will not admit?"},
-"2.6":{sym:"locket",sum:"Scrooge sees Belle years later, a happy wife and mother in a noisy family home, and hears how he now sits alone. He cannot bear any more.",look:"The children are chaotic and joyful. Why does this scene hurt Scrooge more than any ghost has?"},
-"3.1":{sym:"torch",sum:"Scrooge wakes to find his room hung with holly and heaped with food, and meets the giant Ghost of Christmas Present on a throne of plenty.",look:"Dickens piles food upon food in long lists. What is the effect of so much plenty after so much cold?"},
-"3.2":{sym:"lamp",sum:"The Spirit leads Scrooge through the streets on Christmas morning, among cheerful shoppers and the poor carrying their dinners to the bakers.",look:"The streets are dirty and cold, yet the people are glad. How does Dickens make poverty and joy sit side by side?"},
-"3.3":{sym:"pudding",sum:"At Bob Cratchit’s small home the family share a small goose and a pudding with delight. Scrooge asks if Tiny Tim will live and hears his own words thrown back.",look:"The Cratchits make a great deal of very little. Where does Dickens make us laugh, and where does he make us look at Tim?"},
-"3.4":{sym:"tower",sum:"The Spirit shows Christmas kept in hard places: by miners on a moor, lighthouse keepers at sea and sailors on a ship.",look:"These people are far from comfort and still sing. What is Dickens saying about Christmas by going this far from London?"},
-"3.5":{sym:"bowl",sum:"At Fred’s party the guests laugh at Scrooge, Fred pities him, and Scrooge joins in the games unseen, guessing as eagerly as anyone.",look:"Fred refuses to give up on his uncle. How does Dickens use laughter at this party to change how we see Scrooge?"},
-"3.6":{sym:"children",sum:"The Spirit ages, and from his robe come two wretched children, Ignorance and Want. When Scrooge asks for help, he hears his own words again.",look:"The children are described as frightening and as pitiful. Why might Dickens want us to feel both?"},
-"4.1":{sym:"phantom",sum:"A silent, hooded Phantom approaches, pointing. Scrooge is more afraid of it than of anything yet, but says he will follow.",look:"The last Spirit never speaks. What does its silence force Scrooge, and us, to do?"},
-"4.2":{sym:"watch",sum:"In the City, businessmen talk lightly about a man who has died: they will go to the funeral only if lunch is provided.",look:"Nobody here is cruel, only careless. Why might careless talk be more frightening than hatred?"},
-"4.3":{sym:"coin",sum:"In a filthy shop, a laundress, a charwoman and an undertaker’s man sell what they stripped from the dead man, even his bed-curtains and shirt, to Old Joe.",look:"The thieves joke and haggle. How does Dickens make the scene grotesque and darkly funny at the same time?"},
-"4.4":{sym:"candle",sum:"Scrooge stands by the bed where the dead man lies alone, covered by a sheet. He cannot bring himself to lift it.",look:"The narrator speaks directly to Death here. Whose voice is this, and what is it asking us to believe?"},
-"4.5":{sym:"key",sum:"Scrooge asks to see someone moved by the death and is shown a young couple who are relieved: the man who held their debt has died.",look:"The only feeling the death causes is relief. What does that tell Scrooge about the life the dead man lived?"},
-"4.6":{sym:"crutch",sum:"At the Cratchits’ the house is quiet. Tiny Tim has died, and the family comfort each other and promise never to forget him.",look:"After so much noise in Stave III, the Cratchits are hushed. How does Dickens use silence and small actions to show grief?"},
-"4.7":{sym:"grave",sum:"In a neglected churchyard the Phantom points to a grave. Scrooge reads his own name and begs to be allowed to change.",look:"Scrooge asks whether these are things that will be or may be. Why is that question the turning point of the novella?"},
-"5.1":{sym:"window",sum:"Scrooge wakes in his own bed on Christmas morning, laughing and crying, and promises to live in the Past, the Present and the Future.",look:"Scrooge cannot stop talking, laughing and moving. How does the writing show that he has been reborn?"},
-"5.2":{sym:"turkey",sum:"Scrooge sends a boy to buy the prize turkey and has it sent anonymously to the Cratchits, laughing at his own generosity.",look:"Scrooge pays the boy far more than he needs to. How does Dickens turn money into a source of joy?"},
-"5.3":{sym:"purse",sum:"Scrooge walks out among the people and meets one of the charity collectors, whispering a donation that leaves the gentleman astonished.",look:"We are not told the amount. Why might Dickens keep it a secret?"},
-"5.4":{sym:"wreath",sum:"Scrooge gathers his courage, knocks at Fred’s door and is welcomed into the party at once.",look:"Fred’s welcome is instant and complete. What does that say about forgiveness in the novella?"},
-"5.5":{sym:"quill",sum:"Next morning Bob arrives late, and Scrooge pretends to be his old self before raising his salary and promising to help his family.",look:"Scrooge plays a joke on Bob. How does the joke show us both the old Scrooge and the new one?"},
-"5.6":{sym:"bells",sum:"Scrooge becomes a second father to Tiny Tim, who does not die, and a good friend and man. He keeps Christmas well, and so may all of us.",look:"The ending turns from Scrooge to everyone. How does the last line include the reader?"}
+"1.1":{sym:"ledger",sum:"Marley is dead: the narrator is very sure of that. Scrooge, his old partner, is cold and mean, and likes to be alone. In his freezing office he keeps his clerk’s fire very small.",see:"Who is cold in this scene? Think of the weather, the room and the man.",look:"The narrator chats to us like someone telling a story by the fire. Where does he joke, and where does the joke turn sharp?"},
+"1.2":{sym:"holly",sum:"Fred comes in to wish his uncle a merry Christmas. He asks him to dinner. Scrooge answers ‘Humbug’ and sends him away.",see:"Who sounds happier, Fred or Scrooge? Find one word that shows it.",look:"Fred and Scrooge argue about what Christmas is for. Whose speech is longer and warmer, and why might Dickens let him win?"},
+"1.3":{sym:"workhouse",sum:"Two gentlemen ask for money for the poor. Scrooge says that there are prisons and workhouses for them. He grudges Bob one day off for Christmas.",see:"What does Scrooge think should happen to poor people?",look:"Scrooge talks like a government report. Which of his words sound like the language of the Poor Law?"},
+"1.4":{sym:"knocker",sum:"Scrooge goes home to his dark rooms. The knocker on his door turns into Marley’s face. He checks every room before he sits down.",see:"What is ordinary here, and what is strange?",look:"Dickens takes his time before the ghost arrives. How does the slow, ordinary detail make the strange moments stronger?"},
+"1.5":{sym:"chain",sum:"Marley’s Ghost comes through the door, dragging a chain. He made it in life, by caring only for money. He warns Scrooge to change, and says that three Spirits will come.",see:"What is Marley’s chain made of? Why those things?",look:"Marley regrets that he ignored ‘mankind’. What does his chain make visible that Scrooge cannot yet see?"},
+"1.6":{sym:"ghost",sum:"Scrooge looks out of the window. The air is full of ghosts in chains. They cry because they want to help people, and it is too late.",see:"What do the ghosts want to do? Why can’t they?",look:"The phantoms want to help a poor woman and a child and cannot. Why end the stave on that picture?"},
+"2.1":{sym:"cap",sum:"The clock strikes one, and the first Spirit opens the bed-curtains. It looks like a child and an old man at once. A bright light shines from its head.",see:"What is odd about this Spirit? Pick two things.",look:"The Spirit is hard to describe, and the narrator keeps changing his mind. What does that do to us as readers?"},
+"2.2":{sym:"book",sum:"The Spirit takes Scrooge back to his old school. A boy sits there alone at Christmas, reading. The boy is Scrooge, and Scrooge cries for him.",see:"Why is the boy still at school when the others have gone home?",look:"Scrooge weeps for the boy he was. Which details make us feel how lonely the boy is?"},
+"2.3":{sym:"house",sum:"Scrooge’s little sister Fan comes to take him home. She says that their father is kinder now. The Spirit reminds Scrooge that Fan’s son is Fred.",see:"How does Fan feel? Which words tell you?",look:"Fan is full of light and movement. How does Dickens use her to remind Scrooge of what he has lost and what he still has?"},
+"2.4":{sym:"fiddle",sum:"Scrooge sees his old master, Fezziwig, give a Christmas party for his workers. It costs very little, and it makes everybody happy. Scrooge begins to think about how he treats Bob.",see:"What does Fezziwig do that Scrooge never does?",look:"The ball is full of lists, noise and dancing. How does the writing itself feel generous?"},
+"2.5":{sym:"scales",sum:"Scrooge is a young man now. Belle, who was going to marry him, sets him free. She says that he loves money more than he loves her.",see:"What has taken Belle’s place?",look:"Belle speaks gently but plainly. What does she see in Scrooge that he will not admit?"},
+"2.6":{sym:"locket",sum:"Years later, Belle is happy at home with her husband and children. She hears that Scrooge sits alone in his office. Scrooge cannot bear to see any more.",see:"What does Belle have that Scrooge does not?",look:"The children are chaotic and joyful. Why does this scene hurt Scrooge more than any ghost has?"},
+"3.1":{sym:"torch",sum:"Scrooge finds his room full of holly and food. A giant sits there, smiling, with a torch in his hand. He is the Ghost of Christmas Present.",see:"Name three things in the room. What do they have in common?",look:"Dickens piles food upon food in long lists. What is the effect of so much plenty after so much cold?"},
+"3.2":{sym:"lamp",sum:"The Spirit takes Scrooge out into the streets on Christmas morning. It is cold, but people are cheerful. Poor families carry their dinners to the baker’s to be cooked.",see:"The weather is bad. Why are the people happy?",look:"The streets are dirty and cold, yet the people are glad. How does Dickens make poverty and joy sit side by side?"},
+"3.3":{sym:"pudding",sum:"Bob Cratchit’s family share a small goose and a pudding, and they love it. Scrooge asks if Tiny Tim will live. The Spirit answers with Scrooge’s own cruel words.",see:"What is not said about the size of the pudding? Why does nobody say it?",look:"The Cratchits make a great deal of very little. Where does Dickens make us laugh, and where does he make us look at Tim?"},
+"3.4":{sym:"tower",sum:"The Spirit shows Scrooge people who are far from home. There are miners, men in a lighthouse and sailors on a ship. They all keep Christmas.",see:"What do these people do to keep Christmas?",look:"These people are far from comfort and still sing. What is Dickens saying about Christmas by going this far from London?"},
+"3.5":{sym:"bowl",sum:"Fred’s guests laugh at Scrooge, but Fred feels sorry for him. They play games. Nobody can see Scrooge, and he joins in.",see:"How has Scrooge changed since Stave 1?",look:"Fred refuses to give up on his uncle. How does Dickens use laughter at this party to change how we see Scrooge?"},
+"3.6":{sym:"children",sum:"The Spirit is growing old. Two starving children are hiding under his robe: Ignorance and Want. Scrooge asks who will help them, and hears his own words again.",see:"What do the children look like? Why might Dickens want to shock us?",look:"The children are described as frightening and as pitiful. Why might Dickens want us to feel both?"},
+"4.1":{sym:"phantom",sum:"The last Spirit comes. It wears black, it says nothing, and it points. Scrooge is very afraid, but he follows.",see:"What makes this Spirit frightening?",look:"The last Spirit never speaks. What does its silence force Scrooge, and us, to do?"},
+"4.2":{sym:"watch",sum:"Some businessmen are talking about a man who has died. They make jokes. One will only go to the funeral if there is lunch.",see:"Do these men care that he is dead? How can you tell?",look:"Nobody here is cruel, only careless. Why might careless talk be more frightening than hatred?"},
+"4.3":{sym:"coin",sum:"Three people have stolen a dead man’s things. They sell them to Old Joe in his dirty shop. They have even taken his bed-curtains and his shirt.",see:"Why did nobody stop them?",look:"The thieves joke and haggle. How does Dickens make the scene grotesque and darkly funny at the same time?"},
+"4.4":{sym:"candle",sum:"A dead man lies alone in a dark room, under a sheet. The Spirit points to his face. Scrooge cannot lift the sheet to look.",see:"Why might Scrooge be afraid to look?",look:"The narrator speaks directly to Death here. Whose voice is this, and what is it asking us to believe?"},
+"4.5":{sym:"key",sum:"Scrooge asks to see somebody who feels something about this death. He is shown a young couple who owed the man money. They are glad that he is dead.",see:"Why are they glad?",look:"The only feeling the death causes is relief. What does that tell Scrooge about the life the dead man lived?"},
+"4.6":{sym:"crutch",sum:"The Cratchits’ house is very quiet. Tiny Tim has died. The family comfort each other, and promise never to forget him.",see:"How is this house different from the one we saw at Christmas dinner?",look:"After so much noise in Stave 3, the Cratchits are hushed. How does Dickens use silence and small actions to show grief?"},
+"4.7":{sym:"grave",sum:"The Spirit points to a grave that nobody looks after. Scrooge reads his own name on it. He promises to change.",see:"What does Scrooge ask the Spirit? Why does the answer matter so much?",look:"Scrooge asks whether these are things that will be or may be. Why is that question the turning point of the novella?"},
+"5.1":{sym:"window",sum:"Scrooge wakes in his own bed. It is Christmas morning, and there is still time. He laughs, he cries and he cannot stand still.",see:"How many things does Scrooge say he feels like? Pick your favourite.",look:"Scrooge cannot stop talking, laughing and moving. How does the writing show that he has been reborn?"},
+"5.2":{sym:"turkey",sum:"Scrooge sends a boy to buy the biggest turkey in the shop. It is a present for the Cratchits. He doesn’t tell them who sent it.",see:"Why might he keep it a secret?",look:"Scrooge pays the boy far more than he needs to. How does Dickens turn money into a source of joy?"},
+"5.3":{sym:"purse",sum:"Scrooge goes for a walk and smiles at everybody. He meets one of the men who asked for money in Stave 1. He whispers how much he will give, and the man is amazed.",see:"What did Scrooge say to this man in Stave 1?",look:"We are not told the amount. Why might Dickens keep it a secret?"},
+"5.4":{sym:"wreath",sum:"Scrooge walks up and down outside Fred’s house before he dares to knock. Then he asks to come in. Fred is delighted to see him.",see:"Why is Scrooge nervous?",look:"Fred’s welcome is instant and complete. What does that say about forgiveness in the novella?"},
+"5.5":{sym:"quill",sum:"The next day, Bob is late for work. Scrooge pretends to be angry. Then he gives Bob a pay rise, and promises to help his family.",see:"When does Bob find out that it is a joke?",look:"Scrooge plays a joke on Bob. How does the joke show us both the old Scrooge and the new one?"},
+"5.6":{sym:"bells",sum:"Tiny Tim does not die, and Scrooge is like a second father to him. Scrooge becomes a good friend and a good man. He keeps Christmas well for the rest of his life.",see:"Who are the last words of the book for?",look:"The ending turns from Scrooge to everyone. How does the last line include the reader?"}
 };
 const GLOSS=[
 ["’Change","the Royal Exchange in the City of London, where merchants met to trade"],
@@ -10138,26 +10176,26 @@ reveal:"Glad tidings: news of joy, as in the carol. The last stave is Scrooge’
 reveal:"Scrooge asks a boy in the street what day it is. “To-day!” replied the boy. “Why, Christmas Day.” He has not missed it."},
 {id:"s20",riddle:"Up, up, down, down, left, right, left, right, B, A.",how:"konami",hint:"An old game code, on a keyboard.",
 reveal:"Scrooge, waking: “I don’t know what to do!” … “I am as light as a feather, I am as happy as an angel, I am as merry as a schoolboy.”"},
-{id:"s21",riddle:"Find the initials at the end of the preface, and tap them.",how:"tap",arg:"sig",hint:"Read the novella, Stave I, the first moment.",
+{id:"s21",riddle:"Find the initials at the end of the preface, and tap them.",how:"tap",arg:"sig",hint:"Read the novella, Stave 1, the first moment.",
 reveal:"Dickens signed the preface with his initials and the month, December 1843. The book was in the shops on 19 December and had sold out by Christmas Eve."},
 {id:"s22",riddle:"Ask this guide to read a moment aloud.",how:"tap",arg:"aloud",hint:"Read the novella has a button for it.",
 reveal:"Dickens read A Christmas Carol aloud to an audience for the first time in Birmingham in December 1853, to raise money for an institute for working people. He went on giving the reading until 1870."},
 {id:"s23",riddle:"Tap the knocker on Scrooge’s door, on the title page, and see what Scrooge saw.",how:"tap",arg:"knocker",hint:"The door under the title. Look at it closely.",
-reveal:"Stave I: “not a knocker, but Marley’s face.” It “had a dismal light about it, like a bad lobster in a dark cellar”, with “ghostly spectacles turned up on its ghostly forehead”. Dickens makes the first ghost a face on an ordinary door, so the uncanny starts at home."},
-{id:"s24",riddle:"Scrooge’s first laugh in years was the father of a long, long line of something. Type what.",how:"type",arg:"laughs|brilliantlaughs",hint:"Stave V, just after “Ha ha ha!”",
+reveal:"Stave 1: “not a knocker, but Marley’s face.” It “had a dismal light about it, like a bad lobster in a dark cellar”, with “ghostly spectacles turned up on its ghostly forehead”. Dickens makes the first ghost a face on an ordinary door, so the uncanny starts at home."},
+{id:"s24",riddle:"Scrooge’s first laugh in years was the father of a long, long line of something. Type what.",how:"type",arg:"laughs|brilliantlaughs",hint:"Stave 5, just after “Ha ha ha!”",
 reveal:"“The father of a long, long line of brilliant laughs!” A man out of practice for so many years laughs, and the narrator gives the laugh a family tree. Even his joy is described as something that will keep growing."},
 {id:"s25",riddle:"Light enough coals on the title page for Tiny Tim to come and sit by the fire. Then tap him.",how:"tap",arg:"tim",hint:"Each seal in your notebook lights a coal. He comes in when a quarter of them are lit.",qid:"q80",
-reveal:"Stave III: he sits “very close to his father’s side upon his little stool”, and Bob holds his hand “as if he loved the child, and wished to keep him by his side”. Bob is afraid of losing him, and Dickens shows it without Bob saying so."},
+reveal:"Stave 3: he sits “very close to his father’s side upon his little stool”, and Bob holds his hand “as if he loved the child, and wished to keep him by his side”. Bob is afraid of losing him, and Dickens shows it without Bob saying so."},
 {id:"s26",riddle:"Somebody has baked a bean into the Twelfth-cake. Find the slice.",how:"tap",arg:"bean",hint:"Games, The Twelfth-cake. Tap the slices of the cake itself.",
 reveal:"In the old Twelfth Night game, whoever found the bean in their slice was king for the evening. Dickens heaps “immense twelfth-cakes” around the second Spirit, who sits on a throne of food that he has come to share."},
 {id:"s27",riddle:"See every slide in the magic lantern in one sitting.",how:"tap",arg:"slides",hint:"Thirty-one slides. It can turn them for you while you watch.",
 reveal:"You have just sat where Scrooge sits. The Spirits show him pictures of his own life, and he can only watch: “These are but shadows of the things that have been,” says the first. The last stave is the moment he gets up out of the audience."},
-{id:"s28",riddle:"A boy in the street is told to buy the prize turkey. Type his answer.",how:"type",arg:"walker",hint:"Stave V. It was Victorian slang for ‘You must be joking’.",
+{id:"s28",riddle:"A boy in the street is told to buy the prize turkey. Type his answer.",how:"type",arg:"walker",hint:"Stave 5. It was Victorian slang for ‘You must be joking’.",
 reveal:"“Walk-er!” It means roughly ‘Pull the other one’. Scrooge being generous is so unlikely that the first person to hear of it thinks it is a joke."},
-{id:"s29",riddle:"Scrooge makes a pun to a ghost’s face. Type the food in it.",how:"type",arg:"gravy",hint:"Stave I. There is more of it than of grave about Marley.",
+{id:"s29",riddle:"Scrooge makes a pun to a ghost’s face. Type the food in it.",how:"type",arg:"gravy",hint:"Stave 1. There is more of it than of grave about Marley.",
 reveal:"“There’s more of gravy than of grave about you, whatever you are!” The narrator says that Scrooge is joking to keep down his terror, so the pun is a sign of fear."},
-{id:"s30",riddle:"Type the drink Scrooge offers Bob on the morning after Christmas.",how:"type",arg:"bishop|smokingbishop",hint:"Stave V. It shares its name with a churchman.",
-reveal:"“A Christmas bowl of smoking bishop” is hot port with roasted oranges and spice. In Stave I Bob had one coal and a candle to warm himself at. Now his employer sits down to drink with him."}];
+{id:"s30",riddle:"Type the drink Scrooge offers Bob on the morning after Christmas.",how:"type",arg:"bishop|smokingbishop",hint:"Stave 5. It shares its name with a churchman.",
+reveal:"“A Christmas bowl of smoking bishop” is hot port with roasted oranges and spice. In Stave 1 Bob had one coal and a candle to warm himself at. Now his employer sits down to drink with him."}];
 
 /* One line under each folding section's title, saying what is inside (as Hereafter's numbered sections do).
    Keyed "view.panel" (or "panel" for any page). Plain words: what the section holds, not a slogan. */
@@ -10342,12 +10380,12 @@ plans:[
 /* the big question the organiser opens on (12 Dec 2026) */
 bigQ:"Will Scrooge stay “solitary as an oyster”, or learn to “honour Christmas in my heart”?",
 sixSentences:[
-"On Christmas Eve the miser Ebenezer Scrooge turns away his nephew Fred, two charity collectors and a carol singer, and grudges his clerk Bob Cratchit a day off.",
-"That night the ghost of his partner Marley, wearing a chain made in life, warns him to change and promises three Spirits.",
-"The Ghost of Christmas Past shows him his lonely childhood, his kind sister Fan, his generous old master Fezziwig and Belle, who left him because he loved money more.",
-"The Ghost of Christmas Present shows him Christmas kept by the poor, above all the Cratchits and their sick son Tiny Tim, and ends with two children called Ignorance and Want.",
-"The Ghost of Christmas Yet to Come shows a death no one mourns, thieves selling the dead man’s things, the Cratchits grieving for Tim, and finally Scrooge’s own grave.",
-"Scrooge wakes on Christmas morning a changed man: he sends a turkey, gives to the poor, joins Fred’s dinner, raises Bob’s salary and becomes a second father to Tim."],
+"It is Christmas Eve. Ebenezer Scrooge, a miser, turns away his nephew Fred, two charity collectors and a carol singer. He grudges his clerk, Bob Cratchit, a day off.",
+"That night he sees the ghost of Marley, his old partner, in a chain he made in life. Marley warns him to change, and says that three Spirits will come.",
+"The Ghost of Christmas Past shows Scrooge his lonely childhood, his kind sister Fan and his generous old master Fezziwig. Then he sees Belle, who left him because he loved money more.",
+"The Ghost of Christmas Present shows him how other people keep Christmas, above all the Cratchits and their sick son, Tiny Tim. Last come two starving children called Ignorance and Want.",
+"The Ghost of Christmas Yet to Come shows him a death that nobody mourns, and thieves selling the dead man’s things. The Cratchits are grieving for Tim. Last, Scrooge sees his own grave.",
+"Scrooge wakes on Christmas morning a changed man. He sends the Cratchits a turkey, gives to the poor and goes to Fred’s dinner. He raises Bob’s pay, and is like a second father to Tim."],
 doNow:[
 {q:"How long has Marley been dead?",a:"Seven years, to the night."},
 {q:"How much does Bob earn?",a:"Fifteen shillings a week."},
@@ -12718,7 +12756,7 @@ let TL_CACHE=null;
 function TL_GROUPS(){if(TL_CACHE)return TL_CACHE;const M=typeof MOMENTS!=="undefined"?MOMENTS:{};
   return TL_CACHE=ACTL.filter(a=>PRT[a.n]).map(a=>({n:a.n,tag:PRT[a.n].tag,bigQ:(M[a.n]||{}).bigQ,ms:arr(PRT[a.n].parts).map((p,k)=>{
     const R=(typeof READING!=="undefined"&&READING[a.n+"."+(k+1)])||{};
-    return {n:a.n,i:k+1,t:p.t,sum:R.sum||"",sym:R.sym,look:R.look,read:`read.${a.n}.p${k+1}`,q:QB.filter(q=>{const o=partOf(q.id);return o&&o.n===+a.n&&o.k===k}).map(q=>q.id)}})}))}
+    return {n:a.n,i:k+1,t:p.t,sum:R.sum||"",sym:R.sym,look:S.show===1&&R.see||R.look,read:`read.${a.n}.p${k+1}`,q:QB.filter(q=>{const o=partOf(q.id);return o&&o.n===+a.n&&o.k===k}).map(q=>q.id)}})}))}
 /* ================= VIEWS: the novella, the staves, and the text to read ================= */
 const actCard=a=>{const done=U.studied["act."+a.n];
   return `<button type="button" class="card act-card${done?" done":""}" data-go="act.${a.n}">${artOf("cover",a.n)?`<span class="act-cov" aria-hidden="true">${artOf("cover",a.n)}</span>`:""}<span class="act-no">${esc(actLabel(a.n))}</span><b>${esc(a.title||actLabel(a.n))}</b><span>${esc(String(pick(a,"reveals","turning")||"").slice(0,150))}</span>${done?`<span class="chip">Read</span>`:""}</button>`};
@@ -12803,7 +12841,7 @@ VIEWS.read=(a,b)=>{
     <div class="rd-tools">
      <span class="lab" id="rd-gl">Glosses</span><span class="seg" role="group" aria-labelledby="rd-gl">${segBtns("rdGl",gl,[["tap","Tap"],["margin","Margin"],["off","Off"]])}</span>
      <span class="lab" id="rd-hl">Mark</span><span class="seg" role="group" aria-labelledby="rd-hl">${segBtns("rdHl",hl,[["bank","Lines to know"],["speech","Speech"]])}</span>
-     ${"speechSynthesis" in window?`<button type="button" class="tog" data-act="rdAloud" data-egg="aloud" aria-pressed="${!!V.rdAloud}">${V.rdAloud?"Stop reading":"Read aloud"}</button>`:""}
+     ${"speechSynthesis" in window?`<button type="button" class="tog" data-act="rdAloud" data-egg="aloud" aria-pressed="false">Read aloud</button>`:""}
      <button type="button" class="tog" data-go="with.${t.n}.${k+1}">Read with me</button>
     </div>
     ${utBox(t.n,pa,pb)}
@@ -12811,7 +12849,7 @@ VIEWS.read=(a,b)=>{
     <footer class="rd-foot">${prev?`<button type="button" class="btn sm" data-go="read.${prev[0]}.p${prev[1]+1}">← ${esc(pname(prev))}</button>`:"<span></span>"}${next?`<button type="button" class="btn sm pri" data-go="read.${next[0]}.p${next[1]+1}">${esc(pname(next))} →</button>`:goBtn("act."+t.n,"About this stave","sm pri")}</footer>
    </article>
    <aside class="rd-side" aria-label="About this moment">${tmSide(ref)}
-    ${RD.look?`<section><p class="lab">Notice</p><p class="rd-look">${rich(RD.look)}</p></section>`:""}
+    ${RD.look?`<section><p class="lab">Notice</p><p class="rd-look">${rich(S.show===1&&RD.see||RD.look)}</p></section>`:""}
     ${xs.length?`<section><p class="lab">Extracts from here</p>${xs.map(x=>`<button type="button" class="rd-x" data-go="extract.${x.id}"><span>${esc(x.title||("Paragraphs "+(x.from+1)+"–"+(x.to+1)))}</span><small>Extract to essay →</small></button>`).join("")}</section>`:""}
     ${qs.length?`<section><p class="lab">Lines to know here</p><div class="rd-qs">${qs.map(qchip).join("")}</div></section>`:""}
     <section><p class="lab">This moment</p><p class="rd-num"><b>${w.toLocaleString("en-GB")}</b> words · about ${Math.max(1,Math.round(w/180))} minutes aloud · ${pb-pa+1} paragraphs</p>${goBtn("act."+t.n,"About "+actLabel(t.n),"sm")}</section>
@@ -12823,10 +12861,6 @@ ACT.rdGloss=b=>{const m=b.nextElementSibling;if(!m)return;const on=b.getAttribut
 ACT.rdGl=b=>{nbSet("read.gl",b.dataset.v);save();rerender()};
 ACT.rdHl=b=>{nbSet("read.hl",b.dataset.v);save();rerender()};
 ACT.rdPara=b=>{const n=+b.dataset.n,p=+b.dataset.p,len=(TXT.find(t=>+t.n===n)||{p:[]}).p.length,to=Math.min(p+3,len)-1;go("extract.c"+n+"-"+(p-1)+"-"+to)};
-ACT.rdAloud=()=>{try{if(V.rdAloud){speechSynthesis.cancel();V.rdAloud=false;rerender();return}
-  const txt=[...document.querySelectorAll("#main .rd-p")].map(e=>e.textContent.replace(/\s+/g," ")).join(" ");if(!txt)return;
-  speechSynthesis.cancel();const ch=txt.match(/[^.!?]+[.!?”’]*\s*/g)||[txt];V.rdAloud=true;
-  ch.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang="en-GB";u.rate=+S.rate||.95;if(i===ch.length-1)u.onend=()=>{V.rdAloud=false;rerender()};speechSynthesis.speak(u)});rerender()}catch(e){}};
 /* ---------- Untangle a sentence (UNTANGLE, untangle.js), after Hereafter's Way in (fifth pass, 9 Dec 2026) ----------
    In the reader, folded above the text: one of Dickens's long sentences from this moment. The pupil taps who (or what)
    acts, then the action, then to whom, what or where; then the sentence comes back in plain order, in everyday words,
@@ -12905,7 +12939,7 @@ VIEWS.person=a=>{
   ${dossierHTML(p,byAct,pl)}
   ${pl?"":finishHTML(p)}
   ${panel(more?"about":"first",more?"More about them":"How Dickens first presents them",(more?spoilGate(para(more),"This may give away what happens later."):"")+(first?`${more?`<h4 class="lh">How Dickens first presents them</h4>`:""}${qcard(first.id)}`:""))}
-  ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id))+(themes.length?`<p class="note">These lines carry ${themes.length===1?"one theme":"several themes"}: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""))}
+  ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id))+(themes.length?`<p class="note">${themes.length===1?"The theme":"Themes"} in these lines: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""))}
   ${panel("readings","More readings",arr(p.readings).length>2?readingsHTML(arr(p.readings).slice(2)):"",{d:2})}
   ${panel("foil","Set beside",foil?`<p>${esc(p.name)} is set against <b>${esc(foil.person.name)}</b>${foil.why?": "+rich(foil.why):""}</p>${goBtn("person."+foil.id,"See "+foil.person.name,"sm")}`:"",{d:2})}
   ${panel("stretch","A question to argue",argueQ("person."+p.id,p.stretch),{d:3})}
@@ -13281,7 +13315,7 @@ function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last
   const ao=arr(EXM.aos),ep=QUOTE("q21");
   return `<header class="sbhero head"><div class="sbhero-t"><p class="sbkick">For grades 3 to 5</p><h2 class="h2" id="sb-h" tabindex="-1">Step by step</h2>
    ${ep?`<blockquote class="sbepi"><p>“${esc(ep.text)}”</p><cite>${esc(whoName(ep.who,ep))}, ${esc(actLabel(ep.act))}</cite></blockquote>`:""}
-   <p class="lede">This route takes the novella in small pieces: the story, the characters, the themes and the quotations, then one paragraph of your own.</p></div>
+   <p class="lede">This route takes the novella in small pieces. You do the story first, then the characters, the themes and the quotations. You finish with one paragraph of your own.</p></div>
    ${artOf("sbhero")?`<figure class="sbhero-art${SBST.filter(s=>sbDone(s.id)===3).map(s=>" k-"+s.id).join("")}${nextStep?" n-"+nextStep.id:""}" aria-hidden="true">${artOf("sbhero")}</figure>`:""}</header>
   <div class="sbshort sbthree"><p class="lab">In short</p><p class="sbsl"><span>This is a calmer way through A Christmas Carol.</span> <span>There are five steps.</span> <span>Each step has a few things to learn, and three ticks to keep it.</span></p>${sbSay("This is a calmer way through A Christmas Carol. There are five steps. Each step has a few things to learn, and three ticks to keep it.")}</div>
   <section class="sbsec" aria-labelledby="sb-path"><h3 class="ph3" id="sb-path">Your five steps</h3><p class="note">Do them in order. Tick the boxes at the end of each step.</p>
@@ -14421,7 +14455,7 @@ WRITE_VIEWS.timed=()=>{
   if(!timedOn())return `${head("Write","50-minute practice","")}<section class="panel flat">${empty("Timed tasks are off","Year 10 meets timed writing later. Switch it on when you are ready.")}<div class="row"><button type="button" class="btn pri" data-act="tglTimed">Turn timed tasks on</button>${goBtn("write.plan","Plan an essay instead")}</div></section>`;
   const qid=wqid(),path="notes.timed."+qid+".text",txt=nb("timed."+qid+".text")||"";
   return `${head("Write","50-minute practice","One question and 50 minutes, as in Section B. Plan, write, then check.")}
-  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> About seven minutes to read and plan, forty to write and three to check is one way to spend fifty minutes. Use what suits you.</p>
+  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> One way to spend fifty minutes: seven to read and plan, forty to write, three to check. Use what suits you.</p>
   <section class="panel flat timed"><div class="row">${questionPick("tm-q")}</div>${qBlock()}
    <div class="row clockrow">${clockHTML("timed45",50,"50 minutes")}</div>
    <p class="timed-stage" id="timed-stage" role="status" aria-live="polite">${timedStageText()}</p>
@@ -15725,10 +15759,10 @@ function hingeBack(h,H,v){if(!h.m||!h.again)return "";const [n,k]=h.m.split(".")
   return `<div class="bd-go">${slideArt(n,k,"bd-pic")}<div><p>${top>0&&top>=v.n[R0]?`<b>The answer is ${"ABCD"[R0]}, and many of you chose ${"ABCD"[at]}.</b> Go back to this moment together, then ask:`:`<b>The answer is ${"ABCD"[R0]}.</b> To see if it has gone in, ask:`}</p><p class="bd-ag">${rich(h.again[0],{plain:true})}</p><p>${hold(rich(h.again[1],{plain:true}))}</p>${goBtn("read."+n+".p"+k,actLabel(n)+": "+PRT[n].parts[k-1].t,"sm")}</div></div>`}
 function boardBody(k){
   if(k==="donow"){const dn=V.clsDn||(V.clsDn=clsDoNow());return `<ol class="board-q bd-do">${dn.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<p>${hold(rich(x.a))}</p>`:""}</li>`).join("")}</ol><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="donow">New Do Now</button><button type="button" class="btn" data-act="bdShow">Show every answer</button></p>`}
-  if(k==="quote"){const pool=focusQ(true);const id=V.clsQ&&QUOTE(V.clsQ)?V.clsQ:bdFirst(pool);if(!id)return empty("No quotations yet");
+  if(k==="quote"){const pool=focusQ(true);const id=V.clsQ&&QUOTE(V.clsQ)?V.clsQ:bdFirst(pool);V.clsNow=id;if(!id)return empty("No quotations yet");
     const q=QUOTE(id),pic=bdPic(id);
     return `<label class="qf-f" for="cls-q"><span class="lab">Line</span><select id="cls-q" data-ch="clsQ">${pool.map(x=>`<option value="${x.id}"${x.id===id?" selected":""}>${esc(x.text.slice(0,80))}</option>`).join("")}</select></label><div class="bd-line${pic?" pic":""}">${pic}<div><p class="bd-q">${qtext(q)}</p><dl class="bd-qa"><div><dt>Who says it, and when?</dt><dd>${hold(esc(whoName(q.who,q)+", "+actLabel(q.act)+(q.moment?": "+q.moment:"")))}</dd></div><div><dt>What does it show?</dt><dd>${hold(rich((q.ex&&q.ex.says)||"",{plain:true}))}</dd></div></dl></div></div><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="quote">A different line</button>${lensBtn(id)}</p>`}
-  if(k==="explode"){const pool=focusQ(true);const id=V.clsE&&QUOTE(V.clsE)&&QUOTE(V.clsE).ex?V.clsE:bdFirst(pool);if(!id)return empty("No quotations yet");
+  if(k==="explode"){const pool=focusQ(true);const id=V.clsE&&QUOTE(V.clsE)&&QUOTE(V.clsE).ex?V.clsE:bdFirst(pool);V.clsNow=id;if(!id)return empty("No quotations yet");
     const q=QUOTE(id),lvl=exLvl(),z=exZoom();
     const lens=LENSES.map(L=>{const m=lensModel(q,L[0]);return `<section class="xp-l" data-lens="${L[0]}" aria-label="${esc(L[1])}"><span class="xp-ic" title="${esc(L[1])}">${lensIcon(L[0])}</span><h4 class="xp-h">${esc(L[1])}</h4><p class="xp-p">${esc(lensAsk(q,L[0]))}</p><p class="xp-core">${esc(L[3])}</p>${m?`<p class="xp-note">${hold(rich(m,{plain:true}))}</p>`:""}</section>`}).join("");
     return `<div class="row"><label class="qf-f" for="cls-e"><span class="lab">Line</span><select id="cls-e" data-ch="clsE">${pool.map(x=>`<option value="${x.id}"${x.id===id?" selected":""}>${esc((whoName(x.who)+": "+x.text).slice(0,80))}</option>`).join("")}</select></label><span class="seg xp-lvls" role="group" aria-label="How much help">${EX_LVLS.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${l}</button>`).join("")}</span><span class="seg xp-zoom" role="group" aria-label="Zoom">${segBtns("exZoom",z,[["word","A word"],["passage","The passage"],["whole","The whole text"]])}</span></div>
@@ -15742,10 +15776,10 @@ function boardBody(k){
     return `<div class="bd-cold"><div class="bd-face" aria-hidden="true">${faceArt(p.id)}</div><div><p class="bd-name">${esc(p.name)}</p><p class="board-big">${rich(w[2])}</p><p>${hold(rich(w[3]))}</p><span class="seg" role="group" aria-label="What to ask">${W.map(x=>`<button type="button" data-act="bdAsk" data-v="${x[0]}" aria-pressed="${x===w}">${x[1]}</button>`).join("")}</span></div>${bdHat()}</div><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="cold">Next character</button></p>`}
   if(k==="pastq"){const p=PQ(V.clsP)||PQL[0];if(!p)return empty("No past questions yet");
     return `<label class="qf-f" for="cls-p"><span class="lab">Question</span><select id="cls-p" data-ch="clsP">${PQL.map(x=>`<option value="${esc(x.id)}"${x.id===p.id?" selected":""}>${esc((x.year||"")+" "+(x.n?"Q"+x.n:"")+": "+x.q.slice(0,60))}</option>`).join("")}</select></label><blockquote class="pq-focus board-big"><p class="pq-q">${rich(p.q)}</p></blockquote><ol class="board-q bd-two">${DEC.map((d,i)=>`<li><p>${rich(decItem(d,i).h)}</p><p class="note">${rich(decItem(d,i).t)}</p></li>`).join("")}</ol>`}
-  if(k==="hinge"){const pool=HNG.filter(tagFocus);const l=pool.length?pool:HNG;if(!l.length)return empty("No hinge questions yet");const h=l.find(x=>x.id===V.clsH)||l[0];if(!V.clsHo||V.clsHo.k!==h.id)V.clsHo={k:h.id,o:shuffle(h.opts.map((_,i)=>i)),s:false};const H=V.clsHo,v=bdVotes(h.id,4);
+  if(k==="hinge"){const pool=HNG.filter(tagFocus);const l=pool.length?pool:HNG;if(!l.length)return empty("No hinge questions yet");const h=l.find(x=>x.id===V.clsH)||l[0];V.clsNow=h.id;if(!V.clsHo||V.clsHo.k!==h.id)V.clsHo={k:h.id,o:shuffle(h.opts.map((_,i)=>i)),s:false};const H=V.clsHo,v=bdVotes(h.id,4);
     return `<p class="board-big">${rich(h.q)}</p><ol class="bd-opts${H.s?" told":""}">${H.o.map((i,n)=>`<li class="${H.s?(i===h.right?"right":"wrong"):""}"><button type="button" id="bdv-${n}" data-act="bdVote" data-k="${h.id}" data-i="${n}" aria-label="${"ABCD"[n]}. ${esc(h.opts[i])} ${v.n[n]} hands. Add one"><b>${"ABCD"[n]}</b><span>${esc(h.opts[i])}</span><em>${v.n[n]||""}</em></button>${H.s?`<p>${i===h.right?rich(h.why,{plain:true}):h.whys&&h.whys[i]?rich(h.whys[i],{plain:true}):""}</p>`:""}</li>`).join("")}</ol>${H.s?hingeBack(h,H,v):""}
     ${H.s?"":`<p class="note">Everyone answers at once, with a card, a finger or a mini whiteboard. Tap an answer once for each hand if you want to keep count.</p>`}<p class="row"><button type="button" class="btn${H.s?"":" pri"}" data-act="bdHinge">${H.s?"Hide":"Show"} the answer</button><button type="button" class="btn" data-act="clsNew" data-k="hinge">Another question</button>${bdUndo(h.id,v)}</p>`}
-  if(k==="debate"){const pool=CDB.filter(tagFocus);const l=pool.length?pool:CDB;if(!l.length)return empty("No statements yet");const d=l.find(x=>x.id===V.clsD)||l[0],v=bdVotes(d.id,5),tot=v.n.reduce((a,b)=>a+b,0);
+  if(k==="debate"){const pool=CDB.filter(tagFocus);const l=pool.length?pool:CDB;if(!l.length)return empty("No statements yet");const d=l.find(x=>x.id===V.clsD)||l[0];V.clsNow=d.id;const v=bdVotes(d.id,5),tot=v.n.reduce((a,b)=>a+b,0);
     return `<p class="board-big">${rich(d.s)}</p><div class="bd-deb" role="group" aria-label="Where the class stands">${["Strongly agree","Agree","Not sure","Disagree","Strongly disagree"].map((t,i)=>`<button type="button" id="bdv-${i}" data-act="bdVote" data-k="${d.id}" data-i="${i}" aria-label="${t}: ${v.n[i]}. Add one"><span class="bd-crowd" aria-hidden="true">${Array.from({length:v.n[i]},(_,j)=>bdMan(i*7+j)).join("")}</span><b>${t}</b><small>${tot||v.was?v.n[i]:""}${v.was?`, was ${v.was[i]}`:""}</small></button>`).join("")}</div>
     <p class="note">${v.was?"Who moved, and which line moved them?":tot?"Now hear two reasons from each end, with a line for each. Then vote again, and see who has moved.":"Tap a place once for each person who stands there. Everybody gives one reason, with a line from the novella."}</p><div class="xb-rv"><div><h3 class="lh">Lines that support it</h3>${arr(d.for).filter(i=>QUOTE(i)).map(i=>hold(qchip(i))).join(" ")}</div><div><h3 class="lh">Lines that push back</h3>${arr(d.against).filter(i=>QUOTE(i)).map(i=>hold(qchip(i))).join(" ")}</div></div><p class="bd-push">${rich(d.push||"")}</p><p class="row">${tot?`<button type="button" class="btn pri" data-act="bdAgain" data-k="${d.id}">Vote again</button>`:""}<button type="button" class="btn" data-act="clsNew" data-k="debate">Another statement</button>${bdUndo(d.id,v)}</p>`}
   if(k==="exit"){const q=QUOTE(V.clsX)&&inFocus(QUOTE(V.clsX))?QUOTE(V.clsX):shuffle(focusQ(true))[0];if(!q)return empty("No lines yet");V.clsX=q.id;
@@ -15799,10 +15833,10 @@ ACT.bingoNew=()=>{V.bingo={card:bgCard(),on:{},called:null};rerender()};
 ACT.clsNew=b=>{const k=b.dataset.k;
   if(k==="donow")V.clsDn=clsDoNow();
   if(k==="voice"){const n=dkList().length;V.clsV={i:((V.clsV?V.clsV.i:0)+1)%n,way:""}}
-  if(k==="quote"){const p=focusQ(true).filter(q=>q.id!==V.clsQ);if(p.length)V.clsQ=p[Math.floor(Math.random()*p.length)].id}
-  if(k==="explode"){const p=focusQ(true).filter(q=>q.id!==V.clsE);if(p.length)V.clsE=p[Math.floor(Math.random()*p.length)].id}
-  if(k==="hinge"){const l=HNG.filter(tagFocus);const p=(l.length?l:HNG).filter(x=>x.id!==V.clsH);if(p.length)V.clsH=p[Math.floor(Math.random()*p.length)].id}
-  if(k==="debate"){const l=CDB.filter(tagFocus);const p=(l.length?l:CDB).filter(x=>x.id!==V.clsD);if(p.length)V.clsD=p[Math.floor(Math.random()*p.length)].id}
+  if(k==="quote"){const p=focusQ(true).filter(q=>q.id!==V.clsNow);if(p.length)V.clsQ=p[Math.floor(Math.random()*p.length)].id}
+  if(k==="explode"){const p=focusQ(true).filter(q=>q.id!==V.clsNow);if(p.length)V.clsE=p[Math.floor(Math.random()*p.length)].id}
+  if(k==="hinge"){const l=HNG.filter(tagFocus);const p=(l.length?l:HNG).filter(x=>x.id!==V.clsNow);if(p.length)V.clsH=p[Math.floor(Math.random()*p.length)].id}
+  if(k==="debate"){const l=CDB.filter(tagFocus);const p=(l.length?l:CDB).filter(x=>x.id!==V.clsNow);if(p.length)V.clsD=p[Math.floor(Math.random()*p.length)].id}
   if(k==="exit"){const p=focusQ(true).filter(q=>q.id!==V.clsX);if(p.length)V.clsX=p[Math.floor(Math.random()*p.length)].id}
   if(k==="grade")V.clsG=(+V.clsG||0)+1;
   if(k==="argue"){const p=QB.filter(q=>q.ex&&q.ex.st&&q.id!==V.clsA);if(p.length)V.clsA=p[Math.floor(Math.random()*p.length)].id}
@@ -15943,7 +15977,7 @@ VIEWS.with=(a,b)=>{const n=+a||1,k=+b||1,ref=n+"."+k,P=PRT[n],key=rwKey(n,k);
   const next=P.parts[k]?[n,k+1]:PRT[n+1]&&frAllowed(n+1)?[n+1,1]:null,all=C.flatMap(rwWords),first=all.filter((g,j)=>all.findIndex(x=>x.m===g.m)===j).slice(0,6),qs=QB.filter(q=>partRef(q.id)===ref);
   let body;
   if(i===0)body=`<h3 class="h3">Before you read</h3><p class="rw-p">${rich(RD.sum||"")}</p>${first.length?`<h4 class="lh">Words you will meet</h4>${rwList(first)}`:""}`;
-  else if(i===N-1)body=`<h3 class="h3">What just happened?</h3><p class="rw-p">Say it in one sentence, out loud or below. Then check.</p>${ta("notes.withme_say."+key,"First … Then …",2,"What happened, in one sentence")}<p>${hold(rich(RD.sum||""))}</p>${RD.look?`<h4 class="lh">One thing to think about</h4><p>${rich(RD.look)}</p>`:""}${qs.length?`<h4 class="lh">Lines to know from here</h4><div class="row">${qs.slice(0,3).map(q=>qchip(q.id)).join("")}</div>`:""}`;
+  else if(i===N-1)body=`<h3 class="h3">What just happened?</h3><p class="rw-p">Say it in a sentence or two, out loud or below. Then check.</p>${ta("notes.withme_say."+key,"First … Then …",2,"What happened, in one sentence")}<p>${hold(rich(RD.sum||""))}</p>${RD.look?`<h4 class="lh">One thing to think about</h4><p>${rich(RD.look)}</p>`:""}${qs.length?`<h4 class="lh">Lines to know from here</h4><div class="row">${qs.slice(0,3).map(q=>qchip(q.id)).join("")}</div>`:""}`;
   else body=c.map(p=>`<p class="rw-p rw-x">${esc(p.join(" "))}</p>`).join("")+rwList(rwWords(c));
   const pct=(i/(N-1)*100).toFixed(1);
   return `${head("Read with me",P.parts[k-1].t+".","A few sentences at a time, with the hard words explained. These are Dickens’s own words, and nothing is left out.")}
@@ -15954,7 +15988,6 @@ VIEWS.with=(a,b)=>{const n=+a||1,k=+b||1,ref=n+"."+k,P=PRT[n],key=rwKey(n,k);
 ACT.rwGo=b=>{try{speechSynthesis.cancel()}catch(e){}
   nbSet("withme."+rwKey(+ROUTE.a||1,+ROUTE.b||1),+b.dataset.k);save();const y=scrollY;rerender();scrollTo(0,y);
   const t=$("#rw-t");if(t){t.focus({preventScroll:true});if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:"start"})}};
-ACT.rwSay=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($$("#main .rw-x").map(e=>e.textContent).join(" "));u.lang="en-GB";u.rate=+S.rate||.95;speechSynthesis.speak(u)}catch(e){}};
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="with"||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
   const b=e.key==="ArrowRight"?$("#rw-next"):e.key==="ArrowLeft"?$("#rw-back"):null;if(b&&!b.disabled){e.preventDefault();b.click()}});
 
@@ -16731,6 +16764,85 @@ function wayIn(first){const x=ACTL.find(a=>!U.studied["act."+a.n]&&frAllowed(a.n
   return h.replace('<div class="bk-door">',`<div class="bk-door" data-ds="${n}">`).replace('<button type="button" class="knock-btn"',`<div class="ds-w${fresh?" new":""}">${ART.doorstep[n]}</div>$&`)
    .replace(/<figcaption>Christmas Eve, 1843\.[\s\S]*?<\/figcaption>/,`<figcaption>${esc(d[0])} <span>${esc(d[1])}</span></figcaption>`)}}
 {const _a=AFTER.home;AFTER.home=(a,b)=>{_a(a,b);const n=rtStep();if(n&&nb("visit.s")!==n)setTimeout(()=>{nbSet("visit.s",n);save()},1500)}}
+/* ================= THE CRIER (25 Dec 2026) =================
+   Any page, read aloud by the browser's own voice, a paragraph at a time: the sentence is tinted and the word lit as it is said (CSS highlights, so nothing in the page changes).
+   The list of what to read is made afresh from the page at each step, so opening a section or answering a question while he is reading is fine. He skips controls, pictures,
+   closed sections and anything still covered. Tap a paragraph while he is out and he goes on from there. The pace is S.rate, an old setting; nothing else is kept. */
+const BM={on:false,play:false,sel:"",cur:null,s:0,tok:0,hand:0};
+const bmCan=()=>"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+const BM_SKIP="svg,nav,textarea,input,select,label,script,style,[aria-hidden=true],[hidden],.sr:not(.h2 .sr),.chip,.otp,.head figure,.scrap-wrap,.nextstep,.recall-ban,.ribbon-mark,.bm-go,.seg,.cover:not(.shown),.no-bm";
+const BM_RATES=[[.75,"Slow"],[.95,"Steady"],[1.15,"Quick"]];
+/* is this piece of text on the page, and meant to be read? */
+function bmReads(t,root){
+  for(let e=t.parentElement;e&&e!==root.parentElement;e=e.parentElement){
+    if(e.matches(BM_SKIP))return false;
+    if(e.matches(".kw[role=button]:not(.shown)")&&S.recall)return false;
+    if(e.tagName==="BUTTON"&&!e.matches(".opt")){const p=e.closest("p,li,dd,blockquote,figcaption,td,h3,h4");if(!p||p.classList.contains("row")||p.textContent.trim().length<e.textContent.trim().length+12)return false}
+    if(e.tagName==="DETAILS"&&!e.open){const s=e.querySelector(":scope>summary");if(!s||!s.contains(t))return false}
+  }
+  const p=t.parentElement;if(p.matches(".sr"))return true;return p.getClientRects().length>0&&getComputedStyle(p).visibility!=="hidden"}
+/* the page as a list of paragraphs: {el, text, at:[[node, offset] for each letter]} */
+function bmGather(){
+  const root=$("#main");if(!root)return [];
+  const from=BM.sel?$$(BM.sel):[root],out=[],inl=new Map(),block=n=>{let e=n.parentElement;for(;e&&e!==root;e=e.parentElement){let i=inl.get(e);if(i===undefined){i=/^(inline|contents|inline-block|inline-flex)$/.test(getComputedStyle(e).display)&&!e.matches(".opt")||e.matches(".sr");inl.set(e,i)}if(!i)break}return e||root};
+  let g=null;
+  from.forEach(r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode()){if(!/\S/.test(n.data)){if(g&&g.text&&!/\s$/.test(g.text)){g.text+=" ";g.at.push([n,0])}continue}
+      if(!bmReads(n,r))continue;const b=block(n);if(!g||g.el!==b){g={el:b,text:"",at:[]};out.push(g)}
+      for(let i=0;i<n.data.length;i++){const c=n.data[i];if(/\s/.test(c)){if(!g.text||/\s$/.test(g.text))continue;g.text+=" "}else g.text+=c;g.at.push([n,i])}}});
+  const L=out.filter(x=>/[\p{L}\d]/u.test(x.text)),h=L.findIndex(x=>x.el.matches(".h2"));return h>0?L.slice(h):L}   /* the page begins at its heading */
+/* sentences, with where each begins; a very long one is cut at a comma or semicolon, as some voices stop after a quarter of a minute */
+function bmSents(t){const out=[];const re=/(?:[^.!?]|\.(?=\d))+(?:[.!?]+[”’)]*|$)\s*/g;let m;
+  while(m=re.exec(t)){let s=m[0],a=m.index;if(/\b(?:Mr|Mrs|Dr|St)\.\s*$/.test(out.length?out[out.length-1].t:"")){out[out.length-1].t+=s;continue}
+    while(s.length>240){const k=s.slice(0,240).search(/[;,:—][^;,:—]*$/);if(k<60)break;out.push({t:s.slice(0,k+1),a});s=s.slice(k+1);a+=k+1}
+    out.push({t:s,a})}
+  return out.filter(x=>/[\p{L}\d]/u.test(x.t))}
+const bmFind=L=>{const c=BM.cur;if(!c)return 0;let i=L.findIndex(x=>x.el===c.el&&x.text===c.text);if(i<0)i=L.findIndex(x=>x.text===c.text);if(i<0)i=L.findIndex(x=>x.el===c.el);return i<0?Math.min(c.i,L.length-1):i};
+const bmLit=(name,g,a,b)=>{try{if(!CSS.highlights)return false;if(!g){CSS.highlights.delete(name);return true}const A=g.at[a],B=g.at[Math.min(b,g.at.length)-1];if(!A||!B||!A[0].isConnected)return true;
+  const r=document.createRange();r.setStart(A[0],Math.min(A[1],A[0].length));r.setEnd(B[0],Math.min(B[1]+1,B[0].length));CSS.highlights.set(name,new Highlight(r));return r}catch(e){return false}};
+const bmDark=()=>{bmLit("bm-s");bmLit("bm-w");$$(".bm-on").forEach(e=>e.classList.remove("bm-on"))};
+function bmHush(){BM.tok++;try{speechSynthesis.cancel()}catch(e){}}
+function bmSay(){
+  bmHush();const L=bmGather();if(!L.length)return bmStop();
+  const i=bmFind(L),g=L[i],ss=bmSents(g.text),tok=BM.tok;BM.cur={el:g.el,text:g.text,i};BM.s=Math.min(BM.s,ss.length-1);bmBar(i,L.length);
+  const s=ss[BM.s];bmDark();const r=bmLit("bm-s",g,s.a,s.a+s.t.trimEnd().length);if(!r)g.el.classList.add("bm-on");
+  if(Date.now()-BM.hand>3500){const q=(r&&r.getBoundingClientRect?r:g.el).getBoundingClientRect();if(q.top<90||q.bottom>innerHeight-130)scrollTo({top:scrollY+q.top-innerHeight*.3,behavior:S.calm||matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+  if(!BM.play)return;
+  const u=new SpeechSynthesisUtterance(s.t.replace(/_{2,}/g,m=>"blank".padEnd(m.length)).replace(/[·›→✓✗]/g,","));u.lang="en-GB";u.rate=+S.rate||.95;
+  u.onboundary=e=>{if(tok!==BM.tok||e.name&&e.name!=="word")return;const w=/^\S+/.exec(s.t.slice(e.charIndex));if(w)bmLit("bm-w",g,s.a+e.charIndex,s.a+e.charIndex+(e.charLength||w[0].length))};
+  u.onend=()=>{if(tok!==BM.tok)return;if(BM.s<ss.length-1){BM.s++;bmSay()}else bmStep(1)};
+  u.onerror=e=>{if(tok!==BM.tok||/cancel|interrupt/.test(e.error||""))return;BM.play=false;bmBar(i,L.length);toast("This browser could not read that aloud. Try another browser, or turn the sound up.")};
+  BM.u=u;speechSynthesis.speak(u)}
+function bmStep(d){const L=bmGather(),i=bmFind(L)+d;if(i>=L.length)return bmStop(true);const g=L[Math.max(0,i)];if(!g)return bmStop();BM.cur={el:g.el,text:g.text,i:Math.max(0,i)};BM.s=0;bmSay()}
+function bmStart(sel){if(!bmCan())return;BM.on=BM.play=true;BM.sel=sel||"";BM.cur=null;BM.s=0;BM.hand=0;BM.key=LASTKEY;bmSay()}
+function bmStop(done){const was=BM.on;bmHush();BM.on=BM.play=false;BM.cur=null;bmDark();const e=$("#bm");if(e){const had=e.contains(document.activeElement);e.hidden=true;const b=$("#main .bm-go,#main [data-act=rdAloud]");if(had&&b)b.focus({preventScroll:true})}
+  bmMark();if(done&&was)toast("That is the end of the page.")}
+const bmMark=()=>$$("#main [data-act=rdAloud]").forEach(b=>{b.setAttribute("aria-pressed",String(BM.on));b.textContent=BM.on?"Stop reading":"Read aloud"});
+/* the man himself, and his buttons */
+function bmBar(i,n){let e=$("#bm");if(!e){e=document.createElement("div");e.id="bm";e.className="bm";e.setAttribute("role","group");e.setAttribute("aria-label","Reading this page aloud");
+    e.innerHTML=`<div class="bm-w">${ART.crier||""}</div><div class="bm-in"><p class="bm-t"><b></b><span></span></p><div class="bm-r"><button type="button" class="bm-p" data-bm="play"></button><button type="button" data-bm="back" aria-label="Back a paragraph"><i>◀</i><span> Back</span></button><button type="button" data-bm="next" aria-label="Next paragraph"><span>Next </span><i>▶</i></button><button type="button" data-bm="rate"><span>Pace: </span><b></b></button><button type="button" data-bm="stop">Stop</button></div></div>`;
+    e.addEventListener("click",x=>{const b=x.target.closest("[data-bm]");if(!b)return;x.stopPropagation();const k=b.dataset.bm;BM.hand=0;
+      if(k==="stop")return bmStop();if(k==="back"){if(BM.s>0){BM.s=0;return bmSay()}return bmStep(-1)}if(k==="next")return bmStep(1);
+      if(k==="rate"){const j=BM_RATES.findIndex(r=>r[0]===(+S.rate||.95));S.rate=BM_RATES[(j+1)%3][0];saveSoon();return bmSay()}
+      BM.play=!BM.play;bmSay()});
+    document.body.append(e)}
+  e.hidden=false;e.classList.toggle("on",BM.play);const T=(q,t)=>{const x=e.querySelector(q);if(x.textContent!==t)x.textContent=t};
+  T(".bm-t b",BM.play?"Oyez!":"Waiting");T(".bm-t span",`Paragraph ${i+1} of ${n}. Tap any paragraph to hear it.`);T('[data-bm="play"]',BM.play?"Pause":"Go on");
+  const j=BM_RATES.findIndex(r=>r[0]===(+S.rate||.95));T('[data-bm="rate"] b',j<0?"Steady":BM_RATES[j][1]);bmMark()}
+ACT.bmGo=()=>{BM.on?bmStop():bmStart()};
+ACT.rdAloud=()=>{BM.on?bmStop():bmStart("#main .rd-p")};
+ACT.rwSay=()=>bmStart("#main .rw-x");
+/* Read with me: turning the card while he reads, he reads the new one */
+{const _go=ACT.rwGo;ACT.rwGo=b=>{const on=BM.on;_go(b);if(on)$("#main .rw-x")?bmStart("#main .rw-x"):bmStop()}}
+{const _say=ACT.sbSay;ACT.sbSay=b=>{if(BM.on)bmStop();_say(b)};
+ /* leaving the page stops him; the same page drawn again does not */
+ const _cr=crumbs;crumbs=function(r){_cr(r);if(BM.on&&BM.key!==r.key)bmStop();
+  if(!bmCan()||/^(home|read|with|classroom|lantern|help)$/.test(r.v))return;const h=$("#main .head")||($("#main .h2")||0).parentElement;if(!h||h.querySelector(".bm-go"))return;
+  const b=document.createElement("button");b.type="button";b.className="bm-go";b.dataset.act="bmGo";b.innerHTML=(ART.crierbell||"")+"<span>Read this page to me</span>";(h.querySelector(".lede")||h.querySelector(".h2")||h.lastElementChild).after(b)};
+ ["wheel","touchmove"].forEach(k=>addEventListener(k,()=>{BM.hand=Date.now()},{passive:true}));
+ addEventListener("pagehide",()=>{if(BM.on)bmStop()});
+ document.addEventListener("click",e=>{if(!BM.on||!(e.target instanceof Element)||e.target.closest("button,a,summary,input,textarea,select,label,dialog,[role=button],#main [data-act],#main [data-go]")||!e.target.closest("#main")||String(getSelection()))return;
+  const g=bmGather().find(x=>x.el===e.target||x.el.contains(e.target)&&x.el!==$("#main")||e.target.contains(x.el)&&e.target.matches("li,p,blockquote,td,dd"));if(!g)return;BM.cur={el:g.el,text:g.text,i:0};BM.s=0;BM.hand=0;BM.play=true;bmSay()})}
 /* ================= WORD HELP =================
    The first time a hard word comes up on a page it has a fine dotted line under it. Press it for a gift tag with a plain meaning, to hear
    it, or to keep it in My notebook. Words: PLAIN (src/content/plainwords.js) and the one-word names in the glossary. Settings turns it

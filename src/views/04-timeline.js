@@ -50,4 +50,4 @@ let TL_CACHE=null;
 function TL_GROUPS(){if(TL_CACHE)return TL_CACHE;const M=typeof MOMENTS!=="undefined"?MOMENTS:{};
   return TL_CACHE=ACTL.filter(a=>PRT[a.n]).map(a=>({n:a.n,tag:PRT[a.n].tag,bigQ:(M[a.n]||{}).bigQ,ms:arr(PRT[a.n].parts).map((p,k)=>{
     const R=(typeof READING!=="undefined"&&READING[a.n+"."+(k+1)])||{};
-    return {n:a.n,i:k+1,t:p.t,sum:R.sum||"",sym:R.sym,look:R.look,read:`read.${a.n}.p${k+1}`,q:QB.filter(q=>{const o=partOf(q.id);return o&&o.n===+a.n&&o.k===k}).map(q=>q.id)}})}))}
+    return {n:a.n,i:k+1,t:p.t,sum:R.sum||"",sym:R.sym,look:S.show===1&&R.see||R.look,read:`read.${a.n}.p${k+1}`,q:QB.filter(q=>{const o=partOf(q.id);return o&&o.n===+a.n&&o.k===k}).map(q=>q.id)}})}))}

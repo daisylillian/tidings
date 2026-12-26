@@ -82,7 +82,7 @@ VIEWS.read=(a,b)=>{
     <div class="rd-tools">
      <span class="lab" id="rd-gl">Glosses</span><span class="seg" role="group" aria-labelledby="rd-gl">${segBtns("rdGl",gl,[["tap","Tap"],["margin","Margin"],["off","Off"]])}</span>
      <span class="lab" id="rd-hl">Mark</span><span class="seg" role="group" aria-labelledby="rd-hl">${segBtns("rdHl",hl,[["bank","Lines to know"],["speech","Speech"]])}</span>
-     ${"speechSynthesis" in window?`<button type="button" class="tog" data-act="rdAloud" data-egg="aloud" aria-pressed="${!!V.rdAloud}">${V.rdAloud?"Stop reading":"Read aloud"}</button>`:""}
+     ${"speechSynthesis" in window?`<button type="button" class="tog" data-act="rdAloud" data-egg="aloud" aria-pressed="false">Read aloud</button>`:""}
      <button type="button" class="tog" data-go="with.${t.n}.${k+1}">Read with me</button>
     </div>
     ${utBox(t.n,pa,pb)}
@@ -90,7 +90,7 @@ VIEWS.read=(a,b)=>{
     <footer class="rd-foot">${prev?`<button type="button" class="btn sm" data-go="read.${prev[0]}.p${prev[1]+1}">← ${esc(pname(prev))}</button>`:"<span></span>"}${next?`<button type="button" class="btn sm pri" data-go="read.${next[0]}.p${next[1]+1}">${esc(pname(next))} →</button>`:goBtn("act."+t.n,"About this stave","sm pri")}</footer>
    </article>
    <aside class="rd-side" aria-label="About this moment">${tmSide(ref)}
-    ${RD.look?`<section><p class="lab">Notice</p><p class="rd-look">${rich(RD.look)}</p></section>`:""}
+    ${RD.look?`<section><p class="lab">Notice</p><p class="rd-look">${rich(S.show===1&&RD.see||RD.look)}</p></section>`:""}
     ${xs.length?`<section><p class="lab">Extracts from here</p>${xs.map(x=>`<button type="button" class="rd-x" data-go="extract.${x.id}"><span>${esc(x.title||("Paragraphs "+(x.from+1)+"–"+(x.to+1)))}</span><small>Extract to essay →</small></button>`).join("")}</section>`:""}
     ${qs.length?`<section><p class="lab">Lines to know here</p><div class="rd-qs">${qs.map(qchip).join("")}</div></section>`:""}
     <section><p class="lab">This moment</p><p class="rd-num"><b>${w.toLocaleString("en-GB")}</b> words · about ${Math.max(1,Math.round(w/180))} minutes aloud · ${pb-pa+1} paragraphs</p>${goBtn("act."+t.n,"About "+actLabel(t.n),"sm")}</section>
@@ -102,10 +102,6 @@ ACT.rdGloss=b=>{const m=b.nextElementSibling;if(!m)return;const on=b.getAttribut
 ACT.rdGl=b=>{nbSet("read.gl",b.dataset.v);save();rerender()};
 ACT.rdHl=b=>{nbSet("read.hl",b.dataset.v);save();rerender()};
 ACT.rdPara=b=>{const n=+b.dataset.n,p=+b.dataset.p,len=(TXT.find(t=>+t.n===n)||{p:[]}).p.length,to=Math.min(p+3,len)-1;go("extract.c"+n+"-"+(p-1)+"-"+to)};
-ACT.rdAloud=()=>{try{if(V.rdAloud){speechSynthesis.cancel();V.rdAloud=false;rerender();return}
-  const txt=[...document.querySelectorAll("#main .rd-p")].map(e=>e.textContent.replace(/\s+/g," ")).join(" ");if(!txt)return;
-  speechSynthesis.cancel();const ch=txt.match(/[^.!?]+[.!?”’]*\s*/g)||[txt];V.rdAloud=true;
-  ch.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang="en-GB";u.rate=+S.rate||.95;if(i===ch.length-1)u.onend=()=>{V.rdAloud=false;rerender()};speechSynthesis.speak(u)});rerender()}catch(e){}};
 /* ---------- Untangle a sentence (UNTANGLE, untangle.js), after Hereafter's Way in (fifth pass, 9 Dec 2026) ----------
    In the reader, folded above the text: one of Dickens's long sentences from this moment. The pupil taps who (or what)
    acts, then the action, then to whom, what or where; then the sentence comes back in plain order, in everyday words,

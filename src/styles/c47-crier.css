@@ -1,0 +1,20 @@
+/* The crier (features/crier.js): a button at the head of a page, a man with a bell at its foot, and the words lit as they are read */
+.bm-go{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:6px 0 0;padding:4px 14px 4px 10px;font:inherit;font-size:max(var(--fs-min,0px),.92rem);color:var(--ink);background:var(--card);border:1px solid var(--rule-2);border-radius:2px;cursor:pointer}
+.bm-go:hover{border-color:var(--red);color:var(--red)}.bm-i{width:17px;height:24px;flex:none}.bm-go:hover .bm-i{animation:bm-ring .5s ease-in-out 2;transform-origin:50% 0}
+@keyframes bm-ring{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}70%{transform:rotate(14deg)}}
+.bm{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:46;display:flex;align-items:flex-end;width:min(560px,calc(100vw - 20px));box-sizing:border-box;padding:9px 12px 9px 104px;background:var(--card);color:var(--ink);border:1px solid var(--ink);outline:1px solid var(--rule-2);outline-offset:-5px;min-height:92px}
+.bm[hidden]{display:none!important}
+.bm-w{position:absolute;left:8px;bottom:5px;width:92px;pointer-events:none}.bm-man{display:block;width:100%;height:auto;overflow:visible}
+.bm-in{flex:1;min-width:0}.bm-t{margin:0 0 7px;font-size:max(var(--fs-min,0px),.92rem);line-height:1.35}.bm-t b{font-family:var(--f-poster);font-weight:500;font-size:1.1rem;margin-right:8px}
+.bm-r i{font-style:normal;font-size:.8em}.bm-r b{font-weight:400}.bm-r{display:flex;flex-wrap:wrap;gap:6px}.bm-r button{font:inherit;font-size:max(var(--fs-min,0px),.9rem);min-height:36px;padding:4px 11px;color:var(--ink);background:var(--paper);border:1px solid var(--rule-2);border-radius:2px;cursor:pointer}
+.bm-r button:hover{border-color:var(--red)}.bm-r .bm-p{background:var(--red);border-color:var(--red);color:var(--on-red,#fffaf0);min-width:78px}.bm-r button:disabled{opacity:.45;cursor:default}
+.bm-arm{transform-origin:10px -60px}.bm.on .bm-arm{animation:bm-arm 1.1s ease-in-out infinite}.bm.on .bm-mouth{transform-origin:0 8px;animation:bm-say .34s ease-in-out infinite alternate}
+@keyframes bm-arm{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}@keyframes bm-say{from{transform:scaleY(.35)}}
+html[data-calm] :is(.bm-arm,.bm-mouth,.bm-i){animation:none!important}@media (prefers-reduced-motion:reduce){.bm-arm,.bm-mouth,.bm-i{animation:none!important}}
+::highlight(bm-s){background-color:color-mix(in oklab,#ffd76a,transparent 62%)}::highlight(bm-w){background-color:#ffd76a;color:#1d1a16}
+.bm-on{background:color-mix(in oklab,#ffd76a,transparent 68%)}
+body:has(.bm:not([hidden])) .colophon{padding-bottom:130px}body:has(.bm:not([hidden])) .toast{bottom:120px}
+html[data-boardmode] :is(.bm,.bm-go),html[data-printing] :is(.bm,.bm-go){display:none!important}@media print{.bm,.bm-go{display:none!important}}
+@media (max-width:640px){.bm{padding-left:78px}.bm-w{left:3px;width:70px}.bm-t{font-size:max(var(--fs-min,0px),.86rem)}.bm-r{gap:5px;flex-wrap:nowrap}.bm-r button{min-height:42px;min-width:40px;padding:4px 7px}.bm-r .bm-p{min-width:68px}.bm-r button>span{display:none}.bm-r [data-bm=stop]{margin-left:auto}}
+@media (min-width:1000px){.view>.head:has(>.lede):not(.sbhero)>.bm-go{grid-column:2;grid-row:3;justify-self:start;min-height:32px;margin:0;padding:2px 12px 2px 8px}.bm-i{height:20px}}
+:root:is([data-theme="fog"],[data-theme="dark"]) .bm-r .bm-p{background:#a8323a;border-color:#c8505a}

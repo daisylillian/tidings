@@ -1068,6 +1068,25 @@ const JOURNEYS = {
     await goto(page, "games.dark"); await page.click('#main [data-act="sdPick"][data-n="4"]'); await page.fill("#sd-t", "the last ghost dosnt talk. buisness men dont care. cratchets are sad"); ok(await page.$$eval("#main .sd-wall li.lit", l => l.map(e => e.dataset.ref).join(" ")) === "4.1 4.2 4.6", "Slides in the dark forgives a slip in spelling");
     clean(errors); await ctx.close();
   },
+  async "round nineteen: the crier reads a page aloud"() {
+    const { ctx, page, errors } = await fresh(390);
+    await page.addInitScript(() => { Object.defineProperty(window, "speechSynthesis", { configurable: true, value: { speak(u) { window.__u = u; }, cancel() { window.__u = null; }, getVoices() { return []; } } }); });
+    await page.reload(); await page.waitForTimeout(400);
+    const said = () => page.evaluate(() => window.__u ? window.__u.text.trim() : null), next = () => page.evaluate(() => window.__u.onend());
+    await goto(page, "act.1"); await page.click("#main .bm-go"); ok(/^Marley’s Ghost/.test(await said()), "he begins at the heading, big first letter and all: " + await said());
+    const all = []; while (await said() && all.length < 200) { all.push(await said()); await next(); }
+    const t = all.join(" "); ok(t.includes("Marley is dead.") && !t.includes("undefined") && all.length > 20, all.length + " sentences, to the end of the page"); ok(await page.evaluate(() => document.getElementById("bm").hidden), "and then he goes");
+    await page.click("#main .bm-go"); await next(); await page.evaluate(() => window.__u.onboundary({ name: "word", charIndex: 0 }));
+    ok(await page.evaluate(() => !CSS.highlights || CSS.highlights.has("bm-s") && CSS.highlights.has("bm-w")), "the sentence and the word are lit");
+    await page.click('#bm [data-bm="play"]'); ok(await said() === null && /Go on/.test(await page.textContent("#bm")), "Pause"); await page.click('#bm [data-bm="play"]'); ok(await said(), "Go on");
+    await page.click('#bm [data-bm="rate"]'); ok(await page.evaluate(() => window.__u.rate) > 1.1, "the pace changes, and he goes on");
+    await page.locator("#main li", { hasText: "Scrooge goes home." }).first().click(); { const w = await said(); ok(/^Scrooge goes home/.test(w), "tap a paragraph, and he reads that one: " + w); };
+    await goto(page, "people"); ok(await said() === null && await page.evaluate(() => document.getElementById("bm").hidden), "another page: he stops");
+    await goto(page, "read.3.p3"); await page.click('#main [data-act="rdAloud"]'); ok(await said() && await page.evaluate(() => document.querySelector("#main .rd-p").textContent.replace(/\s+/g, " ").includes(window.__u.text.trim().slice(0, 30))), "in the novella he starts at the text"); await page.click('#main [data-act="rdAloud"]'); ok(await said() === null, "Stop reading");
+    await goto(page, "with.1.1"); await page.click("#rw-next"); await page.click('#main [data-act="rwSay"]'); const a1 = await said(); await page.click("#rw-next"); ok(await said() && await said() !== a1, "Read with me: turn the card and he reads the new one");
+    ok(Object.values(C.READING).filter(r => r.sum).every(r => r.see && r.sum.split(/(?<=[.?!]) /).every(x => x.split(" ").length <= 22)), "every moment has a short-sentenced summary and a plain question");
+    clean(errors); await ctx.close();
+  },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);
