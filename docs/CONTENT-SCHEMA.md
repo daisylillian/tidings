@@ -226,6 +226,7 @@ Twelve pairs: `a` a line from Stave 1, `b` the line in Stave 5 that answers it, 
 - `allyear.js`: `ALLYEAR`, twelve of `{m, t, s (the made-up scene), q (bank id), from (what the novella says), fact (true, from the time), ask, think, job:[route, title, why]}`.
 - `links.js`: `THEME_LINKS`, a line for each of the 28 pairs `{RP:[quotation id, how they are joined]}`; `SMALL_PARTS`, eight of `{id (the portrait), name, m, who, job, q, out, use}`.
 - `STOPS` (`stops.js`): by moment, `[words from the paragraph it follows, question, short answer]`. The words must be in exactly one paragraph of that moment; the journey checks.
+- `PLAYSCRIPT` (`parts-script.js`): `{id, m:"stave.moment", t, from, to, cast:{letter:[name, person id]}, who:"one letter for each paragraph with speech, - for none", own:{paragraph:[which quoted bits are the narrator’s]}, try:[two ways to read it]}`. The journey checks every letter against ‘said Scrooge’ and the whole script against `TEXT`.
 - `signpost.js`: `SIGNPOST.games` and `.write` {ask, arms:[{id, t (what a pupil would say), go:[[route, name, why]]}]}: two or three places, the best first.
 - A debate in `context.js` may have `go:[route, label]`, a button under it.
 

@@ -136,6 +136,8 @@
 - ✓ 54 questions beside the text (STOPS), each after its own paragraph, and an Options fold for the reader’s tools (version 76)
 - ✓ What readers have said: one reader at a time at a long table, with a candle for each one answered (version 76)
 - ✓ The six sentences beside six slides; a Contents group for a class; signposts no longer slide when pointed at (version 76)
+- ✓ Read it in parts: nine scenes, who speaks now and who is next, my part hidden until tapped, and a script to print (version 77)
+- ✓ Every print button checked: one gave a blank page before it went live, the other thirteen were right (version 77)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
