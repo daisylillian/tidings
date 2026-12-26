@@ -1409,7 +1409,7 @@ const JOURNEYS = {
     for (const c of C.CRITICS) { await page.click("#cr-to-" + c.id); if (!(await t(".cr-q")).includes(c.said)) throw new Error("wrong words for " + c.id); await page.click(`#cr-${c.id}-part`); }
     ok(await n(".cr-tabs [data-done]") === 5 && await n(".cr-end") === 1 && await n(".cr-table .an-fl") === 5, "each answer lights a candle, and all five are counted");
     await goto(page, "critics.wilson"); ok(/relapse/.test(await t(".cr-q")) && await page.getAttribute("#cr-wilson-part", "aria-pressed") === "true", "a reader has an address, and the side taken is kept");
-    await goto(page, "organiser"); ok(await n(".six-g li .slide svg") % 6 === 0 && await n(".six-g li .slide svg") > 0, "the six sentences have six pictures"); clean(errors); await ctx.close();
+    await goto(page, "organiser"); ok(await n(".six-g li .slide svg") % 6 === 0 && await n(".six-g li .slide svg") > 0, "the six sentences have six pictures"); ok(await n(".okg-3 .okg-p svg") === 12 && await n(".okg-life .slide svg") === 9 && await n(".org-print .okg-p") === 0, "the organiser has its portraits and scenes, and the printed sheets stay plain"); clean(errors); await ctx.close();
   },
   async "round thirty-six: homework to set"() {
     const { ctx, page, errors } = await fresh(1280); const n = q => page.$$eval("#main " + q, l => l.length), txt = q => page.textContent("#main " + q);

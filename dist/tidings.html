@@ -5556,6 +5556,22 @@ html[data-calm] .through-item::after,.view.still .through-item::after{animation:
 @media (min-width:1000px){.through{grid-template-rows:repeat(var(--r),auto);grid-auto-flow:column;grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.through-item{grid-template-columns:104px minmax(0,1fr);gap:0 12px}}
 
+/* Round fifty-eight: sections that left a third of a laptop screen blank now use it, and the organiser has its pictures */
+@media screen and (min-width:1000px){
+.fold-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;align-items:start}.fold-2>.fold{margin:0}
+.fold-2 .debate{grid-template-columns:1fr;gap:2px}.fold-2 .debate dd{margin:0 0 10px}
+.cols-2,.og-box .okg-2{columns:2;column-gap:44px;max-width:none}.cols-2 li,.okg-2 li{break-inside:avoid}
+}
+@media screen{
+.og-box :is(.okg-3,.okg-4,.okg-5,.okg-life){list-style:none;padding:0;max-width:none;display:grid;gap:14px 22px}.og-box :is(.okg-3,.okg-4,.okg-5,.okg-life) li{margin:0;padding:0;max-width:none}.og-box :is(.okg-3,.okg-4,.okg-5,.okg-life) li::before{display:none}
+.okg-p{display:block}.okg-p svg,.okg-p .slide{display:block;width:100%;height:auto;margin:0}.okg-p .slide{border:1px solid var(--rule-2)}
+.og-box .okg-4{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.og-box .okg-4 li,.og-box .okg-3 li{position:relative;padding-left:72px;min-height:62px}.og-box .okg-3 li{padding-left:78px;min-height:86px}.okg-4 .okg-p,.okg-3 .okg-p{position:absolute;left:0;top:0;width:58px}.okg-3 .okg-p{width:64px}.okg-3 .okg-p>*{width:64px!important;max-width:64px;height:auto!important}.okg-4 b,.okg-3 b{display:block}
+.og-box .okg-3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.okg-4 b,.okg-3 b{font-weight:500}.og-box .okg-4 b .link,.og-box .okg-3 b .link{font-family:var(--f-poster);font-size:1.12rem;text-align:left}.okg-3 .note{display:block}
+.og-box .okg-5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.okg-5 .okg-p,.okg-life .okg-p{margin:0 0 8px}.okg-5 .okg-q{display:block;font-family:var(--f-poster);line-height:1.35}
+.og-box .okg-life{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));counter-reset:okl}.okg-life b{display:block;color:var(--red);font-weight:500}
+}
+@media screen and (max-width:640px){.og-box .okg-life,.og-box .okg-5{grid-template-columns:1fr 1fr;gap:14px}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -12843,7 +12859,7 @@ const PANEL_NOTES={
 "people.cast":"Everyone who matters, with their role and a word for each stave.",
 "people.arcs":"Who changes, who stays the same, and why.",
 "people.foils":"Two characters side by side show more than one alone.",
-"person.about":"The rest of the picture, and the line that introduces them.",
+"person.about":"The rest of the picture.",
 "person.quotes":"Learn two or three of these, from different staves.",
 "person.readings":"Two is a start. Here are others to weigh.",
 "person.foil":"Who they are set against, and why.",
@@ -12852,7 +12868,7 @@ const PANEL_NOTES={
 "idea.wind":"The line that does not fit.",
 "organiser.org-1":"The whole story, short enough to say aloud.",
 "organiser.org-2":"What the novella is about, with a line for each.",
-"organiser.org-3":"Each character in a sentence.",
+"organiser.org-3":"A line for each, and what they do from stave to stave.",
 "organiser.org-4":"Scrooge’s life in the order it happened, not the order it is told.",
 "organiser.org-5":"Learn these first: they answer the most questions.",
 "organiser.org-6":"Facts that change how you read a line.",
@@ -15472,7 +15488,7 @@ function cameoPlay(){
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["onstage","key"],person:["about","first"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five","matrix"],models:["paras"],write:["tools"],arcs:["warm"],trace:["thread","detail"],extract:["micro","tele"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["onstage","key"],person:["about","quotes"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five","matrix"],models:["paras"],write:["tools"],arcs:["warm"],trace:["thread","detail"],extract:["micro","tele"]};
 /* at Stretch the hard question is the section that stands open */
 const FOLD_STRETCH={act:["onstage","stretch"],person:["about","stretch"],idea:["stretch"]};
 const PNOTES=typeof PANEL_NOTES!=="undefined"?PANEL_NOTES:{};
@@ -15819,9 +15835,9 @@ VIEWS.person=a=>{
   ${p.id==="bob"?`<div class="row act-bar">${goBtn("games.fifteen","Try living on his wage","sm")}</div>`:""}
   ${dossierHTML(p,byAct,pl)}
   ${pl?"":finishHTML(p)}
-  ${panel(more?"about":"first",more?"More about them":"How Dickens first presents them",(more?spoilGate(para(more),"This may give away what happens later."):"")+(first?`${more?`<h4 class="lh">How Dickens first presents them</h4>`:""}${qcard(first.id)}`:""))}
+  ${panel("about","More about them",more?spoilGate(para(more),"This may give away what happens later."):"")}
   ${panel("words","Words that fit",typeof ftWords==="function"?ftWords(p.id):"")}
-  ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id))+(themes.length?`<p class="note">${themes.length===1?"The theme":"Themes"} in these lines: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""))}
+  ${panel("quotes","Lines to know",(first&&arr(p.key).length>1?`<p class="note">The first of these is how Dickens first presents ${p.id==="children"||p.id==="collectors"?"them":esc(whoFirst(p.id))}.</p>`:"")+qcards([...new Set([first&&first.id,...arr(p.key)].filter(Boolean))])+(themes.length?`<p class="note">${themes.length===1?"The theme":"Themes"} in these lines: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""))}
   ${panel("readings","More readings",arr(p.readings).length>2?readingsHTML(arr(p.readings).slice(2)):"",{d:2})}
   ${panel("foil","Set beside",foil?`<p>${esc(p.name)} is set against <b>${esc(foil.person.name)}</b>${foil.why?": "+rich(foil.why):""}</p>${goBtn("person."+foil.id,"See "+foil.person.name,"sm")}`:"",{d:2})}
   ${panel("stretch","A question to argue",argueQ("person."+p.id,p.stretch),{d:3})}
@@ -15832,7 +15848,7 @@ const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the
 VIEWS.ideas=()=>`${head(SITE.text,"Themes","Eight themes run through the novella. Whatever the question, your essay will be arguing about at least one of them.")}
   ${panel("five","The themes",`<div class="cards ideas">${IDL.map(i=>`<button type="button" class="card idea-card th-${pcls(i.id)}" data-go="idea.${i.id}"><span class="idea-k">${esc(i.id)}</span>${artOf("idea",i.id)?`<span class="idea-sym" aria-hidden="true">${artOf("idea",i.id)}</span>`:""}${artOf("plate","idea."+i.id)?`<span class="idea-pl" aria-hidden="true">${artOf("plate","idea."+i.id)}</span>`:""}<b>${esc(i.name)}</b><span>${rich(i.line||"",{plain:true})}</span></button>`).join("")||empty("No themes written yet")}</div>`)}
   ${panel("matrix","How the themes connect",IDL.length?`${themeWreath()}<details class="fold wt-more"${themeWreath()?"":" open"}><summary>Count the lines, stave by stave</summary><div class="fold-body"><p class="note">Most quotations carry more than one theme. Numbers show how many lines in the quotation bank carry each theme in each stave.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Theme</th>${ACTL.map(a=>a.n).map(n=>`<th scope="col">${esc(actLabel(n))}</th>`).join("")}</tr></thead><tbody>${IDL.map(i=>`<tr><th scope="row"><button type="button" class="link" data-go="idea.${i.id}">${esc(i.name)}</button></th>${ACTL.map(a=>a.n).map(n=>`<td>${QB.filter(q=>String(q.act)===String(n)&&arr(q.themes).includes(i.id)).length||""}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div></details>`:"")}
-  ${panel("debates","Debates the novella leaves open",DBT.length?`<p class="note">Each one separates what the text supports from what it cannot settle, then gives a position you can argue.</p>${DBT.map(debateHTML).join("")}`:"")}
+  ${panel("debates","Debates the novella leaves open",DBT.length?`<p class="note">Each one separates what the text supports from what it cannot settle, then gives a position you can argue.</p><div class="fold-2">${DBT.map(debateHTML).join("")}</div>`:"")}
   ${nextStep([["Filter the quotations by theme","Every line, sorted by theme.",`data-go="quotes"`],["Past questions on these themes","Pick one and plan it.",`data-go="pastq"`]])}`;
 /* two rooms: a doll's house cut away, the theme in two staves, and the question that joins them (content/rooms.js, art/54-rooms.js) */
 function roomsHTML(i){const r=typeof ROOMS!=="undefined"&&ROOMS[i.id],art=artOf("rooms",i.id);if(!r||!art||(S.first&&![r.a,r.b].every(x=>frAllowed(+x.m[0]))))return "";
@@ -16045,11 +16061,11 @@ VIEWS.exam=()=>{
   ${panel("paper","The paper",isObj(paper)?`${paper.name?`<p><b>${esc(paper.name)}</b></p>`:""}${arr(paper.glance).length?`<ul class="gl">${paper.glance.map(g=>`<li><span class="gl-p" aria-hidden="true">${artOf("symbol",g[0])}</span><b>${esc(g[1])}</b><span>${esc(g[2])}${g[3]?` <i>Advice, not a rule.</i>`:""}</span></li>`).join("")}</ul>`:""}${ART.examclock?`<div class="pap" data-d="2"><div>${plist(pf)}</div><figure class="pap-c">${ART.examclock}<figcaption>One way to spend the time. Advice, not an AQA rule.</figcaption></figure></div>`:plist(pf)}`:loose(paper)||empty("The paper details are not written yet"))}
   ${panel("aos","What the marks are for",rows.length?`<div class="matrix-wrap"><table class="aos"><thead><tr><th scope="col">Objective</th><th scope="col">Marks</th><th scope="col">What it asks for</th></tr></thead><tbody>${rows.map(r=>`<tr class="${aoClass(r.ao)}"><th scope="row"><span class="ao-tag">${esc(r.ao)}</span></th><td><b class="ao-n">${esc(r.marks)}</b>${ART.coins?ART.coins(+r.marks):""}</td><td>${r.plain?`<b class="ao-pl">${rich(r.plain)}</b><span data-d="2"> ${rich(r.means||"")}</span>`:rich(r.means||"")}</td></tr>`).join("")}</tbody></table></div>${total&&rows.some(r=>String(r.ao).toUpperCase()==="AO4")?`<p class="note">AO1 to AO3 add up to ${total} marks. AO4, spelling, punctuation and grammar, is marked in addition.</p>`:""}${EXM.note?`<p>${rich(EXM.note)}</p>`:""}`:"")}
   ${panel("levels","Levels of response",lv.length||EXM.levels?`${EXM.levels?`<p>${rich(EXM.levels)}</p>`:""}${lv.length?`${climbHTML(lv)}<details class="fold"><summary>All six in a table</summary><div class="fold-body matrix-wrap"><table class="levels"><thead><tr><th scope="col">Level</th><th scope="col">Marks</th><th scope="col">In plain English</th></tr></thead><tbody>${lv.map(l=>`<tr class="lvl-${esc(l.lvl)}"><th scope="row">Level ${esc(l.lvl)}<span class="lv-c" aria-hidden="true">${Array.from({length:6},(_,i)=>CANDLE(i<l.lvl?"on":"no")).join("")}</span></th><td>${esc(l.marks)}</td><td>${rich(l.desc||"")}${l.key?` <span class="lvl-key">Key word: ${kw(l.key)}</span>`:""}</td></tr>`).join("")}</tbody></table></div></details><p class="note">These descriptions summarise the levels in plain English. The exam board’s mark scheme has its own wording.</p>`:""}`:"")}
-  ${panel("advice","Advice (not an exam rule)",adv.length?`<p class="advice-label">${advLabels.length===1?badge(advLabels[0])+" ":`<span class="badge lab-note">Advice</span> `}AQA does not require any of these.</p>${advLabels.length===1?plist(adv.map(a=>isObj(a)?pick(a,"text","t")||"":a),"advice"):plist(adv,"advice")}`:"")}
-  ${arr(EXM.check).length?panel("check","Before you finish",`<p class="note">Six questions to ask in the last few minutes, from what examiners reward. Fix the first one you cannot say yes to.</p><ol class="list">${arr(EXM.check).map(c=>`<li>${rich(c)}</li>`).join("")}</ol>`):""}
+  ${panel("advice","Advice (not an exam rule)",adv.length?`<p class="advice-label">${advLabels.length===1?badge(advLabels[0])+" ":`<span class="badge lab-note">Advice</span> `}AQA does not require any of these.</p>${advLabels.length===1?plist(adv.map(a=>isObj(a)?pick(a,"text","t")||"":a),"advice cols-2"):plist(adv,"advice cols-2")}`:"")}
+  ${arr(EXM.check).length?panel("check","Before you finish",`<p class="note">Six questions to ask in the last few minutes, from what examiners reward. Fix the first one you cannot say yes to.</p><ol class="list cols-2">${arr(EXM.check).map(c=>`<li>${rich(c)}</li>`).join("")}</ol>`):""}
   ${panel("lenses","Five lenses for any line",`<p class="note">Explode a line asks the same five questions, and so does Step 4 of Step by step. Once you ask them without being told, you can switch the prompts off.</p>${lensStrip()}<p class="row">${goBtn("quotes","Try one on a quotation","sm")}</p>`)}
-  ${panel("frames","Sentence frames",FRM.length?`<p class="advice-label"><span class="badge lab-note">Support, not a formula</span> Frames to start from. Replace every [slot] with something about this question, and drop any part that does not help.</p>${FRM.map(f=>fold(esc(f.label||"A frame"),`<p class="frame">${frameHTML(f.text||"")}</p>`)).join("")}`:"")}
-  ${panel("examiner","What examiners have said",EXR.length?`<p class="advice-label"><span class="badge lab-note">Summary, not a quotation</span> The points below come from AQA examiners’ reports, put into plain English. The reports themselves have the exact wording.</p>${EXR.map((x,i)=>fold(`<b>${esc(x.year)}</b>: examiners’ report`,`<p><b>What they said:</b> ${rich(x.says||"")}</p>${x.use?`<p><b>How to use it:</b> ${cover(rich(x.use))}</p>`:""}`,{open:i===0})).join("")}`:"")}
+  ${panel("frames","Sentence frames",FRM.length?`<p class="advice-label"><span class="badge lab-note">Support, not a formula</span> Frames to start from. Replace every [slot] with something about this question, and drop any part that does not help.</p><div class="fold-2">${FRM.map(f=>fold(esc(f.label||"A frame"),`<p class="frame">${frameHTML(f.text||"")}</p>`)).join("")}</div>`:"")}
+  ${panel("examiner","What examiners have said",EXR.length?`<p class="advice-label"><span class="badge lab-note">Summary, not a quotation</span> The points below come from AQA examiners’ reports, put into plain English. The reports themselves have the exact wording.</p><div class="fold-2">${EXR.map((x,i)=>fold(`<b>${esc(x.year)}</b>: examiners’ report`,`<p><b>What they said:</b> ${rich(x.says||"")}</p>${x.use?`<p><b>How to use it:</b> ${cover(rich(x.use))}</p>`:""}`,{open:i===0})).join("")}</div>`:"")}
   ${nextStep([["Pick a past question","Then plan it in Step by step.",`data-go="pastq"`],["I have a test soon","Ten minutes, thirty, or the night before.",`data-go="soon"`]])}`};
 /* every past question in one list, newest first: the year stands once beside its question, with where its extract comes from,
    and one row of chips narrows the list to a theme. A question you have begun says so. The two bullets are the same on every
@@ -17637,19 +17653,23 @@ const orgFive=()=>arr(SOONC&&SOONC.five).filter(id=>QUOTE(id)&&frAllowed(QUOTE(i
 /* the six sentences, each beside its slide (the slides stay off the printed sheet) */
 const SIX_AT=["1.1","1.5","2.2","3.3","4.7","5.2"];
 const sixList=six=>`<ol class="six six-g">${six.map((t,i)=>`<li><span class="six-p">${six.length===6?slideArt(...SIX_AT[i].split(".")):""}</span><span>${rich(t)}</span></li>`).join("")}</ol>`;
-function organiserSheets(){
+/* on screen each thing has its picture, and themes and people open their pages; the printed sheets stay plain */
+const LIFE_AT={school:"2.2",fan:"2.3",fezziwig:"2.4",belle:"2.5",alone:"2.6",refuses:"1.3",marley:"1.5",grave:"4.7",morning:"5.2"};
+const okPic=(on,h)=>on&&h?`<span class="okg-p" aria-hidden="true">${h}</span>`:"";
+const okName=(on,go,n)=>on?`<button type="button" class="link" data-go="${go}">${esc(n)}</button>`:esc(n)+".";
+function organiserSheets(on){
   const six=arr(SOONC&&SOONC.sixSentences),terms=termList().slice(0,10);
   const cx=CTX.slice(0,6);
   const s1=`<article class="org-sheet" data-sheet="1"><h3 class="lh">${esc(SITE.text)}: the story</h3>
    <section class="org-box"><h4 class="lh">The novella in six sentences</h4>${six.length?sixList(six):`<p class="note">Not written yet.</p>`}</section>
-   <section class="org-box"><h4 class="lh">The themes</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
-   <section class="org-box"><h4 class="lh">The characters</h4><ul class="list org-people">${PPL.slice(0,12).map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).filter(Boolean).length?` <span class="note">${esc(arr(p.path).filter(Boolean).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
-   ${orderLife().length?`<section class="org-box"><h4 class="lh">Scrooge’s life, in the order it happened</h4><ol class="list">${orderLife().map(c=>`<li><b>${esc(c.when||"")}.</b> ${rich(c.label||"",{plain:true})}</li>`).join("")}</ol></section>`:""}</article>`;
+   <section class="org-box"><h4 class="lh">The themes</h4><ul class="list okg-4">${IDL.map(i=>`<li>${okPic(on,artOf("idea",i.id))}<b>${okName(on,"idea."+i.id,i.name)}</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
+   <section class="org-box"><h4 class="lh">The characters</h4><ul class="list org-people okg-3">${PPL.slice(0,12).map(p=>`<li>${okPic(on,faceArt(p.id))}<b>${okName(on,"person."+p.id,p.name)}</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).filter(Boolean).length?` <span class="note">${esc(arr(p.path).filter(Boolean).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
+   ${orderLife().length?`<section class="org-box"><h4 class="lh">Scrooge’s life, in the order it happened</h4><ol class="list okg-life">${orderLife().map(c=>`<li>${okPic(on,LIFE_AT[c.id]?slideArt(...LIFE_AT[c.id].split(".")):"")}<b>${esc(c.when||"")}.</b> ${rich(c.label||"",{plain:true})}</li>`).join("")}</ol></section>`:""}</article>`;
   const s2=`<article class="org-sheet" data-sheet="2"><h3 class="lh">${esc(SITE.text)}: lines, context and the exam</h3>
-   <section class="org-box"><h4 class="lh">Five lines to know</h4><ul class="list org-lines">${orgFive().map(id=>{const q=QUOTE(id);return `<li>${qtext(q)} <span class="note">${orgCv(esc(whoName(q.who,q)+", "+actLabel(q.act)))}</span></li>`}).join("")||`<li class="note">Mark a stave as read to see these.</li>`}</ul></section>
-   <section class="org-box"><h4 class="lh">Context that changes a line</h4><ul class="list">${cx.map(c=>`<li><b>${esc(c.title)}.</b> ${rich(c.fact,{plain:true})}</li>`).join("")}</ul></section>
-   <section class="org-box"><h4 class="lh">The exam</h4><ul class="list">${arr(EXM.paper&&EXM.paper.facts).slice(1,4).map(f=>`<li>${rich(f)}</li>`).join("")}${arr(EXM.aos).map(a=>`<li><b>${esc(a.ao)} (${a.marks}).</b> ${rich(a.means)}</li>`).join("")}</ul></section>
-   <section class="org-box"><h4 class="lh">Ten terms</h4><ul class="list org-terms">${terms.map(t=>`<li><b>${esc(t.term)}.</b> ${orgCv(rich(t.def||"",{plain:true}))}</li>`).join("")}</ul></section></article>`;
+   <section class="org-box"><h4 class="lh">Five lines to know</h4><ul class="list org-lines okg-5">${orgFive().map(id=>{const q=QUOTE(id);return `<li>${okPic(on,exPic(id))}<span class="okg-q">${qtext(q)}</span> <span class="note">${orgCv(esc(whoName(q.who,q)+", "+actLabel(q.act)))}</span></li>`}).join("")||`<li class="note">Mark a stave as read to see these.</li>`}</ul></section>
+   <section class="org-box"><h4 class="lh">Context that changes a line</h4><ul class="list okg-2">${cx.map(c=>`<li><b>${esc(c.title)}.</b> ${rich(c.fact,{plain:true})}</li>`).join("")}</ul></section>
+   <section class="org-box"><h4 class="lh">The exam</h4><ul class="list okg-2">${arr(EXM.paper&&EXM.paper.facts).slice(1,4).map(f=>`<li>${rich(f)}</li>`).join("")}${arr(EXM.aos).map(a=>`<li><b>${esc(a.ao)} (${a.marks}).</b> ${rich(a.means)}</li>`).join("")}</ul></section>
+   <section class="org-box"><h4 class="lh">Ten terms</h4><ul class="list org-terms okg-2">${terms.map(t=>`<li><b>${esc(t.term)}.</b> ${orgCv(rich(t.def||"",{plain:true}))}</li>`).join("")}</ul></section></article>`;
   return s1+s2}
 function organiserText(){
   const six=arr(SOONC&&SOONC.sixSentences),L=[];
@@ -17662,7 +17682,7 @@ function organiserText(){
 const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["organiser.hunt","Word hunt"],["organiser.print","Cards to print"]];
 /* the organiser on screen, as Hereafter's (Daisy, 12 Dec 2026): the big question, a Revise it strip of the tools that test
    it, then each box of the sheets as a numbered fold. The two A4 sheets are still what prints (Print the organiser). */
-const orgSecs=()=>organiserSheets().split('<section class="org-box">').slice(1).map((s,i)=>{const m=s.match(/^\s*<h4 class="lh">([\s\S]*?)<\/h4>([\s\S]*?)<\/section>/);return m?{n:i+1,t:m[1],body:m[2]}:null}).filter(Boolean);
+const orgSecs=()=>organiserSheets(true).split('<section class="org-box">').slice(1).map((s,i)=>{const m=s.match(/^\s*<h4 class="lh">([\s\S]*?)<\/h4>([\s\S]*?)<\/section>/);return m?{n:i+1,t:m[1],body:m[2]}:null}).filter(Boolean);
 const orgTile=(go,act,t,sub)=>`<button type="button" class="og-tile"${go?` data-go="${go}"`:""}${act?` data-act="${act}"`:""}><b>${t}</b><small>${sub}</small></button>`;
 VIEWS.organiser=a=>{
   if(a==="cards")return cardsView();if(a==="hunt")return huntView();

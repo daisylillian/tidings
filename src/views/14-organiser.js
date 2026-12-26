@@ -8,19 +8,23 @@ const orgFive=()=>arr(SOONC&&SOONC.five).filter(id=>QUOTE(id)&&frAllowed(QUOTE(i
 /* the six sentences, each beside its slide (the slides stay off the printed sheet) */
 const SIX_AT=["1.1","1.5","2.2","3.3","4.7","5.2"];
 const sixList=six=>`<ol class="six six-g">${six.map((t,i)=>`<li><span class="six-p">${six.length===6?slideArt(...SIX_AT[i].split(".")):""}</span><span>${rich(t)}</span></li>`).join("")}</ol>`;
-function organiserSheets(){
+/* on screen each thing has its picture, and themes and people open their pages; the printed sheets stay plain */
+const LIFE_AT={school:"2.2",fan:"2.3",fezziwig:"2.4",belle:"2.5",alone:"2.6",refuses:"1.3",marley:"1.5",grave:"4.7",morning:"5.2"};
+const okPic=(on,h)=>on&&h?`<span class="okg-p" aria-hidden="true">${h}</span>`:"";
+const okName=(on,go,n)=>on?`<button type="button" class="link" data-go="${go}">${esc(n)}</button>`:esc(n)+".";
+function organiserSheets(on){
   const six=arr(SOONC&&SOONC.sixSentences),terms=termList().slice(0,10);
   const cx=CTX.slice(0,6);
   const s1=`<article class="org-sheet" data-sheet="1"><h3 class="lh">${esc(SITE.text)}: the story</h3>
    <section class="org-box"><h4 class="lh">The novella in six sentences</h4>${six.length?sixList(six):`<p class="note">Not written yet.</p>`}</section>
-   <section class="org-box"><h4 class="lh">The themes</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
-   <section class="org-box"><h4 class="lh">The characters</h4><ul class="list org-people">${PPL.slice(0,12).map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).filter(Boolean).length?` <span class="note">${esc(arr(p.path).filter(Boolean).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
-   ${orderLife().length?`<section class="org-box"><h4 class="lh">Scrooge’s life, in the order it happened</h4><ol class="list">${orderLife().map(c=>`<li><b>${esc(c.when||"")}.</b> ${rich(c.label||"",{plain:true})}</li>`).join("")}</ol></section>`:""}</article>`;
+   <section class="org-box"><h4 class="lh">The themes</h4><ul class="list okg-4">${IDL.map(i=>`<li>${okPic(on,artOf("idea",i.id))}<b>${okName(on,"idea."+i.id,i.name)}</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
+   <section class="org-box"><h4 class="lh">The characters</h4><ul class="list org-people okg-3">${PPL.slice(0,12).map(p=>`<li>${okPic(on,faceArt(p.id))}<b>${okName(on,"person."+p.id,p.name)}</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).filter(Boolean).length?` <span class="note">${esc(arr(p.path).filter(Boolean).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
+   ${orderLife().length?`<section class="org-box"><h4 class="lh">Scrooge’s life, in the order it happened</h4><ol class="list okg-life">${orderLife().map(c=>`<li>${okPic(on,LIFE_AT[c.id]?slideArt(...LIFE_AT[c.id].split(".")):"")}<b>${esc(c.when||"")}.</b> ${rich(c.label||"",{plain:true})}</li>`).join("")}</ol></section>`:""}</article>`;
   const s2=`<article class="org-sheet" data-sheet="2"><h3 class="lh">${esc(SITE.text)}: lines, context and the exam</h3>
-   <section class="org-box"><h4 class="lh">Five lines to know</h4><ul class="list org-lines">${orgFive().map(id=>{const q=QUOTE(id);return `<li>${qtext(q)} <span class="note">${orgCv(esc(whoName(q.who,q)+", "+actLabel(q.act)))}</span></li>`}).join("")||`<li class="note">Mark a stave as read to see these.</li>`}</ul></section>
-   <section class="org-box"><h4 class="lh">Context that changes a line</h4><ul class="list">${cx.map(c=>`<li><b>${esc(c.title)}.</b> ${rich(c.fact,{plain:true})}</li>`).join("")}</ul></section>
-   <section class="org-box"><h4 class="lh">The exam</h4><ul class="list">${arr(EXM.paper&&EXM.paper.facts).slice(1,4).map(f=>`<li>${rich(f)}</li>`).join("")}${arr(EXM.aos).map(a=>`<li><b>${esc(a.ao)} (${a.marks}).</b> ${rich(a.means)}</li>`).join("")}</ul></section>
-   <section class="org-box"><h4 class="lh">Ten terms</h4><ul class="list org-terms">${terms.map(t=>`<li><b>${esc(t.term)}.</b> ${orgCv(rich(t.def||"",{plain:true}))}</li>`).join("")}</ul></section></article>`;
+   <section class="org-box"><h4 class="lh">Five lines to know</h4><ul class="list org-lines okg-5">${orgFive().map(id=>{const q=QUOTE(id);return `<li>${okPic(on,exPic(id))}<span class="okg-q">${qtext(q)}</span> <span class="note">${orgCv(esc(whoName(q.who,q)+", "+actLabel(q.act)))}</span></li>`}).join("")||`<li class="note">Mark a stave as read to see these.</li>`}</ul></section>
+   <section class="org-box"><h4 class="lh">Context that changes a line</h4><ul class="list okg-2">${cx.map(c=>`<li><b>${esc(c.title)}.</b> ${rich(c.fact,{plain:true})}</li>`).join("")}</ul></section>
+   <section class="org-box"><h4 class="lh">The exam</h4><ul class="list okg-2">${arr(EXM.paper&&EXM.paper.facts).slice(1,4).map(f=>`<li>${rich(f)}</li>`).join("")}${arr(EXM.aos).map(a=>`<li><b>${esc(a.ao)} (${a.marks}).</b> ${rich(a.means)}</li>`).join("")}</ul></section>
+   <section class="org-box"><h4 class="lh">Ten terms</h4><ul class="list org-terms okg-2">${terms.map(t=>`<li><b>${esc(t.term)}.</b> ${orgCv(rich(t.def||"",{plain:true}))}</li>`).join("")}</ul></section></article>`;
   return s1+s2}
 function organiserText(){
   const six=arr(SOONC&&SOONC.sixSentences),L=[];
@@ -33,7 +37,7 @@ function organiserText(){
 const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["organiser.hunt","Word hunt"],["organiser.print","Cards to print"]];
 /* the organiser on screen, as Hereafter's (Daisy, 12 Dec 2026): the big question, a Revise it strip of the tools that test
    it, then each box of the sheets as a numbered fold. The two A4 sheets are still what prints (Print the organiser). */
-const orgSecs=()=>organiserSheets().split('<section class="org-box">').slice(1).map((s,i)=>{const m=s.match(/^\s*<h4 class="lh">([\s\S]*?)<\/h4>([\s\S]*?)<\/section>/);return m?{n:i+1,t:m[1],body:m[2]}:null}).filter(Boolean);
+const orgSecs=()=>organiserSheets(true).split('<section class="org-box">').slice(1).map((s,i)=>{const m=s.match(/^\s*<h4 class="lh">([\s\S]*?)<\/h4>([\s\S]*?)<\/section>/);return m?{n:i+1,t:m[1],body:m[2]}:null}).filter(Boolean);
 const orgTile=(go,act,t,sub)=>`<button type="button" class="og-tile"${go?` data-go="${go}"`:""}${act?` data-act="${act}"`:""}><b>${t}</b><small>${sub}</small></button>`;
 VIEWS.organiser=a=>{
   if(a==="cards")return cardsView();if(a==="hunt")return huntView();

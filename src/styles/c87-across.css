@@ -1,0 +1,15 @@
+/* Round fifty-eight: sections that left a third of a laptop screen blank now use it, and the organiser has its pictures */
+@media screen and (min-width:1000px){
+.fold-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;align-items:start}.fold-2>.fold{margin:0}
+.fold-2 .debate{grid-template-columns:1fr;gap:2px}.fold-2 .debate dd{margin:0 0 10px}
+.cols-2,.og-box .okg-2{columns:2;column-gap:44px;max-width:none}.cols-2 li,.okg-2 li{break-inside:avoid}
+}
+@media screen{
+.og-box :is(.okg-3,.okg-4,.okg-5,.okg-life){list-style:none;padding:0;max-width:none;display:grid;gap:14px 22px}.og-box :is(.okg-3,.okg-4,.okg-5,.okg-life) li{margin:0;padding:0;max-width:none}.og-box :is(.okg-3,.okg-4,.okg-5,.okg-life) li::before{display:none}
+.okg-p{display:block}.okg-p svg,.okg-p .slide{display:block;width:100%;height:auto;margin:0}.okg-p .slide{border:1px solid var(--rule-2)}
+.og-box .okg-4{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.og-box .okg-4 li,.og-box .okg-3 li{position:relative;padding-left:72px;min-height:62px}.og-box .okg-3 li{padding-left:78px;min-height:86px}.okg-4 .okg-p,.okg-3 .okg-p{position:absolute;left:0;top:0;width:58px}.okg-3 .okg-p{width:64px}.okg-3 .okg-p>*{width:64px!important;max-width:64px;height:auto!important}.okg-4 b,.okg-3 b{display:block}
+.og-box .okg-3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.okg-4 b,.okg-3 b{font-weight:500}.og-box .okg-4 b .link,.og-box .okg-3 b .link{font-family:var(--f-poster);font-size:1.12rem;text-align:left}.okg-3 .note{display:block}
+.og-box .okg-5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.okg-5 .okg-p,.okg-life .okg-p{margin:0 0 8px}.okg-5 .okg-q{display:block;font-family:var(--f-poster);line-height:1.35}
+.og-box .okg-life{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));counter-reset:okl}.okg-life b{display:block;color:var(--red);font-weight:500}
+}
+@media screen and (max-width:640px){.og-box .okg-life,.og-box .okg-5{grid-template-columns:1fr 1fr;gap:14px}}
