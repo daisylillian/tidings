@@ -153,6 +153,9 @@
 - ✓ The places (`#places`): a map of every setting, how Dickens makes each one feel, and another to set beside it (version 83)
 - ✓ What you would hear (`#places`): a sound made in the browser for each of the fifteen places, with the line behind it (version 84)
 - ✓ Eyes shut (`#games.shut`), and a board for the class: listen, say where you are, then see the words (version 84)
+- ✓ Step by step in pictures: each moment, quick check, quotation and theme has its own (version 85)
+- ✓ “Put the ten in order”, done with the pictures, where pupils tick that they can do it (version 85)
+- ✓ Exam questions in Step by step chosen by picture (version 85)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 

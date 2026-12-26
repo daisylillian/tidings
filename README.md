@@ -103,4 +103,5 @@ npm run check          # build, then views, journeys and saved work
 | 81 | 26 Dec 2026 | 1798270684-170e | My notebook opens with a desk that fills as a pupil works, and one suggestion for what to do next; old or mistyped addresses find their page |
 | 82 | 26 Dec 2026 | 1798271640-04a9 | Extract to essay works one step at a time beside the extract; Exam room shows the six levels as a flight of steps; practice questions sit beside the past ones |
 | 83 | 26 Dec 2026 | 1798272044-b095 | The places: a drawn map of fifteen settings in the order Scrooge sees them, which turn gold or grey as pupils visit them |
-| 84 | 26 Dec 2026 | **live** 1798272668-16e5 | Fifteen short sounds, one for each place, and Eyes shut, a game and a class board; the bar at the top fits a small laptop after Step by step |
+| 84 | 26 Dec 2026 | 1798272668-16e5 | Fifteen short sounds, one for each place, and Eyes shut, a game and a class board; the bar at the top fits a small laptop after Step by step |
+| 85 | 26 Dec 2026 | **live** 1798273073-e42e | Step by step in pictures: a large picture beside each of the ten moments, Put the ten in order, and exam questions chosen by picture |
