@@ -67,7 +67,7 @@ VIEWS.trace=(kind,id)=>{
      <div class="tr-head"><div><h3 class="tr-name" id="tr-name">${esc(name)}.</h3>${line?`<p class="tr-line">${rich(line)}</p>`:""}</div><p class="tr-count"><b>${open.length}</b><span>line${open.length===1?"":"s"} on this thread</span></p></div>
      ${hid?`<p class="note">${hid} more line${hid===1?" is":"s are"} in staves you have not read yet.</p>`:""}
      <ol class="tr-steps">${items}</ol>
-     ${f?`<div class="tr-essay"><div><h4>How it changes</h4><p>${m&&m.change?rich(m.change)+" ":""}It begins with “${esc(short(f))}” (${esc(fr||"")})${l?` and ends with “${esc(short(l))}” (${esc(lr||"")})`:""}. Say in one sentence what has changed between those two moments, and why ${SITE.author} wants readers to notice.</p></div>
+     ${f?`<div class="tr-essay"><div><h4>How it changes</h4><p>${m&&m.change?rich(m.change)+" ":""}It begins with “${esc(short(f))}” (${esc(fr||"")})${l?` and ends with “${esc(short(l))}” (${esc(lr||"")})`:""}. Say in one sentence what has changed between those two moments, and why ${SITE.author} wants readers to notice.</p>${ta("notes.trace_say."+k+"_"+tid,"At first … By the end …, because Dickens wants …",2,"How it changes, in one sentence")}</div>
       <div><h4>An exam-style question</h4><p class="tr-qn">${esc(qn)}</p><p class="note">Pick one line to look at closely, as if it were in the extract, and two more from other staves. This is advice, not an AQA rule.</p></div></div>`:""}
      <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):k==="idea"?goBtn("idea."+tid,"Read about this theme","sm"):""}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
     if(chose&&!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}

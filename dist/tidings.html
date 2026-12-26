@@ -5125,6 +5125,16 @@ p.board-q{padding-left:0}.bingo-cell{overflow-wrap:break-word;hyphens:manual;fon
 /* Where next?: two ways on from a game or a writing tool */
 .ns-two .ns-go em{font-family:var(--f-ui);font-style:normal;font-size:max(var(--fs-min,0px),.82rem);font-weight:400;color:var(--ink)}
 .ns-two .ns-go b{color:var(--port)}
+/* past questions: the part of the question that changes is the part to see */
+.pqr .pq-stem{display:block;font-size:max(var(--fs-min,0px),.92rem);color:var(--muted);line-height:1.35}.pqr .pq-foc{display:block;font-size:1.14em;line-height:1.25}
+@media (max-width:640px){
+ .toc section:last-child:nth-child(even){grid-column:1/-1}.toc section:last-child:nth-child(even) ul{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ .fw-door .fw-row{grid-template-columns:62px minmax(0,1fr)}.fw-door .fw-row .fw-n{grid-column:1}.fw-door .fw-row .fw-g{grid-column:2;grid-row:1}
+ .tr-step .btn.lens{border-color:transparent;background:none;padding:0;min-height:30px;margin:0}.tr-step{padding-bottom:8px}
+}
+@media (min-width:900px){.pqr .row{gap:0 8px}.pqr .row .btn:not(.link),.pqr .row .link{min-height:32px;padding-block:3px}}
+/* one context card at a time on a phone: the row of cards is the way to find one, so search and the filters wait for All cards */
+@media (max-width:640px){.cx-filt:has([data-k="all"][aria-pressed="false"]) :is(.cx-q,.cx-chips){display:none}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -7848,6 +7858,24 @@ const FIXES=[
 {wrong:"Dickens tells us what illness Tim has.",right:"The book shows he is disabled and ill but names no diagnosis. Medical guesses are only guesses."},
 {wrong:"The turkey is the main proof that Scrooge has changed.",right:"It is the first sign. The raise, the coal and becoming a second father to Tim show the change lasts."},
 {wrong:"All Victorians thought the poor deserved the workhouse.",right:"The Poor Law had opponents at the time. Dickens was one of many critics."}];
+
+/* The first line of each context card at Must know: the one fact worth remembering, in plain words. The full facts stay underneath. */
+const CTX_PLAIN={
+"c-poorlaw":"Poor people who could not manage were sent to the workhouse. It was made harsh on purpose, so that nobody would want to go.",
+"c-malthus":"A writer called Malthus warned that there would be too many people and not enough food.",
+"c-children":"Many poor children worked long hours, some of them in mines. Dickens wanted people to be shocked by it.",
+"c-ragged":"Ragged schools were free schools for the poorest children. Dickens visited one in 1843, and it stayed in his mind.",
+"c-hungry":"The 1840s were hard years. Many people were hungry, and many were angry that they had no vote.",
+"c-work":"Bob earns fifteen shillings a week. His boss decides how warm he is, and when he has a holiday.",
+"c-childhood":"When Dickens was a boy, his father was put in prison for debt, and Dickens had to work in a warehouse.",
+"c-writer":"Dickens wrote stories to change people’s minds, especially about how the poor were treated.",
+"c-festival":"Christmas was becoming a family holiday, with food, presents and time at home.",
+"c-charity":"Most of Dickens’s readers were Christians. They had been taught that Jesus was born poor, and that they should help the poor.",
+"c-novella":"A novella is a short novel. This one has five chapters, called staves, as if it were a carol.",
+"c-ghost":"People liked to tell ghost stories at Christmas. This one is meant to be frightening and funny.",
+"c-allegory":"An allegory turns an idea into a person or a thing. Ignorance and Want are ideas that Dickens turned into children.",
+"c-publish":"The book came out just before Christmas in 1843, and the first copies sold in days. It was too dear for a man like Bob.",
+"c-piracy":"The story was so popular that somebody copied it and sold it. Dickens took them to court."};
 
 /* Slides in the dark (games.dark): what a pupil might write when remembering a moment. w: words that light its slide, matched at the start of a word, in any case,
    without apostrophes; "a+b" needs both. ask: a nudge for a slide still dark, which must not give the answer away. Keys are the moments in PARTS. */
@@ -13619,6 +13647,8 @@ function cameoPlay(){
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
 const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["-"],play:["-"],act:["moments","key"],person:["about","first"],people:["map"],idea:["about"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-make"],book:["kept","mywork"],context:["era-1843"],ideas:["five"],models:["paras"],write:["tools"],arcs:["warm"],trace:["thread","detail"],extract:["micro","tele"]};
+/* at Stretch the hard question is the section that stands open */
+const FOLD_STRETCH={act:["moments","stretch"],person:["about","stretch"],idea:["stretch"]};
 const PNOTES=typeof PANEL_NOTES!=="undefined"?PANEL_NOTES:{};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
@@ -13633,8 +13663,9 @@ function foldPanels(r){
     sum.append(num,head);const note=PNOTES[r.v+"."+id]||PNOTES[id];
     if(note){const n=document.createElement("span");n.className="pn-note";n.textContent=note;sum.append(n)}
     d.append(sum);while(s.firstChild)d.append(s.firstChild);
-    d.open=id in st?st[id]:r.v==="act"&&S.show===1?["onstage","moments"].includes(id):FOLD_OPEN[r.v]?FOLD_OPEN[r.v].includes(id):i<1;
-    d.addEventListener("toggle",()=>{st[id]=d.open;if(!d.open)d.classList.remove("opening")});
+    d.open=id in st?st[id]:r.v==="act"&&S.show===1?(innerWidth<700?["onstage"]:["onstage","moments"]).includes(id):S.show===3&&FOLD_STRETCH[r.v]?FOLD_STRETCH[r.v].includes(id):FOLD_OPEN[r.v]?FOLD_OPEN[r.v].includes(id):i<1;
+    const first=d.open;   /* only what the pupil opened or closed is remembered, so that changing the Show level can still open the section it is for */
+    d.addEventListener("toggle",()=>{if(id in st||d.open!==first)st[id]=d.open;if(!d.open)d.classList.remove("opening")});
     sum.addEventListener("click",()=>{if(!d.open)d.classList.add("opening")});   /* only a fold the pupil opens fades in */
     s.replaceWith(d);
   });
@@ -14042,7 +14073,7 @@ ACT.cxLight=b=>{(V.cxw=V.cxw||{})[b.dataset.k]=1;const at=b.closest(".cx-at"),c=
 const cxCard=(c,i,n)=>{const m=cxMark(c.id),ls=cxLines(c),nx=cxList()[i+1];
   return `<article class="cx-card" aria-labelledby="cx-t-${esc(c.id)}">
    <div class="cx-top">${plateArt("ctx."+c.id,"cx-plate")}<div><p class="cx-kick">${esc(cxEraLab(c.era))} · ${i+1} of ${n} <span class="ao-tag">AO3</span></p><h3 class="cx-title" id="cx-t-${esc(c.id)}">${esc(c.title)}</h3></div></div>
-   ${(()=>{const t=String(c.fact||""),i=t.search(/(?<=[.!?])\s+(?=[A-Z“‘])/);return i>0?`<p class="cx-sum">${rich(t.slice(0,i))}</p><details class="cx-facts" open><summary>The facts</summary><p>${rich(t.slice(i).trim())}</p></details>`:`<p class="cx-sum">${rich(t)}</p>`})()}
+   ${(()=>{const t=String(c.fact||""),pl=S.show===1&&typeof CTX_PLAIN!=="undefined"&&CTX_PLAIN[c.id];if(pl)return `<p class="cx-sum">${rich(pl)}</p><details class="cx-facts"><summary>The facts in full</summary><p>${rich(t)}</p></details>`;const i=t.search(/(?<=[.!?])\s+(?=[A-Z“‘])/);return i>0?`<p class="cx-sum">${rich(t.slice(0,i))}</p><details class="cx-facts" open><summary>The facts</summary><p>${rich(t.slice(i).trim())}</p></details>`:`<p class="cx-sum">${rich(t)}</p>`})()}
    ${cxWith(c)}
    ${wdFact(c)}
    <details class="cx-weave"><summary><span class="cx-lab">Have a go</span> Weave it into a sentence about a line</summary>${ta("notes.ctxw."+c.id,"Name the line, say what it shows, then let this context explain why.",3,"Your sentence weaving in "+c.title)}</details>
@@ -14066,7 +14097,7 @@ VIEWS.context=()=>{
     else if(V.cx.mode==="all")body=chips+`<div class="ctx-list">${L.map(ctxCard).join("")}</div>`;
     else body=chips+`<div class="cx-wrap"><nav class="cx-list" aria-label="Context cards"><p class="cx-lab">${L.length} card${L.length===1?"":"s"}</p><ul>${L.map(c=>`<li><button type="button" class="cx-li" data-act="cxOpen" data-k="${esc(c.id)}" aria-current="${c===cur}"><span class="cx-li-e" aria-hidden="true">${artOf("plate","ctx."+c.id)||""}</span><span class="cx-li-t">${esc(c.title)}<small>${esc(cxEraLab(c.era))}</small></span><i class="cx-li-m cx-m${cxMark(c.id)}" aria-hidden="true"></i></button></li>`).join("")}</ul></nav>
       <div class="cx-open" id="cx-open">${cxCard(cur,L.indexOf(cur),L.length)}</div></div>`}
-  return `${head(SITE.text,"Context","Context earns marks (AO3) only when it changes how you read a line. Every card gives a fact, what it changes, and how to weave it into a sentence.")}
+  return `${head(SITE.text,"Context","Context earns marks (AO3) only when it changes how you read a line. Each card gives you a fact, and a line that it helps to explain.")}
   <div class="cx-prog" aria-label="${seen} of ${CTX.length} explored, ${got} got it"><span class="cx-dots" aria-hidden="true">${CTX.map(c=>`<i class="cx-m${cxMark(c.id)}${nb("ctxseen."+c.id)?" seen":""}"></i>`).join("")}</span><span>${seen} of ${CTX.length} explored · ${got} got it</span></div>
   <div class="cx-tabs" role="tablist" aria-label="Context">${tab("cards","Cards",CTX.length+" cards")}${FXS.length?tab("fixes","Common mix-ups",FXS.length+" to fix"):""}${dyk.length?tab("dyk","Did you know?",dyk.length+" facts"):""}</div>
   <div class="cx-body" role="tabpanel">${body}</div>
@@ -14174,14 +14205,16 @@ VIEWS.exam=()=>{
    paper, so they are said once above the list; Plan it and Decode it still print them in full. */
 const pqBegun=id=>{const e=nb("sbs.essay."+id);return !!e&&typeof e==="object"&&Object.values(e).some(Boolean)};
 const hasX=p=>p.x&&typeof XTR!=="undefined"&&XTR.some(e=>e.id===p.x);
-const pqRow=p=>`<li class="pqr${p.x&&xtrRef(p.x)?" pic":""}" data-id="${esc(p.id)}">${p.x?xtrPic(p.x,"pqr-pic"):""}<div><p class="pq-q">${rich(p.q)}</p>${p.ext?`<p class="pqr-m"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}</div>
+/* the opening words are the same every year, so they are drawn small and the part that changes is drawn large */
+const pqSplit=q=>{const m=/^(Starting with this extract, (?:explore )?how (?:does )?Dickens (?:presents?|uses?) )(.+)$/.exec(q);return m?`<span class="pq-stem">${esc(m[1])}</span><span class="pq-foc">${rich(m[2])}</span>`:rich(q)};
+const pqRow=p=>`<li class="pqr${p.x&&xtrRef(p.x)?" pic":""}" data-id="${esc(p.id)}">${p.x?xtrPic(p.x,"pqr-pic"):""}<div><p class="pq-q">${pqSplit(p.q)}</p>${p.ext?`<p class="pqr-m"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}</div>
    <div class="row">${goBtn("steps.essay."+p.id,pqBegun(p.id)?"Carry on":"Plan it","sm pq-go")}${goBtn("decode."+p.id,"Decode it","sm pq-lk")}${hasX(p)?goBtn("extract."+p.x,"Read the extract","sm pq-lk"):""}${pkOf(p.id)?goBtn("games.pick."+p.id,"Pick evidence","sm pq-lk"):""}${MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm pq-lk"):""}</div></li>`;
 VIEWS.pastq=()=>{
   const ths=IDL.filter(i=>arr(i.pastq).some(id=>PQL.some(p=>p.id===id))),th=ths.find(i=>i.id===V.pqT),list=th?PQL.filter(p=>th.pastq.includes(p.id)):PQL,notes=[...new Set(list.map(p=>p.note).filter(Boolean))];
   const year=y=>{const ps=list.filter(p=>String(p.year)===y),f=ps[0];
     return `<section class="pqy" aria-labelledby="pn-y${esc(y)}"><div class="pqy-h"><h3 id="pn-y${esc(y)}">${esc(y)}</h3><p>${[String(f.series||"").replace(y,"").replace(/^Specimen paper$/,"").trim(),f.n&&f.n!=="?"?"Question "+(+f.n||f.n):"",ps.some(p=>p.verified===false)?"Reported":""].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join(" ")}</p></div><ul class="pqy-l">${ps.map(pqRow).join("")}</ul></section>`};
   return `${head(SITE.paper,"Past questions","Choose a question, plan it, and see how it is built.")}
-  ${PQL.length?`<p class="pq-both"><b>Every question has two halves.</b> Write about the idea in the extract, and about the same idea in the novel as a whole.</p>
+  ${PQL.length?`<p class="pq-both"><b>Every question has two halves.</b> Write about the idea in the extract, and about the same idea in the rest of the novella.</p>
   <div class="qfc">${qfcRow("Theme",[["","Any theme"]].concat(ths.map(i=>[i.id,i.name||themeName(i.id)])),th?th.id:"","pqTheme")}</div><p class="qf-count" role="status">Showing ${list.length} of ${PQL.length} questions</p><div class="pqyl">${yearsOf(list).map(year).join("")}</div>${notes.map(n=>`<p class="pqy-n"><b>Reported:</b> ${esc(n.charAt(0).toLowerCase()+n.slice(1))}</p>`).join("")}`:empty("No past questions written yet")}
   ${PRL.length?nextStep([["Practice questions","More questions written for this guide, not set by the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
 const qfcRow=(label,opts,cur,act)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${opts.map(([v,l])=>`<button type="button" class="qchipf" data-act="${act}" data-k="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("")}</span></div>`;
@@ -15231,7 +15264,7 @@ VIEWS.trace=(kind,id)=>{
      <div class="tr-head"><div><h3 class="tr-name" id="tr-name">${esc(name)}.</h3>${line?`<p class="tr-line">${rich(line)}</p>`:""}</div><p class="tr-count"><b>${open.length}</b><span>line${open.length===1?"":"s"} on this thread</span></p></div>
      ${hid?`<p class="note">${hid} more line${hid===1?" is":"s are"} in staves you have not read yet.</p>`:""}
      <ol class="tr-steps">${items}</ol>
-     ${f?`<div class="tr-essay"><div><h4>How it changes</h4><p>${m&&m.change?rich(m.change)+" ":""}It begins with “${esc(short(f))}” (${esc(fr||"")})${l?` and ends with “${esc(short(l))}” (${esc(lr||"")})`:""}. Say in one sentence what has changed between those two moments, and why ${SITE.author} wants readers to notice.</p></div>
+     ${f?`<div class="tr-essay"><div><h4>How it changes</h4><p>${m&&m.change?rich(m.change)+" ":""}It begins with “${esc(short(f))}” (${esc(fr||"")})${l?` and ends with “${esc(short(l))}” (${esc(lr||"")})`:""}. Say in one sentence what has changed between those two moments, and why ${SITE.author} wants readers to notice.</p>${ta("notes.trace_say."+k+"_"+tid,"At first … By the end …, because Dickens wants …",2,"How it changes, in one sentence")}</div>
       <div><h4>An exam-style question</h4><p class="tr-qn">${esc(qn)}</p><p class="note">Pick one line to look at closely, as if it were in the extract, and two more from other staves. This is advice, not an AQA rule.</p></div></div>`:""}
      <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):k==="idea"?goBtn("idea."+tid,"Read about this theme","sm"):""}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
     if(chose&&!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
@@ -17937,7 +17970,7 @@ VIEWS.letter=()=>{const G=ltGot(),n=G.length,left=LTR.filter(x=>!G.includes(x));
 /* ---------- What you have written ---------- */
 const nbPq=id=>PQ(id)?pqName(PQ(id)):"",nbQ=id=>QUOTE(id)?"“"+QUOTE(id).text.slice(0,34)+(QUOTE(id).text.length>34?"…":"")+"”":"";
 /* [path in U.notes, the tool's name, its page, what one key stands for] */
-const NB_FROM=[["plan2","Essay planner","write.plan",nbPq],["openers_text","First sentences","write.open",nbPq],["leap_text","Out of the extract","write.leap",nbPq],["carry_text","Carry it on","write.carry",nbPq],["finish","Finish the sentence","people",k=>(PERSON(k)||{}).name||""],["ledger_text","Strike a balance","write.ledger",k=>(BLC.find(x=>x.id===k)||{}).say||""],["slips_text","A paragraph in slips","write.slips",k=>(SLP.find(x=>x.id===k)||{}).next||""],["fade_text","Lose the frame","write.fade",k=>(FDE.find(x=>x.id===String(k).slice(0,-1))||{}).t||""],["drc","Draft and revise","write.drc",nbPq],["worked","Worked examples","write.worked",nbPq],["up_text","Sentence upgrade","write.upgrade",()=>""],["foldin_text","Fold in the context","write.context",()=>""],["aocheck","AO check","write.check",()=>""],
+const NB_FROM=[["plan2","Essay planner","write.plan",nbPq],["openers_text","First sentences","write.open",nbPq],["leap_text","Out of the extract","write.leap",nbPq],["carry_text","Carry it on","write.carry",nbPq],["trace_say","How it changes","trace",k=>{const [t,...i]=k.split("_"),x=i.join("_");return t==="person"?(PERSON(x)||{}).name||"":wdName(t+"."+x)}],["finish","Finish the sentence","people",k=>(PERSON(k)||{}).name||""],["ledger_text","Strike a balance","write.ledger",k=>(BLC.find(x=>x.id===k)||{}).say||""],["slips_text","A paragraph in slips","write.slips",k=>(SLP.find(x=>x.id===k)||{}).next||""],["fade_text","Lose the frame","write.fade",k=>(FDE.find(x=>x.id===String(k).slice(0,-1))||{}).t||""],["drc","Draft and revise","write.drc",nbPq],["worked","Worked examples","write.worked",nbPq],["up_text","Sentence upgrade","write.upgrade",()=>""],["foldin_text","Fold in the context","write.context",()=>""],["aocheck","AO check","write.check",()=>""],
  ["warm_why","How warm is Scrooge?","arcs",()=>""],["ext","Extract to essay","extract",id=>(EXTRACTS.find(x=>x.id===id)||{}).title||""],["pick","Pick the evidence","games.pick",nbPq],["eight.say","Eight for the tree","games.eight",nbPq],["cards","Postcards","games.cards",nbQ],["ladder","Climb the ladder","games.ladder",()=>""],["thennow_line","Then and now","games.thennow",()=>""],["fifteen_line","Fifteen shillings a week","games.fifteen",()=>""],["blackout_why","Blackout","games.blackout",()=>""],["carol_verse","A verse of your own","games.carol",()=>""],
  ["wind","Against the wind","games.wind",k=>wdName(Object.keys(WN).find(x=>wdKey(x)===k)||"motif._")],["argue","A question to argue","people",k=>{const [a,b]=k.split("_");return a==="act"?actLabel(b):wdName(a+"."+b)}],["elbow_say","At your elbow","games.elbow",()=>""],["desk_say","The reading desk","games.desk",()=>""],["painter_say","The careless painter","games.painter",()=>""],["eyes","Another pair of eyes","games.eyes",()=>""],["critics_say","What readers have said","critics",id=>(CRIT.find(c=>c.id===id)||{}).name||""],["withme_say","Read with me","with",k=>{const [n,m]=String(k).split("-");return PRT[n]&&PRT[n].parts[m-1]?PRT[n].parts[m-1].t:""}],["essay_borrow","Whole essays","essays",()=>""],["snr.ans","Test soon: one sentence","soon",nbPq],["snr.plan","Test soon: plan","soon",k=>{const [id,x]=String(k).split("_");return nbPq(id)+", "+({a:"my answer",b:"the extract",c:"another stave",d:"and another"}[x]||"")}],["snr.para","Test soon: paragraph","soon",nbPq],["letter_reply","Reply to Scrooge","letter",()=>""]];
 const nbText=o=>typeof o==="string"?(/\s/.test(o.trim())?[o.trim()]:[]):isObj(o)?Object.values(o).flatMap(nbText):[];

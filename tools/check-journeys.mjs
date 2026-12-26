@@ -1222,6 +1222,13 @@ const JOURNEYS = {
     await page.click('#main [data-act="fsSwap"]'); for (let i = 0; i < 8; i++) { await page.locator("#main .fs .opt").first().click(); await page.click('#main [data-act="fsOn"]'); } ok(/They knew \d of 8/.test(await page.textContent("#main #fs-q")), "then the pupil asks eight");
     await goto(page, "sheets.fireside.whole"); ok(await n(".sh-fs>li") >= 3, "the same questions to print"); clean(errors); await ctx.close();
   },
+  async "round twenty-nine: plain facts at Must know, and the hard question at Stretch"() {
+    const { ctx, page, errors } = await fresh(1280); const show = v => page.click(`[data-act="setShow"][data-v="${v}"]`), sum = () => page.$eval("#main .cx-sum", e => e.textContent), open = () => page.$$eval("#main details.panel[open] h3", l => l.map(e => e.textContent).join("|"));
+    await goto(page, "context"); await show(1); const a = await sum(); await show(2); ok(a.startsWith("Poor people") && (await sum()).startsWith("The Poor Law Amendment Act"), "context: a plain first line at Must know, the full fact from Useful");
+    await goto(page, "idea.R"); ok(!/argue/.test(await open()), "theme page at Useful: the hard question is closed"); await show(3); ok(/argue/.test(await open()), "and open at Stretch");
+    await goto(page, "trace.idea.R"); await page.fill(".tr-essay textarea", "First he sends the poor away. In the end he helps."); await page.waitForTimeout(500); await goto(page, "book"); ok((await page.$eval("#main", e => e.textContent)).includes("First he sends the poor away"), "how a thread changes is kept, and is in the notebook");
+    ok(!errors.length, "no errors"); await ctx.close();
+  },
   async "round twenty-nine: every game says where to go next"() {
     const { ctx, page, errors } = await fresh(390); await goto(page, "games"); const games = await page.$$eval('#main [data-go^="games."]', l => [...new Set(l.map(e => e.dataset.go))].filter(g => g.split(".").length === 2)); const bad = [], to = new Set();
     for (const g of games) { await page.evaluate(r => { location.hash = r; }, g); await page.waitForFunction(r => document.querySelector("#main .view") && location.hash === "#" + r, g); const l = await page.$$eval("#main .nextstep .ns-go", x => x.map(e => e.dataset.go)); if (l.length !== 2) bad.push(g); l.forEach(x => to.add(x)); }

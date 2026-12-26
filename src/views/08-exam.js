@@ -40,14 +40,16 @@ VIEWS.exam=()=>{
    paper, so they are said once above the list; Plan it and Decode it still print them in full. */
 const pqBegun=id=>{const e=nb("sbs.essay."+id);return !!e&&typeof e==="object"&&Object.values(e).some(Boolean)};
 const hasX=p=>p.x&&typeof XTR!=="undefined"&&XTR.some(e=>e.id===p.x);
-const pqRow=p=>`<li class="pqr${p.x&&xtrRef(p.x)?" pic":""}" data-id="${esc(p.id)}">${p.x?xtrPic(p.x,"pqr-pic"):""}<div><p class="pq-q">${rich(p.q)}</p>${p.ext?`<p class="pqr-m"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}</div>
+/* the opening words are the same every year, so they are drawn small and the part that changes is drawn large */
+const pqSplit=q=>{const m=/^(Starting with this extract, (?:explore )?how (?:does )?Dickens (?:presents?|uses?) )(.+)$/.exec(q);return m?`<span class="pq-stem">${esc(m[1])}</span><span class="pq-foc">${rich(m[2])}</span>`:rich(q)};
+const pqRow=p=>`<li class="pqr${p.x&&xtrRef(p.x)?" pic":""}" data-id="${esc(p.id)}">${p.x?xtrPic(p.x,"pqr-pic"):""}<div><p class="pq-q">${pqSplit(p.q)}</p>${p.ext?`<p class="pqr-m"><span class="lab">The extract</span> ${esc(p.ext)}</p>`:""}</div>
    <div class="row">${goBtn("steps.essay."+p.id,pqBegun(p.id)?"Carry on":"Plan it","sm pq-go")}${goBtn("decode."+p.id,"Decode it","sm pq-lk")}${hasX(p)?goBtn("extract."+p.x,"Read the extract","sm pq-lk"):""}${pkOf(p.id)?goBtn("games.pick."+p.id,"Pick evidence","sm pq-lk"):""}${MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm pq-lk"):""}</div></li>`;
 VIEWS.pastq=()=>{
   const ths=IDL.filter(i=>arr(i.pastq).some(id=>PQL.some(p=>p.id===id))),th=ths.find(i=>i.id===V.pqT),list=th?PQL.filter(p=>th.pastq.includes(p.id)):PQL,notes=[...new Set(list.map(p=>p.note).filter(Boolean))];
   const year=y=>{const ps=list.filter(p=>String(p.year)===y),f=ps[0];
     return `<section class="pqy" aria-labelledby="pn-y${esc(y)}"><div class="pqy-h"><h3 id="pn-y${esc(y)}">${esc(y)}</h3><p>${[String(f.series||"").replace(y,"").replace(/^Specimen paper$/,"").trim(),f.n&&f.n!=="?"?"Question "+(+f.n||f.n):"",ps.some(p=>p.verified===false)?"Reported":""].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join(" ")}</p></div><ul class="pqy-l">${ps.map(pqRow).join("")}</ul></section>`};
   return `${head(SITE.paper,"Past questions","Choose a question, plan it, and see how it is built.")}
-  ${PQL.length?`<p class="pq-both"><b>Every question has two halves.</b> Write about the idea in the extract, and about the same idea in the novel as a whole.</p>
+  ${PQL.length?`<p class="pq-both"><b>Every question has two halves.</b> Write about the idea in the extract, and about the same idea in the rest of the novella.</p>
   <div class="qfc">${qfcRow("Theme",[["","Any theme"]].concat(ths.map(i=>[i.id,i.name||themeName(i.id)])),th?th.id:"","pqTheme")}</div><p class="qf-count" role="status">Showing ${list.length} of ${PQL.length} questions</p><div class="pqyl">${yearsOf(list).map(year).join("")}</div>${notes.map(n=>`<p class="pqy-n"><b>Reported:</b> ${esc(n.charAt(0).toLowerCase()+n.slice(1))}</p>`).join("")}`:empty("No past questions written yet")}
   ${PRL.length?nextStep([["Practice questions","More questions written for this guide, not set by the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
 const qfcRow=(label,opts,cur,act)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${opts.map(([v,l])=>`<button type="button" class="qchipf" data-act="${act}" data-k="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("")}</span></div>`;
