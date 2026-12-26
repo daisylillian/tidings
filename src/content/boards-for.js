@@ -8,6 +8,7 @@ const BOARD_FOR=[
 ["month","A made-up scene for the time of year, and the line from the novella behind it."],
 ["sound","Ten seconds of sound from somewhere in the novella. Pupils say where they are, and which of Dickens’s words would make that noise."],
 ["painter","One thing in the picture is wrong. Pupils find it, prove it with a line and say why it matters."],
+["job","A paragraph, one sentence at a time. The class says what each sentence does, then sees what is missing."],
 ["quote","One short line, very large. Who says it, when, and what does it show?"],
 ["explode","One line taken apart a word at a time, and then set back in the whole novella."],
 ["voice","The class says a line three ways, then finds the words that prove which way is right."],

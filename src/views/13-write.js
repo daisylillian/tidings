@@ -121,7 +121,7 @@ WRITE_VIEWS.drc=()=>{
     <label class="lab" for="${fid("notes.drc."+qid+".v2")}">Your rewritten paragraph</label>${ta("notes.drc."+qid+".v2","Write it again with the move.",6,"Your rewritten paragraph")}</div></div>
    <div class="drc-step"><h3 class="lh">3. Compare</h3>${a&&b?(D=>`<div class="drc-compare"><div><p class="lab">Draft</p><p class="dc-p">${D.a}</p><p class="note">${stat(a)}</p></div><div><p class="lab">Rewritten</p><p class="dc-p">${D.b}</p><p class="note">${stat(b)}</p></div></div><p class="dc-sum" role="status">${D.add||D.cut?`You added or changed <b>${D.add} word${D.add===1?"":"s"}</b> and took out <b>${D.cut}</b>.`:"The two are the same so far."}</p>`)(dcDiff(a,b)):`<p class="note">Write both versions and they will sit side by side here, with what you changed marked.</p>`}
     <label class="lab" for="${fid("notes.drc."+qid+".why")}">What changed, and is it better?</label>${ta("notes.drc."+qid+".why","One or two sentences.",3,"What changed")}
-    <div class="row">${goBtn("write.check","Scan the rewritten paragraph","sm")}</div></div></section>${a&&b&&String(o.why||"").trim()?nowUse("drc"):""}`};
+    <div class="row">${goBtn("write.check","Go through the new one","sm")}</div></div></section>${a&&b&&String(o.why||"").trim()?nowUse("drc"):""}`};
 ACT.drcMove=b=>{nbSet("drc."+wqid()+".move",b.dataset.k);rerender()};
 
 /* ---------- 50-minute practice (Paper 1: two essays in 1 hour 45; the clock id stays timed45): plan, write, check against the clock (timed tasks) ---------- */
@@ -134,7 +134,7 @@ WRITE_VIEWS.timed=()=>{
    <div class="tc" id="timed-tc" data-stage="${timedStage()}"><div class="tc-wax" data-wax="timed45" style="--p:${T&&T.id==="timed45"?(T.left/T.tot).toFixed(4):1}" aria-hidden="true"><i></i><b></b></div><ol class="tc-l">${[["Read and plan","7 minutes"],["Write","40 minutes"],["Check","3 minutes"]].map(([h,m])=>`<li><b>${h}</b> <span>${m}</span></li>`).join("")}</ol></div>
    <div class="tc-row">${clockHTML("timed45",50)}<p class="timed-stage" id="timed-stage" role="status" aria-live="polite">${timedStageText()}</p></div>
    <label class="lab" for="${fid(path)}">Your essay</label>${ta(path,"Plan in the margin or on paper, then write.",18,"Your essay")}
-   <p class="note"><span id="timed-wc">${wcount(txt)}</span> words</p><div class="row">${goBtn("write.check","Scan a paragraph","sm")}${goBtn("write.plan","Open the planner","sm")}</div></section>`};
+   <p class="note"><span id="timed-wc">${wcount(txt)}</span> words</p><div class="row">${goBtn("write.check","Go through one paragraph","sm")}${goBtn("write.plan","Open the planner","sm")}</div></section>`};
 const timedStage=()=>{if(!T||T.id!=="timed45"||T.left<=0)return 0;const m=(T.tot-T.left)/60;return m<7?1:m<47?2:3};
 function timedStageText(){if(!T||T.id!=="timed45")return "Press Start when you are ready. Plan first.";const used=50*60-T.left,m=used/60;
   return T.left<=0?"Time. Put your pen down.":m<7?"Read and plan (first seven minutes).":m<47?"Write (until about forty-seven minutes).":"Check: spelling, punctuation and one sentence you could sharpen."}

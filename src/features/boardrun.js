@@ -1,7 +1,7 @@
 /* ================= A RUN OF BOARDS =================
    Classroom: line up the boards for a lesson, then run them in Board mode from the arrow keys or a clicker. Forward uncovers the next answer, or shows the answer to a hinge
    question, and then goes to the next board. Back covers an answer up again, or goes back a board. The order is kept in U.notes.cls_run, on this computer. */
-const BR_PIC={donow:"candle",dark:"lantern",moment:"window",cold:"hat",timer:"watch",quote:"quill",explode:"lens",voice:"book",hinge:"key",argue:"scales",debate:"knot",pastq:"paper",model:"ledger",exit:"envelope",teams:"holly",class:"journal",grade:"wreath",bingo:"card",month:"calendar",sound:"nightcap",painter:"palette",freeze:"bust",wind:"vane",next:"stairs"};
+const BR_PIC={donow:"candle",dark:"lantern",moment:"window",cold:"hat",timer:"watch",quote:"quill",explode:"lens",voice:"book",hinge:"key",argue:"scales",debate:"knot",pastq:"paper",model:"ledger",exit:"envelope",teams:"holly",class:"journal",grade:"wreath",bingo:"card",month:"calendar",sound:"nightcap",job:"candle",painter:"palette",freeze:"bust",wind:"vane",next:"stairs"};
 const BR_SETS=[["A first look",["donow","moment","quote","voice","exit"]],["Talk about it",["cold","argue","debate","exit"]],["Exam practice",["donow","pastq","model","grade","timer"]],["Has it gone in?",["donow","hinge","teams","exit"]]];
 const brName=k=>(BOARDS.find(b=>b[0]===k)||[])[1]||"";
 const brRun=()=>arr(nb("cls_run")).filter(brName);
@@ -23,7 +23,7 @@ ACT.brClear=()=>{nbSet("cls_run",[]);V.br=1;brDraw()};
 ACT.brGo=()=>{const k=brRun()[0];if(!k)return;V.cls=k;if(R.dataset.boardmode===undefined)ACT.clsBoardMode();brTo(k)};
 ACT.brMove=b=>{const q=brSeq(),i=q.indexOf(V.cls)+(+b.dataset.v);if(q[i])brTo(q[i])};
 function brStep(d){const q=brSeq(),i=q.indexOf(V.cls),C=$$("#board .cover");
-  if(d>0){const w=$('#board [data-act="wdTurn"]');if(w)return ACT.wdTurn(w);const c=C.find(x=>!x.classList.contains("shown"));if(V.cls==="hinge"&&V.clsHo&&!V.clsHo.s)return ACT.bdHinge();if(c){c.classList.add("shown");c.scrollIntoView({block:"nearest"});return}if(q[i+1])return brTo(q[i+1]);toast("That is the last board")}
+  if(d>0){const w=$('#board [data-act="wdTurn"]');if(w)return ACT.wdTurn(w);const c=C.find(x=>!x.classList.contains("shown"));if(V.cls==="hinge"&&V.clsHo&&!V.clsHo.s)return ACT.bdHinge();if(c){c.classList.add("shown");c.scrollIntoView({block:"nearest"});return}const nx=$('#board [data-act="jbAt"].pri');if(nx)return ACT.jbAt(nx);if(q[i+1])return brTo(q[i+1]);toast("That is the last board")}
   else{const c=C.filter(x=>x.classList.contains("shown")).pop();if(c){c.classList.remove("shown");return}if(i>0)brTo(q[i-1])}}
 document.addEventListener("keydown",e=>{if(ROUTE.v!=="classroom"||R.dataset.boardmode===undefined||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,dialog")))return;
   const d=e.key==="ArrowRight"||e.key==="PageDown"?1:e.key==="ArrowLeft"||e.key==="PageUp"?-1:0;if(d){e.preventDefault();brStep(d)}});

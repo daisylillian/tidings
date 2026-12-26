@@ -2,7 +2,6 @@
    #write.plan    each middle paragraph takes a moment: its slide, and the lines from it, which drop into the box. Kept as "stave.part" in
                   U.notes.plan_pics.<question>.p1 to p3, apart from the text, so that only writing counts towards a seal. The five panes under the question show which staves the plan reaches.
    #write.drc     each move with the same sentence before and after it (REVISE_TASKS was, now), and the two paragraphs with what changed marked.
-   #write.check   the pupil's own paragraph back again, with what the scan found marked in it, and an example to try it on (AOCHECK.example). */
 
 /* ---------- the planner ---------- */
 const pmGet=(qid,k)=>{const v=nb("plan_pics."+qid+"."+k);return typeof v==="string"&&/^\d\.\d+$/.test(v)&&PRT[v[0]]&&PRT[v[0]].parts[+v.slice(2)-1]&&frAllowed(+v[0])?v:""};

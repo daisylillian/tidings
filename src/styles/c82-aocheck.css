@@ -30,3 +30,8 @@ html[data-calm] .acc-f{animation:none}@media (prefers-reduced-motion:reduce){.ac
 .ac-say{border-top:1px solid var(--rule);padding-top:12px}
 @media (max-width:640px){.ac-p{padding:14px 14px;font-size:1.05rem}.ac-j{grid-template-columns:1fr}.ac-j button{padding:6px 10px}}
 .acc{align-items:end}.acc li{grid-template-columns:minmax(0,1fr);width:100%}@media (max-width:640px){.acc{padding:12px 4px 8px;gap:2px}.acc b{font-size:max(var(--fs-min,0px),.8rem)}}
+/* the board and the printed sheet */
+.bd-jb-p{font-family:var(--f-poster);font-size:var(--b2);line-height:1.45;margin:0 0 .7em;max-width:none;color:#a9b8ad}.bd-jb-p .now{color:#fff;background:rgba(224,176,79,.26);box-shadow:0 0 0 .14em rgba(224,176,79,.26);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.board .bd-jb .board-q{padding:0;font-size:var(--b1);margin:0 0 .5em}
+.bd-jb-j{list-style:none;counter-reset:jb;margin:0 0 1em;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21em),1fr));gap:.5em 1.4em}.bd-jb-j li{counter-increment:jb;display:grid;grid-template-columns:1.6em minmax(0,1fr);column-gap:.4em;margin:0;align-content:start}.bd-jb-j li::before{content:counter(jb);grid-row:1 / span 2;font-family:var(--f-poster);font-size:1.7em;line-height:1.1;color:#e9c777}.bd-jb-j b{font-family:var(--f-poster);font-weight:500;font-size:1.15em}.bd-jb-j span{font-size:.92em;color:#c9d3c8}
+.sh .sh-t.sh-jb thead th:first-child{width:44%!important}.sh-jb tbody tr{height:auto}.sh-jb thead th:not(:first-child){font-size:11.5px;text-align:center;padding-left:2px;padding-right:2px}

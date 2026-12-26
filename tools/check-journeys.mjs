@@ -248,6 +248,9 @@ const JOURNEYS = {
       if (i === 1) ok(/Add a short quotation/.test(await txt(".ac-next")), "the storyteller needs a quotation first");
       await page.click('#main [data-act="acOurs"]'); ok(/We said:/.test(await txt(".ac-ours")), "our answers, to compare");
     }
+    await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="job"]'); ok(await until(page, () => document.querySelectorAll("#board .bd-jb-j li").length === 6), "the board shows six jobs");
+    for (let i = 0; i < 3; i++) await page.locator('#board [data-act="jbAt"]', { hasText: "Next" }).click(); ok(/What should the writer do next/.test(await page.textContent("#board")), "and ends by asking what comes next");
+    await goto(page, "write.check");
     ok(!/measures out warmth|surplus/.test(await store(page, "td-u-notes") || ""), "the examples are not saved as the pupil's own");
     await page.click('#main [data-act="acWho"][data-v="me"]'); await page.fill("#main .aocheck textarea", "Mr. Scrooge is cold inside. He is “as solitary as an oyster” to everyone. Bob is afraid of him."); await page.waitForTimeout(450); await page.click('#main [data-act="acGo"]');
     ok(await page.$$eval("#main .ac-s", l => l.length) === 3, "Mr. does not end a sentence");
@@ -823,7 +826,7 @@ const JOURNEYS = {
     });
     ok(!thin.length, "every sheet draws" + (thin.length ? ": " + thin.join(", ") : ""));
     await goto(page, "sheets.quiz"); const q1 = await page.textContent("#main .sh-qz"); await page.click('#main [data-act="shNew"]');
-    ok(q1 !== await page.textContent("#main .sh-qz"), "ten different questions");
+    ok(await until(page, q => { const e = document.querySelector("#main .sh-qz"); return e && e.textContent !== q; }, q1), "ten different questions");
     /* the story in two minutes: going back does not ask a question twice */
     await goto(page, "recap.1"); for (let i = 0; i < 6; i++) await page.click("#rc-next");
     for (let i = 0; i < 6; i++) {
@@ -1003,7 +1006,7 @@ const JOURNEYS = {
     await page.setViewportSize({ width: 1366, height: 768 });
     const pick = k => page.selectOption("#bd-pick", k), size = s => page.$eval(s, e => parseFloat(getComputedStyle(e).fontSize));
     await goto(page, "classroom"); await page.click('#main [data-act="clsBoardMode"]');
-    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 24, "board mode lists every board");
+    const all = await page.$$eval("#bd-pick option", l => l.map(o => o.value)); ok(all.length === 25, "board mode lists every board");
     let bad = [];
     for (const k of all) { await pick(k); await page.waitForTimeout(60); const r = await page.evaluate(() => { const b = document.querySelector("#board"), t = [...b.querySelectorAll("p,h4,button,li,dd")].filter(e => e.offsetParent && e.textContent.trim().length > 14 && !e.closest("svg")); return { fits: b.getBoundingClientRect().height >= innerHeight - 60, side: document.documentElement.scrollWidth <= innerWidth, thin: t.filter(e => e.getBoundingClientRect().width < 70).length }; }); if (!r.fits || !r.side || r.thin) bad.push(k + JSON.stringify(r)); }
     ok(!bad.length, "every board fills the screen, and nothing on it is squashed" + (bad.length ? ": " + bad.join(" ") : ""));

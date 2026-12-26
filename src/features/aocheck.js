@@ -57,3 +57,17 @@ ACT.acOurs=()=>{const s=acS();s.ours=true;s.i=0;acDraw("#ac-h")};
 /* ‘Tells the story’ is what is left when a sentence does none of the others, so it stands alone */
 ACT.acJob=b=>{const s=acS(),L=acSplit(acText()),c=L[Math.min(s.i,L.length-1)],k=b.dataset.k,o=acJobs(),was=acOf(c),now=was.includes(k)?was.filter(x=>x!==k):k==="r"?["r"]:was.filter(x=>x!=="r").concat(k),n={};
   L.forEach(x=>{const v=x===c?now:arr(o[x]);if(v.length)n[x]=v});if(s.who==="me"){nbSet("aocheck.j",n);save()}else s.jobs[s.who]=n;acDraw(`[data-act="acJob"][data-k="${k}"]`)};
+/* ---------- the class board: the same paragraphs, one sentence at a time; the class shows one to six fingers ---------- */
+const jbS=()=>{const L=AC_EGS();if(!V.clsJb||!L[V.clsJb.x])V.clsJb={x:0,i:0};return V.clsJb};
+function jbBoard(){const L=AC_EGS();if(!L.length)return empty("There are no paragraphs yet");const s=jbS(),x=L[s.x],S_=acSplit(x.text),i=Math.min(s.i,S_.length-1),nm=k=>{const n=AC_JOBS.findIndex(j=>j[0]===k);return `${n+1}, ${AC_JOBS[n][1].toLowerCase()}`},last=i===S_.length-1;
+  return `<div class="bd-jb"><p class="bd-jb-p">${S_.map((t,j)=>`<span${j===i?' class="now"':""}>${esc(t)}</span>`).join(" ")}</p>
+   <p class="board-q">What does the marked sentence do? Show that many fingers.</p><ol class="bd-jb-j">${AC_JOBS.map(([,h,,,d])=>`<li><b>${h}</b><span>${d}</span></li>`).join("")}</ol>
+   <dl class="bd-qa"><div><dt>We said</dt><dd>${hold(`${x.jobs[i].map(nm).join("; and ")}. ${esc(x.why[i])}`)}</dd></div>${last?`<div><dt>What should the writer do next?</dt><dd>${hold(rich(x.say,{plain:true}))}</dd></div>`:""}</dl>
+   <p class="row">${i?`<button type="button" class="btn" data-act="jbAt" data-i="${i-1}">Back</button>`:""}${last?"":`<button type="button" class="btn pri" data-act="jbAt" data-i="${i+1}">Next sentence</button>`}<button type="button" class="btn" data-act="clsNew" data-k="job">Another paragraph</button></p></div>`}
+ACT.jbAt=b=>{jbS().i=+b.dataset.i;const y=scrollY;rerender();scrollTo(0,y);const e=$('#board [data-act="jbAt"].pri')||$('#board [data-act="jbAt"]');if(e)e.focus({preventScroll:true})};
+{const _n=ACT.clsNew;ACT.clsNew=b=>{if(b.dataset.k==="job")V.clsJb={x:(jbS().x+1)%AC_EGS().length,i:0};_n(b)}}
+if(AC_EGS().length){BOARDS.push(["job","What is it doing?"]);const g=CLS_GROUPS[1][1];g.splice(g.indexOf("model")+1,0,"job");const _b=boardBody;boardBody=function(k){return k==="job"?jbBoard():_b.apply(this,arguments)}}
+/* ---------- the same on paper: a tick for each job, and our answers upside down at the foot ---------- */
+if(AC_EGS().length)SHEETS.push(["jobs","What does each sentence do?","A paragraph taken apart, and what is missing.",()=>AC_EGS().map((x,i)=>[String(i),x.name]),k=>{const x=AC_EGS()[+k]||AC_EGS()[0],S_=acSplit(x.text);
+  return shTop("What does each sentence do?","Tick every job that a sentence does. Some do two. Then say what the writer should do next.")+`<table class="sh-t sh-jb"><thead><tr><th scope="col">The sentence</th>${AC_JOBS.map(j=>`<th scope="col">${j[2]||"Story"}</th>`).join("")}</tr></thead><tbody>${S_.map((t,i)=>`<tr><td>${i+1}. ${esc(t)}</td>${"<td></td>".repeat(6)}</tr>`).join("")}</tbody></table>
+   <section><h3>What is missing, or what is there too much of?</h3>${shLines(2)}</section><section><h3>Write the paragraph again, better.</h3>${shLines(8)}</section><p class="sh-up">Ours: ${x.jobs.map((j,i)=>`${i+1}. ${j.map(q=>AC_JOBS.find(a=>a[0]===q)[1].toLowerCase()).join(" and ")}`).join("; ")}. ${rich(x.say,{plain:true})}</p>`}]);
