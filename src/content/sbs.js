@@ -54,13 +54,13 @@ const SBS_SPINE=[
   ev:"Under the Spirit’s robe are two starving children. The Spirit says their names are Ignorance and Want, and warns Scrooge.",
   who:"Scrooge is shocked and ashamed.",idea:["R","P"],qid:"q50",quote:"This boy is Ignorance. This girl is Want."},
  {id:"death",act:4,t:"A death no one mourns",people:["scrooge","future","joe"],
-  ev:"The silent last Spirit shows a dead man. People laugh about his funeral and steal his things. Nobody is sad. The Cratchits are grieving for Tim.",
+  ev:"The silent last Spirit shows a dead man. People laugh about his funeral and steal his things. Nobody is sad about him. In another house, the Cratchits are crying for Tim.",
   who:"Scrooge is frightened.",idea:["I","G"],qid:"q59",quote:"unwatched, unwept, uncared for"},
  {id:"grave",act:4,t:"The gravestone",people:["scrooge","future"],
   ev:"The Spirit points to a grave. The name on it is Ebenezer Scrooge. Scrooge begs for a chance and promises to change.",
   who:"Scrooge is desperate, then determined.",idea:["T"],qid:"q68",quote:"I will honour Christmas in my heart"},
  {id:"morning",act:5,t:"Christmas morning",people:["scrooge","fred","bob","tim"],
-  ev:"Scrooge wakes up happy. He sends a big turkey to the Cratchits, gives money to the poor, goes to Fred’s party and gives Bob a pay rise.",
+  ev:"Scrooge wakes up happy. He sends a big turkey to the Cratchits, gives money to the poor and goes to Fred’s party. The next day he gives Bob a pay rise.",
   who:"Scrooge is joyful and generous.",idea:["T","K"],qid:"q70",quote:"I am as light as a feather"}];
 
 const SBS_PEOPLE=[
@@ -149,7 +149,7 @@ const SBS_Q=[
   w:"Dickens uses Marley to warn Scrooge. Marley says “I wear the chain I forged in life”, which suggests his greed made a heavy punishment. Scrooge is frightened because he lives the same way.",
   gap:"Dickens uses Marley to [[warn]] Scrooge. Marley says “I wear the chain I forged in life”, which suggests his greed made a heavy [[punishment]]. Scrooge is frightened because he lives the same [[way]].",
   use:[["G","Greed has a cost."],["T","Choices add up, but can be changed."]],
-  up:"“Forged” means made slowly by hard work. The chain was built link by link, so it can be undone choice by choice."},
+  up:"“Forged” means shaped with heat, a hammer and hard work. The chain was built link by link, so it can be undone choice by choice."},
  {qid:"q42",tier:"m",quote:"God bless us every one!",learn:"God bless us every one!",
   say:"Tiny Tim asks God to bless everyone.",
   k:[["bless","ask God to protect and help"]],

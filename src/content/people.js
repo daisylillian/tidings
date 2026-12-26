@@ -235,7 +235,7 @@ byAct:{4:"Meet in Old Joe’s shop, unpack their bundles and haggle over the dea
 key:["q58","q59"],
 readings:[
 {label:"One reading: Scrooge’s values come home",text:"They treat him as he treated everyone, and make what money they can out of him."},
-{label:"Another reading: they are poor",text:"They are poor and hungry. Dickens makes the scene disgusting, but he does not let readers simply despise them."}],
+{label:"Another reading: they are poor",text:"The sellers clean and wash for other people, and have little themselves. Dickens makes the scene disgusting, but he does not let readers simply despise them."}],
 stretch:"Who is more to blame for this scene: the thieves, or the man they rob?",
 foil:{id:"bob",why:"After a death, one household grieves and one shop counts its takings."}}
 ];
