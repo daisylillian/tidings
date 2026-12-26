@@ -15,7 +15,9 @@ function buNext(d){const i=d.acts.indexOf(false),due=dueToday();
   return _b().replace('<section class="lt-way">',m=>top+m)}}
 /* ---------- an address that has moved or is mistyped ----------
    #plan finds write.plan, #who finds games.who, #Quotes finds quotes; anything else opens the title page and says so. */
+/* the names on the menu, and the words a pupil or a link might use for a page */
+const ALSO={timeline:"play",novella:"read",text:"read",stave:"act.1",characters:"people",character:"people",themes:"ideas",theme:"ideas",quotations:"quotes",quote:"quotes",words:"glossary",terms:"glossary",essay:"essays",exams:"exam",past:"pastq",questions:"pastq",practice:"pastq.practice",notebook:"book",teachers:"classroom",teacher:"classroom",boards:"classroom",print:"sheets",secrets:"edna",revision:"soon",test:"soon",map:"arcs"};
 {const _p=parse;let told="";parse=function(){const r=_p();if(r.v!=="home")return r;let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
-  if(!h||/^home\b/.test(h)||document.getElementById(h))return r;const l=h.toLowerCase(),v=l.split(".")[0],to=VIEWS[v]?l:WRITE_VIEWS[v]?"write."+l:VIEW_GAMES[v]?"games."+l:"";
+  if(!h||/^home\b/.test(h)||document.getElementById(h))return r;const l=h.toLowerCase(),v=l.split(".")[0],to=VIEWS[v]?l:WRITE_VIEWS[v]?"write."+l:VIEW_GAMES[v]?"games."+l:ALSO[v]||"";
   if(to){history.replaceState(null,"","#"+to);return _p()}
   if(told!==h){told=h;setTimeout(()=>toast("That page is not in this guide. Search finds the rest."),500)}return r}}

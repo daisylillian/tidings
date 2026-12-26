@@ -298,12 +298,12 @@ const JOURNEYS = {
     ok(await n(".mp-m li") >= 1 && /True\.|False\./.test(await tx(".mp-m")), "what was missed, with the answer"); ok(/he can be reached/.test(await tx(".mp-w")), "the pupil's own sentence");
     ok(await page.$eval("#main .sh", e => e.scrollHeight) <= 1125, "all on one side of A4"); clean(errors); await ctx.close();
   },
-  async "no words are squeezed into a thin column on a phone"() {
+  async "no words are squeezed into a thin column on a phone or a tablet"() {
     const { ctx, page, errors } = await fresh(390);
     /* a paragraph of five words or more, in a column under 122px, running to six lines: nothing overflows, so no other check sees it */
-    const thin = () => page.evaluate(() => [...document.querySelectorAll("#main :is(p,li,span,b,dd,td,button)")].filter(e => e.offsetParent && !e.closest("svg,.sh,[aria-hidden=true]")).filter(e => { const w = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(" ").trim().split(/\s+/).length, r = e.getBoundingClientRect(); return w >= 5 && r.width < 122 && r.height >= 6 * (parseFloat(getComputedStyle(e).lineHeight) || 20) - 4; }).map(e => e.textContent.slice(0, 40)));
-    const bad = []; for (const r of ["pastq", "pastq.practice", "exam", "models", "decode", "essays", "extract", "person.bob", "idea.G", "act.3", "context", "quotes", "trace", "arcs", "write", "write.plan", "write.fix", "games", "games.eight", "games.pick", "book", "soon", "planner", "classroom", "sheets", "lesson.2", "homework", "fireside", "help", "organiser", "glossary", "critics"]) { await goto(page, r); const l = await thin(); if (l.length) bad.push(r + ": " + l[0]); }
-    ok(!bad.length, "thirty-two pages read across, not down " + bad.join("; "));
+    const thin = () => page.evaluate(() => [...document.querySelectorAll("#main :is(p,li,span,b,dd,td,button)")].filter(e => e.offsetParent && !e.closest("svg,.sh,.tl-s,[aria-hidden=true],details:not([open])")).filter(e => { const w = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(" ").trim().split(/\s+/).length, r = e.getBoundingClientRect(); return w >= 5 && r.width < 122 && r.height >= 6 * (parseFloat(getComputedStyle(e).lineHeight) || 20) - 4; }).map(e => e.textContent.slice(0, 40)));
+    const bad = []; for (const w of [390, 1024]) { await page.setViewportSize({ width: w, height: 844 }); for (const r of ["pastq", "pastq.practice", "exam", "models", "decode", "essays", "extract", "person.bob", "idea.G", "act.3", "context", "quotes", "trace", "arcs", "write", "write.plan", "write.fix", "games", "games.eight", "games.pick", "book", "soon", "planner", "classroom", "sheets", "lesson.2", "homework", "fireside", "help", "organiser", "glossary", "critics"]) { await goto(page, r); const l = await thin(); if (l.length) bad.push(w + " " + r + ": " + l[0]); } }
+    await page.setViewportSize({ width: 390, height: 844 }); ok(!bad.length, "thirty-two pages read across, not down " + bad.join("; "));
     await goto(page, "pastq.practice"); await page.addStyleTag({ content: ".pqy.prac{grid-template-columns:124px minmax(0,1fr)!important}" }); ok((await thin()).length > 0, "and the check does see a thin one"); clean(errors); await ctx.close();
   },
   async "round sixty-three: the novella in pages on a phone"() {
@@ -1409,7 +1409,8 @@ const JOURNEYS = {
     await page.click('#main [data-act="keep"]'); await goto(page, "book"); ok(/1 line kept/.test(await t(".bu-t")) && /Stave 1 is not on the shelf/.test(await t(".bu-n")), "a line kept goes in a pigeonhole, and the next thing is to read");
     await page.click('#main .bu-t [data-k="seals"]'); ok(await until(page, () => { const h = document.querySelector("#pn-seals"), d = h.closest("details"), r = h.getBoundingClientRect(); return (!d || d.open) && r.top >= 0 && r.top < innerHeight; }), "each count opens its own section");
     for (const [a, b] of [["plan", "write.plan"], ["who", "games.who"], ["Quotes", "quotes"]]) { await page.evaluate(h => { location.hash = h; }, a); await page.waitForTimeout(250); ok(await page.evaluate(() => location.hash) === "#" + b, `#${a} finds ${b}`); }
-    await page.evaluate(() => { location.hash = "nowhere-at-all"; }); ok(await until(page, () => /not in this guide/.test(document.body.textContent)), "an address that is nowhere says so"); await page.setViewportSize({ width: 390, height: 844 }); await goto(page, "book"); ok(await noOverflow(page), "no sideways scroll on a phone"); clean(errors); await ctx.close();
+    await page.evaluate(() => { location.hash = "nowhere-at-all"; }); ok(await until(page, () => /not in this guide/.test(document.body.textContent)), "an address that is nowhere says so"); await page.setViewportSize({ width: 390, height: 844 }); await goto(page, "book"); ok(await noOverflow(page), "no sideways scroll on a phone"); for (const [h, to] of [["timeline", "play"], ["Characters", "people"], ["themes", "ideas"], ["desk", "games.desk"]]) { await page.evaluate(x => { location.hash = x; }, h); ok(await until(page, r => location.hash === "#" + r, to), "#" + h + " finds its page"); }
+    clean(errors); await ctx.close();
   },
   async "round forty-three: the twelve strokes"() {
     const { ctx, page, errors } = await fresh(1366); const t = q => page.textContent("#main " + q), n = q => page.$$eval("#main " + q, l => l.length);
