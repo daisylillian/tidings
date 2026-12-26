@@ -88,6 +88,8 @@
 - ✓ The site for somebody who finds reading hard: 31 summaries in short sentences, a plainer question for each moment at Must know, and the longest sentences on the Organiser, Exam room, Context and stave pages split (version 58)
 - ✓ Read this page to me: the crier reads any page aloud and lights each word (version 58)
 - ✓ New question on a class board never shows the same question twice running (version 58)
+- ✓ The careless painter: find what is painted wrong on a lantern slide, choose the line that proves it, and see why the detail matters; also a class board, What is wrong here? (version 59)
+- ✓ Pictures along every character’s journey, each opening the novella there; the blank half of those pages on a laptop filled (version 59)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 

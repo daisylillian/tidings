@@ -211,6 +211,8 @@ Twelve pairs: `a` a line from Stave 1, `b` the line in Stave 5 that answers it, 
 - `wind.js`: `WIND["person.id | idea.id | motif.id"]={say, fit:[two bank ids], m, q, hint, why, use}`, one for every thread on Trace; `q` must stand in moment `m`. `WIND_FACT[context id]={m,q,t}`, one for every card. `npm run check:views` checks all of it.
 - `doorstep.js`: `DOORSTEP[n]=[heading, line]`, the caption under the door when `n` staves are marked as read.
 - `reading.js`: `sum` is now two or three short sentences (22 words at most in each), and `see` is a plain question shown at Must know in place of `look`.
+- `painter.js`: `PAINTER["stave.part"]={at:[[x,y,r]], pick:[4, the wrong one first], hint, truth, q:[3 lines from that stave, the proof first], why}`.
+- `people-pics.js`: `WHOPICS[person][stave]=["stave.part"]`.
 - `signpost.js`: `SIGNPOST.games` and `.write` {ask, arms:[{id, t (what a pupil would say), go:[[route, name, why]]}]}: two or three places, the best first.
 - A debate in `context.js` may have `go:[route, label]`, a button under it.
 
