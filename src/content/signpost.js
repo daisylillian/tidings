@@ -12,7 +12,7 @@ games:{ask:"What do you want to get better at?",arms:[
 write:{ask:"Where do you get stuck?",arms:[
 {id:"start",t:"I can’t start",go:[["write.open","First sentences","Three ways to begin, and what each one leads to."],["write.thesis","Thesis builder","Put together one sentence that answers the question."]]},
 {id:"retell",t:"I retell the story",go:[["write.upgrade","Sentence upgrade","Turn what happens into what it shows."],["write.slips","A paragraph in slips","See the job that each sentence does."]]},
-{id:"extract",t:"I never leave the extract",go:[["write.leap","Out of the extract","Find the next moment, and the words that join the two."],["extract","Extract to essay","The Telescope shows where else each extract leads."]]},
+{id:"extract",t:"I never leave the extract",go:[["write.leap","Out of the extract","Find the next moment, and the words that join the two."],["extract","Extract to essay","The Connect step shows where else each extract leads."]]},
 {id:"list",t:"My essay is a list",go:[["write.carry","Carry it on","Choose how each paragraph begins, and light a street as you go."],["essays","Whole essays","Read only the first sentence of each paragraph."]]},
 {id:"method",t:"I only name the method",go:[["glossary","A method at work","Watch what each method does before you name it."],["write.fade","Lose the frame","One line about a method, with less help each time."]]},
 {id:"context",t:"My context doesn’t fit",go:[["write.context","Fold in the context","One fact used three ways. Which one belongs?"],["context","The world of 1843","Each card shows the same line with the fact and without it."]]},

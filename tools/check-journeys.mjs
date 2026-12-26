@@ -622,13 +622,16 @@ const JOURNEYS = {
     await page.locator("#main .xs").nth(1).click();
     ok(await until(page, () => document.querySelectorAll("#main .xm-list li").length === 1), "a tapped sentence is picked");
     await page.locator("#main .xm-list textarea").first().fill("Scrooge answers with institutions, not people.");
-    ok(await page.$$eval("#main .xt-list li", l => l.length) >= 2, "the telescope finds moments on the thread");
+    await page.click('#main .xw-x .btn'); await page.click('#main [data-act="xStep"][data-k="tele"]'); ok(await page.$$eval("#main .xt-list li", l => l.length) >= 2, "Connect finds moments on the thread"); await page.fill("#main .xw-say textarea", "Before this, Fred asks him to dinner."); await page.waitForTimeout(400);
+    await page.click('#main [data-act="xStep"][data-k="arg"]'); await page.fill("#main .xw-s textarea", "Dickens presents Scrooge as shut away, because he pays others to care."); await page.waitForTimeout(400); await page.click('#main [data-act="xStep"][data-k="write"]');
+    ok(/institutions/.test(await page.textContent("#main .xw-plan")) && /Fred asks him/.test(await page.textContent("#main .xw-plan")) && /pays others/.test(await page.textContent("#main .xw-plan")), "the plan is set out above the writing"); ok(await page.$$eval("#main .xw-d", l => l.length) >= 3, "steps with something in them are ticked");
     await page.selectOption("#x-focus", "p-scrooge");
     ok(await until(page, () => location.hash === "#extract.x2.p-scrooge"), "the focus changes the question");
     await page.waitForTimeout(900);
     await page.reload(); await page.waitForTimeout(900);
-    await goto(page, "extract.x2");
+    await goto(page, "extract.x2"); ok(await page.$eval('#main .xw-n [aria-current]', b => b.dataset.k) === "write", "it opens at the step you left"); await page.click('#main [data-act="xStep"][data-k="pick"]');
     ok(await page.$$eval("#main .xm-list li", l => l.length) === 1 && (await page.inputValue("#main .xm-list textarea")).includes("institutions"), "the pick and the note survive a reload");
+    await page.click('#main [data-act="xOpen"]'); ok(await page.$$eval("#main .xq-t svg", l => l.length) >= C.EXTRACTS.filter(e => !e.old).length && /begun/.test(await page.textContent('#main .xq-t[data-k="x2"]')), "every extract has a picture, and says where work is begun"); await page.click('#main .xq-t[data-k="q2023"]'); await page.waitForTimeout(300); ok(await page.evaluate(() => location.hash) === "#extract.q2023" && !(await page.$("#main .xq-t")), "one tap opens it, and the list closes");
     clean(errors); await ctx.close();
   },
   async "reading: section numbers have no gaps, a quotation opens from the keyboard"() {
@@ -874,7 +877,7 @@ const JOURNEYS = {
     const N = JSON.parse(await store(page, "td-u-notes")); ok(N.warm.v["3"] === 9 && N.warm.line === C.WARM[3][0] && /asks about Tim/.test(N.warm_why), "the fires, the line and the sentence are saved");
     await goto(page, "book"); ok(await page.evaluate(() => /How warm is Scrooge/.test(document.querySelector("#main").textContent)), "and My notebook gathers the sentence");
     /* the icicles: one for each sentence, and the chosen one is lit in the extract */
-    await goto(page, "extract.q2025"); await page.evaluate(() => { document.querySelector("#pn-shape").closest("details").open = true; });
+    await goto(page, "extract.q2025"); await page.click('#main [data-act="xStep"][data-k="shape"]');
     const n = (await page.$$("#ic .icy-i")).length; ok(n > 10 && +(await page.getAttribute("#ic-r", "max")) === n, "an icicle for every sentence (" + n + ")");
     await page.click("#ic .icy-j button >> nth=0"); const q = await page.textContent("#ic .icy-q"); ok((await page.textContent("#main .xs.ic-lit")) === q, "the longest sentence is lit in the extract");
     await page.focus("#ic-r"); await page.keyboard.press("Home"); ok((await page.textContent("#ic .icy-n")).startsWith("Sentence 1 of"), "and the slider works from the keyboard");

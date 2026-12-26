@@ -1,9 +1,9 @@
 /* ================= VIEW: Extract to essay (#extract[.<xid>[.<focus>]]) =================
    After Hereafter's page of the same name (9 Dec 2026). A real extract from the novella (EXTRACTS: a stave and a run of
    paragraphs from TEXT) printed as the paper prints it, with a glossary beside it, and an exam-style question on a chosen
-   focus (a theme, a character or a motif). Then four steps: the microscope (tap up to three sentences in the extract and
-   say what each shows), the telescope (the moments before and after the extract on the same thread, from Trace), the
-   argument (one or two sentences) and the essay against a 50-minute clock. Work is kept under U.notes.ext.<xid>. */
+   focus (a theme, a character or a motif). Then one step at a time (X_STEPS): pick up to three sentences and say what each
+   shows, the shape of the sentences, the moments before and after it on the same thread (from Trace), an argument, the
+   essay against a 50-minute clock with the plan above it, and a check. Work is kept under U.notes.ext.<xid>. */
 const XTR=typeof EXTRACTS!=="undefined"?EXTRACTS:[];
 /* a reader's own extract, from Read the novella: c<stave>-<from>-<to> (paragraph indexes), at most twelve paragraphs.
    Its context line is the moment's own summary; its glossary is drawn from GLOSS. */
@@ -44,9 +44,6 @@ function xTele(x,f){const [k,id]=xFocusKind(f),steps=traceSteps(k,id).filter(st=
   const li=st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says;return `<li><p class="xt-ref"><b>${esc(st.ref)}</b> ${esc(st.moment)}</p><p class="xt-q">${qchip(st.q)}</p>${says?`<p class="xt-s">${rich(says)}</p>`:""}</li>`};
   const col=(t,l)=>`<div class="xt-col"><p class="lab">${t}</p>${l.length?`<ol class="xt-list">${l.map(li).join("")}</ol>`:`<p class="note">Nothing on this thread ${t==="Before the extract"?"comes before":"comes after"} it. Use the other side, or try another focus.</p>`}</div>`;
   return `<p class="note">These moments come before and after this extract, and each has something to say about ${esc(xPhrase(f))}. Use at least two: one that sets the extract up, one it leads to.</p><div class="xt-cols">${col("Before the extract",before)}${col("After the extract",after)}</div><p class="row">${goBtn("trace."+k+"."+id,"Follow the whole thread in Trace","sm")}</p>`}
-/* the list: a reader's own extract, the papers, then practice; an old practice extract only where there is work saved on it */
-const xOpts=x=>{const o=(e,t)=>`<option value="${e.id}"${e.id===x.id?" selected":""}>${esc(t)}</option>`,g=(l,L)=>L.length?`<optgroup label="${l}">${L.join("")}</optgroup>`:"";
-  return (x.own?o(x,x.title):"")+g("From the exam papers",XTR.filter(e=>e.pq).map(e=>o(e,PQ(e.pq).year+": "+e.title+" (Stave "+e.n+")")))+g("For practice",XTR.filter(e=>!e.pq&&(!e.old||e.id===x.id||nb("ext."+e.id))).map(e=>o(e,"Stave "+e.n+": "+e.title)))};
 /* the text and the task: side by side on a wide screen, and one at a time on a narrow one, each keeping its own place */
 const xSideBtn=(k,t)=>`<button type="button" data-act="xSide" data-k="${k}" aria-pressed="${(V.xside==="w"?"w":"t")===k}">${esc(t)}</button>`;
 ACT.xSide=b=>{const w=b.closest(".xs2"),k=b.dataset.k,was=w.dataset.side;if(k===was)return;const Y=V.xy||(V.xy={});Y[was]=scrollY;V.xside=k;w.dataset.side=k;
@@ -54,29 +51,50 @@ ACT.xSide=b=>{const w=b.closest(".xs2"),k=b.dataset.k,was=w.dataset.side;if(k===
 VIEWS.extract=(a,b)=>{
   if(!XTR.length)return `${head(SITE.paper,"Extract to essay","")}${empty("No extracts yet")}`;
   const x=XT(a)||XT(nb("ext.last"))||XTR[0],f=b||nb("ext."+x.id+".focus")||(x.pq?"q-"+x.pq:x.focus),picks=xPicks(x.id),S_=xSent(x);
-  const opts=(x.pq?[["From the paper",[["q-"+x.pq,"The question AQA set: "+PQ(x.pq).focus]]]]:[]).concat(xFocusList()).map(([g,l])=>`<optgroup label="${g}">${l.map(([v,n])=>`<option value="${esc(v)}"${v===f?" selected":""}>${esc(n)}</option>`).join("")}</optgroup>`).join("");
-  const pickedHTML=picks.length?`<ol class="xm-list">${picks.map(k=>{const s=(S_.find(o=>o.k===k)||{}).s||"",bank=QB.filter(q=>q.act==x.n&&s.includes(q.text)).map(q=>q.id);
-    return `<li><blockquote class="xm-q">${esc(s)}</blockquote>${bank.length?`<p class="row">${bank.map(qchip).join("")}</p>`:""}${ta("notes.ext."+x.id+".m"+k,"What does it show about "+xPhrase(f)+"? Pick out one word and say what it does.",2,"Your note on this quotation")}</li>`}).join("")}</ol>`:`<p class="note">No quotations picked yet.</p>`;
-  return `${head(SITE.paper,"Extract to essay.","Extracts from AQA’s own papers, each with its question, and a few more for practice. Pick quotations, look closely, connect them to the whole novella, then write.")}
-  <div class="x-controls"><label class="qf-f" for="x-sel"><span class="lab">Extract</span><select id="x-sel" data-ch="xSel">${xOpts(x)}</select></label>
-   <label class="qf-f" for="x-focus"><span class="lab">Question focus</span><select id="x-focus" data-ch="xFocus">${opts}</select></label>
-   <button type="button" class="btn pri" data-act="xRand">Another extract</button></div>
+  const opts=(x.pq?[["From the paper",[["q-"+x.pq,PQ(x.pq).focus.replace(/^./,c=>c.toUpperCase())+" (AQA’s question)"]]]]:[]).concat(xFocusList()).map(([g,l])=>`<optgroup label="${g}">${l.map(([v,n])=>`<option value="${esc(v)}"${v===f?" selected":""}>${esc(n)}</option>`).join("")}</optgroup>`).join("");
+  const Q=x.pq&&PQ(x.pq);
+  return `${head("","Extract to essay.","An exam question with its extract in front of you. Take it a step at a time, or go straight to the step you need.")}
+  <section class="xq"><div class="xq-now">${xtrPic(x.id,"xq-pic")}<div><p class="xq-y">${x.own?"Your own extract":Q?`AQA, ${esc(Q.series)}`:"For practice"} · ${esc(actLabel(x.n))}</p><h3>${esc(x.title)}</h3><p class="row"><button type="button" class="btn sm" data-act="xOpen" aria-expanded="${!!V.xOpen}" aria-controls="xq-all">${V.xOpen?"Close the list":"Choose another"}</button><button type="button" class="btn sm" data-act="xRand">Surprise me</button></p></div></div>
+   <label class="qf-f" for="x-focus"><span class="lab">The question asks about</span><select id="x-focus" data-ch="xFocus">${opts}</select></label>
+   <div id="xq-all"${V.xOpen?"":" hidden"}>${V.xOpen?xChoose(x):""}</div></section>
   ${frAllowed(x.n)?`<div class="xs2" data-side="${V.xside==="w"?"w":"t"}"><div class="xs2-b" role="group" aria-label="Show the extract or your work">${xSideBtn("t","The extract")}${xSideBtn("w",picks.length?`Your work (${picks.length})`:"Your work")}</div>
-  <div class="xs2-t" role="region" aria-label="The extract and the question" tabindex="0">${xPaper(x,f)}</div><div class="xs2-w">
-  ${panel("micro","Microscope: pick up to three quotations",`<p class="note">Tap sentences in the extract to pick them. Look for a word that carries the idea, a list, an image, a question or a change of mood. Then say what each one shows.</p>${pickedHTML}`)}
-  ${typeof icBox==="function"?panel("shape","Long and short: the shape of its sentences",icBox(x)):""}
-  ${panel("tele","Telescope: connect it to the whole novella",xTele(x,f))}
-  ${panel("arg","Argument: answer the question in a sentence or two",`<ul class="xa-frames"><li>Dickens presents ${esc(xPhrase(f))} as ___, but ___.</li><li>In this extract ___; across the novella this becomes ___.</li><li>The obvious reading is ___; it is complicated by ___.</li></ul>${ta("notes.ext."+x.id+".arg","My argument…",3,"Your argument")}`)}
-  ${panel("write","Write: about 50 minutes in the exam",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Section B has one question; allow about 50 minutes for it, planning first, and protect the same for Shakespeare.</p>${clockHTML("x45",50,"")}${ta("notes.ext."+x.id+".essay","Write your answer here. Start with your argument, not a stock opening.",14,"Your answer")}<p class="note"><span id="x-wc">${wcount(nb("ext."+x.id+".essay"))}</span> words. Kept in this browser only.</p>
-   <ul class="x-ticks">${["The extract, closely","The novella as a whole","The question answered in every paragraph","Short, exact quotations","Context that changes a reading"].map((t,i)=>`<li><label><input type="checkbox" data-ch="xTick" data-i="${i}"${arr(nb("ext."+x.id+".ticks")).includes(i)?" checked":""}> ${esc(t)}</label></li>`).join("")}</ul>
-   <p class="x-aos"><span class="lab">How it is marked</span> <span class="chip">AO1 · Argue (12)</span><span class="chip">AO2 · Analyse (12)</span><span class="chip">AO3 · Context (6)</span></p>`)}</div></div>`:frLocked(x.n)}
+  <div class="xs2-t" role="region" aria-label="The extract and the question" tabindex="0">${xPaper(x,f)}</div><div class="xs2-w">${xWork(x,f,picks,S_)}</div></div>`:frLocked(x.n)}
   ${nextStep([["A model answer","Paragraphs at different grades, marked up.",`data-go="models"`],["Trace the thread","Every moment on it, in order.",`data-go="trace"`]])}`};
-CH.xSel=t=>{nbSet("ext.last",t.value);go("extract."+t.value)};
-CH.xFocus=t=>{const x=XT(ROUTE.a)||XT(nb("ext.last"))||XTR[0];nbSet("ext."+x.id+".focus",t.value);go("extract."+x.id+"."+t.value)};
-CH.xTick=t=>{const x=XT(ROUTE.a)||XT(nb("ext.last"))||XTR[0],k="ext."+x.id+".ticks",l=arr(nb(k)).filter(i=>i!==+t.dataset.i);if(t.checked)l.push(+t.dataset.i);nbSet(k,l);saveSoon()};
+/* ---------- the steps ----------
+   One at a time beside the extract. A step is ticked when there is something in it; nothing has to be done in order. nb("ext.<id>.step") remembers the place. */
+const X_STEPS=[["pick","Pick","lens","Pick up to three quotations"],["shape","Shape","sliders","Look at the shape of the sentences"],["tele","Connect","stairs","Connect it to the whole novella"],["arg","Argue","scales","Answer the question in a sentence or two"],["write","Write","quill","Write your answer"],["check","Check","card","Check what you have written"]];
+const X_CHECKS=["The extract, closely","The novella as a whole","The question answered in every paragraph","Short, exact quotations","Context that changes a reading"];
+const xN=(x,k)=>nb("ext."+x.id+"."+k),xSaid=(x,k)=>String(xN(x,k)||"").trim();
+const xSteps=x=>X_STEPS.filter(([k])=>k!=="shape"||typeof icBox==="function"&&icBox(x));
+const xDone=(x,k)=>k==="pick"?xPicks(x.id).some(i=>xSaid(x,"m"+i)):k==="shape"?!!xN(x,"seen"):k==="tele"?!!xSaid(x,"link"):k==="arg"?!!xSaid(x,"arg"):k==="write"?wcount(xSaid(x,"essay"))>=60:arr(xN(x,"ticks")).length>=X_CHECKS.length;
+const xAt=x=>{const L=xSteps(x),k=xN(x,"step");return L.some(s=>s[0]===k)?k:L[0][0]};
+/* what the earlier steps gave you, set out above the writing */
+function xPlan(x,picks,S_){const L=[];if(xSaid(x,"arg"))L.push(["Your argument",esc(xSaid(x,"arg"))]);picks.forEach(k=>{const s=(S_.find(o=>o.k===k)||{}).s;if(s)L.push(["From the extract",`“${esc(s.length>110?s.slice(0,108).replace(/\s\S*$/,"")+" …":s).replace(/^“+|”+$/g,"")}”${xSaid(x,"m"+k)?` <i>${esc(xSaid(x,"m"+k))}</i>`:""}`])});if(xSaid(x,"link"))L.push(["From the rest of the novella",esc(xSaid(x,"link"))]);
+  return L.length?`<details class="fold xw-plan" open><summary>Your plan</summary><dl class="fold-body">${L.map(([t,h])=>`<div><dt>${t}</dt><dd>${h}</dd></div>`).join("")}</dl></details>`:""}
+function xWork(x,f,picks,S_){const L=xSteps(x),at=xAt(x),i=L.findIndex(s=>s[0]===at),nx=L[i+1],ph=esc(xPhrase(f));
+  const B={pick:()=>`<p>Tap a sentence in the extract to pick it. Look for a word that carries the idea, a list, a comparison, or a change of mood.</p>${picks.length?`<ol class="xm-list">${picks.map(k=>{const s=(S_.find(o=>o.k===k)||{}).s||"",bank=QB.filter(q=>q.act==x.n&&s.includes(q.text)).map(q=>q.id);
+      return `<li><blockquote class="xm-q">${esc(s)}</blockquote>${bank.length?`<p class="row">${bank.map(qchip).join("")}</p>`:""}${ta("notes.ext."+x.id+".m"+k,"What does it show about "+xPhrase(f)+"? Pick out one word and say what it does.",2,"Your note on this quotation")}</li>`}).join("")}</ol>`:`<p class="note">No quotations picked yet.</p>`}`,
+   shape:()=>icBox(x),
+   tele:()=>`${xTele(x,f)}<div class="xw-say"><p class="lh">Which two will you use, and what do they add?</p>${ta("notes.ext."+x.id+".link","Before this, … Later, …",2,"The moments you will use from the rest of the novella")}</div>`,
+   arg:()=>`<ul class="xa-frames"><li>Dickens presents ${ph} as ___, because ___.</li><li>In this extract ___; across the novella this becomes ___.</li>${S.show>2?"<li>The obvious reading is ___; it is complicated by ___.</li>":""}</ul>${ta("notes.ext."+x.id+".arg","My argument…",3,"Your argument")}`,
+   write:()=>`${xPlan(x,picks,S_)}<p class="note"><b>Advice, not an AQA rule:</b> allow about 50 minutes, planning first, and keep the same for Shakespeare.</p>${clockHTML("x45",50,"")}${ta("notes.ext."+x.id+".essay","Start with your argument, not a stock opening.",14,"Your answer")}<p class="note"><span id="x-wc">${wcount(nb("ext."+x.id+".essay"))}</span> words. Kept in this browser only.</p>`,
+   check:()=>`<p>Read your answer once for each of these. Tick it when you can point to the place.</p><ul class="x-ticks">${X_CHECKS.map((t,j)=>`<li><label><input type="checkbox" data-ch="xTick" data-i="${j}"${arr(nb("ext."+x.id+".ticks")).includes(j)?" checked":""}> ${esc(t)}</label></li>`).join("")}</ul>
+    <p class="x-aos"><span class="lab">How it is marked</span> <span class="chip">AO1 · Argue (12)</span><span class="chip">AO2 · Analyse (12)</span><span class="chip">AO3 · Context (6)</span></p><p class="row">${goBtn("write.check","Check one paragraph","sm")}${goBtn("models","See how others did it","sm")}</p>`};
+  return `<nav class="xw-n" aria-label="Steps">${L.map(([k,t,pic])=>`<button type="button" data-act="xStep" data-k="${k}"${k===at?` aria-current="step"`:""}><span class="xw-i" aria-hidden="true">${artOf("symbol",pic)||""}</span><span>${t}${xDone(x,k)?` <b class="xw-d" title="Done">✓<span class="sr"> done</span></b>`:""}</span></button>`).join("")}</nav>
+   <section class="xw-s" data-step-k="${at}"><h3 id="pn-${at}" tabindex="-1">${L[i][3]}</h3>${B[at]()}<p class="row xw-x">${nx?`<button type="button" class="btn pri" data-act="xStep" data-k="${nx[0]}">Next: ${nx[1].toLowerCase()}</button>`:""}</p></section>`}
+/* choosing: the papers, then practice, each with its picture; an old practice extract only where there is work saved on it */
+function xChoose(x){const t=e=>{const Q=e.pq&&PQ(e.pq),w=nb("ext."+e.id);return `<li><button type="button" class="xq-t" data-act="xGo" data-k="${e.id}"${e.id===x.id?` aria-current="true"`:""}>${xtrPic(e.id,"xq-tp")}<span class="xq-ty">${Q?esc(String(Q.year)):esc(actLabel(e.n))}${w&&(arr(w.picks).length||w.essay)?" · begun":""}</span><b>${esc(e.title)}</b></button></li>`},ok=XTR.filter(e=>frAllowed(e.n));
+  const g=(h,L)=>L.length?`<h4 class="lh">${h}</h4><ul class="xq-l">${L.map(t).join("")}</ul>`:"";
+  return g("From AQA’s papers",ok.filter(e=>e.pq))+g("For practice",ok.filter(e=>!e.pq&&(!e.old||e.id===x.id||nb("ext."+e.id))))}
+const xNow=()=>XT(ROUTE.a)||XT(nb("ext.last"))||XTR[0];
+ACT.xOpen=()=>{V.xOpen=!V.xOpen;const y=scrollY;rerender();scrollTo(0,y);const b=$('#main [data-act="xOpen"]');if(b)b.focus({preventScroll:true})};
+ACT.xGo=b=>{V.xOpen=false;V.xside="t";nbSet("ext.last",b.dataset.k);save();if(ROUTE.a===b.dataset.k&&!ROUTE.b)rerender();else go("extract."+b.dataset.k)};
+ACT.xStep=b=>{const x=xNow(),k=b.dataset.k;nbSet("ext."+x.id+".step",k);if(k==="shape")nbSet("ext."+x.id+".seen",1);save();const y=scrollY;rerender();scrollTo(0,y);const h=$("#pn-"+k);if(h){h.focus({preventScroll:true});const r=$(".xw-n").getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)$(".xw-n").scrollIntoView({block:"start",behavior:"auto"})}};
+CH.xFocus=t=>{const x=xNow();nbSet("ext."+x.id+".focus",t.value);go("extract."+x.id+"."+t.value)};
+CH.xTick=t=>{const x=xNow(),k="ext."+x.id+".ticks",l=arr(nb(k)).filter(i=>i!==+t.dataset.i);if(t.checked)l.push(+t.dataset.i);nbSet(k,l);saveSoon()};
 ACT.xRand=()=>{const cur=ROUTE.a||nb("ext.last"),o=XTR.filter(x=>x.id!==cur&&!x.old&&frAllowed(x.n)),x=o[Math.floor(Math.random()*o.length)]||XTR[0];nbSet("ext.last",x.id);go("extract."+x.id)};
-ACT.xPick=b=>{const x=XT(ROUTE.a)||XT(nb("ext.last"))||XTR[0],k=+b.dataset.k,p=xPicks(x.id);let n;
+ACT.xPick=b=>{const x=xNow(),k=+b.dataset.k,p=xPicks(x.id);let n;
   if(p.includes(k))n=p.filter(i=>i!==k);else if(p.length>=3){toast("Three is plenty: tap one you have picked to let it go");return}else n=p.concat(k);
-  nbSet("ext."+x.id+".picks",n);nbSet("ext.last",x.id);saveSoon();const y=scrollY;rerender();scrollTo(0,y)};
+  nbSet("ext."+x.id+".picks",n);nbSet("ext."+x.id+".step","pick");nbSet("ext.last",x.id);saveSoon();const y=scrollY;rerender();scrollTo(0,y)};
 document.addEventListener("keydown",e=>{const s=e.target.closest&&e.target.closest(".xs");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();ACT.xPick(s)}});
 document.addEventListener("input",e=>{const t=e.target;if(t.matches&&t.matches("textarea.ta[data-store$='.essay']")&&String(t.dataset.store).indexOf("notes.ext.")===0){const w=document.getElementById("x-wc");if(w)w.textContent=wcount(t.value)}});
