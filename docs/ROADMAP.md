@@ -181,6 +181,7 @@
 - ✓ Read the novella on a phone: pages by default, the picture and the words before the choices, and the paragraph number in the first line (version 98)
 - ✓ Practice questions on a phone: a laptop rule had squeezed them into a thin column, so words broke in the middle. Fixed, with a journey that fails if it happens on any main page (version 98)
 - ✓ Sheets to print on a phone: a small page beside each name (version 98)
+- ✓ My revision page (`#sheets.mine`): six lines with the picture on one side of a fold and the words on the other, the questions still missed with their answers, and the pupil's own sentences (version 99)
 - ○ (low) Old style files merged where a later one overrides them
 - ✓ Every game and writing tool pressed by keyboard alone, and heading order put right on three pages (version 49)
 
